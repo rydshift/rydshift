@@ -8,6 +8,7 @@ mod expected;
 #[path = "../fixture_modules.rs"]
 mod fixture_modules;
 mod fixtures;
+mod generated;
 mod identity;
 mod landed;
 mod layouts;
@@ -268,7 +269,7 @@ fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<boo
     }
     print_reports(&tools.back_end, &ran.reports, &rejections, &layouts, config);
     ran.print_slowest();
-    let passed = ran
+    let all_passed = ran
         .reports
         .iter()
         .all(|report| report.passed(config.no_run))
@@ -277,8 +278,18 @@ fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<boo
             .all(|rejection| rejection.problem.is_none())
         && layouts.iter().all(|layout| layout.problem.is_none());
     let Ran {
-        covered, failed, ..
+        covered,
+        failed,
+        passed,
+        ..
     } = ran;
+    generated::take_in(
+        &generated::path(&tools.root, &tools.back_end.name),
+        &tools.back_end.description.layout,
+        &covered,
+        &passed,
+        |package| tools.back_end.output(&tools.root, package),
+    )?;
     let record = previous.unwrap_or_default().merged(&covered, failed);
     record.save(&path)?;
     if record.count() > 0 {
@@ -289,7 +300,7 @@ fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<boo
             path.display()
         );
     }
-    Ok(passed)
+    Ok(all_passed)
 }
 
 /// Whether a part of a suite has anything to run: a module, or a binary of a suite of binaries
@@ -307,6 +318,8 @@ struct Ran {
     reports: Vec<SuiteReport>,
     covered: Record,
     failed: Record,
+    /// The modules and binaries of plain builds whose run matched the native one.
+    passed: Record,
     took: Vec<(Part, Duration)>,
 }
 
@@ -347,11 +360,15 @@ impl Ran {
         for (module, reported) in selected.modules.iter().zip(&report.modules) {
             if !reported.passed(ran_nothing) {
                 self.failed.modules.insert((part.clone(), module.clone()));
+            } else if !no_run && !ran_nothing && part.variant.is_none() {
+                self.passed.modules.insert((part.clone(), module.clone()));
             }
         }
         for (binary, reported) in selected.binaries.iter().zip(&report.binaries) {
             if !reported.passed(ran_nothing) {
                 self.failed.binaries.insert((part.clone(), binary.clone()));
+            } else if !no_run && !ran_nothing && part.variant.is_none() {
+                self.passed.binaries.insert((part.clone(), binary.clone()));
             }
         }
         if !report.global.is_empty() {

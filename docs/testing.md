@@ -12,6 +12,16 @@ names again: a part that failed by what belongs to no one module, a build failur
 error outside every fixture, is built whole. A run with `--no-run` clears nothing it did not
 run. The run ends with the parts that took longest.
 
+Each run also keeps the generated code of each module and binary of a suite's plain build that
+matched the native run, in `target/test-runner/<back end>.generated/<package>/`, laid out as the
+build's output is and without what is built beside it, replacing what it covered as the
+failures' record does, so a targeted run leaves the rest as it was. That
+code is held as insta snapshots (`tooling/tests/generated.rs`, `tooling/tests/snapshots/<back
+end>/`, `pixi run test:snapshots` after a run): a change to it that parity cannot see, an extra
+witness, an allocation or a copy, fails as a diff to review with `cargo insta review`, and what
+fails parity has no snapshot taken. Generated names do not depend on which modules a
+build holds, so a targeted run writes the code a full one does.
+
 The runner is the conformance runner: it checks every back end in the tree, or those `--backend`
 names, one after another, and knows nothing of an output language. What it must know of one it
 asks the back end's plugin (`rydshift-<name> conformance <command>`, `rydshift_ir`'s

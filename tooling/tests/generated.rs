@@ -1,0 +1,87 @@
+//! The generated code of each fixture module whose translated run last matched the native one,
+//! held as an insta snapshot: a change to it that parity cannot see (an extra witness, an
+//! allocation, a copy) shows as a diff to review (`cargo insta review`). The runner keeps the code
+//! of each module that passed (`target/test-runner/<back end>.generated/<package>/`); one that
+//! failed parity has none kept, and no snapshot taken.
+
+use std::panic::{AssertUnwindSafe, catch_unwind};
+use std::path::{Path, PathBuf};
+
+/// The back ends whose output is held, each by the name the runner keeps its code under.
+const BACK_ENDS: [&str; 2] = ["swift", "typescript"];
+
+/// Where the runner keeps `back_end`'s code, as it writes it.
+fn kept(root: &Path, back_end: &str) -> PathBuf {
+    std::env::var_os("RYDSHIFT_TEST_RECORD")
+        .map_or_else(|| root.join("target/test-runner"), PathBuf::from)
+        .join(format!("{back_end}.generated"))
+}
+
+/// Every file under `directory`, by its path from `directory`, sorted: none where no run kept
+/// any.
+fn files(directory: &Path) -> Result<Vec<(String, PathBuf)>, String> {
+    let mut found = Vec::new();
+    let mut pending = vec![directory.to_path_buf()];
+    while let Some(next) = pending.pop() {
+        let listing = match std::fs::read_dir(&next) {
+            Ok(listing) => listing,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(error) => return Err(format!("cannot list {}: {error}", next.display())),
+        };
+        for entry in listing {
+            let path = entry
+                .map_err(|error| format!("cannot list {}: {error}", next.display()))?
+                .path();
+            if path.is_dir() {
+                pending.push(path);
+                continue;
+            }
+            let relative = path
+                .strip_prefix(directory)
+                .map_err(|error| format!("{} is outside its store: {error}", path.display()))?
+                .components()
+                .map(|component| {
+                    component
+                        .as_os_str()
+                        .to_str()
+                        .map(str::to_owned)
+                        .ok_or_else(|| format!("{} has a name that is not UTF-8", path.display()))
+                })
+                .collect::<Result<Vec<String>, String>>()?
+                .join("__");
+            found.push((relative, path));
+        }
+    }
+    found.sort();
+    Ok(found)
+}
+
+#[test]
+fn generated_code_matches_its_snapshots() -> Result<(), String> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .ok_or("the tooling package has no parent directory")?;
+    let mut changed = Vec::new();
+    for back_end in BACK_ENDS {
+        let mut settings = insta::Settings::clone_current();
+        settings.set_snapshot_path(root.join("tooling/tests/snapshots").join(back_end));
+        settings.set_prepend_module_to_snapshot(false);
+        settings.set_omit_expression(true);
+        for (name, file) in files(&kept(root, back_end))? {
+            let code = std::fs::read_to_string(&file)
+                .map_err(|error| format!("cannot read {}: {error}", file.display()))?;
+            let held = catch_unwind(AssertUnwindSafe(|| {
+                settings.bind(|| insta::assert_snapshot!(name.clone(), code));
+            }));
+            if held.is_err() {
+                changed.push(format!("{back_end}/{name}"));
+            }
+        }
+    }
+    assert!(
+        changed.is_empty(),
+        "generated code changed from its snapshot (review with `cargo insta review`):\n{}",
+        changed.join("\n")
+    );
+    Ok(())
+}

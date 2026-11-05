@@ -1,0 +1,1499 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum complete_example {
+        public static func calculate_user_score(_ base_points: Swift.Int32, _ bonus_multiplier: Swift.Double, _ time_factor: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            let calculated_bonus: Swift.Int32 = RydshiftMirror.Floating<Swift.Double>.saturated((Swift.Double(base_points) * bonus_multiplier) * time_factor, Swift.Int32.self)
+            return try RydshiftMirror.Integer<Swift.Int32>.add(base_points, calculated_bonus, at: RydshiftMirror.Location(file: "fixtures/src/complete_example.rs", line: (9 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func validate_email_address(_ email_input: RydshiftMirror.RustString, _ require_domain: Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Bool {
+            let has_at_symbol: Swift.Bool = email_input.str.contains(("@" as Swift.Unicode.Scalar))
+            let has_dot_com: Swift.Bool = email_input.str.contains(RydshiftMirror.Str(".com"))
+            if require_domain {
+                return has_at_symbol && has_dot_com
+            } else {
+                return has_at_symbol
+            }
+        }
+
+        public static func process_payment_request(_ payment_amount: Swift.Double, _ currency_code: RydshiftMirror.RustString, _ user_account_id: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.complete_example.PaymentResult {
+            let processing_fee: Swift.Double = try crate.complete_example.calculate_processing_fee(payment_amount)
+            let total_amount: Swift.Double = payment_amount + processing_fee
+            return crate.complete_example.PaymentResult(transaction_id: try crate.complete_example.generate_transaction_id(), original_amount: payment_amount, processing_fee: processing_fee, total_amount: total_amount, currency_code: currency_code, user_account_id: user_account_id, is_successful: true, error_message: Swift.Optional<RydshiftMirror.RustString>.none)
+        }
+
+        public struct UserAccount {
+            public var user_id: Swift.UInt32
+
+            public var user_name: RydshiftMirror.RustString
+
+            public var email_address: RydshiftMirror.RustString
+
+            public var first_name: RydshiftMirror.RustString
+
+            public var last_name: RydshiftMirror.RustString
+
+            public var date_of_birth: Swift.Optional<RydshiftMirror.RustString>
+
+            public var phone_number: Swift.Optional<RydshiftMirror.RustString>
+
+            public var profile_picture_url: Swift.Optional<RydshiftMirror.RustString>
+
+            public var account_type: crate.complete_example.AccountType
+
+            public var subscription_status: crate.complete_example.SubscriptionStatus
+
+            public var created_at: RydshiftMirror.RustString
+
+            public var last_login_time: Swift.Optional<RydshiftMirror.RustString>
+
+            public var account_balance: Swift.Double
+
+            public var loyalty_points: Swift.Int32
+
+            public var is_email_verified: Swift.Bool
+
+            public var is_phone_verified: Swift.Bool
+
+            public var notification_preferences: crate.complete_example.NotificationPreferences
+
+            public init(user_id: Swift.UInt32, user_name: RydshiftMirror.RustString, email_address: RydshiftMirror.RustString, first_name: RydshiftMirror.RustString, last_name: RydshiftMirror.RustString, date_of_birth: Swift.Optional<RydshiftMirror.RustString>, phone_number: Swift.Optional<RydshiftMirror.RustString>, profile_picture_url: Swift.Optional<RydshiftMirror.RustString>, account_type: crate.complete_example.AccountType, subscription_status: crate.complete_example.SubscriptionStatus, created_at: RydshiftMirror.RustString, last_login_time: Swift.Optional<RydshiftMirror.RustString>, account_balance: Swift.Double, loyalty_points: Swift.Int32, is_email_verified: Swift.Bool, is_phone_verified: Swift.Bool, notification_preferences: crate.complete_example.NotificationPreferences) {
+                self.user_id = user_id
+                self.user_name = user_name
+                self.email_address = email_address
+                self.first_name = first_name
+                self.last_name = last_name
+                self.date_of_birth = date_of_birth
+                self.phone_number = phone_number
+                self.profile_picture_url = profile_picture_url
+                self.account_type = account_type
+                self.subscription_status = subscription_status
+                self.created_at = created_at
+                self.last_login_time = last_login_time
+                self.account_balance = account_balance
+                self.loyalty_points = loyalty_points
+                self.is_email_verified = is_email_verified
+                self.is_phone_verified = is_phone_verified
+                self.notification_preferences = notification_preferences
+            }
+        }
+
+        public struct NotificationPreferences {
+            public var email_notifications: Swift.Bool
+
+            public var push_notifications: Swift.Bool
+
+            public var sms_notifications: Swift.Bool
+
+            public var marketing_emails: Swift.Bool
+
+            public var weekly_digest: Swift.Bool
+
+            public var security_alerts: Swift.Bool
+
+            public init(email_notifications: Swift.Bool, push_notifications: Swift.Bool, sms_notifications: Swift.Bool, marketing_emails: Swift.Bool, weekly_digest: Swift.Bool, security_alerts: Swift.Bool) {
+                self.email_notifications = email_notifications
+                self.push_notifications = push_notifications
+                self.sms_notifications = sms_notifications
+                self.marketing_emails = marketing_emails
+                self.weekly_digest = weekly_digest
+                self.security_alerts = security_alerts
+            }
+        }
+
+        public struct PaymentResult {
+            public var transaction_id: RydshiftMirror.RustString
+
+            public var original_amount: Swift.Double
+
+            public var processing_fee: Swift.Double
+
+            public var total_amount: Swift.Double
+
+            public var currency_code: RydshiftMirror.RustString
+
+            public var user_account_id: Swift.UInt32
+
+            public var is_successful: Swift.Bool
+
+            public var error_message: Swift.Optional<RydshiftMirror.RustString>
+
+            public init(transaction_id: RydshiftMirror.RustString, original_amount: Swift.Double, processing_fee: Swift.Double, total_amount: Swift.Double, currency_code: RydshiftMirror.RustString, user_account_id: Swift.UInt32, is_successful: Swift.Bool, error_message: Swift.Optional<RydshiftMirror.RustString>) {
+                self.transaction_id = transaction_id
+                self.original_amount = original_amount
+                self.processing_fee = processing_fee
+                self.total_amount = total_amount
+                self.currency_code = currency_code
+                self.user_account_id = user_account_id
+                self.is_successful = is_successful
+                self.error_message = error_message
+            }
+        }
+
+        public enum AccountType {
+            case BasicUser
+            case PremiumUser
+            case BusinessUser
+            case AdminUser
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .BasicUser = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .PremiumUser = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .BusinessUser = self {
+                        return (2 as Swift.Int)
+                    }
+                    if case .AdminUser = self {
+                        return (3 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .BasicUser = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .PremiumUser = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .BusinessUser = self {
+                        return (2 as Swift.Int)
+                    }
+                    if case .AdminUser = self {
+                        return (3 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+        }
+
+        public enum SubscriptionStatus {
+            case ActiveSubscription
+            case ExpiredSubscription
+            case CancelledSubscription
+            case PendingPayment
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .ActiveSubscription = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .ExpiredSubscription = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .CancelledSubscription = self {
+                        return (2 as Swift.Int)
+                    }
+                    if case .PendingPayment = self {
+                        return (3 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .ActiveSubscription = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .ExpiredSubscription = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .CancelledSubscription = self {
+                        return (2 as Swift.Int)
+                    }
+                    if case .PendingPayment = self {
+                        return (3 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+        }
+
+        public enum PaymentMethod {
+            case CreditCard(card_number: RydshiftMirror.RustString, expiry_date: RydshiftMirror.RustString, cardholder_name: RydshiftMirror.RustString)
+            case BankTransfer(account_number: RydshiftMirror.RustString, routing_number: RydshiftMirror.RustString, bank_name: RydshiftMirror.RustString)
+            case DigitalWallet(wallet_type: RydshiftMirror.RustString, wallet_id: RydshiftMirror.RustString)
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .CreditCard = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .BankTransfer = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .DigitalWallet = self {
+                        return (2 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .CreditCard = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .BankTransfer = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .DigitalWallet = self {
+                        return (2 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _CreditCard_card_number: RydshiftMirror.RustString {
+                get {
+                    if case .CreditCard(let field, _, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .CreditCard(_, let field1, let field2) = self {
+                        self = .CreditCard(card_number: newValue, expiry_date: field1, cardholder_name: field2)
+                    }
+                }
+            }
+
+            public var _CreditCard_expiry_date: RydshiftMirror.RustString {
+                get {
+                    if case .CreditCard(_, let field, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .CreditCard(let field0, _, let field2) = self {
+                        self = .CreditCard(card_number: field0, expiry_date: newValue, cardholder_name: field2)
+                    }
+                }
+            }
+
+            public var _CreditCard_cardholder_name: RydshiftMirror.RustString {
+                get {
+                    if case .CreditCard(_, _, let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .CreditCard(let field0, let field1, _) = self {
+                        self = .CreditCard(card_number: field0, expiry_date: field1, cardholder_name: newValue)
+                    }
+                }
+            }
+
+            public var _BankTransfer_account_number: RydshiftMirror.RustString {
+                get {
+                    if case .BankTransfer(let field, _, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .BankTransfer(_, let field1, let field2) = self {
+                        self = .BankTransfer(account_number: newValue, routing_number: field1, bank_name: field2)
+                    }
+                }
+            }
+
+            public var _BankTransfer_routing_number: RydshiftMirror.RustString {
+                get {
+                    if case .BankTransfer(_, let field, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .BankTransfer(let field0, _, let field2) = self {
+                        self = .BankTransfer(account_number: field0, routing_number: newValue, bank_name: field2)
+                    }
+                }
+            }
+
+            public var _BankTransfer_bank_name: RydshiftMirror.RustString {
+                get {
+                    if case .BankTransfer(_, _, let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .BankTransfer(let field0, let field1, _) = self {
+                        self = .BankTransfer(account_number: field0, routing_number: field1, bank_name: newValue)
+                    }
+                }
+            }
+
+            public var _DigitalWallet_wallet_type: RydshiftMirror.RustString {
+                get {
+                    if case .DigitalWallet(let field, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .DigitalWallet(_, let field1) = self {
+                        self = .DigitalWallet(wallet_type: newValue, wallet_id: field1)
+                    }
+                }
+            }
+
+            public var _DigitalWallet_wallet_id: RydshiftMirror.RustString {
+                get {
+                    if case .DigitalWallet(_, let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .DigitalWallet(let field0, _) = self {
+                        self = .DigitalWallet(wallet_type: field0, wallet_id: newValue)
+                    }
+                }
+            }
+        }
+
+        public enum NotificationEvent {
+            case UserRegistration(user_id: Swift.UInt32, registration_time: RydshiftMirror.RustString)
+            case PaymentProcessed(transaction_id: RydshiftMirror.RustString, payment_amount: Swift.Double)
+            case AccountUpgrade(user_id: Swift.UInt32, new_account_type: crate.complete_example.AccountType, upgrade_time: RydshiftMirror.RustString)
+            case SecurityAlert(user_id: Swift.UInt32, alert_type: RydshiftMirror.RustString, alert_message: RydshiftMirror.RustString)
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .UserRegistration = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .PaymentProcessed = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .AccountUpgrade = self {
+                        return (2 as Swift.Int)
+                    }
+                    if case .SecurityAlert = self {
+                        return (3 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .UserRegistration = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .PaymentProcessed = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .AccountUpgrade = self {
+                        return (2 as Swift.Int)
+                    }
+                    if case .SecurityAlert = self {
+                        return (3 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _UserRegistration_user_id: Swift.UInt32 {
+                get {
+                    if case .UserRegistration(let field, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .UserRegistration(_, let field1) = self {
+                        self = .UserRegistration(user_id: newValue, registration_time: field1)
+                    }
+                }
+            }
+
+            public var _UserRegistration_registration_time: RydshiftMirror.RustString {
+                get {
+                    if case .UserRegistration(_, let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .UserRegistration(let field0, _) = self {
+                        self = .UserRegistration(user_id: field0, registration_time: newValue)
+                    }
+                }
+            }
+
+            public var _PaymentProcessed_transaction_id: RydshiftMirror.RustString {
+                get {
+                    if case .PaymentProcessed(let field, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .PaymentProcessed(_, let field1) = self {
+                        self = .PaymentProcessed(transaction_id: newValue, payment_amount: field1)
+                    }
+                }
+            }
+
+            public var _PaymentProcessed_payment_amount: Swift.Double {
+                get {
+                    if case .PaymentProcessed(_, let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .PaymentProcessed(let field0, _) = self {
+                        self = .PaymentProcessed(transaction_id: field0, payment_amount: newValue)
+                    }
+                }
+            }
+
+            public var _AccountUpgrade_user_id: Swift.UInt32 {
+                get {
+                    if case .AccountUpgrade(let field, _, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .AccountUpgrade(_, let field1, let field2) = self {
+                        self = .AccountUpgrade(user_id: newValue, new_account_type: field1, upgrade_time: field2)
+                    }
+                }
+            }
+
+            public var _AccountUpgrade_new_account_type: crate.complete_example.AccountType {
+                get {
+                    if case .AccountUpgrade(_, let field, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .AccountUpgrade(let field0, _, let field2) = self {
+                        self = .AccountUpgrade(user_id: field0, new_account_type: newValue, upgrade_time: field2)
+                    }
+                }
+            }
+
+            public var _AccountUpgrade_upgrade_time: RydshiftMirror.RustString {
+                get {
+                    if case .AccountUpgrade(_, _, let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .AccountUpgrade(let field0, let field1, _) = self {
+                        self = .AccountUpgrade(user_id: field0, new_account_type: field1, upgrade_time: newValue)
+                    }
+                }
+            }
+
+            public var _SecurityAlert_user_id: Swift.UInt32 {
+                get {
+                    if case .SecurityAlert(let field, _, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .SecurityAlert(_, let field1, let field2) = self {
+                        self = .SecurityAlert(user_id: newValue, alert_type: field1, alert_message: field2)
+                    }
+                }
+            }
+
+            public var _SecurityAlert_alert_type: RydshiftMirror.RustString {
+                get {
+                    if case .SecurityAlert(_, let field, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .SecurityAlert(let field0, _, let field2) = self {
+                        self = .SecurityAlert(user_id: field0, alert_type: newValue, alert_message: field2)
+                    }
+                }
+            }
+
+            public var _SecurityAlert_alert_message: RydshiftMirror.RustString {
+                get {
+                    if case .SecurityAlert(_, _, let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .SecurityAlert(let field0, let field1, _) = self {
+                        self = .SecurityAlert(user_id: field0, alert_type: field1, alert_message: newValue)
+                    }
+                }
+            }
+        }
+
+        public enum impl1: RydshiftMirror.DefaultWitness {
+            public typealias Value = crate.complete_example.NotificationPreferences
+
+            public static func `default`() throws(RydshiftMirror.Panic) -> crate.complete_example.NotificationPreferences {
+                return try crate.complete_example.NotificationPreferences.new()
+            }
+        }
+
+        public static func generate_user_id() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            return (424242 as Swift.UInt32)
+        }
+
+        public static func generate_transaction_id() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            var value: RydshiftMirror.RustString
+            var value_1: RydshiftMirror.Arguments
+            let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.complete_example.generate_user_id())
+            let value_2: Swift.UInt32 = args._0
+            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_2, formatter)
+            })]
+            value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("TXN_"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+            value = try RydshiftMirror.RustString.format(value_1)
+            return value
+        }
+
+        public static func get_current_timestamp() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            return RydshiftMirror.RustString(RydshiftMirror.Str("2024-01-01T00:00:00Z"))
+        }
+
+        public static func calculate_processing_fee(_ payment_amount: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double {
+            let fee_percentage: Swift.Double = (0.029 as Swift.Double)
+            let fixed_fee: Swift.Double = (0.3 as Swift.Double)
+            return (payment_amount * fee_percentage) + fixed_fee
+        }
+
+        public static func send_notification_email(_ recipient_email: RydshiftMirror.RustString, _ email_subject: RydshiftMirror.RustString, _ email_body: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> Swift.Bool {
+            let is_valid_email: Swift.Bool = try crate.complete_example.validate_email_address(try RydshiftMirror.RustString.Clone.clone(recipient_email, at: RydshiftMirror.Location(file: "fixtures/src/complete_example.rs", line: (289 as Swift.UInt32), column: (65 as Swift.UInt32))), true)
+            if is_valid_email {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(recipient_email)
+                    let value_1: RydshiftMirror.RustString = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Sending email to: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                do {
+                    var value_2: RydshiftMirror.Arguments
+                    let args_2: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(email_subject)
+                    let value_3: RydshiftMirror.RustString = args_2._0
+                    let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_3, formatter_1)
+                    })]
+                    value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Subject: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                    try RydshiftMirror.Io.print(value_2)
+                }
+                do {
+                    var value_4: RydshiftMirror.Arguments
+                    let args_4: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(email_body)
+                    let value_5: RydshiftMirror.RustString = args_4._0
+                    let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_5, formatter_2)
+                    })]
+                    value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Body: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                    try RydshiftMirror.Io.print(value_4)
+                }
+                return true
+            } else {
+                return false
+            }
+        }
+
+        public static func process_user_registration_workflow(_ registration_data: crate.complete_example.UserRegistrationData) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.complete_example.UserAccount, RydshiftMirror.RustString> {
+            let user_name: RydshiftMirror.RustString = registration_data.preferred_username
+            let email_address: RydshiftMirror.RustString = registration_data.email_address
+            let first_name: RydshiftMirror.RustString = registration_data.first_name
+            let last_name: RydshiftMirror.RustString = registration_data.last_name
+            if !(try crate.complete_example.validate_email_address(try RydshiftMirror.RustString.Clone.clone(email_address, at: RydshiftMirror.Location(file: "fixtures/src/complete_example.rs", line: (310 as Swift.UInt32), column: (46 as Swift.UInt32))), true)) {
+                return RydshiftMirror.RustResult<crate.complete_example.UserAccount, RydshiftMirror.RustString>.err(RydshiftMirror.RustString(RydshiftMirror.Str("Invalid email address format")))
+            }
+            if user_name.len < (3 as Swift.UInt) {
+                return RydshiftMirror.RustResult<crate.complete_example.UserAccount, RydshiftMirror.RustString>.err(RydshiftMirror.RustString(RydshiftMirror.Str("Username too short")))
+            }
+            var new_account: crate.complete_example.UserAccount = try crate.complete_example.UserAccount.new(user_name, try RydshiftMirror.RustString.Clone.clone(email_address, at: RydshiftMirror.Location(file: "fixtures/src/complete_example.rs", line: (319 as Swift.UInt32), column: (69 as Swift.UInt32))), first_name, last_name)
+            block: do {
+                block_1: do {
+                    let value: Swift.Optional<RydshiftMirror.RustString> = registration_data.phone_number
+                    if !(value != nil) {
+                        break block_1
+                    }
+                    let phone_number: RydshiftMirror.RustString = value!
+                    do {
+                        let value_1: Swift.Optional<RydshiftMirror.RustString> = Swift.Optional<RydshiftMirror.RustString>.`some`(phone_number)
+                        new_account.phone_number = value_1
+                    }
+                    break block
+                }
+            }
+            block_2: do {
+                block_3: do {
+                    let value_2: Swift.Optional<RydshiftMirror.RustString> = registration_data.date_of_birth
+                    if !(value_2 != nil) {
+                        break block_3
+                    }
+                    let date_of_birth: RydshiftMirror.RustString = value_2!
+                    do {
+                        let value_3: Swift.Optional<RydshiftMirror.RustString> = Swift.Optional<RydshiftMirror.RustString>.`some`(date_of_birth)
+                        new_account.date_of_birth = value_3
+                    }
+                    break block_2
+                }
+            }
+            var value_4: RydshiftMirror.RustString
+            var value_5: RydshiftMirror.Arguments
+            let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(new_account.first_name)
+            let value_6: RydshiftMirror.RustString = args._0
+            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.RustString.Display.fmt(value_6, formatter)
+            })]
+            value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Welcome to our platform, "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("!")], args_1)
+            value_4 = try RydshiftMirror.RustString.format(value_5)
+            let welcome_subject: RydshiftMirror.RustString = value_4
+            var value_7: RydshiftMirror.RustString
+            var value_8: RydshiftMirror.Arguments
+            let temporary: RydshiftMirror.RustString = try crate.complete_example.UserAccount.get_full_display_name(new_account)
+            let args_2: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
+            let value_9: RydshiftMirror.RustString = args_2._0
+            let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.RustString.Display.fmt(value_9, formatter_1)
+            })]
+            value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Hello "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(", thank you for joining us! Your account has been created successfully.")], args_3)
+            value_7 = try RydshiftMirror.RustString.format(value_8)
+            let welcome_message: RydshiftMirror.RustString = value_7
+            let email_sent: Swift.Bool = try crate.complete_example.send_notification_email(email_address, welcome_subject, welcome_message)
+            if email_sent {
+                return RydshiftMirror.RustResult<crate.complete_example.UserAccount, RydshiftMirror.RustString>.ok(new_account)
+            } else {
+                return RydshiftMirror.RustResult<crate.complete_example.UserAccount, RydshiftMirror.RustString>.err(RydshiftMirror.RustString(RydshiftMirror.Str("Failed to send welcome email")))
+            }
+        }
+
+        public struct UserRegistrationData {
+            public var preferred_username: RydshiftMirror.RustString
+
+            public var email_address: RydshiftMirror.RustString
+
+            public var first_name: RydshiftMirror.RustString
+
+            public var last_name: RydshiftMirror.RustString
+
+            public var phone_number: Swift.Optional<RydshiftMirror.RustString>
+
+            public var date_of_birth: Swift.Optional<RydshiftMirror.RustString>
+
+            public var marketing_opt_in: Swift.Bool
+
+            public init(preferred_username: RydshiftMirror.RustString, email_address: RydshiftMirror.RustString, first_name: RydshiftMirror.RustString, last_name: RydshiftMirror.RustString, phone_number: Swift.Optional<RydshiftMirror.RustString>, date_of_birth: Swift.Optional<RydshiftMirror.RustString>, marketing_opt_in: Swift.Bool) {
+                self.preferred_username = preferred_username
+                self.email_address = email_address
+                self.first_name = first_name
+                self.last_name = last_name
+                self.phone_number = phone_number
+                self.date_of_birth = date_of_birth
+                self.marketing_opt_in = marketing_opt_in
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.complete_example.calculate_user_score((100 as Swift.Int32), (0.5 as Swift.Double), (2.0 as Swift.Double)))
+                let value_1: Swift.Int32 = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_1, formatter)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("calculate_user_score(100, 0.5, 2.0) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.complete_example.calculate_user_score((0 as Swift.Int32), (1.0 as Swift.Double), (1.0 as Swift.Double)))
+                let value_3: Swift.Int32 = args_2._0
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_3, formatter_1)
+                })]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("calculate_user_score(0, 1.0, 1.0) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            do {
+                var value_4: RydshiftMirror.Arguments
+                let args_4: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try crate.complete_example.validate_email_address(RydshiftMirror.RustString(RydshiftMirror.Str("a@example.com")), true))
+                let value_5: Swift.Bool = args_4._0
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Debug.fmt(value_5, formatter_2)
+                })]
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("validate_email_address(valid, true) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_4)
+            }
+            do {
+                var value_6: RydshiftMirror.Arguments
+                let args_6: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try crate.complete_example.validate_email_address(RydshiftMirror.RustString(RydshiftMirror.Str("a@b")), false))
+                let value_7: Swift.Bool = args_6._0
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Debug.fmt(value_7, formatter_3)
+                })]
+                value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("validate_email_address(short, false) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_6)
+            }
+            do {
+                var value_8: RydshiftMirror.Arguments
+                let args_8: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try crate.complete_example.validate_email_address(RydshiftMirror.RustString(RydshiftMirror.Str("invalid")), true))
+                let value_9: Swift.Bool = args_8._0
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Debug.fmt(value_9, formatter_4)
+                })]
+                value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("validate_email_address(invalid, true) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_8)
+            }
+            do {
+                var value_10: RydshiftMirror.Arguments
+                let args_10: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.complete_example.generate_user_id())
+                let value_11: Swift.UInt32 = args_10._0
+                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Debug.fmt(value_11, formatter_5)
+                })]
+                value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("generate_user_id() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                try RydshiftMirror.Io.print(value_10)
+            }
+            do {
+                var value_12: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.RustString = try crate.complete_example.generate_transaction_id()
+                let args_12: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
+                let value_13: RydshiftMirror.RustString = args_12._0
+                let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_13, formatter_6)
+                })]
+                value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("generate_transaction_id() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                try RydshiftMirror.Io.print(value_12)
+            }
+            do {
+                var value_14: RydshiftMirror.Arguments
+                let temporary_1: RydshiftMirror.RustString = try crate.complete_example.get_current_timestamp()
+                let args_14: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_1)
+                let value_15: RydshiftMirror.RustString = args_14._0
+                let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_15, formatter_7)
+                })]
+                value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("get_current_timestamp() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                try RydshiftMirror.Io.print(value_14)
+            }
+            do {
+                var value_16: RydshiftMirror.Arguments
+                let args_16: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(try crate.complete_example.calculate_processing_fee((0.0 as Swift.Double)))
+                let value_17: Swift.Double = args_16._0
+                let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Floating<Swift.Double>.Debug.fmt(value_17, formatter_8)
+                })]
+                value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("calculate_processing_fee(0.0) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                try RydshiftMirror.Io.print(value_16)
+            }
+            do {
+                var value_18: RydshiftMirror.Arguments
+                let args_18: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(try crate.complete_example.calculate_processing_fee((100.0 as Swift.Double)))
+                let value_19: Swift.Double = args_18._0
+                let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Floating<Swift.Double>.Debug.fmt(value_19, formatter_9)
+                })]
+                value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("calculate_processing_fee(100.0) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
+                try RydshiftMirror.Io.print(value_18)
+            }
+            do {
+                var value_20: RydshiftMirror.Arguments
+                let args_20: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try crate.complete_example.send_notification_email(RydshiftMirror.RustString(RydshiftMirror.Str("invalid")), RydshiftMirror.RustString(RydshiftMirror.Str("subject")), RydshiftMirror.RustString(RydshiftMirror.Str("body"))))
+                let value_21: Swift.Bool = args_20._0
+                let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Debug.fmt(value_21, formatter_10)
+                })]
+                value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("send_notification_email(invalid) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
+                try RydshiftMirror.Io.print(value_20)
+            }
+            let registration_info: crate.complete_example.UserRegistrationData = crate.complete_example.UserRegistrationData(preferred_username: RydshiftMirror.RustString(RydshiftMirror.Str("john_doe_2024")), email_address: RydshiftMirror.RustString(RydshiftMirror.Str("john.doe@example.com")), first_name: RydshiftMirror.RustString(RydshiftMirror.Str("John")), last_name: RydshiftMirror.RustString(RydshiftMirror.Str("Doe")), phone_number: Swift.Optional<RydshiftMirror.RustString>.`some`(RydshiftMirror.RustString(RydshiftMirror.Str("+1-555-123-4567"))), date_of_birth: Swift.Optional<RydshiftMirror.RustString>.`some`(RydshiftMirror.RustString(RydshiftMirror.Str("1990-01-01"))), marketing_opt_in: false)
+            do {
+                let value_22: RydshiftMirror.RustResult<crate.complete_example.UserAccount, RydshiftMirror.RustString> = try crate.complete_example.process_user_registration_workflow(registration_info)
+                block: do {
+                    block_1: do {
+                        if !value_22.isOk {
+                            break block_1
+                        }
+                        var user_account: crate.complete_example.UserAccount = value_22.okValue
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("Account created successfully!\n")))
+                        do {
+                            var value_23: RydshiftMirror.Arguments
+                            let temporary_2: RydshiftMirror.RustString = try crate.complete_example.UserAccount.get_full_display_name(user_account)
+                            let args_22: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_2)
+                            let value_24: RydshiftMirror.RustString = args_22._0
+                            let args_23: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.RustString.Display.fmt(value_24, formatter_11)
+                            })]
+                            value_23 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("User: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_23)
+                            try RydshiftMirror.Io.print(value_23)
+                        }
+                        let purchase_amount: Swift.Double = (199.99 as Swift.Double)
+                        let loyalty_points: Swift.Int32 = try crate.complete_example.UserAccount.calculate_loyalty_reward_points(user_account, purchase_amount)
+                        do {
+                            var value_25: RydshiftMirror.Arguments
+                            let args_24: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(loyalty_points)
+                            let value_26: Swift.Int32 = args_24._0
+                            let args_25: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_26, formatter_12)
+                            })]
+                            value_25 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Earned "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" loyalty points\n")], args_25)
+                            try RydshiftMirror.Io.print(value_25)
+                        }
+                        let new_balance: Swift.Double = try crate.complete_example.UserAccount.add_account_balance(&user_account, purchase_amount)
+                        do {
+                            var value_27: RydshiftMirror.Arguments
+                            let args_26: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(new_balance)
+                            let value_28: Swift.Double = args_26._0
+                            let args_27: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_28, formatter_13)
+                            })]
+                            value_27 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("New account balance: $"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: .literal((2 as Swift.Int)))), RydshiftMirror.Piece.literal("\n")], args_27)
+                            try RydshiftMirror.Io.print(value_27)
+                        }
+                        let payment_result: crate.complete_example.PaymentResult = try crate.complete_example.process_payment_request(purchase_amount, RydshiftMirror.RustString(RydshiftMirror.Str("USD")), user_account.user_id)
+                        if payment_result.is_successful {
+                            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("Payment processed successfully!\n")))
+                            do {
+                                var value_29: RydshiftMirror.Arguments
+                                let args_28: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(payment_result.transaction_id)
+                                let value_30: RydshiftMirror.RustString = args_28._0
+                                let args_29: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.RustString.Display.fmt(value_30, formatter_14)
+                                })]
+                                value_29 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Transaction ID: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_29)
+                                try RydshiftMirror.Io.print(value_29)
+                            }
+                            do {
+                                var value_31: RydshiftMirror.Arguments
+                                let args_30: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(payment_result.total_amount)
+                                let value_32: Swift.Double = args_30._0
+                                let args_31: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_32, formatter_15)
+                                })]
+                                value_31 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Total amount: $"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: .literal((2 as Swift.Int)))), RydshiftMirror.Piece.literal("\n")], args_31)
+                                try RydshiftMirror.Io.print(value_31)
+                            }
+                        }
+                        var new_preferences: crate.complete_example.NotificationPreferences = try crate.complete_example.NotificationPreferences.new()
+                        try crate.complete_example.NotificationPreferences.disable_marketing_communications(&new_preferences)
+                        try crate.complete_example.UserAccount.update_notification_settings(&user_account, new_preferences)
+                        try crate.complete_example.UserAccount.update_personal_information(&user_account, Swift.Optional<RydshiftMirror.RustString>.`some`(RydshiftMirror.RustString(RydshiftMirror.Str("Augusta"))), Swift.Optional<RydshiftMirror.RustString>.none, Swift.Optional<RydshiftMirror.RustString>.`some`(RydshiftMirror.RustString(RydshiftMirror.Str("555-0100"))))
+                        do {
+                            var value_33: RydshiftMirror.Arguments
+                            let temporary_3: RydshiftMirror.RustString = try crate.complete_example.UserAccount.get_full_display_name(user_account)
+                            let args_32: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_3)
+                            let value_34: RydshiftMirror.RustString = args_32._0
+                            let args_33: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.RustString.Debug.fmt(value_34, formatter_16)
+                            })]
+                            value_33 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("user_account.get_full_display_name() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_33)
+                            try RydshiftMirror.Io.print(value_33)
+                        }
+                        do {
+                            var value_35: RydshiftMirror.Arguments
+                            let args_34: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try crate.complete_example.UserAccount.process_account_upgrade(&user_account, crate.complete_example.AccountType.PremiumUser))
+                            let value_36: Swift.Bool = args_34._0
+                            let args_35: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Boolean.Debug.fmt(value_36, formatter_17)
+                            })]
+                            value_35 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("user_account.process_account_upgrade(premium) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_35)
+                            try RydshiftMirror.Io.print(value_35)
+                        }
+                        do {
+                            var value_37: RydshiftMirror.Arguments
+                            let args_36: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try crate.complete_example.UserAccount.process_account_upgrade(&user_account, crate.complete_example.AccountType.AdminUser))
+                            let value_38: Swift.Bool = args_36._0
+                            let args_37: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Boolean.Debug.fmt(value_38, formatter_18)
+                            })]
+                            value_37 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("user_account.process_account_upgrade(admin) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_37)
+                            try RydshiftMirror.Io.print(value_37)
+                        }
+                        var all_preferences: crate.complete_example.NotificationPreferences = try crate.complete_example.NotificationPreferences.new()
+                        try crate.complete_example.NotificationPreferences.enable_all_notifications(&all_preferences)
+                        try crate.complete_example.NotificationPreferences.disable_marketing_communications(&all_preferences)
+                        do {
+                            var value_39: RydshiftMirror.Arguments
+                            let args_38: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(all_preferences.marketing_emails)
+                            let value_40: Swift.Bool = args_38._0
+                            let args_39: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Boolean.Debug.fmt(value_40, formatter_19)
+                            })]
+                            value_39 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("all_preferences.marketing_emails = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_39)
+                            try RydshiftMirror.Io.print(value_39)
+                        }
+                        try crate.complete_example.UserAccount.record_login_activity(&user_account, RydshiftMirror.RustString(RydshiftMirror.Str("2024-01-01T12:00:00Z")))
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("User setup completed successfully!\n")))
+                        block_2: for account_type: crate.complete_example.AccountType in [crate.complete_example.AccountType.BasicUser, crate.complete_example.AccountType.PremiumUser, crate.complete_example.AccountType.BusinessUser, crate.complete_example.AccountType.AdminUser] {
+                            do {
+                                let value_41: crate.complete_example.AccountType = account_type
+                                user_account.account_type = value_41
+                            }
+                            do {
+                                var value_42: RydshiftMirror.Arguments
+                                let args_40: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.complete_example.UserAccount.calculate_loyalty_reward_points(user_account, (100.0 as Swift.Double)))
+                                let value_43: Swift.Int32 = args_40._0
+                                let args_41: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_20: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_43, formatter_20)
+                                })]
+                                value_42 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("calculate_loyalty_reward_points(100.0) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_41)
+                                try RydshiftMirror.Io.print(value_42)
+                            }
+                        }
+                        break block
+                    }
+                    block_3: do {
+                        if !(!value_22.isOk) {
+                            break block_3
+                        }
+                        let error_message: RydshiftMirror.RustString = value_22.errValue
+                        do {
+                            var value_44: RydshiftMirror.Arguments
+                            let args_42: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(error_message)
+                            let value_45: RydshiftMirror.RustString = args_42._0
+                            let args_43: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_21: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.RustString.Display.fmt(value_45, formatter_21)
+                            })]
+                            value_44 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Registration failed: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_43)
+                            try RydshiftMirror.Io.print(value_44)
+                        }
+                        break block
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+            let invalid_registration: crate.complete_example.UserRegistrationData = crate.complete_example.UserRegistrationData(preferred_username: RydshiftMirror.RustString(RydshiftMirror.Str("ab")), email_address: RydshiftMirror.RustString(RydshiftMirror.Str("invalid")), first_name: RydshiftMirror.RustString(RydshiftMirror.Str("A")), last_name: RydshiftMirror.RustString(RydshiftMirror.Str("B")), phone_number: Swift.Optional<RydshiftMirror.RustString>.none, date_of_birth: Swift.Optional<RydshiftMirror.RustString>.none, marketing_opt_in: true)
+            do {
+                var value_46: RydshiftMirror.Arguments
+                let temporary_4: RydshiftMirror.RustResult<crate.complete_example.UserAccount, RydshiftMirror.RustString> = try crate.complete_example.process_user_registration_workflow(invalid_registration)
+                let args_44: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_4.isErr)
+                let value_47: Swift.Bool = args_44._0
+                let args_45: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_22: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Debug.fmt(value_47, formatter_22)
+                })]
+                value_46 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("process_user_registration_workflow(invalid).is_err() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_45)
+                try RydshiftMirror.Io.print(value_46)
+            }
+            let payment_methods: Swift.Array<crate.complete_example.PaymentMethod> = [crate.complete_example.PaymentMethod.CreditCard(card_number: RydshiftMirror.RustString(RydshiftMirror.Str("1111")), expiry_date: RydshiftMirror.RustString(RydshiftMirror.Str("12/30")), cardholder_name: RydshiftMirror.RustString(RydshiftMirror.Str("Ada"))), crate.complete_example.PaymentMethod.BankTransfer(account_number: RydshiftMirror.RustString(RydshiftMirror.Str("2222")), routing_number: RydshiftMirror.RustString(RydshiftMirror.Str("3333")), bank_name: RydshiftMirror.RustString(RydshiftMirror.Str("Bank"))), crate.complete_example.PaymentMethod.DigitalWallet(wallet_type: RydshiftMirror.RustString(RydshiftMirror.Str("Example")), wallet_id: RydshiftMirror.RustString(RydshiftMirror.Str("wallet")))]
+            block_4: for method: crate.complete_example.PaymentMethod in payment_methods {
+                var value_48: RydshiftMirror.RustString
+                let value_49: crate.complete_example.PaymentMethod = method
+                block_5: do {
+                    block_6: do {
+                        if !(value_49._variant == (0 as Swift.Int)) {
+                            break block_6
+                        }
+                        let card_number: RydshiftMirror.RustString = value_49._CreditCard_card_number
+                        let expiry_date: RydshiftMirror.RustString = value_49._CreditCard_expiry_date
+                        let cardholder_name: RydshiftMirror.RustString = value_49._CreditCard_cardholder_name
+                        var value_50: RydshiftMirror.RustString
+                        var value_51: RydshiftMirror.Arguments
+                        let args_46: (RydshiftMirror.RustString, RydshiftMirror.RustString, RydshiftMirror.RustString) = (card_number, expiry_date, cardholder_name)
+                        let value_52: RydshiftMirror.RustString = args_46.0
+                        let value_54 = RydshiftMirror.Argument({ (formatter_23: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_52, formatter_23)
+                        })
+                        let value_53: RydshiftMirror.RustString = args_46.1
+                        let value_56 = RydshiftMirror.Argument({ (formatter_24: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_53, formatter_24)
+                        })
+                        let value_55: RydshiftMirror.RustString = args_46.2
+                        let args_47: Swift.Array<RydshiftMirror.Argument> = [value_54, value_56, RydshiftMirror.Argument({ (formatter_25: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_55, formatter_25)
+                        })]
+                        value_51 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("card:"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(":"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(":"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_47)
+                        value_50 = try RydshiftMirror.RustString.format(value_51)
+                        value_48 = value_50
+                        break block_5
+                    }
+                    block_7: do {
+                        if !(value_49._variant == (1 as Swift.Int)) {
+                            break block_7
+                        }
+                        let account_number: RydshiftMirror.RustString = value_49._BankTransfer_account_number
+                        let routing_number: RydshiftMirror.RustString = value_49._BankTransfer_routing_number
+                        let bank_name: RydshiftMirror.RustString = value_49._BankTransfer_bank_name
+                        var value_57: RydshiftMirror.RustString
+                        var value_58: RydshiftMirror.Arguments
+                        let args_48: (RydshiftMirror.RustString, RydshiftMirror.RustString, RydshiftMirror.RustString) = (account_number, routing_number, bank_name)
+                        let value_59: RydshiftMirror.RustString = args_48.0
+                        let value_61 = RydshiftMirror.Argument({ (formatter_26: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_59, formatter_26)
+                        })
+                        let value_60: RydshiftMirror.RustString = args_48.1
+                        let value_63 = RydshiftMirror.Argument({ (formatter_27: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_60, formatter_27)
+                        })
+                        let value_62: RydshiftMirror.RustString = args_48.2
+                        let args_49: Swift.Array<RydshiftMirror.Argument> = [value_61, value_63, RydshiftMirror.Argument({ (formatter_28: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_62, formatter_28)
+                        })]
+                        value_58 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("bank:"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(":"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(":"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_49)
+                        value_57 = try RydshiftMirror.RustString.format(value_58)
+                        value_48 = value_57
+                        break block_5
+                    }
+                    block_8: do {
+                        if !(value_49._variant == (2 as Swift.Int)) {
+                            break block_8
+                        }
+                        let wallet_type: RydshiftMirror.RustString = value_49._DigitalWallet_wallet_type
+                        let wallet_id: RydshiftMirror.RustString = value_49._DigitalWallet_wallet_id
+                        var value_64: RydshiftMirror.RustString
+                        var value_65: RydshiftMirror.Arguments
+                        let args_50: (RydshiftMirror.RustString, RydshiftMirror.RustString) = (wallet_type, wallet_id)
+                        let value_66: RydshiftMirror.RustString = args_50.0
+                        let value_68 = RydshiftMirror.Argument({ (formatter_29: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_66, formatter_29)
+                        })
+                        let value_67: RydshiftMirror.RustString = args_50.1
+                        let args_51: Swift.Array<RydshiftMirror.Argument> = [value_68, RydshiftMirror.Argument({ (formatter_30: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_67, formatter_30)
+                        })]
+                        value_65 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("wallet:"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(":"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_51)
+                        value_64 = try RydshiftMirror.RustString.format(value_65)
+                        value_48 = value_64
+                        break block_5
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                let description: RydshiftMirror.RustString = value_48
+                do {
+                    var value_69: RydshiftMirror.Arguments
+                    let args_52: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(description)
+                    let value_70: RydshiftMirror.RustString = args_52._0
+                    let args_53: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_31: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Debug.fmt(value_70, formatter_31)
+                    })]
+                    value_69 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("payment_method = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_53)
+                    try RydshiftMirror.Io.print(value_69)
+                }
+            }
+            block_9: for status: crate.complete_example.SubscriptionStatus in [crate.complete_example.SubscriptionStatus.ActiveSubscription, crate.complete_example.SubscriptionStatus.ExpiredSubscription, crate.complete_example.SubscriptionStatus.CancelledSubscription, crate.complete_example.SubscriptionStatus.PendingPayment] {
+                var value_71: RydshiftMirror.Str
+                let value_72: crate.complete_example.SubscriptionStatus = status
+                block_10: do {
+                    block_11: do {
+                        if !(value_72._variant == (0 as Swift.Int)) {
+                            break block_11
+                        }
+                        value_71 = RydshiftMirror.Str("active")
+                        break block_10
+                    }
+                    block_12: do {
+                        if !(value_72._variant == (1 as Swift.Int)) {
+                            break block_12
+                        }
+                        value_71 = RydshiftMirror.Str("expired")
+                        break block_10
+                    }
+                    block_13: do {
+                        if !(value_72._variant == (2 as Swift.Int)) {
+                            break block_13
+                        }
+                        value_71 = RydshiftMirror.Str("cancelled")
+                        break block_10
+                    }
+                    block_14: do {
+                        if !(value_72._variant == (3 as Swift.Int)) {
+                            break block_14
+                        }
+                        value_71 = RydshiftMirror.Str("pending")
+                        break block_10
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                let label: RydshiftMirror.Str = value_71
+                do {
+                    var value_73: RydshiftMirror.Arguments
+                    let args_54: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(label)
+                    let value_74: RydshiftMirror.Str = args_54._0
+                    let args_55: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_32: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Debug.fmt(value_74, formatter_32)
+                    })]
+                    value_73 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("subscription_status = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_55)
+                    try RydshiftMirror.Io.print(value_73)
+                }
+            }
+            let events: Swift.Array<crate.complete_example.NotificationEvent> = [crate.complete_example.NotificationEvent.UserRegistration(user_id: (1 as Swift.UInt32), registration_time: RydshiftMirror.RustString(RydshiftMirror.Str("now"))), crate.complete_example.NotificationEvent.PaymentProcessed(transaction_id: RydshiftMirror.RustString(RydshiftMirror.Str("txn")), payment_amount: (1.0 as Swift.Double)), crate.complete_example.NotificationEvent.AccountUpgrade(user_id: (2 as Swift.UInt32), new_account_type: crate.complete_example.AccountType.BusinessUser, upgrade_time: RydshiftMirror.RustString(RydshiftMirror.Str("later"))), crate.complete_example.NotificationEvent.SecurityAlert(user_id: (3 as Swift.UInt32), alert_type: RydshiftMirror.RustString(RydshiftMirror.Str("login")), alert_message: RydshiftMirror.RustString(RydshiftMirror.Str("new device")))]
+            block_15: for event: crate.complete_example.NotificationEvent in events {
+                var value_75: RydshiftMirror.RustString
+                let value_76: crate.complete_example.NotificationEvent = event
+                block_16: do {
+                    block_17: do {
+                        if !(value_76._variant == (0 as Swift.Int)) {
+                            break block_17
+                        }
+                        let user_id: Swift.UInt32 = value_76._UserRegistration_user_id
+                        let registration_time: RydshiftMirror.RustString = value_76._UserRegistration_registration_time
+                        var value_77: RydshiftMirror.RustString
+                        var value_78: RydshiftMirror.Arguments
+                        let args_56: (Swift.UInt32, RydshiftMirror.RustString) = (user_id, registration_time)
+                        let value_79: Swift.UInt32 = args_56.0
+                        let value_81 = RydshiftMirror.Argument({ (formatter_33: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_79, formatter_33)
+                        })
+                        let value_80: RydshiftMirror.RustString = args_56.1
+                        let args_57: Swift.Array<RydshiftMirror.Argument> = [value_81, RydshiftMirror.Argument({ (formatter_34: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_80, formatter_34)
+                        })]
+                        value_78 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("registered:"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(":"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_57)
+                        value_77 = try RydshiftMirror.RustString.format(value_78)
+                        value_75 = value_77
+                        break block_16
+                    }
+                    block_18: do {
+                        if !(value_76._variant == (1 as Swift.Int)) {
+                            break block_18
+                        }
+                        let transaction_id: RydshiftMirror.RustString = value_76._PaymentProcessed_transaction_id
+                        let payment_amount: Swift.Double = value_76._PaymentProcessed_payment_amount
+                        var value_82: RydshiftMirror.RustString
+                        var value_83: RydshiftMirror.Arguments
+                        let args_58: (RydshiftMirror.RustString, Swift.Double) = (transaction_id, payment_amount)
+                        let value_84: RydshiftMirror.RustString = args_58.0
+                        let value_86 = RydshiftMirror.Argument({ (formatter_35: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_84, formatter_35)
+                        })
+                        let value_85: Swift.Double = args_58.1
+                        let args_59: Swift.Array<RydshiftMirror.Argument> = [value_86, RydshiftMirror.Argument({ (formatter_36: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_85, formatter_36)
+                        })]
+                        value_83 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("payment:"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(":"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_59)
+                        value_82 = try RydshiftMirror.RustString.format(value_83)
+                        value_75 = value_82
+                        break block_16
+                    }
+                    block_19: do {
+                        if !(value_76._variant == (2 as Swift.Int)) {
+                            break block_19
+                        }
+                        let user_id_1: Swift.UInt32 = value_76._AccountUpgrade_user_id
+                        let new_account_type: crate.complete_example.AccountType = value_76._AccountUpgrade_new_account_type
+                        let upgrade_time: RydshiftMirror.RustString = value_76._AccountUpgrade_upgrade_time
+                        var value_87: RydshiftMirror.Str
+                        let value_88: crate.complete_example.AccountType = new_account_type
+                        block_20: do {
+                            block_21: do {
+                                if !(value_88._variant == (0 as Swift.Int)) {
+                                    break block_21
+                                }
+                                value_87 = RydshiftMirror.Str("basic")
+                                break block_20
+                            }
+                            block_22: do {
+                                if !(value_88._variant == (1 as Swift.Int)) {
+                                    break block_22
+                                }
+                                value_87 = RydshiftMirror.Str("premium")
+                                break block_20
+                            }
+                            block_23: do {
+                                if !(value_88._variant == (2 as Swift.Int)) {
+                                    break block_23
+                                }
+                                value_87 = RydshiftMirror.Str("business")
+                                break block_20
+                            }
+                            block_24: do {
+                                if !(value_88._variant == (3 as Swift.Int)) {
+                                    break block_24
+                                }
+                                value_87 = RydshiftMirror.Str("admin")
+                                break block_20
+                            }
+                            RydshiftMirror.Panics.unmatched()
+                        }
+                        let kind: RydshiftMirror.Str = value_87
+                        var value_89: RydshiftMirror.RustString
+                        var value_90: RydshiftMirror.Arguments
+                        let args_60: (Swift.UInt32, RydshiftMirror.Str, RydshiftMirror.RustString) = (user_id_1, kind, upgrade_time)
+                        let value_91: Swift.UInt32 = args_60.0
+                        let value_93 = RydshiftMirror.Argument({ (formatter_37: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_91, formatter_37)
+                        })
+                        let value_92: RydshiftMirror.Str = args_60.1
+                        let value_95 = RydshiftMirror.Argument({ (formatter_38: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Str.Display.fmt(value_92, formatter_38)
+                        })
+                        let value_94: RydshiftMirror.RustString = args_60.2
+                        let args_61: Swift.Array<RydshiftMirror.Argument> = [value_93, value_95, RydshiftMirror.Argument({ (formatter_39: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_94, formatter_39)
+                        })]
+                        value_90 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("upgrade:"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(":"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(":"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_61)
+                        value_89 = try RydshiftMirror.RustString.format(value_90)
+                        value_75 = value_89
+                        break block_16
+                    }
+                    block_25: do {
+                        if !(value_76._variant == (3 as Swift.Int)) {
+                            break block_25
+                        }
+                        let user_id_2: Swift.UInt32 = value_76._SecurityAlert_user_id
+                        let alert_type: RydshiftMirror.RustString = value_76._SecurityAlert_alert_type
+                        let alert_message: RydshiftMirror.RustString = value_76._SecurityAlert_alert_message
+                        var value_96: RydshiftMirror.RustString
+                        var value_97: RydshiftMirror.Arguments
+                        let args_62: (Swift.UInt32, RydshiftMirror.RustString, RydshiftMirror.RustString) = (user_id_2, alert_type, alert_message)
+                        let value_98: Swift.UInt32 = args_62.0
+                        let value_100 = RydshiftMirror.Argument({ (formatter_40: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_98, formatter_40)
+                        })
+                        let value_99: RydshiftMirror.RustString = args_62.1
+                        let value_102 = RydshiftMirror.Argument({ (formatter_41: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_99, formatter_41)
+                        })
+                        let value_101: RydshiftMirror.RustString = args_62.2
+                        let args_63: Swift.Array<RydshiftMirror.Argument> = [value_100, value_102, RydshiftMirror.Argument({ (formatter_42: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_101, formatter_42)
+                        })]
+                        value_97 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("security:"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(":"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(":"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_63)
+                        value_96 = try RydshiftMirror.RustString.format(value_97)
+                        value_75 = value_96
+                        break block_16
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                let label_1: RydshiftMirror.RustString = value_75
+                do {
+                    var value_103: RydshiftMirror.Arguments
+                    let args_64: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(label_1)
+                    let value_104: RydshiftMirror.RustString = args_64._0
+                    let args_65: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_43: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Debug.fmt(value_104, formatter_43)
+                    })]
+                    value_103 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("notification_event = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_65)
+                    try RydshiftMirror.Io.print(value_103)
+                }
+            }
+            return
+        }
+    }
+}
+
+extension crate.complete_example.UserAccount {
+    public static func new(_ user_name: RydshiftMirror.RustString, _ email_address: RydshiftMirror.RustString, _ first_name: RydshiftMirror.RustString, _ last_name: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> crate.complete_example.UserAccount {
+        return crate.complete_example.UserAccount(user_id: try crate.complete_example.generate_user_id(), user_name: user_name, email_address: email_address, first_name: first_name, last_name: last_name, date_of_birth: Swift.Optional<RydshiftMirror.RustString>.none, phone_number: Swift.Optional<RydshiftMirror.RustString>.none, profile_picture_url: Swift.Optional<RydshiftMirror.RustString>.none, account_type: crate.complete_example.AccountType.BasicUser, subscription_status: crate.complete_example.SubscriptionStatus.ActiveSubscription, created_at: try crate.complete_example.get_current_timestamp(), last_login_time: Swift.Optional<RydshiftMirror.RustString>.none, account_balance: (0.0 as Swift.Double), loyalty_points: (0 as Swift.Int32), is_email_verified: false, is_phone_verified: false, notification_preferences: try crate.complete_example.NotificationPreferences.new())
+    }
+
+    public static func update_personal_information(_ this: inout crate.complete_example.UserAccount, _ new_first_name: Swift.Optional<RydshiftMirror.RustString>, _ new_last_name: Swift.Optional<RydshiftMirror.RustString>, _ new_phone_number: Swift.Optional<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> () {
+        block: do {
+            block_1: do {
+                let value: Swift.Optional<RydshiftMirror.RustString> = new_first_name
+                if !(value != nil) {
+                    break block_1
+                }
+                let first_name: RydshiftMirror.RustString = value!
+                do {
+                    let value_1: RydshiftMirror.RustString = first_name
+                    this.first_name = value_1
+                }
+                break block
+            }
+        }
+        block_2: do {
+            block_3: do {
+                let value_2: Swift.Optional<RydshiftMirror.RustString> = new_last_name
+                if !(value_2 != nil) {
+                    break block_3
+                }
+                let last_name: RydshiftMirror.RustString = value_2!
+                do {
+                    let value_3: RydshiftMirror.RustString = last_name
+                    this.last_name = value_3
+                }
+                break block_2
+            }
+        }
+        block_4: do {
+            block_5: do {
+                let value_4: Swift.Optional<RydshiftMirror.RustString> = new_phone_number
+                if !(value_4 != nil) {
+                    break block_5
+                }
+                let phone_number: RydshiftMirror.RustString = value_4!
+                do {
+                    let value_5: Swift.Optional<RydshiftMirror.RustString> = Swift.Optional<RydshiftMirror.RustString>.`some`(phone_number)
+                    this.phone_number = value_5
+                }
+                return
+            }
+            return
+        }
+    }
+
+    public static func get_full_display_name(_ this: crate.complete_example.UserAccount) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+        var value: RydshiftMirror.RustString
+        var value_1: RydshiftMirror.Arguments
+        let args: (RydshiftMirror.RustString, RydshiftMirror.RustString, RydshiftMirror.RustString) = (this.first_name, this.last_name, this.user_name)
+        let value_2: RydshiftMirror.RustString = args.0
+        let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.RustString.Display.fmt(value_2, formatter)
+        })
+        let value_3: RydshiftMirror.RustString = args.1
+        let value_6 = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.RustString.Display.fmt(value_3, formatter_1)
+        })
+        let value_5: RydshiftMirror.RustString = args.2
+        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, value_6, RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.RustString.Display.fmt(value_5, formatter_2)
+        })]
+        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" (@"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(")")], args_1)
+        value = try RydshiftMirror.RustString.format(value_1)
+        return value
+    }
+
+    public static func calculate_loyalty_reward_points(_ this: crate.complete_example.UserAccount, _ purchase_amount: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+        let base_points: Swift.Int32 = RydshiftMirror.Floating<Swift.Double>.saturated(purchase_amount / (10.0 as Swift.Double), Swift.Int32.self)
+        var value: Swift.Double
+        let value_1: crate.complete_example.AccountType = this.account_type
+        block: do {
+            block_1: do {
+                if !(value_1._variant == (0 as Swift.Int)) {
+                    break block_1
+                }
+                value = (1.0 as Swift.Double)
+                break block
+            }
+            block_2: do {
+                if !(value_1._variant == (1 as Swift.Int)) {
+                    break block_2
+                }
+                value = (1.5 as Swift.Double)
+                break block
+            }
+            block_3: do {
+                if !(value_1._variant == (2 as Swift.Int)) {
+                    break block_3
+                }
+                value = (2.0 as Swift.Double)
+                break block
+            }
+            block_4: do {
+                if !(value_1._variant == (3 as Swift.Int)) {
+                    break block_4
+                }
+                value = (3.0 as Swift.Double)
+                break block
+            }
+            RydshiftMirror.Panics.unmatched()
+        }
+        let multiplier: Swift.Double = value
+        return RydshiftMirror.Floating<Swift.Double>.saturated(Swift.Double(base_points) * multiplier, Swift.Int32.self)
+    }
+
+    public static func process_account_upgrade(_ this: inout crate.complete_example.UserAccount, _ new_account_type: crate.complete_example.AccountType) throws(RydshiftMirror.Panic) -> Swift.Bool {
+        var value: Swift.Bool
+        let value_1: (crate.complete_example.AccountType, crate.complete_example.AccountType) = (this.account_type, new_account_type)
+        block: do {
+            block_1: do {
+                if !((value_1.0._variant == (0 as Swift.Int)) && (value_1.1._variant == (1 as Swift.Int))) {
+                    break block_1
+                }
+                value = true
+                break block
+            }
+            block_2: do {
+                if !((value_1.0._variant == (0 as Swift.Int)) && (value_1.1._variant == (2 as Swift.Int))) {
+                    break block_2
+                }
+                value = true
+                break block
+            }
+            block_3: do {
+                if !((value_1.0._variant == (1 as Swift.Int)) && (value_1.1._variant == (2 as Swift.Int))) {
+                    break block_3
+                }
+                value = true
+                break block
+            }
+            block_4: do {
+                value = false
+                break block
+            }
+        }
+        let can_upgrade: Swift.Bool = value
+        if can_upgrade {
+            do {
+                let value_2: crate.complete_example.AccountType = new_account_type
+                this.account_type = value_2
+            }
+            return true
+        } else {
+            return false
+        }
+    }
+
+    public static func update_notification_settings(_ this: inout crate.complete_example.UserAccount, _ new_preferences: crate.complete_example.NotificationPreferences) throws(RydshiftMirror.Panic) -> () {
+        do {
+            let value: crate.complete_example.NotificationPreferences = new_preferences
+            this.notification_preferences = value
+        }
+        return
+    }
+
+    public static func record_login_activity(_ this: inout crate.complete_example.UserAccount, _ login_timestamp: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
+        do {
+            let value: Swift.Optional<RydshiftMirror.RustString> = Swift.Optional<RydshiftMirror.RustString>.`some`(login_timestamp)
+            this.last_login_time = value
+        }
+        return
+    }
+
+    public static func add_account_balance(_ this: inout crate.complete_example.UserAccount, _ amount_to_add: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double {
+        do {
+            let value = amount_to_add
+            this.account_balance = this.account_balance + value
+        }
+        return this.account_balance
+    }
+}
+
+extension crate.complete_example.NotificationPreferences {
+    public static func new() throws(RydshiftMirror.Panic) -> crate.complete_example.NotificationPreferences {
+        return crate.complete_example.NotificationPreferences(email_notifications: true, push_notifications: true, sms_notifications: false, marketing_emails: false, weekly_digest: true, security_alerts: true)
+    }
+
+    public static func enable_all_notifications(_ this: inout crate.complete_example.NotificationPreferences) throws(RydshiftMirror.Panic) -> () {
+        this.email_notifications = true
+        this.push_notifications = true
+        this.sms_notifications = true
+        this.marketing_emails = true
+        this.weekly_digest = true
+        this.security_alerts = true
+        return
+    }
+
+    public static func disable_marketing_communications(_ this: inout crate.complete_example.NotificationPreferences) throws(RydshiftMirror.Panic) -> () {
+        this.marketing_emails = false
+        this.weekly_digest = false
+        return
+    }
+}

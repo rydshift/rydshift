@@ -1,0 +1,1033 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import RydshiftIsland_fixtures_islands
+
+extension crate {
+    public enum island_enums {
+        public enum Direction {
+            case North
+            case East
+            case South
+            case West
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .North = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .East = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .South = self {
+                        return (2 as Swift.Int)
+                    }
+                    if case .West = self {
+                        return (3 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .North = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .East = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .South = self {
+                        return (2 as Swift.Int)
+                    }
+                    if case .West = self {
+                        return (3 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.island_enums.Direction> {
+                func encode(_ value: crate.island_enums.Direction, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
+                    if case .North = value {
+                        writer.variant((0 as Swift.UInt32))
+                        return
+                    }
+                    if case .East = value {
+                        writer.variant((1 as Swift.UInt32))
+                        return
+                    }
+                    if case .South = value {
+                        writer.variant((2 as Swift.UInt32))
+                        return
+                    }
+                    if case .West = value {
+                        writer.variant((3 as Swift.UInt32))
+                        return
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                func decode(_ reader: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> crate.island_enums.Direction {
+                    let index = try reader.variant()
+                    if index == (0 as Swift.UInt32) {
+                        return crate.island_enums.Direction.North
+                    }
+                    if index == (1 as Swift.UInt32) {
+                        return crate.island_enums.Direction.East
+                    }
+                    if index == (2 as Swift.UInt32) {
+                        return crate.island_enums.Direction.South
+                    }
+                    if index == (3 as Swift.UInt32) {
+                        return crate.island_enums.Direction.West
+                    }
+                    RydshiftMirror.Island.broken("the island's answer names a variant its enum does not have")
+                }
+                return RydshiftMirror.IslandCodec(encode: encode, decode: decode)
+            }
+        }
+
+        public enum impl0: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.island_enums.Direction
+
+            public static func fmt(_ this: crate.island_enums.Direction, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value_2 = f
+                var value: RydshiftMirror.Str
+                let value_1: crate.island_enums.Direction = this
+                block: do {
+                    block_1: do {
+                        if !(value_1._variant == (0 as Swift.Int)) {
+                            break block_1
+                        }
+                        value = RydshiftMirror.Str("North")
+                        break block
+                    }
+                    block_2: do {
+                        if !(value_1._variant == (1 as Swift.Int)) {
+                            break block_2
+                        }
+                        value = RydshiftMirror.Str("East")
+                        break block
+                    }
+                    block_3: do {
+                        if !(value_1._variant == (2 as Swift.Int)) {
+                            break block_3
+                        }
+                        value = RydshiftMirror.Str("South")
+                        break block
+                    }
+                    block_4: do {
+                        if !(value_1._variant == (3 as Swift.Int)) {
+                            break block_4
+                        }
+                        value = RydshiftMirror.Str("West")
+                        break block
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                return try value_2.writeStr(value)
+            }
+        }
+
+        public enum impl2: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.island_enums.Direction
+
+            public static func clone(_ this: crate.island_enums.Direction, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.island_enums.Direction {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.island_enums.Direction) throws(RydshiftMirror.Panic) -> crate.island_enums.Direction {
+                return this
+            }
+        }
+
+        public enum impl3: RydshiftMirror.CopyWitness {
+            public typealias Value = crate.island_enums.Direction
+        }
+
+        public enum impl5: RydshiftMirror.PartialEqWitness {
+            public typealias Value = crate.island_enums.Direction
+
+            public typealias Other = crate.island_enums.Direction
+
+            public static func eq(_ this: crate.island_enums.Direction, _ other: crate.island_enums.Direction, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.eq(this, other)
+            }
+
+            public static func eq(_ this: crate.island_enums.Direction, _ other: crate.island_enums.Direction) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return this._discriminant == other._discriminant
+            }
+        }
+
+        public enum Shape {
+            case Empty
+            case Circle(Swift.Double)
+            case Rectangle(width: Swift.Float, height: Swift.Float)
+            case Label(RydshiftMirror.RustString, crate.island_enums.Direction)
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .Empty = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Circle = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .Rectangle = self {
+                        return (2 as Swift.Int)
+                    }
+                    if case .Label = self {
+                        return (3 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .Empty = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Circle = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .Rectangle = self {
+                        return (2 as Swift.Int)
+                    }
+                    if case .Label = self {
+                        return (3 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _Circle_0: Swift.Double {
+                get {
+                    if case .Circle(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Circle(_) = self {
+                        self = .Circle(newValue)
+                    }
+                }
+            }
+
+            public var _Rectangle_width: Swift.Float {
+                get {
+                    if case .Rectangle(let field, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Rectangle(_, let field1) = self {
+                        self = .Rectangle(width: newValue, height: field1)
+                    }
+                }
+            }
+
+            public var _Rectangle_height: Swift.Float {
+                get {
+                    if case .Rectangle(_, let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Rectangle(let field0, _) = self {
+                        self = .Rectangle(width: field0, height: newValue)
+                    }
+                }
+            }
+
+            public var _Label_0: RydshiftMirror.RustString {
+                get {
+                    if case .Label(let field, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Label(_, let field1) = self {
+                        self = .Label(newValue, field1)
+                    }
+                }
+            }
+
+            public var _Label_1: crate.island_enums.Direction {
+                get {
+                    if case .Label(_, let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Label(let field0, _) = self {
+                        self = .Label(field0, newValue)
+                    }
+                }
+            }
+
+            public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.island_enums.Shape> {
+                func encode(_ value: crate.island_enums.Shape, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
+                    if case .Empty = value {
+                        writer.variant((0 as Swift.UInt32))
+                        return
+                    }
+                    if case .Circle(let field0) = value {
+                        writer.variant((1 as Swift.UInt32))
+                        try RydshiftMirror.IslandCodecs.f64.encode(field0, &writer)
+                        return
+                    }
+                    if case .Rectangle(let field0, let field1) = value {
+                        writer.variant((2 as Swift.UInt32))
+                        try RydshiftMirror.IslandCodecs.f32.encode(field0, &writer)
+                        try RydshiftMirror.IslandCodecs.f32.encode(field1, &writer)
+                        return
+                    }
+                    if case .Label(let field0, let field1) = value {
+                        writer.variant((3 as Swift.UInt32))
+                        try RydshiftMirror.IslandCodecs.string.encode(field0, &writer)
+                        try crate.island_enums.Direction._islandCodec().encode(field1, &writer)
+                        return
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                func decode(_ reader: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> crate.island_enums.Shape {
+                    let index = try reader.variant()
+                    if index == (0 as Swift.UInt32) {
+                        return crate.island_enums.Shape.Empty
+                    }
+                    if index == (1 as Swift.UInt32) {
+                        let field0 = try RydshiftMirror.IslandCodecs.f64.decode(&reader)
+                        return crate.island_enums.Shape.Circle(field0)
+                    }
+                    if index == (2 as Swift.UInt32) {
+                        let field0 = try RydshiftMirror.IslandCodecs.f32.decode(&reader)
+                        let field1 = try RydshiftMirror.IslandCodecs.f32.decode(&reader)
+                        return crate.island_enums.Shape.Rectangle(width: field0, height: field1)
+                    }
+                    if index == (3 as Swift.UInt32) {
+                        let field0 = try RydshiftMirror.IslandCodecs.string.decode(&reader)
+                        let field1 = try crate.island_enums.Direction._islandCodec().decode(&reader)
+                        return crate.island_enums.Shape.Label(field0, field1)
+                    }
+                    RydshiftMirror.Island.broken("the island's answer names a variant its enum does not have")
+                }
+                return RydshiftMirror.IslandCodec(encode: encode, decode: decode)
+            }
+        }
+
+        public enum impl6: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.island_enums.Shape
+
+            public static func fmt(_ this: crate.island_enums.Shape, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: crate.island_enums.Shape = this
+                block: do {
+                    block_1: do {
+                        if !(value._variant == (0 as Swift.Int)) {
+                            break block_1
+                        }
+                        return try f.writeStr(RydshiftMirror.Str("Empty"))
+                    }
+                    block_2: do {
+                        if !(value._variant == (1 as Swift.Int)) {
+                            break block_2
+                        }
+                        let __self_0: Swift.Double = value._Circle_0
+                        let value_1: Swift.Double = __self_0
+                        return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Circle"), [RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Floating<Swift.Double>.Debug.fmt(value_1, formatter)
+                        })])
+                    }
+                    block_3: do {
+                        if !(value._variant == (2 as Swift.Int)) {
+                            break block_3
+                        }
+                        let __self_0_1: Swift.Float = value._Rectangle_width
+                        let __self_1: Swift.Float = value._Rectangle_height
+                        let value_2: Swift.Float = __self_0_1
+                        let value_3: Swift.Float = __self_1
+                        return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Rectangle"), [(RydshiftMirror.Str("width"), RydshiftMirror.DynDebug({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Floating<Swift.Float>.Debug.fmt(value_2, formatter_1)
+                        })), (RydshiftMirror.Str("height"), RydshiftMirror.DynDebug({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Floating<Swift.Float>.Debug.fmt(value_3, formatter_2)
+                        }))])
+                    }
+                    block_4: do {
+                        if !(value._variant == (3 as Swift.Int)) {
+                            break block_4
+                        }
+                        let __self_0_2: RydshiftMirror.RustString = value._Label_0
+                        let __self_1_1: crate.island_enums.Direction = value._Label_1
+                        let value_4: RydshiftMirror.RustString = __self_0_2
+                        let value_5: crate.island_enums.Direction = __self_1_1
+                        return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Label"), [RydshiftMirror.DynDebug({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Debug.fmt(value_4, formatter_3)
+                        }), RydshiftMirror.DynDebug({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try crate.island_enums.impl0.fmt(value_5, formatter_4)
+                        })])
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+        }
+
+        public enum impl7: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.island_enums.Shape
+
+            public static func clone(_ this: crate.island_enums.Shape, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.island_enums.Shape {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.island_enums.Shape) throws(RydshiftMirror.Panic) -> crate.island_enums.Shape {
+                let value: crate.island_enums.Shape = this
+                block: do {
+                    block_1: do {
+                        if !(value._variant == (0 as Swift.Int)) {
+                            break block_1
+                        }
+                        return crate.island_enums.Shape.Empty
+                    }
+                    block_2: do {
+                        if !(value._variant == (1 as Swift.Int)) {
+                            break block_2
+                        }
+                        let __self_0: Swift.Double = value._Circle_0
+                        return crate.island_enums.Shape.Circle(try RydshiftMirror.Floating<Swift.Double>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "fixtures/islands/src/island_enums.rs", line: (19 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                    }
+                    block_3: do {
+                        if !(value._variant == (2 as Swift.Int)) {
+                            break block_3
+                        }
+                        let __self_0_1: Swift.Float = value._Rectangle_width
+                        let __self_1: Swift.Float = value._Rectangle_height
+                        return crate.island_enums.Shape.Rectangle(width: try RydshiftMirror.Floating<Swift.Float>.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "fixtures/islands/src/island_enums.rs", line: (19 as Swift.UInt32), column: (17 as Swift.UInt32))), height: try RydshiftMirror.Floating<Swift.Float>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "fixtures/islands/src/island_enums.rs", line: (19 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                    }
+                    block_4: do {
+                        if !(value._variant == (3 as Swift.Int)) {
+                            break block_4
+                        }
+                        let __self_0_2: RydshiftMirror.RustString = value._Label_0
+                        let __self_1_1: crate.island_enums.Direction = value._Label_1
+                        return crate.island_enums.Shape.Label(try RydshiftMirror.RustString.Clone.clone(__self_0_2, at: RydshiftMirror.Location(file: "fixtures/islands/src/island_enums.rs", line: (19 as Swift.UInt32), column: (17 as Swift.UInt32))), try crate.island_enums.impl2.clone(__self_1_1, at: RydshiftMirror.Location(file: "fixtures/islands/src/island_enums.rs", line: (19 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+        }
+
+        public enum impl9: RydshiftMirror.PartialEqWitness {
+            public typealias Value = crate.island_enums.Shape
+
+            public typealias Other = crate.island_enums.Shape
+
+            public static func eq(_ this: crate.island_enums.Shape, _ other: crate.island_enums.Shape, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.eq(this, other)
+            }
+
+            public static func eq(_ this: crate.island_enums.Shape, _ other: crate.island_enums.Shape) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                var decided_1: Swift.Bool = this._discriminant == other._discriminant
+                if decided_1 {
+                    var value: Swift.Bool
+                    let value_1: (crate.island_enums.Shape, crate.island_enums.Shape) = (this, other)
+                    block: do {
+                        block_1: do {
+                            if !((value_1.0._variant == (1 as Swift.Int)) && (value_1.1._variant == (1 as Swift.Int))) {
+                                break block_1
+                            }
+                            let __self_0: Swift.Double = value_1.0._Circle_0
+                            let __arg1_0: Swift.Double = value_1.1._Circle_0
+                            value = RydshiftMirror.Floating<Swift.Double>.eq(__self_0, __arg1_0)
+                            break block
+                        }
+                        block_2: do {
+                            if !((value_1.0._variant == (2 as Swift.Int)) && (value_1.1._variant == (2 as Swift.Int))) {
+                                break block_2
+                            }
+                            let __self_0_1: Swift.Float = value_1.0._Rectangle_width
+                            let __self_1: Swift.Float = value_1.0._Rectangle_height
+                            let __arg1_0_1: Swift.Float = value_1.1._Rectangle_width
+                            let __arg1_1: Swift.Float = value_1.1._Rectangle_height
+                            value = RydshiftMirror.Floating<Swift.Float>.eq(__self_0_1, __arg1_0_1) && RydshiftMirror.Floating<Swift.Float>.eq(__self_1, __arg1_1)
+                            break block
+                        }
+                        block_3: do {
+                            if !((value_1.0._variant == (3 as Swift.Int)) && (value_1.1._variant == (3 as Swift.Int))) {
+                                break block_3
+                            }
+                            let __self_0_2: RydshiftMirror.RustString = value_1.0._Label_0
+                            let __self_1_1: crate.island_enums.Direction = value_1.0._Label_1
+                            let __arg1_0_2: RydshiftMirror.RustString = value_1.1._Label_0
+                            let __arg1_1_1: crate.island_enums.Direction = value_1.1._Label_1
+                            var decided: Swift.Bool = try RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.RustString.PartialEq>.eq(__self_0_2, __arg1_0_2, at: RydshiftMirror.Location(file: "fixtures/islands/src/island_enums.rs", line: (19 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            if decided {
+                                decided = try RydshiftMirror.Referred<crate.island_enums.Direction, RydshiftMirror.SharedReference>.PartialEq<crate.island_enums.impl5>.eq(__self_1_1, __arg1_1_1, at: RydshiftMirror.Location(file: "fixtures/islands/src/island_enums.rs", line: (19 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            }
+                            value = decided
+                            break block
+                        }
+                        block_4: do {
+                            value = true
+                            break block
+                        }
+                    }
+                    decided_1 = value
+                }
+                return decided_1
+            }
+        }
+
+        public enum Only {
+            case One(value: Swift.UInt8)
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .One = self {
+                        return (0 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .One = self {
+                        return (0 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _One_value: Swift.UInt8 {
+                get {
+                    if case .One(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .One(_) = self {
+                        self = .One(value: newValue)
+                    }
+                }
+            }
+
+            public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.island_enums.Only> {
+                func encode(_ value: crate.island_enums.Only, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
+                    if case .One(let field0) = value {
+                        writer.variant((0 as Swift.UInt32))
+                        try RydshiftMirror.IslandCodecs.u8.encode(field0, &writer)
+                        return
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                func decode(_ reader: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> crate.island_enums.Only {
+                    let index = try reader.variant()
+                    if index == (0 as Swift.UInt32) {
+                        let field0 = try RydshiftMirror.IslandCodecs.u8.decode(&reader)
+                        return crate.island_enums.Only.One(value: field0)
+                    }
+                    RydshiftMirror.Island.broken("the island's answer names a variant its enum does not have")
+                }
+                return RydshiftMirror.IslandCodec(encode: encode, decode: decode)
+            }
+        }
+
+        public enum impl10: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.island_enums.Only
+
+            public static func fmt(_ this: crate.island_enums.Only, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: crate.island_enums.Only = this
+                block: do {
+                    block_1: do {
+                        let __self_0: Swift.UInt8 = value._One_value
+                        let value_1: Swift.UInt8 = __self_0
+                        return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("One"), [(RydshiftMirror.Str("value"), RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Debug.fmt(value_1, formatter)
+                        }))])
+                    }
+                }
+            }
+        }
+
+        public enum Level {
+            case Low
+            case High
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .Low = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .High = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .Low = self {
+                        return (10 as Swift.Int)
+                    }
+                    if case .High = self {
+                        return (200 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.island_enums.Level> {
+                func encode(_ value: crate.island_enums.Level, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
+                    if case .Low = value {
+                        writer.variant((0 as Swift.UInt32))
+                        return
+                    }
+                    if case .High = value {
+                        writer.variant((1 as Swift.UInt32))
+                        return
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                func decode(_ reader: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> crate.island_enums.Level {
+                    let index = try reader.variant()
+                    if index == (0 as Swift.UInt32) {
+                        return crate.island_enums.Level.Low
+                    }
+                    if index == (1 as Swift.UInt32) {
+                        return crate.island_enums.Level.High
+                    }
+                    RydshiftMirror.Island.broken("the island's answer names a variant its enum does not have")
+                }
+                return RydshiftMirror.IslandCodec(encode: encode, decode: decode)
+            }
+        }
+
+        public enum impl11: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.island_enums.Level
+
+            public static func fmt(_ this: crate.island_enums.Level, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value_2 = f
+                var value: RydshiftMirror.Str
+                let value_1: crate.island_enums.Level = this
+                block: do {
+                    block_1: do {
+                        if !(value_1._variant == (0 as Swift.Int)) {
+                            break block_1
+                        }
+                        value = RydshiftMirror.Str("Low")
+                        break block
+                    }
+                    block_2: do {
+                        if !(value_1._variant == (1 as Swift.Int)) {
+                            break block_2
+                        }
+                        value = RydshiftMirror.Str("High")
+                        break block
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                return try value_2.writeStr(value)
+            }
+        }
+
+        public struct Sign {
+            public var facing: crate.island_enums.Direction
+
+            public var shape: crate.island_enums.Shape
+
+            public var levels: RydshiftMirror.Vec<crate.island_enums.Level>
+
+            public init(facing: crate.island_enums.Direction, shape: crate.island_enums.Shape, levels: RydshiftMirror.Vec<crate.island_enums.Level>) {
+                self.facing = facing
+                self.shape = shape
+                self.levels = levels
+            }
+
+            public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.island_enums.Sign> {
+                func encode(_ value: crate.island_enums.Sign, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
+                    try crate.island_enums.Direction._islandCodec().encode(value.facing, &writer)
+                    try crate.island_enums.Shape._islandCodec().encode(value.shape, &writer)
+                    try RydshiftMirror.IslandCodecs.vec(crate.island_enums.Level._islandCodec()).encode(value.levels, &writer)
+                }
+                func decode(_ reader: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> crate.island_enums.Sign {
+                    let field0 = try crate.island_enums.Direction._islandCodec().decode(&reader)
+                    let field1 = try crate.island_enums.Shape._islandCodec().decode(&reader)
+                    let field2 = try RydshiftMirror.IslandCodecs.vec(crate.island_enums.Level._islandCodec()).decode(&reader)
+                    return crate.island_enums.Sign(facing: field0, shape: field1, levels: field2)
+                }
+                return RydshiftMirror.IslandCodec(encode: encode, decode: decode)
+            }
+        }
+
+        public enum impl12: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.island_enums.Sign
+
+            public static func fmt(_ this: crate.island_enums.Sign, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: crate.island_enums.Direction = this.facing
+                let value_1: crate.island_enums.Shape = this.shape
+                let value_2: RydshiftMirror.Vec<crate.island_enums.Level> = this.levels
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Sign"), [(RydshiftMirror.Str("facing"), RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.island_enums.impl0.fmt(value, formatter)
+                })), (RydshiftMirror.Str("shape"), RydshiftMirror.DynDebug({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.island_enums.impl6.fmt(value_1, formatter_1)
+                })), (RydshiftMirror.Str("levels"), RydshiftMirror.DynDebug({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<crate.island_enums.Level>.Debug<crate.island_enums.impl11>.fmt(value_2, formatter_2)
+                }))])
+            }
+        }
+
+        public static func turned(_ direction: crate.island_enums.Direction) throws(RydshiftMirror.Panic) -> crate.island_enums.Direction {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.island_enums.Direction._islandCodec().encode(direction, &writer)
+            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_44()
+            })
+            let value: crate.island_enums.Direction = try crate.island_enums.Direction._islandCodec().decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func opposite(_ direction: crate.island_enums.Direction) throws(RydshiftMirror.Panic) -> crate.island_enums.Direction {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.island_enums.Direction._islandCodec().encode(direction, &writer)
+            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_45()
+            })
+            let value: crate.island_enums.Direction = try crate.island_enums.Direction._islandCodec().decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func heading(_ degrees: Swift.UInt16) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.island_enums.Direction> {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.u16.encode(degrees, &writer)
+            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_46()
+            })
+            let value: Swift.Optional<crate.island_enums.Direction> = try RydshiftMirror.IslandCodecs.option(crate.island_enums.Direction._islandCodec()).decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func area(_ shape: crate.island_enums.Shape) throws(RydshiftMirror.Panic) -> Swift.Double {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.island_enums.Shape._islandCodec().encode(shape, &writer)
+            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_47()
+            })
+            let value: Swift.Double = try RydshiftMirror.IslandCodecs.f64.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func scaled(_ shape: crate.island_enums.Shape, _ factor: Swift.Float) throws(RydshiftMirror.Panic) -> crate.island_enums.Shape {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.island_enums.Shape._islandCodec().encode(shape, &writer)
+            try RydshiftMirror.IslandCodecs.f32.encode(factor, &writer)
+            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_48()
+            })
+            let value: crate.island_enums.Shape = try crate.island_enums.Shape._islandCodec().decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func every_shape() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.island_enums.Shape> {
+            let writer = RydshiftMirror.Island.begin()
+            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_49()
+            })
+            let value: RydshiftMirror.Vec<crate.island_enums.Shape> = try RydshiftMirror.IslandCodecs.vec(crate.island_enums.Shape._islandCodec()).decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func bumped(_ only: crate.island_enums.Only) throws(RydshiftMirror.Panic) -> crate.island_enums.Only {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.island_enums.Only._islandCodec().encode(only, &writer)
+            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_50()
+            })
+            let value: crate.island_enums.Only = try crate.island_enums.Only._islandCodec().decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func raised(_ level: crate.island_enums.Level) throws(RydshiftMirror.Panic) -> crate.island_enums.Level {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.island_enums.Level._islandCodec().encode(level, &writer)
+            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_51()
+            })
+            let value: crate.island_enums.Level = try crate.island_enums.Level._islandCodec().decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func number_of(_ level: crate.island_enums.Level) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.island_enums.Level._islandCodec().encode(level, &writer)
+            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_52()
+            })
+            let value: Swift.UInt8 = try RydshiftMirror.IslandCodecs.u8.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func posted(_ facing: crate.island_enums.Direction, _ text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.island_enums.Sign {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.island_enums.Direction._islandCodec().encode(facing, &writer)
+            try RydshiftMirror.IslandCodecs.text.encode(text, &writer)
+            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_53()
+            })
+            let value: crate.island_enums.Sign = try crate.island_enums.Sign._islandCodec().decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func read(_ sign: crate.island_enums.Sign) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.island_enums.Sign._islandCodec().encode(sign, &writer)
+            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_54()
+            })
+            let value: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            block: for direction: crate.island_enums.Direction in [crate.island_enums.Direction.North, crate.island_enums.Direction.East, crate.island_enums.Direction.South, crate.island_enums.Direction.West] {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: (crate.island_enums.Direction, crate.island_enums.Direction, crate.island_enums.Direction) = (direction, try crate.island_enums.turned(direction), try crate.island_enums.opposite(direction))
+                    let value_1: crate.island_enums.Direction = args.0
+                    let value_3 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try crate.island_enums.impl0.fmt(value_1, formatter)
+                    })
+                    let value_2: crate.island_enums.Direction = args.1
+                    let value_5 = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try crate.island_enums.impl0.fmt(value_2, formatter_1)
+                    })
+                    let value_4: crate.island_enums.Direction = args.2
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, value_5, RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try crate.island_enums.impl0.fmt(value_4, formatter_2)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(": turned "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" opposite "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+            }
+            do {
+                var value_6: RydshiftMirror.Arguments
+                let args_2: (Swift.Optional<crate.island_enums.Direction>, Swift.Optional<crate.island_enums.Direction>, Swift.Optional<crate.island_enums.Direction>) = (try crate.island_enums.heading((0 as Swift.UInt16)), try crate.island_enums.heading((270 as Swift.UInt16)), try crate.island_enums.heading((45 as Swift.UInt16)))
+                let value_7: Swift.Optional<crate.island_enums.Direction> = args_2.0
+                let value_9 = RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<crate.island_enums.Direction>.Debug<crate.island_enums.impl0>.fmt(value_7, formatter_3)
+                })
+                let value_8: Swift.Optional<crate.island_enums.Direction> = args_2.1
+                let value_11 = RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<crate.island_enums.Direction>.Debug<crate.island_enums.impl0>.fmt(value_8, formatter_4)
+                })
+                let value_10: Swift.Optional<crate.island_enums.Direction> = args_2.2
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_9, value_11, RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<crate.island_enums.Direction>.Debug<crate.island_enums.impl0>.fmt(value_10, formatter_5)
+                })]
+                value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("heading: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_6)
+            }
+            block_1: for shape: crate.island_enums.Shape in (try crate.island_enums.every_shape()).elements {
+                let twice: crate.island_enums.Shape = try crate.island_enums.scaled(try crate.island_enums.impl7.clone(shape, at: RydshiftMirror.Location(file: "fixtures/islands/src/island_enums.rs", line: (163 as Swift.UInt32), column: (34 as Swift.UInt32))), (2.0 as Swift.Float))
+                do {
+                    var value_12: RydshiftMirror.Arguments
+                    let args_4: (crate.island_enums.Shape, Swift.Double, crate.island_enums.Shape) = (shape, try crate.island_enums.area(shape), twice)
+                    let value_13: crate.island_enums.Shape = args_4.0
+                    let value_15 = RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try crate.island_enums.impl6.fmt(value_13, formatter_6)
+                    })
+                    let value_14: Swift.Double = args_4.1
+                    let value_17 = RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_14, formatter_7)
+                    })
+                    let value_16: crate.island_enums.Shape = args_4.2
+                    let args_5: Swift.Array<RydshiftMirror.Argument> = [value_15, value_17, RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try crate.island_enums.impl6.fmt(value_16, formatter_8)
+                    })]
+                    value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(": area "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" twice "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                    try RydshiftMirror.Io.print(value_12)
+                }
+                let value_18: crate.island_enums.Shape = twice
+                block_2: do {
+                    block_3: do {
+                        if !(value_18._variant == (0 as Swift.Int)) {
+                            break block_3
+                        }
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("  nothing\n")))
+                        break block_2
+                    }
+                    block_4: do {
+                        if !(value_18._variant == (1 as Swift.Int)) {
+                            break block_4
+                        }
+                        let radius: Swift.Double = value_18._Circle_0
+                        do {
+                            var value_19: RydshiftMirror.Arguments
+                            let args_6: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(radius)
+                            let value_20: Swift.Double = args_6._0
+                            let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_20, formatter_9)
+                            })]
+                            value_19 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("  a circle of "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                            try RydshiftMirror.Io.print(value_19)
+                        }
+                        break block_2
+                    }
+                    block_5: do {
+                        if !(value_18._variant == (2 as Swift.Int)) {
+                            break block_5
+                        }
+                        let width: Swift.Float = value_18._Rectangle_width
+                        let height: Swift.Float = value_18._Rectangle_height
+                        do {
+                            var value_21: RydshiftMirror.Arguments
+                            let args_8: (Swift.Float, Swift.Float) = (width, height)
+                            let value_22: Swift.Float = args_8.0
+                            let value_24 = RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Floating<Swift.Float>.Display.fmt(value_22, formatter_10)
+                            })
+                            let value_23: Swift.Float = args_8.1
+                            let args_9: Swift.Array<RydshiftMirror.Argument> = [value_24, RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Floating<Swift.Float>.Display.fmt(value_23, formatter_11)
+                            })]
+                            value_21 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("  "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" by "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                            try RydshiftMirror.Io.print(value_21)
+                        }
+                        break block_2
+                    }
+                    block_6: do {
+                        if !(value_18._variant == (3 as Swift.Int)) {
+                            break block_6
+                        }
+                        let text: RydshiftMirror.RustString = value_18._Label_0
+                        let direction_1: crate.island_enums.Direction = value_18._Label_1
+                        do {
+                            var value_25: RydshiftMirror.Arguments
+                            let args_10: (RydshiftMirror.RustString, crate.island_enums.Direction) = (text, direction_1)
+                            let value_26: RydshiftMirror.RustString = args_10.0
+                            let value_28 = RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.RustString.Display.fmt(value_26, formatter_12)
+                            })
+                            let value_27: crate.island_enums.Direction = args_10.1
+                            let args_11: Swift.Array<RydshiftMirror.Argument> = [value_28, RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try crate.island_enums.impl0.fmt(value_27, formatter_13)
+                            })]
+                            value_25 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("  "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" facing "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                            try RydshiftMirror.Io.print(value_25)
+                        }
+                        break block_2
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+            let value_29: crate.island_enums.Only = try crate.island_enums.bumped(crate.island_enums.Only.One(value: (41 as Swift.UInt8)))
+            let value_30: Swift.UInt8 = value_29._One_value
+            do {
+                var value_31: RydshiftMirror.Arguments
+                let args_12: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(value_30)
+                let value_32: Swift.UInt8 = args_12._0
+                let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_32, formatter_14)
+                })]
+                value_31 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("only: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                try RydshiftMirror.Io.print(value_31)
+            }
+            let level: crate.island_enums.Level = try crate.island_enums.raised(crate.island_enums.Level.Low)
+            do {
+                var value_33: RydshiftMirror.Arguments
+                let args_14: (crate.island_enums.Level, Swift.UInt8) = (level, try crate.island_enums.number_of(level))
+                let value_34: crate.island_enums.Level = args_14.0
+                let value_36 = RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.island_enums.impl11.fmt(value_34, formatter_15)
+                })
+                let value_35: Swift.UInt8 = args_14.1
+                let args_15: Swift.Array<RydshiftMirror.Argument> = [value_36, RydshiftMirror.Argument({ (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_35, formatter_16)
+                })]
+                value_33 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("level: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                try RydshiftMirror.Io.print(value_33)
+            }
+            do {
+                var value_37: RydshiftMirror.Arguments
+                let args_16: RydshiftMirror.Tuple1<crate.island_enums.Level> = RydshiftMirror.Tuple1(try crate.island_enums.raised(level))
+                let value_38: crate.island_enums.Level = args_16._0
+                let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.island_enums.impl11.fmt(value_38, formatter_17)
+                })]
+                value_37 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("and back: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                try RydshiftMirror.Io.print(value_37)
+            }
+            let sign: crate.island_enums.Sign = try crate.island_enums.posted(crate.island_enums.Direction.East, RydshiftMirror.Str("exit"))
+            do {
+                var value_39: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.RustString = try crate.island_enums.read(sign)
+                let args_18: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
+                let value_40: RydshiftMirror.RustString = args_18._0
+                let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_40, formatter_18)
+                })]
+                value_39 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("sign: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
+                try RydshiftMirror.Io.print(value_39)
+            }
+            do {
+                var value_41: RydshiftMirror.Arguments
+                let args_20: (crate.island_enums.Direction, crate.island_enums.Shape, RydshiftMirror.Vec<crate.island_enums.Level>) = (sign.facing, sign.shape, sign.levels)
+                let value_42: crate.island_enums.Direction = args_20.0
+                let value_44 = RydshiftMirror.Argument({ (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.island_enums.impl0.fmt(value_42, formatter_19)
+                })
+                let value_43: crate.island_enums.Shape = args_20.1
+                let value_46 = RydshiftMirror.Argument({ (formatter_20: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.island_enums.impl6.fmt(value_43, formatter_20)
+                })
+                let value_45: RydshiftMirror.Vec<crate.island_enums.Level> = args_20.2
+                let args_21: Swift.Array<RydshiftMirror.Argument> = [value_44, value_46, RydshiftMirror.Argument({ (formatter_21: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<crate.island_enums.Level>.Debug<crate.island_enums.impl11>.fmt(value_45, formatter_21)
+                })]
+                value_41 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("sign here: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
+                try RydshiftMirror.Io.print(value_41)
+            }
+            do {
+                var value_47: RydshiftMirror.Arguments
+                let value_49 = try crate.island_enums.impl5.eq(try crate.island_enums.turned(crate.island_enums.Direction.West), crate.island_enums.Direction.North)
+                let temporary_1: crate.island_enums.Shape = try crate.island_enums.scaled(crate.island_enums.Shape.Circle((1.0 as Swift.Double)), (3.0 as Swift.Float))
+                let value_48 = temporary_1
+                let temporary_2: crate.island_enums.Shape = crate.island_enums.Shape.Circle((3.0 as Swift.Double))
+                let args_22: (Swift.Bool, Swift.Bool) = (value_49, try crate.island_enums.impl9.eq(value_48, temporary_2))
+                let value_50: Swift.Bool = args_22.0
+                let value_52 = RydshiftMirror.Argument({ (formatter_22: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_50, formatter_22)
+                })
+                let value_51: Swift.Bool = args_22.1
+                let args_23: Swift.Array<RydshiftMirror.Argument> = [value_52, RydshiftMirror.Argument({ (formatter_23: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_51, formatter_23)
+                })]
+                value_47 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("same: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_23)
+                try RydshiftMirror.Io.print(value_47)
+            }
+            return
+        }
+
+        public static func panic_case_overflow_in_a_variant() throws(RydshiftMirror.Panic) -> () {
+            _ = try crate.island_enums.bumped(crate.island_enums.Only.One(value: (255 as Swift.UInt8)))
+            return
+        }
+    }
+}

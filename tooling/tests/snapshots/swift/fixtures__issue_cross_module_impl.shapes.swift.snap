@@ -1,0 +1,72 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.issue_cross_module_impl {
+    public enum shapes {
+        public struct Meter {
+            public var reading: Swift.Int64
+
+            public var calls: Swift.UInt32
+
+            public init(reading: Swift.Int64, calls: Swift.UInt32) {
+                self.reading = reading
+                self.calls = calls
+            }
+        }
+
+        public enum impl0: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.issue_cross_module_impl.shapes.Meter
+
+            public static func fmt(_ this: crate.issue_cross_module_impl.shapes.Meter, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.Int64 = this.reading
+                let value_1: Swift.UInt32 = this.calls
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Meter"), [(RydshiftMirror.Str("reading"), RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int64>.Debug.fmt(value, formatter)
+                })), (RydshiftMirror.Str("calls"), RydshiftMirror.DynDebug({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Debug.fmt(value_1, formatter_1)
+                }))])
+            }
+        }
+
+        public enum impl1: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.issue_cross_module_impl.shapes.Meter
+
+            public static func clone(_ this: crate.issue_cross_module_impl.shapes.Meter, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.issue_cross_module_impl.shapes.Meter {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.issue_cross_module_impl.shapes.Meter) throws(RydshiftMirror.Panic) -> crate.issue_cross_module_impl.shapes.Meter {
+                return crate.issue_cross_module_impl.shapes.Meter(reading: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(this.reading, at: RydshiftMirror.Location(file: "fixtures/src/issue_cross_module_impl.rs", line: (5 as Swift.UInt32), column: (21 as Swift.UInt32))), calls: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.calls, at: RydshiftMirror.Location(file: "fixtures/src/issue_cross_module_impl.rs", line: (5 as Swift.UInt32), column: (21 as Swift.UInt32))))
+            }
+        }
+    }
+}
+
+extension crate.issue_cross_module_impl.shapes.Meter {
+    public static func new(_ reading: Swift.Int64) throws(RydshiftMirror.Panic) -> crate.issue_cross_module_impl.shapes.Meter {
+        return crate.issue_cross_module_impl.shapes.Meter(reading: reading, calls: (0 as Swift.UInt32))
+    }
+
+    public static func calls(_ this: crate.issue_cross_module_impl.shapes.Meter) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+        return this.calls
+    }
+
+    public static func summary(_ this: crate.issue_cross_module_impl.shapes.Meter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+        var value: RydshiftMirror.RustString
+        var value_1: RydshiftMirror.Arguments
+        let args: (Swift.Int64, Swift.UInt32) = (try crate.issue_cross_module_impl.shapes.Meter.scaled(this), try crate.issue_cross_module_impl.shapes.Meter.calls(this))
+        let value_2: Swift.Int64 = args.0
+        let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_2, formatter)
+        })
+        let value_3: Swift.UInt32 = args.1
+        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_3, formatter_1)
+        })]
+        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" read "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" times")], args_1)
+        value = try RydshiftMirror.RustString.format(value_1)
+        return value
+    }
+}

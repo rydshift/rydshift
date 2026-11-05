@@ -1,0 +1,522 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum static_vs_instance_methods {
+        public struct Calculator {
+            public var value: Swift.Double
+
+            public var precision: Swift.UInt8
+
+            public var name: RydshiftMirror.RustString
+
+            public init(value: Swift.Double, precision: Swift.UInt8, name: RydshiftMirror.RustString) {
+                self.value = value
+                self.precision = precision
+                self.name = name
+            }
+        }
+
+        public struct User {
+            public var id: Swift.UInt32
+
+            public var username: RydshiftMirror.RustString
+
+            public var email: RydshiftMirror.RustString
+
+            public var is_active: Swift.Bool
+
+            public init(id: Swift.UInt32, username: RydshiftMirror.RustString, email: RydshiftMirror.RustString, is_active: Swift.Bool) {
+                self.id = id
+                self.username = username
+                self.email = email
+                self.is_active = is_active
+            }
+        }
+
+        public struct Database {
+            public var connection_string: RydshiftMirror.RustString
+
+            public var max_connections: Swift.UInt32
+
+            public init(connection_string: RydshiftMirror.RustString, max_connections: Swift.UInt32) {
+                self.connection_string = connection_string
+                self.max_connections = max_connections
+            }
+        }
+
+        public static func standalone_function() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            return RydshiftMirror.RustString(RydshiftMirror.Str("This is a standalone function"))
+        }
+
+        public static func create_default_calculator() throws(RydshiftMirror.Panic) -> crate.static_vs_instance_methods.Calculator {
+            return try crate.static_vs_instance_methods.Calculator.new((0.0 as Swift.Double))
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            var calc: crate.static_vs_instance_methods.Calculator = try crate.static_vs_instance_methods.Calculator.new((10.0 as Swift.Double))
+            let scientific: crate.static_vs_instance_methods.Calculator = try crate.static_vs_instance_methods.Calculator.create_scientific_calculator()
+            let pi: Swift.Double = try crate.static_vs_instance_methods.Calculator.get_pi()
+            let custom: crate.static_vs_instance_methods.Calculator = try crate.static_vs_instance_methods.Calculator.create_with_precision((1.2345 as Swift.Double), (3 as Swift.UInt8))
+            do {
+                var value: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.RustString = try crate.static_vs_instance_methods.Calculator.display(scientific)
+                let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
+                let value_1: RydshiftMirror.RustString = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_1, formatter)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("scientific.display() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(pi)
+                let value_3: Swift.Double = args_2._0
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Floating<Swift.Double>.Debug.fmt(value_3, formatter_1)
+                })]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Calculator::get_pi() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            do {
+                var value_4: RydshiftMirror.Arguments
+                let temporary_1: RydshiftMirror.RustString = try crate.static_vs_instance_methods.Calculator.display(custom)
+                let args_4: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_1)
+                let value_5: RydshiftMirror.RustString = args_4._0
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_5, formatter_2)
+                })]
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("custom.display() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_4)
+            }
+            do {
+                var value_6: RydshiftMirror.Arguments
+                let temporary_2: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.static_vs_instance_methods.Calculator.get_supported_operations()
+                let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_2)
+                let value_7: RydshiftMirror.Vec<RydshiftMirror.RustString> = args_6._0
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value_7, formatter_3)
+                })]
+                value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Calculator::get_supported_operations() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_6)
+            }
+            do {
+                var value_8: RydshiftMirror.Arguments
+                let args_8: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(try crate.static_vs_instance_methods.Calculator.get_value(calc))
+                let value_9: Swift.Double = args_8._0
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_9, formatter_4)
+                })]
+                value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Initial value: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_8)
+            }
+            try crate.static_vs_instance_methods.Calculator.set_value(&calc, (20.0 as Swift.Double))
+            _ = try crate.static_vs_instance_methods.Calculator.multiply(try crate.static_vs_instance_methods.Calculator.add(RydshiftMirror.MutRef(get: { () -> crate.static_vs_instance_methods.Calculator in
+                return calc
+            }, set: { (written: crate.static_vs_instance_methods.Calculator) -> () in
+                calc = written
+            }), (5.0 as Swift.Double)), (2.0 as Swift.Double))
+            do {
+                var value_10: RydshiftMirror.Arguments
+                let temporary_3: RydshiftMirror.RustString = try crate.static_vs_instance_methods.Calculator.display(calc)
+                let args_10: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_3)
+                let value_11: RydshiftMirror.RustString = args_10._0
+                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_11, formatter_5)
+                })]
+                value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Result: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                try RydshiftMirror.Io.print(value_10)
+            }
+            var user: crate.static_vs_instance_methods.User = try crate.static_vs_instance_methods.User.new(RydshiftMirror.RustString(RydshiftMirror.Str("alice")), RydshiftMirror.RustString(RydshiftMirror.Str("alice@example.com")))
+            do {
+                var value_12: RydshiftMirror.Arguments
+                let temporary_4: RydshiftMirror.RustString = try crate.static_vs_instance_methods.User.get_display_name(user)
+                let args_12: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_4)
+                let value_13: RydshiftMirror.RustString = args_12._0
+                let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_13, formatter_6)
+                })]
+                value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("User: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                try RydshiftMirror.Io.print(value_12)
+            }
+            _ = try crate.static_vs_instance_methods.User.activate(RydshiftMirror.MutRef(get: { () -> crate.static_vs_instance_methods.User in
+                return user
+            }, set: { (written_1: crate.static_vs_instance_methods.User) -> () in
+                user = written_1
+            }))
+            try crate.static_vs_instance_methods.User.deactivate(&user)
+            do {
+                var value_14: RydshiftMirror.Arguments
+                let args_14: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(user.is_active)
+                let value_15: Swift.Bool = args_14._0
+                let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Debug.fmt(value_15, formatter_7)
+                })]
+                value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("user.is_active after deactivate = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                try RydshiftMirror.Io.print(value_14)
+            }
+            _ = try crate.static_vs_instance_methods.User.activate(RydshiftMirror.MutRef(get: { () -> crate.static_vs_instance_methods.User in
+                return user
+            }, set: { (written_2: crate.static_vs_instance_methods.User) -> () in
+                user = written_2
+            }))
+            do {
+                var value_16: RydshiftMirror.Arguments
+                let temporary_5: RydshiftMirror.RustResult<(), RydshiftMirror.RustString> = try crate.static_vs_instance_methods.User.update_email(&user, RydshiftMirror.RustString(RydshiftMirror.Str("alice@new.example")))
+                let args_16: RydshiftMirror.Tuple1<RydshiftMirror.RustResult<(), RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_5)
+                let value_17: RydshiftMirror.RustResult<(), RydshiftMirror.RustString> = args_16._0
+                let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustResult<(), RydshiftMirror.RustString>.Debug<RydshiftMirror.Unit.Debug, RydshiftMirror.RustString.Debug>.fmt(value_17, formatter_8)
+                })]
+                value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("user.update_email(valid) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                try RydshiftMirror.Io.print(value_16)
+            }
+            do {
+                var value_18: RydshiftMirror.Arguments
+                let temporary_6: RydshiftMirror.RustResult<(), RydshiftMirror.RustString> = try crate.static_vs_instance_methods.User.update_email(&user, RydshiftMirror.RustString(RydshiftMirror.Str("invalid")))
+                let args_18: RydshiftMirror.Tuple1<RydshiftMirror.RustResult<(), RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_6)
+                let value_19: RydshiftMirror.RustResult<(), RydshiftMirror.RustString> = args_18._0
+                let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustResult<(), RydshiftMirror.RustString>.Debug<RydshiftMirror.Unit.Debug, RydshiftMirror.RustString.Debug>.fmt(value_19, formatter_9)
+                })]
+                value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("user.update_email(invalid) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
+                try RydshiftMirror.Io.print(value_18)
+            }
+            let admin: crate.static_vs_instance_methods.User = try crate.static_vs_instance_methods.User.create_admin(RydshiftMirror.RustString(RydshiftMirror.Str("root")), RydshiftMirror.RustString(RydshiftMirror.Str("root@example.com")))
+            do {
+                var value_20: RydshiftMirror.Arguments
+                let temporary_7: RydshiftMirror.RustString = try crate.static_vs_instance_methods.User.get_display_name(admin)
+                let args_20: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_7)
+                let value_21: RydshiftMirror.RustString = args_20._0
+                let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_21, formatter_10)
+                })]
+                value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("admin.get_display_name() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
+                try RydshiftMirror.Io.print(value_20)
+            }
+            var db: crate.static_vs_instance_methods.Database = try crate.static_vs_instance_methods.Database.new_test()
+            do {
+                var value_22: RydshiftMirror.Arguments
+                let temporary_8: RydshiftMirror.RustString = try crate.static_vs_instance_methods.Database.get_connection_info(db)
+                let args_22: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_8)
+                let value_23: RydshiftMirror.RustString = args_22._0
+                let args_23: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_23, formatter_11)
+                })]
+                value_22 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Database: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_23)
+                try RydshiftMirror.Io.print(value_22)
+            }
+            _ = try crate.static_vs_instance_methods.Database.with_max_connections(RydshiftMirror.MutRef(get: { () -> crate.static_vs_instance_methods.Database in
+                return db
+            }, set: { (written_3: crate.static_vs_instance_methods.Database) -> () in
+                db = written_3
+            }), (50 as Swift.UInt32))
+            try crate.static_vs_instance_methods.Database.set_max_connections(&db, (25 as Swift.UInt32))
+            do {
+                var value_24: RydshiftMirror.Arguments
+                let args_24: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try crate.static_vs_instance_methods.Database.is_test_environment(db))
+                let value_25: Swift.Bool = args_24._0
+                let args_25: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Debug.fmt(value_25, formatter_12)
+                })]
+                value_24 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("db.is_test_environment() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_25)
+                try RydshiftMirror.Io.print(value_24)
+            }
+            let connection: crate.static_vs_instance_methods.Database = try crate.static_vs_instance_methods.Database.new_with_connection(RydshiftMirror.RustString(RydshiftMirror.Str("memory://local")))
+            do {
+                var value_26: RydshiftMirror.Arguments
+                let temporary_9: RydshiftMirror.RustString = try crate.static_vs_instance_methods.Database.get_connection_info(connection)
+                let args_26: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_9)
+                let value_27: RydshiftMirror.RustString = args_26._0
+                let args_27: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_27, formatter_13)
+                })]
+                value_26 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("connection.get_connection_info() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_27)
+                try RydshiftMirror.Io.print(value_26)
+            }
+            let production: crate.static_vs_instance_methods.Database = try crate.static_vs_instance_methods.Database.create_production_database(RydshiftMirror.RustString(RydshiftMirror.Str("db.example")), (5432 as Swift.UInt16), RydshiftMirror.RustString(RydshiftMirror.Str("app")))
+            do {
+                var value_28: RydshiftMirror.Arguments
+                let temporary_10: RydshiftMirror.RustString = try crate.static_vs_instance_methods.Database.get_connection_info(production)
+                let args_28: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_10)
+                let value_29: RydshiftMirror.RustString = args_28._0
+                let args_29: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_29, formatter_14)
+                })]
+                value_28 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("production.get_connection_info() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_29)
+                try RydshiftMirror.Io.print(value_28)
+            }
+            do {
+                var value_30: RydshiftMirror.Arguments
+                let args_30: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try crate.static_vs_instance_methods.Database.is_test_environment(production))
+                let value_31: Swift.Bool = args_30._0
+                let args_31: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Debug.fmt(value_31, formatter_15)
+                })]
+                value_30 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("production.is_test_environment() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_31)
+                try RydshiftMirror.Io.print(value_30)
+            }
+            _ = try crate.static_vs_instance_methods.Calculator.multiply(try crate.static_vs_instance_methods.Calculator.add(try crate.static_vs_instance_methods.Calculator.reset(RydshiftMirror.MutRef(get: { () -> crate.static_vs_instance_methods.Calculator in
+                return calc
+            }, set: { (written_4: crate.static_vs_instance_methods.Calculator) -> () in
+                calc = written_4
+            })), (100.0 as Swift.Double)), (0.5 as Swift.Double))
+            do {
+                var value_32: RydshiftMirror.Arguments
+                let temporary_11: RydshiftMirror.RustString = try crate.static_vs_instance_methods.Calculator.display(calc)
+                let args_32: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_11)
+                let value_33: RydshiftMirror.RustString = args_32._0
+                let args_33: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_33, formatter_16)
+                })]
+                value_32 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Chained result: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_33)
+                try RydshiftMirror.Io.print(value_32)
+            }
+            do {
+                var value_34: RydshiftMirror.Arguments
+                let temporary_12: RydshiftMirror.RustString = try crate.static_vs_instance_methods.standalone_function()
+                let args_34: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_12)
+                let value_35: RydshiftMirror.RustString = args_34._0
+                let args_35: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_35, formatter_17)
+                })]
+                value_34 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("standalone_function() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_35)
+                try RydshiftMirror.Io.print(value_34)
+            }
+            do {
+                var value_36: RydshiftMirror.Arguments
+                let temporary_13: crate.static_vs_instance_methods.Calculator = try crate.static_vs_instance_methods.create_default_calculator()
+                let temporary_14: RydshiftMirror.RustString = try crate.static_vs_instance_methods.Calculator.display(temporary_13)
+                let args_36: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_14)
+                let value_37: RydshiftMirror.RustString = args_36._0
+                let args_37: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_37, formatter_18)
+                })]
+                value_36 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("create_default_calculator().display() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_37)
+                try RydshiftMirror.Io.print(value_36)
+            }
+            return
+        }
+    }
+}
+
+extension crate.static_vs_instance_methods.Calculator {
+    public static func new(_ initial_value: Swift.Double) throws(RydshiftMirror.Panic) -> crate.static_vs_instance_methods.Calculator {
+        return crate.static_vs_instance_methods.Calculator(value: initial_value, precision: (2 as Swift.UInt8), name: RydshiftMirror.RustString(RydshiftMirror.Str("Calculator")))
+    }
+
+    public static func create_scientific_calculator() throws(RydshiftMirror.Panic) -> crate.static_vs_instance_methods.Calculator {
+        return crate.static_vs_instance_methods.Calculator(value: (0.0 as Swift.Double), precision: (10 as Swift.UInt8), name: RydshiftMirror.RustString(RydshiftMirror.Str("Scientific Calculator")))
+    }
+
+    public static func get_pi() throws(RydshiftMirror.Panic) -> Swift.Double {
+        return (3.2342342343 as Swift.Double)
+    }
+
+    public static func create_with_precision(_ initial_value: Swift.Double, _ precision: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.static_vs_instance_methods.Calculator {
+        return crate.static_vs_instance_methods.Calculator(value: initial_value, precision: precision, name: RydshiftMirror.RustString(RydshiftMirror.Str("Custom Calculator")))
+    }
+
+    public static func get_value(_ this: crate.static_vs_instance_methods.Calculator) throws(RydshiftMirror.Panic) -> Swift.Double {
+        return this.value
+    }
+
+    public static func set_value(_ this: inout crate.static_vs_instance_methods.Calculator, _ new_value: Swift.Double) throws(RydshiftMirror.Panic) -> () {
+        do {
+            let value: Swift.Double = new_value
+            this.value = value
+        }
+        return
+    }
+
+    public static func reset(_ this: RydshiftMirror.MutRef<crate.static_vs_instance_methods.Calculator>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.static_vs_instance_methods.Calculator> {
+        var value: RydshiftMirror.MutRef<crate.static_vs_instance_methods.Calculator>
+        do {
+            let value_1 = this
+            value_1.value.value = (0.0 as Swift.Double)
+        }
+        value = this
+        return value
+    }
+
+    public static func add(_ this: RydshiftMirror.MutRef<crate.static_vs_instance_methods.Calculator>, _ other: Swift.Double) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.static_vs_instance_methods.Calculator> {
+        var value: RydshiftMirror.MutRef<crate.static_vs_instance_methods.Calculator>
+        do {
+            let value_1 = other
+            let value_2 = this
+            value_2.value.value = value_2.value.value + value_1
+        }
+        value = this
+        return value
+    }
+
+    public static func multiply(_ this: RydshiftMirror.MutRef<crate.static_vs_instance_methods.Calculator>, _ factor: Swift.Double) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.static_vs_instance_methods.Calculator> {
+        var value: RydshiftMirror.MutRef<crate.static_vs_instance_methods.Calculator>
+        do {
+            let value_1 = factor
+            let value_2 = this
+            value_2.value.value = value_2.value.value * value_1
+        }
+        value = this
+        return value
+    }
+
+    public static func display(_ this: crate.static_vs_instance_methods.Calculator) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+        var value: RydshiftMirror.RustString
+        var value_1: RydshiftMirror.Arguments
+        let args: (RydshiftMirror.RustString, Swift.Double, Swift.UInt) = (this.name, this.value, Swift.UInt(truncatingIfNeeded: this.precision))
+        let value_2: RydshiftMirror.RustString = args.0
+        let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.RustString.Display.fmt(value_2, formatter)
+        })
+        let value_3: Swift.Double = args.1
+        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_3, formatter_1)
+        }), try RydshiftMirror.Argument(count: args.2, at: RydshiftMirror.Location(file: "fixtures/src/static_vs_instance_methods.rs", line: (83 as Swift.UInt32), column: (9 as Swift.UInt32)))]
+        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(": "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: .argument((2 as Swift.Int))))], args_1)
+        value = try RydshiftMirror.RustString.format(value_1)
+        return value
+    }
+
+    public static func get_supported_operations() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.RustString> {
+        return RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("add")), RydshiftMirror.RustString(RydshiftMirror.Str("subtract")), RydshiftMirror.RustString(RydshiftMirror.Str("multiply")), RydshiftMirror.RustString(RydshiftMirror.Str("divide"))])
+    }
+}
+
+extension crate.static_vs_instance_methods.User {
+    public static func new(_ username: RydshiftMirror.RustString, _ email: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> crate.static_vs_instance_methods.User {
+        return crate.static_vs_instance_methods.User(id: try crate.static_vs_instance_methods.User.generate_id(), username: username, email: email, is_active: true)
+    }
+
+    public static func generate_id() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+        return (42 as Swift.UInt32)
+    }
+
+    public static func create_admin(_ username: RydshiftMirror.RustString, _ email: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> crate.static_vs_instance_methods.User {
+        var user: crate.static_vs_instance_methods.User = try crate.static_vs_instance_methods.User.new(username, email)
+        user.is_active = true
+        return user
+    }
+
+    public static func is_valid_email(_ email: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.Bool {
+        return email.contains(RydshiftMirror.Str("@")) && email.contains(RydshiftMirror.Str("."))
+    }
+
+    public static func get_display_name(_ this: crate.static_vs_instance_methods.User) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+        var value: RydshiftMirror.RustString
+        var value_1: RydshiftMirror.Arguments
+        let args: (RydshiftMirror.RustString, Swift.UInt32) = (this.username, this.id)
+        let value_2: RydshiftMirror.RustString = args.0
+        let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.RustString.Display.fmt(value_2, formatter)
+        })
+        let value_3: Swift.UInt32 = args.1
+        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_3, formatter_1)
+        })]
+        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("#"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+        value = try RydshiftMirror.RustString.format(value_1)
+        return value
+    }
+
+    public static func deactivate(_ this: inout crate.static_vs_instance_methods.User) throws(RydshiftMirror.Panic) -> () {
+        this.is_active = false
+        return
+    }
+
+    public static func activate(_ this: RydshiftMirror.MutRef<crate.static_vs_instance_methods.User>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.static_vs_instance_methods.User> {
+        var value: RydshiftMirror.MutRef<crate.static_vs_instance_methods.User>
+        do {
+            let value_1 = this
+            value_1.value.is_active = true
+        }
+        value = this
+        return value
+    }
+
+    public static func update_email(_ this: inout crate.static_vs_instance_methods.User, _ new_email: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.RustString> {
+        if try crate.static_vs_instance_methods.User.is_valid_email(new_email.str) {
+            do {
+                let value: RydshiftMirror.RustString = new_email
+                this.email = value
+            }
+            return RydshiftMirror.RustResult<(), RydshiftMirror.RustString>.ok(())
+        } else {
+            return RydshiftMirror.RustResult<(), RydshiftMirror.RustString>.err(RydshiftMirror.RustString(RydshiftMirror.Str("Invalid email format")))
+        }
+    }
+}
+
+extension crate.static_vs_instance_methods.Database {
+    public static func new_with_connection(_ connection_string: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> crate.static_vs_instance_methods.Database {
+        return crate.static_vs_instance_methods.Database(connection_string: connection_string, max_connections: (100 as Swift.UInt32))
+    }
+
+    public static func new_test() throws(RydshiftMirror.Panic) -> crate.static_vs_instance_methods.Database {
+        return crate.static_vs_instance_methods.Database(connection_string: RydshiftMirror.RustString(RydshiftMirror.Str("test://localhost:5432/test_db")), max_connections: (10 as Swift.UInt32))
+    }
+
+    public static func create_production_database(_ host: RydshiftMirror.RustString, _ port: Swift.UInt16, _ database_name: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> crate.static_vs_instance_methods.Database {
+        var value: RydshiftMirror.RustString
+        var value_1: RydshiftMirror.Arguments
+        let args: (RydshiftMirror.RustString, Swift.UInt16, RydshiftMirror.RustString) = (host, port, database_name)
+        let value_2: RydshiftMirror.RustString = args.0
+        let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.RustString.Display.fmt(value_2, formatter)
+        })
+        let value_3: Swift.UInt16 = args.1
+        let value_6 = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.Integer<Swift.UInt16>.Display.fmt(value_3, formatter_1)
+        })
+        let value_5: RydshiftMirror.RustString = args.2
+        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, value_6, RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.RustString.Display.fmt(value_5, formatter_2)
+        })]
+        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("postgresql://"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(":"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("/"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+        value = try RydshiftMirror.RustString.format(value_1)
+        return crate.static_vs_instance_methods.Database(connection_string: value, max_connections: (1000 as Swift.UInt32))
+    }
+
+    public static func get_connection_info(_ this: crate.static_vs_instance_methods.Database) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+        var value: RydshiftMirror.RustString
+        var value_1: RydshiftMirror.Arguments
+        let args: (RydshiftMirror.RustString, Swift.UInt32) = (this.connection_string, this.max_connections)
+        let value_2: RydshiftMirror.RustString = args.0
+        let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.RustString.Display.fmt(value_2, formatter)
+        })
+        let value_3: Swift.UInt32 = args.1
+        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_3, formatter_1)
+        })]
+        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Connected to: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" (max connections: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(")")], args_1)
+        value = try RydshiftMirror.RustString.format(value_1)
+        return value
+    }
+
+    public static func set_max_connections(_ this: inout crate.static_vs_instance_methods.Database, _ max: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
+        do {
+            let value: Swift.UInt32 = max
+            this.max_connections = value
+        }
+        return
+    }
+
+    public static func with_max_connections(_ this: RydshiftMirror.MutRef<crate.static_vs_instance_methods.Database>, _ max: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.static_vs_instance_methods.Database> {
+        var value: RydshiftMirror.MutRef<crate.static_vs_instance_methods.Database>
+        do {
+            let value_1: Swift.UInt32 = max
+            let value_2 = this
+            value_2.value.max_connections = value_1
+        }
+        value = this
+        return value
+    }
+
+    public static func is_test_environment(_ this: crate.static_vs_instance_methods.Database) throws(RydshiftMirror.Panic) -> Swift.Bool {
+        return this.connection_string.str.startsWith(RydshiftMirror.Str("test://"))
+    }
+}

@@ -82,6 +82,7 @@ pixi run test:sorts-swift  # the Swift runtime's sorts, selection and binary hea
 pixi run test:btrees-swift # the Swift runtime's B-tree, against Rust's
 pixi run test:layouts-swift # the Swift runtime's composed layouts, against rustc's
 pixi run test:unit     # Rust unit tests, and the gates on the tree (500 lines, diagnostics, unwinding)
+pixi run test:snapshots # the generated code of each module that passed parity, against its snapshot
 pixi run test:generator # the bindings generators' rules
 ./target/debug/test-runner [-v] [--no-run] [--jobs <count>] [--backend <name>] [--failed | [--suite <package>] [MODULE | fail/<reject fixture> ...]]
 ```

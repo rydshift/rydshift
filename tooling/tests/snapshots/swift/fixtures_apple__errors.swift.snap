@@ -1,0 +1,104 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import Foundation
+import RydshiftApple
+import rydshift_0_1_0
+
+extension crate {
+    public enum errors {
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let value: Swift.Optional<RydshiftApple.Platform> = RydshiftApple.Platform.detect()
+            if !(value != nil) {
+                return
+            }
+            let platform: RydshiftApple.Platform = value!
+            do {
+                _ = platform
+                let value_1 = RydshiftMirror.Str("a+")
+                let value_2 = crate.bound.NsRegularExpressionOptions((0 as Swift.UInt))
+                let value_3 = RydshiftApple.Bridge.platformText(value_1)
+                let value_4 = Foundation.NSRegularExpression.Options(rawValue: value_2._0)
+                let value_5: RydshiftMirror.RustResult<Foundation.NSRegularExpression, any Swift.Error> = try RydshiftApple.Bridge.result({ () throws(any Swift.Error) -> Foundation.NSRegularExpression in
+                    return try Foundation.NSRegularExpression(pattern: value_3, options: value_4)
+                }, { (given: Foundation.NSRegularExpression) throws(RydshiftMirror.Panic) -> Foundation.NSRegularExpression in
+                    return given
+                })
+                block: do {
+                    block_1: do {
+                        if !value_5.isOk {
+                            break block_1
+                        }
+                        let expression: Foundation.NSRegularExpression = value_5.okValue
+                        do {
+                            var value_6: RydshiftMirror.Arguments
+                            let value_7 = expression
+                            let value_8 = RydshiftMirror.Str("caab aaa")
+                            let value_9 = crate.bound.NsRegularExpressionMatchingOptions((0 as Swift.UInt))
+                            let value_10 = rydshift_0_1_0.crate.apple.foundation.NsRange(location: (0 as Swift.Int), length: (8 as Swift.Int))
+                            let value_11 = RydshiftApple.Bridge.platformText(value_8)
+                            let value_12 = Foundation.NSRegularExpression.MatchingOptions(rawValue: value_9._0)
+                            let value_13 = Foundation.NSRange(location: value_10.location, length: value_10.length)
+                            let args: RydshiftMirror.Tuple1<Swift.Int> = RydshiftMirror.Tuple1(value_7.numberOfMatches(in: value_11, options: value_12, range: value_13))
+                            let value_14: Swift.Int = args._0
+                            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.Int>.Display.fmt(value_14, formatter)
+                            })]
+                            value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                            try RydshiftMirror.Io.print(value_6)
+                        }
+                        break block
+                    }
+                    block_2: do {
+                        if !(!value_5.isOk) {
+                            break block_2
+                        }
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("rejected\n")))
+                        break block
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+            _ = platform
+            let value_15 = RydshiftMirror.Str("(")
+            let value_16 = crate.bound.NsRegularExpressionOptions((0 as Swift.UInt))
+            let value_17 = RydshiftApple.Bridge.platformText(value_15)
+            let value_18 = Foundation.NSRegularExpression.Options(rawValue: value_16._0)
+            let value_19: RydshiftMirror.RustResult<Foundation.NSRegularExpression, any Swift.Error> = try RydshiftApple.Bridge.result({ () throws(any Swift.Error) -> Foundation.NSRegularExpression in
+                return try Foundation.NSRegularExpression(pattern: value_17, options: value_18)
+            }, { (given_1: Foundation.NSRegularExpression) throws(RydshiftMirror.Panic) -> Foundation.NSRegularExpression in
+                return given_1
+            })
+            block_3: do {
+                block_4: do {
+                    if !value_19.isOk {
+                        break block_4
+                    }
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("compiled\n")))
+                    return
+                }
+                block_5: do {
+                    if !(!value_19.isOk) {
+                        break block_5
+                    }
+                    let error: any Swift.Error = value_19.errValue
+                    do {
+                        var value_20: RydshiftMirror.Arguments
+                        let value_21 = error
+                        let temporary: RydshiftMirror.RustString = RydshiftApple.Bridge.rustText(value_21.localizedDescription)
+                        let args_2: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(!temporary.isEmpty)
+                        let value_22: Swift.Bool = args_2._0
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Boolean.Display.fmt(value_22, formatter_1)
+                        })]
+                        value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("rejected: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                        try RydshiftMirror.Io.print(value_20)
+                    }
+                    return
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+        }
+    }
+}

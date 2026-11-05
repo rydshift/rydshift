@@ -1,0 +1,37 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.module_visibility {
+    public enum naming {
+        public static func area() throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
+            return RydshiftMirror.Str("naming area")
+        }
+
+        public struct Counter {
+            public var value: Swift.UInt32
+
+            public var step: Swift.UInt32
+
+            public init(value: Swift.UInt32, step: Swift.UInt32) {
+                self.value = value
+                self.step = step
+            }
+        }
+    }
+}
+
+extension crate.module_visibility.naming.Counter {
+    public static func new(_ step: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.module_visibility.naming.Counter {
+        return crate.module_visibility.naming.Counter(value: (0 as Swift.UInt32), step: step)
+    }
+
+    public static func tick(_ this: inout crate.module_visibility.naming.Counter) throws(RydshiftMirror.Panic) -> () {
+        do {
+            let value = this.step
+            this.value = try RydshiftMirror.Integer<Swift.UInt32>.add(this.value, value, at: RydshiftMirror.Location(file: "fixtures/src/module_visibility.rs", line: (54 as Swift.UInt32), column: (13 as Swift.UInt32)))
+        }
+        return
+    }
+}

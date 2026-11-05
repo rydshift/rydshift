@@ -1,0 +1,985 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum drop_array_moves {
+        public struct Noisy {
+            public var _0: Swift.UInt8
+
+            public init(_ _0: Swift.UInt8) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.drop_array_moves.impl0.drop(&place)
+            }
+        }
+
+        public enum impl0 {
+            public typealias Value = crate.drop_array_moves.Noisy
+
+            public static func drop(_ this: inout crate.drop_array_moves.Noisy) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: Swift.UInt8 = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public static func whole() throws(RydshiftMirror.Panic) -> () {
+            let array: Swift.Array<crate.drop_array_moves.Noisy> = [crate.drop_array_moves.Noisy((1 as Swift.UInt8)), crate.drop_array_moves.Noisy((2 as Swift.UInt8))]
+            var holds_part: Swift.Bool = true
+            var holds_part_1: Swift.Bool = true
+            var live_array: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let value: Swift.Array<crate.drop_array_moves.Noisy> = array
+                let first: crate.drop_array_moves.Noisy = value[(0 as Swift.Int)]
+                let second: crate.drop_array_moves.Noisy = value[(1 as Swift.Int)]
+                holds_part = false
+                holds_part_1 = false
+                var live_first: Swift.Bool = true
+                var live_second: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value_1: RydshiftMirror.Arguments
+                        let args: (Swift.UInt8, Swift.UInt8) = (first._0, second._0)
+                        let value_2: Swift.UInt8 = args.0
+                        let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_2, formatter)
+                        })
+                        let value_3: Swift.UInt8 = args.1
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_3, formatter_1)
+                        })]
+                        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("took "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" and "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_1)
+                    }
+                    if RydshiftMirror.Live.holds(live_second) {
+                        live_second = false
+                        try crate.drop_array_moves.Noisy._drop(second)
+                    }
+                    if RydshiftMirror.Live.holds(live_first) {
+                        live_first = false
+                        try crate.drop_array_moves.Noisy._drop(first)
+                    }
+                    if RydshiftMirror.Live.holds(live_array) {
+                        live_array = false
+                        do throws(RydshiftMirror.Panic) {
+                            if RydshiftMirror.Live.holds(holds_part_1) {
+                                try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                }
+                            })
+                            throw dropping
+                        }
+                        if RydshiftMirror.Live.holds(holds_part) {
+                            try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                        }
+                    }
+                    return
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_second) {
+                            try crate.drop_array_moves.Noisy._drop(second)
+                        }
+                        if RydshiftMirror.Live.holds(live_first) {
+                            try crate.drop_array_moves.Noisy._drop(first)
+                        }
+                    })
+                    throw panic
+                }
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_array) {
+                        do throws(RydshiftMirror.Panic) {
+                            if RydshiftMirror.Live.holds(holds_part_1) {
+                                try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                }
+                            })
+                            throw dropping
+                        }
+                        if RydshiftMirror.Live.holds(holds_part) {
+                            try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                        }
+                    }
+                })
+                throw panic_1
+            }
+        }
+
+        public static func front() throws(RydshiftMirror.Panic) -> () {
+            let array: Swift.Array<crate.drop_array_moves.Noisy> = [crate.drop_array_moves.Noisy((3 as Swift.UInt8)), crate.drop_array_moves.Noisy((4 as Swift.UInt8)), crate.drop_array_moves.Noisy((5 as Swift.UInt8))]
+            var holds_part: Swift.Bool = true
+            var live_array: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let value: Swift.Array<crate.drop_array_moves.Noisy> = array
+                let first: crate.drop_array_moves.Noisy = value[(0 as Swift.Int)]
+                holds_part = false
+                var live_first: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value_1: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(first._0)
+                        let value_2: Swift.UInt8 = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_2, formatter)
+                        })]
+                        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("took "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_1)
+                    }
+                    if RydshiftMirror.Live.holds(live_first) {
+                        live_first = false
+                        try crate.drop_array_moves.Noisy._drop(first)
+                    }
+                    if RydshiftMirror.Live.holds(live_array) {
+                        live_array = false
+                        do throws(RydshiftMirror.Panic) {
+                            try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.drop_array_moves.Noisy._drop(array[(2 as Swift.Int)])
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                }
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            try crate.drop_array_moves.Noisy._drop(array[(2 as Swift.Int)])
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                }
+                            })
+                            throw dropping
+                        }
+                        if RydshiftMirror.Live.holds(holds_part) {
+                            try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                        }
+                    }
+                    return
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_first) {
+                            try crate.drop_array_moves.Noisy._drop(first)
+                        }
+                    })
+                    throw panic
+                }
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_array) {
+                        do throws(RydshiftMirror.Panic) {
+                            try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.drop_array_moves.Noisy._drop(array[(2 as Swift.Int)])
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                }
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            try crate.drop_array_moves.Noisy._drop(array[(2 as Swift.Int)])
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                }
+                            })
+                            throw dropping
+                        }
+                        if RydshiftMirror.Live.holds(holds_part) {
+                            try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                        }
+                    }
+                })
+                throw panic_1
+            }
+        }
+
+        public static func back() throws(RydshiftMirror.Panic) -> () {
+            let array: Swift.Array<crate.drop_array_moves.Noisy> = [crate.drop_array_moves.Noisy((6 as Swift.UInt8)), crate.drop_array_moves.Noisy((7 as Swift.UInt8)), crate.drop_array_moves.Noisy((8 as Swift.UInt8))]
+            var holds_part: Swift.Bool = true
+            var live_array: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let value: Swift.Array<crate.drop_array_moves.Noisy> = array
+                let last: crate.drop_array_moves.Noisy = value[(2 as Swift.Int)]
+                holds_part = false
+                var live_last: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value_1: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(last._0)
+                        let value_2: Swift.UInt8 = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_2, formatter)
+                        })]
+                        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("took "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_1)
+                    }
+                    if RydshiftMirror.Live.holds(live_last) {
+                        live_last = false
+                        try crate.drop_array_moves.Noisy._drop(last)
+                    }
+                    if RydshiftMirror.Live.holds(live_array) {
+                        live_array = false
+                        do throws(RydshiftMirror.Panic) {
+                            if RydshiftMirror.Live.holds(holds_part) {
+                                try crate.drop_array_moves.Noisy._drop(array[(2 as Swift.Int)])
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                            })
+                            throw dropping
+                        }
+                        try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                    }
+                    return
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_last) {
+                            try crate.drop_array_moves.Noisy._drop(last)
+                        }
+                    })
+                    throw panic
+                }
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_array) {
+                        do throws(RydshiftMirror.Panic) {
+                            if RydshiftMirror.Live.holds(holds_part) {
+                                try crate.drop_array_moves.Noisy._drop(array[(2 as Swift.Int)])
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                            })
+                            throw dropping
+                        }
+                        try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                    }
+                })
+                throw panic_1
+            }
+        }
+
+        public static func rest() throws(RydshiftMirror.Panic) -> () {
+            let array: Swift.Array<crate.drop_array_moves.Noisy> = [crate.drop_array_moves.Noisy((9 as Swift.UInt8)), crate.drop_array_moves.Noisy((10 as Swift.UInt8)), crate.drop_array_moves.Noisy((11 as Swift.UInt8)), crate.drop_array_moves.Noisy((12 as Swift.UInt8))]
+            var holds_part: Swift.Bool = true
+            var holds_part_1: Swift.Bool = true
+            var holds_part_2: Swift.Bool = true
+            var holds_part_3: Swift.Bool = true
+            var live_array: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let value: Swift.Array<crate.drop_array_moves.Noisy> = array
+                let first: crate.drop_array_moves.Noisy = value[(0 as Swift.Int)]
+                let middle: Swift.Array<crate.drop_array_moves.Noisy> = Swift.Array(value[(1 as Swift.Int) ..< (3 as Swift.Int)])
+                let last: crate.drop_array_moves.Noisy = value[(3 as Swift.Int)]
+                holds_part = false
+                holds_part_1 = false
+                holds_part_2 = false
+                holds_part_3 = false
+                var live_first: Swift.Bool = true
+                var live_middle: Swift.Bool = true
+                var live_last: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value_1: RydshiftMirror.Arguments
+                        let args: (Swift.UInt8, Swift.UInt, Swift.UInt8) = (first._0, Swift.UInt(middle[...].count), last._0)
+                        let value_2: Swift.UInt8 = args.0
+                        let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_2, formatter)
+                        })
+                        let value_3: Swift.UInt = args.1
+                        let value_6 = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_3, formatter_1)
+                        })
+                        let value_5: Swift.UInt8 = args.2
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, value_6, RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_5, formatter_2)
+                        })]
+                        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("took "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(", "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" in the middle, and "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_1)
+                    }
+                    if RydshiftMirror.Live.holds(live_last) {
+                        live_last = false
+                        try crate.drop_array_moves.Noisy._drop(last)
+                    }
+                    if RydshiftMirror.Live.holds(live_middle) {
+                        live_middle = false
+                        try RydshiftMirror.Panics.dropAll(middle, { (element: crate.drop_array_moves.Noisy) throws(RydshiftMirror.Panic) -> () in
+                            try crate.drop_array_moves.Noisy._drop(element)
+                        })
+                    }
+                    if RydshiftMirror.Live.holds(live_first) {
+                        live_first = false
+                        try crate.drop_array_moves.Noisy._drop(first)
+                    }
+                    if RydshiftMirror.Live.holds(live_array) {
+                        live_array = false
+                        do throws(RydshiftMirror.Panic) {
+                            if RydshiftMirror.Live.holds(holds_part_1) {
+                                try crate.drop_array_moves.Noisy._drop(array[(3 as Swift.Int)])
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(holds_part_3) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(2 as Swift.Int)])
+                                }
+                                if RydshiftMirror.Live.holds(holds_part_2) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                                }
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                }
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            if RydshiftMirror.Live.holds(holds_part_3) {
+                                try crate.drop_array_moves.Noisy._drop(array[(2 as Swift.Int)])
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(holds_part_2) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                                }
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                }
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            if RydshiftMirror.Live.holds(holds_part_2) {
+                                try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                }
+                            })
+                            throw dropping
+                        }
+                        if RydshiftMirror.Live.holds(holds_part) {
+                            try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                        }
+                    }
+                    return
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_last) {
+                            try crate.drop_array_moves.Noisy._drop(last)
+                        }
+                        if RydshiftMirror.Live.holds(live_middle) {
+                            try RydshiftMirror.Panics.dropAll(middle, { (element: crate.drop_array_moves.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                try crate.drop_array_moves.Noisy._drop(element)
+                            })
+                        }
+                        if RydshiftMirror.Live.holds(live_first) {
+                            try crate.drop_array_moves.Noisy._drop(first)
+                        }
+                    })
+                    throw panic
+                }
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_array) {
+                        do throws(RydshiftMirror.Panic) {
+                            if RydshiftMirror.Live.holds(holds_part_1) {
+                                try crate.drop_array_moves.Noisy._drop(array[(3 as Swift.Int)])
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(holds_part_3) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(2 as Swift.Int)])
+                                }
+                                if RydshiftMirror.Live.holds(holds_part_2) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                                }
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                }
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            if RydshiftMirror.Live.holds(holds_part_3) {
+                                try crate.drop_array_moves.Noisy._drop(array[(2 as Swift.Int)])
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(holds_part_2) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                                }
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                }
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            if RydshiftMirror.Live.holds(holds_part_2) {
+                                try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                }
+                            })
+                            throw dropping
+                        }
+                        if RydshiftMirror.Live.holds(holds_part) {
+                            try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                        }
+                    }
+                })
+                throw panic_1
+            }
+        }
+
+        public static func nested() throws(RydshiftMirror.Panic) -> () {
+            let array: Swift.Array<(crate.drop_array_moves.Noisy, crate.drop_array_moves.Noisy)> = [(crate.drop_array_moves.Noisy((13 as Swift.UInt8)), crate.drop_array_moves.Noisy((14 as Swift.UInt8))), (crate.drop_array_moves.Noisy((15 as Swift.UInt8)), crate.drop_array_moves.Noisy((16 as Swift.UInt8)))]
+            var holds_part: Swift.Bool = true
+            var live_array: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let value: Swift.Array<(crate.drop_array_moves.Noisy, crate.drop_array_moves.Noisy)> = array
+                let left: crate.drop_array_moves.Noisy = value[(0 as Swift.Int)].0
+                holds_part = false
+                var live_left: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value_1: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(left._0)
+                        let value_2: Swift.UInt8 = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_2, formatter)
+                        })]
+                        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("took "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_1)
+                    }
+                    if RydshiftMirror.Live.holds(live_left) {
+                        live_left = false
+                        try crate.drop_array_moves.Noisy._drop(left)
+                    }
+                    if RydshiftMirror.Live.holds(live_array) {
+                        live_array = false
+                        do throws(RydshiftMirror.Panic) {
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)].0)
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)].1)
+                                })
+                                throw dropping
+                            }
+                            try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)].1)
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                do throws(RydshiftMirror.Panic) {
+                                    if RydshiftMirror.Live.holds(holds_part) {
+                                        try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)].0)
+                                    }
+                                } catch let dropping {
+                                    RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                        try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)].1)
+                                    })
+                                    throw dropping
+                                }
+                                try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)].1)
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            if RydshiftMirror.Live.holds(holds_part) {
+                                try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)].0)
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)].1)
+                            })
+                            throw dropping
+                        }
+                        try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)].1)
+                    }
+                    return
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_left) {
+                            try crate.drop_array_moves.Noisy._drop(left)
+                        }
+                    })
+                    throw panic
+                }
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_array) {
+                        do throws(RydshiftMirror.Panic) {
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)].0)
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)].1)
+                                })
+                                throw dropping
+                            }
+                            try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)].1)
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                do throws(RydshiftMirror.Panic) {
+                                    if RydshiftMirror.Live.holds(holds_part) {
+                                        try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)].0)
+                                    }
+                                } catch let dropping {
+                                    RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                        try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)].1)
+                                    })
+                                    throw dropping
+                                }
+                                try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)].1)
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            if RydshiftMirror.Live.holds(holds_part) {
+                                try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)].0)
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)].1)
+                            })
+                            throw dropping
+                        }
+                        try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)].1)
+                    }
+                })
+                throw panic_1
+            }
+        }
+
+        public static func matched(_ array: Swift.Array<crate.drop_array_moves.Noisy>) throws(RydshiftMirror.Panic) -> () {
+            var holds_part: Swift.Bool = true
+            var live_array: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let value: Swift.Array<crate.drop_array_moves.Noisy> = array
+                block: do {
+                    block_1: do {
+                        if !(value[(0 as Swift.Int)]._0 == (0 as Swift.UInt8)) {
+                            break block_1
+                        }
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("starts at zero\n")))
+                        if RydshiftMirror.Live.holds(live_array) {
+                            live_array = false
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.drop_array_moves.Noisy._drop(array[(2 as Swift.Int)])
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(holds_part) {
+                                        try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                                    }
+                                    try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                })
+                                throw dropping
+                            }
+                            do throws(RydshiftMirror.Panic) {
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                                }
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                })
+                                throw dropping
+                            }
+                            try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                        }
+                        return
+                    }
+                    block_2: do {
+                        let middle: crate.drop_array_moves.Noisy = value[(1 as Swift.Int)]
+                        var live_middle: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            holds_part = false
+                            do {
+                                var value_1: RydshiftMirror.Arguments
+                                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(middle._0)
+                                let value_2: Swift.UInt8 = args._0
+                                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_2, formatter)
+                                })]
+                                value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("middle "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                                try RydshiftMirror.Io.print(value_1)
+                            }
+                            if RydshiftMirror.Live.holds(live_middle) {
+                                live_middle = false
+                                try crate.drop_array_moves.Noisy._drop(middle)
+                            }
+                            if RydshiftMirror.Live.holds(live_array) {
+                                live_array = false
+                                do throws(RydshiftMirror.Panic) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(2 as Swift.Int)])
+                                } catch let dropping {
+                                    RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(holds_part) {
+                                            try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                                        }
+                                        try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                    })
+                                    throw dropping
+                                }
+                                do throws(RydshiftMirror.Panic) {
+                                    if RydshiftMirror.Live.holds(holds_part) {
+                                        try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                                    }
+                                } catch let dropping {
+                                    RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                        try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                                    })
+                                    throw dropping
+                                }
+                                try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                            }
+                            return
+                        } catch let panic {
+                            RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_middle) {
+                                    try crate.drop_array_moves.Noisy._drop(middle)
+                                }
+                            })
+                            throw panic
+                        }
+                    }
+                }
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_array) {
+                        do throws(RydshiftMirror.Panic) {
+                            try crate.drop_array_moves.Noisy._drop(array[(2 as Swift.Int)])
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                                }
+                                try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            if RydshiftMirror.Live.holds(holds_part) {
+                                try crate.drop_array_moves.Noisy._drop(array[(1 as Swift.Int)])
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                            })
+                            throw dropping
+                        }
+                        try crate.drop_array_moves.Noisy._drop(array[(0 as Swift.Int)])
+                    }
+                })
+                throw panic_1
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try crate.drop_array_moves.whole()
+            try crate.drop_array_moves.front()
+            try crate.drop_array_moves.back()
+            try crate.drop_array_moves.rest()
+            try crate.drop_array_moves.nested()
+            try crate.drop_array_moves.matched([crate.drop_array_moves.Noisy((17 as Swift.UInt8)), crate.drop_array_moves.Noisy((18 as Swift.UInt8)), crate.drop_array_moves.Noisy((19 as Swift.UInt8))])
+            try crate.drop_array_moves.alternatives()
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("end of main\n")))
+            return
+        }
+
+        public static func either(_ pair: (Swift.Optional<crate.drop_array_moves.Noisy>, Swift.Optional<crate.drop_array_moves.Noisy>)) throws(RydshiftMirror.Panic) -> () {
+            var holds_part: Swift.Bool = true
+            var holds_part_1: Swift.Bool = true
+            var live_pair: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    let value: (Swift.Optional<crate.drop_array_moves.Noisy>, Swift.Optional<crate.drop_array_moves.Noisy>) = pair
+                    block: do {
+                        block_1: do {
+                            if !((value.0 != nil) || ((value.0 == nil) && (value.1 != nil))) {
+                                break block_1
+                            }
+                            let kept: crate.drop_array_moves.Noisy = { () -> crate.drop_array_moves.Noisy in
+                                if value.0 != nil {
+                                    return value.0!
+                                }
+                                return value.1!
+                            }()
+                            do throws(RydshiftMirror.Panic) {
+                                if value.0 != nil {
+                                    holds_part = false
+                                }
+                                if (!(value.0 != nil)) && ((value.0 == nil) && (value.1 != nil)) {
+                                    holds_part_1 = false
+                                }
+                                do {
+                                    var value_1: RydshiftMirror.Arguments
+                                    let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(kept._0)
+                                    let value_2: Swift.UInt8 = args._0
+                                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_2, formatter)
+                                    })]
+                                    value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("kept "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                                    try RydshiftMirror.Io.print(value_1)
+                                }
+                            } catch let panic {
+                                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.drop_array_moves.Noisy._drop(kept)
+                                })
+                                throw panic
+                            }
+                            try crate.drop_array_moves.Noisy._drop(kept)
+                            break block
+                        }
+                        block_2: do {
+                            if !((value.0 == nil) && (value.1 == nil)) {
+                                break block_2
+                            }
+                            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("none\n")))
+                            break block
+                        }
+                        RydshiftMirror.Panics.unmatched()
+                    }
+                }
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("after the match\n")))
+                if RydshiftMirror.Live.holds(live_pair) {
+                    live_pair = false
+                    do throws(RydshiftMirror.Panic) {
+                        if case .`some`(let part1_1_0) = pair.0 {
+                            if RydshiftMirror.Live.holds(holds_part) {
+                                try crate.drop_array_moves.Noisy._drop(part1_1_0)
+                            }
+                        }
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let part1_1_0) = pair.1 {
+                                if RydshiftMirror.Live.holds(holds_part_1) {
+                                    try crate.drop_array_moves.Noisy._drop(part1_1_0)
+                                }
+                            }
+                        })
+                        throw dropping
+                    }
+                    if case .`some`(let part1_1_0) = pair.1 {
+                        if RydshiftMirror.Live.holds(holds_part_1) {
+                            try crate.drop_array_moves.Noisy._drop(part1_1_0)
+                        }
+                    }
+                }
+                return
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_pair) {
+                        do throws(RydshiftMirror.Panic) {
+                            if case .`some`(let part1_1_0) = pair.0 {
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(part1_1_0)
+                                }
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let part1_1_0) = pair.1 {
+                                    if RydshiftMirror.Live.holds(holds_part_1) {
+                                        try crate.drop_array_moves.Noisy._drop(part1_1_0)
+                                    }
+                                }
+                            })
+                            throw dropping
+                        }
+                        if case .`some`(let part1_1_0) = pair.1 {
+                            if RydshiftMirror.Live.holds(holds_part_1) {
+                                try crate.drop_array_moves.Noisy._drop(part1_1_0)
+                            }
+                        }
+                    }
+                })
+                throw panic_1
+            }
+        }
+
+        public static func alternatives() throws(RydshiftMirror.Panic) -> () {
+            try crate.drop_array_moves.either((Swift.Optional<crate.drop_array_moves.Noisy>.`some`(crate.drop_array_moves.Noisy((20 as Swift.UInt8))), Swift.Optional<crate.drop_array_moves.Noisy>.`some`(crate.drop_array_moves.Noisy((21 as Swift.UInt8)))))
+            try crate.drop_array_moves.either((Swift.Optional<crate.drop_array_moves.Noisy>.none, Swift.Optional<crate.drop_array_moves.Noisy>.`some`(crate.drop_array_moves.Noisy((22 as Swift.UInt8)))))
+            try crate.drop_array_moves.either((Swift.Optional<crate.drop_array_moves.Noisy>.none, Swift.Optional<crate.drop_array_moves.Noisy>.none))
+            let nested: (Swift.Optional<crate.drop_array_moves.Noisy>, (Swift.Optional<crate.drop_array_moves.Noisy>, crate.drop_array_moves.Noisy)) = (Swift.Optional<crate.drop_array_moves.Noisy>.`some`(crate.drop_array_moves.Noisy((23 as Swift.UInt8))), (Swift.Optional<crate.drop_array_moves.Noisy>.`some`(crate.drop_array_moves.Noisy((24 as Swift.UInt8))), crate.drop_array_moves.Noisy((25 as Swift.UInt8))))
+            var holds_part: Swift.Bool = true
+            var holds_part_1: Swift.Bool = true
+            var live_nested: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                block: do {
+                    block_1: do {
+                        let value: (Swift.Optional<crate.drop_array_moves.Noisy>, (Swift.Optional<crate.drop_array_moves.Noisy>, crate.drop_array_moves.Noisy)) = nested
+                        if !(((value.0 != nil) && (value.1.0 != nil)) || ((value.0 == nil) && (value.1.0 != nil))) {
+                            break block_1
+                        }
+                        let first: crate.drop_array_moves.Noisy = { () -> crate.drop_array_moves.Noisy in
+                            if (value.0 != nil) && (value.1.0 != nil) {
+                                return value.0!
+                            }
+                            return value.1.0!
+                        }()
+                        do throws(RydshiftMirror.Panic) {
+                            if (value.0 != nil) && (value.1.0 != nil) {
+                                holds_part = false
+                            }
+                            if (!((value.0 != nil) && (value.1.0 != nil))) && ((value.0 == nil) && (value.1.0 != nil)) {
+                                holds_part_1 = false
+                            }
+                            do {
+                                var value_1: RydshiftMirror.Arguments
+                                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(first._0)
+                                let value_2: Swift.UInt8 = args._0
+                                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_2, formatter)
+                                })]
+                                value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("first "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                                try RydshiftMirror.Io.print(value_1)
+                            }
+                        } catch let panic {
+                            RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.drop_array_moves.Noisy._drop(first)
+                            })
+                            throw panic
+                        }
+                        try crate.drop_array_moves.Noisy._drop(first)
+                        break block
+                    }
+                }
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("end of alternatives\n")))
+                if RydshiftMirror.Live.holds(live_nested) {
+                    live_nested = false
+                    do throws(RydshiftMirror.Panic) {
+                        if case .`some`(let part1_1_0) = nested.0 {
+                            if RydshiftMirror.Live.holds(holds_part) {
+                                try crate.drop_array_moves.Noisy._drop(part1_1_0)
+                            }
+                        }
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            do throws(RydshiftMirror.Panic) {
+                                if case .`some`(let part2_1_0) = nested.1.0 {
+                                    if RydshiftMirror.Live.holds(holds_part_1) {
+                                        try crate.drop_array_moves.Noisy._drop(part2_1_0)
+                                    }
+                                }
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.drop_array_moves.Noisy._drop(nested.1.1)
+                                })
+                                throw dropping
+                            }
+                            try crate.drop_array_moves.Noisy._drop(nested.1.1)
+                        })
+                        throw dropping
+                    }
+                    do throws(RydshiftMirror.Panic) {
+                        if case .`some`(let part2_1_0) = nested.1.0 {
+                            if RydshiftMirror.Live.holds(holds_part_1) {
+                                try crate.drop_array_moves.Noisy._drop(part2_1_0)
+                            }
+                        }
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            try crate.drop_array_moves.Noisy._drop(nested.1.1)
+                        })
+                        throw dropping
+                    }
+                    try crate.drop_array_moves.Noisy._drop(nested.1.1)
+                }
+                return
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_nested) {
+                        do throws(RydshiftMirror.Panic) {
+                            if case .`some`(let part1_1_0) = nested.0 {
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.drop_array_moves.Noisy._drop(part1_1_0)
+                                }
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                do throws(RydshiftMirror.Panic) {
+                                    if case .`some`(let part2_1_0) = nested.1.0 {
+                                        if RydshiftMirror.Live.holds(holds_part_1) {
+                                            try crate.drop_array_moves.Noisy._drop(part2_1_0)
+                                        }
+                                    }
+                                } catch let dropping {
+                                    RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                        try crate.drop_array_moves.Noisy._drop(nested.1.1)
+                                    })
+                                    throw dropping
+                                }
+                                try crate.drop_array_moves.Noisy._drop(nested.1.1)
+                            })
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            if case .`some`(let part2_1_0) = nested.1.0 {
+                                if RydshiftMirror.Live.holds(holds_part_1) {
+                                    try crate.drop_array_moves.Noisy._drop(part2_1_0)
+                                }
+                            }
+                        } catch let dropping {
+                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.drop_array_moves.Noisy._drop(nested.1.1)
+                            })
+                            throw dropping
+                        }
+                        try crate.drop_array_moves.Noisy._drop(nested.1.1)
+                    }
+                })
+                throw panic_1
+            }
+        }
+    }
+}

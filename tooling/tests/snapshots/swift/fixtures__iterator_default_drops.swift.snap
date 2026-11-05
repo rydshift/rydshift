@@ -1,0 +1,1546 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum iterator_default_drops {
+        public struct Loud {
+            public var _0: Swift.UInt32
+
+            public init(_ _0: Swift.UInt32) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.iterator_default_drops.impl0.drop(&place)
+            }
+        }
+
+        public enum impl0 {
+            public typealias Value = crate.iterator_default_drops.Loud
+
+            public static func drop(_ this: inout crate.iterator_default_drops.Loud) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: Swift.UInt32 = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop loud "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public struct Louds {
+            public var given: Swift.UInt32
+
+            public var end: Swift.UInt32
+
+            public init(given: Swift.UInt32, end: Swift.UInt32) {
+                self.given = given
+                self.end = end
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.iterator_default_drops.impl3.drop(&place)
+            }
+        }
+
+        public enum impl2: RydshiftMirror.IteratorImplWitness {
+            public typealias Value = crate.iterator_default_drops.Louds
+
+            public typealias Item = crate.iterator_default_drops.Loud
+
+            public static func _dropItem(_ dropped: crate.iterator_default_drops.Loud) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Loud._drop(dropped)
+            }
+
+            public static func _dropValue(_ dropped: crate.iterator_default_drops.Louds) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Louds._drop(dropped)
+            }
+
+            public static func next(_ this: RydshiftMirror.MutRef<crate.iterator_default_drops.Louds>) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_default_drops.Loud> {
+                if this.value.given == this.value.end {
+                    return Swift.Optional<crate.iterator_default_drops.Loud>.none
+                }
+                do {
+                    let value = this
+                    value.value.given = try RydshiftMirror.Integer<Swift.UInt32>.add(value.value.given, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_default_drops.rs", line: (32 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+                return Swift.Optional<crate.iterator_default_drops.Loud>.`some`(crate.iterator_default_drops.Loud(this.value.given))
+            }
+        }
+
+        public enum impl3 {
+            public typealias Value = crate.iterator_default_drops.Louds
+
+            public static func drop(_ this: inout crate.iterator_default_drops.Louds) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this.given)
+                    let value_1: Swift.UInt32 = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop louds at "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public struct Tally {
+            public var left: Swift.UInt
+
+            public init(left: Swift.UInt) {
+                self.left = left
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.iterator_default_drops.impl5.drop(&place)
+            }
+        }
+
+        public enum impl4: RydshiftMirror.IteratorImplWitness {
+            public typealias Value = crate.iterator_default_drops.Tally
+
+            public typealias Item = crate.iterator_default_drops.Loud
+
+            public static func _dropItem(_ dropped: crate.iterator_default_drops.Loud) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Loud._drop(dropped)
+            }
+
+            public static func _dropValue(_ dropped: crate.iterator_default_drops.Tally) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Tally._drop(dropped)
+            }
+
+            public static func next(_ this: RydshiftMirror.MutRef<crate.iterator_default_drops.Tally>) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_default_drops.Loud> {
+                if this.value.left == (0 as Swift.UInt) {
+                    return Swift.Optional<crate.iterator_default_drops.Loud>.none
+                }
+                do {
+                    let value = this
+                    value.value.left = try RydshiftMirror.Integer<Swift.UInt>.sub(value.value.left, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/iterator_default_drops.rs", line: (55 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+                return Swift.Optional<crate.iterator_default_drops.Loud>.`some`(crate.iterator_default_drops.Loud((70 as Swift.UInt32)))
+            }
+
+            public static func count(_ this: crate.iterator_default_drops.Tally) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                var live_this: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(this.left)
+                        let value_1: Swift.UInt = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                        })]
+                        value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("tally counts "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value)
+                    }
+                    let result: Swift.UInt = this.left
+                    if RydshiftMirror.Live.holds(live_this) {
+                        live_this = false
+                        try crate.iterator_default_drops.Tally._drop(this)
+                    }
+                    return result
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_this) {
+                            try crate.iterator_default_drops.Tally._drop(this)
+                        }
+                    })
+                    throw panic
+                }
+            }
+        }
+
+        public enum impl5 {
+            public typealias Value = crate.iterator_default_drops.Tally
+
+            public static func drop(_ this: inout crate.iterator_default_drops.Tally) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(this.left)
+                    let value_1: Swift.UInt = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop tally at "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public struct Fragile {
+            public var _0: Swift.UInt32
+
+            public init(_ _0: Swift.UInt32) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.iterator_default_drops.impl6.drop(&place)
+            }
+        }
+
+        public enum impl6 {
+            public typealias Value = crate.iterator_default_drops.Fragile
+
+            public static func drop(_ this: inout crate.iterator_default_drops.Fragile) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: Swift.UInt32 = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop fragile "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                if this._0 == (2 as Swift.UInt32) {
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("fragile 2 broke")), at: RydshiftMirror.Location(file: "fixtures/src/iterator_default_drops.rs", line: (78 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                } else {
+                    return
+                }
+            }
+        }
+
+        public struct Fragiles {
+            public var given: Swift.UInt32
+
+            public init(given: Swift.UInt32) {
+                self.given = given
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.iterator_default_drops.impl13.drop(&place)
+            }
+        }
+
+        public struct Folded {
+            public var left: Swift.UInt32
+
+            public init(left: Swift.UInt32) {
+                self.left = left
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.iterator_default_drops.impl8.drop(&place)
+            }
+        }
+
+        public enum impl7: RydshiftMirror.IteratorImplWitness {
+            public typealias Value = crate.iterator_default_drops.Folded
+
+            public typealias Item = ()
+
+            public static func _dropItem(_ dropped: ()) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func _dropValue(_ dropped: crate.iterator_default_drops.Folded) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Folded._drop(dropped)
+            }
+
+            public static func next(_ this: RydshiftMirror.MutRef<crate.iterator_default_drops.Folded>) throws(RydshiftMirror.Panic) -> Swift.Optional<()> {
+                if this.value.left == (0 as Swift.UInt32) {
+                    return Swift.Optional<()>.none
+                }
+                do {
+                    let value = this
+                    value.value.left = try RydshiftMirror.Integer<Swift.UInt32>.sub(value.value.left, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_default_drops.rs", line: (100 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+                return Swift.Optional<()>.`some`(())
+            }
+
+            public static func fold<Accumulated>(_ this: crate.iterator_default_drops.Folded, _ initial: Accumulated, _ folder: RydshiftMirror.Owning<Accumulated, (), Accumulated>) throws(RydshiftMirror.Panic) -> Accumulated {
+                var this_1: crate.iterator_default_drops.Folded = this
+                var live_this_1: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    var live_folder: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            var value: RydshiftMirror.Arguments
+                            let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this_1.left)
+                            let value_1: Swift.UInt32 = args._0
+                            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                            })]
+                            value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("own fold at "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                            try RydshiftMirror.Io.print(value)
+                        }
+                        var accumulated: Accumulated = initial
+                        block: while true {
+                            block_1: do {
+                                block_2: do {
+                                    let value_2: Swift.Optional<()> = try crate.iterator_default_drops.impl7.next(RydshiftMirror.MutRef(get: { () -> crate.iterator_default_drops.Folded in
+                                        return this_1
+                                    }, set: { (written: crate.iterator_default_drops.Folded) -> () in
+                                        this_1 = written
+                                    }))
+                                    if !(value_2 != nil) {
+                                        break block_2
+                                    }
+                                    let item: () = value_2!
+                                    do {
+                                        let value_3: Accumulated = try folder.call(accumulated, item)
+                                        accumulated = value_3
+                                    }
+                                    break block_1
+                                }
+                                break block
+                            }
+                        }
+                        let result: Accumulated = accumulated
+                        if RydshiftMirror.Live.holds(live_folder) {
+                            live_folder = false
+                            try folder.drop()
+                        }
+                        if RydshiftMirror.Live.holds(live_this_1) {
+                            live_this_1 = false
+                            try crate.iterator_default_drops.Folded._drop(this_1)
+                        }
+                        return result
+                    } catch let panic {
+                        RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_folder) {
+                                try folder.drop()
+                            }
+                        })
+                        throw panic
+                    }
+                } catch let panic_1 {
+                    RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_this_1) {
+                            try crate.iterator_default_drops.Folded._drop(this_1)
+                        }
+                    })
+                    throw panic_1
+                }
+            }
+        }
+
+        public enum impl8 {
+            public typealias Value = crate.iterator_default_drops.Folded
+
+            public static func drop(_ this: inout crate.iterator_default_drops.Folded) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this.left)
+                    let value_1: Swift.UInt32 = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop folded at "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public struct Falling {
+            public var _0: Swift.UInt32
+
+            public init(_ _0: Swift.UInt32) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.iterator_default_drops.impl9.drop(&place)
+            }
+        }
+
+        public enum impl9 {
+            public typealias Value = crate.iterator_default_drops.Falling
+
+            public static func drop(_ this: inout crate.iterator_default_drops.Falling) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: Swift.UInt32 = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop falling "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public struct Fallings {
+            public var given: Swift.UInt32
+
+            public var end: Swift.UInt32
+
+            public init(given: Swift.UInt32, end: Swift.UInt32) {
+                self.given = given
+                self.end = end
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.iterator_default_drops.impl11.drop(&place)
+            }
+        }
+
+        public enum impl10: RydshiftMirror.IteratorImplWitness {
+            public typealias Value = crate.iterator_default_drops.Fallings
+
+            public typealias Item = crate.iterator_default_drops.Falling
+
+            public static func _dropItem(_ dropped: crate.iterator_default_drops.Falling) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Falling._drop(dropped)
+            }
+
+            public static func _dropValue(_ dropped: crate.iterator_default_drops.Fallings) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Fallings._drop(dropped)
+            }
+
+            public static func next(_ this: RydshiftMirror.MutRef<crate.iterator_default_drops.Fallings>) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_default_drops.Falling> {
+                if this.value.given == this.value.end {
+                    return Swift.Optional<crate.iterator_default_drops.Falling>.none
+                }
+                do {
+                    let value = this
+                    value.value.given = try RydshiftMirror.Integer<Swift.UInt32>.add(value.value.given, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_default_drops.rs", line: (147 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+                return Swift.Optional<crate.iterator_default_drops.Falling>.`some`(crate.iterator_default_drops.Falling(this.value.given))
+            }
+        }
+
+        public enum impl11 {
+            public typealias Value = crate.iterator_default_drops.Fallings
+
+            public static func drop(_ this: inout crate.iterator_default_drops.Fallings) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this.given)
+                    let value_1: Swift.UInt32 = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop fallings at "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public enum impl12: RydshiftMirror.IteratorImplWitness {
+            public typealias Value = crate.iterator_default_drops.Fragiles
+
+            public typealias Item = crate.iterator_default_drops.Fragile
+
+            public static func _dropItem(_ dropped: crate.iterator_default_drops.Fragile) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Fragile._drop(dropped)
+            }
+
+            public static func _dropValue(_ dropped: crate.iterator_default_drops.Fragiles) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Fragiles._drop(dropped)
+            }
+
+            public static func next(_ this: RydshiftMirror.MutRef<crate.iterator_default_drops.Fragiles>) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_default_drops.Fragile> {
+                if this.value.given == (4 as Swift.UInt32) {
+                    return Swift.Optional<crate.iterator_default_drops.Fragile>.none
+                }
+                do {
+                    let value = this
+                    value.value.given = try RydshiftMirror.Integer<Swift.UInt32>.add(value.value.given, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_default_drops.rs", line: (165 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+                return Swift.Optional<crate.iterator_default_drops.Fragile>.`some`(crate.iterator_default_drops.Fragile(this.value.given))
+            }
+        }
+
+        public enum impl13 {
+            public typealias Value = crate.iterator_default_drops.Fragiles
+
+            public static func drop(_ this: inout crate.iterator_default_drops.Fragiles) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this.given)
+                    let value_1: Swift.UInt32 = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop fragiles at "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public static func counted<I, Witness1: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ items: I, _ witness1: Witness1.Type, _ dropI: DropI.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness1.Value == I, DropI.Value == I, DropItem1.Value == Witness1.Item {
+            var live_items: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_items = false
+                let value = RydshiftMirror.SteppedOwning<Witness1>(items, { (dropped: I) throws(RydshiftMirror.Panic) -> () in
+                    try DropI.drop(dropped)
+                }).dropping({ (dropped: Witness1.Item) throws(RydshiftMirror.Panic) -> () in
+                    try DropItem1.drop(dropped)
+                })
+                let result: Swift.UInt = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
+                    return try value.count(at: RydshiftMirror.Location(file: "fixtures/src/iterator_default_drops.rs", line: (177 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                }, { () throws(RydshiftMirror.Panic) -> () in
+                    try value.drop()
+                })
+                if RydshiftMirror.Live.holds(live_items) {
+                    live_items = false
+                    try DropI.drop(items)
+                }
+                return result
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items) {
+                        try DropI.drop(items)
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func lasted<I, Witness1: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ items: I, _ witness1: Witness1.Type, _ dropI: DropI.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Witness1.Item> where Witness1.Value == I, DropI.Value == I, DropItem1.Value == Witness1.Item {
+            var live_items: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_items = false
+                let value = RydshiftMirror.SteppedOwning<Witness1>(items, { (dropped: I) throws(RydshiftMirror.Panic) -> () in
+                    try DropI.drop(dropped)
+                }).dropping({ (dropped: Witness1.Item) throws(RydshiftMirror.Panic) -> () in
+                    try DropItem1.drop(dropped)
+                })
+                let result: Swift.Optional<Witness1.Item> = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.Optional<Witness1.Item> in
+                    return try value.last(at: RydshiftMirror.Location(file: "fixtures/src/iterator_default_drops.rs", line: (181 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                }, { () throws(RydshiftMirror.Panic) -> () in
+                    try value.drop()
+                })
+                if RydshiftMirror.Live.holds(live_items) {
+                    live_items = false
+                    try DropI.drop(items)
+                }
+                return result
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items) {
+                        try DropI.drop(items)
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func nth_of<I, Witness1: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ items: I, _ index: Swift.UInt, _ witness1: Witness1.Type, _ dropI: DropI.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Witness1.Item> where Witness1.Value == I, DropI.Value == I, DropItem1.Value == Witness1.Item {
+            var items_1: I = items
+            var live_items_1: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let found: Swift.Optional<Witness1.Item> = try RydshiftMirror.Borrowed<Witness1>(RydshiftMirror.MutRef(get: { () -> I in
+                    return items_1
+                }, set: { (written: I) -> () in
+                    items_1 = written
+                })).dropping({ (dropped: Witness1.Item) throws(RydshiftMirror.Panic) -> () in
+                    try DropItem1.drop(dropped)
+                }).nth(index)
+                var live_found: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("nth taken\n")))
+                    live_found = false
+                    let result: Swift.Optional<Witness1.Item> = found
+                    if RydshiftMirror.Live.holds(live_found) {
+                        live_found = false
+                        if case .`some`(let payload) = found {
+                            try DropItem1.drop(payload)
+                        }
+                    }
+                    if RydshiftMirror.Live.holds(live_items_1) {
+                        live_items_1 = false
+                        try DropI.drop(items_1)
+                    }
+                    return result
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_found) {
+                            if case .`some`(let payload) = found {
+                                try DropItem1.drop(payload)
+                            }
+                        }
+                    })
+                    throw panic
+                }
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items_1) {
+                        try DropI.drop(items_1)
+                    }
+                })
+                throw panic_1
+            }
+        }
+
+        public static func counted_all<J, Witness1: RydshiftMirror.IntoIteratorWitness, DropJ: RydshiftMirror.DropGlue, DropIntoIter1: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ items: J, _ witness1: Witness1.Type, _ dropJ: DropJ.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness1.Value == J, DropJ.Value == J, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
+            var live_items: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_items = false
+                let value = RydshiftMirror.SteppedOwning<Witness1.IntoIterBound0>(try Witness1.intoIter(items), { (dropped: Witness1.IntoIter) throws(RydshiftMirror.Panic) -> () in
+                    try DropIntoIter1.drop(dropped)
+                }).dropping({ (dropped: Witness1.Item) throws(RydshiftMirror.Panic) -> () in
+                    try DropItem1.drop(dropped)
+                })
+                let result: Swift.UInt = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
+                    return try value.count(at: RydshiftMirror.Location(file: "fixtures/src/iterator_default_drops.rs", line: (191 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                }, { () throws(RydshiftMirror.Panic) -> () in
+                    try value.drop()
+                })
+                if RydshiftMirror.Live.holds(live_items) {
+                    live_items = false
+                    try DropJ.drop(items)
+                }
+                return result
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items) {
+                        try DropJ.drop(items)
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func lasted_all<J, Witness1: RydshiftMirror.IntoIteratorWitness, DropJ: RydshiftMirror.DropGlue, DropIntoIter1: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ items: J, _ witness1: Witness1.Type, _ dropJ: DropJ.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Witness1.Item> where Witness1.Value == J, DropJ.Value == J, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
+            var live_items: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_items = false
+                let value = RydshiftMirror.SteppedOwning<Witness1.IntoIterBound0>(try Witness1.intoIter(items), { (dropped: Witness1.IntoIter) throws(RydshiftMirror.Panic) -> () in
+                    try DropIntoIter1.drop(dropped)
+                }).dropping({ (dropped: Witness1.Item) throws(RydshiftMirror.Panic) -> () in
+                    try DropItem1.drop(dropped)
+                })
+                let result: Swift.Optional<Witness1.Item> = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.Optional<Witness1.Item> in
+                    return try value.last(at: RydshiftMirror.Location(file: "fixtures/src/iterator_default_drops.rs", line: (195 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                }, { () throws(RydshiftMirror.Panic) -> () in
+                    try value.drop()
+                })
+                if RydshiftMirror.Live.holds(live_items) {
+                    live_items = false
+                    try DropJ.drop(items)
+                }
+                return result
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items) {
+                        try DropJ.drop(items)
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func sum_folded<Items, Witness1: RydshiftMirror.IteratorWitness, DropItems: RydshiftMirror.DropGlue>(_ items: Items, _ witness1: Witness1.Type, _ dropItems: DropItems.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == Items, Witness1.Item == (), DropItems.Value == Items {
+            var live_items: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_items = false
+                let value = RydshiftMirror.SteppedOwning<Witness1>(items, { (dropped: Items) throws(RydshiftMirror.Panic) -> () in
+                    try DropItems.drop(dropped)
+                }).map({ (parameter: ()) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                    return (1 as Swift.UInt32)
+                })
+                let total: Swift.UInt32 = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                    return try value.accumulate((0 as Swift.UInt32), RydshiftMirror.Integer<Swift.UInt32>.sumAdd)
+                }, { () throws(RydshiftMirror.Panic) -> () in
+                    try value.drop()
+                })
+                do {
+                    var value_1: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(total)
+                    let value_2: Swift.UInt32 = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_2, formatter)
+                    })]
+                    value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("sum "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value_1)
+                }
+                if RydshiftMirror.Live.holds(live_items) {
+                    live_items = false
+                    try DropItems.drop(items)
+                }
+                return
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items) {
+                        try DropItems.drop(items)
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func collect_folded<Items, Witness1: RydshiftMirror.IteratorWitness, DropItems: RydshiftMirror.DropGlue>(_ items: Items, _ witness1: Witness1.Type, _ dropItems: DropItems.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == Items, Witness1.Item == (), DropItems.Value == Items {
+            var live_items: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_items = false
+                let collected: () = try RydshiftMirror.SteppedOwning<Witness1>(items, { (dropped: Items) throws(RydshiftMirror.Panic) -> () in
+                    try DropItems.drop(dropped)
+                }).collectUnit()
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<()> = RydshiftMirror.Tuple1(collected)
+                    let value_1: () = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Unit.Debug.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("collect "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                if RydshiftMirror.Live.holds(live_items) {
+                    live_items = false
+                    try DropItems.drop(items)
+                }
+                return
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items) {
+                        try DropItems.drop(items)
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func for_each_folded<Items, Witness1: RydshiftMirror.IteratorWitness, DropItems: RydshiftMirror.DropGlue>(_ items: Items, _ witness1: Witness1.Type, _ dropItems: DropItems.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == Items, Witness1.Item == (), DropItems.Value == Items {
+            var live_items: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    live_items = false
+                    let value = RydshiftMirror.SteppedOwning<Witness1>(items, { (dropped: Items) throws(RydshiftMirror.Panic) -> () in
+                        try DropItems.drop(dropped)
+                    })
+                    try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> () in
+                        return try value.forEach({ (parameter: ()) throws(RydshiftMirror.Panic) -> () in
+                            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("visit\n")))
+                            return
+                        })
+                    }, { () throws(RydshiftMirror.Panic) -> () in
+                        try value.drop()
+                    })
+                }
+                if RydshiftMirror.Live.holds(live_items) {
+                    live_items = false
+                    try DropItems.drop(items)
+                }
+                return
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items) {
+                        try DropItems.drop(items)
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func max_folded<Items, Witness1: RydshiftMirror.IteratorWitness, DropItems: RydshiftMirror.DropGlue>(_ items: Items, _ witness1: Witness1.Type, _ dropItems: DropItems.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == Items, Witness1.Item == (), DropItems.Value == Items {
+            var live_items: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    live_items = false
+                    let value_1 = RydshiftMirror.SteppedOwning<Witness1>(items, { (dropped: Items) throws(RydshiftMirror.Panic) -> () in
+                        try DropItems.drop(dropped)
+                    })
+                    let args: RydshiftMirror.Tuple1<Swift.Optional<()>> = RydshiftMirror.Tuple1(try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.Optional<()> in
+                        return try value_1.max(RydshiftMirror.Unit.Ord.self)
+                    }, { () throws(RydshiftMirror.Panic) -> () in
+                        try value_1.drop()
+                    }))
+                    let value_2: Swift.Optional<()> = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Option<()>.Debug<RydshiftMirror.Unit.Debug>.fmt(value_2, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("max "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                if RydshiftMirror.Live.holds(live_items) {
+                    live_items = false
+                    try DropItems.drop(items)
+                }
+                return
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items) {
+                        try DropItems.drop(items)
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func sum_falling<Items, Witness1: RydshiftMirror.IteratorWitness, DropItems: RydshiftMirror.DropGlue>(_ items: Items, _ witness1: Witness1.Type, _ dropItems: DropItems.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == Items, Witness1.Item == crate.iterator_default_drops.Falling, DropItems.Value == Items {
+            var live_items: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_items = false
+                let value = RydshiftMirror.SteppedOwning<Witness1>(items, { (dropped: Items) throws(RydshiftMirror.Panic) -> () in
+                    try DropItems.drop(dropped)
+                }).dropping({ (dropped: crate.iterator_default_drops.Falling) throws(RydshiftMirror.Panic) -> () in
+                    try crate.iterator_default_drops.Falling._drop(dropped)
+                }).map({ (item: crate.iterator_default_drops.Falling) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                    var live_item: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        let result: Swift.UInt32 = item._0
+                        if RydshiftMirror.Live.holds(live_item) {
+                            live_item = false
+                            try crate.iterator_default_drops.Falling._drop(item)
+                        }
+                        return result
+                    } catch let panic {
+                        RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_item) {
+                                try crate.iterator_default_drops.Falling._drop(item)
+                            }
+                        })
+                        throw panic
+                    }
+                })
+                let total: Swift.UInt32 = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                    return try value.accumulate((0 as Swift.UInt32), RydshiftMirror.Integer<Swift.UInt32>.sumAdd)
+                }, { () throws(RydshiftMirror.Panic) -> () in
+                    try value.drop()
+                })
+                do {
+                    var value_1: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(total)
+                    let value_2: Swift.UInt32 = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_2, formatter)
+                    })]
+                    value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("falling sum "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value_1)
+                }
+                if RydshiftMirror.Live.holds(live_items) {
+                    live_items = false
+                    try DropItems.drop(items)
+                }
+                return
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items) {
+                        try DropItems.drop(items)
+                    }
+                })
+                throw panic_1
+            }
+        }
+
+        public static func collect_falling<Items, Witness1: RydshiftMirror.IteratorWitness, DropItems: RydshiftMirror.DropGlue>(_ items: Items, _ witness1: Witness1.Type, _ dropItems: DropItems.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == Items, Witness1.Item == crate.iterator_default_drops.Falling, DropItems.Value == Items {
+            var live_items: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_items = false
+                let collected: RydshiftMirror.Vec<crate.iterator_default_drops.Falling> = try RydshiftMirror.SteppedOwning<Witness1>(items, { (dropped: Items) throws(RydshiftMirror.Panic) -> () in
+                    try DropItems.drop(dropped)
+                }).dropping({ (dropped: crate.iterator_default_drops.Falling) throws(RydshiftMirror.Panic) -> () in
+                    try crate.iterator_default_drops.Falling._drop(dropped)
+                }).collectVec()
+                var live_collected: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(collected.len)
+                        let value_1: Swift.UInt = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                        })]
+                        value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("falling collected "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value)
+                    }
+                    do {
+                        live_collected = false
+                        let value_2: RydshiftMirror.Vec<crate.iterator_default_drops.Falling> = collected
+                        try RydshiftMirror.Panics.dropAll(value_2.elements, { (element: crate.iterator_default_drops.Falling) throws(RydshiftMirror.Panic) -> () in
+                            try crate.iterator_default_drops.Falling._drop(element)
+                        })
+                    }
+                    if RydshiftMirror.Live.holds(live_collected) {
+                        live_collected = false
+                        try RydshiftMirror.Panics.dropAll(collected.elements, { (element: crate.iterator_default_drops.Falling) throws(RydshiftMirror.Panic) -> () in
+                            try crate.iterator_default_drops.Falling._drop(element)
+                        })
+                    }
+                    if RydshiftMirror.Live.holds(live_items) {
+                        live_items = false
+                        try DropItems.drop(items)
+                    }
+                    return
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_collected) {
+                            try RydshiftMirror.Panics.dropAll(collected.elements, { (element: crate.iterator_default_drops.Falling) throws(RydshiftMirror.Panic) -> () in
+                                try crate.iterator_default_drops.Falling._drop(element)
+                            })
+                        }
+                    })
+                    throw panic
+                }
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items) {
+                        try DropItems.drop(items)
+                    }
+                })
+                throw panic_1
+            }
+        }
+
+        public static func held(_ loud: Swift.Optional<crate.iterator_default_drops.Loud>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            return try loud.mapOr((0 as Swift.UInt32), { (loud_1: crate.iterator_default_drops.Loud) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                return loud_1._0
+            })
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("generic count\n")))
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.counted(try crate.iterator_default_drops.Louds.new((3 as Swift.UInt32)), crate.iterator_default_drops.impl2.self, crate.iterator_default_drops.drop_glue_0.self, crate.iterator_default_drops.drop_glue_1.self))
+                let value_1: Swift.UInt = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("counted "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("generic last\n")))
+            let last: Swift.Optional<crate.iterator_default_drops.Loud> = try crate.iterator_default_drops.lasted(try crate.iterator_default_drops.Louds.new((3 as Swift.UInt32)), crate.iterator_default_drops.impl2.self, crate.iterator_default_drops.drop_glue_0.self, crate.iterator_default_drops.drop_glue_1.self)
+            var live_last: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    var value_2: RydshiftMirror.Arguments
+                    let args_2: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.held(last))
+                    let value_3: Swift.UInt32 = args_2._0
+                    let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_3, formatter_1)
+                    })]
+                    value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("last "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                    try RydshiftMirror.Io.print(value_2)
+                }
+                do {
+                    live_last = false
+                    let value_4: Swift.Optional<crate.iterator_default_drops.Loud> = last
+                    if case .`some`(let payload) = value_4 {
+                        try crate.iterator_default_drops.Loud._drop(payload)
+                    }
+                }
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("generic nth\n")))
+                let found: Swift.Optional<crate.iterator_default_drops.Loud> = try crate.iterator_default_drops.nth_of(try crate.iterator_default_drops.Louds.new((4 as Swift.UInt32)), (2 as Swift.UInt), crate.iterator_default_drops.impl2.self, crate.iterator_default_drops.drop_glue_0.self, crate.iterator_default_drops.drop_glue_1.self)
+                var live_found: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value_5: RydshiftMirror.Arguments
+                        let args_4: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.held(found))
+                        let value_6: Swift.UInt32 = args_4._0
+                        let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_6, formatter_2)
+                        })]
+                        value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("nth "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                        try RydshiftMirror.Io.print(value_5)
+                    }
+                    do {
+                        live_found = false
+                        let value_7: Swift.Optional<crate.iterator_default_drops.Loud> = found
+                        if case .`some`(let payload) = value_7 {
+                            try crate.iterator_default_drops.Loud._drop(payload)
+                        }
+                    }
+                    let missing: Swift.Optional<crate.iterator_default_drops.Loud> = try crate.iterator_default_drops.nth_of(try crate.iterator_default_drops.Louds.new((2 as Swift.UInt32)), (5 as Swift.UInt), crate.iterator_default_drops.impl2.self, crate.iterator_default_drops.drop_glue_0.self, crate.iterator_default_drops.drop_glue_1.self)
+                    var live_missing: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            var value_8: RydshiftMirror.Arguments
+                            let args_6: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.held(missing))
+                            let value_9: Swift.UInt32 = args_6._0
+                            let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_9, formatter_3)
+                            })]
+                            value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("nth "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                            try RydshiftMirror.Io.print(value_8)
+                        }
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("direct count\n")))
+                        do {
+                            var value_10: RydshiftMirror.Arguments
+                            let value_11 = RydshiftMirror.SteppedOwning<crate.iterator_default_drops.impl2>(try crate.iterator_default_drops.Louds.new((3 as Swift.UInt32)), { (dropped: crate.iterator_default_drops.Louds) throws(RydshiftMirror.Panic) -> () in
+                                try crate.iterator_default_drops.Louds._drop(dropped)
+                            }).dropping({ (dropped: crate.iterator_default_drops.Loud) throws(RydshiftMirror.Panic) -> () in
+                                try crate.iterator_default_drops.Loud._drop(dropped)
+                            })
+                            let args_8: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
+                                return try value_11.count()
+                            }, { () throws(RydshiftMirror.Panic) -> () in
+                                try value_11.drop()
+                            }))
+                            let value_12: Swift.UInt = args_8._0
+                            let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_12, formatter_4)
+                            })]
+                            value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("counted "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                            try RydshiftMirror.Io.print(value_10)
+                        }
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("direct last\n")))
+                        let value_13 = RydshiftMirror.SteppedOwning<crate.iterator_default_drops.impl2>(try crate.iterator_default_drops.Louds.new((3 as Swift.UInt32)), { (dropped: crate.iterator_default_drops.Louds) throws(RydshiftMirror.Panic) -> () in
+                            try crate.iterator_default_drops.Louds._drop(dropped)
+                        }).dropping({ (dropped: crate.iterator_default_drops.Loud) throws(RydshiftMirror.Panic) -> () in
+                            try crate.iterator_default_drops.Loud._drop(dropped)
+                        })
+                        let last_1: Swift.Optional<crate.iterator_default_drops.Loud> = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_default_drops.Loud> in
+                            return try value_13.last()
+                        }, { () throws(RydshiftMirror.Panic) -> () in
+                            try value_13.drop()
+                        })
+                        var live_last_1: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            do {
+                                var value_14: RydshiftMirror.Arguments
+                                let args_10: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.held(last_1))
+                                let value_15: Swift.UInt32 = args_10._0
+                                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_15, formatter_5)
+                                })]
+                                value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("last "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                                try RydshiftMirror.Io.print(value_14)
+                            }
+                            do {
+                                live_last_1 = false
+                                let value_16: Swift.Optional<crate.iterator_default_drops.Loud> = last_1
+                                if case .`some`(let payload) = value_16 {
+                                    try crate.iterator_default_drops.Loud._drop(payload)
+                                }
+                            }
+                            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("direct nth\n")))
+                            var louds: crate.iterator_default_drops.Louds = try crate.iterator_default_drops.Louds.new((5 as Swift.UInt32))
+                            var live_louds: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                let found_1: Swift.Optional<crate.iterator_default_drops.Loud> = try RydshiftMirror.Borrowed<crate.iterator_default_drops.impl2>(RydshiftMirror.MutRef(get: { () -> crate.iterator_default_drops.Louds in
+                                    return louds
+                                }, set: { (written: crate.iterator_default_drops.Louds) -> () in
+                                    louds = written
+                                })).dropping({ (dropped: crate.iterator_default_drops.Loud) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.iterator_default_drops.Loud._drop(dropped)
+                                }).nth((1 as Swift.UInt))
+                                var live_found_1: Swift.Bool = true
+                                do throws(RydshiftMirror.Panic) {
+                                    do {
+                                        var value_17: RydshiftMirror.Arguments
+                                        let args_12: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.held(found_1))
+                                        let value_18: Swift.UInt32 = args_12._0
+                                        let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_18, formatter_6)
+                                        })]
+                                        value_17 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("nth "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                                        try RydshiftMirror.Io.print(value_17)
+                                    }
+                                    do {
+                                        live_found_1 = false
+                                        let value_19: Swift.Optional<crate.iterator_default_drops.Loud> = found_1
+                                        if case .`some`(let payload) = value_19 {
+                                            try crate.iterator_default_drops.Loud._drop(payload)
+                                        }
+                                    }
+                                    let next: Swift.Optional<crate.iterator_default_drops.Loud> = try crate.iterator_default_drops.impl2.next(RydshiftMirror.MutRef(get: { () -> crate.iterator_default_drops.Louds in
+                                        return louds
+                                    }, set: { (written_1: crate.iterator_default_drops.Louds) -> () in
+                                        louds = written_1
+                                    }))
+                                    var live_next: Swift.Bool = true
+                                    do throws(RydshiftMirror.Panic) {
+                                        do {
+                                            var value_20: RydshiftMirror.Arguments
+                                            let args_14: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.held(next))
+                                            let value_21: Swift.UInt32 = args_14._0
+                                            let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_21, formatter_7)
+                                            })]
+                                            value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("next "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                                            try RydshiftMirror.Io.print(value_20)
+                                        }
+                                        do {
+                                            live_next = false
+                                            let value_22: Swift.Optional<crate.iterator_default_drops.Loud> = next
+                                            if case .`some`(let payload) = value_22 {
+                                                try crate.iterator_default_drops.Loud._drop(payload)
+                                            }
+                                        }
+                                        do {
+                                            live_louds = false
+                                            let value_23: crate.iterator_default_drops.Louds = louds
+                                            try crate.iterator_default_drops.Louds._drop(value_23)
+                                        }
+                                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own count\n")))
+                                        do {
+                                            var value_24: RydshiftMirror.Arguments
+                                            let args_16: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.impl4.count(crate.iterator_default_drops.Tally(left: (2 as Swift.UInt))))
+                                            let value_25: Swift.UInt = args_16._0
+                                            let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_25, formatter_8)
+                                            })]
+                                            value_24 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("counted "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                                            try RydshiftMirror.Io.print(value_24)
+                                        }
+                                        do {
+                                            var value_26: RydshiftMirror.Arguments
+                                            let args_18: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.counted(crate.iterator_default_drops.Tally(left: (3 as Swift.UInt)), crate.iterator_default_drops.impl4.self, crate.iterator_default_drops.drop_glue_2.self, crate.iterator_default_drops.drop_glue_1.self))
+                                            let value_27: Swift.UInt = args_18._0
+                                            let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_27, formatter_9)
+                                            })]
+                                            value_26 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("counted "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
+                                            try RydshiftMirror.Io.print(value_26)
+                                        }
+                                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("standard iterators\n")))
+                                        do {
+                                            var value_28: RydshiftMirror.Arguments
+                                            let args_20: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.counted(RydshiftMirror.Elements(RydshiftMirror.Vec<crate.iterator_default_drops.Loud>(elements: [crate.iterator_default_drops.Loud((11 as Swift.UInt32)), crate.iterator_default_drops.Loud((12 as Swift.UInt32))]).elements, .sequential).dropping({ (dropped: crate.iterator_default_drops.Loud) throws(RydshiftMirror.Panic) -> () in
+                                                try crate.iterator_default_drops.Loud._drop(dropped)
+                                            }), RydshiftMirror.IteratingAs<crate.iterator_default_drops.Loud, RydshiftMirror.Iter<crate.iterator_default_drops.Loud>>.self, crate.iterator_default_drops.drop_glue_3.self, crate.iterator_default_drops.drop_glue_1.self))
+                                            let value_29: Swift.UInt = args_20._0
+                                            let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_29, formatter_10)
+                                            })]
+                                            value_28 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("counted "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
+                                            try RydshiftMirror.Io.print(value_28)
+                                        }
+                                        do {
+                                            var value_30: RydshiftMirror.Arguments
+                                            let args_22: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.counted_all(RydshiftMirror.Vec<crate.iterator_default_drops.Loud>(elements: [crate.iterator_default_drops.Loud((13 as Swift.UInt32)), crate.iterator_default_drops.Loud((14 as Swift.UInt32))]), RydshiftMirror.Vec<crate.iterator_default_drops.Loud>.IntoIteratorDropping<crate.iterator_default_drops.drop_glue_1>.self, crate.iterator_default_drops.drop_glue_4.self, crate.iterator_default_drops.drop_glue_3.self, crate.iterator_default_drops.drop_glue_1.self))
+                                            let value_31: Swift.UInt = args_22._0
+                                            let args_23: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_31, formatter_11)
+                                            })]
+                                            value_30 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("counted "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_23)
+                                            try RydshiftMirror.Io.print(value_30)
+                                        }
+                                        let last_2: Swift.Optional<crate.iterator_default_drops.Loud> = try crate.iterator_default_drops.lasted(RydshiftMirror.Elements(RydshiftMirror.Vec<crate.iterator_default_drops.Loud>(elements: [crate.iterator_default_drops.Loud((15 as Swift.UInt32)), crate.iterator_default_drops.Loud((16 as Swift.UInt32))]).elements, .sequential).dropping({ (dropped: crate.iterator_default_drops.Loud) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.iterator_default_drops.Loud._drop(dropped)
+                                        }), RydshiftMirror.IteratingAs<crate.iterator_default_drops.Loud, RydshiftMirror.Iter<crate.iterator_default_drops.Loud>>.self, crate.iterator_default_drops.drop_glue_3.self, crate.iterator_default_drops.drop_glue_1.self)
+                                        var live_last_2: Swift.Bool = true
+                                        do throws(RydshiftMirror.Panic) {
+                                            do {
+                                                var value_32: RydshiftMirror.Arguments
+                                                let args_24: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.held(last_2))
+                                                let value_33: Swift.UInt32 = args_24._0
+                                                let args_25: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_33, formatter_12)
+                                                })]
+                                                value_32 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("last "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_25)
+                                                try RydshiftMirror.Io.print(value_32)
+                                            }
+                                            do {
+                                                live_last_2 = false
+                                                let value_34: Swift.Optional<crate.iterator_default_drops.Loud> = last_2
+                                                if case .`some`(let payload) = value_34 {
+                                                    try crate.iterator_default_drops.Loud._drop(payload)
+                                                }
+                                            }
+                                            let last_3: Swift.Optional<crate.iterator_default_drops.Loud> = try crate.iterator_default_drops.lasted_all(RydshiftMirror.Vec<crate.iterator_default_drops.Loud>(elements: [crate.iterator_default_drops.Loud((17 as Swift.UInt32)), crate.iterator_default_drops.Loud((18 as Swift.UInt32))]), RydshiftMirror.Vec<crate.iterator_default_drops.Loud>.IntoIteratorDropping<crate.iterator_default_drops.drop_glue_1>.self, crate.iterator_default_drops.drop_glue_4.self, crate.iterator_default_drops.drop_glue_3.self, crate.iterator_default_drops.drop_glue_1.self)
+                                            var live_last_3: Swift.Bool = true
+                                            do throws(RydshiftMirror.Panic) {
+                                                do {
+                                                    var value_35: RydshiftMirror.Arguments
+                                                    let args_26: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.held(last_3))
+                                                    let value_36: Swift.UInt32 = args_26._0
+                                                    let args_27: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_36, formatter_13)
+                                                    })]
+                                                    value_35 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("last "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_27)
+                                                    try RydshiftMirror.Io.print(value_35)
+                                                }
+                                                do {
+                                                    live_last_3 = false
+                                                    let value_37: Swift.Optional<crate.iterator_default_drops.Loud> = last_3
+                                                    if case .`some`(let payload) = value_37 {
+                                                        try crate.iterator_default_drops.Loud._drop(payload)
+                                                    }
+                                                }
+                                                do {
+                                                    var value_38: RydshiftMirror.Arguments
+                                                    let args_28: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.counted(RydshiftMirror.Elements(optional: Swift.Optional<crate.iterator_default_drops.Loud>.`some`(crate.iterator_default_drops.Loud((19 as Swift.UInt32)))).dropping({ (dropped: crate.iterator_default_drops.Loud) throws(RydshiftMirror.Panic) -> () in
+                                                        try crate.iterator_default_drops.Loud._drop(dropped)
+                                                    }), RydshiftMirror.IteratingAs<crate.iterator_default_drops.Loud, RydshiftMirror.Iter<crate.iterator_default_drops.Loud>>.self, crate.iterator_default_drops.drop_glue_5.self, crate.iterator_default_drops.drop_glue_1.self))
+                                                    let value_39: Swift.UInt = args_28._0
+                                                    let args_29: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_39, formatter_14)
+                                                    })]
+                                                    value_38 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("counted "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_29)
+                                                    try RydshiftMirror.Io.print(value_38)
+                                                }
+                                                let last_4: Swift.Optional<crate.iterator_default_drops.Loud> = try crate.iterator_default_drops.lasted(RydshiftMirror.Elements(optional: Swift.Optional<crate.iterator_default_drops.Loud>.`some`(crate.iterator_default_drops.Loud((20 as Swift.UInt32)))).dropping({ (dropped: crate.iterator_default_drops.Loud) throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.iterator_default_drops.Loud._drop(dropped)
+                                                }), RydshiftMirror.IteratingAs<crate.iterator_default_drops.Loud, RydshiftMirror.Iter<crate.iterator_default_drops.Loud>>.self, crate.iterator_default_drops.drop_glue_5.self, crate.iterator_default_drops.drop_glue_1.self)
+                                                var live_last_4: Swift.Bool = true
+                                                do throws(RydshiftMirror.Panic) {
+                                                    do {
+                                                        var value_40: RydshiftMirror.Arguments
+                                                        let args_30: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.held(last_4))
+                                                        let value_41: Swift.UInt32 = args_30._0
+                                                        let args_31: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_41, formatter_15)
+                                                        })]
+                                                        value_40 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("last "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_31)
+                                                        try RydshiftMirror.Io.print(value_40)
+                                                    }
+                                                    do {
+                                                        live_last_4 = false
+                                                        let value_42: Swift.Optional<crate.iterator_default_drops.Loud> = last_4
+                                                        if case .`some`(let payload) = value_42 {
+                                                            try crate.iterator_default_drops.Loud._drop(payload)
+                                                        }
+                                                    }
+                                                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own fold consumers\n")))
+                                                    try crate.iterator_default_drops.sum_folded(crate.iterator_default_drops.Folded(left: (3 as Swift.UInt32)), crate.iterator_default_drops.impl7.self, crate.iterator_default_drops.drop_glue_6.self)
+                                                    try crate.iterator_default_drops.collect_folded(crate.iterator_default_drops.Folded(left: (3 as Swift.UInt32)), crate.iterator_default_drops.impl7.self, crate.iterator_default_drops.drop_glue_6.self)
+                                                    try crate.iterator_default_drops.for_each_folded(crate.iterator_default_drops.Folded(left: (3 as Swift.UInt32)), crate.iterator_default_drops.impl7.self, crate.iterator_default_drops.drop_glue_6.self)
+                                                    try crate.iterator_default_drops.max_folded(crate.iterator_default_drops.Folded(left: (3 as Swift.UInt32)), crate.iterator_default_drops.impl7.self, crate.iterator_default_drops.drop_glue_6.self)
+                                                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("generic falling consumers\n")))
+                                                    try crate.iterator_default_drops.sum_falling(crate.iterator_default_drops.Fallings(given: (0 as Swift.UInt32), end: (3 as Swift.UInt32)), crate.iterator_default_drops.impl10.self, crate.iterator_default_drops.drop_glue_7.self)
+                                                    try crate.iterator_default_drops.collect_falling(crate.iterator_default_drops.Fallings(given: (0 as Swift.UInt32), end: (3 as Swift.UInt32)), crate.iterator_default_drops.impl10.self, crate.iterator_default_drops.drop_glue_7.self)
+                                                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("done\n")))
+                                                    if RydshiftMirror.Live.holds(live_last_4) {
+                                                        live_last_4 = false
+                                                        if case .`some`(let payload) = last_4 {
+                                                            try crate.iterator_default_drops.Loud._drop(payload)
+                                                        }
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_last_3) {
+                                                        live_last_3 = false
+                                                        if case .`some`(let payload) = last_3 {
+                                                            try crate.iterator_default_drops.Loud._drop(payload)
+                                                        }
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_last_2) {
+                                                        live_last_2 = false
+                                                        if case .`some`(let payload) = last_2 {
+                                                            try crate.iterator_default_drops.Loud._drop(payload)
+                                                        }
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_next) {
+                                                        live_next = false
+                                                        if case .`some`(let payload) = next {
+                                                            try crate.iterator_default_drops.Loud._drop(payload)
+                                                        }
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_found_1) {
+                                                        live_found_1 = false
+                                                        if case .`some`(let payload) = found_1 {
+                                                            try crate.iterator_default_drops.Loud._drop(payload)
+                                                        }
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_louds) {
+                                                        live_louds = false
+                                                        try crate.iterator_default_drops.Louds._drop(louds)
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_last_1) {
+                                                        live_last_1 = false
+                                                        if case .`some`(let payload) = last_1 {
+                                                            try crate.iterator_default_drops.Loud._drop(payload)
+                                                        }
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_missing) {
+                                                        live_missing = false
+                                                        if case .`some`(let payload) = missing {
+                                                            try crate.iterator_default_drops.Loud._drop(payload)
+                                                        }
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_found) {
+                                                        live_found = false
+                                                        if case .`some`(let payload) = found {
+                                                            try crate.iterator_default_drops.Loud._drop(payload)
+                                                        }
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_last) {
+                                                        live_last = false
+                                                        if case .`some`(let payload) = last {
+                                                            try crate.iterator_default_drops.Loud._drop(payload)
+                                                        }
+                                                    }
+                                                    return
+                                                } catch let panic {
+                                                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                                                        if RydshiftMirror.Live.holds(live_last_4) {
+                                                            if case .`some`(let payload) = last_4 {
+                                                                try crate.iterator_default_drops.Loud._drop(payload)
+                                                            }
+                                                        }
+                                                    })
+                                                    throw panic
+                                                }
+                                            } catch let panic_1 {
+                                                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                                                    if RydshiftMirror.Live.holds(live_last_3) {
+                                                        if case .`some`(let payload) = last_3 {
+                                                            try crate.iterator_default_drops.Loud._drop(payload)
+                                                        }
+                                                    }
+                                                })
+                                                throw panic_1
+                                            }
+                                        } catch let panic_2 {
+                                            RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                                                if RydshiftMirror.Live.holds(live_last_2) {
+                                                    if case .`some`(let payload) = last_2 {
+                                                        try crate.iterator_default_drops.Loud._drop(payload)
+                                                    }
+                                                }
+                                            })
+                                            throw panic_2
+                                        }
+                                    } catch let panic_3 {
+                                        RydshiftMirror.Panics.unwinding(panic_3, { () throws(RydshiftMirror.Panic) -> () in
+                                            if RydshiftMirror.Live.holds(live_next) {
+                                                if case .`some`(let payload) = next {
+                                                    try crate.iterator_default_drops.Loud._drop(payload)
+                                                }
+                                            }
+                                        })
+                                        throw panic_3
+                                    }
+                                } catch let panic_4 {
+                                    RydshiftMirror.Panics.unwinding(panic_4, { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(live_found_1) {
+                                            if case .`some`(let payload) = found_1 {
+                                                try crate.iterator_default_drops.Loud._drop(payload)
+                                            }
+                                        }
+                                    })
+                                    throw panic_4
+                                }
+                            } catch let panic_5 {
+                                RydshiftMirror.Panics.unwinding(panic_5, { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_louds) {
+                                        try crate.iterator_default_drops.Louds._drop(louds)
+                                    }
+                                })
+                                throw panic_5
+                            }
+                        } catch let panic_6 {
+                            RydshiftMirror.Panics.unwinding(panic_6, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_last_1) {
+                                    if case .`some`(let payload) = last_1 {
+                                        try crate.iterator_default_drops.Loud._drop(payload)
+                                    }
+                                }
+                            })
+                            throw panic_6
+                        }
+                    } catch let panic_7 {
+                        RydshiftMirror.Panics.unwinding(panic_7, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_missing) {
+                                if case .`some`(let payload) = missing {
+                                    try crate.iterator_default_drops.Loud._drop(payload)
+                                }
+                            }
+                        })
+                        throw panic_7
+                    }
+                } catch let panic_8 {
+                    RydshiftMirror.Panics.unwinding(panic_8, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_found) {
+                            if case .`some`(let payload) = found {
+                                try crate.iterator_default_drops.Loud._drop(payload)
+                            }
+                        }
+                    })
+                    throw panic_8
+                }
+            } catch let panic_9 {
+                RydshiftMirror.Panics.unwinding(panic_9, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_last) {
+                        if case .`some`(let payload) = last {
+                            try crate.iterator_default_drops.Loud._drop(payload)
+                        }
+                    }
+                })
+                throw panic_9
+            }
+        }
+
+        public static func panic_case_item_drop_in_generic_count() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.iterator_default_drops.counted(crate.iterator_default_drops.Fragiles(given: (0 as Swift.UInt32)), crate.iterator_default_drops.impl12.self, crate.iterator_default_drops.drop_glue_8.self, crate.iterator_default_drops.drop_glue_9.self))
+                let value_1: Swift.UInt = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("counted "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+
+        public static func panic_case_item_drop_in_nth() throws(RydshiftMirror.Panic) -> () {
+            var fragiles: crate.iterator_default_drops.Fragiles = crate.iterator_default_drops.Fragiles(given: (0 as Swift.UInt32))
+            var live_fragiles: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let found: Swift.Optional<crate.iterator_default_drops.Fragile> = try RydshiftMirror.Borrowed<crate.iterator_default_drops.impl12>(RydshiftMirror.MutRef(get: { () -> crate.iterator_default_drops.Fragiles in
+                    return fragiles
+                }, set: { (written: crate.iterator_default_drops.Fragiles) -> () in
+                    fragiles = written
+                })).dropping({ (dropped: crate.iterator_default_drops.Fragile) throws(RydshiftMirror.Panic) -> () in
+                    try crate.iterator_default_drops.Fragile._drop(dropped)
+                }).nth((3 as Swift.UInt))
+                var live_found: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value: RydshiftMirror.Arguments
+                        live_found = false
+                        let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try found.mapOr((0 as Swift.UInt32), { (fragile: crate.iterator_default_drops.Fragile) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                            var live_fragile: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                let result: Swift.UInt32 = fragile._0
+                                if RydshiftMirror.Live.holds(live_fragile) {
+                                    live_fragile = false
+                                    try crate.iterator_default_drops.Fragile._drop(fragile)
+                                }
+                                return result
+                            } catch let panic {
+                                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_fragile) {
+                                        try crate.iterator_default_drops.Fragile._drop(fragile)
+                                    }
+                                })
+                                throw panic
+                            }
+                        }))
+                        let value_1: Swift.UInt32 = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                        })]
+                        value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("found "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value)
+                    }
+                    if RydshiftMirror.Live.holds(live_found) {
+                        live_found = false
+                        if case .`some`(let payload) = found {
+                            try crate.iterator_default_drops.Fragile._drop(payload)
+                        }
+                    }
+                    if RydshiftMirror.Live.holds(live_fragiles) {
+                        live_fragiles = false
+                        try crate.iterator_default_drops.Fragiles._drop(fragiles)
+                    }
+                    return
+                } catch let panic_1 {
+                    RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_found) {
+                            if case .`some`(let payload) = found {
+                                try crate.iterator_default_drops.Fragile._drop(payload)
+                            }
+                        }
+                    })
+                    throw panic_1
+                }
+            } catch let panic_2 {
+                RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_fragiles) {
+                        try crate.iterator_default_drops.Fragiles._drop(fragiles)
+                    }
+                })
+                throw panic_2
+            }
+        }
+
+        public enum drop_glue_0: RydshiftMirror.DropGlue {
+            public typealias Value = crate.iterator_default_drops.Louds
+
+            public static func drop(_ value: crate.iterator_default_drops.Louds) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Louds._drop(value)
+            }
+        }
+
+        public enum drop_glue_1: RydshiftMirror.DropGlue {
+            public typealias Value = crate.iterator_default_drops.Loud
+
+            public static func drop(_ value: crate.iterator_default_drops.Loud) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Loud._drop(value)
+            }
+        }
+
+        public enum drop_glue_2: RydshiftMirror.DropGlue {
+            public typealias Value = crate.iterator_default_drops.Tally
+
+            public static func drop(_ value: crate.iterator_default_drops.Tally) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Tally._drop(value)
+            }
+        }
+
+        public enum drop_glue_3: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<crate.iterator_default_drops.Loud>
+
+            public static func drop(_ value: RydshiftMirror.Iter<crate.iterator_default_drops.Loud>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_4: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Vec<crate.iterator_default_drops.Loud>
+
+            public static func drop(_ value: RydshiftMirror.Vec<crate.iterator_default_drops.Loud>) throws(RydshiftMirror.Panic) -> () {
+                try RydshiftMirror.Panics.dropAll(value.elements, { (element: crate.iterator_default_drops.Loud) throws(RydshiftMirror.Panic) -> () in
+                    try crate.iterator_default_drops.Loud._drop(element)
+                })
+            }
+        }
+
+        public enum drop_glue_5: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<crate.iterator_default_drops.Loud>
+
+            public static func drop(_ value: RydshiftMirror.Iter<crate.iterator_default_drops.Loud>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_6: RydshiftMirror.DropGlue {
+            public typealias Value = crate.iterator_default_drops.Folded
+
+            public static func drop(_ value: crate.iterator_default_drops.Folded) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Folded._drop(value)
+            }
+        }
+
+        public enum drop_glue_7: RydshiftMirror.DropGlue {
+            public typealias Value = crate.iterator_default_drops.Fallings
+
+            public static func drop(_ value: crate.iterator_default_drops.Fallings) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Fallings._drop(value)
+            }
+        }
+
+        public enum drop_glue_8: RydshiftMirror.DropGlue {
+            public typealias Value = crate.iterator_default_drops.Fragiles
+
+            public static func drop(_ value: crate.iterator_default_drops.Fragiles) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Fragiles._drop(value)
+            }
+        }
+
+        public enum drop_glue_9: RydshiftMirror.DropGlue {
+            public typealias Value = crate.iterator_default_drops.Fragile
+
+            public static func drop(_ value: crate.iterator_default_drops.Fragile) throws(RydshiftMirror.Panic) -> () {
+                try crate.iterator_default_drops.Fragile._drop(value)
+            }
+        }
+    }
+}
+
+extension crate.iterator_default_drops.Louds {
+    public static func new(_ end: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.iterator_default_drops.Louds {
+        return crate.iterator_default_drops.Louds(given: (0 as Swift.UInt32), end: end)
+    }
+}

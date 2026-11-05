@@ -1,0 +1,25 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import RydshiftIsland_fixtures_islands
+
+extension crate.island_modules.inner {
+    public enum deeper {
+        public static func width() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), { () -> Swift.UInt32 in
+                return rydshift_lib_fixtures_islands_island_215()
+            })
+        }
+
+        public static func hidden() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), { () -> Swift.UInt32 in
+                return rydshift_lib_fixtures_islands_island_216()
+            })
+        }
+
+        public static func shown() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            return try RydshiftMirror.Integer<Swift.UInt32>.mul(try crate.island_modules.inner.deeper.hidden(), (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/islands/src/island_modules.rs", line: (20 as Swift.UInt32), column: (13 as Swift.UInt32)))
+        }
+    }
+}

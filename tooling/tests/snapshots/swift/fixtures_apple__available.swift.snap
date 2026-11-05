@@ -1,0 +1,90 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import Foundation
+import RydshiftApple
+
+extension crate {
+    public enum available {
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let value: Swift.Optional<RydshiftApple.Platform> = RydshiftApple.Platform.detect()
+            if !(value != nil) {
+                return
+            }
+            let platform: RydshiftApple.Platform = value!
+            _ = platform
+            let components: Foundation.NSDateComponents = Foundation.NSDateComponents()
+            _ = platform
+            let detected: Swift.Optional<RydshiftApple.Available>
+            if #available(macOS 26.0, *) {
+                detected = Swift.Optional<RydshiftApple.Available>.`some`(RydshiftApple.Available())
+            } else {
+                detected = Swift.Optional<RydshiftApple.Available>.none
+            }
+            let value_1: Swift.Optional<RydshiftApple.Available> = detected
+            block: do {
+                block_1: do {
+                    if !(value_1 != nil) {
+                        break block_1
+                    }
+                    let since: RydshiftApple.Available = value_1!
+                    do {
+                        var value_2: RydshiftMirror.Arguments
+                        let value_3 = components
+                        _ = since
+                        let available: Swift.Bool
+                        if #available(macOS 26.0, *) {
+                            available = value_3.isRepeatedDay
+                        } else {
+                            RydshiftApple.Bridge.unavailable()
+                        }
+                        let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(available)
+                        let value_4: Swift.Bool = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Boolean.Display.fmt(value_4, formatter)
+                        })]
+                        value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_2)
+                    }
+                    do {
+                        let value_5 = components
+                        _ = since
+                        if #available(macOS 26.0, *) {
+                            value_5.isRepeatedDay = true
+                        } else {
+                            RydshiftApple.Bridge.unavailable()
+                        }
+                    }
+                    do {
+                        var value_6: RydshiftMirror.Arguments
+                        let value_7 = components
+                        _ = since
+                        let available_1: Swift.Bool
+                        if #available(macOS 26.0, *) {
+                            available_1 = value_7.isRepeatedDay
+                        } else {
+                            RydshiftApple.Bridge.unavailable()
+                        }
+                        let args_2: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(available_1)
+                        let value_8: Swift.Bool = args_2._0
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Boolean.Display.fmt(value_8, formatter_1)
+                        })]
+                        value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                        try RydshiftMirror.Io.print(value_6)
+                    }
+                    return
+                }
+                block_2: do {
+                    if !(value_1 == nil) {
+                        break block_2
+                    }
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("older than 26.0\n")))
+                    return
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+        }
+    }
+}

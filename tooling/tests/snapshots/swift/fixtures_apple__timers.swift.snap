@@ -1,0 +1,226 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import Foundation
+import RydshiftApple
+import rydshift_0_1_0
+
+extension crate {
+    public enum timers {
+        public struct Noisy {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.timers.impl0.drop(&place)
+            }
+        }
+
+        public enum impl0 {
+            public typealias Value = crate.timers.Noisy
+
+            public static func drop(_ this: inout crate.timers.Noisy) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public static func name(_ noisy: crate.timers.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
+            return noisy._0
+        }
+
+        @MainActor public static func main() throws(RydshiftMirror.Panic) -> () {
+            let value: (Swift.Optional<RydshiftApple.Platform>, Swift.Optional<RydshiftApple.MainThread>) = (RydshiftApple.Platform.detect(), RydshiftApple.MainThread.detect())
+            if !((value.0 != nil) && (value.1 != nil)) {
+                return
+            }
+            let platform: RydshiftApple.Platform = value.0!
+            let main: RydshiftApple.MainThread = value.1!
+            _ = platform
+            let run_loop: Foundation.RunLoop = Foundation.RunLoop.main
+            let cancelled: rydshift_0_1_0.crate.apple.timers.Timeout = try rydshift_0_1_0.crate.apple.timers.Timeout.new(main, (0.01 as Swift.Double), RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> () in
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("not reached\n")))
+                return
+            }, drop: nil))
+            var live_cancelled: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    live_cancelled = false
+                    let value_1: rydshift_0_1_0.crate.apple.timers.Timeout = cancelled
+                    try rydshift_0_1_0.crate.apple.timers.Timeout._drop(value_1)
+                }
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("cancelled\n")))
+                let held: crate.timers.Noisy = crate.timers.Noisy(RydshiftMirror.Str("timeout"))
+                var live_held: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let value_4 = main
+                    live_held = false
+                    let held_1: crate.timers.Noisy = held
+                    var owned_held_1: Swift.Bool = true
+                    let timeout: rydshift_0_1_0.crate.apple.timers.Timeout = try rydshift_0_1_0.crate.apple.timers.Timeout.new(value_4, (0.01 as Swift.Double), RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> () in
+                        do {
+                            var value_2: RydshiftMirror.Arguments
+                            let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try crate.timers.name(held_1))
+                            let value_3: RydshiftMirror.Str = args._0
+                            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Str.Display.fmt(value_3, formatter)
+                            })]
+                            value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("timeout "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                            try RydshiftMirror.Io.print(value_2)
+                        }
+                        return
+                    }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(owned_held_1) {
+                            owned_held_1 = false
+                            try crate.timers.Noisy._drop(held_1)
+                        }
+                    }))
+                    var live_timeout: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            let value_5 = run_loop
+                            _ = platform
+                            let value_6 = Foundation.Date(timeIntervalSinceNow: (0.2 as Swift.Double))
+                            value_5.run(until: value_6)
+                        }
+                        do {
+                            live_timeout = false
+                            let value_7: rydshift_0_1_0.crate.apple.timers.Timeout = timeout
+                            try rydshift_0_1_0.crate.apple.timers.Timeout._drop(value_7)
+                        }
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("after timeout\n")))
+                        let held_2: crate.timers.Noisy = crate.timers.Noisy(RydshiftMirror.Str("interval"))
+                        var live_held_2: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            let ticks: Swift.Int32 = (0 as Swift.Int32)
+                            let value_12 = main
+                            var ticks_1: Swift.Int32 = ticks
+                            live_held_2 = false
+                            let held_3: crate.timers.Noisy = held_2
+                            var owned_held_3: Swift.Bool = true
+                            let interval: rydshift_0_1_0.crate.apple.timers.Interval = try rydshift_0_1_0.crate.apple.timers.Interval.new(value_12, (0.01 as Swift.Double), RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> () in
+                                ticks_1 = try RydshiftMirror.Integer<Swift.Int32>.add(ticks_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/apple/src/timers.rs", line: (48 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                if ticks_1 <= (3 as Swift.Int32) {
+                                    do {
+                                        var value_8: RydshiftMirror.Arguments
+                                        let args_2: (RydshiftMirror.Str, Swift.Int32) = (try crate.timers.name(held_3), ticks_1)
+                                        let value_9: Swift.Int32 = args_2.1
+                                        let value_11 = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                            return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_9, formatter_1)
+                                        })
+                                        let value_10: RydshiftMirror.Str = args_2.0
+                                        let args_3: Swift.Array<RydshiftMirror.Argument> = [value_11, RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                            return try RydshiftMirror.Str.Display.fmt(value_10, formatter_2)
+                                        })]
+                                        value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("tick "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                                        try RydshiftMirror.Io.print(value_8)
+                                    }
+                                    return
+                                } else {
+                                    return
+                                }
+                            }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(owned_held_3) {
+                                    owned_held_3 = false
+                                    try crate.timers.Noisy._drop(held_3)
+                                }
+                            }))
+                            var live_interval: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                do {
+                                    let value_13 = run_loop
+                                    _ = platform
+                                    let value_14 = Foundation.Date(timeIntervalSinceNow: (0.2 as Swift.Double))
+                                    value_13.run(until: value_14)
+                                }
+                                do {
+                                    live_interval = false
+                                    let value_15: rydshift_0_1_0.crate.apple.timers.Interval = interval
+                                    try rydshift_0_1_0.crate.apple.timers.Interval._drop(value_15)
+                                }
+                                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("stopped\n")))
+                                do {
+                                    let value_16 = run_loop
+                                    _ = platform
+                                    let value_17 = Foundation.Date(timeIntervalSinceNow: (0.05 as Swift.Double))
+                                    value_16.run(until: value_17)
+                                }
+                                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("done\n")))
+                                if RydshiftMirror.Live.holds(live_interval) {
+                                    live_interval = false
+                                    try rydshift_0_1_0.crate.apple.timers.Interval._drop(interval)
+                                }
+                                if RydshiftMirror.Live.holds(live_held_2) {
+                                    live_held_2 = false
+                                    try crate.timers.Noisy._drop(held_2)
+                                }
+                                if RydshiftMirror.Live.holds(live_timeout) {
+                                    live_timeout = false
+                                    try rydshift_0_1_0.crate.apple.timers.Timeout._drop(timeout)
+                                }
+                                if RydshiftMirror.Live.holds(live_held) {
+                                    live_held = false
+                                    try crate.timers.Noisy._drop(held)
+                                }
+                                if RydshiftMirror.Live.holds(live_cancelled) {
+                                    live_cancelled = false
+                                    try rydshift_0_1_0.crate.apple.timers.Timeout._drop(cancelled)
+                                }
+                                return
+                            } catch let panic {
+                                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_interval) {
+                                        try rydshift_0_1_0.crate.apple.timers.Interval._drop(interval)
+                                    }
+                                })
+                                throw panic
+                            }
+                        } catch let panic_1 {
+                            RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_held_2) {
+                                    try crate.timers.Noisy._drop(held_2)
+                                }
+                            })
+                            throw panic_1
+                        }
+                    } catch let panic_2 {
+                        RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_timeout) {
+                                try rydshift_0_1_0.crate.apple.timers.Timeout._drop(timeout)
+                            }
+                        })
+                        throw panic_2
+                    }
+                } catch let panic_3 {
+                    RydshiftMirror.Panics.unwinding(panic_3, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_held) {
+                            try crate.timers.Noisy._drop(held)
+                        }
+                    })
+                    throw panic_3
+                }
+            } catch let panic_4 {
+                RydshiftMirror.Panics.unwinding(panic_4, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_cancelled) {
+                        try rydshift_0_1_0.crate.apple.timers.Timeout._drop(cancelled)
+                    }
+                })
+                throw panic_4
+            }
+        }
+    }
+}

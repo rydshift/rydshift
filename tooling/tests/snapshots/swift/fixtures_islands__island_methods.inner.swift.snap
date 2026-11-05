@@ -1,0 +1,52 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import RydshiftIsland_fixtures_islands
+
+extension crate.island_methods {
+    public enum inner {
+        public struct Meter {
+            public var reading: Swift.Int64
+
+            public init(reading: Swift.Int64) {
+                self.reading = reading
+            }
+
+            public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.island_methods.inner.Meter> {
+                func encode(_ value: crate.island_methods.inner.Meter, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
+                    try RydshiftMirror.IslandCodecs.i64.encode(value.reading, &writer)
+                }
+                func decode(_ reader: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> crate.island_methods.inner.Meter {
+                    let field0 = try RydshiftMirror.IslandCodecs.i64.decode(&reader)
+                    return crate.island_methods.inner.Meter(reading: field0)
+                }
+                return RydshiftMirror.IslandCodec(encode: encode, decode: decode)
+            }
+        }
+
+        public enum impl0: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.island_methods.inner.Meter
+
+            public static func fmt(_ this: crate.island_methods.inner.Meter, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.Int64 = this.reading
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Meter"), [(RydshiftMirror.Str("reading"), RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int64>.Debug.fmt(value, formatter)
+                }))])
+            }
+        }
+    }
+}
+
+extension crate.island_methods.inner.Meter {
+    public static func doubled(_ this: crate.island_methods.inner.Meter) throws(RydshiftMirror.Panic) -> Swift.Int64 {
+        var writer = RydshiftMirror.Island.begin()
+        try crate.island_methods.inner.Meter._islandCodec().encode(this, &writer)
+        var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
+            rydshift_lib_fixtures_islands_island_192()
+        })
+        let value: Swift.Int64 = try RydshiftMirror.IslandCodecs.i64.decode(&reader)
+        try reader.finish()
+        return value
+    }
+}

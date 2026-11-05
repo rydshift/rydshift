@@ -1,0 +1,227 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum comprehensive_snake_case {
+        public static func calculate_total_price(_ base_price: Swift.Double, _ tax_rate: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double {
+            return base_price + (base_price * tax_rate)
+        }
+
+        public struct UserProfile {
+            public var first_name: RydshiftMirror.RustString
+
+            public var last_name: RydshiftMirror.RustString
+
+            public var email_address: Swift.Optional<RydshiftMirror.RustString>
+
+            public var phone_number: Swift.Optional<RydshiftMirror.RustString>
+
+            public var is_active: Swift.Bool
+
+            public var account_balance: Swift.Double
+
+            public init(first_name: RydshiftMirror.RustString, last_name: RydshiftMirror.RustString, email_address: Swift.Optional<RydshiftMirror.RustString>, phone_number: Swift.Optional<RydshiftMirror.RustString>, is_active: Swift.Bool, account_balance: Swift.Double) {
+                self.first_name = first_name
+                self.last_name = last_name
+                self.email_address = email_address
+                self.phone_number = phone_number
+                self.is_active = is_active
+                self.account_balance = account_balance
+            }
+        }
+
+        public struct DatabaseConnection {
+            public var connection_string: RydshiftMirror.RustString
+
+            public var max_pool_size: Swift.UInt32
+
+            public var connection_timeout: Swift.UInt32
+
+            public init(connection_string: RydshiftMirror.RustString, max_pool_size: Swift.UInt32, connection_timeout: Swift.UInt32) {
+                self.connection_string = connection_string
+                self.max_pool_size = max_pool_size
+                self.connection_timeout = connection_timeout
+            }
+        }
+
+        public static func process_user_data(_ user_list: RydshiftMirror.Vec<crate.comprehensive_snake_case.UserProfile>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.RustString> {
+            let processed_names: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>()
+            block: for current_user: crate.comprehensive_snake_case.UserProfile in user_list.elements {
+                let full_name: RydshiftMirror.RustString = try crate.comprehensive_snake_case.UserProfile.get_full_name(current_user)
+                let loyalty_points: Swift.UInt32 = try crate.comprehensive_snake_case.UserProfile.calculate_loyalty_points(current_user, (100.0 as Swift.Double))
+                var value: RydshiftMirror.RustString
+                var value_1: RydshiftMirror.Arguments
+                let args: (RydshiftMirror.RustString, Swift.UInt32) = (full_name, loyalty_points)
+                let value_2: RydshiftMirror.RustString = args.0
+                let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_2, formatter)
+                })
+                let value_3: Swift.UInt32 = args.1
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_3, formatter_1)
+                })]
+                value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" - Points: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                value = try RydshiftMirror.RustString.format(value_1)
+                let user_summary: RydshiftMirror.RustString = value
+                processed_names.push(user_summary)
+            }
+            return processed_names
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            var test_user: crate.comprehensive_snake_case.UserProfile = try crate.comprehensive_snake_case.UserProfile.new(RydshiftMirror.RustString(RydshiftMirror.Str("john_doe")), RydshiftMirror.RustString(RydshiftMirror.Str("smith_jones")))
+            try crate.comprehensive_snake_case.UserProfile.update_email_address(&test_user, RydshiftMirror.RustString(RydshiftMirror.Str("john.doe@example.com")))
+            try crate.comprehensive_snake_case.UserProfile.add_account_balance(&test_user, (250.75 as Swift.Double))
+            let calculated_total: Swift.Double = try crate.comprehensive_snake_case.calculate_total_price((100.0 as Swift.Double), (0.08 as Swift.Double))
+            let user_points: Swift.UInt32 = try crate.comprehensive_snake_case.UserProfile.calculate_loyalty_points(test_user, calculated_total)
+            do {
+                var value: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.RustString = try crate.comprehensive_snake_case.UserProfile.get_full_name(test_user)
+                let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
+                let value_1: RydshiftMirror.RustString = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_1, formatter)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("User: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(test_user.account_balance)
+                let value_3: Swift.Double = args_2._0
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_3, formatter_1)
+                })]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Balance: $"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            do {
+                var value_4: RydshiftMirror.Arguments
+                let args_4: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(user_points)
+                let value_5: Swift.UInt32 = args_4._0
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_5, formatter_2)
+                })]
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Loyalty Points: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_4)
+            }
+            var connection: crate.comprehensive_snake_case.DatabaseConnection = try (try crate.comprehensive_snake_case.DatabaseConnection.establish_connection(RydshiftMirror.RustString(RydshiftMirror.Str("database://local")))).unwrap(RydshiftMirror.RustString.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/comprehensive_snake_case.rs", line: (100 as Swift.UInt32), column: (82 as Swift.UInt32)))
+            do {
+                var value_6: RydshiftMirror.Arguments
+                let args_6: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(connection.max_pool_size)
+                let value_7: Swift.UInt32 = args_6._0
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Debug.fmt(value_7, formatter_3)
+                })]
+                value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("connection.max_pool_size = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_6)
+            }
+            try crate.comprehensive_snake_case.DatabaseConnection.update_pool_settings(&connection, (20 as Swift.UInt32), (60 as Swift.UInt32))
+            do {
+                var value_8: RydshiftMirror.Arguments
+                let args_8: RydshiftMirror.Tuple1<(Swift.UInt32, Swift.UInt32)> = RydshiftMirror.Tuple1((connection.max_pool_size, connection.connection_timeout))
+                let value_9: (Swift.UInt32, Swift.UInt32) = args_8._0
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt32>.Debug, RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_9, formatter_4)
+                })]
+                value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("connection settings = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_8)
+            }
+            var inactive_user: crate.comprehensive_snake_case.UserProfile = try crate.comprehensive_snake_case.UserProfile.new(RydshiftMirror.RustString(RydshiftMirror.Str("grace")), RydshiftMirror.RustString(RydshiftMirror.Str("hopper")))
+            inactive_user.is_active = false
+            do {
+                var value_10: RydshiftMirror.Arguments
+                let temporary_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.comprehensive_snake_case.process_user_data(RydshiftMirror.Vec<crate.comprehensive_snake_case.UserProfile>(elements: [test_user, inactive_user]))
+                let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_1)
+                let value_11: RydshiftMirror.Vec<RydshiftMirror.RustString> = args_10._0
+                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value_11, formatter_5)
+                })]
+                value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("process_user_data(users) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                try RydshiftMirror.Io.print(value_10)
+            }
+            do {
+                var value_12: RydshiftMirror.Arguments
+                let temporary_2: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.comprehensive_snake_case.process_user_data(RydshiftMirror.Vec<crate.comprehensive_snake_case.UserProfile>())
+                let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_2)
+                let value_13: RydshiftMirror.Vec<RydshiftMirror.RustString> = args_12._0
+                let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value_13, formatter_6)
+                })]
+                value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("process_user_data(empty) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                try RydshiftMirror.Io.print(value_12)
+            }
+            return
+        }
+    }
+}
+
+extension crate.comprehensive_snake_case.UserProfile {
+    public static func new(_ first_name: RydshiftMirror.RustString, _ last_name: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> crate.comprehensive_snake_case.UserProfile {
+        return crate.comprehensive_snake_case.UserProfile(first_name: first_name, last_name: last_name, email_address: Swift.Optional<RydshiftMirror.RustString>.none, phone_number: Swift.Optional<RydshiftMirror.RustString>.none, is_active: true, account_balance: (0.0 as Swift.Double))
+    }
+
+    public static func update_email_address(_ this: inout crate.comprehensive_snake_case.UserProfile, _ new_email: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
+        do {
+            let value: Swift.Optional<RydshiftMirror.RustString> = Swift.Optional<RydshiftMirror.RustString>.`some`(new_email)
+            this.email_address = value
+        }
+        return
+    }
+
+    public static func add_account_balance(_ this: inout crate.comprehensive_snake_case.UserProfile, _ amount_to_add: Swift.Double) throws(RydshiftMirror.Panic) -> () {
+        do {
+            let value = amount_to_add
+            this.account_balance = this.account_balance + value
+        }
+        return
+    }
+
+    public static func get_full_name(_ this: crate.comprehensive_snake_case.UserProfile) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+        var value: RydshiftMirror.RustString
+        var value_1: RydshiftMirror.Arguments
+        let args: (RydshiftMirror.RustString, RydshiftMirror.RustString) = (this.first_name, this.last_name)
+        let value_2: RydshiftMirror.RustString = args.0
+        let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.RustString.Display.fmt(value_2, formatter)
+        })
+        let value_3: RydshiftMirror.RustString = args.1
+        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.RustString.Display.fmt(value_3, formatter_1)
+        })]
+        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+        value = try RydshiftMirror.RustString.format(value_1)
+        return value
+    }
+
+    public static func calculate_loyalty_points(_ this: crate.comprehensive_snake_case.UserProfile, _ purchase_amount: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+        let base_points: Swift.UInt32 = RydshiftMirror.Floating<Swift.Double>.saturated(purchase_amount / (10.0 as Swift.Double), Swift.UInt32.self)
+        if this.is_active {
+            return try RydshiftMirror.Integer<Swift.UInt32>.mul(base_points, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/comprehensive_snake_case.rs", line: (47 as Swift.UInt32), column: (13 as Swift.UInt32)))
+        } else {
+            return base_points
+        }
+    }
+}
+
+extension crate.comprehensive_snake_case.DatabaseConnection {
+    public static func establish_connection(_ connection_string: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.comprehensive_snake_case.DatabaseConnection, RydshiftMirror.RustString> {
+        let default_pool_size: Swift.UInt32 = (10 as Swift.UInt32)
+        let default_timeout: Swift.UInt32 = (30 as Swift.UInt32)
+        return RydshiftMirror.RustResult<crate.comprehensive_snake_case.DatabaseConnection, RydshiftMirror.RustString>.ok(crate.comprehensive_snake_case.DatabaseConnection(connection_string: connection_string, max_pool_size: default_pool_size, connection_timeout: default_timeout))
+    }
+
+    public static func update_pool_settings(_ this: inout crate.comprehensive_snake_case.DatabaseConnection, _ new_pool_size: Swift.UInt32, _ new_timeout: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
+        do {
+            let value: Swift.UInt32 = new_pool_size
+            this.max_pool_size = value
+        }
+        do {
+            let value_1: Swift.UInt32 = new_timeout
+            this.connection_timeout = value_1
+        }
+        return
+    }
+}

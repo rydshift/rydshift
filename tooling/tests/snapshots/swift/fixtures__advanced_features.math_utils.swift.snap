@@ -1,0 +1,20 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.advanced_features {
+    public enum math_utils {
+        public static func add(_ a: Swift.Int32, _ b: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            return try RydshiftMirror.Integer<Swift.Int32>.add(a, b, at: RydshiftMirror.Location(file: "fixtures/src/advanced_features.rs", line: (232 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        }
+
+        public static func multiply(_ a: Swift.Int32, _ b: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(a, b, at: RydshiftMirror.Location(file: "fixtures/src/advanced_features.rs", line: (236 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        }
+
+        public static func is_even(_ n: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool {
+            return (try RydshiftMirror.Integer<Swift.Int32>.rem(n, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/advanced_features.rs", line: (240 as Swift.UInt32), column: (9 as Swift.UInt32)))) == (0 as Swift.Int32)
+        }
+    }
+}

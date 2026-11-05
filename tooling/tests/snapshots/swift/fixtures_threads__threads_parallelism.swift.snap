@@ -1,0 +1,85 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum threads_parallelism {
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.IoError> = try RydshiftMirror.Threads.availableParallelism().map({ (count: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                    return count > (0 as Swift.UInt)
+                })
+                let args: RydshiftMirror.Tuple1<RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.IoError>> = RydshiftMirror.Tuple1(temporary)
+                let value_1: RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.IoError> = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.IoError>.Debug<RydshiftMirror.Boolean.Debug, RydshiftMirror.IoError.Debug>.fmt(value_1, formatter)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("parallelism counted "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            let temporary_1: RydshiftMirror.RustThread = RydshiftMirror.Threads.current()
+            let main_number: Swift.UInt64 = temporary_1.id.asU64()
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let value_3 = main_number
+                let temporary_2: RydshiftMirror.RustThread = RydshiftMirror.Threads.current()
+                let args_2: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt64>.PartialEq.eq(value_3, temporary_2.id.asU64(), at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_parallelism.rs", line: (14 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let value_4: Swift.Bool = args_2._0
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_4, formatter_1)
+                })]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("main is itself "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            do {
+                var value_5: RydshiftMirror.Arguments
+                let args_4: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(main_number >= (1 as Swift.UInt64))
+                let value_6: Swift.Bool = args_4._0
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_6, formatter_2)
+                })]
+                value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("main is numbered "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_5)
+            }
+            let spawned: Swift.UInt64 = try (try RydshiftMirror.Threads.spawn({ () throws(RydshiftMirror.Panic) -> Swift.UInt64 in
+                let temporary_3: RydshiftMirror.RustThread = RydshiftMirror.Threads.current()
+                return temporary_3.id.asU64()
+            }, drop: nil)).join().unwrap(RydshiftMirror.Box<RydshiftMirror.DynAny>.Debug<RydshiftMirror.DynAny.Debug>.self, { (dropped: RydshiftMirror.Box<RydshiftMirror.DynAny>) throws(RydshiftMirror.Panic) -> () in
+                try dropped.value.drop()
+            }, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_parallelism.rs", line: (19 as Swift.UInt32), column: (10 as Swift.UInt32)))
+            do {
+                var value_7: RydshiftMirror.Arguments
+                let args_6: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt64>.PartialOrd.gt(spawned, main_number, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_parallelism.rs", line: (20 as Swift.UInt32), column: (39 as Swift.UInt32))))
+                let value_8: Swift.Bool = args_6._0
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_8, formatter_3)
+                })]
+                value_7 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("spawned after main "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_7)
+            }
+            let later: Swift.UInt64 = try (try RydshiftMirror.Threads.spawn({ () throws(RydshiftMirror.Panic) -> Swift.UInt64 in
+                let temporary_4: RydshiftMirror.RustThread = RydshiftMirror.Threads.current()
+                return temporary_4.id.asU64()
+            }, drop: nil)).join().unwrap(RydshiftMirror.Box<RydshiftMirror.DynAny>.Debug<RydshiftMirror.DynAny.Debug>.self, { (dropped: RydshiftMirror.Box<RydshiftMirror.DynAny>) throws(RydshiftMirror.Panic) -> () in
+                try dropped.value.drop()
+            }, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_parallelism.rs", line: (23 as Swift.UInt32), column: (10 as Swift.UInt32)))
+            do {
+                var value_9: RydshiftMirror.Arguments
+                let args_8: (Swift.Bool, Swift.Bool) = (later > spawned, try RydshiftMirror.Integer<Swift.UInt64>.PartialEq.ne(later, spawned))
+                let value_10: Swift.Bool = args_8.0
+                let value_12 = RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_10, formatter_4)
+                })
+                let value_11: Swift.Bool = args_8.1
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [value_12, RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_11, formatter_5)
+                })]
+                value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("later after spawned "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_9)
+            }
+            return
+        }
+    }
+}

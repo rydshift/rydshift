@@ -1,0 +1,65 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import Foundation
+import RydshiftApple
+import rydshift_0_1_0
+
+extension crate {
+    public enum cases {
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let value: Swift.Optional<RydshiftApple.Platform> = RydshiftApple.Platform.detect()
+            if !(value != nil) {
+                return
+            }
+            let platform: RydshiftApple.Platform = value!
+            block: for identifier: RydshiftMirror.Str in [RydshiftMirror.Str("en_US"), RydshiftMirror.Str("en_GB")] {
+                _ = platform
+                let value_1 = identifier
+                let value_2 = RydshiftApple.Bridge.platformText(value_1)
+                let locale: Foundation.Locale = Foundation.Locale(identifier: value_2)
+                do {
+                    var value_3: RydshiftMirror.Arguments
+                    let value_4 = locale
+                    let args: (rydshift_0_1_0.crate.apple.foundation.LocaleWeekday, RydshiftMirror.Str) = (RydshiftApple.Bridge.cased(value_4.firstDayOfWeek, [Foundation.Locale.Weekday.sunday, Foundation.Locale.Weekday.monday, Foundation.Locale.Weekday.tuesday, Foundation.Locale.Weekday.wednesday, Foundation.Locale.Weekday.thursday, Foundation.Locale.Weekday.friday, Foundation.Locale.Weekday.saturday], [rydshift_0_1_0.crate.apple.foundation.LocaleWeekday.Sunday, rydshift_0_1_0.crate.apple.foundation.LocaleWeekday.Monday, rydshift_0_1_0.crate.apple.foundation.LocaleWeekday.Tuesday, rydshift_0_1_0.crate.apple.foundation.LocaleWeekday.Wednesday, rydshift_0_1_0.crate.apple.foundation.LocaleWeekday.Thursday, rydshift_0_1_0.crate.apple.foundation.LocaleWeekday.Friday, rydshift_0_1_0.crate.apple.foundation.LocaleWeekday.Saturday], of: "Foundation.Locale.Weekday"), identifier)
+                    let value_5: RydshiftMirror.Str = args.1
+                    let value_7 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_5, formatter)
+                    })
+                    let value_6: rydshift_0_1_0.crate.apple.foundation.LocaleWeekday = args.0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_7, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try rydshift_0_1_0.crate.apple.foundation.impl297.fmt(value_6, formatter_1)
+                    })]
+                    value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value_3)
+                }
+            }
+            block_1: for hint: crate.bound.UrlDirectoryHint in [crate.bound.UrlDirectoryHint.IsDirectory, crate.bound.UrlDirectoryHint.NotDirectory] {
+                _ = platform
+                let value_8 = RydshiftMirror.Str("/tmp/a")
+                let value_9 = hint
+                let value_10 = Swift.Optional<Foundation.URL>.none
+                let value_11 = RydshiftApple.Bridge.platformText(value_8)
+                let value_12 = [Foundation.URL.DirectoryHint.isDirectory, Foundation.URL.DirectoryHint.notDirectory][value_9._variant]
+                let url: Foundation.URL = Foundation.URL(filePath: value_11, directoryHint: value_12, relativeTo: value_10)
+                do {
+                    var value_13: RydshiftMirror.Arguments
+                    let value_14 = url
+                    let args_2: (Swift.Bool, crate.bound.UrlDirectoryHint) = (value_14.hasDirectoryPath, hint)
+                    let value_15: crate.bound.UrlDirectoryHint = args_2.1
+                    let value_17 = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try crate.bound.impl45.fmt(value_15, formatter_2)
+                    })
+                    let value_16: Swift.Bool = args_2.0
+                    let args_3: Swift.Array<RydshiftMirror.Argument> = [value_17, RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Boolean.Display.fmt(value_16, formatter_3)
+                    })]
+                    value_13 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                    try RydshiftMirror.Io.print(value_13)
+                }
+            }
+            return
+        }
+    }
+}

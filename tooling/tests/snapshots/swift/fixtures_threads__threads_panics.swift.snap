@@ -1,0 +1,399 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum threads_panics {
+        public static func report_named() throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Panics.setHook(RydshiftMirror.Owning({ (info: RydshiftMirror.PanicHookInfo) throws(RydshiftMirror.Panic) -> () in
+                let current: RydshiftMirror.RustThread = RydshiftMirror.Threads.current()
+                let value: Swift.Optional<RydshiftMirror.Str> = try current.name.filter({ (name: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                    return try RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.ne(name, RydshiftMirror.Str("main"))
+                })
+                if !(value != nil) {
+                    return
+                }
+                let name_1: RydshiftMirror.Str = value!
+                let message_1: Swift.Optional<RydshiftMirror.RustString> = try (try info.payload.downcastRef(RydshiftMirror.Identified<RydshiftMirror.Str, RydshiftMirror.StaticStrIdentity>.typeId(), RydshiftMirror.Str.self).map({ (message: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                    return RydshiftMirror.RustString(message)
+                })).orElse({ () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.RustString> in
+                    return try info.payload.downcastRef(RydshiftMirror.Identified<RydshiftMirror.RustString, RydshiftMirror.StringIdentity>.typeId(), RydshiftMirror.RustString.self).cloned(RydshiftMirror.RustString.Clone.self)
+                })
+                do {
+                    var value_1: RydshiftMirror.Arguments
+                    let args: (RydshiftMirror.Str, Swift.Optional<RydshiftMirror.RustString>) = (name_1, message_1)
+                    let value_2: RydshiftMirror.Str = args.0
+                    let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_2, formatter)
+                    })
+                    let value_3: Swift.Optional<RydshiftMirror.RustString> = args.1
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Option<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value_3, formatter_1)
+                    })]
+                    value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("thread "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panicked: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.eprint(value_1)
+                }
+                return
+            }, drop: nil))
+            return
+        }
+
+        public static func reported<T, DropT: RydshiftMirror.DropGlue>(_ body: RydshiftMirror.Owning<T>, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where DropT.Value == T {
+            var live_body: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let previous: RydshiftMirror.Owning<RydshiftMirror.PanicHookInfo, ()> = try RydshiftMirror.Panics.takeHook()
+                var live_previous: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    try crate.threads_panics.report_named()
+                    live_body = false
+                    let value = body
+                    let value_1: T = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> T in
+                        return try value.call()
+                    }, { () throws(RydshiftMirror.Panic) -> () in
+                        try value.drop()
+                    })
+                    var live_value_1: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        live_previous = false
+                        try RydshiftMirror.Panics.setHook(previous)
+                        live_value_1 = false
+                        let result: T = value_1
+                        if RydshiftMirror.Live.holds(live_value_1) {
+                            live_value_1 = false
+                            try DropT.drop(value_1)
+                        }
+                        if RydshiftMirror.Live.holds(live_previous) {
+                            live_previous = false
+                            try previous.drop()
+                        }
+                        if RydshiftMirror.Live.holds(live_body) {
+                            live_body = false
+                            try body.drop()
+                        }
+                        return result
+                    } catch let panic {
+                        RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_value_1) {
+                                try DropT.drop(value_1)
+                            }
+                        })
+                        throw panic
+                    }
+                } catch let panic_1 {
+                    RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_previous) {
+                            try previous.drop()
+                        }
+                    })
+                    throw panic_1
+                }
+            } catch let panic_2 {
+                RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_body) {
+                        try body.drop()
+                    }
+                })
+                throw panic_2
+            }
+        }
+
+        public static func joined_message(_ code: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            return try crate.threads_panics.reported(RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                let value_2 = RydshiftMirror.ThreadBuilder().name(RydshiftMirror.RustString(RydshiftMirror.Str("failing")))
+                let code_1: Swift.UInt32 = code
+                let joined: RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.Box<RydshiftMirror.DynAny>> = (try (try value_2.spawn({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                    do {
+                        var value: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(code_1)
+                        let value_1: Swift.UInt32 = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                        })]
+                        value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("thread failed with "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                        try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (40 as Swift.UInt32), column: (37 as Swift.UInt32)))
+                    }
+                }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (41 as Swift.UInt32), column: (14 as Swift.UInt32)))).join()
+                var holds_part: Swift.Bool = true
+                var live_joined: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let value_3: RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.Box<RydshiftMirror.DynAny>> = joined
+                    block: do {
+                        block_1: do {
+                            if !value_3.isOk {
+                                break block_1
+                            }
+                            let value_4: Swift.UInt32 = value_3.okValue
+                            var value_5: RydshiftMirror.RustString
+                            var value_6: RydshiftMirror.Arguments
+                            let args_2: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(value_4)
+                            let value_7: Swift.UInt32 = args_2._0
+                            let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_7, formatter_1)
+                            })]
+                            value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("returned "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_3)
+                            value_5 = try RydshiftMirror.RustString.format(value_6)
+                            let result: RydshiftMirror.RustString = value_5
+                            if RydshiftMirror.Live.holds(live_joined) {
+                                live_joined = false
+                                if case .err(let part0_1_0) = joined {
+                                    if RydshiftMirror.Live.holds(holds_part) {
+                                        try part0_1_0.value.drop()
+                                    }
+                                }
+                            }
+                            return result
+                        }
+                        block_2: do {
+                            if !(!value_3.isOk) {
+                                break block_2
+                            }
+                            let payload: RydshiftMirror.Box<RydshiftMirror.DynAny> = value_3.errValue
+                            var live_payload: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                holds_part = false
+                                let result_1: RydshiftMirror.RustString = try (try payload.value.downcastRef(RydshiftMirror.Identified<RydshiftMirror.RustString, RydshiftMirror.StringIdentity>.typeId(), RydshiftMirror.RustString.self).cloned(RydshiftMirror.RustString.Clone.self)).unwrapOrElse({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                                    return RydshiftMirror.RustString(RydshiftMirror.Str("no message"))
+                                })
+                                if RydshiftMirror.Live.holds(live_payload) {
+                                    live_payload = false
+                                    try payload.value.drop()
+                                }
+                                if RydshiftMirror.Live.holds(live_joined) {
+                                    live_joined = false
+                                    if case .err(let part0_1_0) = joined {
+                                        if RydshiftMirror.Live.holds(holds_part) {
+                                            try part0_1_0.value.drop()
+                                        }
+                                    }
+                                }
+                                return result_1
+                            } catch let panic {
+                                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_payload) {
+                                        try payload.value.drop()
+                                    }
+                                })
+                                throw panic
+                            }
+                        }
+                        RydshiftMirror.Panics.unmatched()
+                    }
+                } catch let panic_1 {
+                    RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_joined) {
+                            if case .err(let part0_1_0) = joined {
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try part0_1_0.value.drop()
+                                }
+                            }
+                        }
+                    })
+                    throw panic_1
+                }
+            }, drop: nil), RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
+        }
+
+        public static func poisoned(_ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.Bool, Swift.UInt32) {
+            return try crate.threads_panics.reported(RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> (Swift.Bool, Swift.UInt32) in
+                let lock: RydshiftMirror.Rc<RydshiftMirror.Mutex<Swift.UInt32>> = RydshiftMirror.Rc<RydshiftMirror.Mutex<Swift.UInt32>>(RydshiftMirror.Mutex<Swift.UInt32>(value))
+                var live_lock: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let held: RydshiftMirror.Rc<RydshiftMirror.Mutex<Swift.UInt32>> = try RydshiftMirror.Rc<RydshiftMirror.Mutex<Swift.UInt32>>.Clone.clone(lock, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (57 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                    var live_held: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        let value_2 = RydshiftMirror.ThreadBuilder().name(RydshiftMirror.RustString(RydshiftMirror.Str("holder")))
+                        live_held = false
+                        func make(_ taken: RydshiftMirror.Rc<RydshiftMirror.Mutex<Swift.UInt32>>) -> RydshiftMirror.Owning<Swift.Never> {
+                            let held_1: RydshiftMirror.Rc<RydshiftMirror.Mutex<Swift.UInt32>> = taken
+                            var owned_held_1: Swift.Bool = true
+                            return RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> Swift.Never in
+                                var `guard`: RydshiftMirror.MutexGuard<Swift.UInt32> = try (try held_1.value.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt32>>.Debug.self, { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt32>>) throws(RydshiftMirror.Panic) -> () in
+                                    dropped.intoInner().drop()
+                                }, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (61 as Swift.UInt32), column: (45 as Swift.UInt32)))
+                                do throws(RydshiftMirror.Panic) {
+                                    do {
+                                        let value_1 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutexGuard<Swift.UInt32> in
+                                            return `guard`
+                                        }, set: { (written: RydshiftMirror.MutexGuard<Swift.UInt32>) -> () in
+                                            `guard` = written
+                                        }).value.place
+                                        value_1.value = try RydshiftMirror.Integer<Swift.UInt32>.add(value_1.value, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (62 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                                    }
+                                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("panicked holding the lock")), at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (63 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                                } catch let panic {
+                                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                                        `guard`.drop()
+                                    })
+                                    throw panic
+                                }
+                            }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(owned_held_1) {
+                                    owned_held_1 = false
+                                    try held_1.release()
+                                }
+                            }, cloned: { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Never> in
+                                let cloned: RydshiftMirror.Rc<RydshiftMirror.Mutex<Swift.UInt32>> = try RydshiftMirror.Rc<RydshiftMirror.Mutex<Swift.UInt32>>.Clone.clone(held_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                                return make(cloned)
+                            }, copied: { () -> RydshiftMirror.Owning<Swift.Never> in
+                                return make(held_1)
+                            })
+                        }
+                        let joined: RydshiftMirror.RustResult<Swift.Never, RydshiftMirror.Box<RydshiftMirror.DynAny>> = (try (try value_2.spawn(make(held), drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (65 as Swift.UInt32), column: (14 as Swift.UInt32)))).join()
+                        var live_joined: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            var value_3: Swift.UInt32
+                            let value_4: RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.UInt32>, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt32>>> = try lock.value.lock()
+                            block: do {
+                                block_1: do {
+                                    if !value_4.isOk {
+                                        break block_1
+                                    }
+                                    let guard_1: RydshiftMirror.MutexGuard<Swift.UInt32> = value_4.okValue
+                                    value_3 = guard_1.value
+                                    guard_1.drop()
+                                    break block
+                                }
+                                block_2: do {
+                                    if !(!value_4.isOk) {
+                                        break block_2
+                                    }
+                                    let poisoned: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt32>> = value_4.errValue
+                                    var live_poisoned: Swift.Bool = true
+                                    var temporary: Swift.Optional<RydshiftMirror.MutexGuard<Swift.UInt32>> = nil
+                                    live_poisoned = false
+                                    temporary = .`some`(poisoned.intoInner())
+                                    value_3 = temporary!.value
+                                    if case .`some`(let dropped) = temporary {
+                                        temporary = nil
+                                        dropped.drop()
+                                    }
+                                    if RydshiftMirror.Live.holds(live_poisoned) {
+                                        poisoned.intoInner().drop()
+                                    }
+                                    break block
+                                }
+                                RydshiftMirror.Panics.unmatched()
+                            }
+                            let inner: Swift.UInt32 = value_3
+                            let result: (Swift.Bool, Swift.UInt32) = (joined.isErr && lock.value.isPoisoned, inner)
+                            if RydshiftMirror.Live.holds(live_joined) {
+                                live_joined = false
+                                if case .err(let payload) = joined {
+                                    try payload.value.drop()
+                                }
+                            }
+                            if RydshiftMirror.Live.holds(live_held) {
+                                live_held = false
+                                try held.release()
+                            }
+                            if RydshiftMirror.Live.holds(live_lock) {
+                                live_lock = false
+                                try lock.release()
+                            }
+                            return result
+                        } catch let panic_1 {
+                            RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_joined) {
+                                    if case .err(let payload) = joined {
+                                        try payload.value.drop()
+                                    }
+                                }
+                            })
+                            throw panic_1
+                        }
+                    } catch let panic_2 {
+                        RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_held) {
+                                try held.release()
+                            }
+                        })
+                        throw panic_2
+                    }
+                } catch let panic_3 {
+                    RydshiftMirror.Panics.unwinding(panic_3, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_lock) {
+                            try lock.release()
+                        }
+                    })
+                    throw panic_3
+                }
+            }, drop: nil), RydshiftMirror.NoGlue<(Swift.Bool, Swift.UInt32)>.self)
+        }
+
+        public static func scope_panics() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            try crate.threads_panics.report_named()
+            return try RydshiftMirror.Threads.scope({ (scope: RydshiftMirror.ThreadScope) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                do {
+                    let discarded: RydshiftMirror.ScopedJoinHandle<Swift.Never> = try (try RydshiftMirror.ThreadBuilder().name(RydshiftMirror.RustString(RydshiftMirror.Str("scoped"))).spawnScoped(scope, { () throws(RydshiftMirror.Panic) -> Swift.Never in
+                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("the scoped thread panicked")), at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (81 as Swift.UInt32), column: (37 as Swift.UInt32)))
+                    }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (82 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                    discarded.drop()
+                }
+                return (7 as Swift.UInt32)
+            }, drop: nil, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (78 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func unwrapped() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            try crate.threads_panics.report_named()
+            return try (try (try RydshiftMirror.ThreadBuilder().name(RydshiftMirror.RustString(RydshiftMirror.Str("joined"))).spawn({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("the joined thread panicked")), at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (92 as Swift.UInt32), column: (28 as Swift.UInt32)))
+            }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (93 as Swift.UInt32), column: (10 as Swift.UInt32)))).join().unwrap(RydshiftMirror.Box<RydshiftMirror.DynAny>.Debug<RydshiftMirror.DynAny.Debug>.self, { (dropped: RydshiftMirror.Box<RydshiftMirror.DynAny>) throws(RydshiftMirror.Panic) -> () in
+                try dropped.value.drop()
+            }, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (95 as Swift.UInt32), column: (10 as Swift.UInt32)))
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.RustString = try crate.threads_panics.joined_message((3 as Swift.UInt32))
+                let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
+                let value_1: RydshiftMirror.RustString = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_1, formatter)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("joined message "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<(Swift.Bool, Swift.UInt32)> = RydshiftMirror.Tuple1(try crate.threads_panics.poisoned((10 as Swift.UInt32)))
+                let value_3: (Swift.Bool, Swift.UInt32) = args_2._0
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.TupleDebug<RydshiftMirror.Boolean.Debug, RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_3, formatter_1)
+                })]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("poisoned "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            return
+        }
+
+        public static func panic_case_scope() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.threads_panics.scope_panics())
+                let value_1: Swift.UInt32 = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("scope gave "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+
+        public static func panic_case_unwrapped() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.threads_panics.unwrapped())
+                let value_1: Swift.UInt32 = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("unwrapped "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+    }
+}

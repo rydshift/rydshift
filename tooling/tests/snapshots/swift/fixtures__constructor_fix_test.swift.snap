@@ -1,0 +1,278 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum constructor_fix_test {
+        public struct TestClass {
+            public var value: Swift.Int32
+
+            public var name: RydshiftMirror.RustString
+
+            public init(value: Swift.Int32, name: RydshiftMirror.RustString) {
+                self.value = value
+                self.name = name
+            }
+        }
+
+        public static func test_constructor_calls() throws(RydshiftMirror.Panic) -> crate.constructor_fix_test.TestClass {
+            let instance: crate.constructor_fix_test.TestClass = try crate.constructor_fix_test.TestClass.new((42 as Swift.Int32))
+            _ = try crate.constructor_fix_test.TestClass.create_default()
+            return instance
+        }
+
+        public static func test_method_chaining() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            var instance: crate.constructor_fix_test.TestClass = try crate.constructor_fix_test.TestClass.new((5 as Swift.Int32))
+            _ = try crate.constructor_fix_test.TestClass.increment(try crate.constructor_fix_test.TestClass.multiply(try crate.constructor_fix_test.TestClass.increment(RydshiftMirror.MutRef(get: { () -> crate.constructor_fix_test.TestClass in
+                return instance
+            }, set: { (written: crate.constructor_fix_test.TestClass) -> () in
+                instance = written
+            })), (3 as Swift.Int32)))
+            return instance.value
+        }
+
+        public static func test_void_result() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            var instance: crate.constructor_fix_test.TestClass = try crate.constructor_fix_test.TestClass.new((10 as Swift.Int32))
+            let value: RydshiftMirror.RustResult<(), RydshiftMirror.RustString> = try crate.constructor_fix_test.TestClass.validate(&instance)
+            block: do {
+                block_1: do {
+                    if !value.isOk {
+                        break block_1
+                    }
+                    return RydshiftMirror.RustString(RydshiftMirror.Str("Validation passed"))
+                }
+                block_2: do {
+                    if !(!value.isOk) {
+                        break block_2
+                    }
+                    let e: RydshiftMirror.RustString = value.errValue
+                    var value_1: RydshiftMirror.RustString
+                    var value_2: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(e)
+                    let value_3: RydshiftMirror.RustString = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_3, formatter)
+                    })]
+                    value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Validation failed: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                    value_1 = try RydshiftMirror.RustString.format(value_2)
+                    return value_1
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+        }
+
+        public static func test_value_result() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            let instance: crate.constructor_fix_test.TestClass = try crate.constructor_fix_test.TestClass.new((25 as Swift.Int32))
+            let value: RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString> = try crate.constructor_fix_test.TestClass.get_doubled(instance)
+            block: do {
+                block_1: do {
+                    if !value.isOk {
+                        break block_1
+                    }
+                    let doubled: Swift.Int32 = value.okValue
+                    var value_1: RydshiftMirror.RustString
+                    var value_2: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(doubled)
+                    let value_3: Swift.Int32 = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_3, formatter)
+                    })]
+                    value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Doubled value: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                    value_1 = try RydshiftMirror.RustString.format(value_2)
+                    return value_1
+                }
+                block_2: do {
+                    if !(!value.isOk) {
+                        break block_2
+                    }
+                    let e: RydshiftMirror.RustString = value.errValue
+                    var value_4: RydshiftMirror.RustString
+                    var value_5: RydshiftMirror.Arguments
+                    let args_2: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(e)
+                    let value_6: RydshiftMirror.RustString = args_2._0
+                    let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_6, formatter_1)
+                    })]
+                    value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Error: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_3)
+                    value_4 = try RydshiftMirror.RustString.format(value_5)
+                    return value_4
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+        }
+
+        public static func test_result_chain() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            var instance: crate.constructor_fix_test.TestClass = try crate.constructor_fix_test.TestClass.new((-5 as Swift.Int32))
+            let value: RydshiftMirror.RustResult<(), RydshiftMirror.RustString> = try crate.constructor_fix_test.TestClass.reset_if_valid(&instance)
+            block: do {
+                block_1: do {
+                    if !value.isOk {
+                        break block_1
+                    }
+                    return RydshiftMirror.RustString(RydshiftMirror.Str("Reset successful"))
+                }
+                block_2: do {
+                    if !(!value.isOk) {
+                        break block_2
+                    }
+                    let e: RydshiftMirror.RustString = value.errValue
+                    var value_1: RydshiftMirror.RustString
+                    var value_2: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(e)
+                    let value_3: RydshiftMirror.RustString = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_3, formatter)
+                    })]
+                    value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Reset failed: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                    value_1 = try RydshiftMirror.RustString.format(value_2)
+                    return value_1
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let test_instance: crate.constructor_fix_test.TestClass = try crate.constructor_fix_test.test_constructor_calls()
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(test_instance.value)
+                let value_1: Swift.Int32 = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_1, formatter)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Constructor test: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            let chained_result: Swift.Int32 = try crate.constructor_fix_test.test_method_chaining()
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(chained_result)
+                let value_3: Swift.Int32 = args_2._0
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_3, formatter_1)
+                })]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Method chaining result: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            let void_result: RydshiftMirror.RustString = try crate.constructor_fix_test.test_void_result()
+            do {
+                var value_4: RydshiftMirror.Arguments
+                let args_4: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(void_result)
+                let value_5: RydshiftMirror.RustString = args_4._0
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_5, formatter_2)
+                })]
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Void Result test: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_4)
+            }
+            let value_result: RydshiftMirror.RustString = try crate.constructor_fix_test.test_value_result()
+            do {
+                var value_6: RydshiftMirror.Arguments
+                let args_6: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(value_result)
+                let value_7: RydshiftMirror.RustString = args_6._0
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_7, formatter_3)
+                })]
+                value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Value Result test: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_6)
+            }
+            let chain_result: RydshiftMirror.RustString = try crate.constructor_fix_test.test_result_chain()
+            do {
+                var value_8: RydshiftMirror.Arguments
+                let args_8: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(chain_result)
+                let value_9: RydshiftMirror.RustString = args_8._0
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_9, formatter_4)
+                })]
+                value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Result chain test: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_8)
+            }
+            var final_test: crate.constructor_fix_test.TestClass = try crate.constructor_fix_test.TestClass.new((1 as Swift.Int32))
+            _ = try crate.constructor_fix_test.TestClass.increment(try crate.constructor_fix_test.TestClass.multiply(try crate.constructor_fix_test.TestClass.increment(RydshiftMirror.MutRef(get: { () -> crate.constructor_fix_test.TestClass in
+                return final_test
+            }, set: { (written: crate.constructor_fix_test.TestClass) -> () in
+                final_test = written
+            })), (10 as Swift.Int32)))
+            do {
+                var value_10: RydshiftMirror.Arguments
+                let args_10: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(final_test.value)
+                let value_11: Swift.Int32 = args_10._0
+                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_11, formatter_5)
+                })]
+                value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Final chaining test: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                try RydshiftMirror.Io.print(value_10)
+            }
+            return
+        }
+    }
+}
+
+extension crate.constructor_fix_test.TestClass {
+    public static func new(_ value: Swift.Int32) throws(RydshiftMirror.Panic) -> crate.constructor_fix_test.TestClass {
+        return crate.constructor_fix_test.TestClass(value: value, name: RydshiftMirror.RustString(RydshiftMirror.Str("Test")))
+    }
+
+    public static func create_default() throws(RydshiftMirror.Panic) -> crate.constructor_fix_test.TestClass {
+        return try crate.constructor_fix_test.TestClass.new((0 as Swift.Int32))
+    }
+
+    public static func increment(_ this: RydshiftMirror.MutRef<crate.constructor_fix_test.TestClass>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.constructor_fix_test.TestClass> {
+        var value: RydshiftMirror.MutRef<crate.constructor_fix_test.TestClass>
+        do {
+            let value_1 = this
+            value_1.value.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/constructor_fix_test.rs", line: (23 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        }
+        value = this
+        return value
+    }
+
+    public static func multiply(_ this: RydshiftMirror.MutRef<crate.constructor_fix_test.TestClass>, _ factor: Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.constructor_fix_test.TestClass> {
+        var value: RydshiftMirror.MutRef<crate.constructor_fix_test.TestClass>
+        do {
+            let value_1 = factor
+            let value_2 = this
+            value_2.value.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_2.value.value, value_1, at: RydshiftMirror.Location(file: "fixtures/src/constructor_fix_test.rs", line: (29 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        }
+        value = this
+        return value
+    }
+
+    public static func validate(_ this: inout crate.constructor_fix_test.TestClass) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.RustString> {
+        if this.value >= (0 as Swift.Int32) {
+            return RydshiftMirror.RustResult<(), RydshiftMirror.RustString>.ok(())
+        } else {
+            return RydshiftMirror.RustResult<(), RydshiftMirror.RustString>.err(RydshiftMirror.RustString(RydshiftMirror.Str("Value cannot be negative")))
+        }
+    }
+
+    public static func get_doubled(_ this: crate.constructor_fix_test.TestClass) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString> {
+        if this.value <= (1000 as Swift.Int32) {
+            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>.ok(try RydshiftMirror.Integer<Swift.Int32>.mul(this.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/constructor_fix_test.rs", line: (45 as Swift.UInt32), column: (16 as Swift.UInt32))))
+        } else {
+            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>.err(RydshiftMirror.RustString(RydshiftMirror.Str("Value too large to double")))
+        }
+    }
+
+    public static func reset_if_valid(_ this: inout crate.constructor_fix_test.TestClass) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.RustString> {
+        let value: RydshiftMirror.RustResult<(), RydshiftMirror.RustString> = try crate.constructor_fix_test.TestClass.validate(&this)
+        block: do {
+            block_1: do {
+                if !value.isOk {
+                    break block_1
+                }
+                this.value = (0 as Swift.Int32)
+                return RydshiftMirror.RustResult<(), RydshiftMirror.RustString>.ok(())
+            }
+            block_2: do {
+                if !(!value.isOk) {
+                    break block_2
+                }
+                let e: RydshiftMirror.RustString = value.errValue
+                return RydshiftMirror.RustResult<(), RydshiftMirror.RustString>.err(e)
+            }
+            RydshiftMirror.Panics.unmatched()
+        }
+    }
+}

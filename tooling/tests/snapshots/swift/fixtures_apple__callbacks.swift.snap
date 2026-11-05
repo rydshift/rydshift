@@ -1,0 +1,168 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import Foundation
+import RydshiftApple
+
+extension crate {
+    public enum callbacks {
+        public struct Noisy {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.callbacks.impl0.drop(&place)
+            }
+        }
+
+        public enum impl0 {
+            public typealias Value = crate.callbacks.Noisy
+
+            public static func drop(_ this: inout crate.callbacks.Noisy) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public static func name(_ noisy: crate.callbacks.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
+            return noisy._0
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let value: Swift.Optional<RydshiftApple.Platform> = RydshiftApple.Platform.detect()
+            if !(value != nil) {
+                return
+            }
+            let platform: RydshiftApple.Platform = value!
+            _ = platform
+            let run_loop: Foundation.RunLoop = Foundation.RunLoop.main
+            let count: Swift.Int32 = (0 as Swift.Int32)
+            block: for label: RydshiftMirror.Str in [RydshiftMirror.Str("first"), RydshiftMirror.Str("second")] {
+                let held: crate.callbacks.Noisy = crate.callbacks.Noisy(label)
+                var live_held: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        let value_5 = run_loop
+                        var count_1: Swift.Int32 = count
+                        live_held = false
+                        let held_1: crate.callbacks.Noisy = held
+                        var owned_held_1: Swift.Bool = true
+                        let value_6 = RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> () in
+                            count_1 = try RydshiftMirror.Integer<Swift.Int32>.add(count_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/apple/src/callbacks.rs", line: (31 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            do {
+                                var value_1: RydshiftMirror.Arguments
+                                let args: (RydshiftMirror.Str, Swift.Int32) = (try crate.callbacks.name(held_1), count_1)
+                                let value_2: RydshiftMirror.Str = args.0
+                                let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Str.Display.fmt(value_2, formatter)
+                                })
+                                let value_3: Swift.Int32 = args.1
+                                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_3, formatter_1)
+                                })]
+                                value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("ran "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                                try RydshiftMirror.Io.print(value_1)
+                            }
+                            return
+                        }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(owned_held_1) {
+                                owned_held_1 = false
+                                try crate.callbacks.Noisy._drop(held_1)
+                            }
+                        })
+                        let callback = RydshiftApple.Callback(value_6, kind: .exclusive)
+                        let bound = RydshiftApple.MainBound(callback)
+                        value_5.perform({ () -> () in
+                            RydshiftApple.Boundary.hop({ () throws(RydshiftMirror.Panic) -> () in
+                                try bound.value.call()
+                            })
+                        })
+                    }
+                    do {
+                        var value_7: RydshiftMirror.Arguments
+                        let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(label)
+                        let value_8: RydshiftMirror.Str = args_2._0
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Str.Display.fmt(value_8, formatter_2)
+                        })]
+                        value_7 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("queued "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                        try RydshiftMirror.Io.print(value_7)
+                    }
+                    do {
+                        let value_9 = run_loop
+                        _ = platform
+                        let value_10 = Foundation.Date(timeIntervalSinceNow: (0.2 as Swift.Double))
+                        value_9.run(until: value_10)
+                    }
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_held) {
+                            try crate.callbacks.Noisy._drop(held)
+                        }
+                    })
+                    throw panic
+                }
+                if RydshiftMirror.Live.holds(live_held) {
+                    try crate.callbacks.Noisy._drop(held)
+                }
+            }
+            do {
+                var value_11: RydshiftMirror.Arguments
+                let args_4: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(count)
+                let value_12: Swift.Int32 = args_4._0
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_12, formatter_3)
+                })]
+                value_11 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("done "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_11)
+            }
+            return
+        }
+
+        public static func panic_case_callback() throws(RydshiftMirror.Panic) -> () {
+            let value: Swift.Optional<RydshiftApple.Platform> = RydshiftApple.Platform.detect()
+            if !(value != nil) {
+                return
+            }
+            let platform: RydshiftApple.Platform = value!
+            _ = platform
+            let run_loop: Foundation.RunLoop = Foundation.RunLoop.main
+            do {
+                let value_1 = run_loop
+                let value_2 = RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> () in
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("the callback panicked")), at: RydshiftMirror.Location(file: "fixtures/apple/src/callbacks.rs", line: (47 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                }, drop: nil)
+                let callback = RydshiftApple.Callback(value_2, kind: .exclusive)
+                let bound = RydshiftApple.MainBound(callback)
+                value_1.perform({ () -> () in
+                    RydshiftApple.Boundary.hop({ () throws(RydshiftMirror.Panic) -> () in
+                        try bound.value.call()
+                    })
+                })
+            }
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("queued\n")))
+            do {
+                let value_3 = run_loop
+                _ = platform
+                let value_4 = Foundation.Date(timeIntervalSinceNow: (0.2 as Swift.Double))
+                value_3.run(until: value_4)
+            }
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("not reached\n")))
+            return
+        }
+    }
+}

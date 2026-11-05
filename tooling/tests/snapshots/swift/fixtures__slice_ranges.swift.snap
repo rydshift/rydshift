@@ -1,0 +1,226 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum slice_ranges {
+        public static func values() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt8> {
+            return RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8), (2 as Swift.UInt8), (3 as Swift.UInt8), (4 as Swift.UInt8), (5 as Swift.UInt8)])
+        }
+
+        public static func span(_ start: Swift.UInt, _ end: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustRange<Swift.UInt> {
+            return RydshiftMirror.RustRange<Swift.UInt>(start, end)
+        }
+
+        public static func span_inclusive(_ start: Swift.UInt, _ end: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustRangeInclusive<Swift.UInt> {
+            return RydshiftMirror.RustRangeInclusive<Swift.UInt>(start, end)
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let spent: RydshiftMirror.RustRangeInclusive<Swift.UInt> = RydshiftMirror.RustRangeInclusive<Swift.UInt>((1 as Swift.UInt), (2 as Swift.UInt))
+            _ = try spent.next()
+            _ = try spent.next()
+            do {
+                var value: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.Vec<Swift.UInt8> = try crate.slice_ranges.values()
+                let args: (Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.RustRangeInclusive<Swift.UInt>) = (try RydshiftMirror.Slices<Swift.UInt8>.inclusive(temporary.elements[...], try RydshiftMirror.RustRangeInclusive<Swift.UInt>.Clone.clone(spent, at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (25 as Swift.UInt32), column: (43 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (25 as Swift.UInt32), column: (36 as Swift.UInt32))), spent)
+                let value_1: Swift.ArraySlice<Swift.UInt8> = args.0
+                let value_3 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Slices<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_1, formatter)
+                })
+                let value_2: RydshiftMirror.RustRangeInclusive<Swift.UInt> = args.1
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustRangeInclusive<Swift.UInt>.Debug<RydshiftMirror.Integer<Swift.UInt>.Debug>.fmt(value_2, formatter_1)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_4: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try RydshiftMirror.Str("abcd").inclusive(try RydshiftMirror.RustRangeInclusive<Swift.UInt>.Clone.clone(spent, at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (26 as Swift.UInt32), column: (36 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (26 as Swift.UInt32), column: (29 as Swift.UInt32))))
+                let value_5: RydshiftMirror.Str = args_2._0
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Debug.fmt(value_5, formatter_2)
+                })]
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_4)
+            }
+            do {
+                var value_6: RydshiftMirror.Arguments
+                let temporary_1: RydshiftMirror.Vec<Swift.UInt8> = try crate.slice_ranges.values()
+                let temporary_2: RydshiftMirror.Vec<Swift.UInt8> = try (try temporary_1.drain(try RydshiftMirror.RustRangeInclusive<Swift.UInt>.Clone.clone(spent, at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (27 as Swift.UInt32), column: (43 as Swift.UInt32))))).collectVec()
+                let args_4: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt8>> = RydshiftMirror.Tuple1(temporary_2)
+                let value_7: RydshiftMirror.Vec<Swift.UInt8> = args_4._0
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_7, formatter_3)
+                })]
+                value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_6)
+            }
+            do {
+                var value_8: RydshiftMirror.Arguments
+                let temporary_3: RydshiftMirror.Vec<Swift.UInt8> = try crate.slice_ranges.values()
+                let args_6: (Swift.Optional<Swift.ArraySlice<Swift.UInt8>>, Swift.Optional<RydshiftMirror.Str>) = (RydshiftMirror.Slices<Swift.UInt8>.getInclusive(temporary_3.elements[...], try RydshiftMirror.RustRangeInclusive<Swift.UInt>.Clone.clone(spent, at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (30 as Swift.UInt32), column: (28 as Swift.UInt32)))), RydshiftMirror.Str("abcd").getInclusive(try RydshiftMirror.RustRangeInclusive<Swift.UInt>.Clone.clone(spent, at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (31 as Swift.UInt32), column: (26 as Swift.UInt32)))))
+                let value_9: Swift.Optional<Swift.ArraySlice<Swift.UInt8>> = args_6.0
+                let value_11 = RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<Swift.ArraySlice<Swift.UInt8>>.Debug<RydshiftMirror.Slices<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>.fmt(value_9, formatter_4)
+                })
+                let value_10: Swift.Optional<RydshiftMirror.Str> = args_6.1
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [value_11, RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_10, formatter_5)
+                })]
+                value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_8)
+            }
+            do {
+                var value_12: RydshiftMirror.Arguments
+                let temporary_4: RydshiftMirror.Vec<Swift.UInt8> = try crate.slice_ranges.values()
+                let args_8: (Swift.Optional<Swift.ArraySlice<Swift.UInt8>>, Swift.Optional<RydshiftMirror.Str>) = (RydshiftMirror.Slices<Swift.UInt8>.getRange(temporary_4.elements[...], (7 as Swift.UInt), (9 as Swift.UInt)), RydshiftMirror.Str("abc").getThrough((1 as Swift.UInt), (3 as Swift.UInt)))
+                let value_13: Swift.Optional<Swift.ArraySlice<Swift.UInt8>> = args_8.0
+                let value_15 = RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<Swift.ArraySlice<Swift.UInt8>>.Debug<RydshiftMirror.Slices<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>.fmt(value_13, formatter_6)
+                })
+                let value_14: Swift.Optional<RydshiftMirror.Str> = args_8.1
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [value_15, RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_14, formatter_7)
+                })]
+                value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_12)
+            }
+            do {
+                var value_16: RydshiftMirror.Arguments
+                let temporary_5: RydshiftMirror.Vec<Swift.UInt8> = try crate.slice_ranges.values()
+                let args_10: (Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Str) = (try RydshiftMirror.Slices<Swift.UInt8>.through(temporary_5.elements[...], (1 as Swift.UInt), (3 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (34 as Swift.UInt32), column: (36 as Swift.UInt32))), try RydshiftMirror.Str("h\u{e9}llo").through((0 as Swift.UInt), (2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (34 as Swift.UInt32), column: (53 as Swift.UInt32))))
+                let value_17: Swift.ArraySlice<Swift.UInt8> = args_10.0
+                let value_19 = RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Slices<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_17, formatter_8)
+                })
+                let value_18: RydshiftMirror.Str = args_10.1
+                let args_11: Swift.Array<RydshiftMirror.Argument> = [value_19, RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Debug.fmt(value_18, formatter_9)
+                })]
+                value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                try RydshiftMirror.Io.print(value_16)
+            }
+            let text: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("h\u{e9}llo"))
+            let drained: RydshiftMirror.RustString = try (try text.drain(RydshiftMirror.RustRange<Swift.UInt>((1 as Swift.UInt), (3 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (36 as Swift.UInt32), column: (32 as Swift.UInt32)))).collectString()
+            do {
+                var value_20: RydshiftMirror.Arguments
+                let args_12: (RydshiftMirror.RustString, RydshiftMirror.RustString) = (drained, text)
+                let value_21: RydshiftMirror.RustString = args_12.0
+                let value_23 = RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_21, formatter_10)
+                })
+                let value_22: RydshiftMirror.RustString = args_12.1
+                let args_13: Swift.Array<RydshiftMirror.Argument> = [value_23, RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_22, formatter_11)
+                })]
+                value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                try RydshiftMirror.Io.print(value_20)
+            }
+            return
+        }
+
+        public static func panic_case_start_past_length() throws(RydshiftMirror.Panic) -> () {
+            let temporary: RydshiftMirror.Vec<Swift.UInt8> = try crate.slice_ranges.values()
+            _ = try RydshiftMirror.Slices<Swift.UInt8>.range(temporary.elements[...], (7 as Swift.UInt), (9 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (41 as Swift.UInt32), column: (22 as Swift.UInt32)))
+            return
+        }
+
+        public static func panic_case_start_past_length_before_end() throws(RydshiftMirror.Panic) -> () {
+            let temporary: RydshiftMirror.Vec<Swift.UInt8> = try crate.slice_ranges.values()
+            _ = try RydshiftMirror.Slices<Swift.UInt8>.within(temporary.elements[...], try crate.slice_ranges.span((6 as Swift.UInt), (2 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (45 as Swift.UInt32), column: (22 as Swift.UInt32)))
+            return
+        }
+
+        public static func panic_case_start_past_end() throws(RydshiftMirror.Panic) -> () {
+            let temporary: RydshiftMirror.Vec<Swift.UInt8> = try crate.slice_ranges.values()
+            _ = try RydshiftMirror.Slices<Swift.UInt8>.within(temporary.elements[...], try crate.slice_ranges.span((3 as Swift.UInt), (1 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (49 as Swift.UInt32), column: (22 as Swift.UInt32)))
+            return
+        }
+
+        public static func panic_case_inclusive_end_at_length() throws(RydshiftMirror.Panic) -> () {
+            let temporary: RydshiftMirror.Vec<Swift.UInt8> = try crate.slice_ranges.values()
+            _ = try RydshiftMirror.Slices<Swift.UInt8>.through(temporary.elements[...], (1 as Swift.UInt), (5 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (53 as Swift.UInt32), column: (22 as Swift.UInt32)))
+            return
+        }
+
+        public static func panic_case_inclusive_start_past_length() throws(RydshiftMirror.Panic) -> () {
+            let temporary: RydshiftMirror.Vec<Swift.UInt8> = try crate.slice_ranges.values()
+            _ = try RydshiftMirror.Slices<Swift.UInt8>.inclusive(temporary.elements[...], try crate.slice_ranges.span_inclusive((6 as Swift.UInt), (5 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (57 as Swift.UInt32), column: (22 as Swift.UInt32)))
+            return
+        }
+
+        public static func panic_case_from_past_length() throws(RydshiftMirror.Panic) -> () {
+            let temporary: RydshiftMirror.Vec<Swift.UInt8> = try crate.slice_ranges.values()
+            _ = try RydshiftMirror.Slices<Swift.UInt8>.from(temporary.elements[...], (6 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (61 as Swift.UInt32), column: (22 as Swift.UInt32)))
+            return
+        }
+
+        public static func panic_case_to_inclusive_past_length() throws(RydshiftMirror.Panic) -> () {
+            let temporary: RydshiftMirror.Vec<Swift.UInt8> = try crate.slice_ranges.values()
+            _ = try RydshiftMirror.Slices<Swift.UInt8>.through(temporary.elements[...], (0 as Swift.UInt), (5 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (65 as Swift.UInt32), column: (22 as Swift.UInt32)))
+            return
+        }
+
+        public static func panic_case_drain_start_past_length() throws(RydshiftMirror.Panic) -> () {
+            let temporary: RydshiftMirror.Vec<Swift.UInt8> = try crate.slice_ranges.values()
+            let temporary_1: RydshiftMirror.Iter<Swift.UInt8> = try temporary.drain(try crate.slice_ranges.span((6 as Swift.UInt), (5 as Swift.UInt)))
+            _ = temporary_1
+            return
+        }
+
+        public static func panic_case_drain_end_first() throws(RydshiftMirror.Panic) -> () {
+            let temporary: RydshiftMirror.Vec<Swift.UInt8> = try crate.slice_ranges.values()
+            let temporary_1: RydshiftMirror.Iter<Swift.UInt8> = try temporary.drain(RydshiftMirror.RustRange<Swift.UInt>((7 as Swift.UInt), (9 as Swift.UInt)))
+            _ = temporary_1
+            return
+        }
+
+        public static func panic_case_drain_inclusive() throws(RydshiftMirror.Panic) -> () {
+            let temporary: RydshiftMirror.Vec<Swift.UInt8> = try crate.slice_ranges.values()
+            let temporary_1: RydshiftMirror.Iter<Swift.UInt8> = try temporary.drain(RydshiftMirror.RustRangeInclusive<Swift.UInt>((1 as Swift.UInt), (5 as Swift.UInt)))
+            _ = temporary_1
+            return
+        }
+
+        public static func panic_case_deque_drain() throws(RydshiftMirror.Panic) -> () {
+            let temporary: RydshiftMirror.VecDeque<Swift.UInt8> = try RydshiftMirror.VecDeque<Swift.UInt8>.gathered(RydshiftMirror.Elements((try crate.slice_ranges.values()).elements, .positional))
+            let temporary_1: RydshiftMirror.Iter<Swift.UInt8> = try temporary.drain(try crate.slice_ranges.span((6 as Swift.UInt), (5 as Swift.UInt)))
+            _ = temporary_1
+            return
+        }
+
+        public static func panic_case_text_inclusive_end() throws(RydshiftMirror.Panic) -> () {
+            _ = try RydshiftMirror.Str("abc").through((1 as Swift.UInt), (3 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (85 as Swift.UInt32), column: (19 as Swift.UInt32)))
+            return
+        }
+
+        public static func panic_case_text_inclusive_start() throws(RydshiftMirror.Panic) -> () {
+            _ = try RydshiftMirror.Str("abc").through((4 as Swift.UInt), (9 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (89 as Swift.UInt32), column: (19 as Swift.UInt32)))
+            return
+        }
+
+        public static func panic_case_text_drain_start() throws(RydshiftMirror.Panic) -> () {
+            let temporary: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("\u{e9}"))
+            let temporary_1: RydshiftMirror.Iter<Swift.Unicode.Scalar> = try temporary.drain(RydshiftMirror.RustRange<Swift.UInt>((1 as Swift.UInt), (2 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (93 as Swift.UInt32), column: (31 as Swift.UInt32)))
+            _ = temporary_1
+            return
+        }
+
+        public static func panic_case_text_drain_end() throws(RydshiftMirror.Panic) -> () {
+            let temporary: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("\u{e9}"))
+            let temporary_1: RydshiftMirror.Iter<Swift.Unicode.Scalar> = try temporary.drain(RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), (1 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (97 as Swift.UInt32), column: (31 as Swift.UInt32)))
+            _ = temporary_1
+            return
+        }
+
+        public static func panic_case_text_drain_past() throws(RydshiftMirror.Panic) -> () {
+            let temporary: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("ab"))
+            let temporary_1: RydshiftMirror.Iter<Swift.Unicode.Scalar> = try temporary.drain(RydshiftMirror.RustRange<Swift.UInt>((1 as Swift.UInt), (3 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/slice_ranges.rs", line: (101 as Swift.UInt32), column: (32 as Swift.UInt32)))
+            _ = temporary_1
+            return
+        }
+    }
+}

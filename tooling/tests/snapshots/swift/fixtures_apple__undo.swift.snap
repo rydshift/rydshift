@@ -1,0 +1,68 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import Foundation
+import RydshiftApple
+
+extension crate {
+    public enum undo {
+        @MainActor public static func main() throws(RydshiftMirror.Panic) -> () {
+            let value: Swift.Optional<RydshiftApple.MainThread> = RydshiftApple.MainThread.detect()
+            if !(value != nil) {
+                return
+            }
+            let main: RydshiftApple.MainThread = value!
+            _ = main
+            let manager: Foundation.UndoManager = Foundation.UndoManager()
+            do {
+                var value_1: RydshiftMirror.Arguments
+                let value_2 = manager
+                let args: RydshiftMirror.Tuple1<Swift.Int> = RydshiftMirror.Tuple1(value_2.groupingLevel)
+                let value_3: Swift.Int = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int>.Display.fmt(value_3, formatter)
+                })]
+                value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value_1)
+            }
+            do {
+                let value_4 = manager
+                value_4.beginUndoGrouping()
+            }
+            do {
+                var value_5: RydshiftMirror.Arguments
+                let value_6 = manager
+                let args_2: RydshiftMirror.Tuple1<Swift.Int> = RydshiftMirror.Tuple1(value_6.groupingLevel)
+                let value_7: Swift.Int = args_2._0
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int>.Display.fmt(value_7, formatter_1)
+                })]
+                value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_5)
+            }
+            do {
+                let value_8 = manager
+                value_8.endUndoGrouping()
+            }
+            do {
+                var value_9: RydshiftMirror.Arguments
+                let value_10 = manager
+                let value_12 = value_10.groupingLevel
+                let value_11 = manager
+                let args_4: (Swift.Int, Swift.Bool) = (value_12, value_11.canUndo)
+                let value_13: Swift.Int = args_4.0
+                let value_15 = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int>.Display.fmt(value_13, formatter_2)
+                })
+                let value_14: Swift.Bool = args_4.1
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [value_15, RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_14, formatter_3)
+                })]
+                value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_9)
+            }
+            return
+        }
+    }
+}

@@ -1,0 +1,114 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum text_literal_patterns {
+        public static func classify(_ word: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
+            let value: RydshiftMirror.Str = word
+            block: do {
+                block_1: do {
+                    if !(value == RydshiftMirror.Str("")) {
+                        break block_1
+                    }
+                    return RydshiftMirror.Str("empty")
+                }
+                block_2: do {
+                    if !((value == RydshiftMirror.Str("yes")) || (value == RydshiftMirror.Str("y"))) {
+                        break block_2
+                    }
+                    return RydshiftMirror.Str("agreed")
+                }
+                block_3: do {
+                    if !(value == RydshiftMirror.Str("h\u{e9}llo")) {
+                        break block_3
+                    }
+                    return RydshiftMirror.Str("greeting")
+                }
+                block_4: do {
+                    if !(value == RydshiftMirror.Str("\u{1f980}")) {
+                        break block_4
+                    }
+                    return RydshiftMirror.Str("crab")
+                }
+                block_5: do {
+                    let other: RydshiftMirror.Str = value
+                    if !other.startsWith(("#" as Swift.Unicode.Scalar)) {
+                        break block_5
+                    }
+                    return RydshiftMirror.Str("comment")
+                }
+                block_6: do {
+                    let other_1: RydshiftMirror.Str = value
+                    if !(other_1.len > (5 as Swift.UInt)) {
+                        break block_6
+                    }
+                    return RydshiftMirror.Str("long")
+                }
+                block_7: do {
+                    return RydshiftMirror.Str("other")
+                }
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            block: for word: RydshiftMirror.Str in [RydshiftMirror.Str(""), RydshiftMirror.Str("yes"), RydshiftMirror.Str("y"), RydshiftMirror.Str("h\u{e9}llo"), RydshiftMirror.Str("hello"), RydshiftMirror.Str("\u{1f980}"), RydshiftMirror.Str("#note"), RydshiftMirror.Str("lengthy"), RydshiftMirror.Str("no")] {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: (RydshiftMirror.Str, RydshiftMirror.Str) = (try crate.text_literal_patterns.classify(word), word)
+                    let value_1: RydshiftMirror.Str = args.1
+                    let value_3 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Debug.fmt(value_1, formatter)
+                    })
+                    let value_2: RydshiftMirror.Str = args.0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_2, formatter_1)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+            }
+            let owned: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("yes"))
+            do {
+                var value_4: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try crate.text_literal_patterns.classify(owned.str))
+                let value_5: RydshiftMirror.Str = args_2._0
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Display.fmt(value_5, formatter_2)
+                })]
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_4)
+            }
+            let pair: (RydshiftMirror.Str, Swift.Int32) = (RydshiftMirror.Str("a"), (1 as Swift.Int32))
+            do {
+                let value_6: (RydshiftMirror.Str, Swift.Int32) = pair
+                block_1: do {
+                    block_2: do {
+                        if !((value_6.0 == RydshiftMirror.Str("a")) && (value_6.1 == (1 as Swift.Int32))) {
+                            break block_2
+                        }
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("a one\n")))
+                        break block_1
+                    }
+                    block_3: do {
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("something else\n")))
+                        break block_1
+                    }
+                }
+            }
+            let maybe: Swift.Optional<RydshiftMirror.Str> = Swift.Optional<RydshiftMirror.Str>.`some`(RydshiftMirror.Str("y"))
+            block_4: do {
+                block_5: do {
+                    let value_7: Swift.Optional<RydshiftMirror.Str> = maybe
+                    if !((value_7 != nil) && (value_7! == RydshiftMirror.Str("y"))) {
+                        break block_5
+                    }
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("some y\n")))
+                    return
+                }
+                return
+            }
+        }
+    }
+}

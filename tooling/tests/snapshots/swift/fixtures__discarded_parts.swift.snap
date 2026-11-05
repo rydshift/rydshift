@@ -1,0 +1,1087 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum discarded_parts {
+        public struct Noisy {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.discarded_parts.impl1.drop(&place)
+            }
+        }
+
+        public enum impl0: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.discarded_parts.Noisy
+
+            public static func fmt(_ this: crate.discarded_parts.Noisy, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: RydshiftMirror.Str = this._0
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Noisy"), [RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Debug.fmt(value, formatter)
+                })])
+            }
+        }
+
+        public enum impl1 {
+            public typealias Value = crate.discarded_parts.Noisy
+
+            public static func drop(_ this: inout crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public static func ok(_ label: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.discarded_parts.Noisy, crate.discarded_parts.Noisy> {
+            return RydshiftMirror.RustResult<crate.discarded_parts.Noisy, crate.discarded_parts.Noisy>.ok(crate.discarded_parts.Noisy(label))
+        }
+
+        public static func err(_ label: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.discarded_parts.Noisy, crate.discarded_parts.Noisy> {
+            return RydshiftMirror.RustResult<crate.discarded_parts.Noisy, crate.discarded_parts.Noisy>.err(crate.discarded_parts.Noisy(label))
+        }
+
+        public static func `some`(_ label: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.discarded_parts.Noisy> {
+            return Swift.Optional<crate.discarded_parts.Noisy>.`some`(crate.discarded_parts.Noisy(label))
+        }
+
+        public static func none() throws(RydshiftMirror.Panic) -> Swift.Optional<crate.discarded_parts.Noisy> {
+            return Swift.Optional<crate.discarded_parts.Noisy>.none
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var temporary: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value: RydshiftMirror.Arguments
+                    let value_1 = try crate.discarded_parts.ok(RydshiftMirror.Str("a"))
+                    if case .err(let payload) = value_1 {
+                        try crate.discarded_parts.Noisy._drop(payload)
+                    }
+                    temporary = .`some`(value_1.ok())
+                    let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary!.isSome)
+                    let value_2: Swift.Bool = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Boolean.Display.fmt(value_2, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("ok of ok "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped) = temporary {
+                            temporary = nil
+                            if case .`some`(let payload) = dropped {
+                                try crate.discarded_parts.Noisy._drop(payload)
+                            }
+                        }
+                    })
+                    throw panic
+                }
+                if case .`some`(let dropped) = temporary {
+                    temporary = nil
+                    if case .`some`(let payload) = dropped {
+                        try crate.discarded_parts.Noisy._drop(payload)
+                    }
+                }
+            }
+            do {
+                var temporary_1: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_3: RydshiftMirror.Arguments
+                    let value_4 = try crate.discarded_parts.err(RydshiftMirror.Str("b"))
+                    if case .err(let payload_1) = value_4 {
+                        try crate.discarded_parts.Noisy._drop(payload_1)
+                    }
+                    temporary_1 = .`some`(value_4.ok())
+                    let args_2: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_1!.isSome)
+                    let value_5: Swift.Bool = args_2._0
+                    let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Boolean.Display.fmt(value_5, formatter_1)
+                    })]
+                    value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("ok of err "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                    try RydshiftMirror.Io.print(value_3)
+                } catch let panic_1 {
+                    RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_1) = temporary_1 {
+                            temporary_1 = nil
+                            if case .`some`(let payload) = dropped_1 {
+                                try crate.discarded_parts.Noisy._drop(payload)
+                            }
+                        }
+                    })
+                    throw panic_1
+                }
+                if case .`some`(let dropped_1) = temporary_1 {
+                    temporary_1 = nil
+                    if case .`some`(let payload) = dropped_1 {
+                        try crate.discarded_parts.Noisy._drop(payload)
+                    }
+                }
+            }
+            do {
+                var temporary_2: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_6: RydshiftMirror.Arguments
+                    let value_7 = try crate.discarded_parts.ok(RydshiftMirror.Str("c"))
+                    if case .ok(let payload_2) = value_7 {
+                        try crate.discarded_parts.Noisy._drop(payload_2)
+                    }
+                    temporary_2 = .`some`(value_7.err())
+                    let args_4: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_2!.isSome)
+                    let value_8: Swift.Bool = args_4._0
+                    let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Boolean.Display.fmt(value_8, formatter_2)
+                    })]
+                    value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("err of ok "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                    try RydshiftMirror.Io.print(value_6)
+                } catch let panic_2 {
+                    RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_2) = temporary_2 {
+                            temporary_2 = nil
+                            if case .`some`(let payload) = dropped_2 {
+                                try crate.discarded_parts.Noisy._drop(payload)
+                            }
+                        }
+                    })
+                    throw panic_2
+                }
+                if case .`some`(let dropped_2) = temporary_2 {
+                    temporary_2 = nil
+                    if case .`some`(let payload) = dropped_2 {
+                        try crate.discarded_parts.Noisy._drop(payload)
+                    }
+                }
+            }
+            do {
+                var temporary_3: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_9: RydshiftMirror.Arguments
+                    let value_10 = try crate.discarded_parts.err(RydshiftMirror.Str("d"))
+                    if case .ok(let payload_3) = value_10 {
+                        try crate.discarded_parts.Noisy._drop(payload_3)
+                    }
+                    temporary_3 = .`some`(value_10.err())
+                    let args_6: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_3!.isSome)
+                    let value_11: Swift.Bool = args_6._0
+                    let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Boolean.Display.fmt(value_11, formatter_3)
+                    })]
+                    value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("err of err "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                    try RydshiftMirror.Io.print(value_9)
+                } catch let panic_3 {
+                    RydshiftMirror.Panics.unwinding(panic_3, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_3) = temporary_3 {
+                            temporary_3 = nil
+                            if case .`some`(let payload) = dropped_3 {
+                                try crate.discarded_parts.Noisy._drop(payload)
+                            }
+                        }
+                    })
+                    throw panic_3
+                }
+                if case .`some`(let dropped_3) = temporary_3 {
+                    temporary_3 = nil
+                    if case .`some`(let payload) = dropped_3 {
+                        try crate.discarded_parts.Noisy._drop(payload)
+                    }
+                }
+            }
+            do {
+                var temporary_4: Swift.Optional<crate.discarded_parts.Noisy> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_12: RydshiftMirror.Arguments
+                    temporary_4 = .`some`(try (try crate.discarded_parts.ok(RydshiftMirror.Str("e"))).unwrap(crate.discarded_parts.impl0.self, { (dropped: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> () in
+                        try crate.discarded_parts.Noisy._drop(dropped)
+                    }, at: RydshiftMirror.Location(file: "fixtures/src/discarded_parts.rs", line: (31 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                    let args_8: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_4!._0)
+                    let value_13: RydshiftMirror.Str = args_8._0
+                    let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_13, formatter_4)
+                    })]
+                    value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("unwrap "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                    try RydshiftMirror.Io.print(value_12)
+                } catch let panic_4 {
+                    RydshiftMirror.Panics.unwinding(panic_4, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_4) = temporary_4 {
+                            temporary_4 = nil
+                            try crate.discarded_parts.Noisy._drop(dropped_4)
+                        }
+                    })
+                    throw panic_4
+                }
+                if case .`some`(let dropped_4) = temporary_4 {
+                    temporary_4 = nil
+                    try crate.discarded_parts.Noisy._drop(dropped_4)
+                }
+            }
+            do {
+                var temporary_5: Swift.Optional<crate.discarded_parts.Noisy> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_14: RydshiftMirror.Arguments
+                    temporary_5 = .`some`(try (try crate.discarded_parts.err(RydshiftMirror.Str("f"))).unwrapErr(crate.discarded_parts.impl0.self, { (dropped: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> () in
+                        try crate.discarded_parts.Noisy._drop(dropped)
+                    }, at: RydshiftMirror.Location(file: "fixtures/src/discarded_parts.rs", line: (32 as Swift.UInt32), column: (40 as Swift.UInt32))))
+                    let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_5!._0)
+                    let value_15: RydshiftMirror.Str = args_10._0
+                    let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_15, formatter_5)
+                    })]
+                    value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("unwrap_err "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                    try RydshiftMirror.Io.print(value_14)
+                } catch let panic_5 {
+                    RydshiftMirror.Panics.unwinding(panic_5, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_5) = temporary_5 {
+                            temporary_5 = nil
+                            try crate.discarded_parts.Noisy._drop(dropped_5)
+                        }
+                    })
+                    throw panic_5
+                }
+                if case .`some`(let dropped_5) = temporary_5 {
+                    temporary_5 = nil
+                    try crate.discarded_parts.Noisy._drop(dropped_5)
+                }
+            }
+            do {
+                var temporary_6: Swift.Optional<crate.discarded_parts.Noisy> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_16: RydshiftMirror.Arguments
+                    temporary_6 = .`some`(try (try crate.discarded_parts.ok(RydshiftMirror.Str("g"))).expect(RydshiftMirror.Str("is ok"), crate.discarded_parts.impl0.self, { (dropped: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> () in
+                        try crate.discarded_parts.Noisy._drop(dropped)
+                    }, at: RydshiftMirror.Location(file: "fixtures/src/discarded_parts.rs", line: (33 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                    let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_6!._0)
+                    let value_17: RydshiftMirror.Str = args_12._0
+                    let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_17, formatter_6)
+                    })]
+                    value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("expect "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                    try RydshiftMirror.Io.print(value_16)
+                } catch let panic_6 {
+                    RydshiftMirror.Panics.unwinding(panic_6, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_6) = temporary_6 {
+                            temporary_6 = nil
+                            try crate.discarded_parts.Noisy._drop(dropped_6)
+                        }
+                    })
+                    throw panic_6
+                }
+                if case .`some`(let dropped_6) = temporary_6 {
+                    temporary_6 = nil
+                    try crate.discarded_parts.Noisy._drop(dropped_6)
+                }
+            }
+            do {
+                var temporary_7: Swift.Optional<crate.discarded_parts.Noisy> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_18: RydshiftMirror.Arguments
+                    let value_19 = try crate.discarded_parts.ok(RydshiftMirror.Str("h"))
+                    let value_20 = crate.discarded_parts.Noisy(RydshiftMirror.Str("h-fallback"))
+                    if case .ok = value_19 {
+                        try crate.discarded_parts.Noisy._drop(value_20)
+                    }
+                    if case .err(let payload_4) = value_19 {
+                        try crate.discarded_parts.Noisy._drop(payload_4)
+                    }
+                    temporary_7 = .`some`(value_19.unwrapOr(value_20))
+                    let args_14: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_7!._0)
+                    let value_21: RydshiftMirror.Str = args_14._0
+                    let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_21, formatter_7)
+                    })]
+                    value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("unwrap_or ok "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                    try RydshiftMirror.Io.print(value_18)
+                } catch let panic_7 {
+                    RydshiftMirror.Panics.unwinding(panic_7, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_7) = temporary_7 {
+                            temporary_7 = nil
+                            try crate.discarded_parts.Noisy._drop(dropped_7)
+                        }
+                    })
+                    throw panic_7
+                }
+                if case .`some`(let dropped_7) = temporary_7 {
+                    temporary_7 = nil
+                    try crate.discarded_parts.Noisy._drop(dropped_7)
+                }
+            }
+            do {
+                var temporary_8: Swift.Optional<crate.discarded_parts.Noisy> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_22: RydshiftMirror.Arguments
+                    let value_23 = try crate.discarded_parts.err(RydshiftMirror.Str("i"))
+                    let value_24 = crate.discarded_parts.Noisy(RydshiftMirror.Str("i-fallback"))
+                    if case .ok = value_23 {
+                        try crate.discarded_parts.Noisy._drop(value_24)
+                    }
+                    if case .err(let payload_5) = value_23 {
+                        try crate.discarded_parts.Noisy._drop(payload_5)
+                    }
+                    temporary_8 = .`some`(value_23.unwrapOr(value_24))
+                    let args_16: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_8!._0)
+                    let value_25: RydshiftMirror.Str = args_16._0
+                    let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_25, formatter_8)
+                    })]
+                    value_22 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("unwrap_or err "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                    try RydshiftMirror.Io.print(value_22)
+                } catch let panic_8 {
+                    RydshiftMirror.Panics.unwinding(panic_8, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_8) = temporary_8 {
+                            temporary_8 = nil
+                            try crate.discarded_parts.Noisy._drop(dropped_8)
+                        }
+                    })
+                    throw panic_8
+                }
+                if case .`some`(let dropped_8) = temporary_8 {
+                    temporary_8 = nil
+                    try crate.discarded_parts.Noisy._drop(dropped_8)
+                }
+            }
+            do {
+                var value_26: RydshiftMirror.Arguments
+                let value_27 = try crate.discarded_parts.`some`(RydshiftMirror.Str("j"))
+                var value_28: Swift.Optional<crate.discarded_parts.Noisy>
+                do throws(RydshiftMirror.Panic) {
+                    value_28 = try crate.discarded_parts.`some`(RydshiftMirror.Str("j-other"))
+                } catch let panic_9 {
+                    RydshiftMirror.Panics.unwinding(panic_9, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let payload) = value_27 {
+                            try crate.discarded_parts.Noisy._drop(payload)
+                        }
+                    })
+                    throw panic_9
+                }
+                let value_29 = value_28
+                if case .`some` = value_27 {
+                    if case .`some`(let payload) = value_29 {
+                        try crate.discarded_parts.Noisy._drop(payload)
+                    }
+                }
+                let args_18: RydshiftMirror.Tuple1<Swift.Optional<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(try value_27.or(value_29).map({ (kept: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
+                    var live_kept: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        let result: RydshiftMirror.Str = kept._0
+                        if RydshiftMirror.Live.holds(live_kept) {
+                            live_kept = false
+                            try crate.discarded_parts.Noisy._drop(kept)
+                        }
+                        return result
+                    } catch let panic_10 {
+                        RydshiftMirror.Panics.unwinding(panic_10, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_kept) {
+                                try crate.discarded_parts.Noisy._drop(kept)
+                            }
+                        })
+                        throw panic_10
+                    }
+                }))
+                let value_30: Swift.Optional<RydshiftMirror.Str> = args_18._0
+                let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_30, formatter_9)
+                })]
+                value_26 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("or some "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
+                try RydshiftMirror.Io.print(value_26)
+            }
+            do {
+                var value_31: RydshiftMirror.Arguments
+                let value_32 = try crate.discarded_parts.none()
+                var value_33: Swift.Optional<crate.discarded_parts.Noisy>
+                do throws(RydshiftMirror.Panic) {
+                    value_33 = try crate.discarded_parts.`some`(RydshiftMirror.Str("k-other"))
+                } catch let panic_11 {
+                    RydshiftMirror.Panics.unwinding(panic_11, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let payload) = value_32 {
+                            try crate.discarded_parts.Noisy._drop(payload)
+                        }
+                    })
+                    throw panic_11
+                }
+                let value_34 = value_33
+                if case .`some` = value_32 {
+                    if case .`some`(let payload) = value_34 {
+                        try crate.discarded_parts.Noisy._drop(payload)
+                    }
+                }
+                let args_20: RydshiftMirror.Tuple1<Swift.Optional<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(try value_32.or(value_34).map({ (kept_1: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
+                    var live_kept_1: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        let result_1: RydshiftMirror.Str = kept_1._0
+                        if RydshiftMirror.Live.holds(live_kept_1) {
+                            live_kept_1 = false
+                            try crate.discarded_parts.Noisy._drop(kept_1)
+                        }
+                        return result_1
+                    } catch let panic_12 {
+                        RydshiftMirror.Panics.unwinding(panic_12, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_kept_1) {
+                                try crate.discarded_parts.Noisy._drop(kept_1)
+                            }
+                        })
+                        throw panic_12
+                    }
+                }))
+                let value_35: Swift.Optional<RydshiftMirror.Str> = args_20._0
+                let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_35, formatter_10)
+                })]
+                value_31 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("or none "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
+                try RydshiftMirror.Io.print(value_31)
+            }
+            do {
+                var temporary_9: Swift.Optional<crate.discarded_parts.Noisy> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_36: RydshiftMirror.Arguments
+                    let value_37 = try crate.discarded_parts.`some`(RydshiftMirror.Str("l"))
+                    let value_38 = crate.discarded_parts.Noisy(RydshiftMirror.Str("l-fallback"))
+                    if case .`some` = value_37 {
+                        try crate.discarded_parts.Noisy._drop(value_38)
+                    }
+                    temporary_9 = .`some`(value_37.unwrapOr(value_38))
+                    let args_22: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_9!._0)
+                    let value_39: RydshiftMirror.Str = args_22._0
+                    let args_23: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_39, formatter_11)
+                    })]
+                    value_36 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("unwrap_or some "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_23)
+                    try RydshiftMirror.Io.print(value_36)
+                } catch let panic_13 {
+                    RydshiftMirror.Panics.unwinding(panic_13, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_9) = temporary_9 {
+                            temporary_9 = nil
+                            try crate.discarded_parts.Noisy._drop(dropped_9)
+                        }
+                    })
+                    throw panic_13
+                }
+                if case .`some`(let dropped_9) = temporary_9 {
+                    temporary_9 = nil
+                    try crate.discarded_parts.Noisy._drop(dropped_9)
+                }
+            }
+            do {
+                var temporary_10: Swift.Optional<crate.discarded_parts.Noisy> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_40: RydshiftMirror.Arguments
+                    let value_41 = try crate.discarded_parts.none()
+                    let value_42 = crate.discarded_parts.Noisy(RydshiftMirror.Str("m-fallback"))
+                    if case .`some` = value_41 {
+                        try crate.discarded_parts.Noisy._drop(value_42)
+                    }
+                    temporary_10 = .`some`(value_41.unwrapOr(value_42))
+                    let args_24: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_10!._0)
+                    let value_43: RydshiftMirror.Str = args_24._0
+                    let args_25: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_43, formatter_12)
+                    })]
+                    value_40 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("unwrap_or none "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_25)
+                    try RydshiftMirror.Io.print(value_40)
+                } catch let panic_14 {
+                    RydshiftMirror.Panics.unwinding(panic_14, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_10) = temporary_10 {
+                            temporary_10 = nil
+                            try crate.discarded_parts.Noisy._drop(dropped_10)
+                        }
+                    })
+                    throw panic_14
+                }
+                if case .`some`(let dropped_10) = temporary_10 {
+                    temporary_10 = nil
+                    try crate.discarded_parts.Noisy._drop(dropped_10)
+                }
+            }
+            do {
+                var temporary_11: Swift.Optional<RydshiftMirror.RustResult<crate.discarded_parts.Noisy, crate.discarded_parts.Noisy>> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_44: RydshiftMirror.Arguments
+                    let value_45 = try crate.discarded_parts.`some`(RydshiftMirror.Str("n"))
+                    let value_46 = crate.discarded_parts.Noisy(RydshiftMirror.Str("n-error"))
+                    if case .`some` = value_45 {
+                        try crate.discarded_parts.Noisy._drop(value_46)
+                    }
+                    temporary_11 = .`some`(value_45.okOr(value_46))
+                    let args_26: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_11!.isOk)
+                    let value_47: Swift.Bool = args_26._0
+                    let args_27: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Boolean.Display.fmt(value_47, formatter_13)
+                    })]
+                    value_44 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("ok_or some "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_27)
+                    try RydshiftMirror.Io.print(value_44)
+                } catch let panic_15 {
+                    RydshiftMirror.Panics.unwinding(panic_15, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_11) = temporary_11 {
+                            temporary_11 = nil
+                            if case .ok(let payload) = dropped_11 {
+                                try crate.discarded_parts.Noisy._drop(payload)
+                            }
+                            if case .err(let payload) = dropped_11 {
+                                try crate.discarded_parts.Noisy._drop(payload)
+                            }
+                        }
+                    })
+                    throw panic_15
+                }
+                if case .`some`(let dropped_11) = temporary_11 {
+                    temporary_11 = nil
+                    if case .ok(let payload) = dropped_11 {
+                        try crate.discarded_parts.Noisy._drop(payload)
+                    }
+                    if case .err(let payload) = dropped_11 {
+                        try crate.discarded_parts.Noisy._drop(payload)
+                    }
+                }
+            }
+            do {
+                var temporary_12: Swift.Optional<RydshiftMirror.RustResult<crate.discarded_parts.Noisy, crate.discarded_parts.Noisy>> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value_48: RydshiftMirror.Arguments
+                    let value_49 = try crate.discarded_parts.none()
+                    let value_50 = crate.discarded_parts.Noisy(RydshiftMirror.Str("o-error"))
+                    if case .`some` = value_49 {
+                        try crate.discarded_parts.Noisy._drop(value_50)
+                    }
+                    temporary_12 = .`some`(value_49.okOr(value_50))
+                    let args_28: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_12!.isOk)
+                    let value_51: Swift.Bool = args_28._0
+                    let args_29: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Boolean.Display.fmt(value_51, formatter_14)
+                    })]
+                    value_48 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("ok_or none "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_29)
+                    try RydshiftMirror.Io.print(value_48)
+                } catch let panic_16 {
+                    RydshiftMirror.Panics.unwinding(panic_16, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_12) = temporary_12 {
+                            temporary_12 = nil
+                            if case .ok(let payload) = dropped_12 {
+                                try crate.discarded_parts.Noisy._drop(payload)
+                            }
+                            if case .err(let payload) = dropped_12 {
+                                try crate.discarded_parts.Noisy._drop(payload)
+                            }
+                        }
+                    })
+                    throw panic_16
+                }
+                if case .`some`(let dropped_12) = temporary_12 {
+                    temporary_12 = nil
+                    if case .ok(let payload) = dropped_12 {
+                        try crate.discarded_parts.Noisy._drop(payload)
+                    }
+                    if case .err(let payload) = dropped_12 {
+                        try crate.discarded_parts.Noisy._drop(payload)
+                    }
+                }
+            }
+            let value_54 = try crate.discarded_parts.`some`(RydshiftMirror.Str("p"))
+            let value_55 = crate.discarded_parts.Noisy(RydshiftMirror.Str("p-fallback"))
+            let value_56 = { (inner: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> crate.discarded_parts.Noisy in
+                var live_inner: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value_52: RydshiftMirror.Arguments
+                        let args_30: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(inner._0)
+                        let value_53: RydshiftMirror.Str = args_30._0
+                        let args_31: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Str.Display.fmt(value_53, formatter_15)
+                        })]
+                        value_52 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("mapping "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_31)
+                        try RydshiftMirror.Io.print(value_52)
+                    }
+                    live_inner = false
+                    let result_2: crate.discarded_parts.Noisy = inner
+                    if RydshiftMirror.Live.holds(live_inner) {
+                        live_inner = false
+                        try crate.discarded_parts.Noisy._drop(inner)
+                    }
+                    return result_2
+                } catch let panic_17 {
+                    RydshiftMirror.Panics.unwinding(panic_17, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_inner) {
+                            try crate.discarded_parts.Noisy._drop(inner)
+                        }
+                    })
+                    throw panic_17
+                }
+            }
+            let given: crate.discarded_parts.Noisy
+            do throws(RydshiftMirror.Panic) {
+                given = try value_54.mapOr(value_55, value_56)
+            } catch let panic_18 {
+                RydshiftMirror.Panics.unwinding(panic_18, { () throws(RydshiftMirror.Panic) -> () in
+                    try crate.discarded_parts.Noisy._drop(value_55)
+                })
+                throw panic_18
+            }
+            if case .`some` = value_54 {
+                try crate.discarded_parts.Noisy._drop(value_55)
+            }
+            let mapped: crate.discarded_parts.Noisy = given
+            var live_mapped: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    var value_57: RydshiftMirror.Arguments
+                    let args_32: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(mapped._0)
+                    let value_58: RydshiftMirror.Str = args_32._0
+                    let args_33: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_58, formatter_16)
+                    })]
+                    value_57 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("map_or some "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_33)
+                    try RydshiftMirror.Io.print(value_57)
+                }
+                do {
+                    live_mapped = false
+                    let value_59: crate.discarded_parts.Noisy = mapped
+                    try crate.discarded_parts.Noisy._drop(value_59)
+                }
+                do {
+                    var temporary_13: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        var value_60: RydshiftMirror.Arguments
+                        let value_61 = try crate.discarded_parts.`some`(RydshiftMirror.Str("q"))
+                        let value_62 = { (inner_1: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                            return try RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.eq(inner_1._0, RydshiftMirror.Str("q"), at: RydshiftMirror.Location(file: "fixtures/src/discarded_parts.rs", line: (62 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                        }
+                        let given_1: Swift.Optional<crate.discarded_parts.Noisy>
+                        do throws(RydshiftMirror.Panic) {
+                            given_1 = try value_61.filter(value_62)
+                        } catch let panic_19 {
+                            RydshiftMirror.Panics.unwinding(panic_19, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let payload_6) = value_61 {
+                                    try crate.discarded_parts.Noisy._drop(payload_6)
+                                }
+                            })
+                            throw panic_19
+                        }
+                        if case .none = given_1 {
+                            if case .`some`(let payload_7) = value_61 {
+                                try crate.discarded_parts.Noisy._drop(payload_7)
+                            }
+                        }
+                        temporary_13 = .`some`(given_1)
+                        let args_34: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_13!.isSome)
+                        let value_63: Swift.Bool = args_34._0
+                        let args_35: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Boolean.Display.fmt(value_63, formatter_17)
+                        })]
+                        value_60 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("filter kept "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_35)
+                        try RydshiftMirror.Io.print(value_60)
+                    } catch let panic_20 {
+                        RydshiftMirror.Panics.unwinding(panic_20, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_13) = temporary_13 {
+                                temporary_13 = nil
+                                if case .`some`(let payload) = dropped_13 {
+                                    try crate.discarded_parts.Noisy._drop(payload)
+                                }
+                            }
+                        })
+                        throw panic_20
+                    }
+                    if case .`some`(let dropped_13) = temporary_13 {
+                        temporary_13 = nil
+                        if case .`some`(let payload) = dropped_13 {
+                            try crate.discarded_parts.Noisy._drop(payload)
+                        }
+                    }
+                }
+                do {
+                    var temporary_14: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        var value_64: RydshiftMirror.Arguments
+                        let value_65 = try crate.discarded_parts.`some`(RydshiftMirror.Str("r"))
+                        let value_66 = { (inner_2: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                            return try RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.eq(inner_2._0, RydshiftMirror.Str("x"), at: RydshiftMirror.Location(file: "fixtures/src/discarded_parts.rs", line: (66 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                        }
+                        let given_2: Swift.Optional<crate.discarded_parts.Noisy>
+                        do throws(RydshiftMirror.Panic) {
+                            given_2 = try value_65.filter(value_66)
+                        } catch let panic_21 {
+                            RydshiftMirror.Panics.unwinding(panic_21, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let payload_8) = value_65 {
+                                    try crate.discarded_parts.Noisy._drop(payload_8)
+                                }
+                            })
+                            throw panic_21
+                        }
+                        if case .none = given_2 {
+                            if case .`some`(let payload_9) = value_65 {
+                                try crate.discarded_parts.Noisy._drop(payload_9)
+                            }
+                        }
+                        temporary_14 = .`some`(given_2)
+                        let args_36: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_14!.isSome)
+                        let value_67: Swift.Bool = args_36._0
+                        let args_37: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Boolean.Display.fmt(value_67, formatter_18)
+                        })]
+                        value_64 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("filter dropped "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_37)
+                        try RydshiftMirror.Io.print(value_64)
+                    } catch let panic_22 {
+                        RydshiftMirror.Panics.unwinding(panic_22, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_14) = temporary_14 {
+                                temporary_14 = nil
+                                if case .`some`(let payload) = dropped_14 {
+                                    try crate.discarded_parts.Noisy._drop(payload)
+                                }
+                            }
+                        })
+                        throw panic_22
+                    }
+                    if case .`some`(let dropped_14) = temporary_14 {
+                        temporary_14 = nil
+                        if case .`some`(let payload) = dropped_14 {
+                            try crate.discarded_parts.Noisy._drop(payload)
+                        }
+                    }
+                }
+                do {
+                    var temporary_15: Swift.Optional<Swift.Optional<(crate.discarded_parts.Noisy, crate.discarded_parts.Noisy)>> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        var value_68: RydshiftMirror.Arguments
+                        let value_69 = try crate.discarded_parts.`some`(RydshiftMirror.Str("s"))
+                        var value_70: Swift.Optional<crate.discarded_parts.Noisy>
+                        do throws(RydshiftMirror.Panic) {
+                            value_70 = try crate.discarded_parts.`some`(RydshiftMirror.Str("s-other"))
+                        } catch let panic_23 {
+                            RydshiftMirror.Panics.unwinding(panic_23, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let payload) = value_69 {
+                                    try crate.discarded_parts.Noisy._drop(payload)
+                                }
+                            })
+                            throw panic_23
+                        }
+                        let value_71 = value_70
+                        if case .none = value_71 {
+                            if case .`some`(let payload_10) = value_69 {
+                                try crate.discarded_parts.Noisy._drop(payload_10)
+                            }
+                        }
+                        if case .none = value_69 {
+                            if case .`some`(let payload_11) = value_71 {
+                                try crate.discarded_parts.Noisy._drop(payload_11)
+                            }
+                        }
+                        temporary_15 = .`some`(value_69.zip(value_71))
+                        let args_38: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_15!.isSome)
+                        let value_72: Swift.Bool = args_38._0
+                        let args_39: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Boolean.Display.fmt(value_72, formatter_19)
+                        })]
+                        value_68 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("zip both "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_39)
+                        try RydshiftMirror.Io.print(value_68)
+                    } catch let panic_24 {
+                        RydshiftMirror.Panics.unwinding(panic_24, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_15) = temporary_15 {
+                                temporary_15 = nil
+                                if case .`some`(let payload) = dropped_15 {
+                                    do throws(RydshiftMirror.Panic) {
+                                        try crate.discarded_parts.Noisy._drop(payload.0)
+                                    } catch let dropping {
+                                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                            try crate.discarded_parts.Noisy._drop(payload.1)
+                                        })
+                                        throw dropping
+                                    }
+                                    try crate.discarded_parts.Noisy._drop(payload.1)
+                                }
+                            }
+                        })
+                        throw panic_24
+                    }
+                    if case .`some`(let dropped_15) = temporary_15 {
+                        temporary_15 = nil
+                        if case .`some`(let payload) = dropped_15 {
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.discarded_parts.Noisy._drop(payload.0)
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.discarded_parts.Noisy._drop(payload.1)
+                                })
+                                throw dropping
+                            }
+                            try crate.discarded_parts.Noisy._drop(payload.1)
+                        }
+                    }
+                }
+                do {
+                    var temporary_16: Swift.Optional<Swift.Optional<(crate.discarded_parts.Noisy, crate.discarded_parts.Noisy)>> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        var value_73: RydshiftMirror.Arguments
+                        let value_74 = try crate.discarded_parts.`some`(RydshiftMirror.Str("t"))
+                        var value_75: Swift.Optional<crate.discarded_parts.Noisy>
+                        do throws(RydshiftMirror.Panic) {
+                            value_75 = try crate.discarded_parts.none()
+                        } catch let panic_25 {
+                            RydshiftMirror.Panics.unwinding(panic_25, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let payload) = value_74 {
+                                    try crate.discarded_parts.Noisy._drop(payload)
+                                }
+                            })
+                            throw panic_25
+                        }
+                        let value_76 = value_75
+                        if case .none = value_76 {
+                            if case .`some`(let payload_12) = value_74 {
+                                try crate.discarded_parts.Noisy._drop(payload_12)
+                            }
+                        }
+                        if case .none = value_74 {
+                            if case .`some`(let payload_13) = value_76 {
+                                try crate.discarded_parts.Noisy._drop(payload_13)
+                            }
+                        }
+                        temporary_16 = .`some`(value_74.zip(value_76))
+                        let args_40: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_16!.isSome)
+                        let value_77: Swift.Bool = args_40._0
+                        let args_41: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_20: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Boolean.Display.fmt(value_77, formatter_20)
+                        })]
+                        value_73 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("zip one "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_41)
+                        try RydshiftMirror.Io.print(value_73)
+                    } catch let panic_26 {
+                        RydshiftMirror.Panics.unwinding(panic_26, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_16) = temporary_16 {
+                                temporary_16 = nil
+                                if case .`some`(let payload) = dropped_16 {
+                                    do throws(RydshiftMirror.Panic) {
+                                        try crate.discarded_parts.Noisy._drop(payload.0)
+                                    } catch let dropping {
+                                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                            try crate.discarded_parts.Noisy._drop(payload.1)
+                                        })
+                                        throw dropping
+                                    }
+                                    try crate.discarded_parts.Noisy._drop(payload.1)
+                                }
+                            }
+                        })
+                        throw panic_26
+                    }
+                    if case .`some`(let dropped_16) = temporary_16 {
+                        temporary_16 = nil
+                        if case .`some`(let payload) = dropped_16 {
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.discarded_parts.Noisy._drop(payload.0)
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.discarded_parts.Noisy._drop(payload.1)
+                                })
+                                throw dropping
+                            }
+                            try crate.discarded_parts.Noisy._drop(payload.1)
+                        }
+                    }
+                }
+                do {
+                    var temporary_17: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        var value_78: RydshiftMirror.Arguments
+                        let value_79 = try crate.discarded_parts.`some`(RydshiftMirror.Str("u"))
+                        var value_80: Swift.Optional<crate.discarded_parts.Noisy>
+                        do throws(RydshiftMirror.Panic) {
+                            value_80 = try crate.discarded_parts.`some`(RydshiftMirror.Str("u-other"))
+                        } catch let panic_27 {
+                            RydshiftMirror.Panics.unwinding(panic_27, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let payload) = value_79 {
+                                    try crate.discarded_parts.Noisy._drop(payload)
+                                }
+                            })
+                            throw panic_27
+                        }
+                        let value_81 = value_80
+                        if case .`some`(let first) = value_79 {
+                            if case .`some`(let second) = value_81 {
+                                do throws(RydshiftMirror.Panic) {
+                                    try crate.discarded_parts.Noisy._drop(first)
+                                } catch let dropping {
+                                    RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                        try crate.discarded_parts.Noisy._drop(second)
+                                    })
+                                    throw dropping
+                                }
+                                try crate.discarded_parts.Noisy._drop(second)
+                            }
+                        }
+                        temporary_17 = .`some`(value_79.xor(value_81))
+                        let args_42: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_17!.isSome)
+                        let value_82: Swift.Bool = args_42._0
+                        let args_43: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_21: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Boolean.Display.fmt(value_82, formatter_21)
+                        })]
+                        value_78 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("xor both "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_43)
+                        try RydshiftMirror.Io.print(value_78)
+                    } catch let panic_28 {
+                        RydshiftMirror.Panics.unwinding(panic_28, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_17) = temporary_17 {
+                                temporary_17 = nil
+                                if case .`some`(let payload) = dropped_17 {
+                                    try crate.discarded_parts.Noisy._drop(payload)
+                                }
+                            }
+                        })
+                        throw panic_28
+                    }
+                    if case .`some`(let dropped_17) = temporary_17 {
+                        temporary_17 = nil
+                        if case .`some`(let payload) = dropped_17 {
+                            try crate.discarded_parts.Noisy._drop(payload)
+                        }
+                    }
+                }
+                do {
+                    var temporary_18: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        var value_83: RydshiftMirror.Arguments
+                        let value_84 = try crate.discarded_parts.none()
+                        var value_85: Swift.Optional<crate.discarded_parts.Noisy>
+                        do throws(RydshiftMirror.Panic) {
+                            value_85 = try crate.discarded_parts.`some`(RydshiftMirror.Str("v-other"))
+                        } catch let panic_29 {
+                            RydshiftMirror.Panics.unwinding(panic_29, { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let payload) = value_84 {
+                                    try crate.discarded_parts.Noisy._drop(payload)
+                                }
+                            })
+                            throw panic_29
+                        }
+                        let value_86 = value_85
+                        if case .`some`(let first_1) = value_84 {
+                            if case .`some`(let second_1) = value_86 {
+                                do throws(RydshiftMirror.Panic) {
+                                    try crate.discarded_parts.Noisy._drop(first_1)
+                                } catch let dropping {
+                                    RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                        try crate.discarded_parts.Noisy._drop(second_1)
+                                    })
+                                    throw dropping
+                                }
+                                try crate.discarded_parts.Noisy._drop(second_1)
+                            }
+                        }
+                        temporary_18 = .`some`(value_84.xor(value_86))
+                        let args_44: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_18!.isSome)
+                        let value_87: Swift.Bool = args_44._0
+                        let args_45: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_22: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Boolean.Display.fmt(value_87, formatter_22)
+                        })]
+                        value_83 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("xor one "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_45)
+                        try RydshiftMirror.Io.print(value_83)
+                    } catch let panic_30 {
+                        RydshiftMirror.Panics.unwinding(panic_30, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_18) = temporary_18 {
+                                temporary_18 = nil
+                                if case .`some`(let payload) = dropped_18 {
+                                    try crate.discarded_parts.Noisy._drop(payload)
+                                }
+                            }
+                        })
+                        throw panic_30
+                    }
+                    if case .`some`(let dropped_18) = temporary_18 {
+                        temporary_18 = nil
+                        if case .`some`(let payload) = dropped_18 {
+                            try crate.discarded_parts.Noisy._drop(payload)
+                        }
+                    }
+                }
+                let chosen: Swift.Bool = true
+                do {
+                    var temporary_19: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        var value_88: RydshiftMirror.Arguments
+                        let value_89 = chosen
+                        let value_90 = crate.discarded_parts.Noisy(RydshiftMirror.Str("w"))
+                        if !value_89 {
+                            try crate.discarded_parts.Noisy._drop(value_90)
+                        }
+                        temporary_19 = .`some`(value_89.thenSome(value_90))
+                        let args_46: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_19!.isSome)
+                        let value_91: Swift.Bool = args_46._0
+                        let args_47: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_23: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Boolean.Display.fmt(value_91, formatter_23)
+                        })]
+                        value_88 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("then_some true "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_47)
+                        try RydshiftMirror.Io.print(value_88)
+                    } catch let panic_31 {
+                        RydshiftMirror.Panics.unwinding(panic_31, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_19) = temporary_19 {
+                                temporary_19 = nil
+                                if case .`some`(let payload) = dropped_19 {
+                                    try crate.discarded_parts.Noisy._drop(payload)
+                                }
+                            }
+                        })
+                        throw panic_31
+                    }
+                    if case .`some`(let dropped_19) = temporary_19 {
+                        temporary_19 = nil
+                        if case .`some`(let payload) = dropped_19 {
+                            try crate.discarded_parts.Noisy._drop(payload)
+                        }
+                    }
+                }
+                do {
+                    var temporary_20: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        var value_92: RydshiftMirror.Arguments
+                        let value_93 = !chosen
+                        let value_94 = crate.discarded_parts.Noisy(RydshiftMirror.Str("x"))
+                        if !value_93 {
+                            try crate.discarded_parts.Noisy._drop(value_94)
+                        }
+                        temporary_20 = .`some`(value_93.thenSome(value_94))
+                        let args_48: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_20!.isSome)
+                        let value_95: Swift.Bool = args_48._0
+                        let args_49: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_24: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Boolean.Display.fmt(value_95, formatter_24)
+                        })]
+                        value_92 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("then_some false "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_49)
+                        try RydshiftMirror.Io.print(value_92)
+                    } catch let panic_32 {
+                        RydshiftMirror.Panics.unwinding(panic_32, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_20) = temporary_20 {
+                                temporary_20 = nil
+                                if case .`some`(let payload) = dropped_20 {
+                                    try crate.discarded_parts.Noisy._drop(payload)
+                                }
+                            }
+                        })
+                        throw panic_32
+                    }
+                    if case .`some`(let dropped_20) = temporary_20 {
+                        temporary_20 = nil
+                        if case .`some`(let payload) = dropped_20 {
+                            try crate.discarded_parts.Noisy._drop(payload)
+                        }
+                    }
+                }
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("end\n")))
+                if RydshiftMirror.Live.holds(live_mapped) {
+                    live_mapped = false
+                    try crate.discarded_parts.Noisy._drop(mapped)
+                }
+                return
+            } catch let panic_33 {
+                RydshiftMirror.Panics.unwinding(panic_33, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_mapped) {
+                        try crate.discarded_parts.Noisy._drop(mapped)
+                    }
+                })
+                throw panic_33
+            }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.program_modules.nested {
+    public enum first {
+        nonisolated(unsafe) public static var FIRST: RydshiftMirror.Str = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
+            return RydshiftMirror.Str("first")
+        })
+    }
+}

@@ -1,0 +1,912 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import Foundation
+import RydshiftApple
+import Swift
+import SwiftUI
+import rydshift_0_1_0
+
+extension crate {
+    public enum views {
+        public static func framed<V>(_ platform: RydshiftApple.Platform, _ view: V) throws(RydshiftMirror.Panic) -> some SwiftUI.View where V: SwiftUI.View {
+            let value = view
+            _ = platform
+            return value.padding((8.0 as Swift.Double))
+        }
+
+        public static func stacked<Content>(_ platform: RydshiftApple.Platform, _ content: Content) throws(RydshiftMirror.Panic) -> SwiftUI.VStack<Content> where Content: SwiftUI.View {
+            _ = platform
+            _ = platform
+            let value_1 = SwiftUI.HorizontalAlignment.center
+            let value_2 = Swift.Optional<Swift.Double>.none
+            let value_3 = content
+            let value_4 = try value_2.map({ (held: Swift.Double) throws(RydshiftMirror.Panic) -> CoreFoundation.CGFloat in
+                return CoreFoundation.CGFloat(held)
+            })
+            return SwiftUI.VStack(alignment: value_1, spacing: value_4, content: { () -> Content in
+                return value_3
+            })
+        }
+
+        public struct Greeting {
+            public var platform: RydshiftApple.Platform
+
+            public var name: RydshiftMirror.Str
+
+            public init(platform: RydshiftApple.Platform, name: RydshiftMirror.Str) {
+                self.platform = platform
+                self.name = name
+            }
+        }
+
+        @MainActor public enum impl0 {
+            public typealias Value = crate.views.Greeting
+
+            public static func body(_ this: crate.views.Greeting, _ main: RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> some SwiftUI.View {
+                _ = main
+                let value_2 = this.platform
+                _ = this.platform
+                let value = this.name
+                let value_1 = RydshiftApple.Bridge.platformText(value)
+                let value_3 = SwiftUI.Text(verbatim: value_1)
+                return try crate.views.framed(value_2, value_3)
+            }
+        }
+
+        public struct Boxed<V> {
+            public var platform: RydshiftApple.Platform
+
+            public var inner: V
+
+            public init(platform: RydshiftApple.Platform, inner: V) {
+                self.platform = platform
+                self.inner = inner
+            }
+
+            public static func _drop<DropV: RydshiftMirror.DropGlue>(_ value: Self, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> () where DropV.Value == V {
+                try DropV.drop(value.inner)
+            }
+        }
+
+        @MainActor public enum impl1<V, Witness2: RydshiftMirror.CopyWitness, Witness3: RydshiftMirror.CloneWitness> where V: SwiftUI.View, Witness2.Value == V, Witness3.Value == V {
+            public typealias Value = crate.views.Boxed<V>
+
+            public static func body(_ this: crate.views.Boxed<V>, _ main: RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> some SwiftUI.View {
+                _ = main
+                let value = this.platform
+                let value_1 = this.inner
+                return try crate.views.framed(value, value_1)
+            }
+        }
+
+        public struct Card {
+            public var platform: RydshiftApple.Platform
+
+            public var title: RydshiftMirror.Str
+
+            public init(platform: RydshiftApple.Platform, title: RydshiftMirror.Str) {
+                self.platform = platform
+                self.title = title
+            }
+        }
+
+        @MainActor public enum impl2 {
+            public typealias Value = crate.views.Card
+
+            public static func body(_ this: crate.views.Card, _ main: RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> some SwiftUI.View {
+                _ = main
+                _ = this.platform
+                let value = this.title
+                let value_1 = RydshiftApple.Bridge.platformText(value)
+                let title: SwiftUI.Text = SwiftUI.Text(verbatim: value_1)
+                let value_4 = this.platform
+                _ = this.platform
+                let value_2 = RydshiftMirror.Str("text")
+                let value_3 = RydshiftApple.Bridge.platformText(value_2)
+                let value_5 = SwiftUI.Text(verbatim: value_3)
+                let text = try crate.views.framed(value_4, value_5)
+                let value_6 = this.platform
+                let value_7 = (title, text)
+                let value_8 = try crate.views.stacked(value_6, SwiftUI.TupleView((value_7.0, value_7.1)))
+                _ = this.platform
+                let value_9 = RydshiftMirror.Str("card")
+                let value_10 = RydshiftApple.Bridge.platformText(value_9)
+                return value_8.accessibilityIdentifier(value_10)
+            }
+        }
+
+        public struct Pair {
+            public var platform: RydshiftApple.Platform
+
+            public init(platform: RydshiftApple.Platform) {
+                self.platform = platform
+            }
+        }
+
+        public enum impl4: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.views.Pair
+
+            public static func clone(_ this: crate.views.Pair, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.views.Pair {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.views.Pair) throws(RydshiftMirror.Panic) -> crate.views.Pair {
+                return this
+            }
+        }
+
+        public enum impl5: RydshiftMirror.CopyWitness {
+            public typealias Value = crate.views.Pair
+        }
+
+        @MainActor public enum impl6 {
+            public typealias Value = crate.views.Pair
+
+            public static func body(_ this: crate.views.Pair, _ main: RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> (SwiftUI.Text, SwiftUI.Text) {
+                _ = main
+                _ = this.platform
+                let value = RydshiftMirror.Str("first")
+                let value_1 = RydshiftApple.Bridge.platformText(value)
+                let value_4 = SwiftUI.Text(verbatim: value_1)
+                _ = this.platform
+                let value_2 = RydshiftMirror.Str("second")
+                let value_3 = RydshiftApple.Bridge.platformText(value_2)
+                return (value_4, SwiftUI.Text(verbatim: value_3))
+            }
+        }
+
+        public struct Counter {
+            public var platform: RydshiftApple.Platform
+
+            public var count: SwiftUI.State<Swift.Int32>
+
+            public init(platform: RydshiftApple.Platform, count: SwiftUI.State<Swift.Int32>) {
+                self.platform = platform
+                self.count = count
+            }
+        }
+
+        @MainActor public enum impl7 {
+            public typealias Value = crate.views.Counter
+
+            public static func body(_ this: crate.views.Counter, _ main: RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> SwiftUI.VStack<SwiftUI.TupleView<(SwiftUI.Text, SwiftUI.Button<SwiftUI.Text>)>> {
+                _ = this.platform
+                var value: RydshiftMirror.RustString
+                var value_1: RydshiftMirror.Arguments
+                let value_2 = this.count
+                let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(value_2.wrappedValue)
+                let value_3: Swift.Int32 = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_3, formatter)
+                })]
+                value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Count: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                value = try RydshiftMirror.RustString.format(value_1)
+                let temporary: RydshiftMirror.RustString = value
+                let value_5 = temporary.str
+                let value_6 = RydshiftApple.Bridge.platformText(value_5)
+                let shown: SwiftUI.Text = SwiftUI.Text(verbatim: value_6)
+                let value_7 = this.count
+                let count: SwiftUI.State<Swift.Int32> = value_7
+                _ = this.platform
+                let value_8 = RydshiftMirror.Str("Add")
+                let value_9 = RydshiftApple.Bridge.platformText(value_8)
+                let label: SwiftUI.Text = SwiftUI.Text(verbatim: value_9)
+                _ = main
+                @MainActor func make(_ taken: SwiftUI.State<Swift.Int32>) -> RydshiftMirror.Owning<()> {
+                    let count_1: SwiftUI.State<Swift.Int32> = taken
+                    return RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> () in
+                        let value_11 = count_1
+                        let value_10 = count_1
+                        let value_12 = try RydshiftMirror.Integer<Swift.Int32>.add(value_10.wrappedValue, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/swiftui/src/views.rs", line: (105 as Swift.UInt32), column: (54 as Swift.UInt32)))
+                        value_11.wrappedValue = value_12
+                        return
+                    }, drop: nil, cloned: { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<()> in
+                        let cloned: SwiftUI.State<Swift.Int32> = try rydshift_0_1_0.crate.apple.swiftui.impl1348<Swift.Int32, RydshiftMirror.NoGlue<Swift.Int32>>.clone(count_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                        return make(cloned)
+                    }, copied: { () -> RydshiftMirror.Owning<()> in
+                        return make(count_1)
+                    })
+                }
+                let value_14 = make(count)
+                let value_15 = label
+                let callback = RydshiftApple.Callback(value_14, kind: .exclusive)
+                let add: SwiftUI.Button<SwiftUI.Text> = SwiftUI.Button(action: { () -> () in
+                    return RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) -> () in
+                        let given: () = try callback.call()
+                        return given
+                    })
+                }, label: { () -> SwiftUI.Text in
+                    return value_15
+                })
+                let value_16 = this.platform
+                let value_17 = (shown, add)
+                return try crate.views.stacked(value_16, SwiftUI.TupleView((value_17.0, value_17.1)))
+            }
+        }
+
+        public struct Settings {
+            public var platform: RydshiftApple.Platform
+
+            public var on: SwiftUI.State<Swift.Bool>
+
+            public var name: SwiftUI.State<Swift.String>
+
+            public init(platform: RydshiftApple.Platform, on: SwiftUI.State<Swift.Bool>, name: SwiftUI.State<Swift.String>) {
+                self.platform = platform
+                self.on = on
+                self.name = name
+            }
+        }
+
+        @MainActor public enum impl8 {
+            public typealias Value = crate.views.Settings
+
+            public static func body(_ this: crate.views.Settings, _ main: RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> SwiftUI.VStack<SwiftUI.TupleView<(SwiftUI.Toggle<SwiftUI.Text>, SwiftUI.Text, SwiftUI.TextField<SwiftUI.Text>, SwiftUI.Text)>> {
+                _ = main
+                let platform: RydshiftApple.Platform = this.platform
+                _ = platform
+                let value = this.on
+                let value_4 = value.projectedValue
+                _ = platform
+                let value_2 = RydshiftMirror.Str("Enabled")
+                let value_3 = RydshiftApple.Bridge.platformText(value_2)
+                let value_5 = SwiftUI.Text(verbatim: value_3)
+                let `switch`: SwiftUI.Toggle<SwiftUI.Text> = SwiftUI.Toggle(isOn: value_4, label: { () -> SwiftUI.Text in
+                    return value_5
+                })
+                _ = platform
+                var value_6: RydshiftMirror.Str
+                let value_7 = this.on
+                if value_7.wrappedValue {
+                    value_6 = RydshiftMirror.Str("On")
+                } else {
+                    value_6 = RydshiftMirror.Str("Off")
+                }
+                let value_9 = value_6
+                let value_10 = RydshiftApple.Bridge.platformText(value_9)
+                let state: SwiftUI.Text = SwiftUI.Text(verbatim: value_10)
+                _ = platform
+                let value_11 = this.name
+                let value_15 = value_11.projectedValue
+                let value_16 = Swift.Optional<SwiftUI.Text>.none
+                _ = platform
+                let value_13 = RydshiftMirror.Str("Name")
+                let value_14 = RydshiftApple.Bridge.platformText(value_13)
+                let value_17 = SwiftUI.Text(verbatim: value_14)
+                let field: SwiftUI.TextField<SwiftUI.Text> = SwiftUI.TextField(text: value_15, prompt: value_16, label: { () -> SwiftUI.Text in
+                    return value_17
+                })
+                var value_18: RydshiftMirror.RustString
+                var value_19: RydshiftMirror.Arguments
+                let value_20 = this.name
+                let value_21 = value_20.wrappedValue
+                let temporary: RydshiftMirror.RustString = RydshiftApple.Bridge.rustText(value_21.description)
+                let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
+                let value_22: RydshiftMirror.RustString = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_22, formatter)
+                })]
+                value_19 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Hello, "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                value_18 = try RydshiftMirror.RustString.format(value_19)
+                let greeting: RydshiftMirror.RustString = value_18
+                let value_28 = platform
+                let value_25 = `switch`
+                let value_26 = state
+                let value_27 = field
+                _ = platform
+                let value_23 = greeting.str
+                let value_24 = RydshiftApple.Bridge.platformText(value_23)
+                let value_29 = (value_25, value_26, value_27, SwiftUI.Text(verbatim: value_24))
+                return try crate.views.stacked(value_28, SwiftUI.TupleView((value_29.0, value_29.1, value_29.2, value_29.3)))
+            }
+        }
+
+        public struct Listed {
+            public var platform: RydshiftApple.Platform
+
+            public var ids: Swift.ArraySlice<Swift.Int64>
+
+            public init(platform: RydshiftApple.Platform, ids: Swift.ArraySlice<Swift.Int64>) {
+                self.platform = platform
+                self.ids = ids
+            }
+        }
+
+        @MainActor public enum impl9 {
+            public typealias Value = crate.views.Listed
+
+            public static func body(_ this: crate.views.Listed, _ main: RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftApple.Keyed<SwiftUI.Text>> {
+                _ = main
+                let rows: RydshiftMirror.Vec<SwiftUI.Text> = try RydshiftMirror.Elements(this.ids, .coercible).map({ (id: Swift.Int64) throws(RydshiftMirror.Panic) -> SwiftUI.Text in
+                    _ = this.platform
+                    var value: RydshiftMirror.RustString
+                    var value_1: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(id)
+                    let value_2: Swift.Int64 = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_2, formatter)
+                    })]
+                    value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("row "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                    value = try RydshiftMirror.RustString.format(value_1)
+                    let temporary: RydshiftMirror.RustString = value
+                    let value_4 = temporary.str
+                    let value_5 = RydshiftApple.Bridge.platformText(value_4)
+                    return SwiftUI.Text(verbatim: value_5)
+                }).collectVec()
+                _ = this.platform
+                let value_6 = this.ids
+                let value_7 = rows
+                let value_8 = try RydshiftApple.Bridge.platformArray(value_6, { (held: Swift.Int64) throws(RydshiftMirror.Panic) -> Swift.Int64 in
+                    return held
+                })
+                let value_9 = try RydshiftApple.Bridge.platformArray(value_7, { (held_1: SwiftUI.Text) throws(RydshiftMirror.Panic) -> SwiftUI.Text in
+                    return held_1
+                })
+                return RydshiftApple.Keyed(ids: value_8, content: value_9)
+            }
+        }
+
+        public struct Chosen {
+            public var platform: RydshiftApple.Platform
+
+            public var stacked: Swift.Bool
+
+            public init(platform: RydshiftApple.Platform, stacked: Swift.Bool) {
+                self.platform = platform
+                self.stacked = stacked
+            }
+        }
+
+        @MainActor public enum impl10 {
+            public typealias Value = crate.views.Chosen
+
+            public static func body(_ this: crate.views.Chosen, _ main: RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> RydshiftApple.Either<SwiftUI.Text, SwiftUI.VStack<SwiftUI.TupleView<(SwiftUI.Text, SwiftUI.Text)>>> {
+                _ = main
+                let platform: RydshiftApple.Platform = this.platform
+                if this.stacked {
+                    _ = platform
+                    let value_5 = platform
+                    _ = platform
+                    let value = RydshiftMirror.Str("top")
+                    let value_1 = RydshiftApple.Bridge.platformText(value)
+                    let value_4 = SwiftUI.Text(verbatim: value_1)
+                    _ = platform
+                    let value_2 = RydshiftMirror.Str("bottom")
+                    let value_3 = RydshiftApple.Bridge.platformText(value_2)
+                    let value_6 = (value_4, SwiftUI.Text(verbatim: value_3))
+                    let value_8 = try crate.views.stacked(value_5, SwiftUI.TupleView((value_6.0, value_6.1)))
+                    return RydshiftApple.Either(second: value_8)
+                } else {
+                    _ = platform
+                    _ = platform
+                    let value_9 = RydshiftMirror.Str("alone")
+                    let value_10 = RydshiftApple.Bridge.platformText(value_9)
+                    let value_12 = SwiftUI.Text(verbatim: value_10)
+                    return RydshiftApple.Either(first: value_12)
+                }
+            }
+        }
+
+        public struct Waiting {
+            public var platform: RydshiftApple.Platform
+
+            public var waited: SwiftUI.State<Swift.Int32>
+
+            public init(platform: RydshiftApple.Platform, waited: SwiftUI.State<Swift.Int32>) {
+                self.platform = platform
+                self.waited = waited
+            }
+        }
+
+        @MainActor public enum impl11 {
+            public typealias Value = crate.views.Waiting
+
+            public static func body(_ this: crate.views.Waiting, _ main: RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> RydshiftApple.Tasked<SwiftUI.Text> {
+                _ = this.platform
+                var value: RydshiftMirror.RustString
+                var value_1: RydshiftMirror.Arguments
+                let value_2 = this.waited
+                let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(value_2.wrappedValue)
+                let value_3: Swift.Int32 = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_3, formatter)
+                })]
+                value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Waited: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                value = try RydshiftMirror.RustString.format(value_1)
+                let temporary: RydshiftMirror.RustString = value
+                let value_5 = temporary.str
+                let value_6 = RydshiftApple.Bridge.platformText(value_5)
+                let text: SwiftUI.Text = SwiftUI.Text(verbatim: value_6)
+                let value_7 = this.waited
+                let waited: SwiftUI.State<Swift.Int32> = value_7
+                _ = main
+                let value_18 = text
+                @MainActor func make(_ taken: SwiftUI.State<Swift.Int32>, _ taken_1: RydshiftApple.MainThread) -> RydshiftMirror.Owning<RydshiftMirror.Future<()>> {
+                    let waited_1: SwiftUI.State<Swift.Int32> = taken
+                    let main_1: RydshiftApple.MainThread = taken_1
+                    return RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.Future<()> in
+                        let value_8 = waited_1
+                        let waited_2: SwiftUI.State<Swift.Int32> = value_8
+                        let main_2: RydshiftApple.MainThread = main_1
+                        let waited_3: SwiftUI.State<Swift.Int32> = waited_2
+                        return crate.views.Future_0(this, main, main_2, waited_3)
+                    }, drop: nil, cloned: { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<RydshiftMirror.Future<()>> in
+                        let cloned: SwiftUI.State<Swift.Int32> = try rydshift_0_1_0.crate.apple.swiftui.impl1348<Swift.Int32, RydshiftMirror.NoGlue<Swift.Int32>>.clone(waited_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                        let cloned_1: RydshiftApple.MainThread = try rydshift_0_1_0.crate.apple.host.impl15.clone(main_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                        return make(cloned, cloned_1)
+                    }, copied: { () -> RydshiftMirror.Owning<RydshiftMirror.Future<()>> in
+                        return make(waited_1, main_1)
+                    })
+                }
+                let value_19 = make(waited, main)
+                let callback = RydshiftApple.Callback(value_19, kind: .exclusive)
+                return RydshiftApple.Tasked(value_18, { () -> RydshiftMirror.Future<()> in
+                    return RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.Future<()> in
+                        let given_1: RydshiftMirror.Future<()> = try callback.call()
+                        return given_1
+                    })
+                })
+            }
+        }
+
+        public struct Launched {
+            public var platform: RydshiftApple.Platform
+
+            public init(platform: RydshiftApple.Platform) {
+                self.platform = platform
+            }
+        }
+
+        @MainActor public enum impl12 {
+            public typealias Value = crate.views.Launched
+
+            public static func new(_ main: RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> crate.views.Launched {
+                _ = main
+                let value: Swift.Optional<RydshiftApple.Platform> = RydshiftApple.Platform.detect()
+                if !(value != nil) {
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("an app launched on no Apple platform")), at: RydshiftMirror.Location(file: "fixtures/swiftui/src/views.rs", line: (232 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                }
+                let platform: RydshiftApple.Platform = value!
+                return crate.views.Launched(platform: platform)
+            }
+
+            public static func body(_ this: crate.views.Launched, _ main: RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> SwiftUI.WindowGroup<crate.views.Greeting> {
+                _ = main
+                _ = this.platform
+                let value = crate.views.Greeting(platform: this.platform, name: RydshiftMirror.Str("app"))
+                return SwiftUI.WindowGroup(makeContent: { () -> crate.views.Greeting in
+                    return value
+                })
+            }
+        }
+
+        @MainActor public static func main() throws(RydshiftMirror.Panic) -> () {
+            let value: (Swift.Optional<RydshiftApple.Platform>, Swift.Optional<RydshiftApple.MainThread>) = (RydshiftApple.Platform.detect(), RydshiftApple.MainThread.detect())
+            if !((value.0 != nil) && (value.1 != nil)) {
+                return
+            }
+            let platform: RydshiftApple.Platform = value.0!
+            let main: RydshiftApple.MainThread = value.1!
+            let greeting: crate.views.Greeting = crate.views.Greeting(platform: platform, name: RydshiftMirror.Str("Ada"))
+            _ = try crate.views.impl0.body(greeting, main)
+            do {
+                var value_1: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(greeting.name)
+                let value_2: RydshiftMirror.Str = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Display.fmt(value_2, formatter)
+                })]
+                value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("made the view of "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value_1)
+            }
+            let boxed: crate.views.Boxed<crate.views.Pair> = crate.views.Boxed<crate.views.Pair>(platform: platform, inner: crate.views.Pair(platform: platform))
+            _ = try crate.views.impl1<crate.views.Pair, crate.views.impl5, crate.views.impl4>.body(boxed, main)
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("made the boxed view\n")))
+            let card: crate.views.Card = crate.views.Card(platform: platform, title: RydshiftMirror.Str("Title"))
+            _ = try crate.views.impl2.body(card, main)
+            do {
+                var value_3: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(card.title)
+                let value_4: RydshiftMirror.Str = args_2._0
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Display.fmt(value_4, formatter_1)
+                })]
+                value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("made the card of "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_3)
+            }
+            let pair: crate.views.Pair = crate.views.Pair(platform: platform)
+            _ = try crate.views.impl6.body(pair, main)
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("made the pair\n")))
+            let value_5 = platform
+            _ = platform
+            let counter: crate.views.Counter = crate.views.Counter(platform: value_5, count: SwiftUI.State(initialValue: (0 as Swift.Int32)))
+            _ = try crate.views.impl7.body(counter, main)
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("made the counter\n")))
+            let value_6 = platform
+            _ = platform
+            let value_11 = SwiftUI.State(initialValue: false)
+            _ = platform
+            _ = platform
+            let value_7 = RydshiftMirror.Str("Ada")
+            let value_8 = RydshiftApple.Bridge.platformText(value_7)
+            let value_10 = Swift.String(value_8)
+            let settings: crate.views.Settings = crate.views.Settings(platform: value_6, on: value_11, name: SwiftUI.State(initialValue: value_10))
+            _ = try crate.views.impl8.body(settings, main)
+            do {
+                var value_12: RydshiftMirror.Arguments
+                let value_13 = settings.name
+                let value_14 = value_13.wrappedValue
+                let temporary: RydshiftMirror.RustString = RydshiftApple.Bridge.rustText(value_14.description)
+                let args_4: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
+                let value_15: RydshiftMirror.RustString = args_4._0
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_15, formatter_2)
+                })]
+                value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("made the settings of "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_12)
+            }
+            let listed: crate.views.Listed = crate.views.Listed(platform: platform, ids: [(3 as Swift.Int64), (1 as Swift.Int64), (2 as Swift.Int64)][...])
+            _ = try crate.views.impl9.body(listed, main)
+            _ = platform
+            let value_16 = RydshiftMirror.Str("a")
+            let value_17 = RydshiftApple.Bridge.platformText(value_16)
+            let value_20 = SwiftUI.Text(verbatim: value_17)
+            _ = platform
+            let value_18 = RydshiftMirror.Str("b")
+            let value_19 = RydshiftApple.Bridge.platformText(value_18)
+            let rows: RydshiftMirror.Vec<SwiftUI.Text> = RydshiftMirror.Vec<SwiftUI.Text>(elements: [value_20, SwiftUI.Text(verbatim: value_19)])
+            _ = platform
+            let value_21 = [(1 as Swift.Int64), (1 as Swift.Int64)][...]
+            let value_22 = rows
+            let value_23 = try RydshiftApple.Bridge.platformArray(value_21, { (held: Swift.Int64) throws(RydshiftMirror.Panic) -> Swift.Int64 in
+                return held
+            })
+            let value_24 = try RydshiftApple.Bridge.platformArray(value_22, { (held_1: SwiftUI.Text) throws(RydshiftMirror.Panic) -> SwiftUI.Text in
+                return held_1
+            })
+            let shared: Swift.Optional<RydshiftApple.Keyed<SwiftUI.Text>> = RydshiftApple.Keyed(ids: value_23, content: value_24)
+            do {
+                var value_25: RydshiftMirror.Arguments
+                let args_6: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(shared.isSome)
+                let value_26: Swift.Bool = args_6._0
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_26, formatter_3)
+                })]
+                value_25 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("rows sharing an id are listed: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_25)
+            }
+            block: for stacked: Swift.Bool in [false, true] {
+                let chosen: crate.views.Chosen = crate.views.Chosen(platform: platform, stacked: stacked)
+                _ = try crate.views.impl10.body(chosen, main)
+            }
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("made both views of the choice\n")))
+            let value_27 = platform
+            _ = platform
+            let waiting: crate.views.Waiting = crate.views.Waiting(platform: value_27, waited: SwiftUI.State(initialValue: (0 as Swift.Int32)))
+            _ = try crate.views.impl11.body(waiting, main)
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("made the waiting view\n")))
+            let launched: crate.views.Launched = try crate.views.impl12.new(main)
+            _ = try crate.views.impl12.body(launched, main)
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("made the app's scene\n")))
+            return
+        }
+
+        public final class Future_0: RydshiftMirror.Future<()> {
+            public var state: Swift.UInt32
+
+            public var __awaitee: Swift.Optional<RydshiftMirror.Place<RydshiftMirror.Future<RydshiftMirror.RustResult<(), any Swift.Error>>>>
+
+            public var _task_context: Swift.Optional<RydshiftMirror.Context>
+
+            public var main_2: Swift.Optional<RydshiftApple.MainThread>
+
+            public var polled: Swift.Optional<Swift.Optional<RydshiftMirror.Context>>
+
+            public var resumed: Swift.Optional<RydshiftMirror.Resumption>
+
+            public var value_9: Swift.Optional<Swift.Optional<RydshiftMirror.RustResult<(), any Swift.Error>>>
+
+            public var waited_3: Swift.Optional<SwiftUI.State<Swift.Int32>>
+
+            public init(_ this: crate.views.Waiting, _ main: RydshiftApple.MainThread, _ main_2: RydshiftApple.MainThread, _ waited_3: SwiftUI.State<Swift.Int32>) {
+                self.main_2 = main_2
+                self.waited_3 = waited_3
+                self.__awaitee = nil
+                self._task_context = nil
+                self.polled = nil
+                self.resumed = nil
+                self.value_9 = nil
+                self.state = (0 as Swift.UInt32)
+                super.init()
+            }
+
+            @MainActor private func resume_0() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                self._task_context = try self.resumed!.polled()
+                self.value_9 = nil
+                _ = self.main_2!
+                self.__awaitee = RydshiftMirror.Place(RydshiftApple.awaiting({ () async throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), any Swift.Error> in
+                    return try await RydshiftApple.Bridge.result({ () async throws(any Swift.Error) -> () in
+                        return try await RydshiftApple.sleep(seconds: (0.01 as Swift.Double))
+                    }, { (given: ()) throws(RydshiftMirror.Panic) -> () in
+                        return given
+                    })
+                }))
+                let ended_5: RydshiftMirror.StepEnd<()>
+                do throws(RydshiftMirror.Panic) {
+                    ended_5 = try part()
+                } catch let thrown_1 {
+                    ended_5 = try caught(thrown_1)
+                }
+                if case .fell = ended_5 {
+                    return try after()
+                }
+                return ended_5
+            }
+
+            @MainActor private func resume_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                let ended_2: RydshiftMirror.StepEnd<()>
+                do throws(RydshiftMirror.Panic) {
+                    ended_2 = try inner_2()
+                } catch let thrown {
+                    ended_2 = try caught(thrown)
+                }
+                if case .fell = ended_2 {
+                    return try after()
+                }
+                return ended_2
+            }
+
+            @MainActor private func drop_owned() throws(RydshiftMirror.Panic) -> () {
+            }
+
+            @MainActor private func after() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                try self.__awaitee!.value.drop()
+                if self.value_9!!.isOk {
+                    do {
+                        let value_14: SwiftUI.State<Swift.Int32> = self.waited_3!
+                        let value_13 = self.waited_3!
+                        let value_15 = try RydshiftMirror.Integer<Swift.Int32>.add(value_13.wrappedValue, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/swiftui/src/views.rs", line: (215 as Swift.UInt32), column: (50 as Swift.UInt32)))
+                        value_14.wrappedValue = value_15
+                    }
+                    return RydshiftMirror.StepEnd<()>.ready(())
+                } else {
+                    return RydshiftMirror.StepEnd<()>.ready(())
+                }
+            }
+
+            @MainActor private func caught(_ panic: RydshiftMirror.Panic) throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                throw RydshiftMirror.Panics.unwound(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    try self.__awaitee!.value.drop()
+                })
+            }
+
+            @MainActor private func part() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                return try again()
+            }
+
+            @MainActor private func inner_2() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                let ended_1: RydshiftMirror.StepEnd<()> = try inner_1()
+                if case .again = ended_1 {
+                    return try again()
+                }
+                return ended_1
+            }
+
+            @MainActor private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                do {
+                    var value_10: Swift.Optional<RydshiftMirror.Poll<RydshiftMirror.RustResult<(), any Swift.Error>>> = nil
+                    value_10 = try self.__awaitee!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/swiftui/src/views.rs", line: (214 as Swift.UInt32), column: (42 as Swift.UInt32)))
+                    let value_11: RydshiftMirror.Poll<RydshiftMirror.RustResult<(), any Swift.Error>> = value_10!
+                    block_1: do {
+                        block_2: do {
+                            if !value_11.isReady {
+                                break block_2
+                            }
+                            let result: RydshiftMirror.RustResult<(), any Swift.Error> = value_11.readyValue
+                            self.value_9 = result
+                            return RydshiftMirror.StepEnd<()>.fell
+                        }
+                        block_3: do {
+                            if !value_11.isPending {
+                                break block_3
+                            }
+                            break block_1
+                        }
+                        RydshiftMirror.Panics.unmatched()
+                    }
+                }
+                let ended_3: RydshiftMirror.StepEnd<()>
+                ended_3 = try part_1()
+                if case .fell = ended_3 {
+                    return try after_1()
+                }
+                return ended_3
+            }
+
+            @MainActor private func again() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                while true {
+                    let ended_4: RydshiftMirror.StepEnd<()> = try iteration()
+                    if case .again = ended_4 {
+                        continue
+                    }
+                    return ended_4
+                }
+            }
+
+            @MainActor private func inner_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                let ended: RydshiftMirror.StepEnd<()>
+                ended = try inner()
+                if case .fell = ended {
+                    return try after_1()
+                }
+                return ended
+            }
+
+            @MainActor private func after_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                return RydshiftMirror.StepEnd<()>.again
+            }
+
+            @MainActor private func part_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                self.polled = nil
+                self.state = (1 as Swift.UInt32)
+                return RydshiftMirror.StepEnd<()>.pending
+            }
+
+            @MainActor private func inner() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                self.polled = try self.resumed!.polled()
+                let value_12: RydshiftMirror.Context = self.polled!!
+                self._task_context = value_12
+                return RydshiftMirror.StepEnd<()>.fell
+            }
+
+            public override func step(_ resumption: RydshiftMirror.Resumption) throws(RydshiftMirror.Panic) -> RydshiftMirror.Poll<()> {
+                return try RydshiftMirror.OnMainActor.run(self, resumption, { (machine: Future_0, resumption: RydshiftMirror.Resumption) throws(RydshiftMirror.Panic) -> RydshiftMirror.Poll<()> in
+                    machine.resumed = resumption
+                    var ended_6: Swift.Optional<RydshiftMirror.StepEnd<()>> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        switch machine.state {
+                            case 0:
+                                ended_6 = try machine.resume_0()
+                            case 1:
+                                ended_6 = try machine.resume_1()
+                            default:
+                                Swift.fatalError("an async machine resumed from an unknown state")
+                        }
+                    } catch let panic_1 {
+                        throw RydshiftMirror.Panics.unwound(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                            try machine.drop_owned()
+                        })
+                    }
+                    if case .ready(let value_16) = ended_6! {
+                        try machine.drop_owned()
+                        return RydshiftMirror.Poll<()>.ready(value_16)
+                    }
+                    if case .pending = ended_6! {
+                        return RydshiftMirror.Poll<()>.pending
+                    }
+                    Swift.fatalError("an async machine resumed from an unknown state")
+                })
+            }
+        }
+    }
+}
+
+@MainActor extension crate.views.Greeting: SwiftUI.View {
+    public var body: some SwiftUI.View {
+        get {
+            return RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) in
+                let given = try crate.views.impl0.body(self, RydshiftApple.MainThread())
+                return given
+            })
+        }
+    }
+}
+
+@MainActor extension crate.views.Boxed: SwiftUI.View where V: SwiftUI.View {
+    public var body: some SwiftUI.View {
+        get {
+            return RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) in
+                let given = try crate.views.impl1<V, RydshiftMirror.Copied<V>, RydshiftMirror.Copied<V>>.body(self, RydshiftApple.MainThread())
+                return given
+            })
+        }
+    }
+}
+
+@MainActor extension crate.views.Card: SwiftUI.View {
+    public var body: some SwiftUI.View {
+        get {
+            return RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) in
+                let given = try crate.views.impl2.body(self, RydshiftApple.MainThread())
+                return given
+            })
+        }
+    }
+}
+
+@MainActor extension crate.views.Pair: SwiftUI.View {
+    public var body: SwiftUI.TupleView<(SwiftUI.Text, SwiftUI.Text)> {
+        get {
+            return RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) -> SwiftUI.TupleView<(SwiftUI.Text, SwiftUI.Text)> in
+                let given: (SwiftUI.Text, SwiftUI.Text) = try crate.views.impl6.body(self, RydshiftApple.MainThread())
+                let value = given
+                return SwiftUI.TupleView((value.0, value.1))
+            })
+        }
+    }
+}
+
+@MainActor extension crate.views.Counter: SwiftUI.View {
+    public var body: SwiftUI.VStack<SwiftUI.TupleView<(SwiftUI.Text, SwiftUI.Button<SwiftUI.Text>)>> {
+        get {
+            return RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) -> SwiftUI.VStack<SwiftUI.TupleView<(SwiftUI.Text, SwiftUI.Button<SwiftUI.Text>)>> in
+                let given: SwiftUI.VStack<SwiftUI.TupleView<(SwiftUI.Text, SwiftUI.Button<SwiftUI.Text>)>> = try crate.views.impl7.body(self, RydshiftApple.MainThread())
+                return given
+            })
+        }
+    }
+}
+
+@MainActor extension crate.views.Settings: SwiftUI.View {
+    public var body: SwiftUI.VStack<SwiftUI.TupleView<(SwiftUI.Toggle<SwiftUI.Text>, SwiftUI.Text, SwiftUI.TextField<SwiftUI.Text>, SwiftUI.Text)>> {
+        get {
+            return RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) -> SwiftUI.VStack<SwiftUI.TupleView<(SwiftUI.Toggle<SwiftUI.Text>, SwiftUI.Text, SwiftUI.TextField<SwiftUI.Text>, SwiftUI.Text)>> in
+                let given: SwiftUI.VStack<SwiftUI.TupleView<(SwiftUI.Toggle<SwiftUI.Text>, SwiftUI.Text, SwiftUI.TextField<SwiftUI.Text>, SwiftUI.Text)>> = try crate.views.impl8.body(self, RydshiftApple.MainThread())
+                return given
+            })
+        }
+    }
+}
+
+@MainActor extension crate.views.Listed: SwiftUI.View {
+    public var body: Swift.Optional<RydshiftApple.Keyed<SwiftUI.Text>> {
+        get {
+            return RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftApple.Keyed<SwiftUI.Text>> in
+                let given: Swift.Optional<RydshiftApple.Keyed<SwiftUI.Text>> = try crate.views.impl9.body(self, RydshiftApple.MainThread())
+                return given
+            })
+        }
+    }
+}
+
+@MainActor extension crate.views.Chosen: SwiftUI.View {
+    public var body: RydshiftApple.Either<SwiftUI.Text, SwiftUI.VStack<SwiftUI.TupleView<(SwiftUI.Text, SwiftUI.Text)>>> {
+        get {
+            return RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) -> RydshiftApple.Either<SwiftUI.Text, SwiftUI.VStack<SwiftUI.TupleView<(SwiftUI.Text, SwiftUI.Text)>>> in
+                let given: RydshiftApple.Either<SwiftUI.Text, SwiftUI.VStack<SwiftUI.TupleView<(SwiftUI.Text, SwiftUI.Text)>>> = try crate.views.impl10.body(self, RydshiftApple.MainThread())
+                return given
+            })
+        }
+    }
+}
+
+@MainActor extension crate.views.Waiting: SwiftUI.View {
+    public var body: RydshiftApple.Tasked<SwiftUI.Text> {
+        get {
+            return RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) -> RydshiftApple.Tasked<SwiftUI.Text> in
+                let given: RydshiftApple.Tasked<SwiftUI.Text> = try crate.views.impl11.body(self, RydshiftApple.MainThread())
+                return given
+            })
+        }
+    }
+}
+
+@MainActor extension crate.views.Launched: SwiftUI.App {
+    public init() {
+        self = RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) -> crate.views.Launched in
+            let given: crate.views.Launched = try crate.views.impl12.new(RydshiftApple.MainThread())
+            return given
+        })
+    }
+
+    public var body: SwiftUI.WindowGroup<crate.views.Greeting> {
+        get {
+            return RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) -> SwiftUI.WindowGroup<crate.views.Greeting> in
+                let given: SwiftUI.WindowGroup<crate.views.Greeting> = try crate.views.impl12.body(self, RydshiftApple.MainThread())
+                return given
+            })
+        }
+    }
+}

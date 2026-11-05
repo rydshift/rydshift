@@ -87,3 +87,8 @@ codegen-backend = "llvm"
 
 [profile.dev.package.tooling]
 codegen-backend = "llvm"
+
+# A snapshot that changed fails by a panic inside insta, which the snapshot test catches to
+# report every one.
+[profile.dev.package.insta]
+codegen-backend = "llvm"

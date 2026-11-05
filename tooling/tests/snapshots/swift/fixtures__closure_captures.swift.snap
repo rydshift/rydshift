@@ -1,0 +1,512 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum closure_captures {
+        public struct Noisy {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.closure_captures.impl0.drop(&place)
+            }
+        }
+
+        public enum impl0 {
+            public typealias Value = crate.closure_captures.Noisy
+
+            public static func drop(_ this: inout crate.closure_captures.Noisy) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public struct Bus {
+            public var listeners: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.Int32, ()>>
+
+            public init(listeners: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.Int32, ()>>) {
+                self.listeners = listeners
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                try RydshiftMirror.Panics.dropAll(value.listeners.elements, { (element: RydshiftMirror.Owning<Swift.Int32, ()>) throws(RydshiftMirror.Panic) -> () in
+                    try element.drop()
+                })
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let total: RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>> = RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>>(RydshiftMirror.Cell<Swift.Int32>((0 as Swift.Int32)))
+            var live_total: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                var bus: crate.closure_captures.Bus = crate.closure_captures.Bus(listeners: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.Int32, ()>>())
+                var live_bus: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let listener_total: RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>> = try RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>>.Clone.clone(total, at: RydshiftMirror.Location(file: "fixtures/src/closure_captures.rs", line: (31 as Swift.UInt32), column: (26 as Swift.UInt32)))
+                    var live_listener_total: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            live_listener_total = false
+                            func make(_ taken: RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>>) -> RydshiftMirror.Owning<Swift.Int32, ()> {
+                                let listener_total_1: RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>> = taken
+                                var owned_listener_total_1: Swift.Bool = true
+                                return RydshiftMirror.Owning({ (value: Swift.Int32) throws(RydshiftMirror.Panic) -> () in
+                                    listener_total_1.value.set(try RydshiftMirror.Integer<Swift.Int32>.add(listener_total_1.value.get(), value, at: RydshiftMirror.Location(file: "fixtures/src/closure_captures.rs", line: (32 as Swift.UInt32), column: (51 as Swift.UInt32))))
+                                    return
+                                }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(owned_listener_total_1) {
+                                        owned_listener_total_1 = false
+                                        try listener_total_1.release()
+                                    }
+                                }, cloned: { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Int32, ()> in
+                                    let cloned: RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>> = try RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>>.Clone.clone(listener_total_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                                    return make(cloned)
+                                }, copied: { () -> RydshiftMirror.Owning<Swift.Int32, ()> in
+                                    return make(listener_total_1)
+                                })
+                            }
+                            try crate.closure_captures.Bus.subscribe(&bus, make(listener_total))
+                        }
+                        let tag: crate.closure_captures.Noisy = crate.closure_captures.Noisy(RydshiftMirror.Str("tag"))
+                        var live_tag: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            do {
+                                let tag_1: RydshiftMirror.Str = tag._0
+                                try crate.closure_captures.Bus.subscribe(&bus, RydshiftMirror.Owning({ (value_1: Swift.Int32) throws(RydshiftMirror.Panic) -> () in
+                                    do {
+                                        var value_2: RydshiftMirror.Arguments
+                                        let args: (RydshiftMirror.Str, Swift.Int32) = (tag_1, value_1)
+                                        let value_3: RydshiftMirror.Str = args.0
+                                        let value_5 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                            return try RydshiftMirror.Str.Display.fmt(value_3, formatter)
+                                        })
+                                        let value_4: Swift.Int32 = args.1
+                                        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_5, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                            return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_4, formatter_1)
+                                        })]
+                                        value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" saw "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                                        try RydshiftMirror.Io.print(value_2)
+                                    }
+                                    return
+                                }, drop: nil))
+                            }
+                            do {
+                                var value_6: RydshiftMirror.Arguments
+                                let args_2: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>>.strongCount(total))
+                                let value_7: Swift.UInt = args_2._0
+                                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_7, formatter_2)
+                                })]
+                                value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("count "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                                try RydshiftMirror.Io.print(value_6)
+                            }
+                            try crate.closure_captures.Bus.emit(bus, (3 as Swift.Int32))
+                            try crate.closure_captures.Bus.emit(bus, (4 as Swift.Int32))
+                            do {
+                                var value_8: RydshiftMirror.Arguments
+                                let args_4: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(total.value.get())
+                                let value_9: Swift.Int32 = args_4._0
+                                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_9, formatter_3)
+                                })]
+                                value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("total "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                                try RydshiftMirror.Io.print(value_8)
+                            }
+                            do {
+                                live_bus = false
+                                let value_10: crate.closure_captures.Bus = bus
+                                try crate.closure_captures.Bus._drop(value_10)
+                            }
+                            do {
+                                var value_11: RydshiftMirror.Arguments
+                                let args_6: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>>.strongCount(total))
+                                let value_12: Swift.UInt = args_6._0
+                                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_12, formatter_4)
+                                })]
+                                value_11 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("count "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                                try RydshiftMirror.Io.print(value_11)
+                            }
+                            let first: crate.closure_captures.Noisy = crate.closure_captures.Noisy(RydshiftMirror.Str("first"))
+                            var live_first: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                let second: crate.closure_captures.Noisy = crate.closure_captures.Noisy(RydshiftMirror.Str("second"))
+                                var live_second: Swift.Bool = true
+                                do throws(RydshiftMirror.Panic) {
+                                    let first_1: RydshiftMirror.Str = first._0
+                                    let holder: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                        do {
+                                            var value_13: RydshiftMirror.Arguments
+                                            let args_8: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(first_1)
+                                            let value_14: RydshiftMirror.Str = args_8._0
+                                            let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                return try RydshiftMirror.Str.Display.fmt(value_14, formatter_5)
+                                            })]
+                                            value_13 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("holding "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                                            try RydshiftMirror.Io.print(value_13)
+                                        }
+                                        return
+                                    }
+                                    try holder()
+                                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("before scope end\n")))
+                                    let borrowed: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                        do {
+                                            var value_15: RydshiftMirror.Arguments
+                                            let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(second._0)
+                                            let value_16: RydshiftMirror.Str = args_10._0
+                                            let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                return try RydshiftMirror.Str.Display.fmt(value_16, formatter_6)
+                                            })]
+                                            value_15 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("borrowing "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                                            try RydshiftMirror.Io.print(value_15)
+                                        }
+                                        return
+                                    }
+                                    try borrowed()
+                                    let once: crate.closure_captures.Noisy = crate.closure_captures.Noisy(RydshiftMirror.Str("once"))
+                                    var live_once: Swift.Bool = true
+                                    do throws(RydshiftMirror.Panic) {
+                                        live_once = false
+                                        let once_1: crate.closure_captures.Noisy = once
+                                        var owned_once_1: Swift.Bool = true
+                                        let consume: RydshiftMirror.Owning<()> = RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> () in
+                                            owned_once_1 = false
+                                            let taken_1: crate.closure_captures.Noisy = once_1
+                                            var live_taken_1: Swift.Bool = true
+                                            do throws(RydshiftMirror.Panic) {
+                                                do {
+                                                    var value_17: RydshiftMirror.Arguments
+                                                    let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(taken_1._0)
+                                                    let value_18: RydshiftMirror.Str = args_12._0
+                                                    let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                        return try RydshiftMirror.Str.Display.fmt(value_18, formatter_7)
+                                                    })]
+                                                    value_17 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("took "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                                                    try RydshiftMirror.Io.print(value_17)
+                                                }
+                                                if RydshiftMirror.Live.holds(live_taken_1) {
+                                                    live_taken_1 = false
+                                                    try crate.closure_captures.Noisy._drop(taken_1)
+                                                }
+                                                return
+                                            } catch let panic {
+                                                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                                                    if RydshiftMirror.Live.holds(live_taken_1) {
+                                                        try crate.closure_captures.Noisy._drop(taken_1)
+                                                    }
+                                                })
+                                                throw panic
+                                            }
+                                        }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                                            if RydshiftMirror.Live.holds(owned_once_1) {
+                                                owned_once_1 = false
+                                                try crate.closure_captures.Noisy._drop(once_1)
+                                            }
+                                        })
+                                        var live_consume: Swift.Bool = true
+                                        do throws(RydshiftMirror.Panic) {
+                                            do {
+                                                live_consume = false
+                                                let value_19 = consume
+                                                try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> () in
+                                                    return try value_19.call()
+                                                }, { () throws(RydshiftMirror.Panic) -> () in
+                                                    try value_19.drop()
+                                                })
+                                            }
+                                            let kept: crate.closure_captures.Noisy = crate.closure_captures.Noisy(RydshiftMirror.Str("kept"))
+                                            var live_kept: Swift.Bool = true
+                                            do throws(RydshiftMirror.Panic) {
+                                                let moved: crate.closure_captures.Noisy = crate.closure_captures.Noisy(RydshiftMirror.Str("moved"))
+                                                var live_moved: Swift.Bool = true
+                                                do throws(RydshiftMirror.Panic) {
+                                                    live_kept = false
+                                                    let kept_1: crate.closure_captures.Noisy = kept
+                                                    live_moved = false
+                                                    let moved_1: crate.closure_captures.Noisy = moved
+                                                    var owned_kept_1: Swift.Bool = true
+                                                    var owned_moved_1: Swift.Bool = true
+                                                    let finish: RydshiftMirror.Owning<()> = RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> () in
+                                                        _ = kept_1
+                                                        do {
+                                                            owned_moved_1 = false
+                                                            let value_20: crate.closure_captures.Noisy = moved_1
+                                                            try crate.closure_captures.Noisy._drop(value_20)
+                                                        }
+                                                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("finishing\n")))
+                                                        return
+                                                    }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                                                        do throws(RydshiftMirror.Panic) {
+                                                            if RydshiftMirror.Live.holds(owned_kept_1) {
+                                                                owned_kept_1 = false
+                                                                try crate.closure_captures.Noisy._drop(kept_1)
+                                                            }
+                                                        } catch let dropping {
+                                                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                                                if RydshiftMirror.Live.holds(owned_moved_1) {
+                                                                    owned_moved_1 = false
+                                                                    try crate.closure_captures.Noisy._drop(moved_1)
+                                                                }
+                                                            })
+                                                            throw dropping
+                                                        }
+                                                        if RydshiftMirror.Live.holds(owned_moved_1) {
+                                                            owned_moved_1 = false
+                                                            try crate.closure_captures.Noisy._drop(moved_1)
+                                                        }
+                                                    })
+                                                    var live_finish: Swift.Bool = true
+                                                    do throws(RydshiftMirror.Panic) {
+                                                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("before finish\n")))
+                                                        do {
+                                                            live_finish = false
+                                                            let value_21 = finish
+                                                            try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> () in
+                                                                return try value_21.call()
+                                                            }, { () throws(RydshiftMirror.Panic) -> () in
+                                                                try value_21.drop()
+                                                            })
+                                                        }
+                                                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("after finish\n")))
+                                                        var value_22: RydshiftMirror.Owning<Swift.Int32>
+                                                        let held: crate.closure_captures.Noisy = crate.closure_captures.Noisy(RydshiftMirror.Str("held"))
+                                                        var live_held: Swift.Bool = true
+                                                        live_held = false
+                                                        let held_1: crate.closure_captures.Noisy = held
+                                                        var owned_held_1: Swift.Bool = true
+                                                        value_22 = RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                                            _ = held_1
+                                                            return (5 as Swift.Int32)
+                                                        }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                                                            if RydshiftMirror.Live.holds(owned_held_1) {
+                                                                owned_held_1 = false
+                                                                try crate.closure_captures.Noisy._drop(held_1)
+                                                            }
+                                                        })
+                                                        if RydshiftMirror.Live.holds(live_held) {
+                                                            try crate.closure_captures.Noisy._drop(held)
+                                                        }
+                                                        let boxed: RydshiftMirror.Owning<Swift.Int32> = value_22
+                                                        var live_boxed: Swift.Bool = true
+                                                        do throws(RydshiftMirror.Panic) {
+                                                            do {
+                                                                var value_23: RydshiftMirror.Arguments
+                                                                live_boxed = false
+                                                                let value_24 = boxed
+                                                                let args_14: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                                                    return try value_24.call()
+                                                                }, { () throws(RydshiftMirror.Panic) -> () in
+                                                                    try value_24.drop()
+                                                                }))
+                                                                let value_25: Swift.Int32 = args_14._0
+                                                                let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                                    return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_25, formatter_8)
+                                                                })]
+                                                                value_23 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("boxed "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                                                                try RydshiftMirror.Io.print(value_23)
+                                                            }
+                                                            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("end\n")))
+                                                            if RydshiftMirror.Live.holds(live_boxed) {
+                                                                live_boxed = false
+                                                                try boxed.drop()
+                                                            }
+                                                            if RydshiftMirror.Live.holds(live_finish) {
+                                                                live_finish = false
+                                                                try finish.drop()
+                                                            }
+                                                            if RydshiftMirror.Live.holds(live_moved) {
+                                                                live_moved = false
+                                                                try crate.closure_captures.Noisy._drop(moved)
+                                                            }
+                                                            if RydshiftMirror.Live.holds(live_kept) {
+                                                                live_kept = false
+                                                                try crate.closure_captures.Noisy._drop(kept)
+                                                            }
+                                                            if RydshiftMirror.Live.holds(live_consume) {
+                                                                live_consume = false
+                                                                try consume.drop()
+                                                            }
+                                                            if RydshiftMirror.Live.holds(live_once) {
+                                                                live_once = false
+                                                                try crate.closure_captures.Noisy._drop(once)
+                                                            }
+                                                            if RydshiftMirror.Live.holds(live_second) {
+                                                                live_second = false
+                                                                try crate.closure_captures.Noisy._drop(second)
+                                                            }
+                                                            if RydshiftMirror.Live.holds(live_first) {
+                                                                live_first = false
+                                                                try crate.closure_captures.Noisy._drop(first)
+                                                            }
+                                                            if RydshiftMirror.Live.holds(live_tag) {
+                                                                live_tag = false
+                                                                try crate.closure_captures.Noisy._drop(tag)
+                                                            }
+                                                            if RydshiftMirror.Live.holds(live_listener_total) {
+                                                                live_listener_total = false
+                                                                try listener_total.release()
+                                                            }
+                                                            if RydshiftMirror.Live.holds(live_bus) {
+                                                                live_bus = false
+                                                                try crate.closure_captures.Bus._drop(bus)
+                                                            }
+                                                            if RydshiftMirror.Live.holds(live_total) {
+                                                                live_total = false
+                                                                try total.release()
+                                                            }
+                                                            return
+                                                        } catch let panic_1 {
+                                                            RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                                                                if RydshiftMirror.Live.holds(live_boxed) {
+                                                                    try boxed.drop()
+                                                                }
+                                                            })
+                                                            throw panic_1
+                                                        }
+                                                    } catch let panic_2 {
+                                                        RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                                                            if RydshiftMirror.Live.holds(live_finish) {
+                                                                try finish.drop()
+                                                            }
+                                                        })
+                                                        throw panic_2
+                                                    }
+                                                } catch let panic_3 {
+                                                    RydshiftMirror.Panics.unwinding(panic_3, { () throws(RydshiftMirror.Panic) -> () in
+                                                        if RydshiftMirror.Live.holds(live_moved) {
+                                                            try crate.closure_captures.Noisy._drop(moved)
+                                                        }
+                                                    })
+                                                    throw panic_3
+                                                }
+                                            } catch let panic_4 {
+                                                RydshiftMirror.Panics.unwinding(panic_4, { () throws(RydshiftMirror.Panic) -> () in
+                                                    if RydshiftMirror.Live.holds(live_kept) {
+                                                        try crate.closure_captures.Noisy._drop(kept)
+                                                    }
+                                                })
+                                                throw panic_4
+                                            }
+                                        } catch let panic_5 {
+                                            RydshiftMirror.Panics.unwinding(panic_5, { () throws(RydshiftMirror.Panic) -> () in
+                                                if RydshiftMirror.Live.holds(live_consume) {
+                                                    try consume.drop()
+                                                }
+                                            })
+                                            throw panic_5
+                                        }
+                                    } catch let panic_6 {
+                                        RydshiftMirror.Panics.unwinding(panic_6, { () throws(RydshiftMirror.Panic) -> () in
+                                            if RydshiftMirror.Live.holds(live_once) {
+                                                try crate.closure_captures.Noisy._drop(once)
+                                            }
+                                        })
+                                        throw panic_6
+                                    }
+                                } catch let panic_7 {
+                                    RydshiftMirror.Panics.unwinding(panic_7, { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(live_second) {
+                                            try crate.closure_captures.Noisy._drop(second)
+                                        }
+                                    })
+                                    throw panic_7
+                                }
+                            } catch let panic_8 {
+                                RydshiftMirror.Panics.unwinding(panic_8, { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_first) {
+                                        try crate.closure_captures.Noisy._drop(first)
+                                    }
+                                })
+                                throw panic_8
+                            }
+                        } catch let panic_9 {
+                            RydshiftMirror.Panics.unwinding(panic_9, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_tag) {
+                                    try crate.closure_captures.Noisy._drop(tag)
+                                }
+                            })
+                            throw panic_9
+                        }
+                    } catch let panic_10 {
+                        RydshiftMirror.Panics.unwinding(panic_10, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_listener_total) {
+                                try listener_total.release()
+                            }
+                        })
+                        throw panic_10
+                    }
+                } catch let panic_11 {
+                    RydshiftMirror.Panics.unwinding(panic_11, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_bus) {
+                            try crate.closure_captures.Bus._drop(bus)
+                        }
+                    })
+                    throw panic_11
+                }
+            } catch let panic_12 {
+                RydshiftMirror.Panics.unwinding(panic_12, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_total) {
+                        try total.release()
+                    }
+                })
+                throw panic_12
+            }
+        }
+    }
+}
+
+extension crate.closure_captures.Bus {
+    public static func subscribe(_ this_place: inout crate.closure_captures.Bus, _ listener: RydshiftMirror.Owning<Swift.Int32, ()>) throws(RydshiftMirror.Panic) -> () {
+        var this_held: crate.closure_captures.Bus = this_place
+        defer {
+            this_place = this_held
+        }
+        let this: RydshiftMirror.MutRef<crate.closure_captures.Bus> = RydshiftMirror.MutRef(get: { () -> crate.closure_captures.Bus in
+            return this_held
+        }, set: { (written: crate.closure_captures.Bus) -> () in
+            this_held = written
+        })
+        var live_listener: Swift.Bool = true
+        do throws(RydshiftMirror.Panic) {
+            do {
+                let value = this.value.listeners
+                live_listener = false
+                value.push(listener)
+            }
+            if RydshiftMirror.Live.holds(live_listener) {
+                live_listener = false
+                try listener.drop()
+            }
+            return
+        } catch let panic {
+            RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                if RydshiftMirror.Live.holds(live_listener) {
+                    try listener.drop()
+                }
+            })
+            throw panic
+        }
+    }
+
+    public static func emit(_ this: crate.closure_captures.Bus, _ value: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
+        block: for listener: RydshiftMirror.Owning<Swift.Int32, ()> in this.listeners.elements {
+            try listener.call(value)
+        }
+        return
+    }
+}

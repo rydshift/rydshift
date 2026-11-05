@@ -1,0 +1,158 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import Foundation
+import ObjectiveC
+import RydshiftApple
+import rydshift_0_1_0
+
+extension crate {
+    public enum notifications {
+        public struct Noisy {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.notifications.impl0.drop(&place)
+            }
+        }
+
+        public enum impl0 {
+            public typealias Value = crate.notifications.Noisy
+
+            public static func drop(_ this: inout crate.notifications.Noisy) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public static func name(_ noisy: crate.notifications.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
+            return noisy._0
+        }
+
+        @MainActor public static func main() throws(RydshiftMirror.Panic) -> () {
+            let value: (Swift.Optional<RydshiftApple.Platform>, Swift.Optional<RydshiftApple.MainThread>) = (RydshiftApple.Platform.detect(), RydshiftApple.MainThread.detect())
+            if !((value.0 != nil) && (value.1 != nil)) {
+                return
+            }
+            let platform: RydshiftApple.Platform = value.0!
+            let main: RydshiftApple.MainThread = value.1!
+            _ = platform
+            let center: Foundation.NotificationCenter = Foundation.NotificationCenter.`default`
+            _ = platform
+            let value_1 = RydshiftMirror.Str("rydshift.fixtures.watched")
+            let value_2 = RydshiftApple.Bridge.platformText(value_1)
+            let watched: Foundation.NSNotification.Name = Foundation.NSNotification.Name(value_2)
+            _ = platform
+            let value_3 = RydshiftMirror.Str("rydshift.fixtures.other")
+            let value_4 = RydshiftApple.Bridge.platformText(value_3)
+            let other: Foundation.NSNotification.Name = Foundation.NSNotification.Name(value_4)
+            let held: crate.notifications.Noisy = crate.notifications.Noisy(RydshiftMirror.Str("observer"))
+            var live_held: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let count: Swift.Int32 = (0 as Swift.Int32)
+                let value_9 = center
+                let value_10 = watched
+                let value_11 = main
+                var count_1: Swift.Int32 = count
+                live_held = false
+                let held_1: crate.notifications.Noisy = held
+                var owned_held_1: Swift.Bool = true
+                let observer: rydshift_0_1_0.crate.apple.notifications.Observer = try rydshift_0_1_0.crate.apple.notifications.observe(value_9, value_10, value_11, RydshiftMirror.Owning({ (_notification: Foundation.Notification) throws(RydshiftMirror.Panic) -> () in
+                    count_1 = try RydshiftMirror.Integer<Swift.Int32>.add(count_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/apple/src/notifications.rs", line: (36 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    do {
+                        var value_5: RydshiftMirror.Arguments
+                        let args: (RydshiftMirror.Str, Swift.Int32) = (try crate.notifications.name(held_1), count_1)
+                        let value_6: RydshiftMirror.Str = args.0
+                        let value_8 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Str.Display.fmt(value_6, formatter)
+                        })
+                        let value_7: Swift.Int32 = args.1
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_8, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_7, formatter_1)
+                        })]
+                        value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_5)
+                    }
+                    return
+                }, drop: { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(owned_held_1) {
+                        owned_held_1 = false
+                        try crate.notifications.Noisy._drop(held_1)
+                    }
+                }))
+                var live_observer: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        let value_12 = center
+                        let value_13 = watched
+                        let value_14 = Swift.Optional<ObjectiveC.NSObject>.none
+                        value_12.post(name: value_13, object: value_14)
+                    }
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("posted\n")))
+                    do {
+                        let value_15 = center
+                        let value_16 = other
+                        let value_17 = Swift.Optional<ObjectiveC.NSObject>.none
+                        value_15.post(name: value_16, object: value_17)
+                    }
+                    do {
+                        let value_18 = center
+                        let value_19 = watched
+                        let value_20 = Swift.Optional<ObjectiveC.NSObject>.none
+                        value_18.post(name: value_19, object: value_20)
+                    }
+                    do {
+                        live_observer = false
+                        let value_21: rydshift_0_1_0.crate.apple.notifications.Observer = observer
+                        try rydshift_0_1_0.crate.apple.notifications.Observer._drop(value_21)
+                    }
+                    do {
+                        let value_22 = center
+                        let value_23 = watched
+                        let value_24 = Swift.Optional<ObjectiveC.NSObject>.none
+                        value_22.post(name: value_23, object: value_24)
+                    }
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("done\n")))
+                    if RydshiftMirror.Live.holds(live_observer) {
+                        live_observer = false
+                        try rydshift_0_1_0.crate.apple.notifications.Observer._drop(observer)
+                    }
+                    if RydshiftMirror.Live.holds(live_held) {
+                        live_held = false
+                        try crate.notifications.Noisy._drop(held)
+                    }
+                    return
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_observer) {
+                            try rydshift_0_1_0.crate.apple.notifications.Observer._drop(observer)
+                        }
+                    })
+                    throw panic
+                }
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_held) {
+                        try crate.notifications.Noisy._drop(held)
+                    }
+                })
+                throw panic_1
+            }
+        }
+    }
+}

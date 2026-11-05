@@ -1,0 +1,39 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.program_modules.model {
+    public enum validation {
+        nonisolated(unsafe) public static var LIMIT: Swift.Int32 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+            return (100 as Swift.Int32)
+        })
+
+        public static func valid(_ reading: crate.program_modules.model.Reading) throws(RydshiftMirror.Panic) -> Swift.Bool {
+            var value: Swift.Bool
+            let value_1: crate.program_modules.model.Level = reading.level
+            block: do {
+                block_1: do {
+                    if !(value_1._variant == (2 as Swift.Int)) {
+                        break block_1
+                    }
+                    value = true
+                    break block
+                }
+                block_2: do {
+                    value = false
+                    break block
+                }
+            }
+            var decided: Swift.Bool = value
+            if !decided {
+                decided = (try RydshiftMirror.Integer<Swift.Int32>.abs(reading.value)) <= crate.program_modules.model.validation.LIMIT
+            }
+            return decided
+        }
+
+        public static func normalized(_ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            return try RydshiftMirror.Integer<Swift.Int32>.Ord.clamp(value, try RydshiftMirror.Integer<Swift.Int32>.neg(crate.program_modules.model.validation.LIMIT, at: RydshiftMirror.Location(file: "fixtures/src/program_modules.rs", line: (46 as Swift.UInt32), column: (25 as Swift.UInt32))), crate.program_modules.model.validation.LIMIT, at: RydshiftMirror.Location(file: "fixtures/src/program_modules.rs", line: (46 as Swift.UInt32), column: (19 as Swift.UInt32)))
+        }
+    }
+}

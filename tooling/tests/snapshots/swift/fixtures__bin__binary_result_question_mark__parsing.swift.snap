@@ -1,0 +1,23 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum parsing {
+        public static func total(_ parts: Swift.ArraySlice<RydshiftMirror.Str>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.ParseIntError> {
+            var sum: Swift.Int32 = (0 as Swift.Int32)
+            block: for part: RydshiftMirror.Str in parts {
+                do {
+                    let value: RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.ParseIntError> = RydshiftMirror.Integer<Swift.Int32>.fromStr(part)
+                    if !value.isOk {
+                        return .err(value.errValue)
+                    }
+                    let value_1 = value.okValue
+                    sum = try RydshiftMirror.Integer<Swift.Int32>.add(sum, value_1, at: RydshiftMirror.Location(file: "fixtures/src/bin/binary_result_question_mark.rs", line: (9 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                }
+            }
+            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.ParseIntError>.ok(sum)
+        }
+    }
+}

@@ -1,0 +1,866 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum parameter_destructuring {
+        public struct Point {
+            public var x: Swift.Int32
+
+            public var y: Swift.Int32
+
+            public init(x: Swift.Int32, y: Swift.Int32) {
+                self.x = x
+                self.y = y
+            }
+        }
+
+        public struct User {
+            public var name: RydshiftMirror.RustString
+
+            public var age: Swift.Int32
+
+            public var email: Swift.Optional<RydshiftMirror.RustString>
+
+            public init(name: RydshiftMirror.RustString, age: Swift.Int32, email: Swift.Optional<RydshiftMirror.RustString>) {
+                self.name = name
+                self.age = age
+                self.email = email
+            }
+        }
+
+        public struct Rectangle {
+            public var top_left: crate.parameter_destructuring.Point
+
+            public var bottom_right: crate.parameter_destructuring.Point
+
+            public init(top_left: crate.parameter_destructuring.Point, bottom_right: crate.parameter_destructuring.Point) {
+                self.top_left = top_left
+                self.bottom_right = bottom_right
+            }
+        }
+
+        public enum Color {
+            case Red
+            case Green
+            case Blue
+            case Rgb(Swift.UInt8, Swift.UInt8, Swift.UInt8)
+            case Named(name: RydshiftMirror.RustString)
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .Red = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Green = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .Blue = self {
+                        return (2 as Swift.Int)
+                    }
+                    if case .Rgb = self {
+                        return (3 as Swift.Int)
+                    }
+                    if case .Named = self {
+                        return (4 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .Red = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Green = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .Blue = self {
+                        return (2 as Swift.Int)
+                    }
+                    if case .Rgb = self {
+                        return (3 as Swift.Int)
+                    }
+                    if case .Named = self {
+                        return (4 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _Rgb_0: Swift.UInt8 {
+                get {
+                    if case .Rgb(let field, _, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Rgb(_, let field1, let field2) = self {
+                        self = .Rgb(newValue, field1, field2)
+                    }
+                }
+            }
+
+            public var _Rgb_1: Swift.UInt8 {
+                get {
+                    if case .Rgb(_, let field, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Rgb(let field0, _, let field2) = self {
+                        self = .Rgb(field0, newValue, field2)
+                    }
+                }
+            }
+
+            public var _Rgb_2: Swift.UInt8 {
+                get {
+                    if case .Rgb(_, _, let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Rgb(let field0, let field1, _) = self {
+                        self = .Rgb(field0, field1, newValue)
+                    }
+                }
+            }
+
+            public var _Named_name: RydshiftMirror.RustString {
+                get {
+                    if case .Named(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Named(_) = self {
+                        self = .Named(name: newValue)
+                    }
+                }
+            }
+        }
+
+        public static func test_tuple_params(_ parameter: (Swift.Int32, Swift.Int32)) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            let x: Swift.Int32 = parameter.0
+            let y: Swift.Int32 = parameter.1
+            return try RydshiftMirror.Integer<Swift.Int32>.add(x, y, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (29 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func test_struct_params(_ parameter: crate.parameter_destructuring.Point) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            let x: Swift.Int32 = parameter.x
+            let y: Swift.Int32 = parameter.y
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(x, y, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (34 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func test_mixed_params(_ name: RydshiftMirror.RustString, _ parameter: crate.parameter_destructuring.Point, _ age: Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            let x: Swift.Int32 = parameter.x
+            let y: Swift.Int32 = parameter.y
+            var value: RydshiftMirror.RustString
+            var value_1: RydshiftMirror.Arguments
+            let args: (RydshiftMirror.RustString, Swift.Int32, Swift.Int32, Swift.Int32) = (name, age, x, y)
+            let value_2: RydshiftMirror.RustString = args.0
+            let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.RustString.Display.fmt(value_2, formatter)
+            })
+            let value_3: Swift.Int32 = args.1
+            let value_6 = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_3, formatter_1)
+            })
+            let value_5: Swift.Int32 = args.2
+            let value_8 = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_5, formatter_2)
+            })
+            let value_7: Swift.Int32 = args.3
+            let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, value_6, value_8, RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_7, formatter_3)
+            })]
+            value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" is "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" years old and lives at ("), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(", "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(")")], args_1)
+            value = try RydshiftMirror.RustString.format(value_1)
+            return value
+        }
+
+        public static func test_nested_tuple_params(_ parameter: ((Swift.Int32, Swift.Int32), (Swift.Int32, Swift.Int32))) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            let a: Swift.Int32 = parameter.0.0
+            let b: Swift.Int32 = parameter.0.1
+            let c: Swift.Int32 = parameter.1.0
+            let d: Swift.Int32 = parameter.1.1
+            return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(a, b, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (44 as Swift.UInt32), column: (5 as Swift.UInt32))), c, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (44 as Swift.UInt32), column: (5 as Swift.UInt32))), d, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (44 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func test_nested_struct_params(_ parameter: crate.parameter_destructuring.Rectangle) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            let x1: Swift.Int32 = parameter.top_left.x
+            let y1: Swift.Int32 = parameter.top_left.y
+            let x2: Swift.Int32 = parameter.bottom_right.x
+            let y2: Swift.Int32 = parameter.bottom_right.y
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(try RydshiftMirror.Integer<Swift.Int32>.sub(x2, x1, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (54 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.sub(y2, y1, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (54 as Swift.UInt32), column: (17 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (54 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func test_struct_renamed_params(_ parameter: crate.parameter_destructuring.Point) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            let width: Swift.Int32 = parameter.x
+            let height: Swift.Int32 = parameter.y
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(width, height, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (64 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func test_tuple_struct_params(_ color: crate.parameter_destructuring.Color) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+            let value: crate.parameter_destructuring.Color = color
+            block: do {
+                block_1: do {
+                    if !(value._variant == (3 as Swift.Int)) {
+                        break block_1
+                    }
+                    let r: Swift.UInt8 = value._Rgb_0
+                    let g: Swift.UInt8 = value._Rgb_1
+                    let b: Swift.UInt8 = value._Rgb_2
+                    return try RydshiftMirror.Integer<Swift.UInt8>.div(try RydshiftMirror.Integer<Swift.UInt8>.add(try RydshiftMirror.Integer<Swift.UInt8>.add(r, g, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (70 as Swift.UInt32), column: (33 as Swift.UInt32))), b, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (70 as Swift.UInt32), column: (32 as Swift.UInt32))), (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (70 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                }
+                block_2: do {
+                    return (0 as Swift.UInt8)
+                }
+            }
+        }
+
+        public static func test_complex_nested_params(_ parameter: (crate.parameter_destructuring.User, crate.parameter_destructuring.Point)) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            let name: RydshiftMirror.RustString = parameter.0.name
+            let age: Swift.Int32 = parameter.0.age
+            let email: Swift.Optional<RydshiftMirror.RustString> = parameter.0.email
+            let x: Swift.Int32 = parameter.1.x
+            let y: Swift.Int32 = parameter.1.y
+            let value: Swift.Optional<RydshiftMirror.RustString> = email
+            block: do {
+                block_1: do {
+                    if !(value != nil) {
+                        break block_1
+                    }
+                    let email_addr: RydshiftMirror.RustString = value!
+                    var value_1: RydshiftMirror.RustString
+                    var value_2: RydshiftMirror.Arguments
+                    let args: (RydshiftMirror.RustString, Swift.Int32, Swift.Int32, Swift.Int32, RydshiftMirror.RustString) = (name, age, x, y, email_addr)
+                    let value_3: RydshiftMirror.RustString = args.0
+                    let value_5 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_3, formatter)
+                    })
+                    let value_4: Swift.Int32 = args.1
+                    let value_7 = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_4, formatter_1)
+                    })
+                    let value_6: Swift.Int32 = args.2
+                    let value_9 = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_6, formatter_2)
+                    })
+                    let value_8: Swift.Int32 = args.3
+                    let value_11 = RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_8, formatter_3)
+                    })
+                    let value_10: RydshiftMirror.RustString = args.4
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_5, value_7, value_9, value_11, RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_10, formatter_4)
+                    })]
+                    value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" ("), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(") at ("), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(", "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(") - "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (4 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                    value_1 = try RydshiftMirror.RustString.format(value_2)
+                    return value_1
+                }
+                block_2: do {
+                    if !(value == nil) {
+                        break block_2
+                    }
+                    var value_12: RydshiftMirror.RustString
+                    var value_13: RydshiftMirror.Arguments
+                    let args_2: (RydshiftMirror.RustString, Swift.Int32, Swift.Int32, Swift.Int32) = (name, age, x, y)
+                    let value_14: RydshiftMirror.RustString = args_2.0
+                    let value_16 = RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_14, formatter_5)
+                    })
+                    let value_15: Swift.Int32 = args_2.1
+                    let value_18 = RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_15, formatter_6)
+                    })
+                    let value_17: Swift.Int32 = args_2.2
+                    let value_20 = RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_17, formatter_7)
+                    })
+                    let value_19: Swift.Int32 = args_2.3
+                    let args_3: Swift.Array<RydshiftMirror.Argument> = [value_16, value_18, value_20, RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_19, formatter_8)
+                    })]
+                    value_13 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" ("), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(") at ("), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(", "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(")")], args_3)
+                    value_12 = try RydshiftMirror.RustString.format(value_13)
+                    return value_12
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+        }
+
+        public static func test_multiple_tuple_params(_ parameter: (Swift.Int32, Swift.Int32), _ parameter_1: (Swift.Int32, Swift.Int32)) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            let a: Swift.Int32 = parameter.0
+            let b: Swift.Int32 = parameter.1
+            let c: Swift.Int32 = parameter_1.0
+            let d: Swift.Int32 = parameter_1.1
+            return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(a, c, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (87 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.mul(b, d, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (87 as Swift.UInt32), column: (13 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (87 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func test_multiple_struct_params(_ parameter: crate.parameter_destructuring.Point, _ parameter_1: crate.parameter_destructuring.Point) throws(RydshiftMirror.Panic) -> Swift.Double {
+            let x1: Swift.Int32 = parameter.x
+            let y1: Swift.Int32 = parameter.y
+            let x2: Swift.Int32 = parameter_1.x
+            let y2: Swift.Int32 = parameter_1.y
+            let dx: Swift.Double = Swift.Double(try RydshiftMirror.Integer<Swift.Int32>.sub(x2, x1, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (95 as Swift.UInt32), column: (14 as Swift.UInt32))))
+            let dy: Swift.Double = Swift.Double(try RydshiftMirror.Integer<Swift.Int32>.sub(y2, y1, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (96 as Swift.UInt32), column: (14 as Swift.UInt32))))
+            return RydshiftMirror.Floating<Swift.Double>.sqrt((dx * dx) + (dy * dy))
+        }
+
+        public static func test_partial_destructuring(_ parameter: crate.parameter_destructuring.Point) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            let x: Swift.Int32 = parameter.x
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(x, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (102 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func test_array_destructuring(_ parameter: Swift.Array<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            let first: Swift.Int32 = parameter[(0 as Swift.Int)]
+            let second: Swift.Int32 = parameter[(1 as Swift.Int)]
+            let third: Swift.Int32 = parameter[(2 as Swift.Int)]
+            return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(first, second, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (107 as Swift.UInt32), column: (5 as Swift.UInt32))), third, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (107 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func test_slice_pattern_destructuring(_ slice: Swift.ArraySlice<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            let value: Swift.ArraySlice<Swift.Int32> = slice
+            block: do {
+                block_1: do {
+                    if !(value.count >= (1 as Swift.Int)) {
+                        break block_1
+                    }
+                    let first: Swift.Int32 = value[value.startIndex + (0 as Swift.Int)]
+                    let rest: Swift.ArraySlice<Swift.Int32> = RydshiftMirror.Slices<Swift.Int32>.rest(value, (1 as Swift.Int), (0 as Swift.Int))
+                    return try RydshiftMirror.Integer<Swift.Int32>.add(first, Swift.Int32(truncatingIfNeeded: Swift.UInt(rest.count)), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (113 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                }
+                block_2: do {
+                    return (0 as Swift.Int32)
+                }
+            }
+        }
+
+        public static func test_reference_destructuring(_ parameter: crate.parameter_destructuring.Point) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            let x: Swift.Int32 = parameter.x
+            let y: Swift.Int32 = parameter.y
+            return try RydshiftMirror.Integer<Swift.Int32>.add(x, y, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (120 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func test_mut_reference_destructuring(_ point: inout crate.parameter_destructuring.Point) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            point.x = try RydshiftMirror.Integer<Swift.Int32>.add(point.x, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (125 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            point.y = try RydshiftMirror.Integer<Swift.Int32>.add(point.y, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (126 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(point.x, point.y, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func test_option_destructuring(_ option: Swift.Optional<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            let value: Swift.Optional<Swift.Int32> = option
+            block: do {
+                block_1: do {
+                    if !(value != nil) {
+                        break block_1
+                    }
+                    let value_1: Swift.Int32 = value!
+                    return try RydshiftMirror.Integer<Swift.Int32>.mul(value_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (133 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                }
+                block_2: do {
+                    if !(value == nil) {
+                        break block_2
+                    }
+                    return (0 as Swift.Int32)
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+        }
+
+        public static func test_result_destructuring(_ result: RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            let value: RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.RustString> = result
+            block: do {
+                block_1: do {
+                    if !value.isOk {
+                        break block_1
+                    }
+                    let value_1: RydshiftMirror.RustString = value.okValue
+                    var value_2: RydshiftMirror.RustString
+                    var value_3: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(value_1)
+                    let value_4: RydshiftMirror.RustString = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_4, formatter)
+                    })]
+                    value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Success: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                    value_2 = try RydshiftMirror.RustString.format(value_3)
+                    return value_2
+                }
+                block_2: do {
+                    if !(!value.isOk) {
+                        break block_2
+                    }
+                    return RydshiftMirror.RustString(RydshiftMirror.Str("Error occurred"))
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+        }
+
+        public static func test_enum_destructuring(_ color: crate.parameter_destructuring.Color) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            let value: crate.parameter_destructuring.Color = color
+            block: do {
+                block_1: do {
+                    if !(value._variant == (4 as Swift.Int)) {
+                        break block_1
+                    }
+                    let name: RydshiftMirror.RustString = value._Named_name
+                    var value_1: RydshiftMirror.RustString
+                    var value_2: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(name)
+                    let value_3: RydshiftMirror.RustString = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_3, formatter)
+                    })]
+                    value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Color name: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                    value_1 = try RydshiftMirror.RustString.format(value_2)
+                    return value_1
+                }
+                block_2: do {
+                    return RydshiftMirror.RustString(RydshiftMirror.Str("Other color"))
+                }
+            }
+        }
+
+        public static func test_triple_nested(_ parameter: (crate.parameter_destructuring.User, crate.parameter_destructuring.Rectangle)) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            let user: crate.parameter_destructuring.User = parameter.0
+            let rectangle: crate.parameter_destructuring.Rectangle = parameter.1
+            let value: Swift.Optional<RydshiftMirror.RustString> = user.email
+            block: do {
+                block_1: do {
+                    if !(value != nil) {
+                        break block_1
+                    }
+                    let email: RydshiftMirror.RustString = value!
+                    let value_1: crate.parameter_destructuring.Rectangle = rectangle
+                    let x1: Swift.Int32 = value_1.top_left.x
+                    let y1: Swift.Int32 = value_1.top_left.y
+                    let x2: Swift.Int32 = value_1.bottom_right.x
+                    let y2: Swift.Int32 = value_1.bottom_right.y
+                    var value_2: RydshiftMirror.RustString
+                    var value_3: RydshiftMirror.Arguments
+                    let args: (RydshiftMirror.RustString, Swift.Int32, RydshiftMirror.RustString, Swift.Int32, Swift.Int32, Swift.Int32, Swift.Int32) = (user.name, user.age, email, x1, y1, x2, y2)
+                    let value_4: RydshiftMirror.RustString = args.0
+                    let value_6 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_4, formatter)
+                    })
+                    let value_5: Swift.Int32 = args.1
+                    let value_8 = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_5, formatter_1)
+                    })
+                    let value_7: RydshiftMirror.RustString = args.2
+                    let value_10 = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_7, formatter_2)
+                    })
+                    let value_9: Swift.Int32 = args.3
+                    let value_12 = RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_9, formatter_3)
+                    })
+                    let value_11: Swift.Int32 = args.4
+                    let value_14 = RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_11, formatter_4)
+                    })
+                    let value_13: Swift.Int32 = args.5
+                    let value_16 = RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_13, formatter_5)
+                    })
+                    let value_15: Swift.Int32 = args.6
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_6, value_8, value_10, value_12, value_14, value_16, RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_15, formatter_6)
+                    })]
+                    value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" ("), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(", "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(") owns rectangle from ("), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(","), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (4 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(") to ("), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (5 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(","), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (6 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(")")], args_1)
+                    value_2 = try RydshiftMirror.RustString.format(value_3)
+                    return value_2
+                }
+                block_2: do {
+                    if !(value == nil) {
+                        break block_2
+                    }
+                    return RydshiftMirror.RustString(RydshiftMirror.Str("User has no email"))
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+        }
+
+        public static func test_mixed_tuple_destructuring(_ parameter: (RydshiftMirror.RustString, crate.parameter_destructuring.Point, RydshiftMirror.Vec<Swift.Int32>)) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            let name: RydshiftMirror.RustString = parameter.0
+            let x: Swift.Int32 = parameter.1.x
+            let y: Swift.Int32 = parameter.1.y
+            let values: RydshiftMirror.Vec<Swift.Int32> = parameter.2
+            var value: RydshiftMirror.RustString
+            var value_1: RydshiftMirror.Arguments
+            let args: (RydshiftMirror.RustString, Swift.Int32, Swift.Int32, Swift.UInt) = (name, x, y, values.len)
+            let value_2: RydshiftMirror.RustString = args.0
+            let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.RustString.Display.fmt(value_2, formatter)
+            })
+            let value_3: Swift.Int32 = args.1
+            let value_6 = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_3, formatter_1)
+            })
+            let value_5: Swift.Int32 = args.2
+            let value_8 = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_5, formatter_2)
+            })
+            let value_7: Swift.UInt = args.3
+            let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, value_6, value_8, RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_7, formatter_3)
+            })]
+            value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" at ("), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(", "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(") with "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" values")], args_1)
+            value = try RydshiftMirror.RustString.format(value_1)
+            return value
+        }
+
+        public static func test_closure_with_destructuring() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            let points: RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> = RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)>(elements: [((1 as Swift.Int32), (2 as Swift.Int32)), ((3 as Swift.Int32), (4 as Swift.Int32)), ((5 as Swift.Int32), (6 as Swift.Int32))])
+            return try RydshiftMirror.Elements(points.elements, .positional).map({ (parameter: (Swift.Int32, Swift.Int32)) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                let x: Swift.Int32 = parameter.0
+                let y: Swift.Int32 = parameter.1
+                return try RydshiftMirror.Integer<Swift.Int32>.add(x, y, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (181 as Swift.UInt32), column: (37 as Swift.UInt32)))
+            }).accumulate((0 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.sumAdd)
+        }
+
+        public static func test_generic_destructuring<T, DropT: RydshiftMirror.DropGlue>(_ option: Swift.Optional<T>, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<T> where DropT.Value == T {
+            var live_option: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_option = false
+                let result: Swift.Optional<T> = option
+                if RydshiftMirror.Live.holds(live_option) {
+                    live_option = false
+                    if case .`some`(let payload) = option {
+                        try DropT.drop(payload)
+                    }
+                }
+                return result
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_option) {
+                        if case .`some`(let payload) = option {
+                            try DropT.drop(payload)
+                        }
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func test_where_clause_destructuring<T, Witness1: RydshiftMirror.FromWitness, DropT: RydshiftMirror.DropGlue>(_ parameter: crate.parameter_destructuring.Point, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness1.Source == Swift.Int32, DropT.Value == T {
+            let x: Swift.Int32 = parameter.x
+            let y: Swift.Int32 = parameter.y
+            return try Witness1.from(try RydshiftMirror.Integer<Swift.Int32>.add(x, y, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (194 as Swift.UInt32), column: (13 as Swift.UInt32))))
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_tuple_params(((3 as Swift.Int32), (5 as Swift.Int32))))
+                let value_1: Swift.Int32 = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_1, formatter)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_tuple_params((3, 5)) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_struct_params(crate.parameter_destructuring.Point(x: (10 as Swift.Int32), y: (20 as Swift.Int32))))
+                let value_3: Swift.Int32 = args_2._0
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_3, formatter_1)
+                })]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_struct_params(point) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            do {
+                var value_4: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.RustString = try crate.parameter_destructuring.test_mixed_params(RydshiftMirror.RustString(RydshiftMirror.Str("Ada")), crate.parameter_destructuring.Point(x: (1 as Swift.Int32), y: (2 as Swift.Int32)), (30 as Swift.Int32))
+                let args_4: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
+                let value_5: RydshiftMirror.RustString = args_4._0
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_5, formatter_2)
+                })]
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_mixed_params(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_4)
+            }
+            do {
+                var value_6: RydshiftMirror.Arguments
+                let args_6: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_nested_tuple_params((((1 as Swift.Int32), (2 as Swift.Int32)), ((3 as Swift.Int32), (4 as Swift.Int32)))))
+                let value_7: Swift.Int32 = args_6._0
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_7, formatter_3)
+                })]
+                value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_nested_tuple_params(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_6)
+            }
+            do {
+                var value_8: RydshiftMirror.Arguments
+                let args_8: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_nested_struct_params(crate.parameter_destructuring.Rectangle(top_left: crate.parameter_destructuring.Point(x: (1 as Swift.Int32), y: (2 as Swift.Int32)), bottom_right: crate.parameter_destructuring.Point(x: (6 as Swift.Int32), y: (8 as Swift.Int32)))))
+                let value_9: Swift.Int32 = args_8._0
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_9, formatter_4)
+                })]
+                value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_nested_struct_params(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_8)
+            }
+            do {
+                var value_10: RydshiftMirror.Arguments
+                let args_10: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_struct_renamed_params(crate.parameter_destructuring.Point(x: (3 as Swift.Int32), y: (4 as Swift.Int32))))
+                let value_11: Swift.Int32 = args_10._0
+                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_11, formatter_5)
+                })]
+                value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_struct_renamed_params(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                try RydshiftMirror.Io.print(value_10)
+            }
+            block: for color: crate.parameter_destructuring.Color in [crate.parameter_destructuring.Color.Red, crate.parameter_destructuring.Color.Green, crate.parameter_destructuring.Color.Blue, crate.parameter_destructuring.Color.Rgb((3 as Swift.UInt8), (6 as Swift.UInt8), (9 as Swift.UInt8)), crate.parameter_destructuring.Color.Named(name: RydshiftMirror.RustString(RydshiftMirror.Str("blue")))] {
+                do {
+                    var value_12: RydshiftMirror.Arguments
+                    let args_12: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_tuple_struct_params(color))
+                    let value_13: Swift.UInt8 = args_12._0
+                    let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt8>.Debug.fmt(value_13, formatter_6)
+                    })]
+                    value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_tuple_struct_params(color) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                    try RydshiftMirror.Io.print(value_12)
+                }
+            }
+            block_1: for email: Swift.Optional<RydshiftMirror.RustString> in [Swift.Optional<RydshiftMirror.RustString>.`some`(RydshiftMirror.RustString(RydshiftMirror.Str("ada@example.com"))), Swift.Optional<RydshiftMirror.RustString>.none] {
+                let user: crate.parameter_destructuring.User = crate.parameter_destructuring.User(name: RydshiftMirror.RustString(RydshiftMirror.Str("Ada")), age: (30 as Swift.Int32), email: email)
+                do {
+                    var value_14: RydshiftMirror.Arguments
+                    let temporary_1: RydshiftMirror.RustString = try crate.parameter_destructuring.test_complex_nested_params((user, crate.parameter_destructuring.Point(x: (1 as Swift.Int32), y: (2 as Swift.Int32))))
+                    let args_14: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_1)
+                    let value_15: RydshiftMirror.RustString = args_14._0
+                    let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Debug.fmt(value_15, formatter_7)
+                    })]
+                    value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_complex_nested_params(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                    try RydshiftMirror.Io.print(value_14)
+                }
+            }
+            do {
+                var value_16: RydshiftMirror.Arguments
+                let args_16: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_multiple_tuple_params(((1 as Swift.Int32), (2 as Swift.Int32)), ((3 as Swift.Int32), (4 as Swift.Int32))))
+                let value_17: Swift.Int32 = args_16._0
+                let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_17, formatter_8)
+                })]
+                value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_multiple_tuple_params(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                try RydshiftMirror.Io.print(value_16)
+            }
+            do {
+                var value_18: RydshiftMirror.Arguments
+                let args_18: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_multiple_struct_params(crate.parameter_destructuring.Point(x: (0 as Swift.Int32), y: (0 as Swift.Int32)), crate.parameter_destructuring.Point(x: (3 as Swift.Int32), y: (4 as Swift.Int32))))
+                let value_19: Swift.Double = args_18._0
+                let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Floating<Swift.Double>.Debug.fmt(value_19, formatter_9)
+                })]
+                value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_multiple_struct_params(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
+                try RydshiftMirror.Io.print(value_18)
+            }
+            do {
+                var value_20: RydshiftMirror.Arguments
+                let args_20: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_partial_destructuring(crate.parameter_destructuring.Point(x: (4 as Swift.Int32), y: (9 as Swift.Int32))))
+                let value_21: Swift.Int32 = args_20._0
+                let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_21, formatter_10)
+                })]
+                value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_partial_destructuring(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
+                try RydshiftMirror.Io.print(value_20)
+            }
+            do {
+                var value_22: RydshiftMirror.Arguments
+                let args_22: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_array_destructuring([(10 as Swift.Int32), (20 as Swift.Int32), (30 as Swift.Int32)]))
+                let value_23: Swift.Int32 = args_22._0
+                let args_23: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_23, formatter_11)
+                })]
+                value_22 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_array_destructuring(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_23)
+                try RydshiftMirror.Io.print(value_22)
+            }
+            do {
+                var value_24: RydshiftMirror.Arguments
+                let args_24: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_slice_pattern_destructuring([(5 as Swift.Int32), (6 as Swift.Int32), (7 as Swift.Int32)][...]))
+                let value_25: Swift.Int32 = args_24._0
+                let args_25: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_25, formatter_12)
+                })]
+                value_24 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_slice_pattern_destructuring(nonempty) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_25)
+                try RydshiftMirror.Io.print(value_24)
+            }
+            do {
+                var value_26: RydshiftMirror.Arguments
+                let args_26: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_slice_pattern_destructuring([][...]))
+                let value_27: Swift.Int32 = args_26._0
+                let args_27: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_27, formatter_13)
+                })]
+                value_26 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_slice_pattern_destructuring(empty) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_27)
+                try RydshiftMirror.Io.print(value_26)
+            }
+            do {
+                var value_28: RydshiftMirror.Arguments
+                let args_28: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_reference_destructuring(crate.parameter_destructuring.Point(x: (2 as Swift.Int32), y: (3 as Swift.Int32))))
+                let value_29: Swift.Int32 = args_28._0
+                let args_29: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_29, formatter_14)
+                })]
+                value_28 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_reference_destructuring(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_29)
+                try RydshiftMirror.Io.print(value_28)
+            }
+            var mutable_point: crate.parameter_destructuring.Point = crate.parameter_destructuring.Point(x: (2 as Swift.Int32), y: (3 as Swift.Int32))
+            do {
+                var value_30: RydshiftMirror.Arguments
+                let value_31 = RydshiftMirror.MutRef(get: { () -> crate.parameter_destructuring.Point in
+                    return mutable_point
+                }, set: { (written: crate.parameter_destructuring.Point) -> () in
+                    mutable_point = written
+                })
+                let args_30: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_mut_reference_destructuring(&value_31.value))
+                let value_32: Swift.Int32 = args_30._0
+                let args_31: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_32, formatter_15)
+                })]
+                value_30 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_mut_reference_destructuring(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_31)
+                try RydshiftMirror.Io.print(value_30)
+            }
+            do {
+                var value_33: RydshiftMirror.Arguments
+                let args_32: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_option_destructuring(Swift.Optional<Swift.Int32>.`some`((5 as Swift.Int32))))
+                let value_34: Swift.Int32 = args_32._0
+                let args_33: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_34, formatter_16)
+                })]
+                value_33 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_option_destructuring(Some) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_33)
+                try RydshiftMirror.Io.print(value_33)
+            }
+            do {
+                var value_35: RydshiftMirror.Arguments
+                let args_34: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_option_destructuring(Swift.Optional<Swift.Int32>.none))
+                let value_36: Swift.Int32 = args_34._0
+                let args_35: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_36, formatter_17)
+                })]
+                value_35 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_option_destructuring(None) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_35)
+                try RydshiftMirror.Io.print(value_35)
+            }
+            do {
+                var value_37: RydshiftMirror.Arguments
+                let temporary_2: RydshiftMirror.RustString = try crate.parameter_destructuring.test_result_destructuring(RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.RustString>.ok(RydshiftMirror.RustString(RydshiftMirror.Str("yes"))))
+                let args_36: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_2)
+                let value_38: RydshiftMirror.RustString = args_36._0
+                let args_37: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_38, formatter_18)
+                })]
+                value_37 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_result_destructuring(Ok) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_37)
+                try RydshiftMirror.Io.print(value_37)
+            }
+            do {
+                var value_39: RydshiftMirror.Arguments
+                let temporary_3: RydshiftMirror.RustString = try crate.parameter_destructuring.test_result_destructuring(RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.RustString>.err(RydshiftMirror.RustString(RydshiftMirror.Str("no"))))
+                let args_38: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_3)
+                let value_40: RydshiftMirror.RustString = args_38._0
+                let args_39: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_40, formatter_19)
+                })]
+                value_39 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_result_destructuring(Err) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_39)
+                try RydshiftMirror.Io.print(value_39)
+            }
+            do {
+                var value_41: RydshiftMirror.Arguments
+                let temporary_4: RydshiftMirror.RustString = try crate.parameter_destructuring.test_enum_destructuring(crate.parameter_destructuring.Color.Named(name: RydshiftMirror.RustString(RydshiftMirror.Str("red"))))
+                let args_40: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_4)
+                let value_42: RydshiftMirror.RustString = args_40._0
+                let args_41: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_20: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_42, formatter_20)
+                })]
+                value_41 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_enum_destructuring(named) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_41)
+                try RydshiftMirror.Io.print(value_41)
+            }
+            do {
+                var value_43: RydshiftMirror.Arguments
+                let temporary_5: RydshiftMirror.RustString = try crate.parameter_destructuring.test_enum_destructuring(crate.parameter_destructuring.Color.Red)
+                let args_42: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_5)
+                let value_44: RydshiftMirror.RustString = args_42._0
+                let args_43: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_21: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_44, formatter_21)
+                })]
+                value_43 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_enum_destructuring(other) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_43)
+                try RydshiftMirror.Io.print(value_43)
+            }
+            let user_with_email: crate.parameter_destructuring.User = crate.parameter_destructuring.User(name: RydshiftMirror.RustString(RydshiftMirror.Str("Ada")), age: (30 as Swift.Int32), email: Swift.Optional<RydshiftMirror.RustString>.`some`(RydshiftMirror.RustString(RydshiftMirror.Str("ada@example.com"))))
+            let rectangle: crate.parameter_destructuring.Rectangle = crate.parameter_destructuring.Rectangle(top_left: crate.parameter_destructuring.Point(x: (0 as Swift.Int32), y: (0 as Swift.Int32)), bottom_right: crate.parameter_destructuring.Point(x: (3 as Swift.Int32), y: (4 as Swift.Int32)))
+            do {
+                var value_45: RydshiftMirror.Arguments
+                let temporary_6: RydshiftMirror.RustString = try crate.parameter_destructuring.test_triple_nested((user_with_email, rectangle))
+                let args_44: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_6)
+                let value_46: RydshiftMirror.RustString = args_44._0
+                let args_45: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_22: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_46, formatter_22)
+                })]
+                value_45 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_triple_nested(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_45)
+                try RydshiftMirror.Io.print(value_45)
+            }
+            do {
+                var value_47: RydshiftMirror.Arguments
+                let temporary_7: RydshiftMirror.RustString = try crate.parameter_destructuring.test_mixed_tuple_destructuring((RydshiftMirror.RustString(RydshiftMirror.Str("data")), crate.parameter_destructuring.Point(x: (1 as Swift.Int32), y: (2 as Swift.Int32)), RydshiftMirror.Vec<Swift.Int32>(elements: [(3 as Swift.Int32), (4 as Swift.Int32)])))
+                let args_46: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_7)
+                let value_48: RydshiftMirror.RustString = args_46._0
+                let args_47: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_23: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_48, formatter_23)
+                })]
+                value_47 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_mixed_tuple_destructuring(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_47)
+                try RydshiftMirror.Io.print(value_47)
+            }
+            do {
+                var value_49: RydshiftMirror.Arguments
+                let args_48: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_closure_with_destructuring())
+                let value_50: Swift.Int32 = args_48._0
+                let args_49: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_24: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_50, formatter_24)
+                })]
+                value_49 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_closure_with_destructuring() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_49)
+                try RydshiftMirror.Io.print(value_49)
+            }
+            do {
+                var value_51: RydshiftMirror.Arguments
+                let args_50: RydshiftMirror.Tuple1<Swift.Optional<Swift.Int32>> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_generic_destructuring(Swift.Optional<Swift.Int32>.`some`((5 as Swift.Int32)), RydshiftMirror.NoGlue<Swift.Int32>.self))
+                let value_52: Swift.Optional<Swift.Int32> = args_50._0
+                let args_51: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_25: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_52, formatter_25)
+                })]
+                value_51 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_generic_destructuring(Some) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_51)
+                try RydshiftMirror.Io.print(value_51)
+            }
+            do {
+                var value_53: RydshiftMirror.Arguments
+                let args_52: RydshiftMirror.Tuple1<Swift.Optional<Swift.Int32>> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_generic_destructuring(Swift.Optional<Swift.Int32>.none, RydshiftMirror.NoGlue<Swift.Int32>.self))
+                let value_54: Swift.Optional<Swift.Int32> = args_52._0
+                let args_53: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_26: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_54, formatter_26)
+                })]
+                value_53 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_generic_destructuring(None) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_53)
+                try RydshiftMirror.Io.print(value_53)
+            }
+            do {
+                var value_55: RydshiftMirror.Arguments
+                let args_54: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(try crate.parameter_destructuring.test_where_clause_destructuring(crate.parameter_destructuring.Point(x: (4 as Swift.Int32), y: (5 as Swift.Int32)), RydshiftMirror.IntegerFrom<Swift.Int32, Swift.Int64>.self, RydshiftMirror.NoGlue<Swift.Int64>.self))
+                let value_56: Swift.Int64 = args_54._0
+                let args_55: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_27: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int64>.Debug.fmt(value_56, formatter_27)
+                })]
+                value_55 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_where_clause_destructuring::<i64>(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_55)
+                try RydshiftMirror.Io.print(value_55)
+            }
+            return
+        }
+    }
+}

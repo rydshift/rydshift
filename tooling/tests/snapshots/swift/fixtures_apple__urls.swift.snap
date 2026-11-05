@@ -1,0 +1,95 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import Foundation
+import RydshiftApple
+
+extension crate {
+    public enum urls {
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let value: Swift.Optional<RydshiftApple.Platform> = RydshiftApple.Platform.detect()
+            if !(value != nil) {
+                return
+            }
+            let platform: RydshiftApple.Platform = value!
+            do {
+                _ = platform
+                let value_1 = RydshiftMirror.Str("https://example.com/a/b.txt?q=1")
+                let value_2 = RydshiftApple.Bridge.platformText(value_1)
+                let value_3: Swift.Optional<Foundation.URL> = Foundation.URL(string: value_2)
+                block: do {
+                    block_1: do {
+                        if !(value_3 != nil) {
+                            break block_1
+                        }
+                        let url: Foundation.URL = value_3!
+                        do {
+                            var value_4: RydshiftMirror.Arguments
+                            let value_5 = url
+                            let temporary: Swift.Optional<RydshiftMirror.RustString> = try value_5.host(percentEncoded: true).map({ (held: Swift.String) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                                return RydshiftApple.Bridge.rustText(held)
+                            })
+                            let args: RydshiftMirror.Tuple1<Swift.Optional<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary)
+                            let value_6: Swift.Optional<RydshiftMirror.RustString> = args._0
+                            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Option<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value_6, formatter)
+                            })]
+                            value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                            try RydshiftMirror.Io.print(value_4)
+                        }
+                        do {
+                            var value_7: RydshiftMirror.Arguments
+                            let value_8 = url
+                            let temporary_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try RydshiftApple.Bridge.rustVec(value_8.pathComponents, { (held_1: Swift.String) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                                return RydshiftApple.Bridge.rustText(held_1)
+                            })
+                            let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_1)
+                            let value_9: RydshiftMirror.Vec<RydshiftMirror.RustString> = args_2._0
+                            let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value_9, formatter_1)
+                            })]
+                            value_7 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                            try RydshiftMirror.Io.print(value_7)
+                        }
+                        do {
+                            var value_10: RydshiftMirror.Arguments
+                            let value_11 = url
+                            let temporary_2: RydshiftMirror.RustString = RydshiftApple.Bridge.rustText(value_11.lastPathComponent)
+                            let args_4: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_2)
+                            let value_12: RydshiftMirror.RustString = args_4._0
+                            let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.RustString.Display.fmt(value_12, formatter_2)
+                            })]
+                            value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                            try RydshiftMirror.Io.print(value_10)
+                        }
+                        break block
+                    }
+                    block_2: do {
+                        if !(value_3 == nil) {
+                            break block_2
+                        }
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("no url\n")))
+                        break block
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+            do {
+                var value_13: RydshiftMirror.Arguments
+                _ = platform
+                let value_14 = RydshiftMirror.Str("")
+                let value_15 = RydshiftApple.Bridge.platformText(value_14)
+                let args_6: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(Foundation.URL(string: value_15).isSome)
+                let value_16: Swift.Bool = args_6._0
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_16, formatter_3)
+                })]
+                value_13 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_13)
+            }
+            return
+        }
+    }
+}

@@ -1,0 +1,12 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.index {
+    public enum inner {
+        public static func value() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            return (41 as Swift.UInt32)
+        }
+    }
+}

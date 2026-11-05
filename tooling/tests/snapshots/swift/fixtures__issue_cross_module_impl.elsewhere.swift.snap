@@ -1,0 +1,92 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.issue_cross_module_impl {
+    public enum elsewhere {
+        public enum Level {
+            case Low
+            case High(Swift.Int64)
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .Low = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .High = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .Low = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .High = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _High_0: Swift.Int64 {
+                get {
+                    if case .High(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .High(_) = self {
+                        self = .High(newValue)
+                    }
+                }
+            }
+        }
+    }
+}
+
+extension crate.issue_cross_module_impl.shapes.Meter {
+    public static func level(_ this: crate.issue_cross_module_impl.shapes.Meter) throws(RydshiftMirror.Panic) -> crate.issue_cross_module_impl.elsewhere.Level {
+        if this.reading > (10 as Swift.Int64) {
+            return crate.issue_cross_module_impl.elsewhere.Level.High(try RydshiftMirror.Integer<Swift.Int64>.sub(this.reading, (10 as Swift.Int64), at: RydshiftMirror.Location(file: "fixtures/src/issue_cross_module_impl.rs", line: (66 as Swift.UInt32), column: (29 as Swift.UInt32))))
+        } else {
+            return crate.issue_cross_module_impl.elsewhere.Level.Low
+        }
+    }
+}
+
+extension crate.issue_cross_module_impl.elsewhere.Level {
+    public static func described(_ this: crate.issue_cross_module_impl.elsewhere.Level) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+        let value: crate.issue_cross_module_impl.elsewhere.Level = this
+        block: do {
+            block_1: do {
+                if !(value._variant == (0 as Swift.Int)) {
+                    break block_1
+                }
+                return RydshiftMirror.RustString(RydshiftMirror.Str("low"))
+            }
+            block_2: do {
+                if !(value._variant == (1 as Swift.Int)) {
+                    break block_2
+                }
+                let by: Swift.Int64 = value._High_0
+                var value_1: RydshiftMirror.RustString
+                var value_2: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(by)
+                let value_3: Swift.Int64 = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_3, formatter)
+                })]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("high by "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                value_1 = try RydshiftMirror.RustString.format(value_2)
+                return value_1
+            }
+            RydshiftMirror.Panics.unmatched()
+        }
+    }
+}

@@ -1,0 +1,434 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum discarded_values {
+        public struct Noisy {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.discarded_values.impl0.drop(&place)
+            }
+        }
+
+        public enum impl0 {
+            public typealias Value = crate.discarded_values.Noisy
+
+            public static func drop(_ this: inout crate.discarded_values.Noisy) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public static func make(_ name: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.discarded_values.Noisy {
+            return crate.discarded_values.Noisy(name)
+        }
+
+        public struct Node {
+            public var parent: RydshiftMirror.RefCell<RydshiftMirror.Weak<crate.discarded_values.Node>>
+
+            public var children: RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>
+
+            public init(parent: RydshiftMirror.RefCell<RydshiftMirror.Weak<crate.discarded_values.Node>>, children: RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>) {
+                self.parent = parent
+                self.children = children
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                value.parent.value.release()
+                try RydshiftMirror.Panics.dropAll(value.children.value.elements, { (element: RydshiftMirror.Rc<crate.discarded_values.Node>) throws(RydshiftMirror.Panic) -> () in
+                    try element.release({ (dropped: crate.discarded_values.Node) throws(RydshiftMirror.Panic) -> () in
+                        try crate.discarded_values.Node._drop(dropped)
+                    })
+                })
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let items: RydshiftMirror.Vec<crate.discarded_values.Noisy> = RydshiftMirror.Vec<crate.discarded_values.Noisy>(elements: [crate.discarded_values.Noisy(RydshiftMirror.Str("a")), crate.discarded_values.Noisy(RydshiftMirror.Str("b")), crate.discarded_values.Noisy(RydshiftMirror.Str("c"))])
+            var live_items: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    let discarded: crate.discarded_values.Noisy = try items.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (23 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    try crate.discarded_values.Noisy._drop(discarded)
+                }
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("after remove\n")))
+                do {
+                    let discarded_1: Swift.Optional<crate.discarded_values.Noisy> = items.pop()
+                    if case .`some`(let payload) = discarded_1 {
+                        try crate.discarded_values.Noisy._drop(payload)
+                    }
+                }
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("after pop\n")))
+                do {
+                    let discarded_2: crate.discarded_values.Noisy = try crate.discarded_values.make(RydshiftMirror.Str("discarded"))
+                    try crate.discarded_values.Noisy._drop(discarded_2)
+                }
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("after call\n")))
+                let discarded_3: crate.discarded_values.Noisy = try crate.discarded_values.make(RydshiftMirror.Str("underscore"))
+                try crate.discarded_values.Noisy._drop(discarded_3)
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("after underscore\n")))
+                let _kept: crate.discarded_values.Noisy = try crate.discarded_values.make(RydshiftMirror.Str("kept"))
+                var live__kept: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("after kept\n")))
+                    do {
+                        let discarded_4: crate.discarded_values.Noisy = try items.swapRemove((0 as Swift.UInt))
+                        try crate.discarded_values.Noisy._drop(discarded_4)
+                    }
+                    do {
+                        var value: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(items.len)
+                        let value_1: Swift.UInt = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                        })]
+                        value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("after swap_remove "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value)
+                    }
+                    let root: RydshiftMirror.Rc<crate.discarded_values.Node> = RydshiftMirror.Rc<crate.discarded_values.Node>(crate.discarded_values.Node(parent: RydshiftMirror.RefCell<RydshiftMirror.Weak<crate.discarded_values.Node>>(RydshiftMirror.Weak<crate.discarded_values.Node>()), children: RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>(RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>())))
+                    var live_root: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        let child: RydshiftMirror.Rc<crate.discarded_values.Node> = RydshiftMirror.Rc<crate.discarded_values.Node>(crate.discarded_values.Node(parent: RydshiftMirror.RefCell<RydshiftMirror.Weak<crate.discarded_values.Node>>(RydshiftMirror.Weak<crate.discarded_values.Node>()), children: RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>(RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>())))
+                        var live_child: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            let leaf: RydshiftMirror.Rc<crate.discarded_values.Node> = RydshiftMirror.Rc<crate.discarded_values.Node>(crate.discarded_values.Node(parent: RydshiftMirror.RefCell<RydshiftMirror.Weak<crate.discarded_values.Node>>(RydshiftMirror.Weak<crate.discarded_values.Node>()), children: RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>(RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>())))
+                            var live_leaf: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                do {
+                                    var temporary: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Weak<crate.discarded_values.Node>>> = nil
+                                    do throws(RydshiftMirror.Panic) {
+                                        let value_2: RydshiftMirror.Weak<crate.discarded_values.Node> = RydshiftMirror.Rc<crate.discarded_values.Node>.downgrade(root)
+                                        var held: Swift.Bool = true
+                                        do throws(RydshiftMirror.Panic) {
+                                            temporary = .`some`(try child.value.parent.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (48 as Swift.UInt32), column: (19 as Swift.UInt32))))
+                                            let value_3 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Weak<crate.discarded_values.Node>> in
+                                                return temporary!
+                                            }, set: { (written: RydshiftMirror.RefMut<RydshiftMirror.Weak<crate.discarded_values.Node>>) -> () in
+                                                temporary! = written
+                                            }).value.place
+                                            held = false
+                                            value_3.value.release()
+                                            value_3.value = value_2
+                                        } catch let panic {
+                                            RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                                                if RydshiftMirror.Live.holds(held) {
+                                                    value_2.release()
+                                                }
+                                            })
+                                            throw panic
+                                        }
+                                    } catch let panic_1 {
+                                        RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                                            if case .`some`(let dropped) = temporary {
+                                                temporary = nil
+                                                dropped.drop()
+                                            }
+                                        })
+                                        throw panic_1
+                                    }
+                                    if case .`some`(let dropped) = temporary {
+                                        temporary = nil
+                                        dropped.drop()
+                                    }
+                                }
+                                do {
+                                    var temporary_1: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Weak<crate.discarded_values.Node>>> = nil
+                                    do throws(RydshiftMirror.Panic) {
+                                        let value_4: RydshiftMirror.Weak<crate.discarded_values.Node> = RydshiftMirror.Rc<crate.discarded_values.Node>.downgrade(child)
+                                        var held_1: Swift.Bool = true
+                                        do throws(RydshiftMirror.Panic) {
+                                            temporary_1 = .`some`(try leaf.value.parent.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (49 as Swift.UInt32), column: (18 as Swift.UInt32))))
+                                            let value_5 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Weak<crate.discarded_values.Node>> in
+                                                return temporary_1!
+                                            }, set: { (written_1: RydshiftMirror.RefMut<RydshiftMirror.Weak<crate.discarded_values.Node>>) -> () in
+                                                temporary_1! = written_1
+                                            }).value.place
+                                            held_1 = false
+                                            value_5.value.release()
+                                            value_5.value = value_4
+                                        } catch let panic_2 {
+                                            RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                                                if RydshiftMirror.Live.holds(held_1) {
+                                                    value_4.release()
+                                                }
+                                            })
+                                            throw panic_2
+                                        }
+                                    } catch let panic_3 {
+                                        RydshiftMirror.Panics.unwinding(panic_3, { () throws(RydshiftMirror.Panic) -> () in
+                                            if case .`some`(let dropped_1) = temporary_1 {
+                                                temporary_1 = nil
+                                                dropped_1.drop()
+                                            }
+                                        })
+                                        throw panic_3
+                                    }
+                                    if case .`some`(let dropped_1) = temporary_1 {
+                                        temporary_1 = nil
+                                        dropped_1.drop()
+                                    }
+                                }
+                                do {
+                                    var temporary_2: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>> = nil
+                                    do throws(RydshiftMirror.Panic) {
+                                        temporary_2 = .`some`(try root.value.children.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (50 as Swift.UInt32), column: (19 as Swift.UInt32))))
+                                        RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>> in
+                                            return temporary_2!
+                                        }, set: { (written_2: RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>) -> () in
+                                            temporary_2! = written_2
+                                        }).value.value.push(try RydshiftMirror.Rc<crate.discarded_values.Node>.Clone.clone(child, at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (50 as Swift.UInt32), column: (37 as Swift.UInt32))))
+                                    } catch let panic_4 {
+                                        RydshiftMirror.Panics.unwinding(panic_4, { () throws(RydshiftMirror.Panic) -> () in
+                                            if case .`some`(let dropped_2) = temporary_2 {
+                                                temporary_2 = nil
+                                                dropped_2.drop()
+                                            }
+                                        })
+                                        throw panic_4
+                                    }
+                                    if case .`some`(let dropped_2) = temporary_2 {
+                                        temporary_2 = nil
+                                        dropped_2.drop()
+                                    }
+                                }
+                                do {
+                                    var temporary_3: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>> = nil
+                                    do throws(RydshiftMirror.Panic) {
+                                        temporary_3 = .`some`(try child.value.children.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (51 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                                        RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>> in
+                                            return temporary_3!
+                                        }, set: { (written_3: RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>) -> () in
+                                            temporary_3! = written_3
+                                        }).value.value.push(try RydshiftMirror.Rc<crate.discarded_values.Node>.Clone.clone(leaf, at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (51 as Swift.UInt32), column: (38 as Swift.UInt32))))
+                                    } catch let panic_5 {
+                                        RydshiftMirror.Panics.unwinding(panic_5, { () throws(RydshiftMirror.Panic) -> () in
+                                            if case .`some`(let dropped_3) = temporary_3 {
+                                                temporary_3 = nil
+                                                dropped_3.drop()
+                                            }
+                                        })
+                                        throw panic_5
+                                    }
+                                    if case .`some`(let dropped_3) = temporary_3 {
+                                        temporary_3 = nil
+                                        dropped_3.drop()
+                                    }
+                                }
+                                do {
+                                    var value_6: RydshiftMirror.Arguments
+                                    let args_2: (Swift.UInt, Swift.UInt) = (RydshiftMirror.Rc<crate.discarded_values.Node>.strongCount(child), RydshiftMirror.Rc<crate.discarded_values.Node>.weakCount(child))
+                                    let value_7: Swift.UInt = args_2.0
+                                    let value_9 = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_7, formatter_1)
+                                    })
+                                    let value_8: Swift.UInt = args_2.1
+                                    let args_3: Swift.Array<RydshiftMirror.Argument> = [value_9, RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_8, formatter_2)
+                                    })]
+                                    value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("counts "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                                    try RydshiftMirror.Io.print(value_6)
+                                }
+                                do {
+                                    var temporary_4: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>> = nil
+                                    do throws(RydshiftMirror.Panic) {
+                                        temporary_4 = .`some`(try root.value.children.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (57 as Swift.UInt32), column: (19 as Swift.UInt32))))
+                                        let discarded_5: RydshiftMirror.Rc<crate.discarded_values.Node> = try RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>> in
+                                            return temporary_4!
+                                        }, set: { (written_4: RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>) -> () in
+                                            temporary_4! = written_4
+                                        }).value.value.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (57 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                                        try discarded_5.release({ (dropped: crate.discarded_values.Node) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.discarded_values.Node._drop(dropped)
+                                        })
+                                    } catch let panic_6 {
+                                        RydshiftMirror.Panics.unwinding(panic_6, { () throws(RydshiftMirror.Panic) -> () in
+                                            if case .`some`(let dropped_4) = temporary_4 {
+                                                temporary_4 = nil
+                                                dropped_4.drop()
+                                            }
+                                        })
+                                        throw panic_6
+                                    }
+                                    if case .`some`(let dropped_4) = temporary_4 {
+                                        temporary_4 = nil
+                                        dropped_4.drop()
+                                    }
+                                }
+                                do {
+                                    var value_10: RydshiftMirror.Arguments
+                                    let args_4: (Swift.UInt, Swift.UInt) = (RydshiftMirror.Rc<crate.discarded_values.Node>.strongCount(child), RydshiftMirror.Rc<crate.discarded_values.Node>.weakCount(child))
+                                    let value_11: Swift.UInt = args_4.0
+                                    let value_13 = RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_11, formatter_3)
+                                    })
+                                    let value_12: Swift.UInt = args_4.1
+                                    let args_5: Swift.Array<RydshiftMirror.Argument> = [value_13, RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_12, formatter_4)
+                                    })]
+                                    value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("counts "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                                    try RydshiftMirror.Io.print(value_10)
+                                }
+                                do {
+                                    live_child = false
+                                    let value_14: RydshiftMirror.Rc<crate.discarded_values.Node> = child
+                                    try value_14.release({ (dropped: crate.discarded_values.Node) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.discarded_values.Node._drop(dropped)
+                                    })
+                                }
+                                do {
+                                    var temporary_5: Swift.Optional<RydshiftMirror.Ref<RydshiftMirror.Weak<crate.discarded_values.Node>>> = nil
+                                    var temporary_6: Swift.Optional<Swift.Optional<RydshiftMirror.Rc<crate.discarded_values.Node>>> = nil
+                                    do throws(RydshiftMirror.Panic) {
+                                        var value_15: RydshiftMirror.Arguments
+                                        temporary_5 = .`some`(try leaf.value.parent.borrow(at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (64 as Swift.UInt32), column: (45 as Swift.UInt32))))
+                                        temporary_6 = .`some`(RydshiftMirror.Weak<crate.discarded_values.Node>.upgrade(temporary_5!.value))
+                                        let args_6: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_6!.isSome)
+                                        let value_16: Swift.Bool = args_6._0
+                                        let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                            return try RydshiftMirror.Boolean.Display.fmt(value_16, formatter_5)
+                                        })]
+                                        value_15 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("parent alive "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                                        try RydshiftMirror.Io.print(value_15)
+                                    } catch let panic_7 {
+                                        RydshiftMirror.Panics.unwinding(panic_7, { () throws(RydshiftMirror.Panic) -> () in
+                                            if case .`some`(let dropped_5) = temporary_6 {
+                                                temporary_6 = nil
+                                                if case .`some`(let payload) = dropped_5 {
+                                                    try payload.release({ (dropped: crate.discarded_values.Node) throws(RydshiftMirror.Panic) -> () in
+                                                        try crate.discarded_values.Node._drop(dropped)
+                                                    })
+                                                }
+                                            }
+                                            if case .`some`(let dropped_6) = temporary_5 {
+                                                temporary_5 = nil
+                                                dropped_6.drop()
+                                            }
+                                        })
+                                        throw panic_7
+                                    }
+                                    do throws(RydshiftMirror.Panic) {
+                                        if case .`some`(let dropped_5) = temporary_6 {
+                                            temporary_6 = nil
+                                            if case .`some`(let payload) = dropped_5 {
+                                                try payload.release({ (dropped: crate.discarded_values.Node) throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.discarded_values.Node._drop(dropped)
+                                                })
+                                            }
+                                        }
+                                    } catch let dropping {
+                                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                            if case .`some`(let dropped_6) = temporary_5 {
+                                                temporary_5 = nil
+                                                dropped_6.drop()
+                                            }
+                                        })
+                                        throw dropping
+                                    }
+                                    if case .`some`(let dropped_6) = temporary_5 {
+                                        temporary_5 = nil
+                                        dropped_6.drop()
+                                    }
+                                }
+                                let discarded_6: RydshiftMirror.Vec<crate.discarded_values.Noisy> = items.replace(with: RydshiftMirror.Vec<crate.discarded_values.Noisy>(elements: [crate.discarded_values.Noisy(RydshiftMirror.Str("fresh"))]))
+                                try RydshiftMirror.Panics.dropAll(discarded_6.elements, { (element: crate.discarded_values.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.discarded_values.Noisy._drop(element)
+                                })
+                                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("replaced\n")))
+                                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("end\n")))
+                                if RydshiftMirror.Live.holds(live_leaf) {
+                                    live_leaf = false
+                                    try leaf.release({ (dropped: crate.discarded_values.Node) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.discarded_values.Node._drop(dropped)
+                                    })
+                                }
+                                if RydshiftMirror.Live.holds(live_child) {
+                                    live_child = false
+                                    try child.release({ (dropped: crate.discarded_values.Node) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.discarded_values.Node._drop(dropped)
+                                    })
+                                }
+                                if RydshiftMirror.Live.holds(live_root) {
+                                    live_root = false
+                                    try root.release({ (dropped: crate.discarded_values.Node) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.discarded_values.Node._drop(dropped)
+                                    })
+                                }
+                                if RydshiftMirror.Live.holds(live__kept) {
+                                    live__kept = false
+                                    try crate.discarded_values.Noisy._drop(_kept)
+                                }
+                                if RydshiftMirror.Live.holds(live_items) {
+                                    live_items = false
+                                    try RydshiftMirror.Panics.dropAll(items.elements, { (element: crate.discarded_values.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.discarded_values.Noisy._drop(element)
+                                    })
+                                }
+                                return
+                            } catch let panic_8 {
+                                RydshiftMirror.Panics.unwinding(panic_8, { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_leaf) {
+                                        try leaf.release({ (dropped: crate.discarded_values.Node) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.discarded_values.Node._drop(dropped)
+                                        })
+                                    }
+                                })
+                                throw panic_8
+                            }
+                        } catch let panic_9 {
+                            RydshiftMirror.Panics.unwinding(panic_9, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_child) {
+                                    try child.release({ (dropped: crate.discarded_values.Node) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.discarded_values.Node._drop(dropped)
+                                    })
+                                }
+                            })
+                            throw panic_9
+                        }
+                    } catch let panic_10 {
+                        RydshiftMirror.Panics.unwinding(panic_10, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_root) {
+                                try root.release({ (dropped: crate.discarded_values.Node) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.discarded_values.Node._drop(dropped)
+                                })
+                            }
+                        })
+                        throw panic_10
+                    }
+                } catch let panic_11 {
+                    RydshiftMirror.Panics.unwinding(panic_11, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live__kept) {
+                            try crate.discarded_values.Noisy._drop(_kept)
+                        }
+                    })
+                    throw panic_11
+                }
+            } catch let panic_12 {
+                RydshiftMirror.Panics.unwinding(panic_12, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items) {
+                        try RydshiftMirror.Panics.dropAll(items.elements, { (element: crate.discarded_values.Noisy) throws(RydshiftMirror.Panic) -> () in
+                            try crate.discarded_values.Noisy._drop(element)
+                        })
+                    }
+                })
+                throw panic_12
+            }
+        }
+    }
+}

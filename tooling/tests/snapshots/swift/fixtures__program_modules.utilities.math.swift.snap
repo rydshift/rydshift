@@ -1,0 +1,70 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.program_modules.utilities {
+    public enum math {
+        nonisolated(unsafe) public static var SCALE: Swift.Int32 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+            return (10 as Swift.Int32)
+        })
+
+        public static func map<T, U, DropT: RydshiftMirror.DropGlue, DropU: RydshiftMirror.DropGlue>(_ value: T, _ function: RydshiftMirror.Owning<T, U>, _ dropT: DropT.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> U where DropT.Value == T, DropU.Value == U {
+            var live_value: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                var live_function: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    live_function = false
+                    let value_1 = function
+                    live_value = false
+                    let value_2 = value_1
+                    let result: U = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> U in
+                        return try value_2.call(value)
+                    }, { () throws(RydshiftMirror.Panic) -> () in
+                        try value_2.drop()
+                    })
+                    if RydshiftMirror.Live.holds(live_function) {
+                        live_function = false
+                        try function.drop()
+                    }
+                    if RydshiftMirror.Live.holds(live_value) {
+                        live_value = false
+                        try DropT.drop(value)
+                    }
+                    return result
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_function) {
+                            try function.drop()
+                        }
+                    })
+                    throw panic
+                }
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_value) {
+                        try DropT.drop(value)
+                    }
+                })
+                throw panic_1
+            }
+        }
+
+        public static func scale(_ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(value, crate.program_modules.utilities.math.SCALE, at: RydshiftMirror.Location(file: "fixtures/src/program_modules.rs", line: (78 as Swift.UInt32), column: (13 as Swift.UInt32)))
+        }
+
+        public static func label(_ value: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.program_modules.utilities.math.detail.Label {
+            var value_1: RydshiftMirror.RustString
+            var value_2: RydshiftMirror.Arguments
+            let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(value)
+            let value_3: RydshiftMirror.Str = args._0
+            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Str.Display.fmt(value_3, formatter)
+            })]
+            value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("label:"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+            value_1 = try RydshiftMirror.RustString.format(value_2)
+            return crate.program_modules.utilities.math.detail.Label(value_1)
+        }
+    }
+}

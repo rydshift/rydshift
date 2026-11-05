@@ -1,0 +1,138 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum hash_key_comparisons {
+        public struct Key {
+            public var value: Swift.UInt8
+
+            public var label: RydshiftMirror.Str
+
+            public init(value: Swift.UInt8, label: RydshiftMirror.Str) {
+                self.value = value
+                self.label = label
+            }
+        }
+
+        public enum impl0: RydshiftMirror.PartialEqWitness {
+            public typealias Value = crate.hash_key_comparisons.Key
+
+            public typealias Other = crate.hash_key_comparisons.Key
+
+            public static func eq(_ this: crate.hash_key_comparisons.Key, _ other: crate.hash_key_comparisons.Key, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.eq(this, other)
+            }
+
+            public static func eq(_ this: crate.hash_key_comparisons.Key, _ other: crate.hash_key_comparisons.Key) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: (RydshiftMirror.Str, RydshiftMirror.Str) = (this.label, other.label)
+                    let value_1: RydshiftMirror.Str = args.0
+                    let value_3 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    })
+                    let value_2: RydshiftMirror.Str = args.1
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_2, formatter_1)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" == "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return this.value == other.value
+            }
+        }
+
+        public enum impl2: RydshiftMirror.HashWitness {
+            public typealias Value = crate.hash_key_comparisons.Key
+
+            public static func hash<H, Witness1: RydshiftMirror.HasherWitness>(_ this: crate.hash_key_comparisons.Key, _ state: RydshiftMirror.MutRef<H>, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == H {
+                try RydshiftMirror.Integer<Swift.UInt8>.Hash.hash(this.value, state, Witness1.self)
+                return
+            }
+        }
+
+        public static func key(_ label: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.hash_key_comparisons.Key {
+            return crate.hash_key_comparisons.Key(value: (1 as Swift.UInt8), label: label)
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let map: RydshiftMirror.HashMap<crate.hash_key_comparisons.Key, Swift.Int32, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<crate.hash_key_comparisons.Key, Swift.Int32, RydshiftMirror.RandomState>.new(crate.hash_key_comparisons.impl2.self, crate.hash_key_comparisons.impl0.self, (32 as Swift.Int), RydshiftMirror.TableGroup.wide)
+            _ = try map.insert(try crate.hash_key_comparisons.key(RydshiftMirror.Str("stored")), (10 as Swift.Int32))
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("insert\n")))
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.Optional<Swift.Int32>> = RydshiftMirror.Tuple1(try map.insert(try crate.hash_key_comparisons.key(RydshiftMirror.Str("inserted")), (11 as Swift.Int32)))
+                let value_1: Swift.Optional<Swift.Int32> = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_1, formatter)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("get\n")))
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<Swift.Optional<Swift.Int32>> = RydshiftMirror.Tuple1(try map.get(try crate.hash_key_comparisons.key(RydshiftMirror.Str("got"))))
+                let value_3: Swift.Optional<Swift.Int32> = args_2._0
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_3, formatter_1)
+                })]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("contains\n")))
+            do {
+                var value_4: RydshiftMirror.Arguments
+                let args_4: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try map.containsKey(try crate.hash_key_comparisons.key(RydshiftMirror.Str("asked"))))
+                let value_5: Swift.Bool = args_4._0
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_5, formatter_2)
+                })]
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_4)
+            }
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("entry\n")))
+            do {
+                let value_6 = try (try map.entry(try crate.hash_key_comparisons.key(RydshiftMirror.Str("entered")))).orInsert((0 as Swift.Int32))
+                value_6.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_6.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/hash_key_comparisons.rs", line: (41 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("remove\n")))
+            do {
+                var value_7: RydshiftMirror.Arguments
+                let args_6: RydshiftMirror.Tuple1<Swift.Optional<Swift.Int32>> = RydshiftMirror.Tuple1(try map.remove(try crate.hash_key_comparisons.key(RydshiftMirror.Str("removed"))))
+                let value_8: Swift.Optional<Swift.Int32> = args_6._0
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_8, formatter_3)
+                })]
+                value_7 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_7)
+            }
+            let set: RydshiftMirror.HashSet<crate.hash_key_comparisons.Key, RydshiftMirror.RandomState> = try RydshiftMirror.HashSet<crate.hash_key_comparisons.Key, RydshiftMirror.RandomState>.new(crate.hash_key_comparisons.impl2.self, crate.hash_key_comparisons.impl0.self, (24 as Swift.Int), RydshiftMirror.TableGroup.wide)
+            _ = try set.insert(try crate.hash_key_comparisons.key(RydshiftMirror.Str("member")))
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("set\n")))
+            do {
+                var value_9: RydshiftMirror.Arguments
+                let args_8: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try set.contains(try crate.hash_key_comparisons.key(RydshiftMirror.Str("sought"))))
+                let value_10: Swift.Bool = args_8._0
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_10, formatter_4)
+                })]
+                value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_9)
+            }
+            do {
+                var value_11: RydshiftMirror.Arguments
+                let args_10: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try set.insert(try crate.hash_key_comparisons.key(RydshiftMirror.Str("again"))))
+                let value_12: Swift.Bool = args_10._0
+                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_12, formatter_5)
+                })]
+                value_11 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                try RydshiftMirror.Io.print(value_11)
+            }
+            return
+        }
+    }
+}

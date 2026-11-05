@@ -1,0 +1,31 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.issue_cross_module_impl.shapes {
+    public enum scaling {
+        nonisolated(unsafe) public static var FACTOR: Swift.Int64 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.Int64 in
+            return (3 as Swift.Int64)
+        })
+
+        public static func bounded(_ value: Swift.Int64) throws(RydshiftMirror.Panic) -> Swift.Int64 {
+            return try RydshiftMirror.Integer<Swift.Int64>.Ord.clamp(value, (-100 as Swift.Int64), (100 as Swift.Int64), at: RydshiftMirror.Location(file: "fixtures/src/issue_cross_module_impl.rs", line: (32 as Swift.UInt32), column: (19 as Swift.UInt32)))
+        }
+    }
+}
+
+extension crate.issue_cross_module_impl.shapes.Meter {
+    public static func scaled(_ this: crate.issue_cross_module_impl.shapes.Meter) throws(RydshiftMirror.Panic) -> Swift.Int64 {
+        return try RydshiftMirror.Integer<Swift.Int64>.add(try crate.issue_cross_module_impl.shapes.scaling.bounded(try RydshiftMirror.Integer<Swift.Int64>.mul(this.reading, crate.issue_cross_module_impl.shapes.scaling.FACTOR, at: RydshiftMirror.Location(file: "fixtures/src/issue_cross_module_impl.rs", line: (39 as Swift.UInt32), column: (25 as Swift.UInt32)))), Swift.Int64(this.calls), at: RydshiftMirror.Location(file: "fixtures/src/issue_cross_module_impl.rs", line: (39 as Swift.UInt32), column: (17 as Swift.UInt32)))
+    }
+
+    public static func read(_ this: inout crate.issue_cross_module_impl.shapes.Meter) throws(RydshiftMirror.Panic) -> Swift.Int64 {
+        this.calls = try RydshiftMirror.Integer<Swift.UInt32>.add(this.calls, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/issue_cross_module_impl.rs", line: (43 as Swift.UInt32), column: (17 as Swift.UInt32)))
+        return this.reading
+    }
+
+    public static func zero() throws(RydshiftMirror.Panic) -> crate.issue_cross_module_impl.shapes.Meter {
+        return try crate.issue_cross_module_impl.shapes.Meter.new((0 as Swift.Int64))
+    }
+}

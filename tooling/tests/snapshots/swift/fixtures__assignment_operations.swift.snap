@@ -1,0 +1,387 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum assignment_operations {
+        public static func test_assignment_operators(_ counter_value: Swift.Int32, _ increment_amount: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            var counter_value_1: Swift.Int32 = counter_value
+            var total_score: Swift.Int32 = (0 as Swift.Int32)
+            var bonus_points: Swift.Int32 = (10 as Swift.Int32)
+            var _multiplier_rate: Swift.Double = (1.5 as Swift.Double)
+            var remaining_lives: Swift.Int32 = (3 as Swift.Int32)
+            do {
+                let value = increment_amount
+                total_score = try RydshiftMirror.Integer<Swift.Int32>.add(total_score, value, at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (15 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+            bonus_points = try RydshiftMirror.Integer<Swift.Int32>.sub(bonus_points, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            counter_value_1 = try RydshiftMirror.Integer<Swift.Int32>.mul(counter_value_1, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (17 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            remaining_lives = try RydshiftMirror.Integer<Swift.Int32>.div(remaining_lives, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (18 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            total_score = try RydshiftMirror.Integer<Swift.Int32>.rem(total_score, (100 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (19 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            do {
+                let value_1 = try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(bonus_points, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (22 as Swift.UInt32), column: (20 as Swift.UInt32))), increment_amount, at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (22 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                total_score = try RydshiftMirror.Integer<Swift.Int32>.add(total_score, value_1, at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (22 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+            do {
+                let value_2 = Swift.Double(counter_value_1) / (10.0 as Swift.Double)
+                _multiplier_rate = _multiplier_rate * value_2
+            }
+            _ = try RydshiftMirror.Integer<Swift.Int32>.sub(bonus_points, try RydshiftMirror.Integer<Swift.Int32>.mul(try RydshiftMirror.Integer<Swift.Int32>.add(remaining_lives, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (24 as Swift.UInt32), column: (40 as Swift.UInt32))), (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (24 as Swift.UInt32), column: (40 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (24 as Swift.UInt32), column: (25 as Swift.UInt32)))
+            return total_score
+        }
+
+        public static func calculate_complex_math(_ base_value: Swift.Double, _ power_factor: Swift.Double, _ adjustment_rate: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double {
+            let calculation_step: Swift.Double = power_factor * (2.0 as Swift.Double)
+            var result_value: Swift.Double = (base_value + calculation_step) * adjustment_rate
+            do {
+                let value = (RydshiftMirror.Floating<Swift.Double>.sqrt(power_factor) * base_value) / (3.0 as Swift.Double)
+                result_value = result_value + value
+            }
+            do {
+                let value_1 = (RydshiftMirror.Floating<Swift.Double>.powi(adjustment_rate, (2 as Swift.Int32)) + calculation_step) / (2.0 as Swift.Double)
+                result_value = result_value - value_1
+            }
+            let integer_part: Swift.Int32 = RydshiftMirror.Floating<Swift.Double>.saturated(result_value, Swift.Int32.self)
+            let fractional_part: Swift.Double = result_value - Swift.Double(integer_part)
+            let final_adjustment: Swift.Double = (Swift.Double(integer_part) * (0.1 as Swift.Double)) + (fractional_part * (2.0 as Swift.Double))
+            do {
+                let value_2 = final_adjustment
+                result_value = result_value + value_2
+            }
+            return result_value
+        }
+
+        public struct CalculationState {
+            public var current_value: Swift.Double
+
+            public var operation_count: Swift.Int32
+
+            public var is_active: Swift.Bool
+
+            public var last_result: Swift.Optional<Swift.Double>
+
+            public init(current_value: Swift.Double, operation_count: Swift.Int32, is_active: Swift.Bool, last_result: Swift.Optional<Swift.Double>) {
+                self.current_value = current_value
+                self.operation_count = operation_count
+                self.is_active = is_active
+                self.last_result = last_result
+            }
+        }
+
+        public static func process_array_operations(_ input_numbers: RydshiftMirror.Vec<Swift.Int32>, _ scale_factor: Swift.Double) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Double> {
+            let result_list: RydshiftMirror.Vec<Swift.Double> = RydshiftMirror.Vec<Swift.Double>()
+            var running_total: Swift.Double = (0.0 as Swift.Double)
+            block: for current_number: Swift.Int32 in input_numbers.elements {
+                let scaled_value: Swift.Double = Swift.Double(current_number) * scale_factor
+                do {
+                    let value = scaled_value
+                    running_total = running_total + value
+                }
+                let processed_value: Swift.Double = (scaled_value + running_total) / (2.0 as Swift.Double)
+                let final_value: Swift.Double = (processed_value * (1.1 as Swift.Double)) + (Swift.Double(current_number) * (0.01 as Swift.Double))
+                result_list.push(final_value)
+            }
+            return result_list
+        }
+
+        public static func demonstrate_type_casting(_ integer_value: Swift.Int32, _ float_value: Swift.Double, _ string_value: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            let int_to_float: Swift.Double = Swift.Double(integer_value)
+            let float_to_int: Swift.Int32 = RydshiftMirror.Floating<Swift.Double>.saturated(float_value, Swift.Int32.self)
+            let calculation_result: Swift.Double = (int_to_float + float_value) * (2.0 as Swift.Double)
+            let mixed_calculation: Swift.Double = Swift.Double(try RydshiftMirror.Integer<Swift.Int32>.add(integer_value, float_to_int, at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (165 as Swift.UInt32), column: (30 as Swift.UInt32)))) / (3.0 as Swift.Double)
+            let percentage_value: Swift.Double = (mixed_calculation / calculation_result) * (100.0 as Swift.Double)
+            var value: RydshiftMirror.RustString
+            var value_1: RydshiftMirror.Arguments
+            let args: (Swift.Int32, Swift.Double, Swift.Double, RydshiftMirror.RustString) = (integer_value, calculation_result, percentage_value, string_value)
+            let value_2: Swift.Int32 = args.0
+            let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_2, formatter)
+            })
+            let value_3: Swift.Double = args.1
+            let value_6 = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_3, formatter_1)
+            })
+            let value_5: Swift.Double = args.2
+            let value_8 = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_5, formatter_2)
+            })
+            let value_7: RydshiftMirror.RustString = args.3
+            let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, value_6, value_8, RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.RustString.Display.fmt(value_7, formatter_3)
+            })]
+            value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Original: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(", Calculated: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: .literal((2 as Swift.Int)))), RydshiftMirror.Piece.literal(", Percentage: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: .literal((1 as Swift.Int)))), RydshiftMirror.Piece.literal("%, String: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+            value = try RydshiftMirror.RustString.format(value_1)
+            return value
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            var calc_state: crate.assignment_operations.CalculationState = try crate.assignment_operations.CalculationState.new_instance((100.0 as Swift.Double))
+            let result1: Swift.Int32 = try crate.assignment_operations.test_assignment_operators((5 as Swift.Int32), (10 as Swift.Int32))
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(result1)
+                let value_1: Swift.Int32 = args._0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_1, formatter)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Assignment test result: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            let result2: Swift.Double = try crate.assignment_operations.calculate_complex_math((50.0 as Swift.Double), (3.0 as Swift.Double), (1.2 as Swift.Double))
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(result2)
+                let value_3: Swift.Double = args_2._0
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_3, formatter_1)
+                })]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Complex math result: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: .literal((2 as Swift.Int)))), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            let calc_result: Swift.Double = try crate.assignment_operations.CalculationState.perform_calculation(&calc_state, (25.0 as Swift.Double), (1 as Swift.Int32))
+            try crate.assignment_operations.CalculationState.apply_percentage_change(&calc_state, (15.0 as Swift.Double))
+            do {
+                var value_4: RydshiftMirror.Arguments
+                let args_4: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(calc_result)
+                let value_5: Swift.Double = args_4._0
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_5, formatter_2)
+                })]
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Calculation state result: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: .literal((2 as Swift.Int)))), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_4)
+            }
+            let numbers: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32), (4 as Swift.Int32), (5 as Swift.Int32)])
+            let processed: RydshiftMirror.Vec<Swift.Double> = try crate.assignment_operations.process_array_operations(numbers, (2.5 as Swift.Double))
+            do {
+                var value_6: RydshiftMirror.Arguments
+                let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Double>> = RydshiftMirror.Tuple1(processed)
+                let value_7: RydshiftMirror.Vec<Swift.Double> = args_6._0
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<Swift.Double>.Debug<RydshiftMirror.Floating<Swift.Double>.Debug>.fmt(value_7, formatter_3)
+                })]
+                value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Processed array: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_6)
+            }
+            let cast_result: RydshiftMirror.RustString = try crate.assignment_operations.demonstrate_type_casting((42 as Swift.Int32), (3.4 as Swift.Double), RydshiftMirror.RustString(RydshiftMirror.Str("test")))
+            do {
+                var value_8: RydshiftMirror.Arguments
+                let args_8: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(cast_result)
+                let value_9: RydshiftMirror.RustString = args_8._0
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_9, formatter_4)
+                })]
+                value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Type casting result: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_8)
+            }
+            do {
+                var value_10: RydshiftMirror.Arguments
+                let args_10: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.assignment_operations.test_assignment_operators((0 as Swift.Int32), (0 as Swift.Int32)))
+                let value_11: Swift.Int32 = args_10._0
+                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_11, formatter_5)
+                })]
+                value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_assignment_operators(0, 0) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                try RydshiftMirror.Io.print(value_10)
+            }
+            do {
+                var value_12: RydshiftMirror.Arguments
+                let args_12: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(try crate.assignment_operations.calculate_complex_math((0.0 as Swift.Double), (0.0 as Swift.Double), (0.0 as Swift.Double)))
+                let value_13: Swift.Double = args_12._0
+                let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Floating<Swift.Double>.Debug.fmt(value_13, formatter_6)
+                })]
+                value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("calculate_complex_math(0.0, 0.0, 0.0) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                try RydshiftMirror.Io.print(value_12)
+            }
+            block: for operation_type: Swift.Int32 in [(2 as Swift.Int32), (3 as Swift.Int32), (4 as Swift.Int32), (99 as Swift.Int32)] {
+                do {
+                    var value_14: RydshiftMirror.Arguments
+                    let args_14: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(try crate.assignment_operations.CalculationState.perform_calculation(&calc_state, (2.0 as Swift.Double), operation_type))
+                    let value_15: Swift.Double = args_14._0
+                    let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Floating<Swift.Double>.Debug.fmt(value_15, formatter_7)
+                    })]
+                    value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("calc_state.perform_calculation(operation) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                    try RydshiftMirror.Io.print(value_14)
+                }
+            }
+            do {
+                var value_16: RydshiftMirror.Arguments
+                let args_16: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(try crate.assignment_operations.CalculationState.get_weighted_average(calc_state, RydshiftMirror.Vec<Swift.Double>(elements: [(10.0 as Swift.Double), (20.0 as Swift.Double)]), RydshiftMirror.Vec<Swift.Double>(elements: [(1.0 as Swift.Double), (3.0 as Swift.Double)])))
+                let value_17: Swift.Double = args_16._0
+                let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Floating<Swift.Double>.Debug.fmt(value_17, formatter_8)
+                })]
+                value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("calc_state.get_weighted_average(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                try RydshiftMirror.Io.print(value_16)
+            }
+            do {
+                var value_18: RydshiftMirror.Arguments
+                let args_18: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(try crate.assignment_operations.CalculationState.get_weighted_average(calc_state, RydshiftMirror.Vec<Swift.Double>(), RydshiftMirror.Vec<Swift.Double>()))
+                let value_19: Swift.Double = args_18._0
+                let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Floating<Swift.Double>.Debug.fmt(value_19, formatter_9)
+                })]
+                value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("calc_state.get_weighted_average(empty) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
+                try RydshiftMirror.Io.print(value_18)
+            }
+            do {
+                var value_20: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.Vec<Swift.Double> = try crate.assignment_operations.process_array_operations(RydshiftMirror.Vec<Swift.Int32>(), (2.5 as Swift.Double))
+                let args_20: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Double>> = RydshiftMirror.Tuple1(temporary)
+                let value_21: RydshiftMirror.Vec<Swift.Double> = args_20._0
+                let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<Swift.Double>.Debug<RydshiftMirror.Floating<Swift.Double>.Debug>.fmt(value_21, formatter_10)
+                })]
+                value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("process_array_operations(empty) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
+                try RydshiftMirror.Io.print(value_20)
+            }
+            do {
+                var value_22: RydshiftMirror.Arguments
+                let temporary_1: RydshiftMirror.RustString = try crate.assignment_operations.demonstrate_type_casting((-4 as Swift.Int32), (2.5 as Swift.Double), RydshiftMirror.RustString())
+                let args_22: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_1)
+                let value_23: RydshiftMirror.RustString = args_22._0
+                let args_23: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value_23, formatter_11)
+                })]
+                value_22 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("demonstrate_type_casting(...) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_23)
+                try RydshiftMirror.Io.print(value_22)
+            }
+            return
+        }
+    }
+}
+
+extension crate.assignment_operations.CalculationState {
+    public static func new_instance(_ initial_value: Swift.Double) throws(RydshiftMirror.Panic) -> crate.assignment_operations.CalculationState {
+        return crate.assignment_operations.CalculationState(current_value: initial_value, operation_count: (0 as Swift.Int32), is_active: true, last_result: Swift.Optional<Swift.Double>.none)
+    }
+
+    public static func perform_calculation(_ this: inout crate.assignment_operations.CalculationState, _ input_value: Swift.Double, _ operation_type: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Double {
+        this.operation_count = try RydshiftMirror.Integer<Swift.Int32>.add(this.operation_count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (66 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        let previous_value: Swift.Double = this.current_value
+        do {
+            let value: Swift.Int32 = operation_type
+            block: do {
+                block_1: do {
+                    if !(value == (1 as Swift.Int32)) {
+                        break block_1
+                    }
+                    do {
+                        let value_1 = input_value
+                        this.current_value = this.current_value + value_1
+                    }
+                    this.current_value = this.current_value * (1.1 as Swift.Double)
+                    break block
+                }
+                block_2: do {
+                    if !(value == (2 as Swift.Int32)) {
+                        break block_2
+                    }
+                    do {
+                        let value_2 = input_value
+                        this.current_value = this.current_value - value_2
+                    }
+                    this.current_value = this.current_value / (1.05 as Swift.Double)
+                    break block
+                }
+                block_3: do {
+                    if !(value == (3 as Swift.Int32)) {
+                        break block_3
+                    }
+                    do {
+                        let value_3 = input_value
+                        this.current_value = this.current_value * value_3
+                    }
+                    let bonus_factor: Swift.Double = Swift.Double(this.operation_count) / (10.0 as Swift.Double)
+                    do {
+                        let value_4 = bonus_factor
+                        this.current_value = this.current_value + value_4
+                    }
+                    break block
+                }
+                block_4: do {
+                    if !(value == (4 as Swift.Int32)) {
+                        break block_4
+                    }
+                    if RydshiftMirror.Floating<Swift.Double>.ne(input_value, (0.0 as Swift.Double)) {
+                        do {
+                            let value_5 = input_value
+                            this.current_value = this.current_value / value_5
+                        }
+                        this.current_value = this.current_value - (0.1 as Swift.Double)
+                    }
+                    break block
+                }
+                block_5: do {
+                    let temp_result: Swift.Double = (previous_value + input_value) / (2.0 as Swift.Double)
+                    do {
+                        let value_6: Swift.Double = (temp_result * (0.9 as Swift.Double)) + (Swift.Double(this.operation_count) * (0.01 as Swift.Double))
+                        this.current_value = value_6
+                    }
+                    break block
+                }
+            }
+        }
+        do {
+            let value_7: Swift.Optional<Swift.Double> = Swift.Optional<Swift.Double>.`some`(previous_value)
+            this.last_result = value_7
+        }
+        return this.current_value
+    }
+
+    public static func apply_percentage_change(_ this: inout crate.assignment_operations.CalculationState, _ percentage_value: Swift.Double) throws(RydshiftMirror.Panic) -> () {
+        let change_amount: Swift.Double = this.current_value * (percentage_value / (100.0 as Swift.Double))
+        do {
+            let value = change_amount
+            this.current_value = this.current_value + value
+        }
+        if RydshiftMirror.Floating<Swift.Double>.gt(this.current_value, (1000.0 as Swift.Double)) {
+            this.current_value = this.current_value * (0.95 as Swift.Double)
+            return
+        } else {
+            if RydshiftMirror.Floating<Swift.Double>.lt(this.current_value, (10.0 as Swift.Double)) {
+                this.current_value = this.current_value + (5.0 as Swift.Double)
+                return
+            } else {
+                return
+            }
+        }
+    }
+
+    public static func get_weighted_average(_ this: crate.assignment_operations.CalculationState, _ other_values: RydshiftMirror.Vec<Swift.Double>, _ weight_factors: RydshiftMirror.Vec<Swift.Double>) throws(RydshiftMirror.Panic) -> Swift.Double {
+        var total_weighted: Swift.Double = (0.0 as Swift.Double)
+        var total_weights: Swift.Double = (0.0 as Swift.Double)
+        do {
+            let value = RydshiftMirror.Elements(other_values.elements[...], .coercible).enumerate()
+            block: while let item: (Swift.UInt, Swift.Double) = try value.next() {
+                let i: Swift.UInt = item.0
+                let value_1: Swift.Double = item.1
+                if i < weight_factors.len {
+                    let value_2 = weight_factors
+                    let value_3 = try RydshiftMirror.Bounds.checked(i, value_2.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (118 as Swift.UInt32), column: (44 as Swift.UInt32)))
+                    let weight: Swift.Double = value_2.elements[value_3]
+                    do {
+                        let value_4 = value_1 * weight
+                        total_weighted = total_weighted + value_4
+                    }
+                    do {
+                        let value_5 = weight
+                        total_weights = total_weights + value_5
+                    }
+                }
+            }
+        }
+        do {
+            let value_6 = this.current_value * (2.0 as Swift.Double)
+            total_weighted = total_weighted + value_6
+        }
+        total_weights = total_weights + (2.0 as Swift.Double)
+        if RydshiftMirror.Floating<Swift.Double>.gt(total_weights, (0.0 as Swift.Double)) {
+            return total_weighted / total_weights
+        } else {
+            return this.current_value
+        }
+    }
+}

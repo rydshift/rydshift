@@ -1,0 +1,210 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum size_hints {
+        public static func show<I, Witness1: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ label: RydshiftMirror.Str, _ iterator: I, _ witness1: Witness1.Type, _ dropI: DropI.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == I, DropI.Value == I, DropItem1.Value == Witness1.Item {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: ((Swift.UInt, Swift.Optional<Swift.UInt>), RydshiftMirror.Str) = (try Witness1.sizeHint(iterator), label)
+                let value_1: RydshiftMirror.Str = args.1
+                let value_3 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                })
+                let value_2: (Swift.UInt, Swift.Optional<Swift.UInt>) = args.0
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt>.Debug, RydshiftMirror.Option<Swift.UInt>.Debug<RydshiftMirror.Integer<Swift.UInt>.Debug>>.fmt(value_2, formatter_1)
+                })]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(": "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+
+        public static func sources() throws(RydshiftMirror.Panic) -> () {
+            let values: Swift.Array<Swift.Int32> = [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32), (4 as Swift.Int32), (5 as Swift.Int32), (6 as Swift.Int32)]
+            try crate.size_hints.show(RydshiftMirror.Str("slice"), RydshiftMirror.Elements(values[...], .coercible), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("range"), RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (10 as Swift.Int32)), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.RustRange<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.RustRange<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("range inclusive"), RydshiftMirror.RustRangeInclusive<Swift.Int32>((0 as Swift.Int32), (10 as Swift.Int32)), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.RustRangeInclusive<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.RustRangeInclusive<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("range from"), RydshiftMirror.RustRangeFrom<Swift.Int32>((5 as Swift.Int32), RydshiftMirror.OverflowChecks.checked), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.RustRangeFrom<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.RustRangeFrom<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("empty range"), RydshiftMirror.RustRange<Swift.UInt>(Swift.UInt(values[...].count), (2 as Swift.UInt)), RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.RustRange<Swift.UInt>>.self, RydshiftMirror.NoGlue<RydshiftMirror.RustRange<Swift.UInt>>.self, RydshiftMirror.NoGlue<Swift.UInt>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("once"), RydshiftMirror.Iter<Swift.Int32>.once((1 as Swift.Int32)), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("empty"), RydshiftMirror.Iter<Swift.Int32>.empty(), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("repeat"), RydshiftMirror.Iter<Swift.Int32>.`repeat`((1 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.Clone.self), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("repeat n"), RydshiftMirror.Iter<Swift.Int32>.repeatN((1 as Swift.Int32), (4 as Swift.UInt), RydshiftMirror.Integer<Swift.Int32>.Clone.self), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("from fn"), RydshiftMirror.FromFn<Swift.Int32>({ () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> in
+                return Swift.Optional<Swift.Int32>.`some`((1 as Swift.Int32))
+            }), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("successors"), RydshiftMirror.Successors<Swift.Int32>(Swift.Optional<Swift.Int32>.`some`((1 as Swift.Int32)), { (value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> in
+                return Swift.Optional<Swift.Int32>.`some`(try RydshiftMirror.Integer<Swift.Int32>.add(value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/size_hints.rs", line: (24 as Swift.UInt32), column: (54 as Swift.UInt32))))
+            }), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("option"), RydshiftMirror.Elements(optional: Swift.Optional<Swift.Int32>.`some`((1 as Swift.Int32))), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("none"), RydshiftMirror.Elements(optional: Swift.Optional<Swift.Int32>.none), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("windows"), try RydshiftMirror.Slices<Swift.Int32>.windows(values[...], (2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/size_hints.rs", line: (28 as Swift.UInt32), column: (29 as Swift.UInt32))), RydshiftMirror.IteratingAs<Swift.ArraySlice<Swift.Int32>, RydshiftMirror.Iter<Swift.ArraySlice<Swift.Int32>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.ArraySlice<Swift.Int32>>>.self, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.Int32>>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("chunks"), try RydshiftMirror.Slices<Swift.Int32>.chunks(values[...], (4 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/size_hints.rs", line: (29 as Swift.UInt32), column: (28 as Swift.UInt32))), RydshiftMirror.IteratingAs<Swift.ArraySlice<Swift.Int32>, RydshiftMirror.Iter<Swift.ArraySlice<Swift.Int32>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.ArraySlice<Swift.Int32>>>.self, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.Int32>>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("chunks exact"), try RydshiftMirror.Slices<Swift.Int32>.chunksExact(values[...], try RydshiftMirror.Integer<Swift.UInt>.sub(Swift.UInt(values[...].count), (2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/size_hints.rs", line: (30 as Swift.UInt32), column: (47 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/size_hints.rs", line: (30 as Swift.UInt32), column: (34 as Swift.UInt32))), RydshiftMirror.IteratingAs<Swift.ArraySlice<Swift.Int32>, RydshiftMirror.Iter<Swift.ArraySlice<Swift.Int32>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.ArraySlice<Swift.Int32>>>.self, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.Int32>>.self)
+            return
+        }
+
+        public static func text() throws(RydshiftMirror.Panic) -> () {
+            let text: RydshiftMirror.Str = RydshiftMirror.Str("a\u{e9}\u{20ac}\u{1f600}")
+            let characters: RydshiftMirror.Iter<Swift.Unicode.Scalar> = RydshiftMirror.Chars(text)
+            try crate.size_hints.show(RydshiftMirror.Str("chars"), characters, RydshiftMirror.IteratingAs<Swift.Unicode.Scalar, RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>.self)
+            _ = try characters.next()
+            _ = try characters.nextBack()
+            try crate.size_hints.show(RydshiftMirror.Str("chars walked"), characters, RydshiftMirror.IteratingAs<Swift.Unicode.Scalar, RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("char indices"), RydshiftMirror.CharIndices(text), RydshiftMirror.IteratingAs<(Swift.UInt, Swift.Unicode.Scalar), RydshiftMirror.Iter<(Swift.UInt, Swift.Unicode.Scalar)>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<(Swift.UInt, Swift.Unicode.Scalar)>>.self, RydshiftMirror.NoGlue<(Swift.UInt, Swift.Unicode.Scalar)>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("bytes"), RydshiftMirror.Elements(text.bytes, .coercible), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("split"), RydshiftMirror.Str("a,b,c").split(.char(("," as Swift.Unicode.Scalar))), RydshiftMirror.IteratingAs<RydshiftMirror.Str, RydshiftMirror.Iter<RydshiftMirror.Str>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<RydshiftMirror.Str>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Str>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("split whitespace"), RydshiftMirror.Str("a b").splitWhitespace(), RydshiftMirror.IteratingAs<RydshiftMirror.Str, RydshiftMirror.Iter<RydshiftMirror.Str>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<RydshiftMirror.Str>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Str>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("lines"), RydshiftMirror.Str("a\nb").lines(), RydshiftMirror.IteratingAs<RydshiftMirror.Str, RydshiftMirror.Iter<RydshiftMirror.Str>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<RydshiftMirror.Str>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Str>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("matches"), RydshiftMirror.Str("abab").matches(.text(RydshiftMirror.Str("ab"))), RydshiftMirror.IteratingAs<RydshiftMirror.Str, RydshiftMirror.Iter<RydshiftMirror.Str>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<RydshiftMirror.Str>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Str>.self)
+            let escaped: RydshiftMirror.Iter<Swift.Unicode.Scalar> = RydshiftMirror.Str("a\n").escapeDebug()
+            try crate.size_hints.show(RydshiftMirror.Str("escape debug"), escaped, RydshiftMirror.IteratingAs<Swift.Unicode.Scalar, RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>.self)
+            _ = try escaped.next()
+            _ = try escaped.next()
+            try crate.size_hints.show(RydshiftMirror.Str("escape debug walked"), escaped, RydshiftMirror.IteratingAs<Swift.Unicode.Scalar, RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>.self)
+            let owned: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("h\u{e9}llo"))
+            do {
+                let value = RydshiftMirror.Str("drain")
+                let temporary: RydshiftMirror.Iter<Swift.Unicode.Scalar> = try owned.drain(RydshiftMirror.RustRange<Swift.UInt>((1 as Swift.UInt), (4 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/size_hints.rs", line: (52 as Swift.UInt32), column: (26 as Swift.UInt32)))
+                try crate.size_hints.show(value, temporary, RydshiftMirror.IteratingAs<Swift.Unicode.Scalar, RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>.self)
+            }
+            return
+        }
+
+        public static func collections() throws(RydshiftMirror.Panic) -> () {
+            let map: RydshiftMirror.HashMap<Swift.Int32, Swift.Int32, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<Swift.Int32, Swift.Int32, RydshiftMirror.RandomState>.gathered(RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (5 as Swift.Int32)).map({ (key: Swift.Int32) throws(RydshiftMirror.Panic) -> (Swift.Int32, Swift.Int32) in
+                return (key, key)
+            }), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
+                return try RydshiftMirror.RandomState.Default.`default`()
+            }, RydshiftMirror.Integer<Swift.Int32>.Hash.self, RydshiftMirror.Integer<Swift.Int32>.PartialEq.self, RydshiftMirror.RandomState.BuildHasher.self, (8 as Swift.Int), RydshiftMirror.TableGroup.wide)
+            try crate.size_hints.show(RydshiftMirror.Str("hash map"), map.iter(), RydshiftMirror.IteratingAs<(Swift.Int32, Swift.Int32), RydshiftMirror.Iter<(Swift.Int32, Swift.Int32)>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<(Swift.Int32, Swift.Int32)>>.self, RydshiftMirror.NoGlue<(Swift.Int32, Swift.Int32)>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("hash map keys"), map.keys(), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            let set: RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState> = try RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState>.gathered(RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (5 as Swift.Int32)), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
+                return try RydshiftMirror.RandomState.Default.`default`()
+            }, RydshiftMirror.Integer<Swift.Int32>.Hash.self, RydshiftMirror.Integer<Swift.Int32>.PartialEq.self, RydshiftMirror.RandomState.BuildHasher.self, (4 as Swift.Int), RydshiftMirror.TableGroup.wide)
+            let other: RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState> = try RydshiftMirror.HashSet<Swift.Int32, RydshiftMirror.RandomState>.gathered(RydshiftMirror.RustRange<Swift.Int32>((3 as Swift.Int32), (9 as Swift.Int32)), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
+                return try RydshiftMirror.RandomState.Default.`default`()
+            }, RydshiftMirror.Integer<Swift.Int32>.Hash.self, RydshiftMirror.Integer<Swift.Int32>.PartialEq.self, RydshiftMirror.RandomState.BuildHasher.self, (4 as Swift.Int), RydshiftMirror.TableGroup.wide)
+            try crate.size_hints.show(RydshiftMirror.Str("hash set"), set.iter(), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("union"), set.union(other), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("intersection"), set.intersection(other), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("difference"), set.difference(other), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("symmetric difference"), set.symmetricDifference(other), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            let tree: RydshiftMirror.BTreeMap<Swift.Int32, Swift.Int32> = try RydshiftMirror.BTreeMap<Swift.Int32, Swift.Int32>.gathered(RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (8 as Swift.Int32)).map({ (key_1: Swift.Int32) throws(RydshiftMirror.Panic) -> (Swift.Int32, Swift.Int32) in
+                return (key_1, key_1)
+            }), RydshiftMirror.Integer<Swift.Int32>.Ord.self, RydshiftMirror.Integer<Swift.Int32>.PartialEq.self, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: true, freeze: true))
+            try crate.size_hints.show(RydshiftMirror.Str("btree map"), tree.iter(), RydshiftMirror.IteratingAs<(Swift.Int32, Swift.Int32), RydshiftMirror.Iter<(Swift.Int32, Swift.Int32)>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<(Swift.Int32, Swift.Int32)>>.self, RydshiftMirror.NoGlue<(Swift.Int32, Swift.Int32)>.self)
+            do {
+                let value_2 = RydshiftMirror.Str("btree range")
+                let value = tree
+                let value_1 = RydshiftMirror.RustRange<Swift.Int32>((2 as Swift.Int32), (5 as Swift.Int32))
+                try crate.size_hints.show(value_2, try value.range(try RydshiftMirror.RustRange<Swift.Int32>.RangeBounds.startBound(value_1), try RydshiftMirror.RustRange<Swift.Int32>.RangeBounds.endBound(value_1), RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self, RydshiftMirror.Integer<Swift.Int32>.PartialEq.self), RydshiftMirror.IteratingAs<(Swift.Int32, Swift.Int32), RydshiftMirror.Iter<(Swift.Int32, Swift.Int32)>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<(Swift.Int32, Swift.Int32)>>.self, RydshiftMirror.NoGlue<(Swift.Int32, Swift.Int32)>.self)
+            }
+            let ordered: RydshiftMirror.BTreeSet<Swift.Int32> = try RydshiftMirror.BTreeSet<Swift.Int32>.gathered(RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (8 as Swift.Int32)), RydshiftMirror.Integer<Swift.Int32>.Ord.self, RydshiftMirror.Integer<Swift.Int32>.PartialEq.self, RydshiftMirror.SortLayout(size: (4 as Swift.Int), copy: true, freeze: true))
+            do {
+                let value_5 = RydshiftMirror.Str("btree set range")
+                let value_3 = ordered
+                let value_4 = RydshiftMirror.RustRangeFrom<Swift.Int32>((1 as Swift.Int32), RydshiftMirror.OverflowChecks.checked)
+                try crate.size_hints.show(value_5, try value_3.range(try RydshiftMirror.RustRangeFrom<Swift.Int32>.RangeBounds.startBound(value_4), try RydshiftMirror.RustRangeFrom<Swift.Int32>.RangeBounds.endBound(value_4), RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self, RydshiftMirror.Integer<Swift.Int32>.PartialEq.self), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            }
+            let deque: RydshiftMirror.VecDeque<Swift.Int32> = try RydshiftMirror.VecDeque<Swift.Int32>.gathered(RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (4 as Swift.Int32)))
+            try crate.size_hints.show(RydshiftMirror.Str("deque"), deque.iter(), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            return
+        }
+
+        public static func adapters() throws(RydshiftMirror.Panic) -> () {
+            let values: Swift.Array<Swift.Int32> = [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32), (4 as Swift.Int32), (5 as Swift.Int32), (6 as Swift.Int32), (7 as Swift.Int32), (8 as Swift.Int32)]
+            try crate.size_hints.show(RydshiftMirror.Str("map"), RydshiftMirror.Elements(values[...], .coercible).map({ (value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/size_hints.rs", line: (77 as Swift.UInt32), column: (44 as Swift.UInt32)))
+            }), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("filter"), RydshiftMirror.Elements(values[...], .coercible).filter({ (value_1: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                return value_1 > (2 as Swift.Int32)
+            }), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("filter map"), RydshiftMirror.Elements(values[...], .coercible).filterMap({ (value_2: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> in
+                return RydshiftMirror.Integer<Swift.UInt32>.checkedSub(Swift.UInt32(truncatingIfNeeded: value_2), (3 as Swift.UInt32))
+            }), RydshiftMirror.IteratingAs<Swift.UInt32, RydshiftMirror.Iter<Swift.UInt32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.UInt32>>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("take"), RydshiftMirror.Elements(values[...], .coercible).take((3 as Swift.UInt)), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("take past"), RydshiftMirror.Elements(values[...], .coercible).take(try RydshiftMirror.Integer<Swift.UInt>.mul(Swift.UInt(values[...].count), (4 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/size_hints.rs", line: (86 as Swift.UInt32), column: (43 as Swift.UInt32)))), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("take of infinite"), RydshiftMirror.RustRangeFrom<Swift.Int32>((0 as Swift.Int32), RydshiftMirror.OverflowChecks.checked).take((5 as Swift.UInt)), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("skip"), RydshiftMirror.Elements(values[...], .coercible).skip((3 as Swift.UInt)), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("skip past"), RydshiftMirror.Elements(values[...], .coercible).skip(try RydshiftMirror.Integer<Swift.UInt>.mul(Swift.UInt(values[...].count), (4 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/size_hints.rs", line: (89 as Swift.UInt32), column: (43 as Swift.UInt32)))), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("step by"), try RydshiftMirror.Elements(values[...], .coercible).stepBy((3 as Swift.UInt)), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("chain"), RydshiftMirror.Elements(values[...], .coercible).chain(RydshiftMirror.Elements(values[...], .coercible)), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("chain of infinite"), RydshiftMirror.RustRangeFrom<Swift.Int32>((0 as Swift.Int32), RydshiftMirror.OverflowChecks.checked).chain(RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (3 as Swift.Int32))), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("zip"), try RydshiftMirror.Elements(values[...], .coercible).zip(RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (3 as Swift.Int32))), RydshiftMirror.IteratingAs<(Swift.Int32, Swift.Int32), RydshiftMirror.Iter<(Swift.Int32, Swift.Int32)>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<(Swift.Int32, Swift.Int32)>>.self, RydshiftMirror.NoGlue<(Swift.Int32, Swift.Int32)>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("zip of infinite"), try RydshiftMirror.RustRangeFrom<Swift.Int32>((0 as Swift.Int32), RydshiftMirror.OverflowChecks.checked).zip(RydshiftMirror.RustRangeFrom<Swift.Int32>((5 as Swift.Int32), RydshiftMirror.OverflowChecks.checked)), RydshiftMirror.IteratingAs<(Swift.Int32, Swift.Int32), RydshiftMirror.Iter<(Swift.Int32, Swift.Int32)>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<(Swift.Int32, Swift.Int32)>>.self, RydshiftMirror.NoGlue<(Swift.Int32, Swift.Int32)>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("enumerate"), RydshiftMirror.Elements(values[...], .coercible).enumerate(), RydshiftMirror.IteratingAs<(Swift.UInt, Swift.Int32), RydshiftMirror.Iter<(Swift.UInt, Swift.Int32)>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<(Swift.UInt, Swift.Int32)>>.self, RydshiftMirror.NoGlue<(Swift.UInt, Swift.Int32)>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("take while"), RydshiftMirror.Elements(values[...], .coercible).takeWhile({ (value_3: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                return value_3 < (4 as Swift.Int32)
+            }), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("skip while"), RydshiftMirror.Elements(values[...], .coercible).skipWhile({ (value_4: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                return value_4 < (4 as Swift.Int32)
+            }), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("map while"), RydshiftMirror.Elements(values[...], .coercible).mapWhile({ (value_5: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> in
+                return Swift.Optional<Swift.Int32>.`some`(value_5)
+            }), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("scan"), RydshiftMirror.Elements(values[...], .coercible).scan((0 as Swift.Int32), { (total: RydshiftMirror.MutRef<Swift.Int32>, value_6: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> in
+                do {
+                    let value_7 = value_6
+                    let value_8 = total
+                    value_8.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_8.value, value_7, at: RydshiftMirror.Location(file: "fixtures/src/size_hints.rs", line: (102 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                }
+                return Swift.Optional<Swift.Int32>.`some`(total.value)
+            }), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            do {
+                let value_10 = RydshiftMirror.Str("flat map")
+                let temporary: RydshiftMirror.Iter<Swift.Int32> = RydshiftMirror.Elements(values[...], .coercible).flatMap({ (value_9: Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Int32> in
+                    return try RydshiftMirror.Vec<Swift.Int32>.fromElem(value_9, (2 as Swift.UInt), RydshiftMirror.Integer<Swift.Int32>.Clone.self)
+                }, { (inner: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> in
+                    return RydshiftMirror.Elements(inner.elements, .positional)
+                }, RydshiftMirror.Holds.many)
+                try crate.size_hints.show(value_10, temporary, RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            }
+            do {
+                let value_11 = RydshiftMirror.Str("flatten of arrays")
+                let temporary_1: RydshiftMirror.Iter<Swift.Int32> = RydshiftMirror.Elements(RydshiftMirror.Vec<Swift.Array<Swift.Int32>>(elements: [[(1 as Swift.Int32), (2 as Swift.Int32)], [(3 as Swift.Int32), (4 as Swift.Int32)]]).elements, .positional).flatten({ (inner_1: Swift.Array<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> in
+                    return RydshiftMirror.Elements(inner_1, .positional)
+                }, RydshiftMirror.Holds.fixed((2 as Swift.UInt)))
+                try crate.size_hints.show(value_11, temporary_1, RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            }
+            try crate.size_hints.show(RydshiftMirror.Str("cycle"), try RydshiftMirror.Elements(values[...], .coercible).cycle(RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>.self), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            do {
+                let value_12 = RydshiftMirror.Str("cycle of empty")
+                let temporary_2: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>()
+                try crate.size_hints.show(value_12, try RydshiftMirror.Elements(temporary_2.elements[...], .coercible).cycle(RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>.self), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            }
+            try crate.size_hints.show(RydshiftMirror.Str("rev"), RydshiftMirror.Elements(values[...], .coercible).rev(), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("fuse"), RydshiftMirror.Elements(values[...], .coercible).fuse(), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            try crate.size_hints.show(RydshiftMirror.Str("inspect"), RydshiftMirror.Elements(values[...], .coercible).inspect({ (_: Swift.Int32) throws(RydshiftMirror.Panic) -> () in
+                return
+            }), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            let peekable: RydshiftMirror.Peekable<Swift.Int32> = RydshiftMirror.Elements(values[...], .coercible).peekable()
+            _ = try peekable.peek()
+            try crate.size_hints.show(RydshiftMirror.Str("peekable peeked"), peekable, RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Peekable<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Peekable<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            let flattened: RydshiftMirror.Iter<Swift.Int32> = RydshiftMirror.Elements(RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>>(elements: [RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)]), RydshiftMirror.Vec<Swift.Int32>(elements: [(4 as Swift.Int32)])]).elements, .sequential).flatten({ (inner_2: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> in
+                return RydshiftMirror.Elements(inner_2.elements, .positional)
+            }, RydshiftMirror.Holds.many)
+            _ = try flattened.next()
+            try crate.size_hints.show(RydshiftMirror.Str("flatten walked"), flattened, RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            let taken: RydshiftMirror.Iter<Swift.Int32> = RydshiftMirror.Elements(values[...], .coercible).takeWhile({ (value_13: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                return value_13 < (2 as Swift.Int32)
+            })
+            _ = try taken.next()
+            _ = try taken.next()
+            try crate.size_hints.show(RydshiftMirror.Str("take while done"), taken, RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            return
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try crate.size_hints.sources()
+            try crate.size_hints.text()
+            try crate.size_hints.collections()
+            try crate.size_hints.adapters()
+            return
+        }
+    }
+}

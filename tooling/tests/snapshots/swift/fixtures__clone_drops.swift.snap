@@ -1,0 +1,390 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum clone_drops {
+        public struct Noisy {
+            public var _0: Swift.UInt32
+
+            public init(_ _0: Swift.UInt32) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.clone_drops.impl0.drop(&place)
+            }
+        }
+
+        public enum impl0 {
+            public typealias Value = crate.clone_drops.Noisy
+
+            public static func drop(_ this: inout crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: Swift.UInt32 = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public enum impl1: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.clone_drops.Noisy
+
+            public static func clone(_ this: crate.clone_drops.Noisy, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.clone_drops.Noisy {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> crate.clone_drops.Noisy {
+                if this._0 == (0 as Swift.UInt32) {
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("no clone of 0")), at: RydshiftMirror.Location(file: "fixtures/src/clone_drops.rs", line: (15 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                }
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: Swift.UInt32 = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("clone "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return crate.clone_drops.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add(this._0, (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/clone_drops.rs", line: (18 as Swift.UInt32), column: (15 as Swift.UInt32))))
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let original: RydshiftMirror.Vec<crate.clone_drops.Noisy> = RydshiftMirror.Vec<crate.clone_drops.Noisy>(elements: [crate.clone_drops.Noisy((1 as Swift.UInt32)), crate.clone_drops.Noisy((2 as Swift.UInt32))])
+            var live_original: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let copied: RydshiftMirror.Vec<crate.clone_drops.Noisy> = try RydshiftMirror.Vec<crate.clone_drops.Noisy>.cloned(original.elements, crate.clone_drops.impl1.self, { (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    try crate.clone_drops.Noisy._drop(dropped)
+                })
+                var live_copied: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(copied.len)
+                        let value_1: Swift.UInt = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                        })]
+                        value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("cloned "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value)
+                    }
+                    do {
+                        live_copied = false
+                        let value_2: RydshiftMirror.Vec<crate.clone_drops.Noisy> = copied
+                        try RydshiftMirror.Panics.dropAll(value_2.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                            try crate.clone_drops.Noisy._drop(element)
+                        })
+                    }
+                    do {
+                        live_original = false
+                        let value_3: RydshiftMirror.Vec<crate.clone_drops.Noisy> = original
+                        try RydshiftMirror.Panics.dropAll(value_3.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                            try crate.clone_drops.Noisy._drop(element)
+                        })
+                    }
+                    let repeated: RydshiftMirror.Vec<crate.clone_drops.Noisy> = try RydshiftMirror.Vec<crate.clone_drops.Noisy>.fromElem(crate.clone_drops.Noisy((3 as Swift.UInt32)), (3 as Swift.UInt), crate.clone_drops.impl1.self, { (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                        try crate.clone_drops.Noisy._drop(dropped)
+                    })
+                    var live_repeated: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            var value_4: RydshiftMirror.Arguments
+                            let args_2: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(repeated.len)
+                            let value_5: Swift.UInt = args_2._0
+                            let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_5, formatter_1)
+                            })]
+                            value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("repeated "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                            try RydshiftMirror.Io.print(value_4)
+                        }
+                        do {
+                            live_repeated = false
+                            let value_6: RydshiftMirror.Vec<crate.clone_drops.Noisy> = repeated
+                            try RydshiftMirror.Panics.dropAll(value_6.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                try crate.clone_drops.Noisy._drop(element)
+                            })
+                        }
+                        let none: RydshiftMirror.Vec<crate.clone_drops.Noisy> = try RydshiftMirror.Vec<crate.clone_drops.Noisy>.fromElem(crate.clone_drops.Noisy((4 as Swift.UInt32)), (0 as Swift.UInt), crate.clone_drops.impl1.self, { (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                            try crate.clone_drops.Noisy._drop(dropped)
+                        })
+                        var live_none: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            do {
+                                var value_7: RydshiftMirror.Arguments
+                                let args_4: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(none.len)
+                                let value_8: Swift.UInt = args_4._0
+                                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_8, formatter_2)
+                                })]
+                                value_7 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("none "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                                try RydshiftMirror.Io.print(value_7)
+                            }
+                            let sliced: RydshiftMirror.Vec<crate.clone_drops.Noisy>
+                            var temporary: Swift.Optional<Swift.Array<crate.clone_drops.Noisy>> = nil
+                            do throws(RydshiftMirror.Panic) {
+                                temporary = .`some`([crate.clone_drops.Noisy((5 as Swift.UInt32))])
+                                sliced = try RydshiftMirror.Vec<crate.clone_drops.Noisy>.cloned(temporary![...], crate.clone_drops.impl1.self, { (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.clone_drops.Noisy._drop(dropped)
+                                })
+                            } catch let panic {
+                                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                                    if case .`some`(let dropped) = temporary {
+                                        temporary = nil
+                                        try RydshiftMirror.Panics.dropAll(dropped, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.clone_drops.Noisy._drop(element)
+                                        })
+                                    }
+                                })
+                                throw panic
+                            }
+                            var live_sliced: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                if case .`some`(let dropped) = temporary {
+                                    temporary = nil
+                                    try RydshiftMirror.Panics.dropAll(dropped, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.clone_drops.Noisy._drop(element)
+                                    })
+                                }
+                                do {
+                                    var value_9: RydshiftMirror.Arguments
+                                    let args_6: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(sliced.len)
+                                    let value_10: Swift.UInt = args_6._0
+                                    let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_10, formatter_3)
+                                    })]
+                                    value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("sliced "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                                    try RydshiftMirror.Io.print(value_9)
+                                }
+                                do {
+                                    live_sliced = false
+                                    let value_11: RydshiftMirror.Vec<crate.clone_drops.Noisy> = sliced
+                                    try RydshiftMirror.Panics.dropAll(value_11.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.clone_drops.Noisy._drop(element)
+                                    })
+                                }
+                                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("end\n")))
+                                if RydshiftMirror.Live.holds(live_sliced) {
+                                    live_sliced = false
+                                    try RydshiftMirror.Panics.dropAll(sliced.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.clone_drops.Noisy._drop(element)
+                                    })
+                                }
+                                if RydshiftMirror.Live.holds(live_none) {
+                                    live_none = false
+                                    try RydshiftMirror.Panics.dropAll(none.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.clone_drops.Noisy._drop(element)
+                                    })
+                                }
+                                if RydshiftMirror.Live.holds(live_repeated) {
+                                    live_repeated = false
+                                    try RydshiftMirror.Panics.dropAll(repeated.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.clone_drops.Noisy._drop(element)
+                                    })
+                                }
+                                if RydshiftMirror.Live.holds(live_copied) {
+                                    live_copied = false
+                                    try RydshiftMirror.Panics.dropAll(copied.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.clone_drops.Noisy._drop(element)
+                                    })
+                                }
+                                if RydshiftMirror.Live.holds(live_original) {
+                                    live_original = false
+                                    try RydshiftMirror.Panics.dropAll(original.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.clone_drops.Noisy._drop(element)
+                                    })
+                                }
+                                return
+                            } catch let panic_1 {
+                                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_sliced) {
+                                        try RydshiftMirror.Panics.dropAll(sliced.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.clone_drops.Noisy._drop(element)
+                                        })
+                                    }
+                                })
+                                throw panic_1
+                            }
+                        } catch let panic_2 {
+                            RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_none) {
+                                    try RydshiftMirror.Panics.dropAll(none.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.clone_drops.Noisy._drop(element)
+                                    })
+                                }
+                            })
+                            throw panic_2
+                        }
+                    } catch let panic_3 {
+                        RydshiftMirror.Panics.unwinding(panic_3, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_repeated) {
+                                try RydshiftMirror.Panics.dropAll(repeated.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.clone_drops.Noisy._drop(element)
+                                })
+                            }
+                        })
+                        throw panic_3
+                    }
+                } catch let panic_4 {
+                    RydshiftMirror.Panics.unwinding(panic_4, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_copied) {
+                            try RydshiftMirror.Panics.dropAll(copied.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                try crate.clone_drops.Noisy._drop(element)
+                            })
+                        }
+                    })
+                    throw panic_4
+                }
+            } catch let panic_5 {
+                RydshiftMirror.Panics.unwinding(panic_5, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_original) {
+                        try RydshiftMirror.Panics.dropAll(original.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                            try crate.clone_drops.Noisy._drop(element)
+                        })
+                    }
+                })
+                throw panic_5
+            }
+        }
+
+        public static func panic_case_vec_clone() throws(RydshiftMirror.Panic) -> () {
+            let original: RydshiftMirror.Vec<crate.clone_drops.Noisy> = RydshiftMirror.Vec<crate.clone_drops.Noisy>(elements: [crate.clone_drops.Noisy((1 as Swift.UInt32)), crate.clone_drops.Noisy((0 as Swift.UInt32)), crate.clone_drops.Noisy((2 as Swift.UInt32))])
+            var live_original: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let copied: RydshiftMirror.Vec<crate.clone_drops.Noisy> = try RydshiftMirror.Vec<crate.clone_drops.Noisy>.cloned(original.elements, crate.clone_drops.impl1.self, { (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    try crate.clone_drops.Noisy._drop(dropped)
+                })
+                var live_copied: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(copied.len)
+                        let value_1: Swift.UInt = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                        })]
+                        value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("cloned "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value)
+                    }
+                    if RydshiftMirror.Live.holds(live_copied) {
+                        live_copied = false
+                        try RydshiftMirror.Panics.dropAll(copied.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                            try crate.clone_drops.Noisy._drop(element)
+                        })
+                    }
+                    if RydshiftMirror.Live.holds(live_original) {
+                        live_original = false
+                        try RydshiftMirror.Panics.dropAll(original.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                            try crate.clone_drops.Noisy._drop(element)
+                        })
+                    }
+                    return
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_copied) {
+                            try RydshiftMirror.Panics.dropAll(copied.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                try crate.clone_drops.Noisy._drop(element)
+                            })
+                        }
+                    })
+                    throw panic
+                }
+            } catch let panic_1 {
+                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_original) {
+                        try RydshiftMirror.Panics.dropAll(original.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                            try crate.clone_drops.Noisy._drop(element)
+                        })
+                    }
+                })
+                throw panic_1
+            }
+        }
+
+        public static func panic_case_repeat() throws(RydshiftMirror.Panic) -> () {
+            let repeated: RydshiftMirror.Vec<crate.clone_drops.Noisy> = try RydshiftMirror.Vec<crate.clone_drops.Noisy>.fromElem(crate.clone_drops.Noisy((0 as Swift.UInt32)), (2 as Swift.UInt), crate.clone_drops.impl1.self, { (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                try crate.clone_drops.Noisy._drop(dropped)
+            })
+            var live_repeated: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(repeated.len)
+                    let value_1: Swift.UInt = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("repeated "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                if RydshiftMirror.Live.holds(live_repeated) {
+                    live_repeated = false
+                    try RydshiftMirror.Panics.dropAll(repeated.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                        try crate.clone_drops.Noisy._drop(element)
+                    })
+                }
+                return
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_repeated) {
+                        try RydshiftMirror.Panics.dropAll(repeated.elements, { (element: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                            try crate.clone_drops.Noisy._drop(element)
+                        })
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func panic_case_step_by_zero() throws(RydshiftMirror.Panic) -> () {
+            let step: Swift.UInt = (0 as Swift.UInt)
+            let stepped: RydshiftMirror.Iter<crate.clone_drops.Noisy> = (try RydshiftMirror.Elements(RydshiftMirror.Vec<crate.clone_drops.Noisy>(elements: [crate.clone_drops.Noisy((1 as Swift.UInt32))]).elements, .sequential).dropping({ (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                try crate.clone_drops.Noisy._drop(dropped)
+            }).stepBy(step)).dropping({ (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                try crate.clone_drops.Noisy._drop(dropped)
+            })
+            var live_stepped: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    live_stepped = false
+                    let value_1 = stepped
+                    let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
+                        return try value_1.count()
+                    }, { () throws(RydshiftMirror.Panic) -> () in
+                        try value_1.drop()
+                    }))
+                    let value_2: Swift.UInt = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_2, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("stepped "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                if RydshiftMirror.Live.holds(live_stepped) {
+                    live_stepped = false
+                    try stepped.drop()
+                }
+                return
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_stepped) {
+                        try stepped.drop()
+                    }
+                })
+                throw panic
+            }
+        }
+    }
+}

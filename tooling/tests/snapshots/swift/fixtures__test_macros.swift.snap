@@ -1,0 +1,168 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum test_macros {
+        public static func panic_case_panic_macro() throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("This is a panic message")), at: RydshiftMirror.Location(file: "fixtures/src/test_macros.rs", line: (2 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func test_assert_macros(_ x: Swift.Int32, _ y: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
+            if !(x > (0 as Swift.Int32)) {
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Str("assertion failed: x > 0"), at: RydshiftMirror.Location(file: "fixtures/src/test_macros.rs", line: (6 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+            if !(x < y) {
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("x should be less than y")), at: RydshiftMirror.Location(file: "fixtures/src/test_macros.rs", line: (7 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+            return
+        }
+
+        public static func test_dbg_macros(_ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            var value_1: Swift.Int32
+            let value_2: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.mul(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/test_macros.rs", line: (11 as Swift.UInt32), column: (23 as Swift.UInt32)))
+            block: do {
+                block_1: do {
+                    let tmp: Swift.Int32 = value_2
+                    do {
+                        var value_3: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(tmp)
+                        let value_4: Swift.Int32 = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_4, formatter)
+                        })]
+                        value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("[fixtures/src/test_macros.rs:11:18] value * 2 = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.eprint(value_3)
+                    }
+                    value_1 = tmp
+                    break block
+                }
+            }
+            let result: Swift.Int32 = value_1
+            do {
+                let value_5: Swift.Int32 = result
+                block_2: do {
+                    block_3: do {
+                        let tmp_1: Swift.Int32 = value_5
+                        do {
+                            var value_6: RydshiftMirror.Arguments
+                            let args_2: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(tmp_1)
+                            let value_7: Swift.Int32 = args_2._0
+                            let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_7, formatter_1)
+                            })]
+                            value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("[fixtures/src/test_macros.rs:12:5] result = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                            try RydshiftMirror.Io.eprint(value_6)
+                        }
+                        _ = tmp_1
+                        break block_2
+                    }
+                }
+                let value_8: Swift.Int32 = value
+                block_4: do {
+                    block_5: do {
+                        let tmp_2: Swift.Int32 = value_8
+                        do {
+                            var value_9: RydshiftMirror.Arguments
+                            let args_4: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(tmp_2)
+                            let value_10: Swift.Int32 = args_4._0
+                            let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_10, formatter_2)
+                            })]
+                            value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("[fixtures/src/test_macros.rs:12:5] value = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                            try RydshiftMirror.Io.eprint(value_9)
+                        }
+                        _ = tmp_2
+                        break block_4
+                    }
+                }
+            }
+            return result
+        }
+
+        public static func test_unreachable_macros() throws(RydshiftMirror.Panic) -> () {
+            if false {
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Str("internal error: entered unreachable code"), at: RydshiftMirror.Location(file: "fixtures/src/test_macros.rs", line: (18 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            }
+            if true {
+                return
+            }
+            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("internal error: entered unreachable code: This should never be reached")), at: RydshiftMirror.Location(file: "fixtures/src/test_macros.rs", line: (23 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func panic_case_assert_failure() throws(RydshiftMirror.Panic) -> () {
+            try crate.test_macros.test_assert_macros((10 as Swift.Int32), (5 as Swift.Int32))
+            return
+        }
+
+        public static func panic_case_unreachable_macro() throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("internal error: entered unreachable code: This should never be reached")), at: RydshiftMirror.Location(file: "fixtures/src/test_macros.rs", line: (31 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let x: Swift.Int32 = (5 as Swift.Int32)
+            let y: Swift.Int32 = (10 as Swift.Int32)
+            if !(x > (0 as Swift.Int32)) {
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Str("assertion failed: x > 0"), at: RydshiftMirror.Location(file: "fixtures/src/test_macros.rs", line: (39 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+            try crate.test_macros.test_assert_macros(x, y)
+            var value: Swift.Int32
+            let value_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.mul(x, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/test_macros.rs", line: (43 as Swift.UInt32), column: (24 as Swift.UInt32)))
+            block: do {
+                block_1: do {
+                    let tmp: Swift.Int32 = value_1
+                    do {
+                        var value_2: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(tmp)
+                        let value_3: Swift.Int32 = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_3, formatter)
+                        })]
+                        value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("[fixtures/src/test_macros.rs:43:19] x * 2 = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.eprint(value_2)
+                    }
+                    value = tmp
+                    break block
+                }
+            }
+            let doubled: Swift.Int32 = value
+            do {
+                var value_4: RydshiftMirror.Arguments
+                let args_2: (Swift.Int32, Swift.Int32) = (x, doubled)
+                let value_5: Swift.Int32 = args_2.0
+                let value_7 = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_5, formatter_1)
+                })
+                let value_6: Swift.Int32 = args_2.1
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_7, RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_6, formatter_2)
+                })]
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("All tests passed, x = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(", doubled = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_4)
+            }
+            do {
+                var value_8: RydshiftMirror.Arguments
+                let args_4: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.test_macros.test_dbg_macros((42 as Swift.Int32)))
+                let value_9: Swift.Int32 = args_4._0
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_9, formatter_3)
+                })]
+                value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_dbg_macros(42) = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_8)
+            }
+            try crate.test_macros.test_unreachable_macros()
+            do {
+                var value_10: RydshiftMirror.Arguments
+                let args_6: RydshiftMirror.Tuple1<()> = RydshiftMirror.Tuple1(())
+                let value_11: () = args_6._0
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Unit.Debug.fmt(value_11, formatter_4)
+                })]
+                value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("test_unreachable_macros() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_10)
+            }
+            return
+        }
+    }
+}
