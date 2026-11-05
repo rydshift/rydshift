@@ -212,6 +212,8 @@ pub(crate) struct SwiftCodegen<'ir> {
     pub(crate) imports: RefCell<BTreeSet<String>>,
     /// Async state-machine declarations made while lowering functions of this module.
     pub(crate) machines: RefCell<Vec<Declaration>>,
+    /// How many state machines the module has named, each numbered in the module's order.
+    pub(crate) machines_named: Cell<usize>,
 }
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -239,6 +241,7 @@ impl<'ir> SwiftCodegen<'ir> {
             composed_layouts: RefCell::new(Vec::new()),
             imports: RefCell::new(BTreeSet::new()),
             machines: RefCell::new(Vec::new()),
+            machines_named: Cell::new(0),
         }
     }
 

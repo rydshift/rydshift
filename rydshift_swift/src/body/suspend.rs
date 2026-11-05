@@ -114,7 +114,9 @@ impl<'ir> Lowering<'ir, '_> {
             ty: ty.clone(),
             inout: false,
         }));
-        let machine_name = self.fresh(&format!("Future_{}", self.item.index));
+        let named = self.module.machines_named.get();
+        self.module.machines_named.set(named.saturating_add(1));
+        let machine_name = self.fresh(&format!("Future_{named}"));
         let initial = Function {
             name: "resume_0".to_owned(),
             is_static: false,
