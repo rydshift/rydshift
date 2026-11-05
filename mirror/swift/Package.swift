@@ -25,6 +25,9 @@ let package = Package(
         // Replays Rust's sorts, selection and binary heap, which `sort_oracle` writes.
         .executableTarget(
             name: "Sorts", dependencies: ["RydshiftMirror", "OracleSupport"], path: "Oracles/Sorts"),
+        // Composes the layouts of the types `layout_oracle` writes, as rustc lays them out.
+        .executableTarget(
+            name: "Layouts", dependencies: ["RydshiftMirror"], path: "Oracles/Layouts"),
         // Replays Rust's `BTreeMap` and `BTreeSet`, which `btree_oracle` writes.
         .executableTarget(
             name: "BTrees", dependencies: ["RydshiftMirror", "OracleSupport"], path: "Oracles/BTrees"),

@@ -246,4 +246,10 @@ each comparison compared and which values each drop dropped; `btrees.ts` replays
 the runtime's B-tree (`collections/btree-map/tree/`). What both oracles share is in
 `src/oracle/`, and what their replays share in `comparisons.ts`. The Swift runtime's replays of
 the sort and B-tree oracles are `Sorts` and `BTrees` (`mirror/swift/Oracles/`), over what
-`Support` has of `comparisons.ts`.
+`Support` has of `comparisons.ts`. Its binary `layout_oracle` writes rustc's size and alignment
+of each type `generate-layout-cases.ts` writes (`pixi run generate:layout-cases`: tuples,
+arrays, structs and enums of every `repr`, nested over primitives with and without niches, from
+a seed `LAYOUT_SEED` can change), and the sizes of an option and of an option of an option of
+it, which follow from its niche; the Swift runtime's `Layouts` composes each case's recipe as
+generic code composes a layout it is handed parts of (`slice/sort/layout/`), and must agree with
+every case (`pixi run test:layouts-swift`).

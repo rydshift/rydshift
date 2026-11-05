@@ -49,6 +49,8 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kerne
 # Rust's sorts and binary heap, run natively: what a sort does depends on the host's layout,
 # and a panic in one must unwind to show where it leaves the elements.
 "build:sort-oracle" = "cargo build -p mirror_kernel --release --bin sort_oracle"
+"build:layout-oracle" = "cargo build -p mirror_kernel --release --bin layout_oracle"
+"generate:layout-cases" = "deno run -A mirror/kernel/generate-layout-cases.ts"
 # Rust's B-tree, run natively: which keys a search compares follows the shape of the tree.
 "build:btree-oracle" = "cargo build -p mirror_kernel --release --bin btree_oracle"
 # A hand-written crate with islands, built the way an island is: for the island target, with a
@@ -65,6 +67,7 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kerne
 "test:sorts" = { cmd = "deno run -A mirror/kernel/sorts.ts", depends-on = ["build:sort-oracle"] }
 "test:sorts-swift" = { cmd = "target/release/sort_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release Sorts", depends-on = ["build:sort-oracle"] }
 "test:btrees-swift" = { cmd = "target/release/btree_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release BTrees", depends-on = ["build:btree-oracle"] }
+"test:layouts-swift" = { cmd = "target/release/layout_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release Layouts", depends-on = ["build:layout-oracle"] }
 "test:btrees" = { cmd = "deno run -A mirror/kernel/btrees.ts", depends-on = ["build:btree-oracle"] }
 "generate:unicode" = { cmd = "deno run -A mirror/kernel/generate-unicode.ts", depends-on = ["build:kernel"] }
 "generate:locations" = { cmd = "deno run -A mirror/kernel/generate-locations.ts", depends-on = ["build:location-oracle"] }
