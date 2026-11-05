@@ -143,9 +143,6 @@ pub(super) fn build_runtime(root: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// `swiftc`, optimizing a whole module at once, against the runtime built in `runtime`, for this
-/// Mac at the oldest version of macOS `deployment` the build runs on. Each diagnostic is named,
-/// which the check tells the warnings it allows from the rest by.
 /// How many threads the machine runs, as swiftc's options take it; none where it cannot say, and
 /// swiftc then runs on one.
 pub(super) fn threads() -> Option<String> {
@@ -160,15 +157,37 @@ pub(super) fn threads() -> Option<String> {
     }
 }
 
-pub(super) fn swiftc(runtime: &Path, deployment: &str) -> Command {
+/// How `swiftc` spreads an optimized build across the machine.
+#[derive(Clone, Copy)]
+pub(super) enum Compilation {
+    /// A program of a few files, optimized as one module, LLVM on every core.
+    WholeModule,
+    /// A module of many files, optimized file by file in batches on every core. A whole-module
+    /// build runs the SIL optimizer on one thread, which a suite's library outgrows the build's
+    /// time on; the code behaves the same and draws the same diagnostics.
+    Batched,
+}
+
+/// `swiftc`, optimizing as `compilation` says, against the runtime built in `runtime`, for this
+/// Mac at the oldest version of macOS `deployment` the build runs on. Each diagnostic is named,
+/// which the check tells the warnings it allows from the rest by.
+pub(super) fn swiftc(runtime: &Path, deployment: &str, compilation: Compilation) -> Command {
     let mut command = Command::new("swiftc");
-    // A whole-module build runs LLVM on one thread unless told how many: the same code, split
-    // across the machine's cores.
-    if let Some(threads) = threads() {
-        command.args(["-num-threads", &threads]);
+    command.arg("-O");
+    match (compilation, threads()) {
+        (Compilation::WholeModule, Some(threads)) => {
+            command.args(["-wmo", "-num-threads", &threads]);
+        }
+        (Compilation::WholeModule, None) => {
+            command.arg("-wmo");
+        }
+        (Compilation::Batched, Some(threads)) => {
+            command.args(["-j", &threads]);
+        }
+        (Compilation::Batched, None) => {}
     }
     command
-        .args(["-O", "-wmo", "-swift-version", "6"])
+        .args(["-swift-version", "6"])
         .args([
             "-target",
             &format!(

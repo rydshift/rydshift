@@ -11,7 +11,7 @@ use rydshift_ir::plugin::conformance::{Arguments, CheckReport, required};
 use super::dependencies::dependencies;
 use super::islands::{Islands, binary_archive, library_archive, link};
 use super::platform::Checked;
-use super::toolchain::{RuntimePackage, runtime, swiftc};
+use super::toolchain::{Compilation, RuntimePackage, runtime, swiftc};
 use super::{build_directory, description};
 use crate::entry::STD_LOCATIONS;
 use crate::paths::{EXTENSION, ROOT};
@@ -211,7 +211,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
     // Each dependency is a module of its own, which the library imports and its programs link.
     let mut linked = Vec::new();
     for dependency in dependencies(out, &arguments.packages)? {
-        let mut command = swiftc(&runtime, deployment);
+        let mut command = swiftc(&runtime, deployment, Compilation::Batched);
         islands.include(&mut command);
         command
             .args([
@@ -249,7 +249,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
     // A module whose Swift does not compile is left out and the rest compiled again, so its
     // errors are its own and the others still run.
     while !library.is_empty() {
-        let mut command = swiftc(&runtime, deployment);
+        let mut command = swiftc(&runtime, deployment, Compilation::Batched);
         islands.include(&mut command);
         command
             .args([
@@ -302,7 +302,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
             entries_source(krate, &cases, RuntimePackage::of(out)?),
         )
         .map_err(|error| format!("cannot write {}: {error}", source.display()))?;
-        let mut command = swiftc(&runtime, deployment);
+        let mut command = swiftc(&runtime, deployment, Compilation::WholeModule);
         islands.include(&mut command);
         link(&mut command, None, &library_archive(out, krate));
         command
@@ -328,7 +328,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
             std::fs::create_dir_all(parent)
                 .map_err(|error| format!("cannot make {}: {error}", parent.display()))?;
         }
-        let mut command = swiftc(&runtime, deployment);
+        let mut command = swiftc(&runtime, deployment, Compilation::WholeModule);
         islands.include(&mut command);
         link(
             &mut command,

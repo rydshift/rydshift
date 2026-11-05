@@ -383,8 +383,10 @@ platform never has is an error where it is called. How it reaches Apple's framew
 how an app is tested on each platform, is `docs/apple.md`.
 `conformance/` answers the conformance runner: it refuses a Swift older than 6.4, which
 `.swift-version` pins for swiftly, builds the runtime with SwiftPM and finds it where SwiftPM
-says, compiles a build's library as a Swift module with `swiftc -O -wmo`, its entries into one
-program that runs each by name, and each binary into its own, and fails on any warning but
+says, compiles a build's library and each dependency as a Swift module with `swiftc -O`, file by
+file in batches on every core (a whole-module build runs the SIL optimizer on one thread, and
+the suite's library outgrows the build's time that way), its entries into one program that
+runs each by name and each binary into its own with `swiftc -O -wmo`, and fails on any warning but
 `unreachable_code`, Swift's report of a branch of the Rust program that its constants make
 dead. A build for iOS or Mac Catalyst is only checked (`conformance/platform.rs`): the
 runtime's modules are built for the platform's target and the library type-checked against
