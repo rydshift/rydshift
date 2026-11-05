@@ -47,6 +47,8 @@ pub(crate) fn sourceless(ty: &Type) -> bool {
                 | StdType::Utf8Error
                 | StdType::FromUtf8Error
                 | StdType::ParseIntError
+                | StdType::BorrowError
+                | StdType::BorrowMutError
                 | StdType::ParseFloatError
                 | StdType::ParseBoolError
                 | StdType::ParseCharError

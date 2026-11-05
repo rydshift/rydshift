@@ -37,6 +37,11 @@ sites! {
         PanicSetHook,
         PanicTakeHook,
         RefCellTake,
+        /// `RefCell::swap`'s mutable borrow of the cell it is called on, then of the other.
+        RefCellSwapSelf,
+        RefCellSwapOther,
+        /// `<[T]>::rotate_right`'s assertion that it rotates no more than the length.
+        SliceRotateRight,
         RefCellThreadLocal,
         OrdClampDefault,
         FuturePollAfterEnd,

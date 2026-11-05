@@ -169,11 +169,7 @@ parsed_items! {
         BoundCloned = "core::ops::range::Bound::cloned",
         // Vectors, slices and arrays
         SliceCopyFromSlice = "core::slice::slice::copy_from_slice",
-        VecFrom = "alloc::vec::Vec::from",
-        ArrayLen = "core::array::array::len",
         VecAppend = "alloc::vec::Vec::append",
-        VecFirst = "alloc::vec::Vec::first",
-        VecLast = "alloc::vec::Vec::last",
         SliceFillWith = "core::slice::slice::fill_with",
         SliceRotateRight = "core::slice::slice::rotate_right",
         SliceChunksExact = "core::slice::slice::chunks_exact",
@@ -190,7 +186,8 @@ parsed_items! {
 impl LibraryFunction {
     /// Whether the function never drops a value it is given or holds.
     pub(super) fn keeps_values(self) -> bool {
-        // Each of these drops the value it does not return or keep.
+        // Each of these drops a value it does not return or keep: what it discards, or the
+        // elements it writes over.
         !matches!(
             self,
             Self::OptionAnd
@@ -203,6 +200,7 @@ impl LibraryFunction {
                 | Self::CmpMinBy
                 | Self::CmpMaxByKey
                 | Self::CmpMinByKey
+                | Self::SliceFillWith
         )
     }
 

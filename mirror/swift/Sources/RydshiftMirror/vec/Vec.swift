@@ -107,6 +107,12 @@ public final class Vec<T> {
         elements.indices.map { (index: Swift.Int) in place(index) }
     }
 
+    /// `Vec::append`: every element of `other` moved to the end, in order, `other` left empty.
+    public func append(_ other: Vec<T>) {
+        elements.append(contentsOf: other.elements)
+        other.elements.removeAll()
+    }
+
     public func push(_ value: T) {
         elements.append(value)
     }

@@ -8,7 +8,7 @@ use rydshift_ir::std_item::sync::SyncFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::library::{Called, Panics};
+use super::library::called::{Called, Panics};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};

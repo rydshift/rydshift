@@ -241,6 +241,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::SendError
                 | StdType::TrySendError
                 | StdType::RecvError
+                | StdType::BorrowError
+                | StdType::BorrowMutError
                 | StdType::TryRecvError
                 | StdType::RecvTimeoutError
                 | StdType::Atomic

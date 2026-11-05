@@ -133,6 +133,14 @@ public final class Rc<T> {
         }
     }
 
+    /// `Rc::try_unwrap`: the value, where this is its one strong reference, which is then none,
+    /// and this reference otherwise.
+    public static func tryUnwrap(_ rc: Rc<T>) -> RustResult<T, Rc<T>> {
+        let (exchanged, _) = rc.allocation.counts.strong.compareExchange(
+            expected: 1, desired: 0, ordering: .acquiring)
+        return exchanged ? .ok(rc.allocation.value) : .err(rc)
+    }
+
     /// `Rc::into_inner`: the value, where this was its last strong reference, and otherwise none,
     /// the reference dropped.
     public static func intoInner(_ rc: Rc<T>) -> T? {
@@ -266,6 +274,18 @@ public struct Weak<T> {
     public static func upgrade(_ weak: Weak<T>) -> Rc<T>? {
         guard let allocation = weak.allocation, allocation.upgraded() else { return nil }
         return Rc(allocation: allocation)
+    }
+
+    /// `Weak::strong_count`: how many strong references hold the value, none of no allocation.
+    public static func strongCount(_ weak: Weak<T>) -> Swift.UInt {
+        weak.allocation?.strong ?? 0
+    }
+
+    /// `Weak::weak_count`: how many weak references there are while a strong one holds the
+    /// value, and none once none does.
+    public static func weakCount(_ weak: Weak<T>) -> Swift.UInt {
+        guard let allocation = weak.allocation, allocation.strong > 0 else { return 0 }
+        return allocation.weak
     }
 
     /// The drop: one weak reference fewer.

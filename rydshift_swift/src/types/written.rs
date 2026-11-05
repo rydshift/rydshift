@@ -137,6 +137,8 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::FmtError, _) => Runtime::FmtError.ty(Vec::new()),
             Type::Std(StdType::TryFromIntError, _) => Runtime::TryFromIntError.ty(Vec::new()),
             Type::Std(StdType::ParseIntError, _) => Runtime::ParseIntError.ty(Vec::new()),
+            Type::Std(StdType::BorrowError, _) => Runtime::BorrowError.ty(Vec::new()),
+            Type::Std(StdType::BorrowMutError, _) => Runtime::BorrowMutError.ty(Vec::new()),
             Type::Std(StdType::ParseFloatError, _) => Runtime::ParseFloatError.ty(Vec::new()),
             Type::Std(StdType::ParseBoolError, _) => Runtime::ParseBoolError.ty(Vec::new()),
             Type::Std(StdType::ParseCharError, _) => Runtime::ParseCharError.ty(Vec::new()),

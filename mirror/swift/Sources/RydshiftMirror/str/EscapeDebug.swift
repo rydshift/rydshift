@@ -16,3 +16,10 @@ extension Str {
         return Swift.Array(Swift.String(decoding: bytes, as: UTF8.self).unicodeScalars)
     }
 }
+
+extension Char {
+    /// `char::escape_debug`: the characters it writes, both quotes escaped.
+    public static func escapeDebug(_ character: Unicode.Scalar) -> Iter<Unicode.Scalar> {
+        Elements(Str.escapedDebug(character), .sequential)
+    }
+}

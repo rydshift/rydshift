@@ -1,5 +1,6 @@
 //! What of the standard library TypeScript does not translate: threads, waits, unwinding,
-//! `NonZero::from_str_radix`, a heap's `PeekMut`, and `Wrapping` and `Saturating`.
+//! `NonZero::from_str_radix`, a heap's `PeekMut`, `Wrapping` and `Saturating`, and the errors of a
+//! `RefCell`'s fallible borrows.
 //! The runtime has one thread, so some of it would be exact there, but only a thread's own
 //! statics are generated: each other call is rejected where it is, and each type where an item
 //! declares it.
@@ -39,6 +40,8 @@ pub(crate) enum Untranslated {
     /// A trait's method that sorts what its own type parameters build, which each call through
     /// the trait hands the impl that meets it.
     RequiredLayouts,
+    /// What `RefCell::try_borrow` and `try_borrow_mut` give while the cell is borrowed.
+    BorrowErrors,
 }
 
 impl Untranslated {
@@ -61,6 +64,7 @@ impl Untranslated {
             Self::RequiredLayouts => {
                 "a trait's method that sorts what its own type parameters build"
             }
+            Self::BorrowErrors => "the errors of `RefCell::try_borrow` and `try_borrow_mut`",
         }
     }
 
@@ -213,6 +217,7 @@ impl Untranslated {
             | StdType::RecvError
             | StdType::TryRecvError
             | StdType::RecvTimeoutError => Self::Channels,
+            StdType::BorrowError | StdType::BorrowMutError => Self::BorrowErrors,
             StdType::Atomic | StdType::AtomicOrdering => Self::Atomics,
             StdType::PanicHookInfo | StdType::PanicLocation => Self::PanicHooks,
             StdType::IoError => Self::IoErrors,

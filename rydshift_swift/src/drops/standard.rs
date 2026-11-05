@@ -146,6 +146,8 @@ impl Held {
             | StdType::FmtArguments
             | StdType::FmtArgument
             | StdType::ParseIntError
+            | StdType::BorrowError
+            | StdType::BorrowMutError
             | StdType::Utf8Error
             | StdType::FromUtf8Error
             | StdType::TryFromIntError

@@ -38,6 +38,9 @@ public struct LibraryLocations: Sendable {
     public let panicSetHook: Location
     public let panicTakeHook: Location
     public let refCellTake: Location
+    public let refCellSwapSelf: Location
+    public let refCellSwapOther: Location
+    public let sliceRotateRight: Location
     public let refCellThreadLocal: Location
     public let ordClampDefault: Location
     public let futurePollAfterEnd: Location
@@ -222,6 +225,9 @@ public struct LibraryLocations: Sendable {
         panicSetHook: Location,
         panicTakeHook: Location,
         refCellTake: Location,
+        refCellSwapSelf: Location,
+        refCellSwapOther: Location,
+        sliceRotateRight: Location,
         refCellThreadLocal: Location,
         ordClampDefault: Location,
         futurePollAfterEnd: Location,
@@ -405,6 +411,9 @@ public struct LibraryLocations: Sendable {
         self.panicSetHook = panicSetHook
         self.panicTakeHook = panicTakeHook
         self.refCellTake = refCellTake
+        self.refCellSwapSelf = refCellSwapSelf
+        self.refCellSwapOther = refCellSwapOther
+        self.sliceRotateRight = sliceRotateRight
         self.refCellThreadLocal = refCellThreadLocal
         self.ordClampDefault = ordClampDefault
         self.futurePollAfterEnd = futurePollAfterEnd

@@ -221,12 +221,24 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let pattern = match argument.ty.peel_references() {
+        self.patterned_by(text, name, &argument.ty, pattern, span)
+    }
+
+    /// The same, of `pattern`, the value of a pattern of type `ty`.
+    pub(in crate::calls) fn patterned_by(
+        &self,
+        text: SwiftExpression,
+        name: &str,
+        ty: &Type,
+        pattern: SwiftExpression,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let pattern = match ty.peel_references() {
             Type::Char | Type::Str => pattern,
             Type::Std(StdType::String, _) => pattern.member("str"),
             // A closure is handed each `char` the search reaches, and may panic. A `&mut` of one
             // is the runtime's `MutRef`, which the runtime's searches do not take.
-            Type::Function { .. } if matches!(argument.ty, Type::Function { .. }) => {
+            Type::Function { .. } if matches!(ty, Type::Function { .. }) => {
                 return Some(text.member(name).call(vec![pattern]).tried());
             }
             Type::Unit

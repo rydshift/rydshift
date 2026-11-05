@@ -313,6 +313,22 @@ fn main() -> io::Result<()> {
             let _borrow = cell.take();
         });
     })?;
+    record_caught("refCellSwapSelf", || {
+        let held = RefCell::new(1u8);
+        let other = RefCell::new(2u8);
+        let _borrow = held.borrow();
+        held.swap(&other);
+    })?;
+    record_caught("refCellSwapOther", || {
+        let held = RefCell::new(1u8);
+        let other = RefCell::new(2u8);
+        let _borrow = other.borrow();
+        held.swap(&other);
+    })?;
+    record_caught("sliceRotateRight", || {
+        let mut values = [1u8, 2, 3];
+        values.rotate_right(4);
+    })?;
     record_caught("refCellThreadLocal", || {
         BORROW_CELL.with_borrow(|_| BORROW_CELL.with_borrow_mut(|_| {}));
     })?;

@@ -159,6 +159,14 @@ impl Plain {
             ),
             (StdType::RecvError, library(Runtime::RecvError, failure)),
             (
+                StdType::BorrowError,
+                library(Runtime::BorrowError, &[DEBUG, DISPLAY]),
+            ),
+            (
+                StdType::BorrowMutError,
+                library(Runtime::BorrowMutError, &[DEBUG, DISPLAY]),
+            ),
+            (
                 StdType::TryRecvError,
                 library(Runtime::TryRecvError, failure),
             ),

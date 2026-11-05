@@ -113,6 +113,8 @@ pub(crate) enum Runtime {
     ParseCharError,
     ParseFloatError,
     ParseIntError,
+    BorrowError,
+    BorrowMutError,
     PartialEqWitness,
     PartialOrdWitness,
     Peekable,

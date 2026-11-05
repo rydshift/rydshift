@@ -187,6 +187,8 @@ impl Runtime {
             Runtime::ParseCharError => "ParseCharError",
             Runtime::ParseFloatError => "ParseFloatError",
             Runtime::ParseIntError => "ParseIntError",
+            Runtime::BorrowError => "BorrowError",
+            Runtime::BorrowMutError => "BorrowMutError",
             Runtime::PartialEqWitness => "PartialEqWitness",
             Runtime::PartialOrdWitness => "PartialOrdWitness",
             Runtime::Peekable => "Peekable",

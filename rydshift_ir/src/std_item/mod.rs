@@ -159,6 +159,10 @@ pub enum StdType {
     Ref,
     /// `core::cell::RefMut`, the guard of a mutable borrow of a `RefCell`.
     RefMut,
+    /// What `RefCell::try_borrow` gives while the cell is borrowed mutably.
+    BorrowError,
+    /// What `RefCell::try_borrow_mut` gives while the cell is borrowed.
+    BorrowMutError,
     MaybeUninit,
     /// `mem::ManuallyDrop`: the value it holds, whose drop glue never runs.
     ManuallyDrop,

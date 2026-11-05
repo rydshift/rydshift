@@ -224,6 +224,8 @@ impl Type {
             | StdType::RecvError
             | StdType::TryRecvError
             | StdType::RecvTimeoutError
+            | StdType::BorrowError
+            | StdType::BorrowMutError
             | StdType::Atomic
             | StdType::AtomicOrdering
             | StdType::IoError

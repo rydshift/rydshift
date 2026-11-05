@@ -5,7 +5,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::duration::DurationFunction;
 use rydshift_ir::symbol::SpanId;
 
-use super::library::{Called, Panics};
+use super::library::called::{Called, Panics};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};

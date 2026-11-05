@@ -1,0 +1,116 @@
+import Testing
+
+@testable import RydshiftMirror
+
+@Test func anRcUnwrapsWhereItIsTheOneStrongReference() {
+    let first = Rc(Int32(5))
+    let second = try! Rc<Int32>.Clone.clone(first, at: testPanicLocation)
+    guard case .err(let kept) = Rc.tryUnwrap(first) else {
+        Issue.record("a shared value was unwrapped")
+        return
+    }
+    #expect(Rc.strongCount(kept) == 2)
+    try! kept.release()
+    guard case .ok(let value) = Rc.tryUnwrap(second) else {
+        Issue.record("the last reference did not unwrap")
+        return
+    }
+    #expect(value == 5)
+}
+
+@Test func aWeakCountsWhileAStrongReferenceHoldsTheValue() throws {
+    let held = Rc(Int32(1))
+    let weak = Rc.downgrade(held)
+    let again = Rc.downgrade(held)
+    #expect(Weak.strongCount(weak) == 1 && Weak.weakCount(weak) == 2)
+    try held.release()
+    #expect(Weak.strongCount(again) == 0 && Weak.weakCount(again) == 0)
+    #expect(Weak<Int32>.strongCount(Weak()) == 0 && Weak<Int32>.weakCount(Weak()) == 0)
+}
+
+@Test func aResultTestsInspectsAndCombinesWhatItHolds() throws {
+    let ok: RustResult<Int32, Str> = .ok(3)
+    let err: RustResult<Int32, Str> = .err(Str("no"))
+    #expect(try ok.isOkAnd { (value: Int32) in value > 2 })
+    #expect(try !err.isOkAnd { (value: Int32) in value > 2 })
+    #expect(try err.isErrAnd { (error: Str) in error == Str("no") })
+    #expect(try ok.mapOr(0) { (value: Int32) in value * 2 } == 6)
+    #expect(try err.mapOr(0) { (value: Int32) in value * 2 } == 0)
+    #expect(try err.mapOrElse({ (_: Str) in Int32(-1) }, { (value: Int32) in value }) == -1)
+    var seen: [Int32] = []
+    _ = try ok.inspect { (value: Int32) in seen.append(value) }.inspectErr { (_: Str) in seen.append(0) }
+    #expect(seen == [3])
+    guard case .ok(let other) = ok.and(RustResult<Str, Str>.ok(Str("x"))), other == Str("x") else {
+        Issue.record("`and` of a value did not give the other result")
+        return
+    }
+    guard case .ok(1) = err.or(RustResult<Int32, Int32>.ok(1)) else {
+        Issue.record("`or` of an error did not give the other result")
+        return
+    }
+    #expect(
+        ok.unwrapUnchecked(at: testPanicLocation) == 3
+            && err.unwrapErrUnchecked(at: testPanicLocation) == Str("no"))
+    let nested: RustResult<RustResult<Int32, Str>, Str> = .ok(.ok(2))
+    guard case .ok(2) = nested.flatten() else {
+        Issue.record("a nested result did not flatten")
+        return
+    }
+}
+
+@Test func anOptionInspectsAndCombinesWhatItHolds() throws {
+    var seen: [Int32] = []
+    _ = try Int32?(4).inspect { (value: Int32) in seen.append(value) }
+    _ = try Int32?.none.inspect { (value: Int32) in seen.append(value) }
+    #expect(seen == [4])
+    #expect(Int32?(4).and(Str("b")) == Str("b") && Int32?.none.and(Str("b")) == nil)
+    #expect(Int32?(4).unwrapUnchecked(at: testPanicLocation) == 4)
+}
+
+@Test func textTrimsAndSplitsByAsciiWhitespaceAndFindsBoundaries() throws {
+    #expect(try taken(Str(" a  b\tc ").splitAsciiWhitespace()) == [Str("a"), Str("b"), Str("c")])
+    #expect(Str("  x  ").trimAscii() == Str("x"))
+    #expect(Str("  x  ").trimAsciiStart() == Str("x  "))
+    #expect(Str("  x  ").trimAsciiEnd() == Str("  x"))
+    let word = Str("héllo")
+    #expect(word.floorCharBoundary(2) == 1 && word.ceilCharBoundary(2) == 3)
+    #expect(word.floorCharBoundary(10) == 6 && word.ceilCharBoundary(10) == 6)
+    #expect(try taken(Char.escapeDebug("\n")) == ["\\", "n"])
+}
+
+@Test(.stdLocations) func aSliceCopiesFillsRotatesAndSplits() throws {
+    let vector = Vec(elements: [Int32(0), 0, 0])
+    let slice = MutSlice(vector: vector)
+    try slice.copyFromSlice([1, 2, 3], at: testPanicLocation)
+    #expect(vector.elements == [1, 2, 3])
+    #expect(throws: Panic.self) { try slice.copyFromSlice([1], at: testPanicLocation) }
+    var made: Int32 = 0
+    var dropped: [Int32] = []
+    try slice.fillWith({ () throws(Panic) -> Int32 in
+        made += 1
+        return made * 10
+    }, { (old: Int32) throws(Panic) in dropped.append(old) })
+    #expect(vector.elements == [10, 20, 30] && dropped == [1, 2, 3])
+    try slice.rotateRight(1)
+    #expect(vector.elements == [30, 10, 20])
+    #expect(throws: Panic.self) { try slice.rotateRight(4) }
+    let split = Slices<Int32>.splitFirst([1, 2, 3])
+    #expect(split?.0 == 1 && split.map { Swift.Array($0.1) } == [2, 3])
+    #expect(Slices<Int32>.splitLast([])  == nil)
+}
+
+@Test(.stdLocations) func aCellSwapsWithAnotherAndPanicsSwappedWithItself() throws {
+    let first = RefCell(Int32(1))
+    let second = RefCell(Int32(2))
+    try first.swap(second)
+    #expect(first.value == 2 && second.value == 1)
+    #expect(throws: Panic.self) { try first.swap(first) }
+    #expect(first.borrows == 0)
+}
+
+@Test func aVectorAppendsAnotherLeavingItEmpty() {
+    let left = Vec(elements: [Int32(1)])
+    let right = Vec(elements: [Int32(2), 3])
+    left.append(right)
+    #expect(left.elements == [1, 2, 3] && right.elements.isEmpty)
+}

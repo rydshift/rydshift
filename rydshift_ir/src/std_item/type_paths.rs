@@ -63,6 +63,8 @@ impl StdType {
             "core::cell::RefCell" => Self::RefCell,
             "core::cell::Ref" => Self::Ref,
             "core::cell::RefMut" => Self::RefMut,
+            "core::cell::BorrowError" => Self::BorrowError,
+            "core::cell::BorrowMutError" => Self::BorrowMutError,
             "core::mem::maybe_uninit::MaybeUninit" => Self::MaybeUninit,
             "core::mem::manually_drop::ManuallyDrop" => Self::ManuallyDrop,
             "std::process::ExitCode" => Self::ExitCode,

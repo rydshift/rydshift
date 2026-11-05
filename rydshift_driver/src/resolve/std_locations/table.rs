@@ -380,6 +380,15 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Library(LibrarySite::RefCellTake) => {
             (File::Library("library/core/src/cell.rs"), 1434, 14)
         }
+        StdPanicSite::Library(LibrarySite::RefCellSwapSelf) => {
+            (File::Library("library/core/src/cell.rs"), 1083, 30)
+        }
+        StdPanicSite::Library(LibrarySite::RefCellSwapOther) => {
+            (File::Library("library/core/src/cell.rs"), 1083, 56)
+        }
+        StdPanicSite::Library(LibrarySite::SliceRotateRight) => {
+            (File::Library("library/core/src/slice/mod.rs"), 3946, 9)
+        }
         StdPanicSite::Library(LibrarySite::RefCellThreadLocal) => {
             (File::Library("library/std/src/thread/local.rs"), 721, 38)
         }

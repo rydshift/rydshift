@@ -345,6 +345,8 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::SendError
         | StdType::TrySendError
         | StdType::RecvError
+        | StdType::BorrowError
+        | StdType::BorrowMutError
         | StdType::TryRecvError
         | StdType::RecvTimeoutError
         | StdType::Atomic

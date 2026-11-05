@@ -140,7 +140,31 @@ public final class RefCell<T> {
         return RefMut(place: MutRef(get: { self.value }, set: { self.value = $0 }), release: { self.borrows = 0 })
     }
 
+    /// `RefCell::try_borrow`: a shared borrow, or the error while a mutable one exists.
+    public func tryBorrow() -> RustResult<Ref<T>, BorrowError> {
+        borrows < 0 ? .err(BorrowError()) : .ok(borrowAssumingAvailable())
+    }
+
+    /// `RefCell::try_borrow_mut`: a mutable borrow, or the error while any borrow exists.
+    public func tryBorrowMut() -> RustResult<RefMut<T>, BorrowMutError> {
+        if borrows != 0 { return .err(BorrowMutError()) }
+        borrows = -1
+        return .ok(RefMut(place: MutRef(get: { self.value }, set: { self.value = $0 }), release: { self.borrows = 0 }))
+    }
+
     public func intoInner() -> T { value }
+
+    /// `RefCell::swap`: the values swapped, this cell borrowed mutably, then `other`, so a cell
+    /// swapped with itself panics at the second.
+    public func swap(_ other: RefCell<T>) {
+        let mine = borrowMut(at: StdLocations.current.library.refCellSwapSelf)
+        defer { mine.release() }
+        let theirs = other.borrowMut(at: StdLocations.current.library.refCellSwapOther)
+        defer { theirs.release() }
+        let held = mine.place.value
+        mine.place.value = theirs.place.value
+        theirs.place.value = held
+    }
 
     /// `RefCell::replace`: `mem::replace(&mut *self.borrow_mut(), t)`.
     public func replace(_ replacement: T, at location: Location) -> T {

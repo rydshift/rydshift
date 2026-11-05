@@ -30,6 +30,23 @@ extension Optional {
         return try operation(payload)
     }
 
+    /// `Option::unwrap_unchecked`: the value, which the caller has made sure of, so where it
+    /// is called reports nothing.
+    public func unwrapUnchecked(at location: Location) -> Wrapped {
+        self!
+    }
+
+    /// `Option::inspect`: the option, after `operation` has seen its value.
+    public func inspect(_ operation: (Wrapped) throws(Panic) -> Void) throws(Panic) -> Wrapped? {
+        if let held = self { try operation(held) }
+        return self
+    }
+
+    /// `Option::and`: `other` where this holds a value, and none otherwise.
+    public func and<Other>(_ other: Other?) -> Other? {
+        self == nil ? nil : other
+    }
+
     public func or(_ other: Wrapped?) -> Wrapped? {
         self ?? other
     }

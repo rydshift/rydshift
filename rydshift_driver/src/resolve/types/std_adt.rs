@@ -172,6 +172,8 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::Barrier
                     | StdType::BarrierWaitResult
                     | StdType::RecvError
+                    | StdType::BorrowError
+                    | StdType::BorrowMutError
                     | StdType::TryRecvError
                     | StdType::RecvTimeoutError
                     | StdType::AtomicOrdering

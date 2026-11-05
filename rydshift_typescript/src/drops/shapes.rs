@@ -150,6 +150,8 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::SendError
         | StdType::TrySendError
         | StdType::RecvError
+        | StdType::BorrowError
+        | StdType::BorrowMutError
         | StdType::TryRecvError
         | StdType::RecvTimeoutError
         | StdType::Atomic

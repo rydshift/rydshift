@@ -15,6 +15,9 @@ use crate::body::Lowering;
 use crate::drops::drop_each;
 use crate::runtime::panic_type;
 use crate::swift::{Catch, Expression as SwiftExpression, Statement};
+use library::{LibraryKept, library_kept_of};
+
+mod library;
 
 /// A function of the standard library this translates with what it drops.
 #[derive(Clone, Copy)]
@@ -46,6 +49,8 @@ pub(super) enum Kept {
     Err,
     /// `Result::unwrap_or`: the fallback where it holds a value, and the error otherwise.
     ResultUnwrapOr,
+    /// A function of the library's (`library.rs`).
+    Library(LibraryKept),
 }
 
 impl Discarding {
@@ -54,6 +59,7 @@ impl Discarding {
         match item {
             StdItem::Cmp(function) => choice_of(function).map(Discarding::Chosen),
             StdItem::OptionResult(function) => kept_of(function).map(Discarding::Kept),
+            StdItem::Library(function) => library_kept_of(function).map(Discarding::Kept),
             StdItem::Any(_)
             | StdItem::Cell(_)
             | StdItem::Char(_)
@@ -72,7 +78,6 @@ impl Discarding {
             | StdItem::Slice(_)
             | StdItem::String(_)
             | StdItem::Vec(_)
-            | StdItem::Library(_)
             | StdItem::Thread(_)
             | StdItem::Sync(_)
             | StdItem::Atomic(_)
@@ -441,6 +446,9 @@ impl<'ir> Lowering<'ir, '_> {
                 let error = held_part(receiver_type, 1);
                 out.extend(self.dropped_case("err", &receiver, error, span)?);
                 method("unwrapOr")
+            }
+            Kept::Library(library) => {
+                return self.library_kept(library, &held, &types, ty, span, out);
             }
         })
     }

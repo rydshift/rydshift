@@ -1,7 +1,7 @@
 //! The standard library's functions that the resolver has nothing to decide about, each the
 //! runtime's: a static or a method of one of its types.
 
-use rydshift_ir::call::{Call, Proof, TraitId};
+use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::std_item::library::LibraryFunction;
@@ -9,30 +9,19 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use self::called::{Called, Panics, proved};
 use self::choices::Chooser;
+use self::pieces::{Split, Trimmed};
 use super::strings::searched::Searched;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
+pub(super) mod called;
 mod choices;
 mod owned;
-
-/// How a function of the runtime is called: a static of one of its types, or a method of what it
-/// is called on, its first argument.
-#[derive(Clone, Copy)]
-pub(super) enum Called {
-    Made(Runtime, &'static str),
-    Method(&'static str),
-}
-
-/// Whether a function of the runtime may panic, and is called with `try`.
-#[derive(Clone, Copy)]
-pub(super) enum Panics {
-    May,
-    Never,
-}
+mod pieces;
 
 impl<'ir> Lowering<'ir, '_> {
     pub(super) fn library_call(
@@ -107,6 +96,56 @@ impl<'ir> Lowering<'ir, '_> {
             }
             LibraryFunction::ArrayFromFn => {
                 return self.array_from_fn(arguments, output, span, out);
+            }
+            LibraryFunction::RcTryUnwrap | LibraryFunction::ArcTryUnwrap => {
+                (Called::Made(Runtime::Rc, "tryUnwrap"), Panics::Never)
+            }
+            LibraryFunction::WeakStrongCount => {
+                (Called::Made(Runtime::Weak, "strongCount"), Panics::Never)
+            }
+            LibraryFunction::WeakWeakCount => {
+                (Called::Made(Runtime::Weak, "weakCount"), Panics::Never)
+            }
+            // What has no state but its type's is made by the type's initializer.
+            LibraryFunction::WeakNew
+            | LibraryFunction::RandomStateNew
+            | LibraryFunction::BuildHasherDefaultNew => {
+                return Some(SwiftExpression::TypeName(self.ty(output, span)?).call(Vec::new()));
+            }
+            LibraryFunction::RefCellSwap => (Called::Method("swap"), Panics::May),
+            LibraryFunction::OptionUnwrapUnchecked | LibraryFunction::ResultUnwrapUnchecked => {
+                (Called::Method("unwrapUnchecked"), Panics::Never)
+            }
+            LibraryFunction::ResultUnwrapErrUnchecked => {
+                (Called::Method("unwrapErrUnchecked"), Panics::Never)
+            }
+            LibraryFunction::OptionInspect | LibraryFunction::ResultInspect => {
+                (Called::Method("inspect"), Panics::May)
+            }
+            LibraryFunction::ResultInspectErr => (Called::Method("inspectErr"), Panics::May),
+            LibraryFunction::OptionAnd | LibraryFunction::ResultAnd => {
+                (Called::Method("and"), Panics::Never)
+            }
+            LibraryFunction::ResultOr => (Called::Method("or"), Panics::Never),
+            LibraryFunction::ResultIsOkAnd => (Called::Method("isOkAnd"), Panics::May),
+            LibraryFunction::ResultIsErrAnd => (Called::Method("isErrAnd"), Panics::May),
+            LibraryFunction::ResultMapOr => (Called::Method("mapOr"), Panics::May),
+            LibraryFunction::ResultMapOrElse => (Called::Method("mapOrElse"), Panics::May),
+            LibraryFunction::ResultFlatten => (Called::Method("flatten"), Panics::Never),
+            LibraryFunction::StrSplitAsciiWhitespace => {
+                (Called::Method("splitAsciiWhitespace"), Panics::Never)
+            }
+            LibraryFunction::StrTrimAscii => (Called::Method("trimAscii"), Panics::Never),
+            LibraryFunction::StrTrimAsciiStart => (Called::Method("trimAsciiStart"), Panics::Never),
+            LibraryFunction::StrTrimAsciiEnd => (Called::Method("trimAsciiEnd"), Panics::Never),
+            LibraryFunction::StrFloorCharBoundary => {
+                (Called::Method("floorCharBoundary"), Panics::Never)
+            }
+            LibraryFunction::StrCeilCharBoundary => {
+                (Called::Method("ceilCharBoundary"), Panics::Never)
+            }
+            LibraryFunction::CharEscapeDebug => {
+                (Called::Made(Runtime::Char, "escapeDebug"), Panics::Never)
             }
             // Each element mapped in order, by Swift's own `map`; what a panic leaves is dropped
             // by Rust's guard, which no element here has glue for.
@@ -290,6 +329,8 @@ impl<'ir> Lowering<'ir, '_> {
             LibraryFunction::CellReplace => (Called::Method("replace"), Panics::Never),
             LibraryFunction::CellIntoInner => (Called::Method("intoInner"), Panics::Never),
             LibraryFunction::CellSwap => (Called::Method("swap"), Panics::Never),
+            LibraryFunction::RefCellTryBorrow => (Called::Method("tryBorrow"), Panics::Never),
+            LibraryFunction::RefCellTryBorrowMut => (Called::Method("tryBorrowMut"), Panics::Never),
             LibraryFunction::RefClone => (Called::Made(Runtime::Ref, "clone"), Panics::Never),
             LibraryFunction::RefMap => (Called::Made(Runtime::Ref, "map"), Panics::May),
             LibraryFunction::CmpMaxBy => {
@@ -405,91 +446,30 @@ impl<'ir> Lowering<'ir, '_> {
             LibraryFunction::SystemTimeCheckedAdd => (Called::Method("checkedAdd"), Panics::Never),
             LibraryFunction::SystemTimeCheckedSub => (Called::Method("checkedSub"), Panics::Never),
             LibraryFunction::SystemTimeErrorDuration => (Called::Method("duration"), Panics::Never),
-            LibraryFunction::RcTryUnwrap
-            | LibraryFunction::ArcTryUnwrap
-            | LibraryFunction::WeakNew
-            | LibraryFunction::WeakStrongCount
-            | LibraryFunction::WeakWeakCount
-            | LibraryFunction::RefCellTryBorrow
-            | LibraryFunction::RefCellTryBorrowMut
-            | LibraryFunction::RefCellSwap
-            | LibraryFunction::OptionUnwrapUnchecked
-            | LibraryFunction::OptionInspect
-            | LibraryFunction::OptionAnd
-            | LibraryFunction::ResultIsOkAnd
-            | LibraryFunction::ResultIsErrAnd
-            | LibraryFunction::ResultMapOr
-            | LibraryFunction::ResultMapOrElse
-            | LibraryFunction::ResultInspect
-            | LibraryFunction::ResultInspectErr
-            | LibraryFunction::ResultAnd
-            | LibraryFunction::ResultOr
-            | LibraryFunction::ResultUnwrapUnchecked
-            | LibraryFunction::ResultUnwrapErrUnchecked
-            | LibraryFunction::ResultFlatten
-            | LibraryFunction::StrSplitAsciiWhitespace
-            | LibraryFunction::StrTrimAscii
-            | LibraryFunction::StrTrimAsciiStart
-            | LibraryFunction::StrTrimAsciiEnd
-            | LibraryFunction::StrStripCircumfix
-            | LibraryFunction::StrTrimPrefix
-            | LibraryFunction::StrTrimSuffix
-            | LibraryFunction::StrFloorCharBoundary
-            | LibraryFunction::StrCeilCharBoundary
-            | LibraryFunction::CharEscapeDebug
-            | LibraryFunction::RandomStateNew
-            | LibraryFunction::BuildHasherDefaultNew
-            | LibraryFunction::SliceCopyFromSlice
-            | LibraryFunction::VecFrom
-            | LibraryFunction::ArrayLen
-            | LibraryFunction::VecAppend
-            | LibraryFunction::VecFirst
-            | LibraryFunction::VecLast
-            | LibraryFunction::SliceFillWith
-            | LibraryFunction::SliceRotateRight
-            | LibraryFunction::SliceSplitFirst
-            | LibraryFunction::SliceSplitLast => {
-                return self.module.unsupported(
-                    Some(span),
-                    &format!("the standard library's `{function:?}`"),
-                );
+            LibraryFunction::StrStripCircumfix => {
+                return self.strip_circumfix(arguments, span, out);
+            }
+            LibraryFunction::StrTrimPrefix => {
+                return self.trim_affix(Trimmed::Prefix, arguments, span, out);
+            }
+            LibraryFunction::StrTrimSuffix => {
+                return self.trim_affix(Trimmed::Suffix, arguments, span, out);
+            }
+            LibraryFunction::SliceCopyFromSlice => {
+                return self.copy_from_slice(call, arguments, span, out);
+            }
+            LibraryFunction::SliceFillWith => {
+                return self.fill_with(arguments, output, span, out);
+            }
+            LibraryFunction::SliceRotateRight => (Called::Method("rotateRight"), Panics::May),
+            LibraryFunction::VecAppend => (Called::Method("append"), Panics::Never),
+            LibraryFunction::SliceSplitFirst => {
+                return self.split_end(Split::First, arguments, span, out);
+            }
+            LibraryFunction::SliceSplitLast => {
+                return self.split_end(Split::Last, arguments, span, out);
             }
         };
         self.runtime_call(called, panics, arguments, span, out)
     }
-
-    pub(super) fn runtime_call(
-        &mut self,
-        called: Called,
-        panics: Panics,
-        arguments: &'ir [Expression],
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let mut values = self.operands(arguments.iter(), out)?.into_iter();
-        let call = match called {
-            Called::Made(runtime, name) => runtime.value().member(name).call(values.collect()),
-            Called::Method(name) => {
-                let Some(receiver) = values.next() else {
-                    self.module.error(
-                        span,
-                        "rydshift: a method of the runtime's without its receiver",
-                    );
-                    return None;
-                };
-                receiver.member(name).call(values.collect())
-            }
-        };
-        Some(match panics {
-            Panics::May => call.tried(),
-            Panics::Never => call,
-        })
-    }
-}
-
-/// The proof of `bound` among those `call` is handed.
-fn proved(call: &Call, bound: StdTrait) -> Option<&Proof> {
-    call.proofs
-        .iter()
-        .find(|proof| proof.trait_ref.trait_id == TraitId::Std(bound))
 }
