@@ -14,9 +14,11 @@ use super::check::{Checked, check};
 use super::compare::EntryRunner;
 use super::fixtures::{FixtureCompilation, compile_fixtures, shared_modules};
 use super::identity::check_islands_identity;
+use super::landed::Targets;
 use super::pool::run_in_pool;
 use super::process::{BackEnd, Compiler, remove_directory, text};
 use super::published::Variant;
+use super::reached::reached_modules;
 use super::reports::{ModuleReport, Verdict};
 use rydshift_ir::plugin::conformance::StrategyRun;
 
@@ -106,14 +108,20 @@ pub(super) fn run_suite(
         ..
     } = selected;
     let generated_directory = output_directory(suite, variant, tools);
+    // A module another reaches through `crate::` is built and checked beside it, as one they
+    // share is, whether or not the run covers it.
+    let reached = reached_modules(root, suite, &modules)?;
     let FixtureCompilation {
         modules: mut failures,
         binaries: mut binary_failures,
         unattributed,
     } = compile_fixtures(
         suite,
-        &modules,
-        &binary_names,
+        &Targets {
+            modules: &modules,
+            reached: &reached,
+            binaries: &binary_names,
+        },
         tools,
         &generated_directory,
         variant,
@@ -174,7 +182,10 @@ pub(super) fn run_suite(
         &Checked {
             krate: suite.package,
             modules: &compiled,
-            shared: &shared_modules(root, suite)?,
+            shared: &shared_modules(root, suite)?
+                .into_iter()
+                .chain(reached.iter().cloned())
+                .collect::<Vec<_>>(),
             entries,
             binaries: &compiled_binaries,
         },

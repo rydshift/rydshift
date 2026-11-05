@@ -8,7 +8,7 @@ use std::process::{Command, ExitStatus};
 use super::arguments::{Config, RunnerError};
 use super::binaries::list_binaries;
 use super::fixture_modules::fixture_modules;
-use super::landed::landing_package;
+use super::landed::{Targets, landing_package};
 use super::process::{
     BUILD_TIMEOUT, BackEnd, ProcessOutput, RUN_TIMEOUT, process_failure, remove_directory,
     require_success, run_command, text,
@@ -221,14 +221,16 @@ fn target_failure(
 /// run can stand in for what this one failed to write.
 pub(super) fn compile_fixtures(
     suite: &Suite,
-    modules: &[String],
-    binaries: &[String],
+    targets: &Targets<'_>,
     tools: &Tools,
     output_directory: &Path,
     variant: &Variant,
     verbose: bool,
 ) -> Result<FixtureCompilation, RunnerError> {
     remove_directory(output_directory)?;
+    let Targets {
+        modules, binaries, ..
+    } = *targets;
     let package_directory = PathBuf::from(suite.directory);
     // A back end still landing builds a package of only what it is held to: one module it
     // cannot translate leaves the whole crate unwritten. Held to all of the suite, it builds
@@ -240,8 +242,7 @@ pub(super) fn compile_fixtures(
             &tools.back_end.output(&tools.root, "landing"),
             &tools.root,
             suite,
-            modules,
-            binaries,
+            targets,
         )?
         .join("Cargo.toml")
     } else {

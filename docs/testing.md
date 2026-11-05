@@ -128,7 +128,9 @@ back end does not run, missing from its list or of a suite it does not build, is
 `--backend` names that back end, and a note in a run of every back end), and its suites are built from a
 package of only the modules listed, whose sources are the suite's own, since one module a
 back end cannot translate leaves its whole crate unwritten: its private modules, which the
-fixture modules share, and its `rydshift.toml` come with them, its dependencies at a path
+fixture modules share, the fixture modules they reach through `crate::` paths
+(`test_runner/reached.rs`), built and checked beside them, and its `rydshift.toml` come with
+them, its dependencies at a path
 are named from where the suite is, and the workspace's profiles are its own.
 `apple/` (`fixtures_apple`) calls Apple's bindings, over what Foundation does on every platform,
 whose code that calls a binding of the main actor's runs there: those

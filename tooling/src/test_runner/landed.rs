@@ -71,17 +71,31 @@ impl Landed {
     }
 }
 
+/// What a build of a suite covers: the modules and binaries a run checks, and the fixture modules
+/// those reach, which it builds beside them.
+#[derive(Clone, Copy)]
+pub(super) struct Targets<'run> {
+    pub(super) modules: &'run [String],
+    pub(super) reached: &'run [String],
+    pub(super) binaries: &'run [String],
+}
+
 /// The package a back end held to only some of `suite` builds in its place: the suite's own
-/// manifest, and a `lib.rs` that declares only `modules` and the private modules they share.
-/// Their sources, those of `binaries`, and path dependencies are the suite's own through links.
-/// Each is a member at its path from the root, so both builds name its source files alike.
+/// manifest, and a `lib.rs` that declares only the modules `targets` covers and reaches and the
+/// private modules they share. Their sources, those of its binaries, and path dependencies are
+/// the suite's own through links. Each is a member at its path from the root, so both builds
+/// name its source files alike.
 pub(super) fn landing_package(
     workspace: &Path,
     root: &Path,
     suite: &Suite,
-    modules: &[String],
-    binaries: &[String],
+    targets: &Targets<'_>,
 ) -> Result<PathBuf, RunnerError> {
+    let Targets {
+        modules,
+        reached,
+        binaries,
+    } = *targets;
     let original = root.join(suite.directory);
     let package = workspace.join(suite.directory);
     remove_directory(&package)?;
@@ -136,7 +150,7 @@ pub(super) fn landing_package(
             line.trim()
                 .strip_prefix("pub mod ")
                 .and_then(|rest| rest.strip_suffix(';'))
-                .is_none_or(|module| modules.iter().any(|kept| kept == module))
+                .is_none_or(|module| modules.iter().chain(reached).any(|kept| kept == module))
         })
         .collect();
     write(&source.join("lib.rs"), &(kept.join("\n") + "\n"))?;
@@ -152,7 +166,12 @@ pub(super) fn landing_package(
     if settings.is_file() {
         linked.push((settings, package.join("rydshift.toml")));
     }
-    for module in modules.iter().map(String::as_str).chain(shared) {
+    for module in modules
+        .iter()
+        .chain(reached)
+        .map(String::as_str)
+        .chain(shared)
+    {
         linked.push((
             original.join("src").join(format!("{module}.rs")),
             source.join(format!("{module}.rs")),
