@@ -254,8 +254,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdDrop::Boxed
             | StdDrop::Field
             | StdDrop::Iterator
-            | StdDrop::Splices
-            | StdDrop::Opaque => Vec::new(),
+            | StdDrop::Splices => Vec::new(),
         }
     }
 }

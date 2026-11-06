@@ -129,7 +129,7 @@ impl<'a> TsCodegen<'_, 'a> {
             FutureFunction::Ready => {
                 let glue = arguments
                     .first()
-                    .and_then(|value| self.drop_function(&value.ty, span));
+                    .and_then(|value| self.drop_function(&value.ty));
                 self.js.call(
                     self.runtime_member(RuntimeValue::Future, FutureMethod::Ready.as_str()),
                     values.chain(glue),

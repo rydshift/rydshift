@@ -90,7 +90,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     );
                 };
                 let mut arguments = vec![value, identity, identities];
-                arguments.extend(self.drop_function(&argument.ty, span));
+                arguments.extend(self.drop_function(&argument.ty));
                 arguments
             }
         };

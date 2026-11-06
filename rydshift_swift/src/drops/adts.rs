@@ -105,7 +105,7 @@ impl SwiftCodegen<'_> {
             Glue::Nothing => {
                 Glue::Untranslated("the drop of a generic type whose own glue it cannot follow")
             }
-            untranslated @ (Glue::Untranslated(_) | Glue::UntranslatedStd(_)) => untranslated,
+            untranslated @ Glue::Untranslated(_) => untranslated,
         }
     }
 

@@ -110,7 +110,7 @@ impl<'a> TsCodegen<'_, 'a> {
             total,
         );
         let mut arguments = vec![iterator, gather];
-        arguments.extend(self.drop_function(held, span));
+        arguments.extend(self.drop_function(held));
         // Named, as an option of options leaves nothing to infer them from.
         let mut type_arguments = vec![self.compile_type(payload)];
         if let (Shunted::Ok, Type::Std(_, parts)) = (shunted, output.peel_references()) {

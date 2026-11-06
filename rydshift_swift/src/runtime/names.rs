@@ -55,6 +55,7 @@ impl Runtime {
             Runtime::DynDebug => "DynDebug",
             Runtime::Elements => "Elements",
             Runtime::EntryDrops => "EntryDrops",
+            Runtime::MapHalves => "MapHalves",
             Runtime::Floating => "Floating",
             Runtime::HashWitness => "HashWitness",
             Runtime::HasherWitness => "HasherWitness",

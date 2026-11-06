@@ -49,6 +49,7 @@ pub(crate) enum Runtime {
     DynDebug,
     Elements,
     EntryDrops,
+    MapHalves,
     Floating,
     HashWitness,
     HasherWitness,

@@ -202,8 +202,8 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         StdType::HashMapIter | StdType::HashMapIntoIter | StdType::BTreeMapRange => {
             Some(Type::Tuple(arguments.iter().take(2).cloned().collect()))
         }
-        StdType::MapKeys => first.cloned(),
-        StdType::MapValues => arguments.get(1).cloned(),
+        StdType::MapKeys | StdType::MapIntoKeys => first.cloned(),
+        StdType::MapValues | StdType::MapIntoValues => arguments.get(1).cloned(),
         StdType::Option
         | StdType::Result
         | StdType::String

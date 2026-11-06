@@ -41,7 +41,7 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) {
         if let Some(PlaceStep::Local(local)) = target.place_step() {
-            self.assign_dropping_local(local, value, span);
+            self.assign_dropping_local(local, value);
             return;
         }
         let mut place = None;
@@ -53,16 +53,15 @@ impl<'a> TsCodegen<'_, 'a> {
             for statement in computing {
                 self.push(statement);
             }
-            self.replace(place, value, target, span);
+            self.replace(place, value, target);
             return;
         }
         let held = match &value {
             JsExpression::Identifier(identifier) => identifier.name.to_string(),
             _ => self.spill("new", value, &target.ty),
         };
-        let storing = self.collect(|| self.replace(place, self.js.ident(&held), target, span));
-        for statement in self.dropped_unless_completed(&held, &target.ty, span, computing, storing)
-        {
+        let storing = self.collect(|| self.replace(place, self.js.ident(&held), target));
+        for statement in self.dropped_unless_completed(&held, &target.ty, computing, storing) {
             self.push(statement);
         }
     }
@@ -91,13 +90,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// Drops the old value of `place` and stores `value` there.
-    fn replace(
-        &self,
-        place: Replaced<'a>,
-        value: JsExpression<'a>,
-        target: &Expression,
-        span: SpanId,
-    ) {
+    fn replace(&self, place: Replaced<'a>, value: JsExpression<'a>, target: &Expression) {
         let js = &self.js;
         match place {
             Replaced::InPlace { reference, method } => {
@@ -105,7 +98,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.runtime_member(RuntimeValue::Mem, method.as_str()),
                     [js.ident(&reference), value],
                 ));
-                match self.drop_statement(&target.ty, js.ident(&reference), span) {
+                match self.drop_statement(&target.ty, js.ident(&reference)) {
                     Some(drop) => self.push(self.cleanup(vec![drop], vec![replace])),
                     None => self.push(replace),
                 }
@@ -116,7 +109,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     [js.ident(&reference), value],
                 );
                 let old = self.spill("old", replaced, &target.ty);
-                if let Some(drop) = self.drop_statement(&target.ty, js.ident(&old), span) {
+                if let Some(drop) = self.drop_statement(&target.ty, js.ident(&old)) {
                     self.push(drop);
                 }
             }
@@ -131,7 +124,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                     return;
                 }
-                if let Some(drop) = self.drop_statement(&target.ty, js.ident(&old), span) {
+                if let Some(drop) = self.drop_statement(&target.ty, js.ident(&old)) {
                     self.push(drop);
                 }
             }

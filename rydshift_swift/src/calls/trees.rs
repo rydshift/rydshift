@@ -15,6 +15,7 @@ use rydshift_ir::types::Type;
 
 use super::collections::collection_parts;
 use super::hash_maps::Hashed;
+use super::map_halves::Half;
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
@@ -153,6 +154,11 @@ impl<'ir> Lowering<'ir, '_> {
             }
             (Ordered::Map, CollectionOperation::Keys) => called("keys", Vec::new()),
             (Ordered::Map, CollectionOperation::Values) => called("values", Vec::new()),
+            (Ordered::Map, CollectionOperation::IntoKeys | CollectionOperation::IntoValues) => {
+                let half = Half::of(operation == CollectionOperation::IntoKeys);
+                let map = arguments.first().map(|map| &map.ty)?;
+                self.map_half(receiver.clone(), map, CollectionKind::BTreeMap, half, span)?
+            }
             (Ordered::Map, CollectionOperation::ValuesMut) => {
                 called(if objects { "values" } else { "valuesMut" }, Vec::new())
             }
@@ -303,6 +309,8 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::ContainsKey
                 | CollectionOperation::Keys
                 | CollectionOperation::Values
+                | CollectionOperation::IntoKeys
+                | CollectionOperation::IntoValues
                 | CollectionOperation::ValuesMut
                 | CollectionOperation::IterMut
                 | CollectionOperation::Entry

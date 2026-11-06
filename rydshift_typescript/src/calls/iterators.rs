@@ -58,7 +58,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 arguments.extend(
                     output
                         .iterator_item()
-                        .and_then(|item| self.drop_function(item, span)),
+                        .and_then(|item| self.drop_function(item)),
                 );
             }
             // The value that is repeated is dropped when it is not taken.
@@ -66,7 +66,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 arguments.extend(
                     source_arguments
                         .first()
-                        .and_then(|value| self.drop_function(&value.ty, span)),
+                        .and_then(|value| self.drop_function(&value.ty)),
                 );
             }
             // An empty iterator is handed nothing to say what it would yield.
@@ -107,7 +107,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // An iterator that is taken by value is dropped by whatever it is wrapped in.
             let glue = source_arguments
                 .first()
-                .and_then(|iterator| self.drop_function(&iterator.ty, span));
+                .and_then(|iterator| self.drop_function(&iterator.ty));
             receiver = self.js.call(
                 self.runtime_member(
                     RuntimeValue::Iter,
@@ -134,7 +134,7 @@ impl<'a> TsCodegen<'_, 'a> {
             && let Some(first) = arguments.first_mut()
         {
             let value = std::mem::replace(first, self.js.null());
-            *first = self.other_iterator(value, &other.ty, span);
+            *first = self.other_iterator(value, &other.ty);
         }
         // What `flatten` and `flat_map` flatten is held through a fuse, which keeps a fused
         // iterator once it ends and drops any other.
@@ -292,12 +292,12 @@ impl<'a> TsCodegen<'_, 'a> {
         let item = item_type.as_ref();
         let item_glue = || {
             self.bound_item_glue(impls, span)
-                .or_else(|| item.and_then(|item| self.drop_function(item, span)))
+                .or_else(|| item.and_then(|item| self.drop_function(item)))
         };
         if compares_iterators(function) {
             // Both sides are consumed, each with the glue of its own items.
             let own = item_glue();
-            let other = self.other_glue(source_arguments, span);
+            let other = self.other_glue(source_arguments);
             if own.is_some() || other.is_some() {
                 arguments.push(own.unwrap_or_else(|| self.js.undefined()));
                 arguments.extend(other);
@@ -305,7 +305,7 @@ impl<'a> TsCodegen<'_, 'a> {
         } else if matches!(function, IterFunction::Zip | IterFunction::Chain) {
             // A collection handed over by value is the adapter's, which drops what it has not
             // yielded, and is read by position as its Rust type says.
-            let glue = self.other_glue(source_arguments, span);
+            let glue = self.other_glue(source_arguments);
             match source_arguments
                 .get(1)
                 .and_then(|other| self.reading(&other.ty))
@@ -320,7 +320,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // The adapter holds items it yields: a peeked one, the rest of an inner collection.
             let glue = output
                 .iterator_item()
-                .and_then(|yielded| self.drop_function(yielded, span));
+                .and_then(|yielded| self.drop_function(yielded));
             // What each flattened item holds gives the size hint, and how it is read.
             match holds {
                 Some(holds) => {
@@ -339,16 +339,16 @@ impl<'a> TsCodegen<'_, 'a> {
             } else {
                 None
             };
-            arguments.extend(gathered.and_then(|gathered| self.drop_function(gathered, span)));
+            arguments.extend(gathered.and_then(|gathered| self.drop_function(gathered)));
         } else if function == IterFunction::IsSortedByKey {
             // Its items go to the key function; the keys are dropped as `is_sorted` drops items.
-            arguments.extend(self.key_glue(impls, StdTrait::PartialOrd, span));
+            arguments.extend(self.key_glue(impls, StdTrait::PartialOrd));
         } else if hands_item_glue(function) {
             let item_glue = item_glue();
             // A key a method makes of each item is dropped with the item, or once it is not
             // needed: the key is the type the method orders by.
             let key_glue = matches!(function, IterFunction::MaxByKey | IterFunction::MinByKey)
-                .then(|| self.key_glue(impls, StdTrait::Ord, span))
+                .then(|| self.key_glue(impls, StdTrait::Ord))
                 .flatten();
             match key_glue {
                 Some(key_glue) => {
@@ -381,25 +381,16 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The glue of the key a method makes of each item: the type `impls` proves `by`, the
     /// trait it compares keys by, for.
-    pub(super) fn key_glue(
-        &self,
-        impls: &[Proof],
-        by: StdTrait,
-        span: SpanId,
-    ) -> Option<JsExpression<'a>> {
+    pub(super) fn key_glue(&self, impls: &[Proof], by: StdTrait) -> Option<JsExpression<'a>> {
         let key = impls
             .iter()
             .find(|proof| proof.trait_ref.trait_id == TraitId::Std(by))?;
-        self.drop_function(&key.trait_ref.self_ty, span)
+        self.drop_function(&key.trait_ref.self_ty)
     }
 
     /// The glue of the items of the second iterator a method takes: an iterator, or a
     /// collection handed over by value.
-    fn other_glue(
-        &self,
-        source_arguments: &[&Expression],
-        span: SpanId,
-    ) -> Option<JsExpression<'a>> {
+    fn other_glue(&self, source_arguments: &[&Expression]) -> Option<JsExpression<'a>> {
         source_arguments
             .get(1)
             .and_then(|other| {
@@ -409,7 +400,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         .flatten()
                 })
             })
-            .and_then(|item| self.drop_function(item, span))
+            .and_then(|item| self.drop_function(item))
     }
 }
 

@@ -83,8 +83,6 @@ enum Held {
     /// Nothing: it owns no value of its type arguments, as a borrowing iterator, a formatter's
     /// builder, a hasher or an error does.
     Borrowed,
-    /// Glue the Swift back end does not generate where what the type holds has any.
-    Untranslated,
 }
 
 impl Held {
@@ -126,7 +124,12 @@ impl Held {
             StdType::Future => Held::Suspended,
             StdType::JoinHandle | StdType::ScopedJoinHandle => Held::Joined,
             StdType::Sender | StdType::SyncSender | StdType::Receiver => Held::Channel,
-            StdType::Iterated(_) | StdType::Peekable | StdType::VecSplice => Held::Iterated,
+            StdType::Iterated(_)
+            | StdType::Peekable
+            | StdType::VecSplice
+            | StdType::HashMapIntoIter
+            | StdType::MapIntoKeys
+            | StdType::MapIntoValues => Held::Iterated,
             StdType::Iterator => Held::Made,
             StdType::HashEntry(EntryVariant::Entry | EntryVariant::Vacant) => Held::VacantKey,
             StdType::MaybeUninit | StdType::ManuallyDrop => Held::Kept,
@@ -206,7 +209,6 @@ impl Held {
             | StdType::AccessError
             | StdType::PanicHookInfo
             | StdType::PanicLocation => Held::Borrowed,
-            StdType::HashMapIntoIter => Held::Untranslated,
         }
     }
 }
@@ -256,12 +258,6 @@ impl SwiftCodegen<'_> {
             // Its arguments are what it borrows, then what owns one.
             Held::Owned => self.parts_glue(arguments.get(1..2).unwrap_or_default(), visiting),
             Held::Kept | Held::Borrowed => Glue::Nothing,
-            Held::Untranslated => match self.parts_glue(arguments, visiting) {
-                Glue::Nothing => Glue::Nothing,
-                Glue::Runs | Glue::Untranslated(_) | Glue::UntranslatedStd(_) => {
-                    Glue::UntranslatedStd(std_type)
-                }
-            },
         }
     }
 
@@ -407,7 +403,7 @@ impl SwiftCodegen<'_> {
                 )],
                 None => Vec::new(),
             },
-            Held::Suspended | Held::Kept | Held::Borrowed | Held::Untranslated => {
+            Held::Suspended | Held::Kept | Held::Borrowed => {
                 return self.no_glue(span);
             }
         })

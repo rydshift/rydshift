@@ -46,7 +46,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let mut values = self.operands(arguments);
         values.push(taken_record);
-        values.extend(self.drop_function(&taken.trait_ref.self_ty, span));
+        values.extend(self.drop_function(&taken.trait_ref.self_ty));
         let member = match method {
             StdTraitMethodName::Sum => TraitMethod::Sum,
             StdTraitMethodName::Product => TraitMethod::Product,

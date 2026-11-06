@@ -147,6 +147,8 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::HashMapIter
                     | StdType::MapValues
                     | StdType::MapKeys
+                    | StdType::MapIntoKeys
+                    | StdType::MapIntoValues
                     | StdType::BTreeMapRange => 2,
                     StdType::HashEntry(_) | StdType::BTreeEntry(_) => 2,
                     StdType::RangeTo => 1,

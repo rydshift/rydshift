@@ -342,6 +342,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::HashMapIter
                     | StdType::MapValues
                     | StdType::MapKeys
+                    | StdType::MapIntoKeys
+                    | StdType::MapIntoValues
                     | StdType::Iterated(_)
                     | StdType::BTreeMapRange
                     | StdType::HashEntry(_)
@@ -396,7 +398,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::HashMapIter
                 | StdType::BTreeMapRange
                 | StdType::MapValues
-                | StdType::MapKeys,
+                | StdType::MapKeys
+                | StdType::MapIntoKeys
+                | StdType::MapIntoValues,
                 _,
             ) => self.iterator_type(ty),
             Type::Std(StdType::Iterated(kind), arguments) => self.iterated_type(*kind, arguments),

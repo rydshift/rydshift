@@ -87,7 +87,7 @@ impl<'a> TsCodegen<'_, 'a> {
             values.extend(
                 element
                     .and_then(element_of)
-                    .and_then(|part| self.drop_function(part, span)),
+                    .and_then(|part| self.drop_function(part)),
             );
         }
         // The keys a method makes of the elements are dropped with the glue it is handed.
@@ -99,7 +99,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | SliceFunction::SelectNthUnstableByKey
                 | SliceFunction::IsSortedByKey
         ) {
-            values.extend(self.key_glue(impls, StdTrait::PartialOrd, span));
+            values.extend(self.key_glue(impls, StdTrait::PartialOrd));
         }
         // A mutable borrow of an element that is an object is the object itself; any other
         // is a reference to its place in the slice.

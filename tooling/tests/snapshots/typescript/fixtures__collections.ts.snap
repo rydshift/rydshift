@@ -117,7 +117,7 @@ export function wordCounts(text: string): [string, number][] {
 		count.v = I32.add(count.v, 1);
 		return;
 	}), 0);
-	let pairs: [string, number][] = Iter.collectVec(HashMap.iter(counts));
+	let pairs: [string, number][] = Iter.collectVec(HashMap.intoIter(counts));
 	Vec.sort(pairs, Tuple.PartialOrd<[string, number]>([Str.PartialOrd, I32.PartialOrd]), {
 		size: 32,
 		copy: false,

@@ -115,9 +115,7 @@ impl<'a> TsCodegen<'_, 'a> {
             body.push(js.expr_stmt(js.assign(js.target_ident(&slot), value)));
             results.push(js.ident(&slot));
         }
-        for statement in
-            self.dropped_unless_completed(held, &owner.ty, owner.span, body, Vec::new())
-        {
+        for statement in self.dropped_unless_completed(held, &owner.ty, body, Vec::new()) {
             self.push(statement);
         }
         results

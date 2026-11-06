@@ -42,7 +42,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.runtime_member(namespace, collection_member(CollectionOperation::Hasher)),
                     [js.ident(&name)],
                 );
-                if let Some(drop) = self.drop_statement(state, held, iterable.span) {
+                if let Some(drop) = self.drop_statement(state, held) {
                     self.push(drop);
                 }
                 js.ident(&name)
@@ -104,7 +104,7 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             let looped = js.labeled(&label, js.for_of(&element, stepped, statements));
             let finalizer = self
-                .drop_statement(&iterable.ty, js.ident(&iterator), iterable.span)
+                .drop_statement(&iterable.ty, js.ident(&iterator))
                 .into_iter()
                 .collect();
             self.push(self.cleanup(vec![looped], finalizer));
@@ -136,7 +136,7 @@ impl<'a> TsCodegen<'_, 'a> {
             [js.ident(&taken)],
         );
         let drops: Vec<Statement<'a>> = self
-            .drop_statement(&owned.element, js.ident(&rest), iterable.span)
+            .drop_statement(&owned.element, js.ident(&rest))
             .into_iter()
             .collect();
         // A hash table drops the items left in order until one panics, which leaves the rest.

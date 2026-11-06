@@ -344,7 +344,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let record = self.trait_record(proof, span)?;
                 let drop = operand_types
                     .get(1)
-                    .and_then(|future_type| self.drop_function(future_type, span));
+                    .and_then(|future_type| self.drop_function(future_type));
                 js.call(
                     self.browser(BrowserFunction::SpawnLocal),
                     [scope, future, record].into_iter().chain(drop),

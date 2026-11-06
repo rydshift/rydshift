@@ -133,14 +133,16 @@ impl StdType {
             "std::collections::hash::map::Iter" | "alloc::collections::btree::map::Iter" => {
                 Self::HashMapIter
             }
-            "std::collections::hash::map::Values"
-            | "std::collections::hash::map::IntoValues"
-            | "alloc::collections::btree::map::Values"
-            | "alloc::collections::btree::map::IntoValues" => Self::MapValues,
-            "std::collections::hash::map::Keys"
-            | "std::collections::hash::map::IntoKeys"
-            | "alloc::collections::btree::map::Keys"
-            | "alloc::collections::btree::map::IntoKeys" => Self::MapKeys,
+            "std::collections::hash::map::Values" | "alloc::collections::btree::map::Values" => {
+                Self::MapValues
+            }
+            "std::collections::hash::map::Keys" | "alloc::collections::btree::map::Keys" => {
+                Self::MapKeys
+            }
+            "std::collections::hash::map::IntoValues"
+            | "alloc::collections::btree::map::IntoValues" => Self::MapIntoValues,
+            "std::collections::hash::map::IntoKeys"
+            | "alloc::collections::btree::map::IntoKeys" => Self::MapIntoKeys,
             "alloc::collections::btree::map::Range" => Self::BTreeMapRange,
             "std::collections::hash::map::Entry" => Self::HashEntry(EntryVariant::Entry),
             "std::collections::hash::map::OccupiedEntry" => Self::HashEntry(EntryVariant::Occupied),

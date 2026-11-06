@@ -53,7 +53,7 @@ impl<'a> TsCodegen<'_, 'a> {
             && let Type::Std(StdType::Future, arguments) = bound.trait_ref.self_ty.peel_references()
             && let Some(glue) = arguments
                 .first()
-                .and_then(|output| self.drop_function(output, span))
+                .and_then(|output| self.drop_function(output))
             && let Some(member) =
                 self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Output))
         {
@@ -142,7 +142,6 @@ impl<'a> TsCodegen<'_, 'a> {
                         None,
                         &implementation.generics,
                         &bound.type_arguments,
-                        span,
                     ));
                 }
                 let record = self.symbol(symbol, span);

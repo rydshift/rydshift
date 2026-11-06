@@ -161,7 +161,7 @@ impl<'a> TsCodegen<'_, 'a> {
             if !is_inert(&value) {
                 self.push(self.js.expr_stmt(value));
             }
-        } else if let Some(drop) = self.drop_statement(&argument.ty, value, span) {
+        } else if let Some(drop) = self.drop_statement(&argument.ty, value) {
             self.push(drop);
         }
         self.js.undefined()

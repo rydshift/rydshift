@@ -23,51 +23,41 @@ use crate::index::CrateIndex;
 impl<'a> TsCodegen<'_, 'a> {
     /// The glue a keyed collection `output` built from values drops the values with that an
     /// equal key or value replaces.
-    fn replaced_glue(
-        &self,
-        kind: CollectionKind,
-        output: &Type,
-        span: SpanId,
-    ) -> Option<JsExpression<'a>> {
+    fn replaced_glue(&self, kind: CollectionKind, output: &Type) -> Option<JsExpression<'a>> {
         let Type::Std(_, parts) = output.peel_references() else {
             return None;
         };
         match kind {
             CollectionKind::HashMap | CollectionKind::BTreeMap => {
-                self.entry_glue(parts.first(), parts.get(1), span)
+                self.entry_glue(parts.first(), parts.get(1))
             }
             CollectionKind::HashSet | CollectionKind::BTreeSet => parts
                 .first()
-                .and_then(|element| self.drop_function(element, span)),
+                .and_then(|element| self.drop_function(element)),
             // A heap drops what it holds when a comparison panics while it is built, and a heap
             // or a deque what it gathered when the iterator panics.
             CollectionKind::BinaryHeap | CollectionKind::VecDeque => parts
                 .first()
-                .and_then(|element| self.drop_function(element, span)),
+                .and_then(|element| self.drop_function(element)),
         }
     }
 
     /// The glue of what `collection`, of `kind`, holds: a map's keys and values, the elements
     /// of any other.
-    fn collection_glue(
-        &self,
-        kind: CollectionKind,
-        collection: &Type,
-        span: SpanId,
-    ) -> Option<JsExpression<'a>> {
+    fn collection_glue(&self, kind: CollectionKind, collection: &Type) -> Option<JsExpression<'a>> {
         let Type::Std(_, parts) = collection.peel_references() else {
             return None;
         };
         match kind {
             CollectionKind::HashMap | CollectionKind::BTreeMap => {
-                self.entry_glue(parts.first(), parts.get(1), span)
+                self.entry_glue(parts.first(), parts.get(1))
             }
             CollectionKind::HashSet
             | CollectionKind::BTreeSet
             | CollectionKind::VecDeque
             | CollectionKind::BinaryHeap => parts
                 .first()
-                .and_then(|element| self.drop_function(element, span)),
+                .and_then(|element| self.drop_function(element)),
         }
     }
 
@@ -136,7 +126,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .filter_map(|bound| self.trait_record(bound, span))
                     .collect();
                 let layout = self.built_layout(collected, layouts, span);
-                let glue = self.replaced_glue(collected, output, span);
+                let glue = self.replaced_glue(collected, output);
                 return self.js.call(
                     self.runtime_member(RuntimeValue::Iter, method.as_str()),
                     std::iter::once(receiver)
@@ -162,7 +152,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let glue = match output.peel_references() {
                     Type::Std(_, parts) => parts
                         .first()
-                        .and_then(|collection| self.collection_glue(collected, collection, span)),
+                        .and_then(|collection| self.collection_glue(collected, collection)),
                     _ => None,
                 };
                 return self.js.call(
@@ -198,7 +188,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     Some(Type::Std(StdType::PeekMut, parts)) => parts.first(),
                     Some(_) | None => None,
                 };
-                values.extend(element.and_then(|element| self.drop_function(element, span)));
+                values.extend(element.and_then(|element| self.drop_function(element)));
                 return self.js.call(
                     self.runtime_member(RuntimeValue::PeekMut, PeekMutMember::Pop.as_str()),
                     values,
@@ -227,13 +217,22 @@ impl<'a> TsCodegen<'_, 'a> {
                 values.extend(self.built_layout(kind, layouts, span));
                 // A deque made from a vector or an array drops nothing.
                 if kind != CollectionKind::VecDeque {
-                    values.extend(self.replaced_glue(kind, output, span));
+                    values.extend(self.replaced_glue(kind, output));
                 }
                 (kind, CollectionMethod::From)
             }
+            // A map by value drops what it still holds as it drops.
+            CollectionFunction::IntoIter(
+                kind @ (CollectionKind::HashMap | CollectionKind::BTreeMap),
+            ) => {
+                if let Some(table) = arguments.first() {
+                    values.extend(self.map_by_value_glue(kind, &table.ty));
+                }
+                (kind, CollectionMethod::IntoIter)
+            }
             CollectionFunction::IntoIter(kind) => match arguments
                 .first()
-                .and_then(|table| self.hasher_state_glue(kind, &table.ty, span))
+                .and_then(|table| self.hasher_state_glue(kind, &table.ty))
             {
                 // Turning a hash map or set into an iterator drops what made its hashers.
                 Some(glue) => {
@@ -248,7 +247,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 (kind, CollectionMethod::Index)
             }
             CollectionFunction::OrInsert(kind) => {
-                values.extend(self.entry_value_glue(arguments, span));
+                values.extend(self.entry_value_glue(arguments));
                 (
                     kind,
                     if boxed_output(output, self.index) {
@@ -311,7 +310,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             CollectionFunction::OccupiedInsert(kind) => (kind, CollectionMethod::OccupiedInsert),
             CollectionFunction::OccupiedRemove(kind) => {
-                values.extend(self.entry_key_glue(arguments, span));
+                values.extend(self.entry_key_glue(arguments));
                 (kind, CollectionMethod::OccupiedRemove)
             }
             CollectionFunction::OccupiedRemoveEntry(kind) => {
@@ -319,7 +318,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             CollectionFunction::VacantIntoKey(kind) => (kind, CollectionMethod::VacantIntoKey),
             CollectionFunction::InsertEntry(kind) => {
-                values.extend(self.entry_value_glue(arguments, span));
+                values.extend(self.entry_value_glue(arguments));
                 (kind, CollectionMethod::InsertEntry)
             }
         };
@@ -333,12 +332,7 @@ impl<'a> TsCodegen<'_, 'a> {
 impl<'a> TsCodegen<'_, 'a> {
     /// The glue of the state that makes the hashers of `table`, a hash map or set of `kind`,
     /// when it has any.
-    fn hasher_state_glue(
-        &self,
-        kind: CollectionKind,
-        table: &Type,
-        span: SpanId,
-    ) -> Option<JsExpression<'a>> {
+    fn hasher_state_glue(&self, kind: CollectionKind, table: &Type) -> Option<JsExpression<'a>> {
         let position = match kind {
             CollectionKind::HashMap => 2,
             CollectionKind::HashSet => 1,
@@ -350,21 +344,48 @@ impl<'a> TsCodegen<'_, 'a> {
         let Type::Std(_, parts) = table.peel_references() else {
             return None;
         };
-        self.drop_function(parts.get(position)?, span)
+        self.drop_function(parts.get(position)?)
+    }
+
+    /// What a map turned into an iterator of its entries, or of its keys or its values, is
+    /// handed: a hash map the glue of what made its hashers, which it drops then, and each the
+    /// glue of its keys and values, which drop with the iterator or as their other half is
+    /// taken. A part with no glue is handed as `undefined` where a later one is handed.
+    pub(super) fn map_by_value_glue(
+        &self,
+        kind: CollectionKind,
+        table: &Type,
+    ) -> Vec<JsExpression<'a>> {
+        let Type::Std(_, parts) = table.peel_references() else {
+            return Vec::new();
+        };
+        let state = self.hasher_state_glue(kind, table);
+        let entries = self.entry_glue(parts.first(), parts.get(1));
+        match (kind, state, entries) {
+            (CollectionKind::HashMap, state, Some(entries)) => {
+                vec![state.unwrap_or_else(|| self.js.undefined()), entries]
+            }
+            (CollectionKind::HashMap, state, None) => state.into_iter().collect(),
+            (
+                CollectionKind::BTreeMap
+                | CollectionKind::HashSet
+                | CollectionKind::BTreeSet
+                | CollectionKind::VecDeque
+                | CollectionKind::BinaryHeap,
+                _,
+                entries,
+            ) => entries.into_iter().collect(),
+        }
     }
 
     /// The glue of the values of the map an entry, the first of `arguments`, is of.
-    fn entry_value_glue(
-        &self,
-        arguments: &[&Expression],
-        span: SpanId,
-    ) -> Option<JsExpression<'a>> {
-        self.entry_part_glue(arguments, 1, span)
+    fn entry_value_glue(&self, arguments: &[&Expression]) -> Option<JsExpression<'a>> {
+        self.entry_part_glue(arguments, 1)
     }
 
     /// The glue of the keys of the map an entry, the first of `arguments`, is of.
-    fn entry_key_glue(&self, arguments: &[&Expression], span: SpanId) -> Option<JsExpression<'a>> {
-        self.entry_part_glue(arguments, 0, span)
+    fn entry_key_glue(&self, arguments: &[&Expression]) -> Option<JsExpression<'a>> {
+        self.entry_part_glue(arguments, 0)
     }
 
     /// The glue of the entry's type argument at `position`: its key's, then its value's.
@@ -372,7 +393,6 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         arguments: &[&Expression],
         position: usize,
-        span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let Some(Type::Std(StdType::HashEntry(_) | StdType::BTreeEntry(_), parts)) =
             arguments.first().map(|entry| entry.ty.peel_references())
@@ -381,7 +401,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         parts
             .get(position)
-            .and_then(|part| self.drop_function(part, span))
+            .and_then(|part| self.drop_function(part))
     }
 }
 

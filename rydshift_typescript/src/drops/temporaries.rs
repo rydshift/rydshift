@@ -13,11 +13,7 @@ use crate::expressions::properties::is_inert;
 /// What a scope drops at its end.
 pub(crate) enum Holder {
     /// A temporary, kept for its drop in a variable of its own.
-    Temporary {
-        name: String,
-        ty: Type,
-        span: SpanId,
-    },
+    Temporary { name: String, ty: Type },
     /// A local that `super let` declares: it is declared ahead of the scope, with the flags
     /// that say what it still holds, and given its value where the `let` stands.
     Local(LocalId),
@@ -159,7 +155,6 @@ impl<'a> TsCodegen<'_, 'a> {
         let holder = Holder::Temporary {
             name: holder,
             ty: value.ty.clone(),
-            span: value.span,
         };
         self.keep_for_drop(holder, scope, 0, &value.ty, value.span);
         js.ident(&name)
@@ -333,7 +328,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         for holder in &holders {
             match holder {
-                Holder::Temporary { name, ty, .. } => {
+                Holder::Temporary { name, ty } => {
                     let ty = js.ty_union(vec![self.compile_type(ty), js.ty_undefined()]);
                     self.push(js.let_decl(name, Some(ty), None, false));
                 }
@@ -348,8 +343,8 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .rev()
             .filter_map(|holder| match holder {
-                Holder::Temporary { name, ty, span } => {
-                    let drop = self.drop_statement(ty, js.ident(name), *span)?;
+                Holder::Temporary { name, ty } => {
+                    let drop = self.drop_statement(ty, js.ident(name))?;
                     let held = js.binary(
                         js.ident(name),
                         BinaryOperator::StrictInequality,

@@ -150,6 +150,8 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionOperation::ContainsKey
             | CollectionOperation::Keys
             | CollectionOperation::Values
+            | CollectionOperation::IntoKeys
+            | CollectionOperation::IntoValues
             | CollectionOperation::ValuesMut
             | CollectionOperation::Entry
             | CollectionOperation::Union

@@ -6,7 +6,7 @@ use std::collections::HashSet;
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::item::ConstantRead;
-use rydshift_ir::symbol::{LocalId, SpanId};
+use rydshift_ir::symbol::LocalId;
 use rydshift_ir::types::Type;
 
 use super::{DropSupport, TsCodegen};
@@ -47,21 +47,15 @@ impl<'a> TsCodegen<'_, 'a> {
         owned && self.needs_drop(&expression.ty)
     }
 
-    /// The statement that drops `value`. A type with no drop glue has none, and one whose glue
-    /// goes through a container is rejected at `span`.
+    /// The statement that drops `value`. A type with no drop glue has none.
     pub(crate) fn drop_statement(
         &self,
         ty: &Type,
         value: JsExpression<'a>,
-        span: SpanId,
     ) -> Option<Statement<'a>> {
         match self.drop_support(ty, &mut HashSet::new()) {
             DropSupport::None => None,
             DropSupport::Plain => self.drop_call(ty, value),
-            DropSupport::Unsupported => {
-                self.reject_unsupported_drop(ty, span);
-                None
-            }
         }
     }
 
@@ -72,12 +66,11 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         held: &str,
         ty: &Type,
-        span: SpanId,
         until: Vec<Statement<'a>>,
         then: Vec<Statement<'a>>,
     ) -> Vec<Statement<'a>> {
         let js = &self.js;
-        let Some(drop) = self.drop_statement(ty, js.ident(held), span) else {
+        let Some(drop) = self.drop_statement(ty, js.ident(held)) else {
             return until.into_iter().chain(then).collect();
         };
         let flag = self.temp("live");
@@ -92,12 +85,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// Stores `value` in a local with drop glue. The old value is dropped once the new one is in
     /// place, so a panic in its `drop` leaves the local holding the new value.
-    pub(crate) fn assign_dropping_local(
-        &self,
-        local: LocalId,
-        value: JsExpression<'a>,
-        span: SpanId,
-    ) {
+    pub(crate) fn assign_dropping_local(&self, local: LocalId, value: JsExpression<'a>) {
         let js = &self.js;
         let Some(declared) = self.body.get().and_then(|body| body.local(local)) else {
             return;
@@ -115,10 +103,6 @@ impl<'a> TsCodegen<'_, 'a> {
         self.push(js.expr_stmt(js.assign(js.target_ident(&name), value)));
         if let Some(flag) = &flag {
             self.push(js.expr_stmt(js.assign(js.target_ident(flag), js.bool(true))));
-        }
-        if self.drop_support(&declared.ty, &mut HashSet::new()) == DropSupport::Unsupported {
-            self.reject_unsupported_drop(&declared.ty, span);
-            return;
         }
         // The old value is dropped field by field where a field of it had moved out, and the
         // local is whole again.

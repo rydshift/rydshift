@@ -145,6 +145,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::SliceIterMut
                 | StdType::VecSplice
                 | StdType::HashMapIntoIter
+                | StdType::MapIntoKeys
+                | StdType::MapIntoValues
                 | StdType::Option
                 | StdType::Result
                 | StdType::String

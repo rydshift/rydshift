@@ -344,7 +344,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         declaration,
                         trait_ref,
                     );
-                    self.drop_function(&selected, span)
+                    self.drop_function(&selected)
                 },
                 |parameter| {
                     own_glue
@@ -437,7 +437,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         for associated in &implementation.associated_types {
             if carries_associated_glue(trait_ref.trait_id)
-                && let Some(glue) = self.drop_function(&associated.ty, span)
+                && let Some(glue) = self.drop_function(&associated.ty)
             {
                 properties.push((self.associated_drop_member_name(&associated.id)?, glue));
             }

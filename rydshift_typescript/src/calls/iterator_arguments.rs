@@ -3,7 +3,6 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
@@ -22,12 +21,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// or a result of what it holds. A collection and an `Iter` the runtime iterates as they
     /// are, and one of the program's or generic code's is made one where it is handed over
     /// (`made_iterators`).
-    pub(super) fn other_iterator(
-        &self,
-        value: JsExpression<'a>,
-        ty: &Type,
-        span: SpanId,
-    ) -> JsExpression<'a> {
+    pub(super) fn other_iterator(&self, value: JsExpression<'a>, ty: &Type) -> JsExpression<'a> {
         let js = &self.js;
         let (namespace, parts) = match ty {
             Type::Std(StdType::Option, parts) => (RuntimeValue::Option, parts),
@@ -53,10 +47,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         // What it holds and has not given is dropped with the iterator.
         let mut arguments = vec![value];
-        let glue: Vec<_> = parts
-            .iter()
-            .map(|part| self.drop_function(part, span))
-            .collect();
+        let glue: Vec<_> = parts.iter().map(|part| self.drop_function(part)).collect();
         if glue.iter().any(Option::is_some) {
             arguments.extend(
                 glue.into_iter()

@@ -13,7 +13,7 @@ use crate::swift::Expression as SwiftExpression;
 
 impl Lowering<'_, '_> {
     /// The iterator `value`, a collection of `kind` of type `collection`, gives itself up as.
-    pub(super) fn given_up(
+    pub(in crate::calls) fn given_up(
         &self,
         value: SwiftExpression,
         collection: &Type,

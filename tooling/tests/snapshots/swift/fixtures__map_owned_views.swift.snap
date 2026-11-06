@@ -1,0 +1,852 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum map_owned_views {
+        public struct Noisy {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.map_owned_views.impl7.drop(&place)
+            }
+        }
+
+        public enum impl0: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.map_owned_views.Noisy
+
+            public static func fmt(_ this: crate.map_owned_views.Noisy, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: RydshiftMirror.Str = this._0
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Noisy"), [RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Debug.fmt(value, formatter)
+                })])
+            }
+        }
+
+        public enum impl2: RydshiftMirror.PartialEqWitness {
+            public typealias Value = crate.map_owned_views.Noisy
+
+            public typealias Other = crate.map_owned_views.Noisy
+
+            public static func eq(_ this: crate.map_owned_views.Noisy, _ other: crate.map_owned_views.Noisy, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.eq(this, other)
+            }
+
+            public static func eq(_ this: crate.map_owned_views.Noisy, _ other: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/map_owned_views.rs", line: (7 as Swift.UInt32), column: (17 as Swift.UInt32)))
+            }
+        }
+
+        public enum impl4: RydshiftMirror.PartialOrdWitness {
+            public typealias Value = crate.map_owned_views.Noisy
+
+            public typealias Other = crate.map_owned_views.Noisy
+
+            public static func partialCmp(_ this: crate.map_owned_views.Noisy, _ other: crate.map_owned_views.Noisy, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
+                return try Self.partialCmp(this, other)
+            }
+
+            public static func partialCmp(_ this: crate.map_owned_views.Noisy, _ other: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
+                return Swift.Optional<RydshiftMirror.Ordering>.`some`(try crate.map_owned_views.impl5.cmp(this, other))
+            }
+        }
+
+        public enum impl5: RydshiftMirror.OrdWitness {
+            public typealias Value = crate.map_owned_views.Noisy
+
+            public typealias Comparing = crate.map_owned_views.impl4
+
+            public static func cmp(_ this: crate.map_owned_views.Noisy, _ other: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering {
+                return try RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.Ord<RydshiftMirror.Str.Ord>.cmp(this._0, other._0)
+            }
+        }
+
+        public enum impl6: RydshiftMirror.HashWitness {
+            public typealias Value = crate.map_owned_views.Noisy
+
+            public static func hash<__H, Witness1: RydshiftMirror.HasherWitness>(_ this: crate.map_owned_views.Noisy, _ state: RydshiftMirror.MutRef<__H>, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == __H {
+                try RydshiftMirror.Str.Hash.hash(this._0, state, Witness1.self)
+                return
+            }
+        }
+
+        public enum impl7 {
+            public typealias Value = crate.map_owned_views.Noisy
+
+            public static func drop(_ this: inout crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public static func tree() throws(RydshiftMirror.Panic) -> RydshiftMirror.BTreeMap<crate.map_owned_views.Noisy, crate.map_owned_views.Noisy> {
+            return try RydshiftMirror.BTreeMap<crate.map_owned_views.Noisy, crate.map_owned_views.Noisy>.gathered(RydshiftMirror.Elements([(crate.map_owned_views.Noisy(RydshiftMirror.Str("key-a")), crate.map_owned_views.Noisy(RydshiftMirror.Str("value-a"))), (crate.map_owned_views.Noisy(RydshiftMirror.Str("key-b")), crate.map_owned_views.Noisy(RydshiftMirror.Str("value-b"))), (crate.map_owned_views.Noisy(RydshiftMirror.Str("key-c")), crate.map_owned_views.Noisy(RydshiftMirror.Str("value-c")))], .sequential).dropping({ (dropped: (crate.map_owned_views.Noisy, crate.map_owned_views.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                do throws(RydshiftMirror.Panic) {
+                    try crate.map_owned_views.Noisy._drop(dropped.0)
+                } catch let dropping {
+                    RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                        try crate.map_owned_views.Noisy._drop(dropped.1)
+                    })
+                    throw dropping
+                }
+                try crate.map_owned_views.Noisy._drop(dropped.1)
+            }), crate.map_owned_views.impl5.self, crate.map_owned_views.impl2.self, RydshiftMirror.SortLayout(size: (32 as Swift.Int), copy: false, freeze: true), RydshiftMirror.EntryDrops<crate.map_owned_views.Noisy, crate.map_owned_views.Noisy>(key: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                try crate.map_owned_views.Noisy._drop(dropped)
+            }, value: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                try crate.map_owned_views.Noisy._drop(dropped)
+            }))
+        }
+
+        public static func first_of<Items, Witness1: RydshiftMirror.IteratorWitness, DropItems: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ items: Items, _ witness1: Witness1.Type, _ dropItems: DropItems.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Witness1.Item> where Witness1.Value == Items, DropItems.Value == Items, DropItem1.Value == Witness1.Item {
+            var items_1: Items = items
+            var live_items_1: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let result: Swift.Optional<Witness1.Item> = try Witness1.next(RydshiftMirror.MutRef(get: { () -> Items in
+                    return items_1
+                }, set: { (written: Items) -> () in
+                    items_1 = written
+                }))
+                if RydshiftMirror.Live.holds(live_items_1) {
+                    live_items_1 = false
+                    try DropItems.drop(items_1)
+                }
+                return result
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items_1) {
+                        try DropItems.drop(items_1)
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func counted<Items, Witness1: RydshiftMirror.IteratorWitness, DropItems: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ items: Items, _ witness1: Witness1.Type, _ dropItems: DropItems.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness1.Value == Items, DropItems.Value == Items, DropItem1.Value == Witness1.Item {
+            var live_items: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_items = false
+                let value = RydshiftMirror.SteppedOwning<Witness1>(items, { (dropped: Items) throws(RydshiftMirror.Panic) -> () in
+                    try DropItems.drop(dropped)
+                }).dropping({ (dropped: Witness1.Item) throws(RydshiftMirror.Panic) -> () in
+                    try DropItem1.drop(dropped)
+                })
+                let result: Swift.UInt = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
+                    return try value.count(at: RydshiftMirror.Location(file: "fixtures/src/map_owned_views.rs", line: (30 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                }, { () throws(RydshiftMirror.Panic) -> () in
+                    try value.drop()
+                })
+                if RydshiftMirror.Live.holds(live_items) {
+                    live_items = false
+                    try DropItems.drop(items)
+                }
+                return result
+            } catch let panic {
+                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items) {
+                        try DropItems.drop(items)
+                    }
+                })
+                throw panic
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let pairs: RydshiftMirror.Iter<(crate.map_owned_views.Noisy, crate.map_owned_views.Noisy)> = (try crate.map_owned_views.tree()).intoIter()
+            var live_pairs: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    var temporary: Swift.Optional<Swift.Optional<(crate.map_owned_views.Noisy, crate.map_owned_views.Noisy)>> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        var value: RydshiftMirror.Arguments
+                        temporary = .`some`(try pairs.next())
+                        let args: RydshiftMirror.Tuple1<Swift.Optional<(crate.map_owned_views.Noisy, crate.map_owned_views.Noisy)>> = RydshiftMirror.Tuple1(temporary!)
+                        let value_1: Swift.Optional<(crate.map_owned_views.Noisy, crate.map_owned_views.Noisy)> = args._0
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Option<(crate.map_owned_views.Noisy, crate.map_owned_views.Noisy)>.Debug<RydshiftMirror.TupleDebug<crate.map_owned_views.impl0, crate.map_owned_views.impl0>>.fmt(value_1, formatter)
+                        })]
+                        value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("first pair "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value)
+                    } catch let panic {
+                        RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped) = temporary {
+                                temporary = nil
+                                if case .`some`(let payload) = dropped {
+                                    do throws(RydshiftMirror.Panic) {
+                                        try crate.map_owned_views.Noisy._drop(payload.0)
+                                    } catch let dropping {
+                                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                            try crate.map_owned_views.Noisy._drop(payload.1)
+                                        })
+                                        throw dropping
+                                    }
+                                    try crate.map_owned_views.Noisy._drop(payload.1)
+                                }
+                            }
+                        })
+                        throw panic
+                    }
+                    if case .`some`(let dropped) = temporary {
+                        temporary = nil
+                        if case .`some`(let payload) = dropped {
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.map_owned_views.Noisy._drop(payload.0)
+                            } catch let dropping {
+                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.map_owned_views.Noisy._drop(payload.1)
+                                })
+                                throw dropping
+                            }
+                            try crate.map_owned_views.Noisy._drop(payload.1)
+                        }
+                    }
+                }
+                do {
+                    live_pairs = false
+                    let value_2: RydshiftMirror.Iter<(crate.map_owned_views.Noisy, crate.map_owned_views.Noisy)> = pairs
+                    try value_2.drop()
+                }
+                let hashed: RydshiftMirror.Iter<(crate.map_owned_views.Noisy, crate.map_owned_views.Noisy)> = (try RydshiftMirror.HashMap<crate.map_owned_views.Noisy, crate.map_owned_views.Noisy, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(crate.map_owned_views.Noisy(RydshiftMirror.Str("hash-pair-key")), crate.map_owned_views.Noisy(RydshiftMirror.Str("hash-pair-value")))], .sequential).dropping({ (dropped: (crate.map_owned_views.Noisy, crate.map_owned_views.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                    do throws(RydshiftMirror.Panic) {
+                        try crate.map_owned_views.Noisy._drop(dropped.0)
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            try crate.map_owned_views.Noisy._drop(dropped.1)
+                        })
+                        throw dropping
+                    }
+                    try crate.map_owned_views.Noisy._drop(dropped.1)
+                }), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
+                    return RydshiftMirror.RandomState()
+                }, crate.map_owned_views.impl6.self, crate.map_owned_views.impl2.self, RydshiftMirror.RandomState.BuildHasher.self, (32 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<crate.map_owned_views.Noisy, crate.map_owned_views.Noisy>(key: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    try crate.map_owned_views.Noisy._drop(dropped)
+                }, value: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    try crate.map_owned_views.Noisy._drop(dropped)
+                }), nil)).intoIter().dropping({ (dropped: (crate.map_owned_views.Noisy, crate.map_owned_views.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                    do throws(RydshiftMirror.Panic) {
+                        try crate.map_owned_views.Noisy._drop(dropped.0)
+                    } catch let dropping {
+                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                            try crate.map_owned_views.Noisy._drop(dropped.1)
+                        })
+                        throw dropping
+                    }
+                    try crate.map_owned_views.Noisy._drop(dropped.1)
+                })
+                var live_hashed: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value_3: RydshiftMirror.Arguments
+                        let args_2: RydshiftMirror.Tuple1<(Swift.UInt, Swift.Optional<Swift.UInt>)> = RydshiftMirror.Tuple1(try hashed.sizeHint())
+                        let value_4: (Swift.UInt, Swift.Optional<Swift.UInt>) = args_2._0
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt>.Debug, RydshiftMirror.Option<Swift.UInt>.Debug<RydshiftMirror.Integer<Swift.UInt>.Debug>>.fmt(value_4, formatter_1)
+                        })]
+                        value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("hint "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                        try RydshiftMirror.Io.print(value_3)
+                    }
+                    do {
+                        live_hashed = false
+                        let value_5: RydshiftMirror.Iter<(crate.map_owned_views.Noisy, crate.map_owned_views.Noisy)> = hashed
+                        try value_5.drop()
+                    }
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("after pairs\n")))
+                    let keys: RydshiftMirror.Iter<crate.map_owned_views.Noisy> = RydshiftMirror.MapHalves.keys((try crate.map_owned_views.tree()).intoIter(), droppingValue: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                        try crate.map_owned_views.Noisy._drop(dropped)
+                    }).dropping({ (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                        try crate.map_owned_views.Noisy._drop(dropped)
+                    })
+                    var live_keys: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            var temporary_1: Swift.Optional<Swift.Optional<crate.map_owned_views.Noisy>> = nil
+                            do throws(RydshiftMirror.Panic) {
+                                var value_6: RydshiftMirror.Arguments
+                                temporary_1 = .`some`(try keys.next())
+                                let args_4: RydshiftMirror.Tuple1<Swift.Optional<crate.map_owned_views.Noisy>> = RydshiftMirror.Tuple1(temporary_1!)
+                                let value_7: Swift.Optional<crate.map_owned_views.Noisy> = args_4._0
+                                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Option<crate.map_owned_views.Noisy>.Debug<crate.map_owned_views.impl0>.fmt(value_7, formatter_2)
+                                })]
+                                value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("first key "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                                try RydshiftMirror.Io.print(value_6)
+                            } catch let panic_1 {
+                                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                                    if case .`some`(let dropped_1) = temporary_1 {
+                                        temporary_1 = nil
+                                        if case .`some`(let payload) = dropped_1 {
+                                            try crate.map_owned_views.Noisy._drop(payload)
+                                        }
+                                    }
+                                })
+                                throw panic_1
+                            }
+                            if case .`some`(let dropped_1) = temporary_1 {
+                                temporary_1 = nil
+                                if case .`some`(let payload) = dropped_1 {
+                                    try crate.map_owned_views.Noisy._drop(payload)
+                                }
+                            }
+                        }
+                        do {
+                            var value_8: RydshiftMirror.Arguments
+                            let args_6: RydshiftMirror.Tuple1<(Swift.UInt, Swift.Optional<Swift.UInt>)> = RydshiftMirror.Tuple1(try keys.sizeHint())
+                            let value_9: (Swift.UInt, Swift.Optional<Swift.UInt>) = args_6._0
+                            let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt>.Debug, RydshiftMirror.Option<Swift.UInt>.Debug<RydshiftMirror.Integer<Swift.UInt>.Debug>>.fmt(value_9, formatter_3)
+                            })]
+                            value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("hint "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                            try RydshiftMirror.Io.print(value_8)
+                        }
+                        do {
+                            live_keys = false
+                            let value_10: RydshiftMirror.Iter<crate.map_owned_views.Noisy> = keys
+                            try value_10.drop()
+                        }
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("after keys\n")))
+                        let values: RydshiftMirror.Iter<crate.map_owned_views.Noisy> = RydshiftMirror.MapHalves.values((try crate.map_owned_views.tree()).intoIter(), droppingKey: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                            try crate.map_owned_views.Noisy._drop(dropped)
+                        }).dropping({ (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                            try crate.map_owned_views.Noisy._drop(dropped)
+                        })
+                        var live_values: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            do {
+                                var temporary_2: Swift.Optional<Swift.Optional<crate.map_owned_views.Noisy>> = nil
+                                do throws(RydshiftMirror.Panic) {
+                                    var value_11: RydshiftMirror.Arguments
+                                    temporary_2 = .`some`(try values.nextBack())
+                                    let args_8: RydshiftMirror.Tuple1<Swift.Optional<crate.map_owned_views.Noisy>> = RydshiftMirror.Tuple1(temporary_2!)
+                                    let value_12: Swift.Optional<crate.map_owned_views.Noisy> = args_8._0
+                                    let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.Option<crate.map_owned_views.Noisy>.Debug<crate.map_owned_views.impl0>.fmt(value_12, formatter_4)
+                                    })]
+                                    value_11 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("last value "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                                    try RydshiftMirror.Io.print(value_11)
+                                } catch let panic_2 {
+                                    RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                                        if case .`some`(let dropped_2) = temporary_2 {
+                                            temporary_2 = nil
+                                            if case .`some`(let payload) = dropped_2 {
+                                                try crate.map_owned_views.Noisy._drop(payload)
+                                            }
+                                        }
+                                    })
+                                    throw panic_2
+                                }
+                                if case .`some`(let dropped_2) = temporary_2 {
+                                    temporary_2 = nil
+                                    if case .`some`(let payload) = dropped_2 {
+                                        try crate.map_owned_views.Noisy._drop(payload)
+                                    }
+                                }
+                            }
+                            do {
+                                var value_13: RydshiftMirror.Arguments
+                                let args_10: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try values.len())
+                                let value_14: Swift.UInt = args_10._0
+                                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_14, formatter_5)
+                                })]
+                                value_13 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("len "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                                try RydshiftMirror.Io.print(value_13)
+                            }
+                            do {
+                                live_values = false
+                                let value_15: RydshiftMirror.Iter<crate.map_owned_views.Noisy> = values
+                                try value_15.drop()
+                            }
+                            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("after values\n")))
+                            do {
+                                var temporary_3: Swift.Optional<Swift.Optional<crate.map_owned_views.Noisy>> = nil
+                                do throws(RydshiftMirror.Panic) {
+                                    var value_16: RydshiftMirror.Arguments
+                                    temporary_3 = .`some`(try crate.map_owned_views.first_of(RydshiftMirror.MapHalves.keys((try crate.map_owned_views.tree()).intoIter(), droppingValue: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.map_owned_views.Noisy._drop(dropped)
+                                    }).dropping({ (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.map_owned_views.Noisy._drop(dropped)
+                                    }), RydshiftMirror.IteratingAs<crate.map_owned_views.Noisy, RydshiftMirror.Iter<crate.map_owned_views.Noisy>>.self, crate.map_owned_views.drop_glue_0.self, crate.map_owned_views.drop_glue_1.self))
+                                    let args_12: RydshiftMirror.Tuple1<Swift.Optional<crate.map_owned_views.Noisy>> = RydshiftMirror.Tuple1(temporary_3!)
+                                    let value_17: Swift.Optional<crate.map_owned_views.Noisy> = args_12._0
+                                    let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.Option<crate.map_owned_views.Noisy>.Debug<crate.map_owned_views.impl0>.fmt(value_17, formatter_6)
+                                    })]
+                                    value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("generic first "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                                    try RydshiftMirror.Io.print(value_16)
+                                } catch let panic_3 {
+                                    RydshiftMirror.Panics.unwinding(panic_3, { () throws(RydshiftMirror.Panic) -> () in
+                                        if case .`some`(let dropped_3) = temporary_3 {
+                                            temporary_3 = nil
+                                            if case .`some`(let payload) = dropped_3 {
+                                                try crate.map_owned_views.Noisy._drop(payload)
+                                            }
+                                        }
+                                    })
+                                    throw panic_3
+                                }
+                                if case .`some`(let dropped_3) = temporary_3 {
+                                    temporary_3 = nil
+                                    if case .`some`(let payload) = dropped_3 {
+                                        try crate.map_owned_views.Noisy._drop(payload)
+                                    }
+                                }
+                            }
+                            do {
+                                var value_18: RydshiftMirror.Arguments
+                                let args_14: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.map_owned_views.counted(RydshiftMirror.MapHalves.values((try crate.map_owned_views.tree()).intoIter(), droppingKey: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.map_owned_views.Noisy._drop(dropped)
+                                }).dropping({ (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.map_owned_views.Noisy._drop(dropped)
+                                }), RydshiftMirror.IteratingAs<crate.map_owned_views.Noisy, RydshiftMirror.Iter<crate.map_owned_views.Noisy>>.self, crate.map_owned_views.drop_glue_2.self, crate.map_owned_views.drop_glue_1.self))
+                                let value_19: Swift.UInt = args_14._0
+                                let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_19, formatter_7)
+                                })]
+                                value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("generic count "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                                try RydshiftMirror.Io.print(value_18)
+                            }
+                            let collected: RydshiftMirror.Vec<crate.map_owned_views.Noisy> = try RydshiftMirror.MapHalves.values((try crate.map_owned_views.tree()).intoIter(), droppingKey: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                try crate.map_owned_views.Noisy._drop(dropped)
+                            }).dropping({ (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                try crate.map_owned_views.Noisy._drop(dropped)
+                            }).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+                            var live_collected: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                do {
+                                    var value_20: RydshiftMirror.Arguments
+                                    let args_16: RydshiftMirror.Tuple1<RydshiftMirror.Vec<crate.map_owned_views.Noisy>> = RydshiftMirror.Tuple1(collected)
+                                    let value_21: RydshiftMirror.Vec<crate.map_owned_views.Noisy> = args_16._0
+                                    let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.Vec<crate.map_owned_views.Noisy>.Debug<crate.map_owned_views.impl0>.fmt(value_21, formatter_8)
+                                    })]
+                                    value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("collected "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                                    try RydshiftMirror.Io.print(value_20)
+                                }
+                                do {
+                                    live_collected = false
+                                    let value_22: RydshiftMirror.Vec<crate.map_owned_views.Noisy> = collected
+                                    try RydshiftMirror.Panics.dropAll(value_22.elements, { (element: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.map_owned_views.Noisy._drop(element)
+                                    })
+                                }
+                                let hashed_1: RydshiftMirror.HashMap<crate.map_owned_views.Noisy, crate.map_owned_views.Noisy, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<crate.map_owned_views.Noisy, crate.map_owned_views.Noisy, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(crate.map_owned_views.Noisy(RydshiftMirror.Str("hash-key")), crate.map_owned_views.Noisy(RydshiftMirror.Str("hash-value")))], .sequential).dropping({ (dropped: (crate.map_owned_views.Noisy, crate.map_owned_views.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                                    do throws(RydshiftMirror.Panic) {
+                                        try crate.map_owned_views.Noisy._drop(dropped.0)
+                                    } catch let dropping {
+                                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                            try crate.map_owned_views.Noisy._drop(dropped.1)
+                                        })
+                                        throw dropping
+                                    }
+                                    try crate.map_owned_views.Noisy._drop(dropped.1)
+                                }), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
+                                    return RydshiftMirror.RandomState()
+                                }, crate.map_owned_views.impl6.self, crate.map_owned_views.impl2.self, RydshiftMirror.RandomState.BuildHasher.self, (32 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<crate.map_owned_views.Noisy, crate.map_owned_views.Noisy>(key: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.map_owned_views.Noisy._drop(dropped)
+                                }, value: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.map_owned_views.Noisy._drop(dropped)
+                                }), nil)
+                                var live_hashed_1: Swift.Bool = true
+                                do throws(RydshiftMirror.Panic) {
+                                    live_hashed_1 = false
+                                    let keys_1: RydshiftMirror.Vec<crate.map_owned_views.Noisy> = try RydshiftMirror.MapHalves.keys(hashed_1.intoIter().dropping({ (dropped: (crate.map_owned_views.Noisy, crate.map_owned_views.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                                        do throws(RydshiftMirror.Panic) {
+                                            try crate.map_owned_views.Noisy._drop(dropped.0)
+                                        } catch let dropping {
+                                            RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                                try crate.map_owned_views.Noisy._drop(dropped.1)
+                                            })
+                                            throw dropping
+                                        }
+                                        try crate.map_owned_views.Noisy._drop(dropped.1)
+                                    }), droppingValue: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.map_owned_views.Noisy._drop(dropped)
+                                    }).dropping({ (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.map_owned_views.Noisy._drop(dropped)
+                                    }).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+                                    var live_keys_1: Swift.Bool = true
+                                    do throws(RydshiftMirror.Panic) {
+                                        do {
+                                            var value_23: RydshiftMirror.Arguments
+                                            let args_18: RydshiftMirror.Tuple1<RydshiftMirror.Vec<crate.map_owned_views.Noisy>> = RydshiftMirror.Tuple1(keys_1)
+                                            let value_24: RydshiftMirror.Vec<crate.map_owned_views.Noisy> = args_18._0
+                                            let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                return try RydshiftMirror.Vec<crate.map_owned_views.Noisy>.Debug<crate.map_owned_views.impl0>.fmt(value_24, formatter_9)
+                                            })]
+                                            value_23 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("hash keys "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
+                                            try RydshiftMirror.Io.print(value_23)
+                                        }
+                                        do {
+                                            live_keys_1 = false
+                                            let value_25: RydshiftMirror.Vec<crate.map_owned_views.Noisy> = keys_1
+                                            try RydshiftMirror.Panics.dropAll(value_25.elements, { (element: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                try crate.map_owned_views.Noisy._drop(element)
+                                            })
+                                        }
+                                        let hashed_2: RydshiftMirror.HashMap<crate.map_owned_views.Noisy, crate.map_owned_views.Noisy, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<crate.map_owned_views.Noisy, crate.map_owned_views.Noisy, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(crate.map_owned_views.Noisy(RydshiftMirror.Str("hash-key-2")), crate.map_owned_views.Noisy(RydshiftMirror.Str("hash-value-2")))], .sequential).dropping({ (dropped: (crate.map_owned_views.Noisy, crate.map_owned_views.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                                            do throws(RydshiftMirror.Panic) {
+                                                try crate.map_owned_views.Noisy._drop(dropped.0)
+                                            } catch let dropping {
+                                                RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.map_owned_views.Noisy._drop(dropped.1)
+                                                })
+                                                throw dropping
+                                            }
+                                            try crate.map_owned_views.Noisy._drop(dropped.1)
+                                        }), { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
+                                            return RydshiftMirror.RandomState()
+                                        }, crate.map_owned_views.impl6.self, crate.map_owned_views.impl2.self, RydshiftMirror.RandomState.BuildHasher.self, (32 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<crate.map_owned_views.Noisy, crate.map_owned_views.Noisy>(key: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.map_owned_views.Noisy._drop(dropped)
+                                        }, value: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.map_owned_views.Noisy._drop(dropped)
+                                        }), nil)
+                                        var live_hashed_2: Swift.Bool = true
+                                        do throws(RydshiftMirror.Panic) {
+                                            do {
+                                                var value_26: RydshiftMirror.Arguments
+                                                live_hashed_2 = false
+                                                let value_27 = RydshiftMirror.MapHalves.values(hashed_2.intoIter().dropping({ (dropped: (crate.map_owned_views.Noisy, crate.map_owned_views.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                                                    do throws(RydshiftMirror.Panic) {
+                                                        try crate.map_owned_views.Noisy._drop(dropped.0)
+                                                    } catch let dropping {
+                                                        RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                                                            try crate.map_owned_views.Noisy._drop(dropped.1)
+                                                        })
+                                                        throw dropping
+                                                    }
+                                                    try crate.map_owned_views.Noisy._drop(dropped.1)
+                                                }), droppingKey: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.map_owned_views.Noisy._drop(dropped)
+                                                }).dropping({ (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.map_owned_views.Noisy._drop(dropped)
+                                                })
+                                                let args_20: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
+                                                    return try value_27.count()
+                                                }, { () throws(RydshiftMirror.Panic) -> () in
+                                                    try value_27.drop()
+                                                }))
+                                                let value_28: Swift.UInt = args_20._0
+                                                let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_28, formatter_10)
+                                                })]
+                                                value_26 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("hash values "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
+                                                try RydshiftMirror.Io.print(value_26)
+                                            }
+                                            let lengths: RydshiftMirror.Vec<Swift.UInt> = try RydshiftMirror.MapHalves.values((try RydshiftMirror.BTreeMap<Swift.Int32, RydshiftMirror.RustString>.gathered(RydshiftMirror.Elements([((1 as Swift.Int32), RydshiftMirror.RustString(RydshiftMirror.Str("one"))), ((2 as Swift.Int32), RydshiftMirror.RustString(RydshiftMirror.Str("three")))], .sequential), RydshiftMirror.Integer<Swift.Int32>.Ord.self, RydshiftMirror.Integer<Swift.Int32>.PartialEq.self, RydshiftMirror.SortLayout(size: (32 as Swift.Int), copy: false, freeze: true))).intoIter(), droppingKey: nil).map({ (text: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> Swift.UInt in
+                                                return text.len
+                                            }).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                                            do {
+                                                var value_29: RydshiftMirror.Arguments
+                                                let args_22: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt>> = RydshiftMirror.Tuple1(lengths)
+                                                let value_30: RydshiftMirror.Vec<Swift.UInt> = args_22._0
+                                                let args_23: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                    return try RydshiftMirror.Vec<Swift.UInt>.Debug<RydshiftMirror.Integer<Swift.UInt>.Debug>.fmt(value_30, formatter_11)
+                                                })]
+                                                value_29 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("lengths "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_23)
+                                                try RydshiftMirror.Io.print(value_29)
+                                            }
+                                            let sum: Swift.UInt32 = try RydshiftMirror.MapHalves.keys((try RydshiftMirror.BTreeMap<Swift.UInt32, Swift.Unicode.Scalar>.gathered(RydshiftMirror.Elements([((3 as Swift.UInt32), ("c" as Swift.Unicode.Scalar)), ((1 as Swift.UInt32), ("a" as Swift.Unicode.Scalar))], .positional), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialEq.self, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: true, freeze: true))).intoIter(), droppingValue: nil).accumulate((0 as Swift.UInt32), RydshiftMirror.Integer<Swift.UInt32>.sumAdd)
+                                            do {
+                                                var value_31: RydshiftMirror.Arguments
+                                                let args_24: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(sum)
+                                                let value_32: Swift.UInt32 = args_24._0
+                                                let args_25: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_32, formatter_12)
+                                                })]
+                                                value_31 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("sum "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_25)
+                                                try RydshiftMirror.Io.print(value_31)
+                                            }
+                                            if RydshiftMirror.Live.holds(live_hashed_2) {
+                                                live_hashed_2 = false
+                                                try hashed_2.drop({ (dropped: RydshiftMirror.RandomState) throws(RydshiftMirror.Panic) -> () in
+                                                }, { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.map_owned_views.Noisy._drop(dropped)
+                                                }, { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.map_owned_views.Noisy._drop(dropped)
+                                                })
+                                            }
+                                            if RydshiftMirror.Live.holds(live_keys_1) {
+                                                live_keys_1 = false
+                                                try RydshiftMirror.Panics.dropAll(keys_1.elements, { (element: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.map_owned_views.Noisy._drop(element)
+                                                })
+                                            }
+                                            if RydshiftMirror.Live.holds(live_hashed_1) {
+                                                live_hashed_1 = false
+                                                try hashed_1.drop({ (dropped: RydshiftMirror.RandomState) throws(RydshiftMirror.Panic) -> () in
+                                                }, { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.map_owned_views.Noisy._drop(dropped)
+                                                }, { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.map_owned_views.Noisy._drop(dropped)
+                                                })
+                                            }
+                                            if RydshiftMirror.Live.holds(live_collected) {
+                                                live_collected = false
+                                                try RydshiftMirror.Panics.dropAll(collected.elements, { (element: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.map_owned_views.Noisy._drop(element)
+                                                })
+                                            }
+                                            if RydshiftMirror.Live.holds(live_values) {
+                                                live_values = false
+                                                try values.drop()
+                                            }
+                                            if RydshiftMirror.Live.holds(live_keys) {
+                                                live_keys = false
+                                                try keys.drop()
+                                            }
+                                            if RydshiftMirror.Live.holds(live_hashed) {
+                                                live_hashed = false
+                                                try hashed.drop()
+                                            }
+                                            if RydshiftMirror.Live.holds(live_pairs) {
+                                                live_pairs = false
+                                                try pairs.drop()
+                                            }
+                                            return
+                                        } catch let panic_4 {
+                                            RydshiftMirror.Panics.unwinding(panic_4, { () throws(RydshiftMirror.Panic) -> () in
+                                                if RydshiftMirror.Live.holds(live_hashed_2) {
+                                                    try hashed_2.drop({ (dropped: RydshiftMirror.RandomState) throws(RydshiftMirror.Panic) -> () in
+                                                    }, { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                        try crate.map_owned_views.Noisy._drop(dropped)
+                                                    }, { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                        try crate.map_owned_views.Noisy._drop(dropped)
+                                                    })
+                                                }
+                                            })
+                                            throw panic_4
+                                        }
+                                    } catch let panic_5 {
+                                        RydshiftMirror.Panics.unwinding(panic_5, { () throws(RydshiftMirror.Panic) -> () in
+                                            if RydshiftMirror.Live.holds(live_keys_1) {
+                                                try RydshiftMirror.Panics.dropAll(keys_1.elements, { (element: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.map_owned_views.Noisy._drop(element)
+                                                })
+                                            }
+                                        })
+                                        throw panic_5
+                                    }
+                                } catch let panic_6 {
+                                    RydshiftMirror.Panics.unwinding(panic_6, { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(live_hashed_1) {
+                                            try hashed_1.drop({ (dropped: RydshiftMirror.RandomState) throws(RydshiftMirror.Panic) -> () in
+                                            }, { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                try crate.map_owned_views.Noisy._drop(dropped)
+                                            }, { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                try crate.map_owned_views.Noisy._drop(dropped)
+                                            })
+                                        }
+                                    })
+                                    throw panic_6
+                                }
+                            } catch let panic_7 {
+                                RydshiftMirror.Panics.unwinding(panic_7, { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_collected) {
+                                        try RydshiftMirror.Panics.dropAll(collected.elements, { (element: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.map_owned_views.Noisy._drop(element)
+                                        })
+                                    }
+                                })
+                                throw panic_7
+                            }
+                        } catch let panic_8 {
+                            RydshiftMirror.Panics.unwinding(panic_8, { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_values) {
+                                    try values.drop()
+                                }
+                            })
+                            throw panic_8
+                        }
+                    } catch let panic_9 {
+                        RydshiftMirror.Panics.unwinding(panic_9, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_keys) {
+                                try keys.drop()
+                            }
+                        })
+                        throw panic_9
+                    }
+                } catch let panic_10 {
+                    RydshiftMirror.Panics.unwinding(panic_10, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_hashed) {
+                            try hashed.drop()
+                        }
+                    })
+                    throw panic_10
+                }
+            } catch let panic_11 {
+                RydshiftMirror.Panics.unwinding(panic_11, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_pairs) {
+                        try pairs.drop()
+                    }
+                })
+                throw panic_11
+            }
+        }
+
+        public struct Loud {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.map_owned_views.impl9.drop(&place)
+            }
+        }
+
+        public enum impl8: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.map_owned_views.Loud
+
+            public static func fmt(_ this: crate.map_owned_views.Loud, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: RydshiftMirror.Str = this._0
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Loud"), [RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Debug.fmt(value, formatter)
+                })])
+            }
+        }
+
+        public enum impl9 {
+            public typealias Value = crate.map_owned_views.Loud
+
+            public static func drop(_ this: inout crate.map_owned_views.Loud) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                if try RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.eq(this._0, RydshiftMirror.Str("explodes"), at: RydshiftMirror.Location(file: "fixtures/src/map_owned_views.rs", line: (84 as Swift.UInt32), column: (12 as Swift.UInt32))) {
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("a value's drop panicked")), at: RydshiftMirror.Location(file: "fixtures/src/map_owned_views.rs", line: (85 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                } else {
+                    return
+                }
+            }
+        }
+
+        public static func panic_case_other_half_panics() throws(RydshiftMirror.Panic) -> () {
+            let map: RydshiftMirror.BTreeMap<crate.map_owned_views.Noisy, crate.map_owned_views.Loud> = try RydshiftMirror.BTreeMap<crate.map_owned_views.Noisy, crate.map_owned_views.Loud>.gathered(RydshiftMirror.Elements([(crate.map_owned_views.Noisy(RydshiftMirror.Str("kept-key")), crate.map_owned_views.Loud(RydshiftMirror.Str("explodes"))), (crate.map_owned_views.Noisy(RydshiftMirror.Str("left-key")), crate.map_owned_views.Loud(RydshiftMirror.Str("left-value")))], .sequential).dropping({ (dropped: (crate.map_owned_views.Noisy, crate.map_owned_views.Loud)) throws(RydshiftMirror.Panic) -> () in
+                do throws(RydshiftMirror.Panic) {
+                    try crate.map_owned_views.Noisy._drop(dropped.0)
+                } catch let dropping {
+                    RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                        try crate.map_owned_views.Loud._drop(dropped.1)
+                    })
+                    throw dropping
+                }
+                try crate.map_owned_views.Loud._drop(dropped.1)
+            }), crate.map_owned_views.impl5.self, crate.map_owned_views.impl2.self, RydshiftMirror.SortLayout(size: (32 as Swift.Int), copy: false, freeze: true), RydshiftMirror.EntryDrops<crate.map_owned_views.Noisy, crate.map_owned_views.Loud>(key: { (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                try crate.map_owned_views.Noisy._drop(dropped)
+            }, value: { (dropped: crate.map_owned_views.Loud) throws(RydshiftMirror.Panic) -> () in
+                try crate.map_owned_views.Loud._drop(dropped)
+            }))
+            var live_map: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_map = false
+                let keys: RydshiftMirror.Iter<crate.map_owned_views.Noisy> = RydshiftMirror.MapHalves.keys(map.intoIter(), droppingValue: { (dropped: crate.map_owned_views.Loud) throws(RydshiftMirror.Panic) -> () in
+                    try crate.map_owned_views.Loud._drop(dropped)
+                }).dropping({ (dropped: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    try crate.map_owned_views.Noisy._drop(dropped)
+                })
+                var live_keys: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let first: Swift.Optional<crate.map_owned_views.Noisy> = try keys.next()
+                    var live_first: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            var value: RydshiftMirror.Arguments
+                            let args: RydshiftMirror.Tuple1<Swift.Optional<crate.map_owned_views.Noisy>> = RydshiftMirror.Tuple1(first)
+                            let value_1: Swift.Optional<crate.map_owned_views.Noisy> = args._0
+                            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Option<crate.map_owned_views.Noisy>.Debug<crate.map_owned_views.impl0>.fmt(value_1, formatter)
+                            })]
+                            value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("never reached "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                            try RydshiftMirror.Io.print(value)
+                        }
+                        if RydshiftMirror.Live.holds(live_first) {
+                            live_first = false
+                            if case .`some`(let payload) = first {
+                                try crate.map_owned_views.Noisy._drop(payload)
+                            }
+                        }
+                        if RydshiftMirror.Live.holds(live_keys) {
+                            live_keys = false
+                            try keys.drop()
+                        }
+                        if RydshiftMirror.Live.holds(live_map) {
+                            live_map = false
+                            try map.drop()
+                        }
+                        return
+                    } catch let panic {
+                        RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_first) {
+                                if case .`some`(let payload) = first {
+                                    try crate.map_owned_views.Noisy._drop(payload)
+                                }
+                            }
+                        })
+                        throw panic
+                    }
+                } catch let panic_1 {
+                    RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_keys) {
+                            try keys.drop()
+                        }
+                    })
+                    throw panic_1
+                }
+            } catch let panic_2 {
+                RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_map) {
+                        try map.drop()
+                    }
+                })
+                throw panic_2
+            }
+        }
+
+        public enum drop_glue_0: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<crate.map_owned_views.Noisy>
+
+            public static func drop(_ value: RydshiftMirror.Iter<crate.map_owned_views.Noisy>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_1: RydshiftMirror.DropGlue {
+            public typealias Value = crate.map_owned_views.Noisy
+
+            public static func drop(_ value: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> () {
+                try crate.map_owned_views.Noisy._drop(value)
+            }
+        }
+
+        public enum drop_glue_2: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<crate.map_owned_views.Noisy>
+
+            public static func drop(_ value: RydshiftMirror.Iter<crate.map_owned_views.Noisy>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+    }
+}

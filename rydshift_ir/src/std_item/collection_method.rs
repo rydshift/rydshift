@@ -40,6 +40,9 @@ pub enum CollectionOperation {
     Clear,
     Keys,
     Values,
+    /// A map's keys or values by value, the other half of each entry dropped as it is taken.
+    IntoKeys,
+    IntoValues,
     ValuesMut,
     Iter,
     IterMut,
@@ -126,13 +129,15 @@ impl CollectionCall {
     /// Whether the method never drops a value it is given or holds.
     pub(super) fn keeps_values(self) -> bool {
         // These remove values without returning them; a reserve drops those a hash that
-        // panics leaves unplaced.
+        // panics leaves unplaced, and a map's keys or values by value the other halves.
         let removes = matches!(
             self.operation,
             CollectionOperation::Clear
                 | CollectionOperation::Retain
                 | CollectionOperation::Truncate
                 | CollectionOperation::Drain
+                | CollectionOperation::IntoKeys
+                | CollectionOperation::IntoValues
                 | CollectionOperation::Reserve
                 | CollectionOperation::ReserveExact
         );
@@ -199,6 +204,8 @@ impl CollectionOperation {
             "clear" => Self::Clear,
             "keys" => Self::Keys,
             "values" => Self::Values,
+            "into_keys" => Self::IntoKeys,
+            "into_values" => Self::IntoValues,
             "values_mut" => Self::ValuesMut,
             "iter" => Self::Iter,
             "iter_mut" => Self::IterMut,

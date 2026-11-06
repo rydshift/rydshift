@@ -123,7 +123,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let records = records?;
         // A clone that panics drops the clones already made, with their glue.
         let cloning = member == TraitRecordMember::Clone;
-        let glue = |part: Option<&Type>| part.and_then(|part| self.drop_function(part, span));
+        let glue = |part: Option<&Type>| part.and_then(|part| self.drop_function(part));
         match ty.peel_references() {
             Type::Tuple(parts) => {
                 let mut arguments = vec![self.js.array(records)];
@@ -178,7 +178,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     records.push(self.table_group());
                 }
                 if cloning && matches!(std_type, StdType::HashMap | StdType::BTreeMap) {
-                    records.extend(self.entry_glue(arguments.first(), arguments.get(1), span));
+                    records.extend(self.entry_glue(arguments.first(), arguments.get(1)));
                 } else if cloning
                     && matches!(
                         std_type,
@@ -326,6 +326,8 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::HashMapIter
         | StdType::MapValues
         | StdType::MapKeys
+        | StdType::MapIntoKeys
+        | StdType::MapIntoValues
         | StdType::Iterated(_)
         | StdType::BTreeMapRange
         | StdType::HashEntry(_)

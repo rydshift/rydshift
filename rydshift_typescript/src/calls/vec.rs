@@ -157,9 +157,9 @@ impl<'a> TsCodegen<'_, 'a> {
             && method != VecMethod::IterMut
             && method != VecMethod::IterMutObjects
         {
-            let element_glue = element.and_then(|element| self.drop_function(element, span));
+            let element_glue = element.and_then(|element| self.drop_function(element));
             let key_glue = (function == VecFunction::DedupByKey)
-                .then(|| self.key_glue(impls, StdTrait::PartialEq, span))
+                .then(|| self.key_glue(impls, StdTrait::PartialEq))
                 .flatten();
             match key_glue {
                 Some(key_glue) => {
@@ -264,7 +264,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // The closure takes the index as the runtime holds a `usize`, which the call's integer
         // sites make it convert.
         let mut handed = vec![count, make];
-        handed.extend(self.drop_function(element, span));
+        handed.extend(self.drop_function(element));
         js.call(
             self.runtime_member(RuntimeValue::Vec, VecMethod::FromFn.as_str()),
             handed,

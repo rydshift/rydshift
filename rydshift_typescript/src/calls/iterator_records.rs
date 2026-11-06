@@ -42,7 +42,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(size_hint),
                 Vec::new(),
                 item.as_ref(),
-                span,
             ));
         };
         let Some(implementation) = self.index.implementation(bound.trait_ref.trait_id, *symbol)
@@ -122,7 +121,7 @@ impl<'a> TsCodegen<'_, 'a> {
             })
             .collect();
         let item = instantiate_type(&item_type.ty, &bound.type_arguments);
-        Some(self.iterator_record_value(next, size_hint, overrides, Some(&item), span))
+        Some(self.iterator_record_value(next, size_hint, overrides, Some(&item)))
     }
 
     /// A member of an `Iterator` record: a function of the iterator.
@@ -174,7 +173,6 @@ impl<'a> TsCodegen<'_, 'a> {
         size_hint: Option<JsExpression<'a>>,
         overrides: Vec<(String, JsExpression<'a>)>,
         item: Option<&Type>,
-        span: SpanId,
     ) -> JsExpression<'a> {
         let mut members = vec![(IteratorRecordMethod::Next.as_str().to_string(), next)];
         if let Some(size_hint) = size_hint {
@@ -184,7 +182,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ));
         }
         members.extend(overrides);
-        let glue = item.and_then(|item| self.drop_function(item, span));
+        let glue = item.and_then(|item| self.drop_function(item));
         let member =
             self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Item));
         if let (Some(glue), Some(member)) = (glue, member) {
@@ -262,6 +260,10 @@ fn owned_item(iterator: &Type) -> Option<Type> {
         arguments.first().cloned()
     } else if *std_type == StdType::HashMapIntoIter {
         Some(Type::Tuple(arguments.iter().take(2).cloned().collect()))
+    } else if *std_type == StdType::MapIntoKeys {
+        arguments.first().cloned()
+    } else if *std_type == StdType::MapIntoValues {
+        arguments.get(1).cloned()
     } else {
         None
     }

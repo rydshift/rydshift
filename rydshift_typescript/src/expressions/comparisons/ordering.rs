@@ -109,7 +109,7 @@ impl<'a> TsCodegen<'_, 'a> {
         ) else {
             return js.undefined();
         };
-        let glue = self.drop_function(&receiver.ty, span);
+        let glue = self.drop_function(&receiver.ty);
         js.call(
             self.runtime_member(RuntimeValue::Cmp, choice.as_str()),
             values.chain([ord, order]).chain(glue),

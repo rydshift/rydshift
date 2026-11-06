@@ -62,7 +62,7 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitMethod::ToOwned.as_str().to_string(),
             self.js.arrow_expr(vec![self.value_parameter(bound)], owned),
         )];
-        let glue = self.drop_function(&owned_type(&bound.trait_ref.self_ty), span);
+        let glue = self.drop_function(&owned_type(&bound.trait_ref.self_ty));
         let member =
             self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Owned));
         if let (Some(glue), Some(member)) = (glue, member) {
@@ -146,7 +146,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         if let Type::Slice(element) = self_ty {
             let mut operands = vec![value, self.trait_record(clone, span)?];
-            operands.extend(self.drop_function(element, span));
+            operands.extend(self.drop_function(element));
             return Some(self.js.call(
                 self.runtime_member(RuntimeValue::Vec, VecMethod::ToVec.as_str()),
                 operands,

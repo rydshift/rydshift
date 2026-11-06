@@ -78,7 +78,7 @@ function groupedTotals(readings: Reading[]): [string, [number, number]][] {
 		place2[1] = Usize.add(place2[1], value2);
 		return groups;
 	});
-	let sorted: [string, [number, number]][] = Iter.collectVec(HashMap.iter(groups2));
+	let sorted: [string, [number, number]][] = Iter.collectVec(HashMap.intoIter(groups2));
 	Vec.sortByKey(sorted, (parameter: [string, [number, number]]): string => {
 		let station!: string;
 		const patternValue = parameter;
@@ -221,7 +221,7 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 				}
 			}
 			const counts2: HashMap<string, number, RandomState> = Iter.fold(held2, s2, s3);
-			let sorted: [string, number][] = Iter.collectVec(HashMap.iter(counts2));
+			let sorted: [string, number][] = Iter.collectVec(HashMap.intoIter(counts2));
 			Vec.sortByKey(sorted, (parameter: [string, number]): string => {
 				let initial2!: string;
 				const patternValue = parameter;
@@ -481,7 +481,7 @@ export function main(): undefined {
 		name: "(&str, usize)",
 		identity: "a50841467abcb5670c8abe4e3b89b2e2"
 	}, HashMap.WIDE);
-	let lookupRows: [string, number][] = Iter.collectVec(HashMap.iter(lookup));
+	let lookupRows: [string, number][] = Iter.collectVec(HashMap.intoIter(lookup));
 	Vec.sortByKey(lookupRows, (parameter2: [string, number]): string => {
 		let color2!: string;
 		const patternValue2 = parameter2;

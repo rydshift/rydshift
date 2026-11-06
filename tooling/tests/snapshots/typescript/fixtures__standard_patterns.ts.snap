@@ -134,7 +134,7 @@ function tally(words: string[]): [string, number][] {
 			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 	}
-	let sorted: [string, number][] = Iter.collectVec(HashMap.iter(counts));
+	let sorted: [string, number][] = Iter.collectVec(HashMap.intoIter(counts));
 	Vec.sort(sorted, Tuple.PartialOrd<[string, number]>([Str.PartialOrd, Usize.PartialOrd]), {
 		size: 24,
 		copy: true,

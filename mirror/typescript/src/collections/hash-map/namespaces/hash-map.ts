@@ -14,6 +14,8 @@ export {
 	valuesMut,
 	iter,
 	intoIter,
+	intoKeys,
+	intoValues,
 	iterMut,
 	drain,
 	retain,

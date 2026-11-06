@@ -94,6 +94,8 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                     | StdType::HashMapIntoIter
                     | StdType::MapValues
                     | StdType::MapKeys
+                    | StdType::MapIntoKeys
+                    | StdType::MapIntoValues
                     | StdType::Iterated(_)
                     | StdType::BTreeMapRange
                     | StdType::CharToLowercase

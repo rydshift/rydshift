@@ -6,8 +6,8 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
-use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, Captures, Type};
 
@@ -41,8 +41,6 @@ pub(crate) enum Glue {
     Runs,
     /// Glue the Swift back end does not generate.
     Untranslated(&'static str),
-    /// The glue of a type of the standard library's the Swift back end does not generate.
-    UntranslatedStd(StdType),
 }
 
 impl Glue {
@@ -50,9 +48,6 @@ impl Glue {
         match (self, other) {
             (Glue::Untranslated(what), _) | (_, Glue::Untranslated(what)) => {
                 Glue::Untranslated(what)
-            }
-            (Glue::UntranslatedStd(std_type), _) | (_, Glue::UntranslatedStd(std_type)) => {
-                Glue::UntranslatedStd(std_type)
             }
             (Glue::Runs, _) | (_, Glue::Runs) => Glue::Runs,
             (Glue::Nothing, Glue::Nothing) => Glue::Nothing,
@@ -200,10 +195,6 @@ impl SwiftCodegen<'_> {
             Glue::Nothing => Some(false),
             Glue::Runs => Some(true),
             Glue::Untranslated(what) => self.unsupported(Some(span), what),
-            Glue::UntranslatedStd(std_type) => self.unsupported(
-                Some(span),
-                &format!("the drop of the standard library's `{std_type:?}`"),
-            ),
         }
     }
 

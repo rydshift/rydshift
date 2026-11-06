@@ -451,7 +451,7 @@ export function main(): undefined {
 		name: "(&str, i32)",
 		identity: "fabdb402c1ddb6548c0b3dee8f42afb0"
 	}, HashMap.WIDE);
-	const sortedMap: BTreeMap<string, number> = Iter.collectBTreeMap(HashMap.iter(fromMap), Str.Ord, Str.PartialEq, {
+	const sortedMap: BTreeMap<string, number> = Iter.collectBTreeMap(HashMap.intoIter(fromMap), Str.Ord, Str.PartialEq, {
 		size: 24,
 		copy: true,
 		freeze: true,
@@ -551,7 +551,7 @@ export function main(): undefined {
 		name: "(&str, i32)",
 		identity: "fabdb402c1ddb6548c0b3dee8f42afb0"
 	}, HashMap.WIDE);
-	let consumedPairs: [string, number][] = Iter.collectVec(HashMap.iter(consumed));
+	let consumedPairs: [string, number][] = Iter.collectVec(HashMap.intoIter(consumed));
 	Vec.sort(consumedPairs, Tuple.PartialOrd<[string, number]>([Str.PartialOrd, I32.PartialOrd]), {
 		size: 24,
 		copy: true,

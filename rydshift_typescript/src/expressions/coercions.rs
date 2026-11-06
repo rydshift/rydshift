@@ -36,7 +36,7 @@ impl<'a> TsCodegen<'_, 'a> {
             && marker.is_marker()
         {
             let glue = owned
-                .and_then(|owned| self.drop_function(owned, span))
+                .and_then(|owned| self.drop_function(owned))
                 .map(|glue| {
                     (
                         self.runtime_member(RuntimeValue::Dyn, DynDrop::Glue.as_str()),
@@ -72,7 +72,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         // A trait object that owns its value carries the glue that drops it.
         let glue = owned
-            .and_then(|owned| self.drop_function(owned, span))
+            .and_then(|owned| self.drop_function(owned))
             .map(|glue| {
                 (
                     self.runtime_member(RuntimeValue::Dyn, DynDrop::Glue.as_str()),
@@ -123,7 +123,7 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             self.js.spread([record, own])
         };
-        let glue = owned.and_then(|owned| self.drop_function(owned, span));
+        let glue = owned.and_then(|owned| self.drop_function(owned));
         self.js.call(
             self.runtime_member(
                 RuntimeValue::Iter,

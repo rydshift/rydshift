@@ -314,6 +314,7 @@ pub mod iterator_protocol;
 pub mod library_api;
 pub mod library_rest;
 pub mod loop_drops;
+pub mod map_owned_views;
 pub mod module_visibility;
 pub mod object_traits;
 pub mod operand_order_places;

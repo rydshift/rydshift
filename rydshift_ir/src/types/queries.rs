@@ -103,6 +103,13 @@ impl Type {
     /// What an iterator or a future of the standard library owns, which is dropped with it:
     /// the types after what it yields and what names it.
     pub fn owned_by_iterator(std_type: StdType, arguments: &[Type]) -> &[Type] {
+        // A map's iterators by value own each key and value, which are all their arguments.
+        if matches!(
+            std_type,
+            StdType::HashMapIntoIter | StdType::MapIntoKeys | StdType::MapIntoValues
+        ) {
+            return arguments;
+        }
         let named = match std_type {
             StdType::Iterated(iterator) => iterator.named_types().count(),
             StdType::Option
@@ -198,6 +205,8 @@ impl Type {
             | StdType::HashMapIter
             | StdType::MapValues
             | StdType::MapKeys
+            | StdType::MapIntoKeys
+            | StdType::MapIntoValues
             | StdType::BTreeMapRange
             | StdType::HashEntry(_)
             | StdType::BTreeEntry(_)

@@ -5,11 +5,13 @@ use rydshift_ir::TableGroup;
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::{ArgumentLayout, LayoutSite};
+use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::map_halves::Half;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
@@ -113,6 +115,11 @@ impl<'ir> Lowering<'ir, '_> {
                 called("values", Vec::new())
             }
             (Hashed::Map | Hashed::Set, CollectionOperation::Iter) => called("iter", Vec::new()),
+            (Hashed::Map, CollectionOperation::IntoKeys | CollectionOperation::IntoValues) => {
+                let half = Half::of(method.operation == CollectionOperation::IntoKeys);
+                let map = arguments.first().map(|map| &map.ty)?;
+                self.map_half(receiver.clone(), map, CollectionKind::HashMap, half, span)?
+            }
             (Hashed::Map | Hashed::Set, CollectionOperation::Drain) => {
                 let drained = called("drain", Vec::new());
                 match drained_item(hashed, parts) {
@@ -205,6 +212,8 @@ impl<'ir> Lowering<'ir, '_> {
             (
                 Hashed::Set,
                 CollectionOperation::ValuesMut
+                | CollectionOperation::IntoKeys
+                | CollectionOperation::IntoValues
                 | CollectionOperation::IterMut
                 | CollectionOperation::GetMut
                 | CollectionOperation::ContainsKey

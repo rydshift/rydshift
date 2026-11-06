@@ -96,7 +96,7 @@ impl<'a> TsCodegen<'_, 'a> {
             (StdAssociatedType::IntoIter, Some(iterator)),
             (StdAssociatedType::Item, item.as_ref()),
         ] {
-            if let Some(glue) = ty.and_then(|ty| self.drop_function(ty, span))
+            if let Some(glue) = ty.and_then(|ty| self.drop_function(ty))
                 && let Some(member) =
                     self.associated_drop_member_name(&AssociatedTypeId::Std(associated))
             {
@@ -127,7 +127,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .nested
                 .iter()
                 .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator))
-                .and_then(|proof| self.drop_function(&proof.trait_ref.self_ty, span)),
+                .and_then(|proof| self.drop_function(&proof.trait_ref.self_ty)),
             ProofSource::Local(_)
             | ProofSource::EnclosingBound { .. }
             | ProofSource::AssociatedTypeBound { .. }

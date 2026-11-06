@@ -51,7 +51,7 @@ impl<'a> TsCodegen<'_, 'a> {
             && let Some(span) = self.symbol_span(destructor)
         {
             let mut values = vec![self.js.ident(value)];
-            values.extend(self.destructor_arguments(adt, destructor, arguments, value, span));
+            values.extend(self.destructor_arguments(adt, destructor, arguments, value));
             let call = self.js.call(self.symbol(destructor, span), values);
             body.push(self.js.expr_stmt(call));
         }
@@ -166,7 +166,6 @@ impl<'a> TsCodegen<'_, 'a> {
         destructor: SymbolId,
         arguments: &[Type],
         value: &str,
-        span: SpanId,
     ) -> Vec<JsExpression<'a>> {
         let kept = || {
             self.js.index(
@@ -177,18 +176,13 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut handed: Vec<JsExpression<'a>> = (0..self.destructor_record_types(adt).len())
             .map(|index| self.js.index(kept(), self.js.number(index_number(index))))
             .collect();
-        handed.extend(self.destructor_glue(destructor, arguments, span));
+        handed.extend(self.destructor_glue(destructor, arguments));
         handed
     }
 
     /// What a destructor is handed for the type parameters of its impl: the glue of the
     /// arguments the dropped type gives them.
-    fn destructor_glue(
-        &self,
-        destructor: SymbolId,
-        arguments: &[Type],
-        span: SpanId,
-    ) -> Vec<JsExpression<'a>> {
+    fn destructor_glue(&self, destructor: SymbolId, arguments: &[Type]) -> Vec<JsExpression<'a>> {
         let (Some(implementation), Some(declaration)) = (
             self.index.implementation_of(destructor),
             self.index.function(destructor),
@@ -217,7 +211,6 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(&implementation.generics),
             &declaration.function.generics,
             &selected,
-            span,
         )
     }
 

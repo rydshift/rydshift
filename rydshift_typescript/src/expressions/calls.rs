@@ -270,7 +270,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 callee.parent_generics,
                 &callee.function.generics,
                 &call.type_arguments,
-                span,
             ));
         }
         values
@@ -381,7 +380,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 &declaration.generics,
                 &declared.generics,
                 type_arguments,
-                span,
             ));
         }
         values

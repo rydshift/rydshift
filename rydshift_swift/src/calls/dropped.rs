@@ -81,7 +81,8 @@ impl Lowering<'_, '_> {
 
 /// Whether the back end runs the glue of what `item` drops inside the library: the part of a
 /// result an unwrap or an expect gives up as it panics, the items an iterator's method passes
-/// over, which the iterator drops (`Iter.dropping`), what a hash map or set drops, which its
+/// over, which the iterator drops (`Iter.dropping`), the half of each entry a map by value does
+/// not give (`map_halves.rs`), what a hash map or set drops, which its
 /// method is handed the drops of (`hash_drops.rs`), the hook `set_hook` replaces, the
 /// `Owning` the runtime drops, and a sum's or a product's iterator, which its fold drops as it
 /// ends, with the total a `None` or an `Err` ended (`iterators/accumulated.rs`).
@@ -98,6 +99,9 @@ pub(super) fn drops_given_up(item: StdItem) -> bool {
                 | CollectionOperation::Retain
                 | CollectionOperation::Drain
                 | CollectionOperation::Reserve,
+        }) | StdItem::CollectionMethod(CollectionCall {
+            kind: CollectionKind::HashMap | CollectionKind::BTreeMap,
+            operation: CollectionOperation::IntoKeys | CollectionOperation::IntoValues,
         }) | StdItem::CollectionMethod(CollectionCall {
             kind: CollectionKind::BTreeMap | CollectionKind::BTreeSet,
             operation: CollectionOperation::Insert

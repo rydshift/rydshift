@@ -168,8 +168,8 @@ impl<'a> TsCodegen<'_, 'a> {
             values.push(record);
         }
         // The runtime drops what a method removes with the glue it is handed.
-        let glue = |ty: Option<&Type>| ty.and_then(|ty| self.drop_function(ty, span));
-        let entry_glue = || self.entry_glue(first, second, span);
+        let glue = |ty: Option<&Type>| ty.and_then(|ty| self.drop_function(ty));
+        let entry_glue = || self.entry_glue(first, second);
         // A hash map that makes room may move its entries, and drops those a hash that panics
         // leaves unplaced.
         let removes_entries = matches!(
@@ -198,10 +198,17 @@ impl<'a> TsCodegen<'_, 'a> {
                     values.extend(entry_glue());
                 } else if operation == CollectionOperation::Entry {
                     values.extend(glue(first));
+                } else if matches!(
+                    operation,
+                    CollectionOperation::IntoKeys | CollectionOperation::IntoValues
+                ) {
+                    if let Some(table) = arguments.first() {
+                        values.extend(self.map_by_value_glue(call.kind, &table.ty));
+                    }
                 } else if operation == CollectionOperation::Drain {
                     if let (Some(key), Some(value)) = (first, second) {
                         let entry = Type::Tuple(vec![key.clone(), value.clone()]);
-                        values.extend(self.drop_function(&entry, span));
+                        values.extend(self.drop_function(&entry));
                     }
                 } else if removes_entries {
                     values.extend(entry_glue());
@@ -251,13 +258,12 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         key: Option<&Type>,
         value: Option<&Type>,
-        span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let fields: Vec<(String, JsExpression<'a>)> =
             [(EntryGlue::Key, key), (EntryGlue::Value, value)]
                 .into_iter()
                 .filter_map(|(part, ty)| {
-                    Some((part.as_str().to_string(), self.drop_function(ty?, span)?))
+                    Some((part.as_str().to_string(), self.drop_function(ty?)?))
                 })
                 .collect();
         (!fields.is_empty()).then(|| self.js.object(fields))
@@ -281,11 +287,12 @@ pub(crate) fn hands_drop_glue(item: StdItem) -> bool {
         StdItem::Vec(function) => hands_element_glue(function),
         // The value a `repeat_n` holds is dropped with the glue it is handed too.
         StdItem::Iter(function) => hands_item_glue(function) || function == IterFunction::RepeatN,
-        // A collection built from values drops the ones a later one replaces, and an entry
-        // the value it does not keep.
+        // A collection built from values drops the ones a later one replaces, an entry the
+        // value it does not keep, and a map by value what it still holds.
         StdItem::Collection(function) => matches!(
             function,
             CollectionFunction::From(_)
+                | CollectionFunction::IntoIter(CollectionKind::HashMap | CollectionKind::BTreeMap)
                 | CollectionFunction::Collect(_)
                 | CollectionFunction::CollectOption(_)
                 | CollectionFunction::CollectResult(_)

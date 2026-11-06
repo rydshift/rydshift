@@ -28,6 +28,8 @@ pub fn collection_member(operation: CollectionOperation) -> &'static str {
         CollectionOperation::Clear => "clear",
         CollectionOperation::Keys => "keys",
         CollectionOperation::Values => "values",
+        CollectionOperation::IntoKeys => "intoKeys",
+        CollectionOperation::IntoValues => "intoValues",
         CollectionOperation::ValuesMut => "valuesMut",
         CollectionOperation::Iter => "iter",
         CollectionOperation::IterMut => "iterMut",

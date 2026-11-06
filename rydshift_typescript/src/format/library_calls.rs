@@ -50,7 +50,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 arguments
                     .first()
                     .and_then(|slice| element_of(&slice.ty))
-                    .and_then(|element| self.drop_function(element, span)),
+                    .and_then(|element| self.drop_function(element)),
             );
             return js.call(self.runtime_member(namespace, member), operands);
         }
@@ -59,10 +59,10 @@ impl<'a> TsCodegen<'_, 'a> {
         if hands_drop_glue(item) {
             let value_glue = arguments
                 .first()
-                .and_then(|value| self.drop_function(&value.ty, span));
+                .and_then(|value| self.drop_function(&value.ty));
             let key_glue = impls
                 .first()
-                .and_then(|key| self.drop_function(&key.trait_ref.self_ty, span));
+                .and_then(|key| self.drop_function(&key.trait_ref.self_ty));
             if key_glue.is_some() {
                 operands.push(value_glue.unwrap_or_else(|| js.undefined()));
                 operands.extend(key_glue);

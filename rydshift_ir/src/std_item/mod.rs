@@ -238,6 +238,10 @@ pub enum StdType {
     HashMapIter,
     MapValues,
     MapKeys,
+    /// A map's `IntoValues`, which owns the map: each item drops the key beside it.
+    MapIntoValues,
+    /// A map's `IntoKeys`, which owns the map: each item drops the value beside it.
+    MapIntoKeys,
     BTreeMapRange,
     HashEntry(EntryVariant),
     BTreeEntry(EntryVariant),

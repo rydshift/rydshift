@@ -56,10 +56,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 operands.push(through_reference(held.first()));
                 // The payload an insert replaces is dropped by the runtime.
                 if function == OptionResultFunction::OptionInsert {
-                    operands.extend(
-                        held.first()
-                            .and_then(|payload| self.drop_function(payload, span)),
-                    );
+                    operands.extend(held.first().and_then(|payload| self.drop_function(payload)));
                 }
                 js.call(
                     self.runtime_member(namespace, option_result_method(function).as_str()),
@@ -271,10 +268,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     RuntimeValue::Option
                 };
                 let mut operands: Vec<JsExpression<'a>> = values.collect();
-                let glue: Vec<Option<JsExpression<'a>>> = held
-                    .iter()
-                    .map(|part| self.drop_function(part, span))
-                    .collect();
+                let glue: Vec<Option<JsExpression<'a>>> =
+                    held.iter().map(|part| self.drop_function(part)).collect();
                 if glue.iter().any(Option::is_some) {
                     operands.extend(
                         glue.into_iter()

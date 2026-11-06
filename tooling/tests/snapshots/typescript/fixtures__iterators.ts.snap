@@ -646,7 +646,7 @@ export function main(): undefined {
 		name: "(i32, &str)",
 		identity: "906ed1eb61838cf8d1bb87a141addd68"
 	}, HashMap.WIDE);
-	let pairs: [number, string][] = Iter.collectVec(HashMap.iter(map));
+	let pairs: [number, string][] = Iter.collectVec(HashMap.intoIter(map));
 	Vec.sort(pairs, Tuple.PartialOrd<[number, string]>([I32.PartialOrd, Str.PartialOrd]), {
 		size: 24,
 		copy: true,

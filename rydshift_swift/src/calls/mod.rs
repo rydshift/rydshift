@@ -24,6 +24,7 @@ mod joins;
 mod lending;
 mod library;
 mod located;
+mod map_halves;
 mod mem;
 mod non_zero;
 mod numbers;

@@ -29,7 +29,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::Iterated(_)
             | StdType::VecSplice
             | StdType::Peekable
-            | StdType::MapKeys => part(0),
+            | StdType::MapKeys
+            | StdType::MapIntoKeys => part(0),
             // Each item is a slice of the elements.
             StdType::Windows | StdType::Chunks => js.ty_array(part(0)),
             StdType::SliceIterMut => {
@@ -49,7 +50,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdType::HashMapIntoIter | StdType::HashMapIter | StdType::BTreeMapRange => {
                 js.ty_tuple(vec![part(0), part(1)])
             }
-            StdType::MapValues => part(1),
+            StdType::MapValues | StdType::MapIntoValues => part(1),
             StdType::Option
             | StdType::Result
             | StdType::String
@@ -187,6 +188,8 @@ impl<'a> TsCodegen<'_, 'a> {
             StdType::VecSplice => RuntimeType::SpliceIter,
             StdType::Iterated(kind) => return self.iterated_type(*kind, arguments),
             StdType::Iterator
+            | StdType::MapIntoKeys
+            | StdType::MapIntoValues
             | StdType::Option
             | StdType::Result
             | StdType::String

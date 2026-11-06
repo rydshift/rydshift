@@ -5,7 +5,6 @@ use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind, Generics, TraitRef};
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use super::TsCodegen;
@@ -251,13 +250,12 @@ impl<'a> TsCodegen<'_, 'a> {
         parent: &Generics,
         own: &Generics,
         arguments: &[Type],
-        span: SpanId,
     ) -> Vec<JsExpression<'a>> {
         let inherited = type_parameters(None, parent).count();
         let glue = type_parameters(None, own)
             .zip(arguments.iter().skip(inherited))
             .filter(|((_, handed), _)| *handed)
-            .map(|(_, argument)| self.drop_function(argument, span))
+            .map(|(_, argument)| self.drop_function(argument))
             .collect();
         self.trailing_optional(glue)
     }
@@ -269,12 +267,11 @@ impl<'a> TsCodegen<'_, 'a> {
         parent: Option<&Generics>,
         own: &Generics,
         arguments: &[Type],
-        span: SpanId,
     ) -> Vec<JsExpression<'a>> {
         let glue = type_parameters(parent, own)
             .zip(arguments)
             .filter(|((_, handed), _)| *handed)
-            .map(|(_, argument)| self.drop_function(argument, span))
+            .map(|(_, argument)| self.drop_function(argument))
             .collect();
         self.trailing_optional(glue)
     }

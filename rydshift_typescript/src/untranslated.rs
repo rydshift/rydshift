@@ -288,6 +288,8 @@ impl Untranslated {
             | StdType::HashMapIter
             | StdType::MapValues
             | StdType::MapKeys
+            | StdType::MapIntoKeys
+            | StdType::MapIntoValues
             | StdType::BTreeMapRange
             | StdType::HashEntry(_)
             | StdType::BTreeEntry(_)

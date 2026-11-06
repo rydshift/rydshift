@@ -235,10 +235,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(records) = records else {
             return js.undefined();
         };
-        let drops = parts.iter().map(|part| {
-            self.drop_function(part, span)
-                .unwrap_or_else(|| js.undefined())
-        });
+        let drops = parts
+            .iter()
+            .map(|part| self.drop_function(part).unwrap_or_else(|| js.undefined()));
         let made = self.temp("made");
         let cloned = js.call(
             js.member(

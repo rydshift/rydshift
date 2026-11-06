@@ -563,7 +563,7 @@ export function main(): undefined {
 	let clonedMap: HashMap<string, number[], RandomState> = HashMap.Clone(Str.Clone, Vec.Clone(I32.Clone), RandomState.Clone).clone(originalMap);
 	Vec.push(Option.unwrap(HashMap.get(clonedMap, "a")), 9);
 	HashMap.insert(clonedMap, Fmt.display("c", Str.Display.fmt), [4] satisfies number[]);
-	let originalPairs: [string, number[]][] = Iter.collectVec(HashMap.iter(originalMap));
+	let originalPairs: [string, number[]][] = Iter.collectVec(HashMap.intoIter(originalMap));
 	Vec.sort(originalPairs, Tuple.PartialOrd<[string, number[]]>([Str.PartialOrd, Vec.PartialOrd(I32.PartialOrd)]), {
 		size: 48,
 		copy: false,
@@ -571,7 +571,7 @@ export function main(): undefined {
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
 		identity: "8ad3b8eec384316ab6992ae7307506bb"
 	});
-	let clonedPairs: [string, number[]][] = Iter.collectVec(HashMap.iter(clonedMap));
+	let clonedPairs: [string, number[]][] = Iter.collectVec(HashMap.intoIter(clonedMap));
 	Vec.sort(clonedPairs, Tuple.PartialOrd<[string, number[]]>([Str.PartialOrd, Vec.PartialOrd(I32.PartialOrd)]), {
 		size: 48,
 		copy: false,

@@ -15,6 +15,7 @@ import { greaterThan } from "../../cmp/cmp.ts";
 import { of, uncounted } from "../../iter/sources.ts";
 import { dropEach } from "../../vec/element.ts";
 import type { EntryDrops } from "../entry-drops.ts";
+import { entriesByValue, keysByValue, type MapHalf, valuesByValue } from "../map-half.ts";
 import {
   type Handle,
   Node,
@@ -247,6 +248,21 @@ export function valuesMut<K, V>(self: BTreeMap<K, V>): ArrayIter<Ref<V>> {
 
 export function iter<K, V>(self: BTreeMap<K, V>): ArrayIter<[K, V]> {
   return of(pairs(self));
+}
+
+/** The map turned into an iterator of its pairs, which drops by `drops` those it still holds as it drops. */
+export function intoIter<K, V>(self: BTreeMap<K, V>, drops?: EntryDrops<K, V>): ArrayIter<[K, V]> {
+  return entriesByValue(pairs(self), drops);
+}
+
+/** `into_keys`: the map's keys by value, each value dropped as its key is taken. */
+export function intoKeys<K, V>(self: BTreeMap<K, V>, drops?: EntryDrops<K, V>): MapHalf<K, V, K> {
+  return keysByValue(intoIter(self, drops), drops);
+}
+
+/** `into_values`: the map's values by value, each key dropped as its value is taken. */
+export function intoValues<K, V>(self: BTreeMap<K, V>, drops?: EntryDrops<K, V>): MapHalf<K, V, V> {
+  return valuesByValue(intoIter(self, drops), drops);
 }
 
 export function iterMut<K, V>(self: BTreeMap<K, V>): ArrayIter<[K, Ref<V>]> {

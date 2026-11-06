@@ -13,6 +13,7 @@ import { panic, unwinding, withCleanup } from "../../lang/panic.ts";
 import { of } from "../../iter/sources.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
 import type { EntryDrops } from "../entry-drops.ts";
+import { entriesByValue, keysByValue, type MapHalf, valuesByValue } from "../map-half.ts";
 import { type BuildHasher, hashOne } from "../../hash/build.ts";
 import { BuildHasherRandomState, type RandomState, newRandomState } from "../../hash/random.ts";
 import { type HashDrain, drainStore } from "./drain.ts";
@@ -421,9 +422,31 @@ export function DefaultHashMap<K, V, S>(
   return { default: () => withDefaultHasher(keyHash, keyEq, stateDefault, build, layout, group) };
 }
 
-/** The map turned into an iterator of its entries, which drops the state that made its hashers. */
-export function intoIter<K, V, S>(self: HashMap<K, V, S>, dropState: (state: S) => void): ArrayIter<[K, V]> {
-  const entries = iter(self);
-  dropState(self.state);
+/**
+ * The map turned into an iterator of its entries, which drops the state that made its hashers,
+ * and by `drops` the entries it still holds as it drops; a panic of the state's drop drops them.
+ */
+export function intoIter<K, V, S>(
+  self: HashMap<K, V, S>,
+  dropState?: (state: S) => void,
+  drops?: EntryDrops<K, V>,
+): ArrayIter<[K, V]> {
+  const entries = entriesByValue(Array.from(self), drops);
+  try {
+    dropState?.(self.state);
+  } catch (thrown) {
+    unwinding(thrown, () => entries.drop());
+    throw thrown;
+  }
   return entries;
+}
+
+/** `into_keys`: the map's keys by value, each value dropped as its key is taken. */
+export function intoKeys<K, V, S>(self: HashMap<K, V, S>, dropState?: (state: S) => void, drops?: EntryDrops<K, V>): MapHalf<K, V, K> {
+  return keysByValue(intoIter(self, dropState, drops), drops);
+}
+
+/** `into_values`: the map's values by value, each key dropped as its value is taken. */
+export function intoValues<K, V, S>(self: HashMap<K, V, S>, dropState?: (state: S) => void, drops?: EntryDrops<K, V>): MapHalf<K, V, V> {
+  return valuesByValue(intoIter(self, dropState, drops), drops);
 }

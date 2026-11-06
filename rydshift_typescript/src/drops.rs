@@ -32,8 +32,6 @@ use shapes::{StdDrop, std_drop};
 enum DropSupport {
     None,
     Plain,
-    /// It has drop glue, and part of it is not generated yet.
-    Unsupported,
 }
 
 #[derive(Clone, Copy)]
@@ -106,7 +104,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdDrop::Lock
                 | StdDrop::Poisoned
                 | StdDrop::TryLocked => self.parts_support(arguments, visiting),
-                StdDrop::Opaque => self.opaque_support(arguments, visiting),
                 StdDrop::VacantKey => {
                     self.parts_support(arguments.get(..1).unwrap_or_default(), visiting)
                 }
@@ -150,17 +147,6 @@ impl<'a> TsCodegen<'_, 'a> {
         })
     }
 
-    fn opaque_support(&self, fields: &[Type], visiting: &mut HashSet<Type>) -> DropSupport {
-        if fields
-            .iter()
-            .any(|field| self.drop_support(field, visiting) != DropSupport::None)
-        {
-            DropSupport::Unsupported
-        } else {
-            DropSupport::None
-        }
-    }
-
     pub(super) fn local_drop(&self, local: LocalId) -> Option<Statement<'a>> {
         let declared = self.body.get()?.local(local)?;
         let support = self.drop_support(&declared.ty, &mut HashSet::new());
@@ -182,21 +168,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     None => Some(self.js.block(drops)),
                 }
             }
-            DropSupport::Unsupported => {
-                self.reject_unsupported_drop(&declared.ty, declared.span);
-                None
-            }
         }
-    }
-
-    fn reject_unsupported_drop(&self, ty: &Type, span: SpanId) {
-        self.error(
-            span,
-            format!(
-                "rydshift: dropping a value of type `{}` is not generated yet",
-                self.drop_type_name(ty)
-            ),
-        );
     }
 
     pub(super) fn register_drop_flag(
@@ -355,7 +327,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn reject_temporary(&self, expression: &Expression) -> bool {
         match self.drop_support(&expression.ty, &mut HashSet::new()) {
             DropSupport::None => false,
-            DropSupport::Plain | DropSupport::Unsupported => {
+            DropSupport::Plain => {
                 self.error(
                     expression.span,
                     format!(
@@ -387,7 +359,6 @@ impl<'a> TsCodegen<'_, 'a> {
 
 fn merge_support(left: DropSupport, right: DropSupport) -> DropSupport {
     match (left, right) {
-        (DropSupport::Unsupported, _) | (_, DropSupport::Unsupported) => DropSupport::Unsupported,
         (DropSupport::Plain, _) | (_, DropSupport::Plain) => DropSupport::Plain,
         (DropSupport::None, DropSupport::None) => DropSupport::None,
     }

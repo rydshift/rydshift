@@ -646,7 +646,7 @@ export function main(): undefined {
 		const word2: string = item2;
 		Vec.push(BTreeMap.orDefaultValue(BTreeMap.entry(grouped, Option.unwrapOr(Iter.next(Str.chars(word2)), "")), Vec.Default<string>()), word2);
 	}
-	const orderedCounts: BTreeMap<string, number> = Iter.collectBTreeMap(HashMap.iter(counts), Str.Ord, Str.PartialEq, {
+	const orderedCounts: BTreeMap<string, number> = Iter.collectBTreeMap(HashMap.intoIter(counts), Str.Ord, Str.PartialEq, {
 		size: 24,
 		copy: true,
 		freeze: true,

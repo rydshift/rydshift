@@ -9,7 +9,6 @@ use std::collections::HashSet;
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::expression::StdField;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::shapes::{StdDrop, std_drop};
@@ -106,7 +105,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdDrop::Lock
                 | StdDrop::Poisoned
                 | StdDrop::TryLocked
-                | StdDrop::Opaque
                 | StdDrop::Ends
                 | StdDrop::VacantKey => {}
             }
@@ -147,7 +145,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .map(
                 |opaque| match self.drop_support(opaque, &mut HashSet::new()) {
                     DropSupport::Plain => self.glue_function(opaque),
-                    DropSupport::None | DropSupport::Unsupported => None,
+                    DropSupport::None => None,
                 },
             )
             .collect();
@@ -155,16 +153,11 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// A function that drops a value of `ty`, to be called by code that does not know the
-    /// type. `None` when the type has no drop glue, and when its glue is not generated, which
-    /// is reported at `span`.
-    pub(crate) fn drop_function(&self, ty: &Type, span: SpanId) -> Option<JsExpression<'a>> {
+    /// type. `None` when the type has no drop glue.
+    pub(crate) fn drop_function(&self, ty: &Type) -> Option<JsExpression<'a>> {
         match self.drop_support(ty, &mut HashSet::new()) {
             DropSupport::None => None,
             DropSupport::Plain => self.glue_function(ty),
-            DropSupport::Unsupported => {
-                self.reject_unsupported_drop(ty, span);
-                None
-            }
         }
     }
 

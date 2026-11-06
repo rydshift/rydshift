@@ -46,8 +46,6 @@ pub(super) enum StdDrop {
     Poisoned,
     /// A `TryLockError`, which holds a `PoisonError` where its lock is poisoned.
     TryLocked,
-    /// It owns values of its type arguments and their drops are not generated.
-    Opaque,
     /// A map's entry, which holds the key it was made with while it is vacant.
     VacantKey,
 }
@@ -167,11 +165,14 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::RangeFrom
         | StdType::RangeTo
         | StdType::RangeToInclusive => StdDrop::Ends,
-        StdType::HashMapIntoIter => StdDrop::Opaque,
         StdType::HashEntry(_) | StdType::BTreeEntry(_) => StdDrop::VacantKey,
-        StdType::Iterator | StdType::Iterated(_) | StdType::Peekable | StdType::Future => {
-            StdDrop::Iterator
-        }
+        StdType::Iterator
+        | StdType::Iterated(_)
+        | StdType::Peekable
+        | StdType::Future
+        | StdType::HashMapIntoIter
+        | StdType::MapIntoKeys
+        | StdType::MapIntoValues => StdDrop::Iterator,
         StdType::VecSplice => StdDrop::Splices,
         StdType::Mutex | StdType::RwLock => StdDrop::Lock,
     }

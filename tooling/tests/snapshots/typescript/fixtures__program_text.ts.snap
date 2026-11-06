@@ -481,7 +481,7 @@ function concordance(text: string): [string, number[]][] {
 			}
 		}
 	}
-	let rows: [string, number[]][] = Iter.collectVec(HashMap.iter(positions));
+	let rows: [string, number[]][] = Iter.collectVec(HashMap.intoIter(positions));
 	Vec.sortBy(rows, (left: [string, number[]], right: [string, number[]]): OrderingType => {
 		return Str.Ord.cmp(left[0], right[0]);
 	}, {
