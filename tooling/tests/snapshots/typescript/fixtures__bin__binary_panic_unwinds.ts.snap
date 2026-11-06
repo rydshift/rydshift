@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { I32, Str, Fmt, print, Process, panicArguments, unwinding, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/bin/binary_panic_unwinds.rs", 12, 9);
 function dropGlue0(value: Guard): void {
 	drop(value);
 }
@@ -48,7 +49,7 @@ function check(value: number): number {
 					precision: null,
 					debugHex: null
 				}]);
-				panicArguments(v, Location.at("fixtures/src/bin/binary_panic_unwinds.rs", 12, 9));
+				panicArguments(v, panicSite0);
 			}
 			return value;
 		} catch (thrown) {

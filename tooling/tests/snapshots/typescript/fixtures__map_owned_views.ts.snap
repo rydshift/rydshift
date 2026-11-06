@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { I32, U32, Usize, Str, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Hasher, RandomState, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/map_owned_views.rs", 85, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -1059,7 +1060,7 @@ export function drop_2(self: Loud): undefined {
 	}]);
 	print(v);
 	if (Str.PartialEq.eq(self[0], "explodes")) {
-		panicArguments(Fmt.compose(["a value's drop panicked"], [], []), Location.at("fixtures/src/map_owned_views.rs", 85, 13));
+		panicArguments(Fmt.compose(["a value's drop panicked"], [], []), panicSite0);
 	}
 }
 export function panicCaseOtherHalfPanics(): undefined {

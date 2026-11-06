@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { Str, Fmt, print, Process, panicArguments, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/bin/binary_drop_panic.rs", 13, 13);
 function dropGlue0(value: Guard): void {
 	drop(value);
 }
@@ -41,7 +42,7 @@ export function drop(self: Guard): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, Location.at("fixtures/src/bin/binary_drop_panic.rs", 13, 13));
+		panicArguments(v2, panicSite0);
 	}
 }
 function main(): undefined {

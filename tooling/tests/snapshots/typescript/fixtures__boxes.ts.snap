@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { I32, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, Ordering, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/boxes.rs", 141, 9);
 function dropGlue1(value: Noisy): void {
 	drop(value);
 }
@@ -627,7 +628,7 @@ export function panicCaseBoxedValueDroppedWhileUnwinding(): undefined {
 					precision: null,
 					debugHex: null
 				}]);
-				panicArguments(v, Location.at("fixtures/src/boxes.rs", 141, 9));
+				panicArguments(v, panicSite0);
 			}
 		} catch (thrown) {
 			unwound = true;

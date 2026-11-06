@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { I64, Isize, U64, Usize, F64, Bool, Str, Fmt, Formatter, Dyn, Closure, format, print, Vec, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, deref, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_bank.rs", 329, 5);
 function dropGlue0(value: AccountRule): void {
 	Closure.drop(value.check);
 }
@@ -1661,5 +1662,5 @@ export function panicCaseOverdraw(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, Location.at("fixtures/src/program_bank.rs", 329, 5));
+	panicArguments(v, panicSite0);
 }

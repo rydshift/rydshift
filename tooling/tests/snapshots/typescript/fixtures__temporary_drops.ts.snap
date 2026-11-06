@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { Usize, Str, Fmt, print, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/temporary_drops.rs", 101, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -694,7 +695,7 @@ function conditionChain(limit: number): undefined {
 }
 function boom(): number {
 	print(Fmt.compose(["boom\n"], [], []));
-	panicArguments(Fmt.compose(["boom"], [], []), Location.at("fixtures/src/temporary_drops.rs", 101, 5));
+	panicArguments(Fmt.compose(["boom"], [], []), panicSite0);
 }
 export function main(): undefined {
 	let v!: Arguments;

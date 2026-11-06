@@ -3,6 +3,8 @@ source: tooling/tests/generated.rs
 ---
 import { I64, Isize, Usize, Char, Str, Fmt, Formatter, print, Vec, ok, err, panicArguments, panicLiteral, Option, Result, Range, HashMap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ParseIntError, OrderingType, FmtError, RandomState } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_tokenizer.rs", 220, 22);
+const panicSite1 = Location.at("fixtures/src/program_tokenizer.rs", 254, 5);
 type Token = {
 	readonly tag: "Number";
 	0: bigint;
@@ -974,7 +976,7 @@ function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomS
 		}
 		if (!matched2 && true) {
 			matched2 = true;
-			panicArguments(Fmt.compose(["internal error: entered unreachable code: parser only builds binary operator nodes"], [], []), Location.at("fixtures/src/program_tokenizer.rs", 220, 22));
+			panicArguments(Fmt.compose(["internal error: entered unreachable code: parser only builds binary operator nodes"], [], []), panicSite0);
 		}
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
@@ -1119,5 +1121,5 @@ export function panicCaseParseError(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, Location.at("fixtures/src/program_tokenizer.rs", 254, 5));
+	panicArguments(v, panicSite1);
 }

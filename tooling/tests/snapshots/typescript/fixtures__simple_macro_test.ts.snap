@@ -3,12 +3,15 @@ source: tooling/tests/generated.rs
 ---
 import { I32, Fmt, print, eprint, panicArguments, panicLiteral, Unit, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/simple_macro_test.rs", 2, 5);
+const panicSite1 = Location.at("fixtures/src/simple_macro_test.rs", 6, 5);
+const panicSite2 = Location.at("fixtures/src/simple_macro_test.rs", 15, 5);
 export function panicCasePanicMacro(): undefined {
-	panicArguments(Fmt.compose(["This is a panic message"], [], []), Location.at("fixtures/src/simple_macro_test.rs", 2, 5));
+	panicArguments(Fmt.compose(["This is a panic message"], [], []), panicSite0);
 }
 export function testAssert(): undefined {
 	if (!true) {
-		panicLiteral("assertion failed: std::hint::black_box(true)", Location.at("fixtures/src/simple_macro_test.rs", 6, 5));
+		panicLiteral("assertion failed: std::hint::black_box(true)", panicSite1);
 	}
 	return;
 }
@@ -39,7 +42,7 @@ export function testDbg(): number {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function panicCaseUnreachableMacro(): undefined {
-	panicLiteral("internal error: entered unreachable code", Location.at("fixtures/src/simple_macro_test.rs", 15, 5));
+	panicLiteral("internal error: entered unreachable code", panicSite2);
 }
 export function main(): undefined {
 	testAssert();

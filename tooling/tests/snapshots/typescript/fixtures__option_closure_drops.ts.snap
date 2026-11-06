@@ -3,6 +3,8 @@ source: tooling/tests/generated.rs
 ---
 import { U32, Usize, Bool, Str, Fmt, Closure, print, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, Option, Result, ref, RefRecord, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/option_closure_drops.rs", 193, 13);
+const panicSite1 = Location.at("fixtures/src/option_closure_drops.rs", 206, 17);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -1307,7 +1309,7 @@ export function panicCaseMapPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/option_closure_drops.rs", 193, 13));
+					panicArguments(v, panicSite0);
 				}
 				return value;
 			}, (): void => {
@@ -1381,7 +1383,7 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 										precision: null,
 										debugHex: null
 									}]);
-									panicArguments(v, Location.at("fixtures/src/option_closure_drops.rs", 206, 17));
+									panicArguments(v, panicSite1);
 								}
 								return value;
 							}, (): void => {

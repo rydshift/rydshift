@@ -3,6 +3,8 @@ source: tooling/tests/generated.rs
 ---
 import { I32, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, OrderingType, Poll, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_async.rs", 100, 9);
+const panicSite1 = Location.at("fixtures/src/program_async.rs", 136, 5);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -735,7 +737,7 @@ function runAll<T>(futures: Dyn<{
 								}
 							}
 							if (!(madeProgress || !Vec.isEmpty(futures))) {
-								panicArguments(Fmt.compose(["executor stalled"], [], []), Location.at("fixtures/src/program_async.rs", 100, 9));
+								panicArguments(Fmt.compose(["executor stalled"], [], []), panicSite0);
 							}
 						} else {
 							break loop;
@@ -1448,7 +1450,7 @@ export function panicCaseAsyncAssertion(): undefined {
 		matched = true;
 		if (!Vec.PartialEq(Str.PartialEq).eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["async result mismatch"], [], [])), Vec.Debug(Str.Debug), Vec.Debug(Str.Debug), Location.at("fixtures/src/program_async.rs", 136, 5));
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["async result mismatch"], [], [])), Vec.Debug(Str.Debug), Vec.Debug(Str.Debug), panicSite1);
 		}
 	}
 	if (!matched) {

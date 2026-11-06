@@ -3,6 +3,23 @@ source: tooling/tests/generated.rs
 ---
 import { I64, Usize, F64, Fmt, Formatter, print, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, Tuple, Range, deref, assignThrough, asRef, Iter, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Ref, OrderingType, FmtError, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_matrix.rs", 13, 9);
+const panicSite1 = Location.at("fixtures/src/program_matrix.rs", 31, 33);
+const panicSite2 = Location.at("fixtures/src/program_matrix.rs", 39, 31);
+const panicSite3 = Location.at("fixtures/src/program_matrix.rs", 44, 38);
+const panicSite4 = Location.at("fixtures/src/program_matrix.rs", 135, 19);
+const panicSite5 = Location.at("fixtures/src/program_matrix.rs", 62, 5);
+const panicSite6 = Location.at("fixtures/src/program_matrix.rs", 72, 5);
+const panicSite7 = Location.at("fixtures/src/program_matrix.rs", 88, 9);
+const panicSite8 = Location.at("fixtures/src/program_matrix.rs", 110, 9);
+const panicSite9 = Location.at("fixtures/src/program_matrix.rs", 119, 41);
+const panicSite10 = Location.at("fixtures/src/program_matrix.rs", 119, 64);
+const panicSite11 = Location.at("fixtures/src/program_matrix.rs", 149, 45);
+const panicSite12 = Location.at("fixtures/src/program_matrix.rs", 164, 5);
+const panicSite13 = Location.at("fixtures/src/program_matrix.rs", 168, 70);
+const panicSite14 = Location.at("fixtures/src/program_matrix.rs", 189, 5);
+const panicSite15 = Location.at("fixtures/src/program_matrix.rs", 222, 11);
+const panicSite16 = Location.at("fixtures/src/program_matrix.rs", 223, 11);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -29,7 +46,7 @@ const Matrix = {
 					matched = true;
 					if (!Usize.PartialEq.eq(leftVal, rightVal)) {
 						const kind: "Eq" | "Ne" | "Match" = "Eq";
-						Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix shape mismatch"], [], [])), Usize.Debug, Usize.Debug, Location.at("fixtures/src/program_matrix.rs", 13, 9));
+						Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite0);
 					}
 				}
 				if (!matched) {
@@ -73,7 +90,7 @@ const Matrix = {
 			const column: number = item;
 			loop2: for (const item2 of Range.new(0, self.rows)) {
 				const row: number = item2;
-				Vec.push(values, dictionary1.clone(index<T>(self, [row, column] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 31, 33))));
+				Vec.push(values, dictionary1.clone(index<T>(self, [row, column] satisfies [number, number], panicSite1)));
 			}
 		}
 		return Matrix.make<T>(self.columns, self.rows, values);
@@ -84,7 +101,7 @@ const Matrix = {
 		readonly clone: (value: T) => T;
 	}, layout0: SortLayout | undefined): T[] {
 		return Iter.collectVec(Iter.map(Range.new(0, self.columns), (column: number): T => {
-			return dictionary1.clone(index<T>(self, [row, column] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 39, 31)));
+			return dictionary1.clone(index<T>(self, [row, column] satisfies [number, number], panicSite2));
 		}));
 	},
 	column: function<T>(self: Matrix<T>, column: number, dictionary1: {
@@ -93,7 +110,7 @@ const Matrix = {
 		readonly clone: (value: T) => T;
 	}, layout0: SortLayout | undefined): T[] {
 		return Iter.collectVec(Iter.map(Range.new(0, self.rows), (row: number): T => {
-			return dictionary1.clone(index<T>(self, [row, column] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 44, 38)));
+			return dictionary1.clone(index<T>(self, [row, column] satisfies [number, number], panicSite3));
 		}));
 	},
 	map: function<
@@ -141,7 +158,7 @@ const Matrix = {
 		loop: for (const item of Range.new(0, size)) {
 			const index2: number = item;
 			const value: T = dictionary4.from(1);
-			assignThrough(indexMut<T>(matrix, [index2, index2] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 135, 19)), value);
+			assignThrough(indexMut<T>(matrix, [index2, index2] satisfies [number, number], panicSite4), value);
 		}
 		return matrix;
 	}
@@ -230,7 +247,7 @@ export function impl6<T>(drop0?: (value: T) => void): {
 } {
 	const record = {
 		index: (arg0: Matrix<T>, arg1: [number, number]) => {
-			return index<T>(arg0, arg1, Location.at("fixtures/src/program_matrix.rs", 62, 5), drop0);
+			return index<T>(arg0, arg1, panicSite5, drop0);
 		},
 		Output_drop: drop0
 	};
@@ -258,7 +275,7 @@ export function impl7<T>(drop0?: (value: T) => void): {
 	"indexMut"(left: Matrix<T>, right: [number, number]): T | Ref<T>;
 } {
 	const record = { indexMut: (arg0: Matrix<T> | Ref<Matrix<T>>, arg1: [number, number]) => {
-		return indexMut<T>(deref(arg0), arg1, Location.at("fixtures/src/program_matrix.rs", 72, 5), drop0);
+		return indexMut<T>(deref(arg0), arg1, panicSite6, drop0);
 	} };
 	return record;
 }
@@ -279,7 +296,7 @@ export function add<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 		matched = true;
 		if (!Tuple.PartialEq<[number, number]>([Usize.PartialEq, Usize.PartialEq]).eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix addition shape mismatch"], [], [])), Tuple.Debug<[number, number]>([Usize.Debug, Usize.Debug]), Tuple.Debug<[number, number]>([Usize.Debug, Usize.Debug]), Location.at("fixtures/src/program_matrix.rs", 88, 9));
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix addition shape mismatch"], [], [])), Tuple.Debug<[number, number]>([Usize.Debug, Usize.Debug]), Tuple.Debug<[number, number]>([Usize.Debug, Usize.Debug]), panicSite7);
 		}
 	}
 	if (!matched) {
@@ -335,7 +352,7 @@ export function mul<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 		matched = true;
 		if (!Usize.PartialEq.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix multiplication shape mismatch"], [], [])), Usize.Debug, Usize.Debug, Location.at("fixtures/src/program_matrix.rs", 110, 9));
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix multiplication shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite8);
 		}
 	}
 	if (!matched) {
@@ -349,7 +366,7 @@ export function mul<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 			let total: T = dictionary5.default();
 			loop3: for (const item3 of Range.new(0, self.columns)) {
 				const offset: number = item3;
-				total = dictionary0.add(dictionary3.clone(total), dictionary2.mul(dictionary3.clone(index<T>(self, [row, offset] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 119, 41))), dictionary3.clone(index<T>(right, [offset, column] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 119, 64)))));
+				total = dictionary0.add(dictionary3.clone(total), dictionary2.mul(dictionary3.clone(index<T>(self, [row, offset] satisfies [number, number], panicSite9)), dictionary3.clone(index<T>(right, [offset, column] satisfies [number, number], panicSite10))));
 			}
 			Vec.push(values, dictionary3.clone(total));
 		}
@@ -402,7 +419,7 @@ export function fmt2<T>(self: Matrix<T>, formatter: Formatter, dictionary1: {
 			}
 			const s: Formatter = formatter;
 			let v!: Arguments;
-			const args: [T] = [index<T>(self, [row, column] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 149, 45), drop0)] satisfies [T];
+			const args: [T] = [index<T>(self, [row, column] satisfies [number, number], panicSite11, drop0)] satisfies [T];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
 			v = Fmt.compose(["", ""], args2, [{
 				arg: 0,
@@ -470,14 +487,14 @@ function trace<T>(matrix: Matrix<T>, dictionary1: {
 		matched = true;
 		if (!Usize.PartialEq.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["trace requires a square matrix"], [], [])), Usize.Debug, Usize.Debug, Location.at("fixtures/src/program_matrix.rs", 164, 5));
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["trace requires a square matrix"], [], [])), Usize.Debug, Usize.Debug, panicSite12);
 		}
 	}
 	if (!matched) {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return Iter.fold(Range.new(0, matrix.rows), dictionary5.default(), (total: T, index2: number): T => {
-		return dictionary3.add(dictionary1.clone(total), dictionary1.clone(index<T>(matrix, [index2, index2] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 168, 70))));
+		return dictionary3.add(dictionary1.clone(total), dictionary1.clone(index<T>(matrix, [index2, index2] satisfies [number, number], panicSite13)));
 	});
 }
 function rowSums<T>(matrix: Matrix<T>, dictionary1: {
@@ -524,7 +541,7 @@ function dot<T>(left: T[], right: T[], dictionary1: {
 		matched = true;
 		if (!Usize.PartialEq.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["dot product shape mismatch"], [], [])), Usize.Debug, Usize.Debug, Location.at("fixtures/src/program_matrix.rs", 189, 5));
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["dot product shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite14);
 		}
 	}
 	if (!matched) {
@@ -912,8 +929,8 @@ export function main(): undefined {
 		name: "f64",
 		identity: "ac4203ffdec97ce4180c889da671fbaf"
 	});
-	asRef(indexMut<number>(edited, [0, 2] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 222, 11))).v = 2.5;
-	asRef(indexMut<number>(edited, [2, 0] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 223, 11))).v = -1.25;
+	asRef(indexMut<number>(edited, [0, 2] satisfies [number, number], panicSite15)).v = 2.5;
+	asRef(indexMut<number>(edited, [2, 0] satisfies [number, number], panicSite16)).v = -1.25;
 	let v15!: Arguments;
 	const args29: [[number, number], Matrix<number>] = [Matrix.shape<number>(edited), edited] satisfies [[number, number], Matrix<number>];
 	const args30: Argument[] = [Fmt.arg(args29[0], Tuple.Debug<[number, number]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args29[1], impl11<number>(F64.Display).fmt)] satisfies Argument[];

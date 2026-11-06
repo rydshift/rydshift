@@ -3,6 +3,11 @@ source: tooling/tests/generated.rs
 ---
 import { I32, U32, Fmt, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Range, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, VecDeque } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/destructor_panics.rs", 17, 13);
+const panicSite1 = Location.at("fixtures/src/destructor_panics.rs", 42, 9);
+const panicSite2 = Location.at("fixtures/src/destructor_panics.rs", 89, 17);
+const panicSite3 = Location.at("fixtures/src/destructor_panics.rs", 101, 17);
+const panicSite4 = Location.at("fixtures/src/destructor_panics.rs", 113, 5);
 function dropGlue0(value: Bomb): void {
 	drop(value);
 }
@@ -107,7 +112,7 @@ export function drop(self: Bomb): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, Location.at("fixtures/src/destructor_panics.rs", 17, 13));
+		panicArguments(v2, panicSite0);
 	}
 }
 function bomb(name: number): Bomb {
@@ -131,7 +136,7 @@ type Guarded = {
 };
 export function drop_2(self: Guarded): undefined {
 	print(Fmt.compose(["drop guarded\n"], [], []));
-	panicArguments(Fmt.compose(["guarded"], [], []), Location.at("fixtures/src/destructor_panics.rs", 42, 9));
+	panicArguments(Fmt.compose(["guarded"], [], []), panicSite1);
 }
 export function main(): undefined {
 	let tmp!: Bomb | undefined;
@@ -492,7 +497,7 @@ export function panicCaseCollectPanics(): undefined {
 				precision: null,
 				debugHex: null
 			}]);
-			panicArguments(v, Location.at("fixtures/src/destructor_panics.rs", 89, 17));
+			panicArguments(v, panicSite2);
 		}
 		return quiet(name);
 	}), dropGlue0);
@@ -530,7 +535,7 @@ export function panicCaseCollectDequePanics(): undefined {
 				precision: null,
 				debugHex: null
 			}]);
-			panicArguments(v, Location.at("fixtures/src/destructor_panics.rs", 101, 17));
+			panicArguments(v, panicSite3);
 		}
 		return quiet(name);
 	}), dropGlue0);
@@ -564,7 +569,7 @@ export function panicCaseDestructorPanicsWhileUnwinding(): undefined {
 					{
 						let unwound = false;
 						try {
-							panicArguments(Fmt.compose(["first panic"], [], []), Location.at("fixtures/src/destructor_panics.rs", 113, 5));
+							panicArguments(Fmt.compose(["first panic"], [], []), panicSite4);
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {

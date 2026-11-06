@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { I32, U8, U32, U64, U128, Usize, Bool, Char, Ascii, Str, Fmt, print, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, Ordering, BTreeMap, RangeTo, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, ToLowercase, SortLayout, RepeatNIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_algorithms.rs", 491, 5);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -1421,7 +1422,7 @@ export function main(): undefined {
 }
 export function panicCaseInvalidBase(): undefined {
 	if (!RangeInclusive.containsWith(RangeInclusive.new(2, 36, I32), 1, I32.PartialOrd)) {
-		panicArguments(Fmt.compose(["base must be between 2 and 36"], [], []), Location.at("fixtures/src/program_algorithms.rs", 491, 5));
+		panicArguments(Fmt.compose(["base must be between 2 and 36"], [], []), panicSite0);
 	}
 	return;
 }

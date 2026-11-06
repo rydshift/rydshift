@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { U32, U64, Str, Fmt, Formatter, Dyn, format, print, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, ParseIntError, Ordering, HashMap, BTreeMap, Reverse, Iter, Location } from "@rydshift/mirror";
 import type { ErrorVtable, Arguments, Argument, Ref, OrderingType, FmtError, RandomState } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_inventory.rs", 297, 5);
 function dropGlue0(value: Result<bigint, Dyn<ErrorVtable>>): void {
 	if (value.ok) {} else {
 		Dyn.drop(value.error);
@@ -1190,5 +1191,5 @@ export function panicCaseDuplicateSku(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, Location.at("fixtures/src/program_inventory.rs", 297, 5));
+	panicArguments(v, panicSite0);
 }

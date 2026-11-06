@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { I32, Isize, U32, Bool, Str, Fmt, Formatter, format, print, Vec, some, ok, err, panicArguments, panicLiteral, Option, Result, fieldRef, RangeFull, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_patterns.rs", 230, 9);
 type Payload = {
 	readonly tag: "Text";
 	0: string;
@@ -1322,7 +1323,7 @@ export function panicCaseLetElse(): undefined {
 	let value!: number;
 	let patternValue: Result<number, string> = firstPositive([-3, 0] satisfies number[]);
 	if (!(true && patternValue.ok && (value = patternValue.value, true))) {
-		panicArguments(Fmt.compose(["positive value required"], [], []), Location.at("fixtures/src/program_patterns.rs", 230, 9));
+		panicArguments(Fmt.compose(["positive value required"], [], []), panicSite0);
 	}
 	let v!: Arguments;
 	const args: [number] = [value] satisfies [number];

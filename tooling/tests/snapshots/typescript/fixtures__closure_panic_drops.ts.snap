@@ -3,6 +3,15 @@ source: tooling/tests/generated.rs
 ---
 import { U8, Usize, Bool, Fmt, print, Vec, some, panicArguments, unwinding, Option, Range, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, Hasher, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/closure_panic_drops.rs", 111, 13);
+const panicSite1 = Location.at("fixtures/src/closure_panic_drops.rs", 122, 13);
+const panicSite2 = Location.at("fixtures/src/closure_panic_drops.rs", 133, 13);
+const panicSite3 = Location.at("fixtures/src/closure_panic_drops.rs", 144, 13);
+const panicSite4 = Location.at("fixtures/src/closure_panic_drops.rs", 155, 13);
+const panicSite5 = Location.at("fixtures/src/closure_panic_drops.rs", 164, 53);
+const panicSite6 = Location.at("fixtures/src/closure_panic_drops.rs", 172, 13);
+const panicSite7 = Location.at("fixtures/src/closure_panic_drops.rs", 182, 13);
+const panicSite8 = Location.at("fixtures/src/closure_panic_drops.rs", 192, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -496,7 +505,7 @@ export function panicCaseVecRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/closure_panic_drops.rs", 111, 13));
+					panicArguments(v, panicSite0);
 				}
 				return U8.PartialEq.eq(U8.rem(noisy2[0], 2), 0);
 			}, dropGlue0);
@@ -550,7 +559,7 @@ export function panicCaseVecRetainMutPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/closure_panic_drops.rs", 122, 13));
+					panicArguments(v, panicSite1);
 				}
 				return U8.PartialEq.eq(U8.rem(noisy2[0], 2), 0);
 			}, dropGlue0);
@@ -732,7 +741,7 @@ export function panicCaseVecDedupByPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/closure_panic_drops.rs", 133, 13));
+					panicArguments(v, panicSite2);
 				}
 				return U8.PartialEq.eq(later[0], earlier[0]);
 			}, dropGlue0);
@@ -786,7 +795,7 @@ export function panicCaseDequeRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/closure_panic_drops.rs", 144, 13));
+					panicArguments(v, panicSite3);
 				}
 				return U8.PartialEq.eq(U8.rem(noisy2[0], 2), 0);
 			}, dropGlue0);
@@ -849,7 +858,7 @@ export function panicCaseBtreeMapRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/closure_panic_drops.rs", 155, 13));
+					panicArguments(v, panicSite4);
 				}
 				return U8.PartialEq.eq(U8.rem(key2, 2), 0);
 			}, { value: dropGlue0 });
@@ -911,7 +920,7 @@ export function panicCaseHashMapRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/closure_panic_drops.rs", 164, 53));
+					panicArguments(v, panicSite5);
 				}
 				return b;
 			}, { value: dropGlue0 });
@@ -977,7 +986,7 @@ export function panicCaseBtreeSetRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/closure_panic_drops.rs", 172, 13));
+					panicArguments(v, panicSite6);
 				}
 				return U8.PartialEq.eq(U8.rem(tagged[0], 2), 0);
 			}, dropGlue4);
@@ -1047,7 +1056,7 @@ export function panicCaseMinByPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/closure_panic_drops.rs", 182, 13));
+					panicArguments(v, panicSite7);
 				}
 				return U8.Ord.cmp(left[0], right[0]);
 			};
@@ -1124,7 +1133,7 @@ export function panicCaseMinByKeyPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/closure_panic_drops.rs", 192, 13));
+					panicArguments(v, panicSite8);
 				}
 				return { 0: noisy2[0] } satisfies Key;
 			};

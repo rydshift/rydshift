@@ -3,6 +3,8 @@ source: tooling/tests/generated.rs
 ---
 import { U8, U16, U32, U64, Usize, Bool, Str, Fmt, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RefRecord, deref, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, BuildHasher, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/hasher_maps.rs", 124, 17);
+const panicSite1 = Location.at("fixtures/src/hasher_maps.rs", 397, 17);
 function dropGlue0(value: Placed): void {
 	drop_2(value);
 }
@@ -250,7 +252,7 @@ export function hash<H>(self: Placed, state: Hasher, drop0?: (value: H) => void)
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v, Location.at("fixtures/src/hasher_maps.rs", 124, 17));
+		panicArguments(v, panicSite0);
 	}
 	Hasher.writeU64(state, self.at);
 	return;
@@ -2081,6 +2083,6 @@ export function drop_3(self: Loud): undefined {
 	}]);
 	print(v);
 	if (U32.PartialEq.eq(self[0], 4)) {
-		panicArguments(Fmt.compose(["drop 4 panics"], [], []), Location.at("fixtures/src/hasher_maps.rs", 397, 17));
+		panicArguments(Fmt.compose(["drop 4 panics"], [], []), panicSite1);
 	}
 }

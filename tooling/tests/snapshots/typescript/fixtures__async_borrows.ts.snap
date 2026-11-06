@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { I32, U32, Usize, Bool, Str, Fmt, print, panicArguments, panicLiteral, unwinding, RangeInclusive, ref, RefRecord, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/async_borrows.rs", 118, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -688,7 +689,7 @@ function panicsWithBorrow(): Future<undefined> {
 							debugHex: null
 						}]);
 						print(v2);
-						panicArguments(Fmt.compose(["panic with async borrow"], [], []), Location.at("fixtures/src/async_borrows.rs", 118, 5));
+						panicArguments(Fmt.compose(["panic with async borrow"], [], []), panicSite0);
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {

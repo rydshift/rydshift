@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { I32, Usize, Str, Fmt, Closure, format, print, Vec, panicArguments, unwinding, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/owning_closures.rs", 97, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -585,7 +586,7 @@ export function panicCaseClosureBody(): undefined {
 			const closure: () => number = Closure.owning((): number => {
 				const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Str.len(name(held2)), 2);
 				if (false || ordering === "Greater") {
-					panicArguments(Fmt.compose(["the closure panicked"], [], []), Location.at("fixtures/src/owning_closures.rs", 97, 13));
+					panicArguments(Fmt.compose(["the closure panicked"], [], []), panicSite0);
 				}
 				return 0;
 			}, (): void => {

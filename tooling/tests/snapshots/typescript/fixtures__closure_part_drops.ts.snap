@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { Usize, Str, Fmt, Closure, print, panicArguments, unwinding, continued, continueUnwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/closure_part_drops.rs", 86, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -602,7 +603,7 @@ export function panicCaseClosurePanics(): undefined {
 			const fail: () => undefined = Closure.owning((): undefined => {
 				const first: Noisy = pair3;
 				if (!Str.isEmpty(first[0])) {
-					panicArguments(Fmt.compose(["closure panics"], [], []), Location.at("fixtures/src/closure_part_drops.rs", 86, 13));
+					panicArguments(Fmt.compose(["closure panics"], [], []), panicSite0);
 				}
 			}, (): void => {
 				if (owned) {

@@ -3,17 +3,24 @@ source: tooling/tests/generated.rs
 ---
 import { I32, Fmt, print, eprint, panicArguments, panicLiteral, Unit, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/test_macros.rs", 2, 5);
+const panicSite1 = Location.at("fixtures/src/test_macros.rs", 6, 5);
+const panicSite2 = Location.at("fixtures/src/test_macros.rs", 7, 5);
+const panicSite3 = Location.at("fixtures/src/test_macros.rs", 18, 9);
+const panicSite4 = Location.at("fixtures/src/test_macros.rs", 23, 5);
+const panicSite5 = Location.at("fixtures/src/test_macros.rs", 31, 5);
+const panicSite6 = Location.at("fixtures/src/test_macros.rs", 39, 5);
 export function panicCasePanicMacro(): undefined {
-	panicArguments(Fmt.compose(["This is a panic message"], [], []), Location.at("fixtures/src/test_macros.rs", 2, 5));
+	panicArguments(Fmt.compose(["This is a panic message"], [], []), panicSite0);
 }
 export function testAssertMacros(x: number, y: number): undefined {
 	const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(x, 0);
 	if (!(false || ordering === "Greater")) {
-		panicLiteral("assertion failed: x > 0", Location.at("fixtures/src/test_macros.rs", 6, 5));
+		panicLiteral("assertion failed: x > 0", panicSite1);
 	}
 	const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(x, y);
 	if (!(false || ordering2 === "Less")) {
-		panicArguments(Fmt.compose(["x should be less than y"], [], []), Location.at("fixtures/src/test_macros.rs", 7, 5));
+		panicArguments(Fmt.compose(["x should be less than y"], [], []), panicSite2);
 	}
 	return;
 }
@@ -101,26 +108,26 @@ export function testDbgMacros(value: number): number {
 }
 export function testUnreachableMacros(): undefined {
 	if (false) {
-		panicLiteral("internal error: entered unreachable code", Location.at("fixtures/src/test_macros.rs", 18, 9));
+		panicLiteral("internal error: entered unreachable code", panicSite3);
 	}
 	if (true) {
 		return;
 	}
-	panicArguments(Fmt.compose(["internal error: entered unreachable code: This should never be reached"], [], []), Location.at("fixtures/src/test_macros.rs", 23, 5));
+	panicArguments(Fmt.compose(["internal error: entered unreachable code: This should never be reached"], [], []), panicSite4);
 }
 export function panicCaseAssertFailure(): undefined {
 	testAssertMacros(10, 5);
 	return;
 }
 export function panicCaseUnreachableMacro(): undefined {
-	panicArguments(Fmt.compose(["internal error: entered unreachable code: This should never be reached"], [], []), Location.at("fixtures/src/test_macros.rs", 31, 5));
+	panicArguments(Fmt.compose(["internal error: entered unreachable code: This should never be reached"], [], []), panicSite5);
 }
 export function main(): undefined {
 	const x: number = 5;
 	const y: number = 10;
 	const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(x, 0);
 	if (!(false || ordering === "Greater")) {
-		panicLiteral("assertion failed: x > 0", Location.at("fixtures/src/test_macros.rs", 39, 5));
+		panicLiteral("assertion failed: x > 0", panicSite6);
 	}
 	testAssertMacros(x, y);
 	let v!: number;

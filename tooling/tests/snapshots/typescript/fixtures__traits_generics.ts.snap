@@ -3,6 +3,8 @@ source: tooling/tests/generated.rs
 ---
 import { I32, Isize, U8, Usize, F64, Bool, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, some, panicLiteral, unwinding, RangeFrom, deref, Ordering, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/traits_generics.rs", 145, 5);
+const panicSite1 = Location.at("fixtures/src/traits_generics.rs", 213, 48);
 function dropGlue0(value: Dyn<{
 	"area"(arg0: unknown): number;
 } & {
@@ -403,7 +405,7 @@ export function index(self: Bag, index2: number, caller0: Location): number {
 	return Vec.index(self[0], index2);
 }
 export const impl22 = { index: (arg0: Bag, arg1: number) => {
-	return index(arg0, arg1, Location.at("fixtures/src/traits_generics.rs", 145, 5));
+	return index(arg0, arg1, panicSite0);
 } };
 export function describeValue(self: number): string {
 	let v!: string;
@@ -1036,7 +1038,7 @@ export function main(): undefined {
 				4,
 				5,
 				6
-			] satisfies number[] } satisfies Bag, 1, Location.at("fixtures/src/traits_generics.rs", 213, 48))] satisfies [number];
+			] satisfies number[] } satisfies Bag, 1, panicSite1)] satisfies [number];
 			const args40: Argument[] = [Fmt.arg(args39[0], I32.Debug.fmt)] satisfies Argument[];
 			v20 = Fmt.compose(["index = ", "\n"], args40, [{
 				arg: 0,

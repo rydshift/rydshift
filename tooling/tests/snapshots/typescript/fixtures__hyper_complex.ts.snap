@@ -3,6 +3,11 @@ source: tooling/tests/generated.rs
 ---
 import { I32, I64, I128, Isize, U8, U32, U64, U128, Usize, F64, Bool, Char, Str, Fmt, Formatter, format, print, eprint, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, RefRecord, deref as mirrorDeref, asRef, Rc, HashMap, HashSet, BTreeMap, VecDeque, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ParseIntError, OrderingType, FmtError, Hasher, RandomState } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/hyper_complex.rs", 79, 5);
+const panicSite1 = Location.at("fixtures/src/hyper_complex.rs", 85, 5);
+const panicSite2 = Location.at("fixtures/src/hyper_complex.rs", 302, 6);
+const panicSite3 = Location.at("fixtures/src/hyper_complex.rs", 336, 5);
+const panicSite4 = Location.at("fixtures/src/hyper_complex.rs", 448, 5);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -343,7 +348,7 @@ export function impl23<T>(R: number, C: number, drop0?: (value: T) => void): {
 } {
 	const record = {
 		index: (arg0: Matrix<T>, arg1: [number, number]) => {
-			return index<T>(arg0, arg1, R, C, Location.at("fixtures/src/hyper_complex.rs", 79, 5), drop0);
+			return index<T>(arg0, arg1, R, C, panicSite0, drop0);
 		},
 		Output_drop: drop0
 	};
@@ -358,7 +363,7 @@ export function impl24<T>(R: number, C: number, drop0?: (value: T) => void): {
 	"indexMut"(left: Matrix<T>, right: [number, number]): T | Ref<T>;
 } {
 	const record = { indexMut: (arg0: Matrix<T> | Ref<Matrix<T>>, arg1: [number, number]) => {
-		return indexMut<T>(mirrorDeref(arg0), arg1, R, C, Location.at("fixtures/src/hyper_complex.rs", 85, 5), drop0);
+		return indexMut<T>(mirrorDeref(arg0), arg1, R, C, panicSite1, drop0);
 	} };
 	return record;
 }
@@ -1397,7 +1402,7 @@ export function matrixDemo(): number {
 		5,
 		6
 	] satisfies number[]] satisfies number[][] } satisfies Matrix<number>;
-	const place: Ref<number> = asRef(indexMut<number>(m, [1, 2] satisfies [number, number], 2, 3, Location.at("fixtures/src/hyper_complex.rs", 302, 6)));
+	const place: Ref<number> = asRef(indexMut<number>(m, [1, 2] satisfies [number, number], 2, 3, panicSite2));
 	place.v = I32.add(place.v, 10);
 	const s: number = Iter.sum(Iter.copied(Iter.flatten<number[], number>(Vec.iter(m[0]), "keeps")), I32);
 	return s;
@@ -1558,7 +1563,7 @@ export function main(): undefined {
 	} satisfies User;
 	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(u.age, 18);
 	if (!(false || ordering === "Greater")) {
-		panicArguments(Fmt.compose(["must be adult"], [], []), Location.at("fixtures/src/hyper_complex.rs", 336, 5));
+		panicArguments(Fmt.compose(["must be adult"], [], []), panicSite3);
 	}
 	let v3!: Arguments;
 	const args5: [string] = [summary(u)] satisfies [string];
@@ -2276,5 +2281,5 @@ function first<
 	return dictionary1.get(c, 0);
 }
 export function panicCaseUnreachableSanity(): undefined {
-	panicArguments(Fmt.compose(["internal error: entered unreachable code: matrix sum cannot be negative"], [], []), Location.at("fixtures/src/hyper_complex.rs", 448, 5));
+	panicArguments(Fmt.compose(["internal error: entered unreachable code: matrix sum cannot be negative"], [], []), panicSite4);
 }

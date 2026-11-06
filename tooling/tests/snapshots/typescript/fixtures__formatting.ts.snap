@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { I32, U8, F64, Char, Str, Fmt, Formatter, format, print, eprint, Vec, some, err, panicArguments, panicLiteral, Option, Result, Tuple, ref, FmtError, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/formatting.rs", 28, 5);
 export type Person = {
 	name: string;
 	age: number;
@@ -109,7 +110,7 @@ export function panicCaseFormattedMessage(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, Location.at("fixtures/src/formatting.rs", 28, 5));
+	panicArguments(v, panicSite0);
 }
 export function main(): undefined {
 	let v!: Arguments;

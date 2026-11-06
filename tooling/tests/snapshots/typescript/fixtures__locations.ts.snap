@@ -3,6 +3,27 @@ source: tooling/tests/generated.rs
 ---
 import { U8, U32, Usize, Bool, Str, Fmt, Dyn, Closure, print, Vec, Cmp, panicArguments, panicLiteral, unwinding, Option, ref, RefRecord, deref, Unwind, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, Peekable, Poll, RepeatIter, PanicHookInfo } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/locations.rs", 17, 5);
+const panicSite1 = Location.at("fixtures/src/locations.rs", 21, 5);
+const panicSite2 = Location.at("fixtures/src/locations.rs", 72, 5);
+const panicSite3 = Location.at("fixtures/src/locations.rs", 60, 1);
+const panicSite4 = Location.at("fixtures/src/locations.rs", 82, 22);
+const panicSite5 = Location.at("fixtures/src/locations.rs", 87, 5);
+const panicSite6 = Location.at("fixtures/src/locations.rs", 93, 5);
+const panicSite7 = Location.at("fixtures/src/locations.rs", 106, 31);
+const panicSite8 = Location.at("fixtures/src/locations.rs", 110, 9);
+const panicSite9 = Location.at("fixtures/src/locations.rs", 137, 5);
+const panicSite10 = Location.at("fixtures/src/locations.rs", 151, 31);
+const panicSite11 = Location.at("fixtures/src/locations.rs", 161, 31);
+const panicSite12 = Location.at("fixtures/src/locations.rs", 176, 5);
+const panicSite13 = Location.at("fixtures/src/locations.rs", 182, 11);
+const panicSite14 = Location.at("fixtures/src/locations.rs", 186, 17);
+const panicSite15 = Location.at("fixtures/src/locations.rs", 202, 5);
+const panicSite16 = Location.at("fixtures/src/locations.rs", 209, 5);
+const panicSite17 = Location.at("fixtures/src/locations.rs", 216, 5);
+const panicSite18 = Location.at("fixtures/src/locations.rs", 230, 29);
+const panicSite19 = Location.at("fixtures/src/locations.rs", 321, 18);
+const panicSite20 = Location.at("fixtures/src/locations.rs", 337, 47);
 function dropGlue0(value: Result<never, Dyn<{
 	readonly typeId: string;
 } & {
@@ -21,10 +42,10 @@ function one(): number {
 }
 export function panicCaseTabAndWideBeforePanic(): undefined {
 	const _wide: string = "界";
-	panicArguments(Fmt.compose(["tab and wide character"], [], []), Location.at("fixtures/src/locations.rs", 17, 5));
+	panicArguments(Fmt.compose(["tab and wide character"], [], []), panicSite0);
 }
 export function panicCaseInsideMacro(): undefined {
-	panicArguments(Fmt.compose(["panic from macro"], [], []), Location.at("fixtures/src/locations.rs", 21, 5));
+	panicArguments(Fmt.compose(["panic from macro"], [], []), panicSite1);
 }
 export function panicCaseMethodCallSpreadOverLines(): undefined {
 	const _found: number = Option.expect(Iter.find(Iter.copied(Vec.iter([
@@ -145,32 +166,32 @@ function trackedMiddle(caller0: Location): undefined {
 	return;
 }
 export function panicCaseNestedTrackCaller(): undefined {
-	trackedMiddle(Location.at("fixtures/src/locations.rs", 72, 5));
+	trackedMiddle(panicSite2);
 	return;
 }
 export function panicCaseTrackCallerFunctionPointer(): undefined {
 	const called: () => undefined = (): undefined => {
-		return trackedLeaf(Location.at("fixtures/src/locations.rs", 60, 1));
+		return trackedLeaf(panicSite3);
 	};
 	called();
 	return;
 }
 function trackedWithClosure(caller0: Location): undefined {
 	const closure: () => never = (): never => {
-		panicArguments(Fmt.compose(["closure in tracked function"], [], []), Location.at("fixtures/src/locations.rs", 82, 22));
+		panicArguments(Fmt.compose(["closure in tracked function"], [], []), panicSite4);
 	};
 	closure();
 	return;
 }
 export function panicCaseClosureInsideTrackCaller(): undefined {
-	trackedWithClosure(Location.at("fixtures/src/locations.rs", 87, 5));
+	trackedWithClosure(panicSite5);
 	return;
 }
 export function panicCaseTrackCallerClosure(): undefined {
 	const tracked: (caller0: Location) => never = (caller0: Location): never => {
 		panicArguments(Fmt.compose(["tracked closure"], [], []), caller0);
 	};
-	tracked(Location.at("fixtures/src/locations.rs", 93, 5));
+	tracked(panicSite6);
 	return;
 }
 function trackedAsync(caller0: Location): Future<undefined> {
@@ -179,14 +200,14 @@ function trackedAsync(caller0: Location): Future<undefined> {
 	});
 }
 export function panicCaseTrackCallerAsyncFunction(): undefined {
-	let future: Future<undefined> = trackedAsync(Location.at("fixtures/src/locations.rs", 106, 31));
+	let future: Future<undefined> = trackedAsync(panicSite7);
 	const waker: Waker = Waker.noop();
 	let context: Context = Context.fromWaker(waker);
 	let patternValue: Poll<undefined> = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
 		return Future.Future.poll(value, deref(right));
 	} }.poll(future, context);
 	if (!(true && patternValue.tag === "Ready")) {
-		panicArguments(Fmt.compose(["tracked async function was pending"], [], []), Location.at("fixtures/src/locations.rs", 110, 9));
+		panicArguments(Fmt.compose(["tracked async function was pending"], [], []), panicSite8);
 	}
 	return;
 }
@@ -232,7 +253,7 @@ function trackedAfterSuspending(caller0: Location): Future<undefined> {
 }
 function awaitsTracked(): Future<undefined> {
 	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
-		let patternValue: Future<undefined> = trackedAsync(Location.at("fixtures/src/locations.rs", 137, 5));
+		let patternValue: Future<undefined> = trackedAsync(panicSite9);
 		let matched: boolean = false;
 		let __awaitee!: Future<undefined>;
 		if (!matched && (__awaitee = patternValue, true)) {
@@ -268,7 +289,7 @@ export function panicCaseTrackCallerAsyncAwaited(): undefined {
 	return;
 }
 export function panicCaseTrackCallerAsyncThroughPin(): undefined {
-	let future: Future<undefined> = trackedAsync(Location.at("fixtures/src/locations.rs", 151, 31));
+	let future: Future<undefined> = trackedAsync(panicSite10);
 	let context: Context = Context.fromWaker(Waker.noop());
 	const _polled: Poll<undefined> = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
 		return Future.Future.poll(value, deref(right));
@@ -276,7 +297,7 @@ export function panicCaseTrackCallerAsyncThroughPin(): undefined {
 	return;
 }
 export function panicCaseTrackCallerAsyncResumed(): undefined {
-	let future: Future<undefined> = trackedAfterSuspending(Location.at("fixtures/src/locations.rs", 161, 31));
+	let future: Future<undefined> = trackedAfterSuspending(panicSite11);
 	let context: Context = Context.fromWaker(Waker.noop());
 	const first: Poll<undefined> = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
 		return Future.Future.poll(value, deref(right));
@@ -306,16 +327,16 @@ export function call(self: TrackedImpl, caller0: Location): undefined {
 	panicArguments(Fmt.compose(["tracked impl method"], [], []), caller0);
 }
 export const impl1 = { call: (arg0: TrackedImpl, caller0?: Location) => {
-	return call(arg0, caller0 ?? Location.at("fixtures/src/locations.rs", 176, 5));
+	return call(arg0, caller0 ?? panicSite12);
 } };
 function callTrackedImplThroughWitness<T>(value: T, dictionary1: {
 	"call"(arg0: T, caller0?: Location): undefined;
 }, drop0?: (value: T) => void): undefined {
-	dictionary1.call(value, Location.at("fixtures/src/locations.rs", 182, 11));
+	dictionary1.call(value, panicSite13);
 	return;
 }
 export function panicCaseTrackCallerImplDirect(): undefined {
-	call({} satisfies TrackedImpl, Location.at("fixtures/src/locations.rs", 186, 17));
+	call({} satisfies TrackedImpl, panicSite14);
 	return;
 }
 export function panicCaseTrackCallerImplWitness(): undefined {
@@ -356,19 +377,19 @@ export function clone(self: TrackedStd, caller0: Location): TrackedStd {
 	panicArguments(Fmt.compose(["tracked clone"], [], []), caller0);
 }
 export const impl2 = { clone: (arg0: TrackedStd) => {
-	return clone(arg0, Location.at("fixtures/src/locations.rs", 202, 5));
+	return clone(arg0, panicSite15);
 } };
 export function eq(self: TrackedStd, _other: TrackedStd, caller0: Location): boolean {
 	panicArguments(Fmt.compose(["tracked eq"], [], []), caller0);
 }
 export const impl3 = { eq: (arg0: TrackedStd, arg1: TrackedStd) => {
-	return eq(arg0, arg1, Location.at("fixtures/src/locations.rs", 209, 5));
+	return eq(arg0, arg1, panicSite16);
 } };
 export function partialCmp(self: TrackedStd, _other: TrackedStd, caller0: Location): Option<OrderingType> {
 	panicArguments(Fmt.compose(["tracked partial_cmp"], [], []), caller0);
 }
 export const impl4 = { partialCmp: (arg0: TrackedStd, arg1: TrackedStd) => {
-	return partialCmp(arg0, arg1, Location.at("fixtures/src/locations.rs", 216, 5));
+	return partialCmp(arg0, arg1, panicSite17);
 } };
 function cloneThroughBound<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
@@ -381,7 +402,7 @@ function equalThroughBound<T>(left: T, right: T, dictionary1: {
 	return dictionary1.eq(left, right);
 }
 export function panicCaseTrackCallerStdImplDirect(): undefined {
-	const _clone: TrackedStd = clone({} satisfies TrackedStd, Location.at("fixtures/src/locations.rs", 230, 29));
+	const _clone: TrackedStd = clone({} satisfies TrackedStd, panicSite18);
 	return;
 }
 export function panicCaseTrackCallerStdImplThroughBound(): undefined {
@@ -545,7 +566,7 @@ export function panicCaseRepeatLastBoxed(): undefined {
 	return;
 }
 export function main(): undefined {
-	const caller: Location = Location.at("fixtures/src/locations.rs", 321, 18);
+	const caller: Location = panicSite19;
 	let v!: Arguments;
 	const args: [string, number, number] = [
 		Location.file(caller),
@@ -674,7 +695,7 @@ export function panicCaseHookInfoLocation(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 			}>> = Unwind.catchUnwind((): never => {
-				panicArguments(Fmt.compose(["caught by the fixture"], [], []), Location.at("fixtures/src/locations.rs", 337, 47));
+				panicArguments(Fmt.compose(["caught by the fixture"], [], []), panicSite20);
 			}, {
 				literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
 				formatted: "90c70f3e06d18d6052b04a255d7175ff"

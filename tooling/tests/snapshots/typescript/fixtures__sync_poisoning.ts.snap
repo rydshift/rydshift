@@ -3,6 +3,11 @@ source: tooling/tests/generated.rs
 ---
 import { I32, Bool, Str, Fmt, format, print, Thread, Vec, panicArguments, panicLiteral, unwinding, Result, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/sync_poisoning.rs", 55, 9);
+const panicSite1 = Location.at("fixtures/src/sync_poisoning.rs", 100, 5);
+const panicSite2 = Location.at("fixtures/src/sync_poisoning.rs", 107, 5);
+const panicSite3 = Location.at("fixtures/src/sync_poisoning.rs", 114, 5);
+const panicSite4 = Location.at("fixtures/src/sync_poisoning.rs", 121, 5);
 function dropGlue0(value: PoisonError<MutexGuard<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
@@ -482,7 +487,7 @@ export function drop_3(self: Reader): undefined {
 }
 type Loud = {};
 export function fmt(self: Loud, _formatter: Formatter): Result<undefined, FmtError> {
-	panicArguments(Fmt.compose(["loud"], [], []), Location.at("fixtures/src/sync_poisoning.rs", 55, 9));
+	panicArguments(Fmt.compose(["loud"], [], []), panicSite0);
 }
 export const impl3 = { fmt: (arg0: Loud, arg1: Formatter) => {
 	return fmt(arg0, arg1);
@@ -877,7 +882,7 @@ export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), Location.at("fixtures/src/sync_poisoning.rs", 100, 5));
+					panicArguments(Fmt.compose(["boom"], [], []), panicSite1);
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -913,7 +918,7 @@ export function panicCaseGuardTakenWhileUnwinding(): undefined {
 			{
 				let unwound = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), Location.at("fixtures/src/sync_poisoning.rs", 107, 5));
+					panicArguments(Fmt.compose(["boom"], [], []), panicSite2);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -971,7 +976,7 @@ export function panicCaseRwlockPoisonedByWriter(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), Location.at("fixtures/src/sync_poisoning.rs", 114, 5));
+					panicArguments(Fmt.compose(["boom"], [], []), panicSite3);
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -1029,7 +1034,7 @@ export function panicCaseRwlockNeverPoisonedByReader(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), Location.at("fixtures/src/sync_poisoning.rs", 121, 5));
+					panicArguments(Fmt.compose(["boom"], [], []), panicSite4);
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {

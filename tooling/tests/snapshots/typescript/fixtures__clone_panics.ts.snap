@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { I32, U32, Usize, Bool, Str, Fmt, print, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, RefRecord, Cell, Ordering, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/clone_panics.rs", 31, 13);
 function dropGlue0(value: Fragile): void {
 	drop(value);
 }
@@ -146,7 +147,7 @@ export function clone(self: Fragile): Fragile {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, Location.at("fixtures/src/clone_panics.rs", 31, 13));
+		panicArguments(v2, panicSite0);
 	}
 	return {
 		id: self.id,

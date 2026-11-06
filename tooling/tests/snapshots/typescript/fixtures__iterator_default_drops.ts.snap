@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { U32, Usize, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Unit, deref, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/iterator_default_drops.rs", 78, 13);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
@@ -209,7 +210,7 @@ export function drop_4(self: Fragile): undefined {
 	}]);
 	print(v);
 	if (U32.PartialEq.eq(self[0], 2)) {
-		panicArguments(Fmt.compose(["fragile 2 broke"], [], []), Location.at("fixtures/src/iterator_default_drops.rs", 78, 13));
+		panicArguments(Fmt.compose(["fragile 2 broke"], [], []), panicSite0);
 	}
 }
 type Fragiles = {

@@ -3,7 +3,9 @@
 //! closure is handed its caller's as its parameter `caller0`, which what it calls is handed on.
 
 use oxc_ast::ast::Expression as JsExpression;
-use oxc_ast::ast::LogicalOperator;
+use std::collections::BTreeMap;
+
+use oxc_ast::ast::{LogicalOperator, Statement};
 use rydshift_ir::item::{CallerKind, Function};
 use rydshift_ir::symbol::{CallerLocation, PanicLocation, SpanId};
 
@@ -30,6 +32,14 @@ impl LocationMember {
             Self::Column => "column",
         }
     }
+}
+
+/// The constant of each panic location a module hands, by its file, line and column, each
+/// declared once at the top of the module.
+#[derive(Default)]
+pub(crate) struct ModuleLocations<'a> {
+    names: BTreeMap<(u32, u32, u32), String>,
+    pub(crate) statements: Vec<Statement<'a>>,
 }
 
 /// The parameter a `#[track_caller]` function or closure is handed its caller's location by.
@@ -106,12 +116,17 @@ impl<'a> TsCodegen<'_, 'a> {
         ))
     }
 
-    /// The runtime's `Location` of `location`, its file one of the crate's source files.
+    /// The runtime's `Location` of `location`, its file one of the crate's source files: the
+    /// module's constant of it, made once, so a site run often makes none.
     pub(crate) fn location_value(
         &self,
         location: PanicLocation,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        let key = (location.file.0, location.line, location.column);
+        if let Some(name) = self.locations.borrow().names.get(&key) {
+            return Some(self.js.ident(name));
+        }
         let Some(file) = usize::try_from(location.file.0)
             .ok()
             .and_then(|index| self.krate.source_files.get(index))
@@ -119,13 +134,20 @@ impl<'a> TsCodegen<'_, 'a> {
             self.error(span, "rydshift: a panic location names no source file");
             return None;
         };
-        Some(self.js.call(
+        let made = self.js.call(
             self.runtime_member(RuntimeValue::Location, LocationMember::At.as_str()),
             [
                 self.js.string(file),
                 self.js.number(f64::from(location.line)),
                 self.js.number(f64::from(location.column)),
             ],
-        ))
+        );
+        let mut locations = self.locations.borrow_mut();
+        let name = Positional::PanicSite.name(locations.names.len());
+        locations
+            .statements
+            .push(self.js.let_decl(&name, None, Some(made), true));
+        locations.names.insert(key, name.clone());
+        Some(self.js.ident(&name))
     }
 }

@@ -3,6 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import { U8, Usize, Str, Fmt, print, panicArguments, panicLiteral, unwinding, Result, ref, deref, Location, Future, Waker } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, OrderingType, Context, Poll } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_async_entries.rs", 73, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -405,7 +406,7 @@ export function panicCaseAfterAnAwaitFuture(): Future<undefined> {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v2, Location.at("fixtures/src/program_async_entries.rs", 73, 5));
+					panicArguments(v2, panicSite0);
 				}
 				return;
 			} catch (thrown) {

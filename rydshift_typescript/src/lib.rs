@@ -227,6 +227,7 @@ pub struct TsCodegen<'ir, 'a> {
     drop_glue_names: RefCell<HashMap<Type, String>>,
     drop_glue_statements: RefCell<Vec<Statement<'a>>>,
     next_drop_glue: Cell<usize>,
+    locations: RefCell<locations::ModuleLocations<'a>>,
     /// The open scopes that drop temporaries, innermost last.
     temporary_frames: RefCell<Vec<TemporaryFrame>>,
     /// Per open block statement, the temporaries it extends to the rest of its block.
@@ -295,6 +296,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             drop_glue_names: RefCell::default(),
             drop_glue_statements: RefCell::default(),
             next_drop_glue: Cell::new(0),
+            locations: RefCell::default(),
             temporary_frames: RefCell::default(),
             block_temporaries: RefCell::default(),
             waiting_operands: RefCell::default(),
@@ -450,7 +452,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         if let CrateKind::Binary { entry: Some(entry) } = &self.krate.kind {
             body.extend(self.entry_statement(entry));
         }
-        let mut glue = self.drop_glue_statements.take();
+        let mut glue = self.locations.take().statements;
+        glue.append(&mut self.drop_glue_statements.take());
         glue.append(&mut body);
         body = glue;
         let prologue = self.prologue();

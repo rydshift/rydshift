@@ -115,6 +115,8 @@ pub enum Positional {
     Required,
     /// The location a `#[track_caller]` function or closure is handed for its caller.
     Caller,
+    /// A module's constant of a panic location it hands.
+    PanicSite,
     /// A type parameter standing for an associated type that is not known.
     Associated,
     /// A type parameter Rust gives no usable name.
@@ -122,7 +124,7 @@ pub enum Positional {
 }
 
 impl Positional {
-    const ALL: [Self; 10] = [
+    const ALL: [Self; 11] = [
         Self::Dictionary,
         Self::Supertrait,
         Self::Argument,
@@ -131,6 +133,7 @@ impl Positional {
         Self::Layout,
         Self::Required,
         Self::Caller,
+        Self::PanicSite,
         Self::Associated,
         Self::Parameter,
     ];
@@ -145,6 +148,7 @@ impl Positional {
             Self::Layout => "layout",
             Self::Required => "required",
             Self::Caller => "caller",
+            Self::PanicSite => "panicSite",
             Self::Associated => "Associated",
             Self::Parameter => "Parameter",
         }
