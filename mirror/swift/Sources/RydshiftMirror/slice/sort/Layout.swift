@@ -20,10 +20,11 @@ public protocol SortLayoutKind {
     static var rust: RustLayout { get }
 }
 
-/// The layout of a type generic code is handed, as a type: what its sorts read, and the type's
-/// name, which `PhantomData`'s `Debug` writes. The generated code declares one for each type it
-/// knows, and one for each it composes of what it is handed.
-public protocol TypeLayoutKind: SortLayoutKind, TypeName {}
+/// The layout of a type generic code is handed, as a type: what its sorts read, the type's name,
+/// which `PhantomData`'s `Debug` writes, and its identity, which `Any` gives. The generated code
+/// declares one for each type it knows, and one for each it composes of what it is handed, which
+/// has no identity: a type whose identity is handed is handed whole.
+public protocol TypeLayoutKind: SortLayoutKind, TypeName, TypeIdentity {}
 
 extension SortLayout {
     /// A composed type's name, of its pieces, as rustc writes it.

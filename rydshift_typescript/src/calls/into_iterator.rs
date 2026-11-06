@@ -130,7 +130,10 @@ impl<'a> TsCodegen<'_, 'a> {
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
             | ProofSource::TypeIdentity(_)
-            | ProofSource::OpaqueZip => Some(member(self.associated_drop_member_name(&made)?)),
+            | ProofSource::OpaqueZip
+            | ProofSource::HandedTypeIdentity(_) => {
+                Some(member(self.associated_drop_member_name(&made)?))
+            }
         };
         Some(
             js.call(

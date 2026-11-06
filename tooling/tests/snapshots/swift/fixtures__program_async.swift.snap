@@ -445,6 +445,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("alloc::string::String")
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 5958343831353128447, high: 10432323820903828832)
+            }
         }
 
         public enum _Layout1: RydshiftMirror.TypeLayoutKind {
@@ -458,6 +462,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("(i32, i32)")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 10822472714666916186, high: 14235498279152732333)
             }
         }
 

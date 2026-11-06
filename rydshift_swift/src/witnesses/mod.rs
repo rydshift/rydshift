@@ -295,11 +295,19 @@ impl SwiftCodegen<'_> {
             ProofSource::HandedTypeName(site) => Some(
                 Runtime::PhantomData
                     .ty(Vec::new())
-                    .member("Debug", vec![self.handed_type_name(*site, span)?]),
+                    .member("Debug", vec![self.handed_layout_kind(*site, span)?]),
             ),
             ProofSource::TypeIdentity(identity) => {
                 self.any_witness(&proof.trait_ref.self_ty, *identity, span)
             }
+            // Generic code names the identity of the type its callers hand it.
+            ProofSource::HandedTypeIdentity(site) => Some(runtime_type(
+                Runtime::Identified,
+                vec![
+                    self.swift_type(&proof.trait_ref.self_ty, Some(span))?,
+                    self.handed_layout_kind(*site, span)?,
+                ],
+            )),
             // A `Zip` of iterators Rust does not read mid-iteration writes its name alone.
             ProofSource::OpaqueZip => Some(
                 self.swift_type(&proof.trait_ref.self_ty, Some(span))?

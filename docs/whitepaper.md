@@ -379,7 +379,8 @@ one that keeps exact parity.
   reference; one of auto traits alone (`dyn Send`) is a pair whose vtable holds
   only drop glue. `dyn Any`'s vtable holds the identity of its value's type: the
   hash rustc's `TypeId` holds of the type, which `TypeId::of`, `is` and the
-  downcasts compare, and which a bound by `Any` hands generic code. Swift holds it
+  downcasts compare, and which a bound by `Any` hands generic code, or, of a type
+  built of its parameters, its callers hand it whole with its layout. Swift holds it
   as Rust's two words, so a `TypeId` hashes, orders and writes as Rust's; the
   TypeScript runtime holds it as text and refuses those. The vtable holds the trait's methods, each supertrait's record by
   name (which makes upcasting a spread), and the concrete type's drop glue. A

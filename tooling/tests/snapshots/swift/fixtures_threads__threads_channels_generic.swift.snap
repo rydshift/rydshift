@@ -1632,6 +1632,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("u32")
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 9631121814072264945, high: 8786967495329273992)
+            }
         }
 
         public enum _Layout1: RydshiftMirror.TypeLayoutKind {
@@ -1645,6 +1649,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("fixtures_threads::threads_channels_generic::Loud")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 13120535043339968117, high: 2483837128872167952)
             }
         }
     }

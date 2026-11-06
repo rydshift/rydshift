@@ -17,8 +17,9 @@ use rustc_middle::ty::{
 };
 use rustc_span::Span;
 use rydshift_ir::backend::LayoutHanding;
+use rydshift_ir::call::TypeIdentity;
 use rydshift_ir::layout::{ArgumentLayout, Layouts, TypeLayout};
-use rydshift_ir::link::PortableNeed;
+use rydshift_ir::link::{NeedKind, PortableNeed};
 use rydshift_ir::symbol::SymbolId;
 
 use super::Resolver;
@@ -64,18 +65,18 @@ struct Demand<'tcx> {
     owner: DefId,
     span: Span,
     kind: DemandKind<'tcx>,
-    /// Whether what the site reads must be handed to it. A hash map reads the size of its
-    /// entries and a vector the layout of its elements only to grow as Rust's do: where nothing
-    /// can hand it, the map grows as for entries of four bytes or more, and the vector's
-    /// capacity is unknown.
-    hard: bool,
+    /// How what the site reads is handed to it. A hash map reads the size of its entries and a
+    /// vector the layout of its elements only to grow as Rust's do: where nothing can hand it,
+    /// the map grows as for entries of four bytes or more, and the vector's capacity is
+    /// unknown. A type's identity is handed whole.
+    need: NeedKind,
 }
 
-/// A type an item needs the layout of, and whether it must be handed it.
+/// A type an item needs the layout of, and how it must be handed it.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) struct LayoutNeed<'tcx> {
     pub(super) ty: Ty<'tcx>,
-    pub(super) hard: bool,
+    pub(super) kind: NeedKind,
 }
 
 #[derive(Default)]
@@ -175,14 +176,14 @@ impl<'tcx> Resolver<'tcx> {
             };
             layouts
                 .needs
-                .insert(symbol, types.iter().map(|need| need.hard).collect());
+                .insert(symbol, types.iter().map(|need| need.kind.hard()).collect());
             portable.push((
                 symbol,
                 types
                     .iter()
                     .map(|need| PortableNeed {
                         ty: portable::portable(self.tcx, need.ty),
-                        hard: need.hard,
+                        kind: need.kind,
                     })
                     .collect(),
             ));
@@ -195,14 +196,14 @@ impl<'tcx> Resolver<'tcx> {
             };
             layouts
                 .requirements
-                .insert(symbol, types.iter().map(|need| need.hard).collect());
+                .insert(symbol, types.iter().map(|need| need.kind.hard()).collect());
             required.push((
                 symbol,
                 types
                     .iter()
                     .map(|need| PortableNeed {
                         ty: portable::portable(self.tcx, need.ty),
-                        hard: need.hard,
+                        kind: need.kind,
                     })
                     .collect(),
             ));
@@ -219,13 +220,17 @@ impl<'tcx> Resolver<'tcx> {
     /// the atoms it is built of, each needed as `need` is. What only a hash map's growth reads is
     /// composed of atoms that may be missing, and is missing where one is.
     fn needed(&self, owner: DefId, need: LayoutNeed<'tcx>) -> Vec<LayoutNeed<'tcx>> {
+        // A type's identity is no function of its parts': it is needed whole.
+        if need.kind == NeedKind::Whole {
+            return vec![need];
+        }
         match self.reach.layouts {
             LayoutHanding::Composed => self
                 .atoms(owner, need.ty)
                 .into_iter()
                 .map(|ty| LayoutNeed {
                     ty,
-                    hard: need.hard,
+                    kind: need.kind,
                 })
                 .collect(),
             LayoutHanding::Whole => vec![need],
@@ -245,7 +250,7 @@ impl<'tcx> Resolver<'tcx> {
                 .iter()
                 .map(|ty| LayoutNeed {
                     ty: self.settled_type(demand.owner, *ty),
-                    hard: demand.hard,
+                    kind: demand.need,
                 })
                 .collect(),
             DemandKind::Function { callee, arguments } => {
@@ -293,7 +298,7 @@ impl<'tcx> Resolver<'tcx> {
                     .skip_normalization();
                 LayoutNeed {
                     ty: self.settled_type(demand.owner, instantiated),
-                    hard: need.hard,
+                    kind: need.kind,
                 }
             })
             .collect()
@@ -331,7 +336,7 @@ impl<'tcx> Resolver<'tcx> {
                         .map(|need| {
                             portable::rebuild(self.tcx, &need.ty).map(|ty| LayoutNeed {
                                 ty,
-                                hard: need.hard,
+                                kind: need.kind,
                             })
                         })
                         .collect::<Result<Vec<_>, _>>()
@@ -354,8 +359,12 @@ impl<'tcx> Resolver<'tcx> {
     ) -> Option<ArgumentLayout> {
         let ty = need.ty;
         if ty.has_param() {
-            // A back end that composes layouts is handed atoms, and composes the rest of them.
-            if self.reach.layouts == LayoutHanding::Composed && self.atoms(owner, ty) != [ty] {
+            // A back end that composes layouts is handed atoms, and composes the rest of them,
+            // but for a type needed whole.
+            if self.reach.layouts == LayoutHanding::Composed
+                && need.kind != NeedKind::Whole
+                && self.atoms(owner, ty) != [ty]
+            {
                 return self
                     .recipe(owner, ty, needs, span)
                     .map(|recipe| ArgumentLayout::Composed(Box::new(recipe)));
@@ -383,6 +392,7 @@ impl<'tcx> Resolver<'tcx> {
             copy: tcx.type_is_copy_modulo_regions(typing_env, ty),
             freeze: ty.is_freeze(tcx, typing_env),
             name: rustc_const_eval::util::type_name(tcx, ty),
+            identity: TypeIdentity(tcx.type_id_hash(ty).as_u128()),
         }))
     }
 }
@@ -415,8 +425,8 @@ fn add_need<'tcx>(
     }
     let needed = needs.entry(owner).or_default();
     if let Some(known) = needed.iter_mut().find(|known| known.ty == need.ty) {
-        let upgraded = need.hard && !known.hard;
-        known.hard |= need.hard;
+        let upgraded = need.kind > known.kind;
+        known.kind = known.kind.max(need.kind);
         return upgraded;
     }
     if needed.len() >= MOST_NEEDED {

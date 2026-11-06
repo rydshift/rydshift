@@ -15,6 +15,7 @@ use rydshift_ir::layout::recipe::{
     Aggregate, AggregateKind, AggregateRepr, IntegerWidth, LayoutFlag, LayoutNiche, LayoutRecipe,
     MemoryLayout, NamePiece, ReprInteger,
 };
+use rydshift_ir::link::NeedKind;
 
 use super::{LayoutNeed, Needs};
 use crate::resolve::Resolver;
@@ -199,7 +200,15 @@ impl<'tcx> Resolver<'tcx> {
     ) -> Option<LayoutRecipe> {
         if !ty.has_param() {
             return self
-                .handed(owner, LayoutNeed { ty, hard: true }, needs, span)
+                .handed(
+                    owner,
+                    LayoutNeed {
+                        ty,
+                        kind: NeedKind::Hard,
+                    },
+                    needs,
+                    span,
+                )
                 .map(LayoutRecipe::Part);
         }
         Some(match self.shape(owner, ty) {

@@ -214,7 +214,8 @@ impl<'ir> Lowering<'ir, '_> {
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
             | ProofSource::TypeIdentity(_)
-            | ProofSource::OpaqueZip => None,
+            | ProofSource::OpaqueZip
+            | ProofSource::HandedTypeIdentity(_) => None,
         }
     }
 

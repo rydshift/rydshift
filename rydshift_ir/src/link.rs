@@ -89,11 +89,33 @@ pub enum PortableType {
     Unportable(String),
 }
 
-/// A type an item needs the layout of, and whether its callers must hand it.
+/// A type an item needs the layout of, and how its callers hand it.
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct PortableNeed {
     pub ty: PortableType,
-    pub hard: bool,
+    pub kind: NeedKind,
+}
+
+/// How an item's callers hand it the layout of a type it needs, weakest first.
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub enum NeedKind {
+    /// Read only to grow as Rust's does, and missing where nothing can hand it.
+    Soft,
+    /// Handed, as what it is built of where the back end composes layouts.
+    Hard,
+    /// Handed as the whole type, never composed: its identity, rustc's hash of it, is no
+    /// function of its parts'.
+    Whole,
+}
+
+impl NeedKind {
+    /// Whether it must be handed.
+    pub fn hard(self) -> bool {
+        match self {
+            NeedKind::Soft => false,
+            NeedKind::Hard | NeedKind::Whole => true,
+        }
+    }
 }
 
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]

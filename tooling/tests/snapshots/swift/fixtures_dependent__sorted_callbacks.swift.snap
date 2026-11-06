@@ -273,6 +273,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("alloc::boxed::Box<dyn core::ops::function::Fn() -> u8>")
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 5312426059284735355, high: 17308805429507564991)
+            }
         }
 
         public enum _Layout1: RydshiftMirror.TypeLayoutKind {
@@ -286,6 +290,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("u8")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 2823067676338150437, high: 14965850988436846767)
             }
         }
 
@@ -301,6 +309,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("i32")
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 5472693621608081120, high: 12065267397806158608)
+            }
         }
 
         public enum _Layout3: RydshiftMirror.TypeLayoutKind {
@@ -314,6 +326,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("alloc::string::String")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 5958343831353128447, high: 10432323820903828832)
             }
         }
 
@@ -329,6 +345,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("(u64, char)")
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 7097573639585041965, high: 5394776218824390845)
+            }
         }
 
         public enum _Layout5: RydshiftMirror.TypeLayoutKind {
@@ -342,6 +362,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("u32")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 9631121814072264945, high: 8786967495329273992)
             }
         }
 
@@ -367,6 +391,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("("), Part0.name(), RydshiftMirror.Str(", "), Part1.name(), RydshiftMirror.Str(")")])
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                Swift.fatalError("rydshift: a composed layout has no identity")
             }
         }
     }

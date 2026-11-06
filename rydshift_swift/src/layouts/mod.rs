@@ -327,16 +327,13 @@ impl<'ir> SwiftCodegen<'ir> {
         handed
     }
 
-    /// The first layout the site `site` hands on, as a type: what a proof that writes the name of
-    /// the type it is handed hands on.
-    pub(crate) fn handed_type_name(&self, site: LayoutSite, span: SpanId) -> Option<Type> {
+    /// The first layout the site `site` hands on, as a type, which gives the name and the
+    /// identity of the type it is handed.
+    pub(crate) fn handed_layout_kind(&self, site: LayoutSite, span: SpanId) -> Option<Type> {
         match self.site_layouts(site, span)?.first() {
             Some(layout) => self.layout_kind(layout, span),
             None => {
-                self.error(
-                    span,
-                    "rydshift: a type's name handed on by a site that has none",
-                );
+                self.error(span, "rydshift: a type handed on by a site that hands none");
                 None
             }
         }

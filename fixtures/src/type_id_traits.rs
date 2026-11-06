@@ -2,7 +2,8 @@
 //! primitives, standard types, text, and a panic's payloads, which the runtime makes; directly,
 //! through generic code bound by `Any`, `Ord` and `Hash`, and in hashed and ordered collections.
 //! The hash of a type of this crate folds in the crate's `-C metadata`, which differs from one
-//! build of it to another, so those are compared, and their text measured, alone.
+//! build of it to another, so those are compared, and their text measured, alone. Generic code
+//! names the identity of types built of its parameters, which its callers hand it.
 
 use std::any::{Any, TypeId};
 use std::collections::{BTreeSet, HashSet};
@@ -26,7 +27,47 @@ fn least<T: Ord + Copy>(values: &[T]) -> Option<T> {
     values.iter().copied().min()
 }
 
+fn vector_identity<T: 'static>() -> TypeId {
+    TypeId::of::<Vec<T>>()
+}
+
+fn bare_identity<T: 'static>() -> TypeId {
+    TypeId::of::<T>()
+}
+
+fn nested_identity<T: 'static>() -> TypeId {
+    vector_identity::<Option<T>>()
+}
+
+fn pair_identity<T: 'static, U: 'static>() -> TypeId {
+    TypeId::of::<(T, Option<U>)>()
+}
+
+fn holds_boxed<T: 'static>(value: &dyn Any) -> bool {
+    value.downcast_ref::<Box<T>>().is_some()
+}
+
+fn generic() {
+    println!(
+        "generic {} {} {} {} {}",
+        vector_identity::<u8>() == TypeId::of::<Vec<u8>>(),
+        vector_identity::<u8>() == TypeId::of::<Vec<u16>>(),
+        bare_identity::<char>() == TypeId::of::<char>(),
+        nested_identity::<u16>() == TypeId::of::<Vec<Option<u16>>>(),
+        pair_identity::<u8, String>() == TypeId::of::<(u8, Option<String>)>()
+    );
+    println!("{:?}", vector_identity::<String>());
+    println!("{:?}", nested_identity::<i64>());
+    let boxed: Box<dyn Any> = Box::new(Box::new(3_u8));
+    println!(
+        "{} {}",
+        holds_boxed::<u8>(boxed.as_ref()),
+        holds_boxed::<u16>(boxed.as_ref())
+    );
+}
+
 pub fn main() {
+    generic();
     let identities = [
         TypeId::of::<u8>(),
         TypeId::of::<i64>(),

@@ -262,6 +262,9 @@ pub enum ProofSource {
     HandedTypeName(super::layout::LayoutSite),
     /// The standard library's `Any` of a type the program names: the type's identity.
     TypeIdentity(TypeIdentity),
+    /// The same in generic code, of a type built of its parameters: the identity is that of the
+    /// whole type the site hands on, whose callers know it.
+    HandedTypeIdentity(super::layout::LayoutSite),
     /// The standard library's `Debug` of a `Zip` of two `TrustedRandomAccessNoCoerce` iterators,
     /// which writes `Zip` alone.
     OpaqueZip,
@@ -269,7 +272,7 @@ pub enum ProofSource {
 
 /// What rustc's `TypeId` of a type holds: a hash of the type, the same in every crate and every
 /// build, which tells each type of the program apart.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct TypeIdentity(pub u128);
 
 impl std::fmt::Display for TypeIdentity {

@@ -54,7 +54,7 @@ impl<'tcx> Resolver<'tcx> {
             method,
             LayoutNeed {
                 ty: tcx.erase_and_anonymize_regions(ty),
-                hard: need.hard,
+                kind: need.kind,
             },
         ))
     }
@@ -70,7 +70,7 @@ impl<'tcx> Resolver<'tcx> {
                 };
                 let required = requirements.entry(method).or_default();
                 match required.iter_mut().find(|known| known.ty == need.ty) {
-                    Some(known) => known.hard |= need.hard,
+                    Some(known) => known.kind = known.kind.max(need.kind),
                     None => required.push(need),
                 }
             }
@@ -102,7 +102,7 @@ impl<'tcx> Resolver<'tcx> {
                         .map(|need| {
                             portable::rebuild(self.tcx, &need.ty).map(|ty| LayoutNeed {
                                 ty,
-                                hard: need.hard,
+                                kind: need.kind,
                             })
                         })
                         .collect::<Result<Vec<_>, _>>()

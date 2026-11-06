@@ -7,7 +7,9 @@ mod specialized;
 mod standard;
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind, TypingEnv};
+use rustc_middle::ty::{
+    GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind, TypeVisitableExt, TypingEnv,
+};
 use rustc_span::Span;
 use rydshift_ir::call::{Proof, ProofSource, TraitId, TypeIdentity};
 use rydshift_ir::generics::TraitRef;
@@ -160,22 +162,22 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             }
         };
         // The standard library's `Any` of a type is its identity, rustc's `TypeId` of it, which
-        // generic code knows only through a bound that hands it, and which a closure has of its
-        // own alone.
+        // generic code is handed by its callers.
         let source = match source {
             ProofSource::Standard | ProofSource::Builtin
                 if trait_ref.trait_id == TraitId::Std(StdTrait::Any) =>
             {
-                if trait_ref.self_ty.is_one_type() {
+                if selected.self_ty().has_param() {
+                    // Generic code is handed the identity of the whole type its callers know.
+                    ProofSource::HandedTypeIdentity(self.resolver.identity_site(
+                        self.owner,
+                        span,
+                        selected.self_ty(),
+                    ))
+                } else {
                     ProofSource::TypeIdentity(TypeIdentity(
                         tcx.type_id_hash(selected.self_ty()).as_u128(),
                     ))
-                } else {
-                    self.resolver.error(
-                        span,
-                        "rydshift: the `TypeId` of a type parameter with no `Any` bound, or of a closure, is not supported",
-                    );
-                    source
                 }
             }
             ProofSource::Standard

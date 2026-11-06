@@ -294,7 +294,8 @@ impl SwiftCodegen<'_> {
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
             | ProofSource::TypeIdentity(_)
-            | ProofSource::OpaqueZip => false,
+            | ProofSource::OpaqueZip
+            | ProofSource::HandedTypeIdentity(_) => false,
         }
     }
 

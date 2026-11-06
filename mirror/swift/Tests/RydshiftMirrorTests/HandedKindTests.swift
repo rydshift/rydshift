@@ -7,6 +7,7 @@ private enum PairLayout: TypeLayoutKind {
     static var layout: SortLayout { SortLayout(size: 8, copy: true, freeze: true) }
     static var rust: RustLayout { RustLayout(size: 8, align: 4) }
     static func name() -> Str { Str("(u8, u32)") }
+    static func id() -> TypeId { TypeId(low: 8, high: 4) }
 }
 
 /// `(Left, Right)`, composed of what it is handed, as the generated code composes one.
@@ -18,6 +19,7 @@ private enum Composed<Left: TypeLayoutKind, Right: TypeLayoutKind>: TypeLayoutKi
     static func name() -> Str {
         SortLayout.joinedName([Str("("), Left.name(), Str(", "), Right.name(), Str(")")])
     }
+    static func id() -> TypeId { fatalError("a composed layout has no identity") }
 }
 
 private func handedLayout<Layout: TypeLayoutKind>(_ layout: Layout.Type) -> (SortLayout, Str) {

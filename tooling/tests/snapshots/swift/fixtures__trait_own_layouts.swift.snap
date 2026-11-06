@@ -395,6 +395,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("u32")
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 9631121814072264945, high: 8786967495329273992)
+            }
         }
 
         public enum _Layout1: RydshiftMirror.TypeLayoutKind {
@@ -408,6 +412,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("fixtures::trait_own_layouts::Logged")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 4233256870065803694, high: 16304624266108930048)
             }
         }
 
@@ -423,6 +431,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("(fixtures::trait_own_layouts::Logged, u8)")
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 3346443145711621849, high: 1107998938450654524)
+            }
         }
 
         public enum _Composed0<Part0: RydshiftMirror.TypeLayoutKind, Part1: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.TypeLayoutKind {
@@ -437,6 +449,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("("), Part0.name(), RydshiftMirror.Str(", "), Part1.name(), RydshiftMirror.Str(")")])
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                Swift.fatalError("rydshift: a composed layout has no identity")
+            }
         }
 
         public enum _Composed1<Part0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.TypeLayoutKind {
@@ -450,6 +466,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("["), Part0.name(), RydshiftMirror.Str("; 3]")])
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                Swift.fatalError("rydshift: a composed layout has no identity")
             }
         }
     }

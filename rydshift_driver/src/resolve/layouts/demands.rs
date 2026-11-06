@@ -5,6 +5,7 @@ use rustc_hir::def_id::DefId;
 use rustc_middle::ty::Ty;
 use rustc_span::Span;
 use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::link::NeedKind;
 
 use super::super::{Resolver, local_crate_key};
 use super::{Demand, DemandKind};
@@ -17,7 +18,7 @@ impl<'tcx> Resolver<'tcx> {
         span: Span,
         kind: DemandKind<'tcx>,
     ) -> LayoutSite {
-        self.demand(owner, span, kind, true)
+        self.demand(owner, span, kind, NeedKind::Hard)
     }
 
     /// Records what a hash map reads of its entries, which nothing has to hand it.
@@ -27,7 +28,12 @@ impl<'tcx> Resolver<'tcx> {
         span: Span,
         entry: Ty<'tcx>,
     ) -> LayoutSite {
-        self.demand(owner, span, DemandKind::Standard(vec![entry]), false)
+        self.demand(
+            owner,
+            span,
+            DemandKind::Standard(vec![entry]),
+            NeedKind::Soft,
+        )
     }
 
     /// Records what vectors made in `owner` read of their elements, each of `elements`, which
@@ -38,17 +44,34 @@ impl<'tcx> Resolver<'tcx> {
         span: Span,
         elements: Vec<Ty<'tcx>>,
     ) -> LayoutSite {
-        self.demand(owner, span, DemandKind::Standard(elements), false)
+        self.demand(owner, span, DemandKind::Standard(elements), NeedKind::Soft)
     }
 
-    fn demand(&self, owner: DefId, span: Span, kind: DemandKind<'tcx>, hard: bool) -> LayoutSite {
+    /// Records the identity of `ty`, a type built of `owner`'s parameters, which its callers hand
+    /// it whole.
+    pub(in crate::resolve) fn identity_site(
+        &self,
+        owner: DefId,
+        span: Span,
+        ty: Ty<'tcx>,
+    ) -> LayoutSite {
+        self.demand(owner, span, DemandKind::Standard(vec![ty]), NeedKind::Whole)
+    }
+
+    fn demand(
+        &self,
+        owner: DefId,
+        span: Span,
+        kind: DemandKind<'tcx>,
+        need: NeedKind,
+    ) -> LayoutSite {
         let mut demands = self.layout_demands.borrow_mut();
         let index = demands.demands.len();
         demands.demands.push(Demand {
             owner: self.tcx.typeck_root_def_id(owner),
             span,
             kind,
-            hard,
+            need,
         });
         LayoutSite {
             krate: local_crate_key(self.tcx),

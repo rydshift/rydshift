@@ -12,13 +12,16 @@ use recipe::{LayoutRecipe, MemoryLayout};
 
 /// What Rust's sorts read of the type they sort, which decides how they compare: its size in
 /// bytes, whether it is `Copy`, and whether it is `Freeze`; its name, as rustc writes it, which
-/// `PhantomData`'s `Debug` writes; and what composing a type built of it reads (`recipe.rs`).
+/// `PhantomData`'s `Debug` writes; its identity, rustc's `TypeId` hash of it, which generic code
+/// that names a type it builds is handed; and what composing a type built of it reads
+/// (`recipe.rs`).
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct TypeLayout {
     pub memory: MemoryLayout,
     pub copy: bool,
     pub freeze: bool,
     pub name: String,
+    pub identity: super::call::TypeIdentity,
 }
 
 /// A layout a site hands on, as the item the site is in knows it.

@@ -7,6 +7,7 @@
 use std::cell::RefCell;
 use std::collections::BTreeSet;
 
+use rydshift_ir::call::TypeIdentity;
 use rydshift_ir::layout::TypeLayout;
 use rydshift_ir::layout::recipe::LayoutRecipe;
 use rydshift_ir::symbol::SpanId;
@@ -19,6 +20,7 @@ use crate::SwiftCodegen;
 use crate::paths;
 use crate::runtime::Runtime;
 use crate::swift::{Declaration, Expression, Function, Generic, Literal, Statement, Type};
+use crate::witnesses::names::type_id_value;
 
 /// The name of the module's enum of the layout it knows at `index`.
 fn known_name(index: usize) -> String {
@@ -131,6 +133,7 @@ impl SwiftCodegen<'_> {
             copy: composer.read(shape, Read::Copy)?,
             freeze: composer.read(shape, Read::Freeze)?,
             name: composer.read(shape, Read::Name)?,
+            identity: None,
         };
         Some(layout_enum(
             name,
@@ -201,6 +204,7 @@ impl SwiftCodegen<'_> {
                         copy: flag(known.copy),
                         freeze: flag(known.freeze),
                         name: text(&known.name),
+                        identity: Some(known.identity),
                     },
                 )
             });
@@ -223,13 +227,14 @@ fn part_generics(parts: usize, wanted: Wanted) -> Vec<Generic> {
         .collect()
 }
 
-/// What a layout's enum gives: its runtime layout, whether it is `Copy` and `Freeze`, and its
-/// name.
+/// What a layout's enum gives: its runtime layout, whether it is `Copy` and `Freeze`, its name,
+/// and its identity, which a composed layout has none of.
 struct LayoutMembers {
     rust: Expression,
     copy: Expression,
     freeze: Expression,
     name: Expression,
+    identity: Option<TypeIdentity>,
 }
 
 /// The caseless enum `name` of a layout, generic at `generics` where it is composed.
@@ -264,6 +269,26 @@ fn layout_enum(name: String, generics: Vec<Generic>, members: LayoutMembers) -> 
                 output: Runtime::Str.ty(Vec::new()),
                 requirements: Vec::new(),
                 body: Some(returning(members.name)),
+            }),
+            Declaration::Function(Function {
+                name: "id".to_owned(),
+                is_static: true,
+                generics: Vec::new(),
+                params: Vec::new(),
+                throws: None,
+                output: Runtime::TypeId.ty(Vec::new()),
+                requirements: Vec::new(),
+                // A type whose identity generic code names is handed whole, never composed.
+                body: Some(match members.identity {
+                    Some(identity) => returning(type_id_value(identity)),
+                    None => vec![Statement::Expression(
+                        Expression::path("Swift", &["fatalError"]).call(vec![Expression::Literal(
+                            Literal::String(
+                                "rydshift: a composed layout has no identity".to_owned(),
+                            ),
+                        )]),
+                    )],
+                }),
             }),
         ],
     }

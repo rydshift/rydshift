@@ -87,7 +87,7 @@ impl<'tcx> Resolver<'tcx> {
         };
         Some(LayoutNeed {
             ty,
-            hard: need.hard,
+            kind: need.kind,
         })
     }
 
@@ -185,14 +185,14 @@ impl<'tcx> Resolver<'tcx> {
                 }
                 let needed = needs.get(&member.function).map_or(&[][..], Vec::as_slice);
                 let parent = tcx.generics_of(member.function).parent_count;
-                if dropping && needed.iter().any(|need| need.hard) {
+                if dropping && needed.iter().any(|need| need.kind.hard()) {
                     self.error_in(
                         member.function,
                         tcx.def_span(member.function),
                         "rydshift: a destructor that sorts values of types built from its type's parameters is not generated: drop glue hands it no layouts",
                     );
                 } else if let Some(own) = needed.iter().find(|need| {
-                    need.hard
+                    need.kind.hard()
                         && !below(need.ty, parent)
                         && self
                             .required_position(member.function, **need, requirements)

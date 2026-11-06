@@ -1233,6 +1233,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("bool")
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 1403214430506635041, high: 4037831115624982270)
+            }
         }
 
         public enum _Layout1: RydshiftMirror.TypeLayoutKind {
@@ -1246,6 +1250,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("u8")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 2823067676338150437, high: 14965850988436846767)
             }
         }
 
@@ -1261,6 +1269,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("usize")
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 14775989900299372737, high: 15070984462789439723)
+            }
         }
 
         public enum _Layout3: RydshiftMirror.TypeLayoutKind {
@@ -1274,6 +1286,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("fixtures::composed_layouts::Logged")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 4049456943030126867, high: 14264077501084106538)
             }
         }
 
@@ -1289,6 +1305,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("fixtures::composed_layouts::Wide")
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 7392775632502211247, high: 13198282155206807364)
+            }
         }
 
         public enum _Layout5: RydshiftMirror.TypeLayoutKind {
@@ -1302,6 +1322,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("fixtures::composed_layouts::Counted")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 991686229103402928, high: 13148639806297562514)
             }
         }
 
@@ -1317,6 +1341,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("u16")
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 5548080034166361108, high: 2373380214358320825)
+            }
         }
 
         public enum _Layout7: RydshiftMirror.TypeLayoutKind {
@@ -1330,6 +1358,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("u64")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 15722555938753352277, high: 10453070263357365569)
             }
         }
 
@@ -1345,6 +1377,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("[u32; 2]")
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 7561559965133440355, high: 12615401419884235738)
+            }
         }
 
         public enum _Composed0<Part0: RydshiftMirror.TypeLayoutKind, Part1: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.TypeLayoutKind {
@@ -1358,6 +1394,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("("), Part0.name(), RydshiftMirror.Str(", "), Part1.name(), RydshiftMirror.Str(")")])
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                Swift.fatalError("rydshift: a composed layout has no identity")
             }
         }
 
@@ -1373,6 +1413,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("["), Part0.name(), RydshiftMirror.Str("; 2]")])
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                Swift.fatalError("rydshift: a composed layout has no identity")
+            }
         }
 
         public enum _Composed2<Part0: RydshiftMirror.TypeLayoutKind, Part1: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.TypeLayoutKind {
@@ -1386,6 +1430,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("core::option::Option<fixtures::composed_layouts::Tagged<"), Part1.name(), RydshiftMirror.Str(">>")])
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                Swift.fatalError("rydshift: a composed layout has no identity")
             }
         }
 
@@ -1401,6 +1449,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("fixtures::composed_layouts::Either<"), Part0.name(), RydshiftMirror.Str(", "), Part1.name(), RydshiftMirror.Str(">")])
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                Swift.fatalError("rydshift: a composed layout has no identity")
+            }
         }
 
         public enum _Composed4<Part0: RydshiftMirror.TypeLayoutKind, Part1: RydshiftMirror.TypeLayoutKind, Part2: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.TypeLayoutKind {
@@ -1414,6 +1466,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("("), RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("("), Part0.name(), RydshiftMirror.Str(", "), Part1.name(), RydshiftMirror.Str(")")]), RydshiftMirror.Str(", "), RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("core::option::Option<"), Part2.name(), RydshiftMirror.Str(">")]), RydshiftMirror.Str(")")])
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                Swift.fatalError("rydshift: a composed layout has no identity")
             }
         }
 
@@ -1429,6 +1485,10 @@ extension crate {
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("("), Part0.name(), RydshiftMirror.Str(", "), RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("["), RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("core::option::Option<"), Part1.name(), RydshiftMirror.Str(">")]), RydshiftMirror.Str("; 3]")]), RydshiftMirror.Str(")")])
             }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                Swift.fatalError("rydshift: a composed layout has no identity")
+            }
         }
 
         public enum _Composed6<Part0: RydshiftMirror.TypeLayoutKind, Part1: RydshiftMirror.TypeLayoutKind, Part2: RydshiftMirror.TypeLayoutKind, Part3: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.TypeLayoutKind {
@@ -1442,6 +1502,10 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("fixtures::composed_layouts::Either<fixtures::composed_layouts::Tagged<"), Part1.name(), RydshiftMirror.Str(">, ("), Part2.name(), RydshiftMirror.Str(",)>")])
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                Swift.fatalError("rydshift: a composed layout has no identity")
             }
         }
     }
