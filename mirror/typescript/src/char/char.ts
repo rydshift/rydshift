@@ -165,6 +165,22 @@ export function escapeDebug(character: string): ArrayIter<string> {
 		return of([...(character === "\"" ? "\\\"" : escapeCharDebug(character, "'"))]);
 	}
 
+/**
+ * `char::EscapeDebug`'s `Display`, as Rust's: a `char` written as it is is written whole however
+ * far it was stepped, as Rust reads it from where it keeps it, and an escape writes what it has
+ * left, unpadded.
+ */
+export const DisplayEscapeDebug = {
+	fmt: (escape: ArrayIter<string>, formatter: Formatter) => {
+		const [only] = escape.values;
+		if (escape.values.length === 1 && only !== undefined) return writeStrFormatter(formatter, only.value);
+		return writeStrFormatter(
+			formatter,
+			escape.values.slice(escape.front, escape.back).map((entry) => entry.value).join(""),
+		);
+	},
+} satisfies Display<ArrayIter<string>>;
+
 export const PartialEqChar = { eq: (left: string, right: string) => left === right } satisfies PartialEq<string>;
 
 export const PartialOrdChar = { partialCmp: compare } satisfies PartialOrd<string>;

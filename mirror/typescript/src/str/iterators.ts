@@ -2,7 +2,8 @@ import { type FlatMapIter, TextIter } from "../iter/iter.ts";
 import { flatMap } from "../iter/adapters.ts";
 import { cloneArray, cloneFlatMap, cloneText } from "../iter/clone.ts";
 import { cloneShared } from "../lang/closure.ts";
-import type { Clone } from "../lang/traits.ts";
+import type { Clone, Display } from "../lang/traits.ts";
+import { type Formatter, writeStrFormatter } from "../fmt/fmt.ts";
 import { escapeDebug as escapeCharacterDebug } from "../char/char.ts";
 import { characterLength } from "./utf8.ts";
 
@@ -42,3 +43,13 @@ export function escapeDebug(value: string): FlatMapIter<string, Iterable<string>
 export function cloneEscapeDebug(): Clone<FlatMapIter<string, Iterable<string>, string>> {
   return cloneFlatMap(cloneText<string>(), cloneShared<(value: string) => Iterable<string>>(), cloneArray<string>());
 }
+
+/** `str::EscapeDebug`'s `Display`, as Rust's: each character a clone has left, unpadded. */
+export const DisplayEscapeDebug = {
+  fmt: (escape: FlatMapIter<string, Iterable<string>, string>, formatter: Formatter) => {
+    const left = cloneEscapeDebug().clone(escape);
+    for (let character = left.next(); character !== null; character = left.next()) {
+      writeStrFormatter(formatter, character);
+    }
+  },
+} satisfies Display<FlatMapIter<string, Iterable<string>, string>>;

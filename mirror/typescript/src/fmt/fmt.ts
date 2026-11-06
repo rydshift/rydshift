@@ -67,8 +67,6 @@ function isDynamicDebug(value: unknown): value is DynamicDebug {
 	return typeof record === "object" && record !== null && "fmt" in record && typeof record.fmt === "function";
 }
 
-function repeated(fill: string, count: number): string { return count <= 0 ? "" : fill.repeat(count); }
-
 function resolvedCount(value: number | { readonly arg: number } | null, args: readonly Argument[]): number | null {
 	if (value === null || typeof value === "number") return value;
 	const argument = args[value.arg];
@@ -78,60 +76,157 @@ function resolvedCount(value: number | { readonly arg: number } | null, args: re
 		: panic("format count argument was not created with count()");
 }
 
-function renderDebugValue<T>(formatter: Formatter, value: T, record?: Debug<T>): string {
-	const child = new Formatter(specFormatter(formatter), indentLevel(formatter) + 1);
-	if (record !== undefined) record.fmt(value, child);
-	else if (isDynamicDebug(value)) value.vtable.Debug.fmt(value.data, child);
-	else panic("debug builder value is missing its Debug record");
-	return toString(child);
+/** What a formatting function gave, as a `fmt::Result`: an `Err` where it failed. */
+function outcome(result: unknown): FmtResult {
+	return failed(result) ? { ok: false, error: new FmtError() } : OK_UNIT;
+}
+
+/** Runs each write in turn, stopping at the first that fails, as Rust's `?` does. */
+function written(...writes: readonly (() => unknown)[]): FmtResult {
+	for (const write of writes) {
+		const result = write();
+		if (failed(result)) return outcome(result);
+	}
+	return OK_UNIT;
+}
+
+/** Writes `value` by its `Debug` record, or the record its trait object's vtable holds. */
+function debugged<T>(formatter: Formatter, value: T, record?: Debug<T>): FmtResult {
+	if (record !== undefined) return outcome(record.fmt(value, formatter));
+	if (isDynamicDebug(value)) return outcome(value.vtable.Debug.fmt(value.data, formatter));
+	return panic("debug builder value is missing its Debug record");
+}
+
+/** Where a formatter writes: `fmt::Write`'s two methods, each giving whether it failed. */
+export interface FormatSink {
+	writeStr(text: string): FmtResult;
+	writeChar(character: string): FmtResult;
+}
+
+/** What `format!` writes to: everything it is given, kept. */
+export class StringSink implements FormatSink {
+	text = "";
+	writeStr(text: string): FmtResult { this.text += text; return OK_UNIT; }
+	writeChar(character: string): FmtResult { this.text += character; return OK_UNIT; }
+}
+
+/**
+ * What `{:#?}` writes a field through, as Rust's `PadAdapter`: every line it is written indented
+ * by four spaces.
+ */
+class PadAdapter implements FormatSink {
+	onNewline = true;
+	constructor(readonly inner: FormatSink) {}
+	writeStr(text: string): FmtResult {
+		let start = 0;
+		while (start < text.length) {
+			const newline = text.indexOf("\n", start);
+			const end = newline === -1 ? text.length : newline + 1;
+			if (this.onNewline) {
+				const indented = this.inner.writeStr("    ");
+				if (failed(indented)) return indented;
+			}
+			this.onNewline = text[end - 1] === "\n";
+			const line = this.inner.writeStr(text.slice(start, end));
+			if (failed(line)) return line;
+			start = end;
+		}
+		return OK_UNIT;
+	}
+	writeChar(character: string): FmtResult { return this.writeStr(character); }
 }
 
 export class Formatter {
 	readonly spec: FormatSpec;
-	output = "";
-	readonly indent: number;
+	readonly sink: FormatSink;
 
-	constructor(spec: FormatSpec = DEFAULT_SPEC, indent = 0) { this.spec = spec; this.indent = indent; }
+	constructor(spec: FormatSpec = DEFAULT_SPEC, sink: FormatSink = new StringSink()) { this.spec = spec; this.sink = sink; }
 }
 
-export function writeStrFormatter(self: Formatter, value: string): FmtResult { self.output += value; return OK_UNIT; }
+/** A formatter with `formatter`'s options that writes to `sink`. */
+function wrapped(formatter: Formatter, sink: FormatSink): Formatter { return new Formatter(formatter.spec, sink); }
 
-export function writeChar(self: Formatter, value: string): FmtResult { self.output += value; return OK_UNIT; }
+export function writeStrFormatter(self: Formatter, value: string): FmtResult { return self.sink.writeStr(value); }
 
+export function writeChar(self: Formatter, value: string): FmtResult { return self.sink.writeChar(value); }
+
+/** `fmt::write`: each piece that is not empty, and each argument with its own options. */
 export function writeFmt(self: Formatter, argumentsValue: Arguments): FmtResult {
 	for (let index = 0; index < argumentsValue.pieces.length; index += 1) {
-		writeStrFormatter(self, argumentsValue.pieces[index] ?? "");
+		const piece = argumentsValue.pieces[index] ?? "";
+		if (piece !== "") {
+			const result = self.sink.writeStr(piece);
+			if (failed(result)) return result;
+		}
 		const argument = argumentsValue.args[index];
 		if (argument !== undefined) {
 			if (argument.kind !== "render") panic("format argument was not created with arg()");
-			const child = new Formatter(argument.spec ?? DEFAULT_SPEC, self.indent);
-			const result = argument.render(child);
-			writeStrFormatter(self, toString(child));
-			// An argument that fails ends the write there, with what it wrote kept.
-			if (failed(result)) return { ok: false, error: new FmtError() };
+			const result = argument.render(new Formatter(argument.spec ?? DEFAULT_SPEC, self.sink));
+			if (failed(result)) return outcome(result);
 		}
 	}
 	return OK_UNIT;
 }
 
-export function pad(self: Formatter, value: string): FmtResult {
-	const characters = [...value];
-	const truncated = self.spec.precision === null ? value : characters.slice(0, self.spec.precision).join("");
-	writeAligned(self, truncated, [...truncated].length, "left");
+/** Writes `count` fills, each by `write_char`. */
+function fills(self: Formatter, count: number, fill: string = self.spec.fill): FmtResult {
+	for (let written = 0; written < count; written += 1) {
+		const result = self.sink.writeChar(fill);
+		if (failed(result)) return result;
+	}
 	return OK_UNIT;
 }
 
+/**
+ * Rust's `Formatter::padding`: the fills before a value `missing` short of the width, as the
+ * alignment, or `fallback`, asks. Gives how many to write after it, or the error.
+ */
+function padding(self: Formatter, missing: number, fallback: "left" | "right", fill: string, align: FormatSpec["align"]): number | FmtResult {
+	const alignment = align ?? fallback;
+	const [before, after] = alignment === "left"
+		? [0, missing]
+		: alignment === "right"
+		? [missing, 0]
+		: [Math.floor(missing / 2), Math.floor((missing + 1) / 2)];
+	const result = fills(self, before, fill);
+	return failed(result) ? result : after;
+}
+
+/** The value written between the fills `padding` asks for, the fills after it by `fill`. */
+function padded(self: Formatter, missing: number, fallback: "left" | "right", body: () => FmtResult, fill: string = self.spec.fill, align: FormatSpec["align"] = self.spec.align): FmtResult {
+	const after = padding(self, missing, fallback, fill, align);
+	if (typeof after !== "number") return after;
+	const result = body();
+	return failed(result) ? result : fills(self, after, fill);
+}
+
+/** `Formatter::pad`: `value`, cut to the precision in characters and padded to the width. */
+export function pad(self: Formatter, value: string): FmtResult {
+	const { width, precision } = self.spec;
+	if (width === null && precision === null) return self.sink.writeStr(value);
+	const shown = precision === null ? value : [...value].slice(0, precision).join("");
+	const characters = [...shown].length;
+	if (width === null || characters >= width) return self.sink.writeStr(shown);
+	return padded(self, width - characters, "left", () => self.sink.writeStr(shown));
+}
+
+/** `Formatter::pad_integral`: the digits, with the sign and, for `#`, the prefix, padded to the width. */
 export function padIntegral(self: Formatter, isNonNegative: boolean, prefix: string, digits: string): FmtResult {
 	const sign = isNonNegative ? (self.spec.sign === "+" ? "+" : "") : "-";
-	const renderedPrefix = self.spec.alternate ? prefix : "";
-	const body = sign + renderedPrefix + digits;
-	const bodyLength = [...body].length;
-	const width = self.spec.width ?? 0;
-	if (bodyLength >= width) return writeStrFormatter(self, body);
-	const missing = width - bodyLength;
-	if (self.spec.zeroPad) return writeStrFormatter(self, sign + renderedPrefix + repeated("0", missing) + digits);
-	writeAligned(self, body, bodyLength, "right");
-	return OK_UNIT;
+	const shownPrefix = self.spec.alternate ? prefix : "";
+	const length = sign.length + [...shownPrefix].length + [...digits].length;
+	const head = () => written(
+		() => (sign === "" ? OK_UNIT : self.sink.writeChar(sign)),
+		() => (shownPrefix === "" ? OK_UNIT : self.sink.writeStr(shownPrefix)),
+	);
+	const width = self.spec.width;
+	if (width === null || length >= width) return written(head, () => self.sink.writeStr(digits));
+	if (self.spec.zeroPad) {
+		const ahead = head();
+		if (failed(ahead)) return ahead;
+		return padded(self, width - length, "right", () => self.sink.writeStr(digits), "0", "right");
+	}
+	return padded(self, width - length, "right", () => written(head, () => self.sink.writeStr(digits)));
 }
 
 // Numeric records call this after producing Rust-compatible decimal digits.
@@ -142,28 +237,14 @@ export function padNumeric(self: Formatter, value: string): FmtResult {
 	return padFormattedParts(self, sign, "", hasSign ? value.slice(1) : value);
 }
 
+/** `Formatter::pad_formatted_parts`: the sign, then the body, padded to the width, with zeros after the sign where the formatter pads with them. */
 export function padFormattedParts(self: Formatter, sign: string, prefix: string, body: string): FmtResult {
 	const rendered = sign + prefix + body;
-	const renderedLength = [...rendered].length;
-	const width = self.spec.width ?? 0;
-	if (renderedLength >= width) return writeStrFormatter(self, rendered);
-	const missing = width - renderedLength;
-	if (self.spec.zeroPad) return writeStrFormatter(self, sign + prefix + repeated("0", missing) + body);
-	writeAligned(self, rendered, renderedLength, "right");
-	return OK_UNIT;
-}
-
-export function writePadding(self: Formatter, count: number): undefined { self.output += repeated(self.spec.fill, count); }
-
-export function writeAligned(self: Formatter, value: string, length: number, defaultAlignment: "left" | "right"): undefined {
-	const missing = Math.max(0, (self.spec.width ?? 0) - length);
-	const alignment = self.spec.align ?? defaultAlignment;
-	if (alignment === "left") { self.output += value; writePadding(self, missing); return; }
-	if (alignment === "right") { writePadding(self, missing); self.output += value; return; }
-	const left = Math.floor(missing / 2);
-	writePadding(self, left);
-	self.output += value;
-	writePadding(self, missing - left);
+	const length = [...rendered].length;
+	const width = self.spec.width;
+	if (width === null || length >= width) return self.sink.writeStr(rendered);
+	if (self.spec.zeroPad) return self.sink.writeStr(sign + prefix + "0".repeat(width - length) + body);
+	return padded(self, width - length, "right", () => self.sink.writeStr(rendered));
 }
 
 export function widthFormatter(self: Formatter): number | null { return self.spec.width; }
@@ -223,120 +304,228 @@ export function debugTupleField5Finish(self: Formatter, name: string, value1: un
 
 export function debugTupleFieldsFinishFormatter(self: Formatter, name: string, values: readonly unknown[]): FmtResult { return debugTupleFieldsFinish(self, name, values); }
 
-export function toString(self: Formatter): string { return self.output; }
+/** What a formatter that keeps what it is written was written. */
+export function toString(self: Formatter): string {
+	if (!(self.sink instanceof StringSink)) throw new Error("rydshift: the text of a formatter that writes elsewhere");
+	return self.sink.text;
+}
 
 export function specFormatter(self: Formatter): FormatSpec { return self.spec; }
 
 export function pretty(self: Formatter): boolean { return self.spec.alternate; }
 
-export function indentLevel(self: Formatter): number { return self.indent; }
-
-export function indentFormatter(self: Formatter): string { return "    ".repeat(self.indent); }
-
-export function childIndent(self: Formatter): string { return "    ".repeat(self.indent + 1); }
-
+/** `fmt::DebugStruct`: the name written at once, then each field as it comes. */
 export class DebugStruct {
-	readonly formatter: Formatter;
-	readonly name: string;
-	readonly fields: string[] = [];
-	constructor(formatter: Formatter, name: string) { this.formatter = formatter; this.name = name; }
+	result: FmtResult;
+	hasFields = false;
+	constructor(readonly formatter: Formatter, name: string) { this.result = writeStrFormatter(formatter, name); }
 }
 
-export function fieldDebugStruct<T>(self: DebugStruct, name: string, value: T, record?: Debug<T>): DebugStruct { self.fields.push(`${name}: ${renderDebugValue(self.formatter, value, record)}`); return self; }
-
-export function finishNonExhaustiveDebugStruct(self: DebugStruct): FmtResult { return finishWithDebugStruct(self, true); }
-
-export function finishDebugStruct(self: DebugStruct): FmtResult { return finishWithDebugStruct(self, false); }
-
-export function finishWithDebugStruct(self: DebugStruct, nonExhaustive: boolean): FmtResult {
-	if (self.fields.length === 0 && !nonExhaustive) return writeStrFormatter(self.formatter, self.name);
-	if (!pretty(self.formatter)) {
-		const suffix = nonExhaustive ? (self.fields.length === 0 ? ".." : ", ..") : "";
-		return writeStrFormatter(self.formatter, `${self.name} { ${self.fields.join(", ")}${suffix} }`);
+export function fieldDebugStruct<T>(self: DebugStruct, name: string, value: T, record?: Debug<T>): DebugStruct {
+	if (!failed(self.result)) {
+		const formatter = self.formatter;
+		if (pretty(formatter)) {
+			const writer = wrapped(formatter, new PadAdapter(formatter.sink));
+			self.result = written(
+				() => (self.hasFields ? OK_UNIT : writeStrFormatter(formatter, " {\n")),
+				() => writeStrFormatter(writer, name),
+				() => writeStrFormatter(writer, ": "),
+				() => debugged(writer, value, record),
+				() => writeStrFormatter(writer, ",\n"),
+			);
+		} else {
+			self.result = written(
+				() => writeStrFormatter(formatter, self.hasFields ? ", " : " { "),
+				() => writeStrFormatter(formatter, name),
+				() => writeStrFormatter(formatter, ": "),
+				() => debugged(formatter, value, record),
+			);
+		}
 	}
-	writeStrFormatter(self.formatter, `${self.name} {\n`);
-	for (const field of self.fields) writeStrFormatter(self.formatter, `${childIndent(self.formatter)}${field},\n`);
-	if (nonExhaustive) writeStrFormatter(self.formatter, `${childIndent(self.formatter)}..\n`);
-	return writeStrFormatter(self.formatter, `${indentFormatter(self.formatter)}}`);
+	self.hasFields = true;
+	return self;
 }
 
+export function finishDebugStruct(self: DebugStruct): FmtResult {
+	if (self.hasFields && !failed(self.result)) {
+		self.result = writeStrFormatter(self.formatter, pretty(self.formatter) ? "}" : " }");
+	}
+	return self.result;
+}
+
+/** `DebugStruct::finish_non_exhaustive`: `..` where the fields end. */
+export function finishNonExhaustiveDebugStruct(self: DebugStruct): FmtResult {
+	if (failed(self.result)) return self.result;
+	const formatter = self.formatter;
+	if (!self.hasFields) self.result = writeStrFormatter(formatter, " { .. }");
+	else if (pretty(formatter)) {
+		const writer = wrapped(formatter, new PadAdapter(formatter.sink));
+		self.result = written(() => writeStrFormatter(writer, "..\n"), () => writeStrFormatter(formatter, "}"));
+	} else self.result = writeStrFormatter(formatter, ", .. }");
+	return self.result;
+}
+
+/** `fmt::DebugTuple`: the name written at once, then each field as it comes. */
 export class DebugTuple {
-	readonly formatter: Formatter;
-	readonly name: string;
-	readonly fields: string[] = [];
-	constructor(formatter: Formatter, name: string) { this.formatter = formatter; this.name = name; }
-}
-
-export function fieldDebugTuple<T>(self: DebugTuple, value: T, record?: Debug<T>): DebugTuple { self.fields.push(renderDebugValue(self.formatter, value, record)); return self; }
-
-export function finishNonExhaustiveDebugTuple(self: DebugTuple): FmtResult { return finishWithDebugTuple(self, true); }
-
-export function finishDebugTuple(self: DebugTuple): FmtResult { return finishWithDebugTuple(self, false); }
-
-export function finishWithDebugTuple(self: DebugTuple, nonExhaustive: boolean): FmtResult {
-	const open = self.name.length === 0 ? "(" : `${self.name}(`;
-	if (self.fields.length === 0 && !nonExhaustive) return writeStrFormatter(self.formatter, self.name.length === 0 ? "()" : self.name);
-	if (!pretty(self.formatter)) {
-		const entries = nonExhaustive ? [...self.fields, ".."] : self.fields;
-		const comma = entries.length === 1 && self.name.length === 0 ? "," : "";
-		return writeStrFormatter(self.formatter, `${open}${entries.join(", ")}${comma})`);
+	result: FmtResult;
+	fields = 0;
+	readonly emptyName: boolean;
+	constructor(readonly formatter: Formatter, name: string) {
+		this.result = writeStrFormatter(formatter, name);
+		this.emptyName = name.length === 0;
 	}
-	writeStrFormatter(self.formatter, `${open}\n`);
-	for (const field of self.fields) writeStrFormatter(self.formatter, `${childIndent(self.formatter)}${field},\n`);
-	if (nonExhaustive) writeStrFormatter(self.formatter, `${childIndent(self.formatter)}..\n`);
-	return writeStrFormatter(self.formatter, `${indentFormatter(self.formatter)})`);
 }
 
+export function fieldDebugTuple<T>(self: DebugTuple, value: T, record?: Debug<T>): DebugTuple {
+	if (!failed(self.result)) {
+		const formatter = self.formatter;
+		if (pretty(formatter)) {
+			const writer = wrapped(formatter, new PadAdapter(formatter.sink));
+			self.result = written(
+				() => (self.fields === 0 ? writeStrFormatter(formatter, "(\n") : OK_UNIT),
+				() => debugged(writer, value, record),
+				() => writeStrFormatter(writer, ",\n"),
+			);
+		} else {
+			self.result = written(
+				() => writeStrFormatter(formatter, self.fields === 0 ? "(" : ", "),
+				() => debugged(formatter, value, record),
+			);
+		}
+	}
+	self.fields += 1;
+	return self;
+}
+
+export function finishDebugTuple(self: DebugTuple): FmtResult {
+	if (self.fields > 0 && !failed(self.result)) {
+		const formatter = self.formatter;
+		self.result = written(
+			() => (self.fields === 1 && self.emptyName && !pretty(formatter) ? writeStrFormatter(formatter, ",") : OK_UNIT),
+			() => writeStrFormatter(formatter, ")"),
+		);
+	}
+	return self.result;
+}
+
+/** `DebugTuple::finish_non_exhaustive`: `..` where the fields end. */
+export function finishNonExhaustiveDebugTuple(self: DebugTuple): FmtResult {
+	if (failed(self.result)) return self.result;
+	const formatter = self.formatter;
+	if (self.fields === 0) self.result = writeStrFormatter(formatter, "(..)");
+	else if (pretty(formatter)) {
+		const writer = wrapped(formatter, new PadAdapter(formatter.sink));
+		self.result = written(() => writeStrFormatter(writer, "..\n"), () => writeStrFormatter(formatter, ")"));
+	} else self.result = writeStrFormatter(formatter, ", ..)");
+	return self.result;
+}
+
+/** `fmt::DebugList` and `fmt::DebugSet`: entries between brackets, as Rust's `DebugInner` writes them. */
 export class DebugList {
-	readonly formatter: Formatter;
-	readonly open: string;
-	readonly close: string;
-	readonly entries: string[] = [];
-	constructor(formatter: Formatter, open: string, close: string) { this.formatter = formatter; this.open = open; this.close = close; }
+	result: FmtResult;
+	hasFields = false;
+	constructor(readonly formatter: Formatter, open: string, readonly close: string) { this.result = writeStrFormatter(formatter, open); }
 }
 
-export function entryDebugList<T>(self: DebugList, value: T, record?: Debug<T>): DebugList { self.entries.push(renderDebugValue(self.formatter, value, record)); return self; }
+export function entryDebugList<T>(self: DebugList, value: T, record?: Debug<T>): DebugList {
+	if (!failed(self.result)) {
+		const formatter = self.formatter;
+		if (pretty(formatter)) {
+			const writer = wrapped(formatter, new PadAdapter(formatter.sink));
+			self.result = written(
+				() => (self.hasFields ? OK_UNIT : writeStrFormatter(formatter, "\n")),
+				() => debugged(writer, value, record),
+				() => writeStrFormatter(writer, ",\n"),
+			);
+		} else {
+			self.result = written(
+				() => (self.hasFields ? writeStrFormatter(formatter, ", ") : OK_UNIT),
+				() => debugged(formatter, value, record),
+			);
+		}
+	}
+	self.hasFields = true;
+	return self;
+}
 
 export function entriesDebugList<T>(self: DebugList, values: Iterable<T>, record?: Debug<T>): DebugList {
 	consume(values, (value) => entryDebugList(self, value, record));
 	return self;
 }
 
-export function finishNonExhaustiveDebugList(self: DebugList): FmtResult { return finishWithDebugList(self, true); }
-
-export function finishDebugList(self: DebugList): FmtResult { return finishWithDebugList(self, false); }
-
-export function finishWithDebugList(self: DebugList, nonExhaustive: boolean): FmtResult {
-	if (self.entries.length === 0 && !nonExhaustive) return writeStrFormatter(self.formatter, self.open + self.close);
-	if (!pretty(self.formatter)) {
-		const suffix = nonExhaustive ? (self.entries.length === 0 ? ".." : ", ..") : "";
-		return writeStrFormatter(self.formatter, `${self.open}${self.entries.join(", ")}${suffix}${self.close}`);
-	}
-	writeStrFormatter(self.formatter, `${self.open}\n`);
-	for (const entry of self.entries) writeStrFormatter(self.formatter, `${childIndent(self.formatter)}${entry},\n`);
-	if (nonExhaustive) writeStrFormatter(self.formatter, `${childIndent(self.formatter)}..\n`);
-	return writeStrFormatter(self.formatter, `${indentFormatter(self.formatter)}${self.close}`);
+export function finishDebugList(self: DebugList): FmtResult {
+	if (!failed(self.result)) self.result = writeStrFormatter(self.formatter, self.close);
+	return self.result;
 }
 
+/**
+ * `finish_non_exhaustive`: `..` where the entries end. A list's, unlike a set's, gives what it
+ * wrote without keeping it, as Rust's `DebugList` does.
+ */
+export function finishNonExhaustiveDebugList(self: DebugList): FmtResult {
+	if (failed(self.result)) return self.result;
+	const formatter = self.formatter;
+	let ended: FmtResult;
+	if (!self.hasFields) ended = writeStrFormatter(formatter, `..${self.close}`);
+	else if (pretty(formatter)) {
+		const writer = wrapped(formatter, new PadAdapter(formatter.sink));
+		ended = written(() => writeStrFormatter(writer, "..\n"), () => writeStrFormatter(formatter, self.close));
+	} else ended = writeStrFormatter(formatter, `, ..${self.close}`);
+	if (self.close !== "]") self.result = ended;
+	return ended;
+}
+
+/**
+ * `fmt::DebugMap`: keys and values between braces, as Rust's writes them. Under `{:#?}` a key
+ * and its value are written through one `PadAdapter`, so the value goes on the key's line.
+ */
 export class DebugMap {
-	readonly formatter: Formatter;
-	readonly entries: string[] = [];
-	pendingKey: string | null = null;
-	constructor(formatter: Formatter) { this.formatter = formatter; }
+	result: FmtResult;
+	hasFields = false;
+	hasKey = false;
+	adapter: PadAdapter;
+	constructor(readonly formatter: Formatter) {
+		this.adapter = new PadAdapter(formatter.sink);
+		this.result = writeStrFormatter(formatter, "{");
+	}
 }
 
 export function entryDebugMap<K, V>(self: DebugMap, key: K, value: V, keyRecord?: Debug<K>, valueRecord?: Debug<V>): DebugMap { valueDebugMap(keyDebugMap(self, key, keyRecord), value, valueRecord); return self; }
 
 export function keyDebugMap<K>(self: DebugMap, key: K, record?: Debug<K>): DebugMap {
-	if (self.pendingKey !== null) panic("attempted to begin a new map entry without completing the previous one");
-	self.pendingKey = renderDebugValue(self.formatter, key, record);
+	if (failed(self.result)) return self;
+	if (self.hasKey) panic("attempted to begin a new map entry without completing the previous one");
+	const formatter = self.formatter;
+	if (pretty(formatter)) {
+		self.adapter = new PadAdapter(formatter.sink);
+		const writer = wrapped(formatter, self.adapter);
+		self.result = written(
+			() => (self.hasFields ? OK_UNIT : writeStrFormatter(formatter, "\n")),
+			() => debugged(writer, key, record),
+			() => writeStrFormatter(writer, ": "),
+		);
+	} else {
+		self.result = written(
+			() => (self.hasFields ? writeStrFormatter(formatter, ", ") : OK_UNIT),
+			() => debugged(formatter, key, record),
+			() => writeStrFormatter(formatter, ": "),
+		);
+	}
+	if (!failed(self.result)) self.hasKey = true;
 	return self;
 }
 
 export function valueDebugMap<V>(self: DebugMap, value: V, record?: Debug<V>): DebugMap {
-	if (self.pendingKey === null) panic("attempted to format a map value before its key");
-	self.entries.push(`${self.pendingKey}: ${renderDebugValue(self.formatter, value, record)}`);
-	self.pendingKey = null;
+	if (!failed(self.result)) {
+		if (!self.hasKey) panic("attempted to format a map value before its key");
+		const formatter = self.formatter;
+		if (pretty(formatter)) {
+			const writer = wrapped(formatter, self.adapter);
+			self.result = written(() => debugged(writer, value, record), () => writeStrFormatter(writer, ",\n"));
+		} else self.result = debugged(formatter, value, record);
+		if (!failed(self.result)) self.hasKey = false;
+	}
+	self.hasFields = true;
 	return self;
 }
 
@@ -345,21 +534,24 @@ export function entriesDebugMap<K, V>(self: DebugMap, values: Iterable<readonly 
 	return self;
 }
 
-export function finishNonExhaustiveDebugMap(self: DebugMap): FmtResult { return finishWithDebugMap(self, true); }
+export function finishDebugMap(self: DebugMap): FmtResult {
+	if (failed(self.result)) return self.result;
+	if (self.hasKey) panic("attempted to finish a map with a partial entry");
+	self.result = writeStrFormatter(self.formatter, "}");
+	return self.result;
+}
 
-export function finishDebugMap(self: DebugMap): FmtResult { return finishWithDebugMap(self, false); }
-
-export function finishWithDebugMap(self: DebugMap, nonExhaustive: boolean): FmtResult {
-	if (self.pendingKey !== null) panic("attempted to finish a map with a partial entry");
-	if (self.entries.length === 0 && !nonExhaustive) return writeStrFormatter(self.formatter, "{}");
-	if (!pretty(self.formatter)) {
-		const suffix = nonExhaustive ? (self.entries.length === 0 ? ".." : ", ..") : "";
-		return writeStrFormatter(self.formatter, `{${self.entries.join(", ")}${suffix}}`);
-	}
-	writeStrFormatter(self.formatter, "{\n");
-	for (const entry of self.entries) writeStrFormatter(self.formatter, `${childIndent(self.formatter)}${entry},\n`);
-	if (nonExhaustive) writeStrFormatter(self.formatter, `${childIndent(self.formatter)}..\n`);
-	return writeStrFormatter(self.formatter, `${indentFormatter(self.formatter)}}`);
+/** `finish_non_exhaustive`: `..` where the entries end. */
+export function finishNonExhaustiveDebugMap(self: DebugMap): FmtResult {
+	if (failed(self.result)) return self.result;
+	if (self.hasKey) panic("attempted to finish a map with a partial entry");
+	const formatter = self.formatter;
+	if (!self.hasFields) self.result = writeStrFormatter(formatter, "..}");
+	else if (pretty(formatter)) {
+		const writer = wrapped(formatter, new PadAdapter(formatter.sink));
+		self.result = written(() => writeStrFormatter(writer, "..\n"), () => writeStrFormatter(formatter, "}"));
+	} else self.result = writeStrFormatter(formatter, ", ..}");
+	return self.result;
 }
 
 export function arg<T>(value: T, formatterFunction: (value: T, formatter: Formatter) => unknown, spec: FormatSpec | null = null): Argument {

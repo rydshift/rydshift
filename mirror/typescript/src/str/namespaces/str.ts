@@ -96,4 +96,4 @@ export {
 	isAscii,
 } from "../utf8.ts";
 export { fromUtf8, fromUtf8Str, fromUtf8Lossy } from "../utf8-error.ts";
-export { chars, charIndices, charIndicesWide, escapeDebug, cloneEscapeDebug } from "../iterators.ts";
+export { chars, charIndices, charIndicesWide, escapeDebug, cloneEscapeDebug, DisplayEscapeDebug } from "../iterators.ts";

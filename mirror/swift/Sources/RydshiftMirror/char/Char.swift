@@ -54,11 +54,11 @@ public enum Char {
             -> FmtResult
         {
             if case .err(let error) = try formatter.writeChar("'") { return .err(error) }
-            if case .err(let error) = try formatter.writeStr(
-                Str(bytes: escapedDebug(value, quote: "'")[...]))
-            {
-                return .err(error)
-            }
+            // Rust's `EscapeDebug` writes a `char` that needs no escape by `write_char`.
+            let escaped = escapedDebug(value, quote: "'")
+            let body = escaped == utf8(value)
+                ? try formatter.writeChar(value) : try formatter.writeStr(Str(bytes: escaped[...]))
+            if case .err(let error) = body { return .err(error) }
             return try formatter.writeChar("'")
         }
     }

@@ -31,6 +31,7 @@ export {
 	eqIgnoreAsciiCase,
 	lenUtf16,
 	escapeDebug,
+	DisplayEscapeDebug,
 	PartialEqChar as PartialEq,
 	PartialOrdChar as PartialOrd,
 	OrdChar as Ord,
