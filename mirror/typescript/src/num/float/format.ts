@@ -1,4 +1,14 @@
-import { Formatter, padNumeric as padNumericFormatter, precision as precisionFormatter } from "../../fmt/fmt.ts";
+import { Formatter, padFormatted, precision as precisionFormatter, signPlus } from "../../fmt/fmt.ts";
+import type { Part } from "../../fmt/numfmt.ts";
+import {
+  decimalParts,
+  decodedExponent,
+  exponentParts,
+  maxDigits,
+  shortestDigits,
+  zeroDecimalParts,
+  zeroExponentParts,
+} from "./parts.ts";
 
 const bitBuffer = new ArrayBuffer(8);
 const bitView = new DataView(bitBuffer);
@@ -19,46 +29,6 @@ export function floatFromBits(bits: number | bigint, single: boolean): number {
   }
   bitView.setBigUint64(0, BigInt(bits), false);
   return bitView.getFloat64(0, false);
-}
-
-function expandExponent(value: string): string {
-  const match =
-    /^(?<sign>-?)(?<whole>\d)(?:\.(?<fraction>\d+))?[eE](?<exponent>[+-]?\d+)$/
-      .exec(value);
-  if (match?.groups === undefined) return value;
-  const sign = match.groups.sign ?? "";
-  const fraction = match.groups.fraction ?? "";
-  const digits = (match.groups.whole ?? "0") + fraction;
-  const point = 1 + Number(match.groups.exponent);
-  if (point <= 0) return `${sign}0.${"0".repeat(-point)}${digits}`;
-  if (point >= digits.length) {
-    return `${sign}${digits}${"0".repeat(point - digits.length)}`;
-  }
-  return `${sign}${digits.slice(0, point)}.${digits.slice(point)}`;
-}
-
-function normalizeExponent(value: string, upper: boolean): string {
-  return value.replace(/[eE]\+?(-?)0*(\d+)/, `${upper ? "E" : "e"}$1$2`);
-}
-
-export function scientificFromShortest(value: string, upper: boolean): string {
-  if (/[eE]/.test(value)) return normalizeExponent(value, upper);
-  const negative = value.startsWith("-");
-  const unsigned = negative ? value.slice(1) : value;
-  const point = unsigned.indexOf(".");
-  const decimalPosition = point < 0 ? unsigned.length : point;
-  const digits = unsigned.replace(".", "");
-  let first = 0;
-  while (first < digits.length && digits[first] === "0") first += 1;
-  if (first === digits.length) {
-    return `${negative ? "-" : ""}0${upper ? "E" : "e"}0`;
-  }
-  const significant = digits.slice(first).replace(/0+$/, "");
-  const exponent = decimalPosition - first - 1;
-  const mantissa = significant.length === 1
-    ? significant
-    : `${significant[0]}.${significant.slice(1)}`;
-  return `${negative ? "-" : ""}${mantissa}${upper ? "E" : "e"}${exponent}`;
 }
 
 /** Digits as `toPrecision` writes them, with no zero ending the fraction. */
@@ -143,128 +113,110 @@ export function shortest(value: number, single: boolean): string {
   return single ? shortestF32(value) : shortestF64(value);
 }
 
-export function special(value: number): string | null {
-  if (Number.isNaN(value)) return "NaN";
-  if (value === Infinity) return "inf";
-  if (value === -Infinity) return "-inf";
-  if (Object.is(value, -0)) return "-0";
-  return null;
+/** The sign `flt2dec::determine_sign` gives: none for a NaN, `-` for a negative value, `+` where the formatter asks for one. */
+function signOf(value: number, formatter: Formatter): string {
+  if (Number.isNaN(value)) return "";
+  if (value < 0 || Object.is(value, -0)) return "-";
+  return signPlus(formatter) ? "+" : "";
 }
 
-function fixedExact(value: number, precision: number): string {
-  const specialValue = special(value);
-  if (specialValue !== null && !Object.is(value, -0)) return specialValue;
-  const negative = value < 0 || Object.is(value, -0);
-  const bits = bitsOf(Math.abs(value));
+/** The exact value of a finite, nonnegative `magnitude`: `numerator` / `denominator`. */
+function exactRatio(magnitude: number): [bigint, bigint] {
+  const bits = bitsOf(magnitude);
   const exponentBits = Number((bits >> 52n) & 0x7ffn);
   const fraction = bits & ((1n << 52n) - 1n);
-  let numerator = exponentBits === 0 ? fraction : (1n << 52n) | fraction;
+  const significand = exponentBits === 0 ? fraction : (1n << 52n) | fraction;
   const exponent = exponentBits === 0 ? -1074 : exponentBits - 1023 - 52;
-  numerator *= 10n ** BigInt(precision);
-  let denominator = 1n;
-  if (exponent >= 0) numerator <<= BigInt(exponent);
-  else denominator <<= BigInt(-exponent);
-  let rounded = numerator / denominator;
-  const remainder = numerator % denominator;
-  const doubled = remainder * 2n;
-  if (
-    doubled > denominator || doubled === denominator && (rounded & 1n) === 1n
-  ) rounded += 1n;
-  let digits = rounded.toString();
-  if (precision > 0) {
-    digits = digits.padStart(precision + 1, "0");
-    digits = `${digits.slice(0, -precision)}.${digits.slice(-precision)}`;
-  }
-  return `${negative ? "-" : ""}${digits}`;
+  return exponent >= 0 ? [significand << BigInt(exponent), 1n] : [significand, 1n << BigInt(-exponent)];
 }
 
-export function scientificExact(
-  value: number,
-  precision: number,
-  upper: boolean,
-): string {
-  const specialValue = special(value);
-  if (specialValue !== null && !Object.is(value, -0)) return specialValue;
-  if (value === 0 || Object.is(value, -0)) {
-    return `${Object.is(value, -0) ? "-" : ""}0${
-      precision > 0 ? `.${"0".repeat(precision)}` : ""
-    }${upper ? "E" : "e"}0`;
-  }
-  const negative = value < 0;
-  const absolute = Math.abs(value);
-  const raw = expandExponent(absolute.toString());
-  const point = raw.indexOf(".");
-  const decimalPosition = point < 0 ? raw.length : point;
-  const rawDigits = raw.replace(".", "");
-  let first = 0;
-  while (rawDigits[first] === "0") first += 1;
-  let exponent10 = decimalPosition - first - 1;
-  const bits = bitsOf(absolute);
-  const exponentBits = Number((bits >> 52n) & 0x7ffn);
-  const fraction = bits & ((1n << 52n) - 1n);
-  let exact = exponentBits === 0 ? fraction : (1n << 52n) | fraction;
-  let unit = 1n;
-  const exponent2 = exponentBits === 0 ? -1074 : exponentBits - 1023 - 52;
-  if (exponent2 >= 0) exact <<= BigInt(exponent2);
-  else unit <<= BigInt(-exponent2);
-  // The shortest form can round up to the next power of ten, which the value is below: the
-  // exponent is the one at which the value has as many digits as are asked for.
-  const scaled = (exponent: number): [bigint, bigint] => {
-    const decimalScale = precision - exponent;
-    return decimalScale >= 0
-      ? [exact * 10n ** BigInt(decimalScale), unit]
-      : [exact, unit * 10n ** BigInt(-decimalScale)];
+/** `numerator` / `denominator` rounded to an integer, half to even. */
+function roundedHalfEven(numerator: bigint, denominator: bigint): bigint {
+  const floor = numerator / denominator;
+  const doubled = (numerator % denominator) * 2n;
+  return doubled > denominator || (doubled === denominator && (floor & 1n) === 1n) ? floor + 1n : floor;
+}
+
+/**
+ * `to_exact_fixed_str`: the parts of `magnitude` with `precision` digits after the point. Its
+ * digits run to the precision, as many as an exact rendering of the float has; a run of zeros
+ * follows them.
+ */
+function exactDecimalParts(magnitude: number, single: boolean, precision: number): Part[] {
+  if (magnitude === 0) return zeroDecimalParts(precision);
+  const [numerator, denominator] = exactRatio(magnitude);
+  const rounded = roundedHalfEven(numerator * 10n ** BigInt(precision), denominator);
+  if (rounded === 0n) return zeroDecimalParts(precision);
+  const digits = rounded.toString();
+  const kept = Math.min(maxDigits(decodedExponent(bitsOf(magnitude, single), single)), digits.length);
+  return decimalParts(digits.slice(0, kept), digits.length - precision, precision);
+}
+
+/** `to_exact_exp_str`: the parts of `magnitude` with `precision` digits after the first. */
+function exactExponentParts(magnitude: number, precision: number, upper: boolean): Part[] {
+  if (magnitude === 0) return zeroExponentParts(precision + 1, upper);
+  const [numerator, denominator] = exactRatio(magnitude);
+  // The value scaled to `precision` digits after the one at 10^`power`.
+  const scaled = (power: number): [bigint, bigint] => {
+    const shift = precision - power;
+    return shift >= 0 ? [numerator * 10n ** BigInt(shift), denominator] : [numerator, denominator * 10n ** BigInt(-shift)];
   };
-  let [numerator, denominator] = scaled(exponent10);
-  if (numerator / denominator < 10n ** BigInt(precision)) {
-    exponent10 -= 1;
-    [numerator, denominator] = scaled(exponent10);
+  // The power of the first digit: the shortest rendering's, or one below where that rounded up
+  // to the next power of ten.
+  let power = shortestDigits(magnitude.toString()).exp - 1;
+  let [top, bottom] = scaled(power);
+  if (top / bottom < 10n ** BigInt(precision)) {
+    power -= 1;
+    [top, bottom] = scaled(power);
   }
-  let rounded = numerator / denominator;
-  const remainder = numerator % denominator;
-  if (
-    remainder * 2n > denominator ||
-    remainder * 2n === denominator && (rounded & 1n) === 1n
-  ) rounded += 1n;
-  let digits = rounded.toString();
+  let digits = roundedHalfEven(top, bottom).toString();
   if (digits.length > precision + 1) {
-    exponent10 += 1;
+    power += 1;
     digits = digits.slice(0, precision + 1);
   }
-  digits = digits.padStart(precision + 1, "0");
-  const mantissa = precision === 0 ? digits : `${digits[0]}.${digits.slice(1)}`;
-  return `${negative ? "-" : ""}${mantissa}${upper ? "E" : "e"}${exponent10}`;
+  return exponentParts(digits, power + 1, precision + 1, upper);
 }
 
-export function displayFloat(
-  value: number,
-  single: boolean,
-  formatter: Formatter,
-  debug: boolean,
-): undefined {
+/** The shortest digits of a finite, nonzero `magnitude` and the exponent of 0.digits × 10^exp. */
+function shortestOf(magnitude: number, single: boolean): { readonly digits: string; readonly exp: number } {
+  return shortestDigits(shortest(magnitude, single));
+}
+
+/** `Display` and `Debug` of a float, in the parts Rust's `flt2dec` renders it in. */
+export function displayFloat(value: number, single: boolean, formatter: Formatter, debug: boolean): undefined {
+  padFormatted(formatter, { sign: signOf(value, formatter), parts: displayParts(value, single, formatter, debug) });
+  return undefined;
+}
+
+function displayParts(value: number, single: boolean, formatter: Formatter, debug: boolean): Part[] {
+  if (Number.isNaN(value)) return ["NaN"];
+  if (!Number.isFinite(value)) return ["inf"];
+  const magnitude = Math.abs(value);
   const precision = precisionFormatter(formatter);
-  if (precision !== null && Number.isFinite(value)) {
-    padNumericFormatter(formatter, fixedExact(value, precision));
-    return;
-  }
-  const specialValue = special(value);
-  if (specialValue !== null) {
-    const rendered = debug && (specialValue === "0" || specialValue === "-0")
-      ? `${specialValue}.0`
-      : specialValue;
-    padNumericFormatter(formatter, rendered);
-    return;
-  }
-  const raw = shortest(value, single);
-  if (!debug) {
-    padNumericFormatter(formatter, expandExponent(raw));
-    return;
-  }
-  const absolute = Math.abs(value);
-  let rendered = raw;
-  if (absolute !== 0 && (absolute >= 1e16 || absolute < 1e-4)) {
-    rendered = scientificFromShortest(raw, false);
-  } else rendered = expandExponent(raw);
-  if (!rendered.includes(".") && !/[eE]/.test(rendered)) rendered += ".0";
-  padNumericFormatter(formatter, rendered);
+  if (precision !== null) return exactDecimalParts(magnitude, single, precision);
+  const least = debug ? 1 : 0;
+  if (magnitude === 0) return zeroDecimalParts(least);
+  const { digits, exp } = shortestOf(magnitude, single);
+  // Rust compares in the float's own type.
+  const large = single ? Math.fround(1e16) : 1e16;
+  const small = single ? Math.fround(1e-4) : 1e-4;
+  if (debug && (magnitude >= large || magnitude < small)) return exponentParts(digits, exp, 0, false);
+  return decimalParts(digits, exp, least);
+}
+
+/** `LowerExp` and `UpperExp` of a float, in the parts Rust's `flt2dec` renders it in. */
+export function exponentFloat(value: number, single: boolean, formatter: Formatter, upper: boolean): undefined {
+  padFormatted(formatter, { sign: signOf(value, formatter), parts: exponentialParts(value, single, formatter, upper) });
+  return undefined;
+}
+
+function exponentialParts(value: number, single: boolean, formatter: Formatter, upper: boolean): Part[] {
+  if (Number.isNaN(value)) return ["NaN"];
+  if (!Number.isFinite(value)) return ["inf"];
+  const magnitude = Math.abs(value);
+  const precision = precisionFormatter(formatter);
+  if (precision !== null) return exactExponentParts(magnitude, precision, upper);
+  if (magnitude === 0) return [upper ? "0E0" : "0e0"];
+  const { digits, exp } = shortestOf(magnitude, single);
+  return exponentParts(digits, exp, 0, upper);
 }

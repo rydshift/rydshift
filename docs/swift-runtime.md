@@ -98,7 +98,8 @@ Rust's `Pattern` searches it, a char, a set of chars, a closure or text each a s
 Rust's (`str/Pattern.swift`), which its splits and matches step (`str/Split.swift`), and a float
 as Rust's does (`num/float/`): the shortest digits from Swift's own, of two as near the one
 further from zero, and every rounding on the float's exact decimal expansion
-(`Decimal.swift`); its `char/UnicodeTables.swift` is generated beside
+(`Decimal.swift`), written in the parts Rust's `flt2dec` renders, each by its own `write_str`
+(`FormattedParts.swift`); its `char/UnicodeTables.swift` is generated beside
 `mirror/typescript`'s (`pixi run generate:unicode`). Its `island/` calls an island linked into
 the program: `Island.call`, `send` and `sendChanging` call an export through the C functions
 of its crate key's support (`IslandEntries`), flush what waits on standard output first, and

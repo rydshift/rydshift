@@ -7,7 +7,7 @@ import type { Result } from "../../result/index.ts";
 import type { ParseIntError } from "./errors.ts";
 import type { CastSourceKind, IntKindName } from "./types.ts";
 import type { Clone, Default, FromStr, LowerExp, PartialOrd, UpperExp } from "../../lang/traits.ts";
-import { padNumeric as padNumericFormatter, precision as precisionFormatter } from "../../fmt/fmt.ts";
+import { type FmtResult, Formatter, padFormatted, padIntegral, precision as precisionFormatter, signPlus } from "../../fmt/fmt.ts";
 
 export function min<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
   return bigintValue(spec, left) <= bigintValue(spec, right) ? left : right;
@@ -262,16 +262,22 @@ export function defaultRecord<T extends Integer>(spec: IntegerState<T>): Default
   return { default: () => represented(spec, 0n) };
 }
 
+/**
+ * An integer in exponent notation, as Rust's `exp_u64` writes it: through `pad_integral` where
+ * the precision asks for no zeros past its digits, and in parts, the zeros a run of their own,
+ * where it does.
+ */
+function writtenExponential<T extends Integer>(spec: IntegerState<T>, value: T, formatter: Formatter, upper: boolean): FmtResult {
+  const { nonNegative, coefficient, zeros, exponent } = exponential(spec, value, upper, precisionFormatter(formatter));
+  if (zeros === 0) return padIntegral(formatter, nonNegative, "", coefficient + exponent);
+  const sign = nonNegative ? (signPlus(formatter) ? "+" : "") : "-";
+  return padFormatted(formatter, { sign, parts: [coefficient, { zeros }, exponent] });
+}
+
 export function lowerExpRecord<T extends Integer>(spec: IntegerState<T>): LowerExp<T> {
-  return {
-    fmt: (value, formatter) =>
-      padNumericFormatter(formatter, exponential(spec, value, false, precisionFormatter(formatter))),
-  };
+  return { fmt: (value, formatter) => writtenExponential(spec, value, formatter, false) };
 }
 
 export function upperExpRecord<T extends Integer>(spec: IntegerState<T>): UpperExp<T> {
-  return {
-    fmt: (value, formatter) =>
-      padNumericFormatter(formatter, exponential(spec, value, true, precisionFormatter(formatter))),
-  };
+  return { fmt: (value, formatter) => writtenExponential(spec, value, formatter, true) };
 }

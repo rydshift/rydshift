@@ -5,8 +5,6 @@ export {
 	writeFmt,
 	pad,
 	padIntegral,
-	padNumeric,
-	padFormattedParts,
 	widthFormatter as width,
 	precision,
 	fillFormatter as fill,

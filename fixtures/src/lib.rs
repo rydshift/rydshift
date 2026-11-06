@@ -286,6 +286,7 @@ pub mod escape_display;
 pub mod fieldless_enum_debug;
 pub mod float_bits;
 pub mod float_parsing;
+pub mod float_parts;
 pub mod float_precision_ties;
 pub mod float_single_precision;
 pub mod fmt_write;

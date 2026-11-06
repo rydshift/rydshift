@@ -90,63 +90,70 @@ public enum Floating<T: BinaryFloatingPoint & LosslessStringConvertible> {
         case upperExponent
     }
 
-    /// `value` written as `style` asks, with the formatter's precision and padding.
+    /// `value` written as `style` asks, with the formatter's precision and padding, in the parts
+    /// `flt2dec` renders it in.
     static func written(_ value: T, _ formatter: Formatter, _ style: Style) throws(Panic)
         -> FmtResult
     {
         // A NaN shows no sign, whatever the formatter asks for.
-        if value.isNaN { return try formatter.padNumeric([], Array("NaN".utf8)) }
+        if value.isNaN { return try formatter.padFormatted(FormattedParts(sign: [], parts: [.text(Array("NaN".utf8))])) }
         let sign: [UInt8] = value.sign == .minus ? [0x2D] : formatter.signPlus ? [0x2B] : []
-        if value.isInfinite { return try formatter.padNumeric(sign, Array("inf".utf8)) }
-        let body: [UInt8]
+        if value.isInfinite {
+            return try formatter.padFormatted(FormattedParts(sign: sign, parts: [.text(Array("inf".utf8))]))
+        }
+        return try formatter.padFormatted(FormattedParts(sign: sign, parts: parts(value, formatter.precision, style)))
+    }
+
+    /// The parts of a finite `value`'s magnitude as `style` writes it, to `precision` digits after
+    /// the point where it is given.
+    static func parts(_ value: T, _ precision: Int?, _ style: Style) -> [FormattedPart] {
+        let ascii = FormattedParts.ascii
         switch style {
         case .display, .debug:
-            if let precision = formatter.precision {
+            if let precision {
+                // `to_exact_fixed_str`: the digits up to the precision, as many as an exact
+                // rendering of the float has, zeros after them.
                 let exact = exact(value)
-                body = exact.rounded(keeping: exact.point + precision).fixed(precision)
-            } else if style == .display {
-                let shown = shortest(value)
-                body = shown.fixed(Swift.max(shown.digits.count - shown.point, 0))
-            } else {
-                let magnitude = value.magnitude
-                let large: T = 1e16
-                let small: T = 1e-4
-                if magnitude != 0 && (magnitude >= large || magnitude < small) {
-                    body = scientific(shortest(value), [0x65])
-                } else {
-                    let shown = shortest(value)
-                    body = shown.fixed(Swift.max(shown.digits.count - shown.point, 1))
-                }
+                let rounded = exact.rounded(keeping: exact.point + precision)
+                if rounded.digits.isEmpty { return FormattedParts.zeroDecimal(precision) }
+                let count = Swift.min(FormattedParts.maxDigits(decodedExponent(value)), rounded.point + precision)
+                let digits = rounded.digits + [UInt8](repeating: 0, count: Swift.max(count - rounded.digits.count, 0))
+                return FormattedParts.decimal(ascii(digits), rounded.point, precision)
             }
+            let least = style == .display ? 0 : 1
+            let shown = shortest(value)
+            if shown.digits.isEmpty { return FormattedParts.zeroDecimal(least) }
+            let magnitude = value.magnitude
+            let large: T = 1e16
+            let small: T = 1e-4
+            if style == .debug && (magnitude >= large || magnitude < small) {
+                return FormattedParts.exponent(ascii(shown.digits), shown.point, 0, 0x65)
+            }
+            return FormattedParts.decimal(ascii(shown.digits), shown.point, least)
         case .lowerExponent, .upperExponent:
-            let letter: [UInt8] = style == .lowerExponent ? [0x65] : [0x45]
-            if let precision = formatter.precision {
+            let letter: UInt8 = style == .lowerExponent ? 0x65 : 0x45
+            if let precision {
+                // `to_exact_exp_str`: as many digits as asked for, zeros after the float's own.
                 let rounded = exact(value).rounded(keeping: precision + 1)
-                var digits = (0..<(precision + 1)).map { position in rounded.digit(position) }
-                if rounded.digits.isEmpty { digits = Array(repeating: 0, count: precision + 1) }
-                let point = rounded.digits.isEmpty ? 1 : rounded.point
-                body = mantissa(digits) + letter + Array(String(point - 1).utf8)
-            } else {
-                body = scientific(shortest(value), letter)
+                if rounded.digits.isEmpty { return FormattedParts.zeroExponent(precision + 1, letter) }
+                let digits = rounded.digits + [UInt8](repeating: 0, count: precision + 1 - rounded.digits.count)
+                return FormattedParts.exponent(ascii(digits), rounded.point, precision + 1, letter)
             }
+            let shown = shortest(value)
+            if shown.digits.isEmpty { return [.text([0x30, letter, 0x30])] }
+            return FormattedParts.exponent(ascii(shown.digits), shown.point, 0, letter)
         }
-        return try formatter.padNumeric(sign, body)
     }
 
-    /// `decimal` as a mantissa of one whole digit and an exponent after `letter`.
-    static func scientific(_ decimal: Decimal, _ letter: [UInt8]) -> [UInt8] {
-        if decimal.digits.isEmpty { return [0x30] + letter + [0x30] }
-        return mantissa(decimal.digits) + letter + Array(String(decimal.point - 1).utf8)
-    }
-
-    /// `digits` with a point after the first.
-    static func mantissa(_ digits: [UInt8]) -> [UInt8] {
-        var text: [UInt8] = [(digits.first ?? 0) + 0x30]
-        if digits.count > 1 {
-            text.append(0x2E)
-            text += digits.dropFirst().map { digit in digit + 0x30 }
-        }
-        return text
+    /// The binary exponent `flt2dec::decode` gives a finite, nonzero `value`: the integer
+    /// exponent of a subnormal one; of a normal one, one less for its halfway neighbours, or two
+    /// less where its mantissa is the smallest normal one's, as every power of two's is.
+    static func decodedExponent(_ value: T) -> Int {
+        let bits = T.significandBitCount
+        let bias = (1 << (T.exponentBitCount - 1)) - 1
+        let field = Int(value.magnitude.exponentBitPattern)
+        if field == 0 { return -(bias + bits) }
+        return field - bias - bits - (value.magnitude.significandBitPattern == 0 ? 2 : 1)
     }
 
     /// The exact value of `value`'s magnitude, which is finite.
@@ -215,24 +222,6 @@ public enum Floating<T: BinaryFloatingPoint & LosslessStringConvertible> {
     }
 }
 
-extension Formatter {
-    /// `Formatter::pad_formatted_parts`: `sign` then `body`, padded to the width, with zeros
-    /// after the sign where the formatter pads with them.
-    public func padNumeric(_ sign: [UInt8], _ body: [UInt8]) throws(Panic) -> FmtResult {
-        let length = sign.count + body.count
-        guard let width, length < width else { return try written(sign + body) }
-        if zeroPad {
-            return try written(sign + Array(repeating: 0x30, count: width - length) + body)
-        }
-        let after: Int
-        switch try padding(width - length, .right) {
-        case .ok(let count): after = count
-        case .err(let error): return .err(error)
-        }
-        if case .err(let error) = try written(sign + body) { return .err(error) }
-        return try fills(after)
-    }
-}
 
 extension Floating {
     /// Where a float's `Sum` starts: negative zero, which adding any value leaves that value.

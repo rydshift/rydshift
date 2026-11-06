@@ -65,8 +65,8 @@ extension Integer {
         }
         let sign: [UInt8] =
             value.signum() < 0 ? [0x2D] : formatter.signPlus ? [0x2B] : []
-        return try formatter.padNumeric(
-            sign, mantissa + [UInt8](repeating: 0x30, count: zeros) + scaled)
+        return try formatter.padFormatted(
+            FormattedParts(sign: sign, parts: [.text(mantissa), .zeros(zeros), .text(scaled)]))
     }
 
     /// `checked_ilog10().unwrap_or(0)`: how many digits after the first `value` has.

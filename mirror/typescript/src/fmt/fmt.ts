@@ -2,6 +2,7 @@ import { panic } from "../lang/panic.ts";
 import type { Debug } from "../lang/traits.ts";
 import type { Result } from "../result/index.ts";
 import type { Arguments } from "./arguments.ts";
+import { type Formatted, formattedLength } from "./numfmt.ts";
 
 export interface FormatSpec {
 	fill: string;
@@ -149,22 +150,57 @@ export function padIntegral(self: Formatter, isNonNegative: boolean, prefix: str
 	return padded(self, width - length, "right", () => written(head, () => self.sink.writeStr(digits)));
 }
 
-// Numeric records call this after producing Rust-compatible decimal digits.
-export function padNumeric(self: Formatter, value: string): FmtResult {
-	const hasSign = value.startsWith("-") || value.startsWith("+");
-	// A NaN has no sign to show, whatever the formatter asks for.
-	const sign = hasSign ? value[0] ?? "" : self.spec.sign === "+" && value !== "NaN" ? "+" : "";
-	return padFormattedParts(self, sign, "", hasSign ? value.slice(1) : value);
+/** Sixty-four zeros, the most of a run `write_formatted_parts` writes at once. */
+const ZEROES = "0".repeat(64);
+
+/**
+ * `Formatter::write_formatted_parts`: the sign, then each part by its own `write_str`, a run of
+ * zeros 64 at a time.
+ */
+function writeFormatted(self: Formatter, formatted: Formatted): FmtResult {
+	if (formatted.sign !== "") {
+		const signed = self.sink.writeStr(formatted.sign);
+		if (failed(signed)) return signed;
+	}
+	for (const part of formatted.parts) {
+		if (typeof part === "string") {
+			const result = self.sink.writeStr(part);
+			if (failed(result)) return result;
+			continue;
+		}
+		let zeros = part.zeros;
+		while (zeros > ZEROES.length) {
+			const result = self.sink.writeStr(ZEROES);
+			if (failed(result)) return result;
+			zeros -= ZEROES.length;
+		}
+		if (zeros > 0) {
+			const result = self.sink.writeStr(ZEROES.slice(0, zeros));
+			if (failed(result)) return result;
+		}
+	}
+	return OK_UNIT;
 }
 
-/** `Formatter::pad_formatted_parts`: the sign, then the body, padded to the width, with zeros after the sign where the formatter pads with them. */
-export function padFormattedParts(self: Formatter, sign: string, prefix: string, body: string): FmtResult {
-	const rendered = sign + prefix + body;
-	const length = [...rendered].length;
+/**
+ * `Formatter::pad_formatted_parts`: `formatted` padded to the width. With `0`, the sign goes
+ * first, however empty, and the rest is padded with zeros, as though it had none.
+ */
+export function padFormatted(self: Formatter, formatted: Formatted): FmtResult {
 	const width = self.spec.width;
-	if (width === null || length >= width) return self.sink.writeStr(rendered);
-	if (self.spec.zeroPad) return self.sink.writeStr(sign + prefix + "0".repeat(width - length) + body);
-	return padded(self, width - length, "right", () => self.sink.writeStr(rendered));
+	if (width === null || width === 0) return writeFormatted(self, formatted);
+	if (self.spec.zeroPad) {
+		const signed = self.sink.writeStr(formatted.sign);
+		if (failed(signed)) return signed;
+		const unsigned: Formatted = { sign: "", parts: formatted.parts };
+		const remaining = Math.max(width - formatted.sign.length, 0);
+		const length = formattedLength(unsigned);
+		if (remaining <= length) return writeFormatted(self, unsigned);
+		return padded(self, remaining - length, "right", () => writeFormatted(self, unsigned), "0", "right");
+	}
+	const length = formattedLength(formatted);
+	if (width <= length) return writeFormatted(self, formatted);
+	return padded(self, width - length, "right", () => writeFormatted(self, formatted));
 }
 
 export function widthFormatter(self: Formatter): number | null { return self.spec.width; }

@@ -223,6 +223,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::Ordering
                 | StdType::Alignment
                 | StdType::FmtArgument
+                | StdType::FmtArguments
                 | StdType::Context
                 | StdType::Duration
                 | StdType::Instant

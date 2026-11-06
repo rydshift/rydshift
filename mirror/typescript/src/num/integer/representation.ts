@@ -441,11 +441,21 @@ export function namespaceCountOnes<T extends Integer>(spec: IntegerState<T>, val
   return count;
 }
 
-export function exponential<T extends Integer>(spec: IntegerState<T>, value: T, upper: boolean, precision: number | null): string {
+/**
+ * An integer in exponent notation, as Rust's `exp_u64` renders it: its coefficient, the zeros the
+ * precision asks for past its digits, and its exponent.
+ */
+export function exponential<T extends Integer>(
+  spec: IntegerState<T>,
+  value: T,
+  upper: boolean,
+  precision: number | null,
+): { readonly nonNegative: boolean; readonly coefficient: string; readonly zeros: number; readonly exponent: string } {
   const raw = bigintValue(spec, value).toString();
   const negative = raw.startsWith("-");
   let digits = negative ? raw.slice(1) : raw;
   let exponent = digits.length - 1;
+  let zeros = 0;
   if (precision !== null) {
     const wanted = precision + 1;
     if (digits.length > wanted) {
@@ -463,14 +473,13 @@ export function exponential<T extends Integer>(spec: IntegerState<T>, value: T, 
         exponent += 1;
         digits = digits.slice(0, wanted);
       }
-    } else digits = digits.padEnd(wanted, "0");
+    } else zeros = wanted - digits.length;
   } else {
     // Without a precision, no zero ends the fraction: 10 is 1e1.
     digits = digits.replace(/(?<=.)0+$/, "");
   }
   const fraction = digits.slice(1);
-  const mantissa = fraction.length === 0
-    ? digits[0] ?? "0"
-    : `${digits[0] ?? "0"}.${fraction}`;
-  return `${negative ? "-" : ""}${mantissa}${upper ? "E" : "e"}${exponent}`;
+  // A point follows the first digit where any digit or zero comes after it.
+  const coefficient = fraction.length === 0 && zeros === 0 ? digits[0] ?? "0" : `${digits[0] ?? "0"}.${fraction}`;
+  return { nonNegative: !negative, coefficient, zeros, exponent: `${upper ? "E" : "e"}${exponent}` };
 }

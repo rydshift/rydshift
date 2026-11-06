@@ -99,6 +99,9 @@ a `&'static str` where the message formats nothing, a `String` where it does, an
 A vector, a string, a deque or a heap keeps no capacity: room asked for is granted, as an
 allocation that succeeds, and refused with Rust's capacity overflow where its layout cannot
 hold it (`vec/room.ts`), and reading the capacity is rejected.
+A float, and an integer in exponent notation with zeros of precision, is written in the parts
+Rust's `flt2dec` and `exp_u64` render, each by its own `write_str` and its padding by
+`write_char`, as a writer of the crate's sees Rust's (`fmt/numfmt.ts`, `num/float/parts.ts`).
 Generic code is handed the layouts it sorts or grows by as `SortLayout` parameters after its
 bounds' records (`layouts/`), and a function that meets a trait's method also those each call
 of the method hands (`layouts/required.rs`). It composes the layout of a type it builds of

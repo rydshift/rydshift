@@ -2,10 +2,10 @@ import { panic } from "../../lang/panic.ts";
 import type { Clone, Debug, Default, Display, FromStr, LowerExp, LowerHex, PartialEq, PartialOrd, UpperHex, Binary } from "../../lang/traits.ts";
 import type { Ordering } from "../../cmp/index.ts";
 import type { Result } from "../../result/index.ts";
-import { bitsOf, displayFloat, floatFromBits, scientificExact, scientificFromShortest, shortest, special } from "./format.ts";
+import { bitsOf, displayFloat, exponentFloat, floatFromBits } from "./format.ts";
 import { bigintSide, roundToF32 } from "./narrow.ts";
 import { type ParseFloatError, parseFloatValue } from "./parse.ts";
-import { pad as padFormatter, padNumeric as padNumericFormatter, precision as precisionFormatter } from "../../fmt/fmt.ts";
+import { pad as padFormatter } from "../../fmt/fmt.ts";
 
 export function rounded(single: boolean, value: number): number {
   return single ? Math.fround(value) : value;
@@ -47,15 +47,7 @@ export function debugRecord(single: boolean): Debug<number> {
 
 export function expRecord(single: boolean, upper: boolean): LowerExp<number> {
   return {
-    fmt: (value, formatter) => {
-      const precision = precisionFormatter(formatter);
-      const rendered = Number.isFinite(value)
-        ? precision === null
-          ? scientificFromShortest(shortest(value, single), upper)
-          : scientificExact(value, precision, upper)
-        : special(value) ?? "NaN";
-      padNumericFormatter(formatter, rendered);
-    },
+    fmt: (value, formatter) => exponentFloat(value, single, formatter, upper),
   };
 }
 
