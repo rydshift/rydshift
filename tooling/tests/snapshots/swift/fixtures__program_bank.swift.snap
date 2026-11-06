@@ -1029,7 +1029,7 @@ extension crate {
             let value_6: RydshiftMirror.Box<crate.program_bank.SavingsAccount> = RydshiftMirror.Box<crate.program_bank.SavingsAccount>(savings)
             let value_7 = { () throws(RydshiftMirror.Panic) -> () in
             }
-            let accounts: RydshiftMirror.Vec<RydshiftMirror.Box<any crate.program_bank.Object_Account>> = RydshiftMirror.Vec<RydshiftMirror.Box<any crate.program_bank.Object_Account>>(elements: [value_8, RydshiftMirror.Box<any crate.program_bank.Object_Account>((crate.program_bank.Dyn_Account.Boxed<crate.program_bank.impl17>(value_6, value_7) as any crate.program_bank.Object_Account))])
+            let accounts: RydshiftMirror.Vec<RydshiftMirror.Box<any crate.program_bank.Object_Account>> = RydshiftMirror.Vec<RydshiftMirror.Box<any crate.program_bank.Object_Account>>(elements: [value_8, RydshiftMirror.Box<any crate.program_bank.Object_Account>((crate.program_bank.Dyn_Account.Boxed<crate.program_bank.impl17>(value_6, value_7) as any crate.program_bank.Object_Account))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             var live_accounts: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let rules: Swift.Array<crate.program_bank.AccountRule> = [crate.program_bank.AccountRule(name: RydshiftMirror.RustString(RydshiftMirror.Str("positive")), check: RydshiftMirror.Owning({ (account: any crate.program_bank.Object_Account) throws(RydshiftMirror.Panic) -> Swift.Bool in
@@ -1064,7 +1064,7 @@ extension crate {
                         }
                         let results: RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Bool)> = try RydshiftMirror.Elements(rules[...], .coercible).map({ (rule: crate.program_bank.AccountRule) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Str, Swift.Bool) in
                             return (rule.name.str, try crate.program_bank.AccountRule.evaluate(rule, try RydshiftMirror.Box<any crate.program_bank.Object_Account>.Contents.asRef(account_2)))
-                        }).collectVec()
+                        }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                         do {
                             var value_13: RydshiftMirror.Arguments
                             let args_8: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Bool)>> = RydshiftMirror.Tuple1(results)
@@ -1274,7 +1274,7 @@ extension crate.program_bank.Ledger {
         if opening_cents < (0 as Swift.Int64) {
             return RydshiftMirror.RustResult<crate.program_bank.Ledger, crate.program_bank.BankError>.err(crate.program_bank.BankError.InvalidAmount(opening_cents))
         }
-        return RydshiftMirror.RustResult<crate.program_bank.Ledger, crate.program_bank.BankError>.ok(crate.program_bank.Ledger(owner: RydshiftMirror.RustString(owner), balance_cents: opening_cents, transactions: RydshiftMirror.Vec<crate.program_bank.Transaction>(elements: [crate.program_bank.Transaction.Deposit(cents: opening_cents, note: RydshiftMirror.RustString(RydshiftMirror.Str("opening balance")))])))
+        return RydshiftMirror.RustResult<crate.program_bank.Ledger, crate.program_bank.BankError>.ok(crate.program_bank.Ledger(owner: RydshiftMirror.RustString(owner), balance_cents: opening_cents, transactions: RydshiftMirror.Vec<crate.program_bank.Transaction>(elements: [crate.program_bank.Transaction.Deposit(cents: opening_cents, note: RydshiftMirror.RustString(RydshiftMirror.Str("opening balance")))], growth: RydshiftMirror.VecGrowth(size: (40 as Swift.Int), align: (8 as Swift.Int)))))
     }
 
     public static func credit(_ this_place: inout crate.program_bank.Ledger, _ cents: Swift.Int64, _ transaction: crate.program_bank.Transaction) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.program_bank.BankError> {
@@ -1299,7 +1299,7 @@ extension crate.program_bank.Ledger {
             let value_2 = this
             value_2.value.balance_cents = value_1
         }
-        this.value.transactions.push(transaction)
+        try this.value.transactions.push(transaction)
         return RydshiftMirror.RustResult<(), crate.program_bank.BankError>.ok(())
     }
 
@@ -1329,7 +1329,7 @@ extension crate.program_bank.Ledger {
             let value_2 = this
             value_2.value.balance_cents = value_1
         }
-        this.value.transactions.push(transaction)
+        try this.value.transactions.push(transaction)
         return RydshiftMirror.RustResult<(), crate.program_bank.BankError>.ok(())
     }
 }

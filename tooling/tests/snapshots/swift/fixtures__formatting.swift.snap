@@ -717,7 +717,7 @@ extension crate {
             }
             do {
                 var value_131: RydshiftMirror.Arguments
-                let temporary_24: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)])
+                let temporary_24: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 let args_98: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.Tuple1(temporary_24)
                 let value_132: RydshiftMirror.Vec<Swift.Int32> = args_98._0
                 let args_99: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_52: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

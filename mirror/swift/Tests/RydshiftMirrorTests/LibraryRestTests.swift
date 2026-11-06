@@ -108,10 +108,10 @@ import Testing
     #expect(first.borrows == 0)
 }
 
-@Test func aVectorAppendsAnotherLeavingItEmpty() {
+@Test func aVectorAppendsAnotherLeavingItEmpty() throws {
     let left = Vec(elements: [Int32(1)])
     let right = Vec(elements: [Int32(2), 3])
-    left.append(right)
+    try left.append(right)
     #expect(left.elements == [1, 2, 3] && right.elements.isEmpty)
 }
 

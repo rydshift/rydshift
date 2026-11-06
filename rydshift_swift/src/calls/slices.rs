@@ -238,7 +238,7 @@ impl<'ir> Lowering<'ir, '_> {
             }
             SliceFunction::IsSortedByKey => self.slice_sorted_by_key(call, arguments, span, out),
             SliceFunction::Fill => self.slice_fill(arguments, element, span, out),
-            SliceFunction::Repeat => self.slice_repeat(arguments, element, span, out),
+            SliceFunction::Repeat => self.slice_repeat(call, arguments, element, span, out),
             SliceFunction::GetMut | SliceFunction::CloneFromSlice => self.module.unsupported(
                 Some(span),
                 &format!("the standard library's `slice::{function:?}`"),
@@ -337,6 +337,7 @@ impl<'ir> Lowering<'ir, '_> {
         let mut handed = vec![
             self.one(arguments, span, out)?,
             SwiftExpression::Metatype(witness),
+            self.vec_growth(call.layouts, span)?,
         ];
         handed.extend(dropping);
         Some(

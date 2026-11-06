@@ -20,7 +20,7 @@ public final class BTreeSet<T> {
         _ items: Iter<T>, _ ordered: Ordered.Type, _ comparing: Comparing.Type, _ layout: SortLayout,
         _ drops: EntryDrops<T, ()> = .none
     ) throws(Panic) -> BTreeSet<T> where Ordered.Value == T, Comparing.Value == T, Comparing.Other == T {
-        let values = try items.collectVec().elements
+        let values = try items.collectVec(.unknown).elements
         let kept = try sortedDistinct(
             values,
             { (left: T, right: T) throws(Panic) in

@@ -425,7 +425,13 @@ impl VecFunction {
             | Self::SwapRemove
             | Self::Extend
             | Self::ExtendFromSlice
-            | Self::SplitOff => true,
+            | Self::SplitOff
+            | Self::IntoVec
+            | Self::Capacity
+            | Self::Reserve
+            | Self::ReserveExact
+            | Self::ShrinkToFit
+            | Self::ShrinkTo => true,
         }
     }
 }

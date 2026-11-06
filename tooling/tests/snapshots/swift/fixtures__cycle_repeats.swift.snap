@@ -63,7 +63,7 @@ extension crate {
             let players: Swift.Array<crate.cycle_repeats.Player> = [crate.cycle_repeats.Player(name: RydshiftMirror.RustString(RydshiftMirror.Str("ann"))), crate.cycle_repeats.Player(name: RydshiftMirror.RustString(RydshiftMirror.Str("bo")))]
             let turns: RydshiftMirror.Vec<RydshiftMirror.Str> = try (try RydshiftMirror.Elements(players[...], .coercible).cycle(RydshiftMirror.IterClone<crate.cycle_repeats.Player, RydshiftMirror.Elements<crate.cycle_repeats.Player>.Clone>.self)).take((5 as Swift.UInt)).map({ (player: crate.cycle_repeats.Player) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
                 return player.name.str
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(turns)
@@ -74,8 +74,8 @@ extension crate {
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
-            let words: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("x")), RydshiftMirror.RustString(RydshiftMirror.Str("y"))])
-            let repeated: RydshiftMirror.Vec<RydshiftMirror.RustString> = try (try RydshiftMirror.Elements(words.elements, .sequential).cycle(RydshiftMirror.IterClone<RydshiftMirror.RustString, RydshiftMirror.Elements<RydshiftMirror.RustString>.VecCloneEach<RydshiftMirror.RustString.Clone>>.self)).take((5 as Swift.UInt)).collectVec()
+            let words: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("x")), RydshiftMirror.RustString(RydshiftMirror.Str("y"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
+            let repeated: RydshiftMirror.Vec<RydshiftMirror.RustString> = try (try words.intoIter(.sequential).cycle(RydshiftMirror.IterClone<RydshiftMirror.RustString, RydshiftMirror.Elements<RydshiftMirror.RustString>.VecCloneEach<RydshiftMirror.RustString.Clone>>.self)).take((5 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 var value_2: RydshiftMirror.Arguments
                 let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(repeated)
@@ -86,8 +86,8 @@ extension crate {
                 value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_2)
             }
-            let points: RydshiftMirror.Vec<crate.cycle_repeats.Point> = RydshiftMirror.Vec<crate.cycle_repeats.Point>(elements: [crate.cycle_repeats.Point(x: (1 as Swift.Int32)), crate.cycle_repeats.Point(x: (2 as Swift.Int32))])
-            let moved: RydshiftMirror.Vec<crate.cycle_repeats.Point> = try (try RydshiftMirror.Elements(points.elements, .positional).cycle(RydshiftMirror.IterClone<crate.cycle_repeats.Point, RydshiftMirror.Elements<crate.cycle_repeats.Point>.VecCloneEach<crate.cycle_repeats.impl3>>.self)).take((3 as Swift.UInt)).collectVec()
+            let points: RydshiftMirror.Vec<crate.cycle_repeats.Point> = RydshiftMirror.Vec<crate.cycle_repeats.Point>(elements: [crate.cycle_repeats.Point(x: (1 as Swift.Int32)), crate.cycle_repeats.Point(x: (2 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            let moved: RydshiftMirror.Vec<crate.cycle_repeats.Point> = try (try points.intoIter(.positional).cycle(RydshiftMirror.IterClone<crate.cycle_repeats.Point, RydshiftMirror.Elements<crate.cycle_repeats.Point>.VecCloneEach<crate.cycle_repeats.impl3>>.self)).take((3 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value_4 = moved
                 let value_5 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_4.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/cycle_repeats.rs", line: (35 as Swift.UInt32), column: (10 as Swift.UInt32)))
@@ -119,7 +119,7 @@ extension crate {
                 value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                 try RydshiftMirror.Io.print(value_9)
             }
-            let paired: RydshiftMirror.Vec<(Swift.Int32, Swift.Unicode.Scalar)> = try (try (try RydshiftMirror.RustRange<Swift.Int32>((1 as Swift.Int32), (3 as Swift.Int32)).zip(RydshiftMirror.Chars(RydshiftMirror.Str("xyz")))).cycle(RydshiftMirror.IterClone<(Swift.Int32, Swift.Unicode.Scalar), RydshiftMirror.ZipIter<Swift.Int32, Swift.Unicode.Scalar>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.RustRange<Swift.Int32>.Clone>, RydshiftMirror.IterClone<Swift.Unicode.Scalar, RydshiftMirror.Chars.Clone>>>.self)).take((5 as Swift.UInt)).collectVec()
+            let paired: RydshiftMirror.Vec<(Swift.Int32, Swift.Unicode.Scalar)> = try (try (try RydshiftMirror.RustRange<Swift.Int32>((1 as Swift.Int32), (3 as Swift.Int32)).zip(RydshiftMirror.Chars(RydshiftMirror.Str("xyz")))).cycle(RydshiftMirror.IterClone<(Swift.Int32, Swift.Unicode.Scalar), RydshiftMirror.ZipIter<Swift.Int32, Swift.Unicode.Scalar>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.RustRange<Swift.Int32>.Clone>, RydshiftMirror.IterClone<Swift.Unicode.Scalar, RydshiftMirror.Chars.Clone>>>.self)).take((5 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_11: RydshiftMirror.Arguments
                 let args_8: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(Swift.Int32, Swift.Unicode.Scalar)>> = RydshiftMirror.Tuple1(paired)
@@ -130,7 +130,7 @@ extension crate {
                 value_11 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
                 try RydshiftMirror.Io.print(value_11)
             }
-            let chained: RydshiftMirror.Vec<Swift.Int32> = try (try (try RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (2 as Swift.Int32)).chain(RydshiftMirror.RustRange<Swift.Int32>((5 as Swift.Int32), (6 as Swift.Int32))).cycle(RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.ChainIter<Swift.Int32>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.RustRange<Swift.Int32>.Clone>, RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.RustRange<Swift.Int32>.Clone>>>.self)).skip((1 as Swift.UInt)).stepBy((2 as Swift.UInt))).take((4 as Swift.UInt)).collectVec()
+            let chained: RydshiftMirror.Vec<Swift.Int32> = try (try (try RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (2 as Swift.Int32)).chain(RydshiftMirror.RustRange<Swift.Int32>((5 as Swift.Int32), (6 as Swift.Int32))).cycle(RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.ChainIter<Swift.Int32>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.RustRange<Swift.Int32>.Clone>, RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.RustRange<Swift.Int32>.Clone>>>.self)).skip((1 as Swift.UInt)).stepBy((2 as Swift.UInt))).take((4 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_13: RydshiftMirror.Arguments
                 let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.Tuple1(chained)
@@ -141,7 +141,7 @@ extension crate {
                 value_13 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
                 try RydshiftMirror.Io.print(value_13)
             }
-            let empty: RydshiftMirror.Iter<Swift.Int32> = try RydshiftMirror.Elements(RydshiftMirror.Vec<Swift.Int32>().elements, .positional).cycle(RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.VecCloneEach<RydshiftMirror.Integer<Swift.Int32>.Clone>>.self)
+            let empty: RydshiftMirror.Iter<Swift.Int32> = try RydshiftMirror.Vec<Swift.Int32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.positional).cycle(RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.VecCloneEach<RydshiftMirror.Integer<Swift.Int32>.Clone>>.self)
             do {
                 var value_15: RydshiftMirror.Arguments
                 let args_12: (Swift.Optional<Swift.Int32>, (Swift.UInt, Swift.Optional<Swift.UInt>)) = (try empty.next(), try empty.sizeHint())

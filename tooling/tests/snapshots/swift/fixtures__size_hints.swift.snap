@@ -158,15 +158,15 @@ extension crate {
             do {
                 let value_10 = RydshiftMirror.Str("flat map")
                 let temporary: RydshiftMirror.Iter<Swift.Int32> = RydshiftMirror.Elements(values[...], .coercible).flatMap({ (value_9: Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Int32> in
-                    return try RydshiftMirror.Vec<Swift.Int32>.fromElem(value_9, (2 as Swift.UInt), RydshiftMirror.Integer<Swift.Int32>.Clone.self)
+                    return try RydshiftMirror.Vec<Swift.Int32>.fromElem(value_9, (2 as Swift.UInt), RydshiftMirror.Integer<Swift.Int32>.Clone.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 }, { (inner: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> in
-                    return RydshiftMirror.Elements(inner.elements, .positional)
+                    return inner.intoIter(.positional)
                 }, RydshiftMirror.Holds.many)
                 try crate.size_hints.show(value_10, temporary, RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
             }
             do {
                 let value_11 = RydshiftMirror.Str("flatten of arrays")
-                let temporary_1: RydshiftMirror.Iter<Swift.Int32> = RydshiftMirror.Elements(RydshiftMirror.Vec<Swift.Array<Swift.Int32>>(elements: [[(1 as Swift.Int32), (2 as Swift.Int32)], [(3 as Swift.Int32), (4 as Swift.Int32)]]).elements, .positional).flatten({ (inner_1: Swift.Array<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> in
+                let temporary_1: RydshiftMirror.Iter<Swift.Int32> = RydshiftMirror.Vec<Swift.Array<Swift.Int32>>(elements: [[(1 as Swift.Int32), (2 as Swift.Int32)], [(3 as Swift.Int32), (4 as Swift.Int32)]], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int))).intoIter(.positional).flatten({ (inner_1: Swift.Array<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> in
                     return RydshiftMirror.Elements(inner_1, .positional)
                 }, RydshiftMirror.Holds.fixed((2 as Swift.UInt)))
                 try crate.size_hints.show(value_11, temporary_1, RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
@@ -174,7 +174,7 @@ extension crate {
             try crate.size_hints.show(RydshiftMirror.Str("cycle"), try RydshiftMirror.Elements(values[...], .coercible).cycle(RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>.self), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
             do {
                 let value_12 = RydshiftMirror.Str("cycle of empty")
-                let temporary_2: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>()
+                let temporary_2: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 try crate.size_hints.show(value_12, try RydshiftMirror.Elements(temporary_2.elements[...], .coercible).cycle(RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>.self), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
             }
             try crate.size_hints.show(RydshiftMirror.Str("rev"), RydshiftMirror.Elements(values[...], .coercible).rev(), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
@@ -185,8 +185,8 @@ extension crate {
             let peekable: RydshiftMirror.Peekable<Swift.Int32> = RydshiftMirror.Elements(values[...], .coercible).peekable()
             _ = try peekable.peek()
             try crate.size_hints.show(RydshiftMirror.Str("peekable peeked"), peekable, RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Peekable<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Peekable<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
-            let flattened: RydshiftMirror.Iter<Swift.Int32> = RydshiftMirror.Elements(RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>>(elements: [RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)]), RydshiftMirror.Vec<Swift.Int32>(elements: [(4 as Swift.Int32)])]).elements, .sequential).flatten({ (inner_2: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> in
-                return RydshiftMirror.Elements(inner_2.elements, .positional)
+            let flattened: RydshiftMirror.Iter<Swift.Int32> = RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>>(elements: [RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.Int32>(elements: [(4 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).flatten({ (inner_2: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> in
+                return inner_2.intoIter(.positional)
             }, RydshiftMirror.Holds.many)
             _ = try flattened.next()
             try crate.size_hints.show(RydshiftMirror.Str("flatten walked"), flattened, RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)

@@ -16,7 +16,7 @@ extension crate {
             let nums: Swift.Array<Swift.Int32> = [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32), (4 as Swift.Int32), (5 as Swift.Int32)]
             let doubled: RydshiftMirror.Vec<Swift.Int32> = try RydshiftMirror.Elements(nums[...], .coercible).map({ (x: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                 return try RydshiftMirror.Integer<Swift.Int32>.mul(x, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/closure_types_test.rs", line: (8 as Swift.UInt32), column: (55 as Swift.UInt32)))
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.Tuple1(doubled)
@@ -34,7 +34,7 @@ extension crate {
             let nums: Swift.Array<Swift.Int32> = [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32), (4 as Swift.Int32), (5 as Swift.Int32)]
             let evens: RydshiftMirror.Vec<Swift.Int32> = try RydshiftMirror.Elements(nums[...], .coercible).filter({ (n: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 return (try RydshiftMirror.Integer<Swift.Int32>.rem(n, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/closure_types_test.rs", line: (14 as Swift.UInt32), column: (58 as Swift.UInt32)))) == (0 as Swift.Int32)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.Tuple1(evens)

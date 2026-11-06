@@ -64,15 +64,15 @@ extension crate {
             return (value, value)
         }
 
-        public static func fill<T, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness>(_ value: T, _ count: Swift.UInt, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<T> where Witness1.Value == T, Witness2.Value == T {
-            let items: RydshiftMirror.Vec<T> = RydshiftMirror.Vec<T>()
+        public static func fill<T, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, Layout0: RydshiftMirror.TableItemsKind>(_ value: T, _ count: Swift.UInt, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<T> where Witness1.Value == T, Witness2.Value == T {
+            let items: RydshiftMirror.Vec<T> = RydshiftMirror.Vec<T>(growth: RydshiftMirror.VecGrowth(Layout0.self))
             do {
                 let value_1 = (0 as Swift.UInt)
                 let value_2 = count
                 var next: Swift.Optional<Swift.UInt> = RydshiftMirror.Integer<Swift.UInt>.rangeStart(value_1, value_2)
                 block: while let item: Swift.UInt = next {
                     next = RydshiftMirror.Integer<Swift.UInt>.rangeNext(item, value_2)
-                    items.push(value)
+                    try items.push(value)
                 }
             }
             return items
@@ -132,7 +132,7 @@ extension crate {
                 value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("duplicate = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value_1)
             }
-            let points: RydshiftMirror.Vec<crate.generic_copy.Point> = try crate.generic_copy.fill(crate.generic_copy.Point(x: (0 as Swift.Int32), y: (0 as Swift.Int32)), (3 as Swift.UInt), crate.generic_copy.impl3.self, crate.generic_copy.impl2.self)
+            let points: RydshiftMirror.Vec<crate.generic_copy.Point> = try crate.generic_copy.fill(crate.generic_copy.Point(x: (0 as Swift.Int32), y: (0 as Swift.Int32)), (3 as Swift.UInt), crate.generic_copy.impl3.self, crate.generic_copy.impl2.self, RydshiftMirror.TableItems.Of<crate.generic_copy._Layout0>.self)
             do {
                 let value_5 = points
                 let value_6 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_5.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/generic_copy.rs", line: (49 as Swift.UInt32), column: (11 as Swift.UInt32)))
@@ -509,6 +509,20 @@ extension crate {
         public static func both<T, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness>(_ items: Swift.Array<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> (Swift.Array<T>, Swift.Array<T>) where Witness1.Value == T, Witness2.Value == T {
             let copy: Swift.Array<T> = items
             return (items, copy)
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("fixtures::generic_copy::Point")
+            }
         }
     }
 }

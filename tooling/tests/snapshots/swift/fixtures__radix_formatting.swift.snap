@@ -268,7 +268,7 @@ extension crate {
                 value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
                 value_1 = try RydshiftMirror.RustString.format(value_2)
                 return value_1
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             return try RydshiftMirror.Str.join(temporary.elements[...], RydshiftMirror.Str(" "))
         }
 
@@ -284,7 +284,7 @@ extension crate {
                 value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
                 value_1 = try RydshiftMirror.RustString.format(value_2)
                 return value_1
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             return try RydshiftMirror.Str.join(temporary.elements[...], RydshiftMirror.Str(" "))
         }
     }

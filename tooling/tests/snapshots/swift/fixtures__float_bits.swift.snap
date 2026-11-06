@@ -65,7 +65,7 @@ extension crate {
                 value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
                 try RydshiftMirror.Io.print(value_10)
             }
-            let values: RydshiftMirror.Vec<Swift.Double> = RydshiftMirror.Vec<Swift.Double>(elements: [(1.0 as Swift.Double), -(0.0 as Swift.Double), (0.0 as Swift.Double), Swift.Double.infinity, (-1.5 as Swift.Double), -Swift.Double.infinity])
+            let values: RydshiftMirror.Vec<Swift.Double> = RydshiftMirror.Vec<Swift.Double>(elements: [(1.0 as Swift.Double), -(0.0 as Swift.Double), (0.0 as Swift.Double), Swift.Double.infinity, (-1.5 as Swift.Double), -Swift.Double.infinity], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
             try RydshiftMirror.Sorts.sortBy(&values.elements, { (argument0: Swift.Double, argument1: Swift.Double) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
                 return RydshiftMirror.Floating<Swift.Double>.totalCmp(argument0, argument1)
             }, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: true, freeze: true))

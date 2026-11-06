@@ -366,8 +366,13 @@ impl<'ir> Lowering<'ir, '_> {
             (Type::Std(StdType::Vec, _), Borrow::Shared) => {
                 elements(value.member("elements"), Reading::Coercible)
             }
+            // An owned vector's iterator holds its buffer, which a `collect` of it may reuse.
             (Type::Std(StdType::Vec, arguments), Borrow::Owned) => {
-                elements(value.member("elements"), owned(arguments.first()))
+                value
+                    .member("intoIter")
+                    .call(vec![SwiftExpression::Implicit(
+                        owned(arguments.first()).case().to_owned(),
+                    )])
             }
             (Type::Array { element, .. }, Borrow::Owned) => elements(value, owned(Some(element))),
             (Type::Array { .. }, Borrow::Shared) | (Type::Slice(_), Borrow::Shared) => {

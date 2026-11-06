@@ -520,14 +520,14 @@ extension crate {
                 value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("text "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_5)
             }
-            let list: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)])
+            let list: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value_7 = list
                 try crate.generic_references.replace_with(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Vec<Swift.Int32> in
                     return value_7
                 }, set: { (written_3: RydshiftMirror.Vec<Swift.Int32>) -> () in
                     let _ = value_7.replace(with: written_3)
-                }), RydshiftMirror.Vec<Swift.Int32>(elements: [(9 as Swift.Int32)]), RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.Int32>>.self)
+                }), RydshiftMirror.Vec<Swift.Int32>(elements: [(9 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.Int32>>.self)
             }
             do {
                 var value_8: RydshiftMirror.Arguments
@@ -872,7 +872,7 @@ extension crate {
                 value_68 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("filled "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_41)
                 try RydshiftMirror.Io.print(value_68)
             }
-            let counters_1: RydshiftMirror.Vec<crate.generic_references.Counter> = RydshiftMirror.Vec<crate.generic_references.Counter>(elements: [try crate.generic_references.counter((1 as Swift.Int32), RydshiftMirror.Str("a")), try crate.generic_references.counter((2 as Swift.Int32), RydshiftMirror.Str("b"))])
+            let counters_1: RydshiftMirror.Vec<crate.generic_references.Counter> = RydshiftMirror.Vec<crate.generic_references.Counter>(elements: [try crate.generic_references.counter((1 as Swift.Int32), RydshiftMirror.Str("a")), try crate.generic_references.counter((2 as Swift.Int32), RydshiftMirror.Str("b"))], growth: RydshiftMirror.VecGrowth(size: (32 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 let value_70 = RydshiftMirror.MutSlice(vector: counters_1)
                 let temporary: crate.generic_references.Counter = try crate.generic_references.counter((9 as Swift.Int32), RydshiftMirror.Str("same"))
@@ -921,7 +921,7 @@ extension crate {
                 value_77 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("set first: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_47)
                 try RydshiftMirror.Io.print(value_77)
             }
-            let none: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>()
+            let none: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_79: RydshiftMirror.Arguments
                 let args_48: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try crate.generic_references.set_first(RydshiftMirror.MutSlice(vector: none), (5 as Swift.Int32), RydshiftMirror.NoGlue<Swift.Int32>.self))

@@ -80,7 +80,7 @@ extension crate {
                 live_range = false
                 let taken: RydshiftMirror.Vec<Swift.UInt8> = try (try value.drain(RydshiftMirror.RangeView<Swift.UInt>(range, Witness1.self, { (dropped: R) throws(RydshiftMirror.Panic) -> () in
                     try DropR.drop(dropped)
-                }))).collectVec()
+                }))).collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
                 let result: (RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>) = (taken, values)
                 if RydshiftMirror.Live.holds(live_range) {
                     live_range = false
@@ -120,7 +120,7 @@ extension crate {
         }
 
         public static func values() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt8> {
-            return RydshiftMirror.Vec<Swift.UInt8>(elements: [(10 as Swift.UInt8), (20 as Swift.UInt8), (30 as Swift.UInt8), (40 as Swift.UInt8), (50 as Swift.UInt8)])
+            return RydshiftMirror.Vec<Swift.UInt8>(elements: [(10 as Swift.UInt8), (20 as Swift.UInt8), (30 as Swift.UInt8), (40 as Swift.UInt8), (50 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
@@ -303,7 +303,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_43)
             }
             let spliced: RydshiftMirror.Vec<Swift.UInt8> = try crate.range_bounds.values()
-            let removed: RydshiftMirror.Vec<Swift.UInt8> = try (try spliced.splice(RydshiftMirror.RangeView<Swift.UInt>((RydshiftMirror.Bound<Swift.UInt>.Excluded((0 as Swift.UInt)), RydshiftMirror.Bound<Swift.UInt>.Excluded((2 as Swift.UInt))), RydshiftMirror.PairRangeBounds<Swift.UInt>.self), [(7 as Swift.UInt8), (8 as Swift.UInt8), (9 as Swift.UInt8)])).collectVec()
+            let removed: RydshiftMirror.Vec<Swift.UInt8> = try (try spliced.splice(RydshiftMirror.RangeView<Swift.UInt>((RydshiftMirror.Bound<Swift.UInt>.Excluded((0 as Swift.UInt)), RydshiftMirror.Bound<Swift.UInt>.Excluded((2 as Swift.UInt))), RydshiftMirror.PairRangeBounds<Swift.UInt>.self), [(7 as Swift.UInt8), (8 as Swift.UInt8), (9 as Swift.UInt8)])).collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             do {
                 var value_48: RydshiftMirror.Arguments
                 let args_24: (RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>) = (removed, spliced)
@@ -318,10 +318,10 @@ extension crate {
                 value_48 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_25)
                 try RydshiftMirror.Io.print(value_48)
             }
-            let deque: RydshiftMirror.VecDeque<Swift.UInt8> = try RydshiftMirror.VecDeque<Swift.UInt8>.gathered(RydshiftMirror.Elements((try crate.range_bounds.values()).elements, .positional))
+            let deque: RydshiftMirror.VecDeque<Swift.UInt8> = try RydshiftMirror.VecDeque<Swift.UInt8>.gathered((try crate.range_bounds.values()).intoIter(.positional))
             do {
                 var value_52: RydshiftMirror.Arguments
-                let temporary_10: RydshiftMirror.Vec<Swift.UInt8> = try (try deque.drain(RydshiftMirror.RangeView<Swift.UInt>((RydshiftMirror.Bound<Swift.UInt>.Unbounded, RydshiftMirror.Bound<Swift.UInt>.Included((1 as Swift.UInt))), RydshiftMirror.PairRangeBounds<Swift.UInt>.self))).collectVec()
+                let temporary_10: RydshiftMirror.Vec<Swift.UInt8> = try (try deque.drain(RydshiftMirror.RangeView<Swift.UInt>((RydshiftMirror.Bound<Swift.UInt>.Unbounded, RydshiftMirror.Bound<Swift.UInt>.Included((1 as Swift.UInt))), RydshiftMirror.PairRangeBounds<Swift.UInt>.self))).collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
                 let args_26: (RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.VecDeque<Swift.UInt8>) = (temporary_10, deque)
                 let value_53: RydshiftMirror.Vec<Swift.UInt8> = args_26.0
                 let value_55 = RydshiftMirror.Argument({ (formatter_24: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -359,7 +359,7 @@ extension crate {
                 var value_62: RydshiftMirror.Arguments
                 let value_63 = map
                 let value_64 = RydshiftMirror.RangeView<Swift.UInt8>((RydshiftMirror.Bound<Swift.UInt8>.Excluded((1 as Swift.UInt8)), RydshiftMirror.Bound<Swift.UInt8>.Included((3 as Swift.UInt8))), RydshiftMirror.PairRangeBounds<Swift.UInt8>.self)
-                let temporary_11: RydshiftMirror.Vec<(Swift.UInt8, Swift.Unicode.Scalar)> = try (try value_63.range(try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.startBound(value_64), try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.endBound(value_64), RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, RydshiftMirror.Integer<Swift.UInt8>.PartialEq.self)).collectVec()
+                let temporary_11: RydshiftMirror.Vec<(Swift.UInt8, Swift.Unicode.Scalar)> = try (try value_63.range(try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.startBound(value_64), try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.endBound(value_64), RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, RydshiftMirror.Integer<Swift.UInt8>.PartialEq.self)).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_30: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(Swift.UInt8, Swift.Unicode.Scalar)>> = RydshiftMirror.Tuple1(temporary_11)
                 let value_65: RydshiftMirror.Vec<(Swift.UInt8, Swift.Unicode.Scalar)> = args_30._0
                 let args_31: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_29: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -372,7 +372,7 @@ extension crate {
                 var value_66: RydshiftMirror.Arguments
                 let value_67 = map
                 let value_68 = RydshiftMirror.RangeView<Swift.UInt8>((RydshiftMirror.Bound<Swift.UInt8>.Excluded((2 as Swift.UInt8)), RydshiftMirror.Bound<Swift.UInt8>.Unbounded), RydshiftMirror.PairRangeBounds<Swift.UInt8>.self)
-                let temporary_12: RydshiftMirror.Vec<(Swift.UInt8, Swift.Unicode.Scalar)> = try (try value_67.range(try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.startBound(value_68), try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.endBound(value_68), RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, RydshiftMirror.Integer<Swift.UInt8>.PartialEq.self)).collectVec()
+                let temporary_12: RydshiftMirror.Vec<(Swift.UInt8, Swift.Unicode.Scalar)> = try (try value_67.range(try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.startBound(value_68), try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.endBound(value_68), RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, RydshiftMirror.Integer<Swift.UInt8>.PartialEq.self)).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_32: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(Swift.UInt8, Swift.Unicode.Scalar)>> = RydshiftMirror.Tuple1(temporary_12)
                 let value_69: RydshiftMirror.Vec<(Swift.UInt8, Swift.Unicode.Scalar)> = args_32._0
                 let args_33: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_30: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -386,7 +386,7 @@ extension crate {
                 var value_70: RydshiftMirror.Arguments
                 let value_71 = set
                 let value_72 = RydshiftMirror.RangeView<Swift.UInt8>((RydshiftMirror.Bound<Swift.UInt8>.Excluded((4 as Swift.UInt8)), RydshiftMirror.Bound<Swift.UInt8>.Excluded((6 as Swift.UInt8))), RydshiftMirror.PairRangeBounds<Swift.UInt8>.self)
-                let temporary_13: RydshiftMirror.Vec<Swift.UInt8> = try (try value_71.range(try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.startBound(value_72), try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.endBound(value_72), RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, RydshiftMirror.Integer<Swift.UInt8>.PartialEq.self)).collectVec()
+                let temporary_13: RydshiftMirror.Vec<Swift.UInt8> = try (try value_71.range(try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.startBound(value_72), try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.endBound(value_72), RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, RydshiftMirror.Integer<Swift.UInt8>.PartialEq.self)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
                 let args_34: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt8>> = RydshiftMirror.Tuple1(temporary_13)
                 let value_73: RydshiftMirror.Vec<Swift.UInt8> = args_34._0
                 let args_35: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_31: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -399,7 +399,7 @@ extension crate {
                 var value_74: RydshiftMirror.Arguments
                 let value_75 = map
                 let value_76 = RydshiftMirror.RangeView<Swift.UInt8>(crate.range_bounds.UpToKey((2 as Swift.UInt8)), crate.range_bounds.impl1.self)
-                let temporary_14: RydshiftMirror.Vec<(Swift.UInt8, Swift.Unicode.Scalar)> = try (try value_75.range(try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.startBound(value_76), try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.endBound(value_76), RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, RydshiftMirror.Integer<Swift.UInt8>.PartialEq.self)).collectVec()
+                let temporary_14: RydshiftMirror.Vec<(Swift.UInt8, Swift.Unicode.Scalar)> = try (try value_75.range(try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.startBound(value_76), try RydshiftMirror.RangeView<Swift.UInt8>.RangeBounds.endBound(value_76), RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, RydshiftMirror.Integer<Swift.UInt8>.PartialEq.self)).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_36: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(Swift.UInt8, Swift.Unicode.Scalar)>> = RydshiftMirror.Tuple1(temporary_14)
                 let value_77: RydshiftMirror.Vec<(Swift.UInt8, Swift.Unicode.Scalar)> = args_36._0
                 let args_37: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_32: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

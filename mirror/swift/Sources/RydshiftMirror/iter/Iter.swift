@@ -134,6 +134,10 @@ public class Iter<Item> {
     /// Whether it is `TrustedLen`: its hint is exact, or says it holds more than a `usize` counts.
     public var trustedLen: Swift.Bool { false }
 
+    /// The buffer of the vector whose `IntoIter` it is or adapts, through adapters that are
+    /// `InPlaceIterable`, which a `collect` of it into a vector may reuse as Rust's does.
+    var inPlace: VecBuffer? { nil }
+
     /// How the standard library may read it by position.
     public var access: Access { .sequential }
 
@@ -209,9 +213,13 @@ public class Iter<Item> {
         try last()
     }
 
-    /// `copied`: a copy of a value Swift holds is the value, so the iterator is its own.
+    /// `copied`: a copy of a value Swift holds is the value, so the iterator is its own, but for
+    /// a vector's `IntoIter`, which a `collect` reads apart from `Copied` of it.
     public func copied() -> Iter<Item> {
-        self
+        if let elements = self as? Elements<Item>, elements.buffer != nil {
+            return elements.adapted()
+        }
+        return self
     }
 
     public func fold<Accumulated>(

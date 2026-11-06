@@ -9,7 +9,7 @@ enum U8Name: TypeName {
 }
 
 typealias Ints = Cow<ArraySlice<Int32>, Vec<Int32>>
-typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone>
+typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone, TableItems.Missing>
 
 @Test(.stdLocations) func aBoundIsWrittenComparedAndHashedAsItsDerivesDo() throws {
     typealias Written = Bound<Int32>.Debug<Integer<Int32>.Debug>

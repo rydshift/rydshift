@@ -11,7 +11,7 @@ extension crate {
                 var value: RydshiftMirror.Arguments
                 let value_1 = text.len
                 let value_2 = try RydshiftMirror.Chars(text.str).count()
-                let temporary: RydshiftMirror.Vec<(Swift.UInt, Swift.Unicode.Scalar)> = try RydshiftMirror.CharIndices(text.str).collectVec()
+                let temporary: RydshiftMirror.Vec<(Swift.UInt, Swift.Unicode.Scalar)> = try RydshiftMirror.CharIndices(text.str).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args: (Swift.UInt, Swift.UInt, RydshiftMirror.Vec<(Swift.UInt, Swift.Unicode.Scalar)>) = (value_1, value_2, temporary)
                 let value_3: Swift.UInt = args.0
                 let value_5 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -104,7 +104,7 @@ extension crate {
                     value_29 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: true, debugHex: nil, width: .literal((2 as Swift.Int)), precision: nil))], args_11)
                     value_28 = try RydshiftMirror.RustString.format(value_29)
                     return value_28
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                 let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_1)
                 let value_31: RydshiftMirror.Vec<RydshiftMirror.RustString> = args_12._0
                 let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -140,7 +140,7 @@ extension crate {
                     let index: Swift.UInt = parameter.0
                     let character: Swift.Unicode.Scalar = parameter.1
                     return (index, RydshiftMirror.Char.lenUtf8(character), RydshiftMirror.Char.lenUtf16(character))
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                 let args_18: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt)>> = RydshiftMirror.Tuple1(temporary_3)
                 let value_37: RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt)> = args_18._0
                 let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -254,7 +254,7 @@ extension crate {
             let words: RydshiftMirror.Str = RydshiftMirror.Str("\u{1f980}a\u{1f980}b\u{1f980}")
             do {
                 var value_68: RydshiftMirror.Arguments
-                let temporary_4: RydshiftMirror.Vec<RydshiftMirror.Str> = try words.split(.char(("\u{1f980}" as Swift.Unicode.Scalar))).collectVec()
+                let temporary_4: RydshiftMirror.Vec<RydshiftMirror.Str> = try words.split(.char(("\u{1f980}" as Swift.Unicode.Scalar))).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_32: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(temporary_4)
                 let value_69: RydshiftMirror.Vec<RydshiftMirror.Str> = args_32._0
                 let args_33: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_32: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -265,7 +265,7 @@ extension crate {
             }
             do {
                 var value_70: RydshiftMirror.Arguments
-                let temporary_5: RydshiftMirror.Vec<RydshiftMirror.Str> = try words.splitTerminator(.char(("\u{1f980}" as Swift.Unicode.Scalar))).collectVec()
+                let temporary_5: RydshiftMirror.Vec<RydshiftMirror.Str> = try words.splitTerminator(.char(("\u{1f980}" as Swift.Unicode.Scalar))).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_34: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(temporary_5)
                 let value_71: RydshiftMirror.Vec<RydshiftMirror.Str> = args_34._0
                 let args_35: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_33: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -301,7 +301,7 @@ extension crate {
             }
             do {
                 var value_78: RydshiftMirror.Arguments
-                let temporary_7: RydshiftMirror.Vec<RydshiftMirror.Str> = try RydshiftMirror.Str("\u{feff}x\u{a0}y\u{3000}").splitWhitespace().collectVec()
+                let temporary_7: RydshiftMirror.Vec<RydshiftMirror.Str> = try RydshiftMirror.Str("\u{feff}x\u{a0}y\u{3000}").splitWhitespace().collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_40: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(temporary_7)
                 let value_79: RydshiftMirror.Vec<RydshiftMirror.Str> = args_40._0
                 let args_41: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_37: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -347,7 +347,7 @@ extension crate {
                 value_87 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_47)
                 try RydshiftMirror.Io.print(value_87)
             }
-            let sorted: RydshiftMirror.Vec<RydshiftMirror.Str> = RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("\u{ffff}"), RydshiftMirror.Str("\u{1f980}"), RydshiftMirror.Str("z"), RydshiftMirror.Str("\u{e9}")])
+            let sorted: RydshiftMirror.Vec<RydshiftMirror.Str> = RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("\u{ffff}"), RydshiftMirror.Str("\u{1f980}"), RydshiftMirror.Str("z"), RydshiftMirror.Str("\u{e9}")], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             try RydshiftMirror.Sorts.sortUnstable(&sorted.elements, RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialOrd<RydshiftMirror.Str.PartialOrd>.self, RydshiftMirror.SortLayout(size: (16 as Swift.Int), copy: true, freeze: true))
             do {
                 var value_89: RydshiftMirror.Arguments

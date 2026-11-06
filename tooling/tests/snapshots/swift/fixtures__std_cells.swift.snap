@@ -245,11 +245,11 @@ extension crate {
                                     value_35 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
                                     try RydshiftMirror.Io.print(value_35)
                                 }
-                                let refcell: RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>>(RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)]))
+                                let refcell: RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>>(RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
                                 let previous: RydshiftMirror.Vec<Swift.Int32> = try refcell.replaceWithObject({ (values: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Int32> in
                                     return try RydshiftMirror.Elements(values.elements[...], .coercible).map({ (value_40: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                                         return try RydshiftMirror.Integer<Swift.Int32>.mul(value_40, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/std_cells.rs", line: (52 as Swift.UInt32), column: (76 as Swift.UInt32)))
-                                    }).collectVec()
+                                    }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                                 }, at: RydshiftMirror.Location(file: "fixtures/src/std_cells.rs", line: (52 as Swift.UInt32), column: (28 as Swift.UInt32)))
                                 do {
                                     var temporary_3: Swift.Optional<RydshiftMirror.Ref<RydshiftMirror.Vec<Swift.Int32>>> = nil
@@ -285,7 +285,7 @@ extension crate {
                                     var temporary_5: Swift.Optional<RydshiftMirror.Ref<RydshiftMirror.Vec<Swift.Int32>>> = nil
                                     do throws(RydshiftMirror.Panic) {
                                         var value_45: RydshiftMirror.Arguments
-                                        let temporary_4: RydshiftMirror.Vec<Swift.Int32> = try refcell.take(RydshiftMirror.Vec<Swift.Int32>.Default.self)
+                                        let temporary_4: RydshiftMirror.Vec<Swift.Int32> = try refcell.take(RydshiftMirror.Vec<Swift.Int32>.Default<RydshiftMirror.TableItems.Of<crate.std_cells._Layout0>>.self)
                                         let value_46 = temporary_4
                                         temporary_5 = .`some`(try refcell.borrow(at: RydshiftMirror.Location(file: "fixtures/src/std_cells.rs", line: (54 as Swift.UInt32), column: (51 as Swift.UInt32))))
                                         let args_22: (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Ref<RydshiftMirror.Vec<Swift.Int32>>) = (value_46, temporary_5!)
@@ -523,6 +523,20 @@ extension crate {
                     }
                 })
                 throw panic_10
+            }
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("i32")
             }
         }
     }

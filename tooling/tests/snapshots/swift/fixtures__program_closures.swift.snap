@@ -242,7 +242,7 @@ extension crate {
             public typealias Value = crate.program_closures.EventBus
 
             public static func `default`() throws(RydshiftMirror.Panic) -> crate.program_closures.EventBus {
-                return crate.program_closures.EventBus(listeners: try RydshiftMirror.Vec<RydshiftMirror.Owning<crate.program_closures.Event, ()>>.Default.`default`())
+                return crate.program_closures.EventBus(listeners: try RydshiftMirror.Vec<RydshiftMirror.Owning<crate.program_closures.Event, ()>>.Default<RydshiftMirror.TableItems.Of<crate.program_closures._Layout0>>.`default`())
             }
         }
 
@@ -513,12 +513,12 @@ extension crate {
                             value_43 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("recursive "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
                             try RydshiftMirror.Io.print(value_43)
                         }
-                        let words: RydshiftMirror.Vec<RydshiftMirror.Str> = RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("pear"), RydshiftMirror.Str("fig"), RydshiftMirror.Str("banana"), RydshiftMirror.Str("kiwi"), RydshiftMirror.Str("plum")])
+                        let words: RydshiftMirror.Vec<RydshiftMirror.Str> = RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("pear"), RydshiftMirror.Str("fig"), RydshiftMirror.Str("banana"), RydshiftMirror.Str("kiwi"), RydshiftMirror.Str("plum")], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                         let comparators: RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Str, RydshiftMirror.Str, RydshiftMirror.Ordering>> = RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Str, RydshiftMirror.Str, RydshiftMirror.Ordering>>(elements: [RydshiftMirror.Owning({ (left_4: RydshiftMirror.Str, right_4: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
                             return (try RydshiftMirror.Integer<Swift.UInt>.Ord.cmp(left_4.len, right_4.len)).then(try RydshiftMirror.Str.Ord.cmp(left_4, right_4))
                         }, drop: nil), RydshiftMirror.Owning({ (left_5: RydshiftMirror.Str, right_5: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
                             return try RydshiftMirror.Str.Ord.cmp(right_5, left_5)
-                        }, drop: nil)])
+                        }, drop: nil)], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                         var live_comparators: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             try RydshiftMirror.Sorts.sortBy(&words.elements, { (left_6: RydshiftMirror.Str, right_6: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
@@ -551,7 +551,7 @@ extension crate {
                                 value_54 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("sort reverse "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_23)
                                 try RydshiftMirror.Io.print(value_54)
                             }
-                            let log: RydshiftMirror.Rc<RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.RustString>>> = RydshiftMirror.Rc<RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.RustString>>>(RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.RustString>>(RydshiftMirror.Vec<RydshiftMirror.RustString>()))
+                            let log: RydshiftMirror.Rc<RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.RustString>>> = RydshiftMirror.Rc<RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.RustString>>>(RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.RustString>>(RydshiftMirror.Vec<RydshiftMirror.RustString>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))))
                             var live_log: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 let total: RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>> = RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>>(RydshiftMirror.Cell<Swift.Int32>((0 as Swift.Int32)))
@@ -572,7 +572,7 @@ extension crate {
                                                         var temporary_3: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.RustString>>> = nil
                                                         do throws(RydshiftMirror.Panic) {
                                                             temporary_3 = .`some`(try listener_log_1.value.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/program_closures.rs", line: (178 as Swift.UInt32), column: (45 as Swift.UInt32))))
-                                                            RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.RustString>> in
+                                                            try RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.RustString>> in
                                                                 return temporary_3!
                                                             }, set: { (written_4: RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.RustString>>) -> () in
                                                                 temporary_3! = written_4
@@ -828,6 +828,20 @@ extension crate {
                 throw panic
             }
         }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (1 as Swift.UInt128), end: (18446744073709551615 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("alloc::boxed::Box<dyn core::ops::function::FnMut(&'_ fixtures::program_closures::Event)>")
+            }
+        }
     }
 }
 
@@ -867,7 +881,7 @@ extension crate.program_closures.EventBus {
             do {
                 let value = this.value.listeners
                 live_listener = false
-                value.push(listener)
+                try value.push(listener)
             }
             if RydshiftMirror.Live.holds(live_listener) {
                 live_listener = false

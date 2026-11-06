@@ -82,10 +82,10 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
 }
 
 @Test(.stdLocations) func aCollectionIsMadeOfWhatAnIterableGives() throws {
-    let made = try Vec<Int32>.FromIterator.fromIter(
+    let made = try Vec<Int32>.FromIterator<TableItems.Missing>.fromIter(
         RustRange<Int32>(1, 4), Iterable<IteratingAs<Int32, RustRange<Int32>>>.self)
     #expect(made.elements == [1, 2, 3])
-    let broken = try Vec<UInt8>.FromOptions.fromIter([1, nil, 2], Arrays<UInt8?>.IntoIterator.self)
+    let broken = try Vec<UInt8>.FromOptions<TableItems.Missing>.fromIter([1, nil, 2], Arrays<UInt8?>.IntoIterator.self)
     #expect(broken == nil)
     let text = try RustString.FromChars.fromIter(["a", "b"], Arrays<Unicode.Scalar>.IntoIterator.self)
     #expect(text.str == Str("ab"))

@@ -360,7 +360,7 @@ extension crate {
                     try value_4.drop()
                 }
                 do {
-                    let value_7 = RydshiftMirror.Elements(RydshiftMirror.Vec<crate.param_pattern_drops.Loud>(elements: [crate.param_pattern_drops.Loud(RydshiftMirror.Str("a")), crate.param_pattern_drops.Loud(RydshiftMirror.Str("b"))]).elements, .sequential).dropping({ (dropped: crate.param_pattern_drops.Loud) throws(RydshiftMirror.Panic) -> () in
+                    let value_7 = RydshiftMirror.Vec<crate.param_pattern_drops.Loud>(elements: [crate.param_pattern_drops.Loud(RydshiftMirror.Str("a")), crate.param_pattern_drops.Loud(RydshiftMirror.Str("b"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping({ (dropped: crate.param_pattern_drops.Loud) throws(RydshiftMirror.Panic) -> () in
                         try crate.param_pattern_drops.Loud._drop(dropped)
                     }).enumerate().dropping({ (dropped: (Swift.UInt, crate.param_pattern_drops.Loud)) throws(RydshiftMirror.Panic) -> () in
                         try crate.param_pattern_drops.Loud._drop(dropped.1)

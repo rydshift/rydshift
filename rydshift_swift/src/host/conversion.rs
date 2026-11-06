@@ -10,7 +10,7 @@ use rydshift_ir::types::Type;
 use super::APPLE;
 use crate::body::Lowering;
 use crate::items::adts::field_name;
-use crate::runtime::panics;
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Argument, Expression, Literal, Statement, Type as SwiftType};
 
 /// `Bridge.function(arguments)` of `RydshiftApple`.
@@ -228,7 +228,11 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Conversion::Sequence(inner) => {
                 let closure = self.converting(inner, held(ty)?, Direction::FromPlatform, span)?;
-                bridge("rustVec", unlabelled(vec![value, closure])).tried()
+                // What a framework's array was made with is not Rust's to say: the vector's
+                // capacity is unknown.
+                let growth =
+                    Expression::TypeName(Runtime::VecGrowth.ty(Vec::new())).member("unknown");
+                bridge("rustVec", unlabelled(vec![value, growth, closure])).tried()
             }
             Conversion::Raw { adt, .. } => {
                 let fields = self.record_fields(*adt, span)?;

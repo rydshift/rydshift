@@ -420,7 +420,7 @@ extension crate {
                     value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                     try RydshiftMirror.Io.print(value_16)
                 }
-                let numbers: crate.closure_taking_values.Numbers = crate.closure_taking_values.Numbers(RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32), (3 as Swift.UInt32)]))
+                let numbers: crate.closure_taking_values.Numbers = crate.closure_taking_values.Numbers(RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32), (3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
                 _ = { (argument_11: crate.closure_taking_values.Numbers, argument_12: @escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                     return try crate.closure_taking_values.impl2.summed(argument_11, RydshiftMirror.Owning(argument_12, drop: nil))
                 }
@@ -466,7 +466,7 @@ extension crate {
                     }
                     do {
                         var value_26: RydshiftMirror.Arguments
-                        let temporary: crate.closure_taking_values.Doubled = crate.closure_taking_values.Doubled(RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32), (3 as Swift.UInt32)]))
+                        let temporary: crate.closure_taking_values.Doubled = crate.closure_taking_values.Doubled(RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32), (3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
                         let args_20: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.closure_taking_values.through_bound(temporary, crate.closure_taking_values.impl3.self, RydshiftMirror.NoGlue<crate.closure_taking_values.Doubled>.self))
                         let value_27: Swift.UInt32 = args_20._0
                         let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -492,7 +492,7 @@ extension crate {
                         let value_31 = { (argument_17: crate.closure_taking_values.Doubled, argument_18: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                             return try crate.closure_taking_values.impl3.summed(argument_17, argument_18)
                         }
-                        let temporary_1: crate.closure_taking_values.Doubled = crate.closure_taking_values.Doubled(RydshiftMirror.Vec<Swift.UInt32>(elements: [(4 as Swift.UInt32), (5 as Swift.UInt32)]))
+                        let temporary_1: crate.closure_taking_values.Doubled = crate.closure_taking_values.Doubled(RydshiftMirror.Vec<Swift.UInt32>(elements: [(4 as Swift.UInt32), (5 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
                         let args_24: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.closure_taking_values.handed_value(RydshiftMirror.Owning(value_31, drop: nil), temporary_1, RydshiftMirror.NoGlue<crate.closure_taking_values.Doubled>.self))
                         let value_32: Swift.UInt32 = args_24._0
                         let args_25: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -545,7 +545,7 @@ extension crate.closure_taking_values.Summing {
     public static func summed(_ this: Value, _ function: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
         var live_function: Swift.Bool = true
         do throws(RydshiftMirror.Panic) {
-            let value = RydshiftMirror.Elements((try Self.values(this)).elements, .positional)
+            let value = (try Self.values(this)).intoIter(.positional)
             live_function = false
             let value_1 = function
             let value_2 = value.map({ (argument: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in

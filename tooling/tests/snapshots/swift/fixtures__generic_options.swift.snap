@@ -763,7 +763,7 @@ extension crate {
                 var value_23: RydshiftMirror.Arguments
                 let value_24 = try crate.generic_options.or_default(Swift.Optional<RydshiftMirror.Str>.none, RydshiftMirror.Str.Default.self, RydshiftMirror.NoGlue<RydshiftMirror.Str>.self)
                 let value_25 = try crate.generic_options.or_default(Swift.Optional<Swift.ArraySlice<Swift.Int32>>.none, RydshiftMirror.Slices<Swift.Int32>.Default.self, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.Int32>>.self)
-                let temporary_4: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.generic_options.or_default(Swift.Optional<RydshiftMirror.Vec<RydshiftMirror.RustString>>.none, RydshiftMirror.Vec<RydshiftMirror.RustString>.Default.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<RydshiftMirror.RustString>>.self)
+                let temporary_4: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.generic_options.or_default(Swift.Optional<RydshiftMirror.Vec<RydshiftMirror.RustString>>.none, RydshiftMirror.Vec<RydshiftMirror.RustString>.Default<RydshiftMirror.TableItems.Of<crate.generic_options._Layout0>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<RydshiftMirror.RustString>>.self)
                 let args_10: (RydshiftMirror.Str, Swift.ArraySlice<Swift.Int32>, RydshiftMirror.Vec<RydshiftMirror.RustString>) = (value_24, value_25, temporary_4)
                 let value_26: RydshiftMirror.Str = args_10.0
                 let value_28 = RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -953,7 +953,7 @@ extension crate {
             }
             do {
                 var value_82: RydshiftMirror.Arguments
-                let args_34: (Swift.UInt, Swift.UInt) = (try crate.generic_options.length_or(Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>.`some`(RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)])), (9 as Swift.UInt), RydshiftMirror.NoGlue<Swift.Int32>.self), try crate.generic_options.length_or(Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>.none, (9 as Swift.UInt), RydshiftMirror.NoGlue<Swift.Int32>.self))
+                let args_34: (Swift.UInt, Swift.UInt) = (try crate.generic_options.length_or(Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>.`some`(RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))), (9 as Swift.UInt), RydshiftMirror.NoGlue<Swift.Int32>.self), try crate.generic_options.length_or(Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>.none, (9 as Swift.UInt), RydshiftMirror.NoGlue<Swift.Int32>.self))
                 let value_83: Swift.UInt = args_34.0
                 let value_85 = RydshiftMirror.Argument({ (formatter_38: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_83, formatter_38)
@@ -967,7 +967,7 @@ extension crate {
             }
             do {
                 var value_86: RydshiftMirror.Arguments
-                let temporary_9: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32)])
+                let temporary_9: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 let temporary_10: Swift.Optional<RydshiftMirror.Vec<Swift.Int32>> = try crate.generic_options.cloned_out(Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>.`some`(temporary_9), RydshiftMirror.Vec<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.Int32>>.self)
                 let args_36: (Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>, Swift.Optional<Swift.Optional<Swift.Int32>>) = (temporary_10, try crate.generic_options.cloned_out(Swift.Optional<Swift.Optional<Swift.Int32>>.`some`(Swift.Optional<Swift.Int32>.none), RydshiftMirror.Option<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>.self, RydshiftMirror.NoGlue<Swift.Optional<Swift.Int32>>.self))
                 let value_87: Swift.Optional<RydshiftMirror.Vec<Swift.Int32>> = args_36.0
@@ -1025,6 +1025,20 @@ extension crate {
                 try RydshiftMirror.Io.print(value)
             }
             return
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (24 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (0 as Swift.UInt128), end: (9223372036854775807 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("alloc::string::String")
+            }
         }
     }
 }

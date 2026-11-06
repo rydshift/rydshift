@@ -748,8 +748,8 @@ extension crate {
         }
 
         public static func lex(_ source: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<RydshiftMirror.Vec<crate.program_tokenizer.Token>, crate.program_tokenizer.ParseError> {
-            let characters: RydshiftMirror.Vec<Swift.Unicode.Scalar> = try RydshiftMirror.Chars(source).collectVec()
-            let tokens: RydshiftMirror.Vec<crate.program_tokenizer.Token> = RydshiftMirror.Vec<crate.program_tokenizer.Token>()
+            let characters: RydshiftMirror.Vec<Swift.Unicode.Scalar> = try RydshiftMirror.Chars(source).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            let tokens: RydshiftMirror.Vec<crate.program_tokenizer.Token> = RydshiftMirror.Vec<crate.program_tokenizer.Token>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             var position: Swift.UInt = (0 as Swift.UInt)
             block: while true {
                 if position < characters.len {
@@ -782,7 +782,7 @@ extension crate {
                                 return .err(value_4.errValue)
                             }
                             let value_5: Swift.Int64 = value_4.okValue
-                            tokens.push(crate.program_tokenizer.Token.Number(value_5))
+                            try tokens.push(crate.program_tokenizer.Token.Number(value_5))
                         } else {
                             if RydshiftMirror.Char.isAlphabetic(ch) || (ch == ("_" as Swift.Unicode.Scalar)) {
                                 let start_1: Swift.UInt = position
@@ -805,7 +805,7 @@ extension crate {
                                         break block_2
                                     }
                                 }
-                                tokens.push(crate.program_tokenizer.Token.Name(try RydshiftMirror.Elements(try RydshiftMirror.Slices<Swift.Unicode.Scalar>.range(characters.elements[...], start_1, position, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (82 as Swift.UInt32), column: (47 as Swift.UInt32))), .coercible).collectString()))
+                                try tokens.push(crate.program_tokenizer.Token.Name(try RydshiftMirror.Elements(try RydshiftMirror.Slices<Swift.Unicode.Scalar>.range(characters.elements[...], start_1, position, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (82 as Swift.UInt32), column: (47 as Swift.UInt32))), .coercible).collectString()))
                             } else {
                                 var value_10: crate.program_tokenizer.Token
                                 let value_11: Swift.Unicode.Scalar = ch
@@ -857,7 +857,7 @@ extension crate {
                                     }
                                 }
                                 let token: crate.program_tokenizer.Token = value_10
-                                tokens.push(token)
+                                try tokens.push(token)
                                 position = try RydshiftMirror.Integer<Swift.UInt>.add(position, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (96 as Swift.UInt32), column: (13 as Swift.UInt32)))
                             }
                         }

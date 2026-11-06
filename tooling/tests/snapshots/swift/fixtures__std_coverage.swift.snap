@@ -6,15 +6,15 @@ import RydshiftMirror
 extension crate {
     public enum std_coverage {
         public static func bytes(_ cow: RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> (Swift.UInt, RydshiftMirror.Vec<Swift.UInt8>) {
-            return (Swift.UInt(cow.deref(RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone>.self).count), try cow.intoOwned(RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone>.self))
+            return (Swift.UInt(cow.deref(RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.TableItems.Of<crate.std_coverage._Layout0>>.self).count), try cow.intoOwned(RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.TableItems.Of<crate.std_coverage._Layout0>>.self))
         }
 
         public static func total(_ durations: RydshiftMirror.Vec<Swift.Optional<RydshiftMirror.RustDuration>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.RustDuration> {
-            return try RydshiftMirror.Elements(durations.elements, .sequential).sumDurationsSome()
+            return try durations.intoIter(.sequential).sumDurationsSome()
         }
 
         public static func total_results(_ durations: RydshiftMirror.Vec<RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString> {
-            return try RydshiftMirror.Elements(durations.elements, .sequential).sumDurationsOk()
+            return try durations.intoIter(.sequential).sumDurationsOk()
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
@@ -105,20 +105,20 @@ extension crate {
                 try RydshiftMirror.Io.print(value_16)
             }
             var value_28: RydshiftMirror.Vec<RydshiftMirror.RustString>
-            value_28 = RydshiftMirror.Vec<RydshiftMirror.RustString>()
+            value_28 = RydshiftMirror.Vec<RydshiftMirror.RustString>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             let built: RydshiftMirror.Vec<RydshiftMirror.RustString> = value_28
             var value_29: RydshiftMirror.RustString
             value_29 = RydshiftMirror.RustString()
             let named: RydshiftMirror.RustString = value_29
             let cleared: Swift.Array<RydshiftMirror.Vec<Swift.UInt8>> = try ((0 as Swift.Int) ..< (3 as Swift.Int)).map({ (position: Swift.Int) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt8> in
                 var value_30: RydshiftMirror.Vec<Swift.UInt8>
-                value_30 = RydshiftMirror.Vec<Swift.UInt8>()
+                value_30 = RydshiftMirror.Vec<Swift.UInt8>(growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
                 return value_30
             })
             do {
                 let value_31 = cleared
                 let value_32 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_31.count, at: RydshiftMirror.Location(file: "fixtures/src/std_coverage.rs", line: (51 as Swift.UInt32), column: (5 as Swift.UInt32)))
-                value_31[value_32].push((7 as Swift.UInt8))
+                try value_31[value_32].push((7 as Swift.UInt8))
             }
             do {
                 var value_33: RydshiftMirror.Arguments
@@ -140,7 +140,7 @@ extension crate {
             }
             do {
                 var value_39: RydshiftMirror.Arguments
-                let args_10: (Swift.Optional<RydshiftMirror.RustDuration>, Swift.Optional<RydshiftMirror.RustDuration>) = (try crate.std_coverage.total(RydshiftMirror.Vec<Swift.Optional<RydshiftMirror.RustDuration>>(elements: [Swift.Optional<RydshiftMirror.RustDuration>.`some`(RydshiftMirror.RustDuration.fromMillis((1500 as Swift.UInt64))), Swift.Optional<RydshiftMirror.RustDuration>.`some`(RydshiftMirror.RustDuration.fromSecs((2 as Swift.UInt64)))])), try crate.std_coverage.total(RydshiftMirror.Vec<Swift.Optional<RydshiftMirror.RustDuration>>(elements: [Swift.Optional<RydshiftMirror.RustDuration>.`some`(RydshiftMirror.RustDuration.fromSecs((1 as Swift.UInt64))), Swift.Optional<RydshiftMirror.RustDuration>.none])))
+                let args_10: (Swift.Optional<RydshiftMirror.RustDuration>, Swift.Optional<RydshiftMirror.RustDuration>) = (try crate.std_coverage.total(RydshiftMirror.Vec<Swift.Optional<RydshiftMirror.RustDuration>>(elements: [Swift.Optional<RydshiftMirror.RustDuration>.`some`(RydshiftMirror.RustDuration.fromMillis((1500 as Swift.UInt64))), Swift.Optional<RydshiftMirror.RustDuration>.`some`(RydshiftMirror.RustDuration.fromSecs((2 as Swift.UInt64)))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))), try crate.std_coverage.total(RydshiftMirror.Vec<Swift.Optional<RydshiftMirror.RustDuration>>(elements: [Swift.Optional<RydshiftMirror.RustDuration>.`some`(RydshiftMirror.RustDuration.fromSecs((1 as Swift.UInt64))), Swift.Optional<RydshiftMirror.RustDuration>.none], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))))
                 let value_40: Swift.Optional<RydshiftMirror.RustDuration> = args_10.0
                 let value_42 = RydshiftMirror.Argument({ (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<RydshiftMirror.RustDuration>.Debug<RydshiftMirror.RustDuration.Debug>.fmt(value_40, formatter_17)
@@ -154,9 +154,9 @@ extension crate {
             }
             do {
                 var value_43: RydshiftMirror.Arguments
-                let temporary_1: RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString> = try crate.std_coverage.total_results(RydshiftMirror.Vec<RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString>>(elements: [RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString>.ok(RydshiftMirror.RustDuration.fromNanos((5 as Swift.UInt64))), RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString>.ok(RydshiftMirror.RustDuration.fromNanos((7 as Swift.UInt64)))]))
+                let temporary_1: RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString> = try crate.std_coverage.total_results(RydshiftMirror.Vec<RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString>>(elements: [RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString>.ok(RydshiftMirror.RustDuration.fromNanos((5 as Swift.UInt64))), RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString>.ok(RydshiftMirror.RustDuration.fromNanos((7 as Swift.UInt64)))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
                 let value_44 = temporary_1
-                let temporary_2: RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString> = try crate.std_coverage.total_results(RydshiftMirror.Vec<RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString>>(elements: [RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString>.ok(RydshiftMirror.RustDuration.ZERO), RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString>.err(RydshiftMirror.RustString(RydshiftMirror.Str("late")))]))
+                let temporary_2: RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString> = try crate.std_coverage.total_results(RydshiftMirror.Vec<RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString>>(elements: [RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString>.ok(RydshiftMirror.RustDuration.ZERO), RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString>.err(RydshiftMirror.RustString(RydshiftMirror.Str("late")))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
                 let args_12: (RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString>, RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString>) = (value_44, temporary_2)
                 let value_45: RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustString> = args_12.0
                 let value_47 = RydshiftMirror.Argument({ (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -173,7 +173,7 @@ extension crate {
                 var value_48: RydshiftMirror.Arguments
                 let temporary_3: (Swift.UInt, RydshiftMirror.Vec<Swift.UInt8>) = try crate.std_coverage.bytes(RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>>.Borrowed([(1 as Swift.UInt8), (2 as Swift.UInt8), (3 as Swift.UInt8)][...]))
                 let value_49 = temporary_3
-                let temporary_4: (Swift.UInt, RydshiftMirror.Vec<Swift.UInt8>) = try crate.std_coverage.bytes(RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>>.Owned(RydshiftMirror.Vec<Swift.UInt8>(elements: [(4 as Swift.UInt8), (5 as Swift.UInt8)])))
+                let temporary_4: (Swift.UInt, RydshiftMirror.Vec<Swift.UInt8>) = try crate.std_coverage.bytes(RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>>.Owned(RydshiftMirror.Vec<Swift.UInt8>(elements: [(4 as Swift.UInt8), (5 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))))
                 let args_14: ((Swift.UInt, RydshiftMirror.Vec<Swift.UInt8>), (Swift.UInt, RydshiftMirror.Vec<Swift.UInt8>)) = (value_49, temporary_4)
                 let value_50: (Swift.UInt, RydshiftMirror.Vec<Swift.UInt8>) = args_14.0
                 let value_52 = RydshiftMirror.Argument({ (formatter_21: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -197,8 +197,22 @@ extension crate {
         }
 
         public static func panic_case_duration_sum_overflow() throws(RydshiftMirror.Panic) -> () {
-            _ = try crate.std_coverage.total(RydshiftMirror.Vec<Swift.Optional<RydshiftMirror.RustDuration>>(elements: [Swift.Optional<RydshiftMirror.RustDuration>.`some`(RydshiftMirror.RustDuration.MAX), Swift.Optional<RydshiftMirror.RustDuration>.`some`(RydshiftMirror.RustDuration.fromSecs((1 as Swift.UInt64)))]))
+            _ = try crate.std_coverage.total(RydshiftMirror.Vec<Swift.Optional<RydshiftMirror.RustDuration>>(elements: [Swift.Optional<RydshiftMirror.RustDuration>.`some`(RydshiftMirror.RustDuration.MAX), Swift.Optional<RydshiftMirror.RustDuration>.`some`(RydshiftMirror.RustDuration.fromSecs((1 as Swift.UInt64)))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))))
             return
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (1 as Swift.Int), align: (1 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u8")
+            }
         }
     }
 }

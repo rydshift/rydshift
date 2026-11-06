@@ -351,7 +351,7 @@ extension crate {
                 value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value_2)
             }
-            let value_6: RydshiftMirror.Box<crate.object_traits.Words> = RydshiftMirror.Box<crate.object_traits.Words>(crate.object_traits.Words(RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("a")), RydshiftMirror.RustString(RydshiftMirror.Str("b"))])))
+            let value_6: RydshiftMirror.Box<crate.object_traits.Words> = RydshiftMirror.Box<crate.object_traits.Words>(crate.object_traits.Words(RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("a")), RydshiftMirror.RustString(RydshiftMirror.Str("b"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))))
             let value_7 = { () throws(RydshiftMirror.Panic) -> () in
             }
             let words: RydshiftMirror.Box<any crate.object_traits.Object_Source<RydshiftMirror.RustString>> = RydshiftMirror.Box<any crate.object_traits.Object_Source<RydshiftMirror.RustString>>((crate.object_traits.Dyn_Source.Boxed<crate.object_traits.impl1>(value_6, value_7) as any crate.object_traits.Object_Source<RydshiftMirror.RustString>))
@@ -416,7 +416,7 @@ extension crate {
                 let value_21: RydshiftMirror.Box<crate.object_traits.Circle> = RydshiftMirror.Box<crate.object_traits.Circle>(crate.object_traits.Circle((1 as Swift.UInt32)))
                 let value_22 = { () throws(RydshiftMirror.Panic) -> () in
                 }
-                let shapes: RydshiftMirror.Vec<RydshiftMirror.Box<any crate.object_traits.Object_Shape>> = RydshiftMirror.Vec<RydshiftMirror.Box<any crate.object_traits.Object_Shape>>(elements: [value_23, RydshiftMirror.Box<any crate.object_traits.Object_Shape>((crate.object_traits.Dyn_Shape.Boxed<crate.object_traits.impl3>(value_21, value_22) as any crate.object_traits.Object_Shape))])
+                let shapes: RydshiftMirror.Vec<RydshiftMirror.Box<any crate.object_traits.Object_Shape>> = RydshiftMirror.Vec<RydshiftMirror.Box<any crate.object_traits.Object_Shape>>(elements: [value_23, RydshiftMirror.Box<any crate.object_traits.Object_Shape>((crate.object_traits.Dyn_Shape.Boxed<crate.object_traits.impl3>(value_21, value_22) as any crate.object_traits.Object_Shape))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 var live_shapes: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     block: for shape: RydshiftMirror.Box<any crate.object_traits.Object_Shape> in shapes.elements {

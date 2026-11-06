@@ -52,7 +52,7 @@ extension crate {
                 value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_9)
             }
-            let nested: RydshiftMirror.Vec<Swift.Optional<Swift.Optional<Swift.UInt8>>> = RydshiftMirror.Vec<Swift.Optional<Swift.Optional<Swift.UInt8>>>(elements: [Swift.Optional<Swift.Optional<Swift.UInt8>>.none, Swift.Optional<Swift.Optional<Swift.UInt8>>.`some`(Swift.Optional<Swift.UInt8>.none), Swift.Optional<Swift.Optional<Swift.UInt8>>.`some`(Swift.Optional<Swift.UInt8>.`some`((4 as Swift.UInt8)))])
+            let nested: RydshiftMirror.Vec<Swift.Optional<Swift.Optional<Swift.UInt8>>> = RydshiftMirror.Vec<Swift.Optional<Swift.Optional<Swift.UInt8>>>(elements: [Swift.Optional<Swift.Optional<Swift.UInt8>>.none, Swift.Optional<Swift.Optional<Swift.UInt8>>.`some`(Swift.Optional<Swift.UInt8>.none), Swift.Optional<Swift.Optional<Swift.UInt8>>.`some`(Swift.Optional<Swift.UInt8>.`some`((4 as Swift.UInt8)))], growth: RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (1 as Swift.Int)))
             block_2: for value_11: Swift.Optional<Swift.Optional<Swift.UInt8>> in nested.elements {
                 let value_12: Swift.Optional<Swift.Optional<Swift.UInt8>> = value_11
                 block_3: do {
@@ -108,7 +108,7 @@ extension crate {
                 value_15 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                 try RydshiftMirror.Io.print(value_15)
             }
-            let units: RydshiftMirror.Vec<Swift.Optional<()>> = RydshiftMirror.Vec<Swift.Optional<()>>(elements: [Swift.Optional<()>.`some`(()), Swift.Optional<()>.none, Swift.Optional<()>.`some`(())])
+            let units: RydshiftMirror.Vec<Swift.Optional<()>> = RydshiftMirror.Vec<Swift.Optional<()>>(elements: [Swift.Optional<()>.`some`(()), Swift.Optional<()>.none, Swift.Optional<()>.`some`(())], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             do {
                 var value_19: RydshiftMirror.Arguments
                 let args_8: (Swift.UInt, RydshiftMirror.Vec<Swift.Optional<()>>) = (try RydshiftMirror.Elements(units.elements[...], .coercible).filter({ (unit: Swift.Optional<()>) throws(RydshiftMirror.Panic) -> Swift.Bool in

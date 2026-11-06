@@ -235,14 +235,14 @@ extension crate {
                 return crate.sum_drops.Noisy(name)
             }).dropping({ (dropped: crate.sum_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.sum_drops.Noisy._drop(dropped)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
         }
 
         public static func lengths(_ names: RydshiftMirror.Vec<crate.sum_drops.Noisy>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.UInt> {
             var live_names: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_names = false
-                let result_1: RydshiftMirror.Iter<Swift.UInt> = RydshiftMirror.Elements(names.elements, .sequential).dropping({ (dropped: crate.sum_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                let result_1: RydshiftMirror.Iter<Swift.UInt> = names.intoIter(.sequential).dropping({ (dropped: crate.sum_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.sum_drops.Noisy._drop(dropped)
                 }).map({ (noisy: crate.sum_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt in
                     var live_noisy: Swift.Bool = true
@@ -401,7 +401,7 @@ extension crate {
                 value_11 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("std product "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
                 try RydshiftMirror.Io.print(value_11)
             }
-            let first_2: crate.sum_drops.First = try crate.sum_drops.impl3.sum(RydshiftMirror.SteppedOwning<crate.sum_drops.impl1>(crate.sum_drops.Names(RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("m"), RydshiftMirror.Str("no"), RydshiftMirror.Str("pqr")])), { (dropped: crate.sum_drops.Names) throws(RydshiftMirror.Panic) -> () in
+            let first_2: crate.sum_drops.First = try crate.sum_drops.impl3.sum(RydshiftMirror.SteppedOwning<crate.sum_drops.impl1>(crate.sum_drops.Names(RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("m"), RydshiftMirror.Str("no"), RydshiftMirror.Str("pqr")], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))), { (dropped: crate.sum_drops.Names) throws(RydshiftMirror.Panic) -> () in
                 try crate.sum_drops.Names._drop(dropped)
             }).dropping({ (dropped: crate.sum_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.sum_drops.Noisy._drop(dropped)
@@ -467,7 +467,7 @@ extension crate {
         }
 
         public static func panic_case_product_panics_holding_the_iterator() throws(RydshiftMirror.Panic) -> () {
-            let product: crate.sum_drops.Checked = try crate.sum_drops.impl5.product(RydshiftMirror.SteppedOwning<crate.sum_drops.impl1>(crate.sum_drops.Names(RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("ab"), RydshiftMirror.Str(""), RydshiftMirror.Str("cd")])), { (dropped: crate.sum_drops.Names) throws(RydshiftMirror.Panic) -> () in
+            let product: crate.sum_drops.Checked = try crate.sum_drops.impl5.product(RydshiftMirror.SteppedOwning<crate.sum_drops.impl1>(crate.sum_drops.Names(RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("ab"), RydshiftMirror.Str(""), RydshiftMirror.Str("cd")], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))), { (dropped: crate.sum_drops.Names) throws(RydshiftMirror.Panic) -> () in
                 try crate.sum_drops.Names._drop(dropped)
             }).dropping({ (dropped: crate.sum_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.sum_drops.Noisy._drop(dropped)

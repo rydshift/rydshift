@@ -192,26 +192,32 @@ extension Iter {
     /// `partition` into two vectors: those `predicate` holds of, then the rest.
     /// A panic of `predicate` drops the item it judges, then what the iterator still holds, then
     /// what each vector holds, the second first, as Rust's `fold` and locals unwind.
-    public func partition(_ predicate: (Item) -> Swift.Bool) -> (Vec<Item>, Vec<Item>) {
-        let accepted = Vec<Item>()
-        let rejected = Vec<Item>()
+    public func partition(_ predicate: (Item) -> Swift.Bool, _ growth: VecGrowth)-> (Vec<Item>, Vec<Item>)
+    {
+        let accepted = Vec<Item>(growth: growth)
+        let rejected = Vec<Item>(growth: growth)
         do {
             forEach { (item: Item) in
-                if guarding(item, { () in predicate(item) }) {
-                    accepted.push(item)
-                } else {
-                    rejected.push(item)
-                }
+                let side = guarding(item, { () in predicate(item) }) ? accepted : rejected
+                guarding(item) { () in side.growOne() }
+                side.elements.append(item)
             }
         }
         return (accepted, rejected)
     }
 
-    /// `unzip` into two vectors, which reserve for the hint first.
-    public func unzip<Left, Right>() -> (Vec<Left>, Vec<Right>) where Item == (Left, Right) {
-        let left = Vec<Left>()
-        let right = Vec<Right>()
-        _ = sizeHint()
+    /// `unzip` into two vectors, which reserve for the hint's lower bound first, and each push
+    /// what it is given.
+    public func unzip<Left, Right>(_ leftGrowth: VecGrowth, _ rightGrowth: VecGrowth)
+        -> (Vec<Left>, Vec<Right>) where Item == (Left, Right)
+    {
+        let left = Vec<Left>(growth: leftGrowth)
+        let right = Vec<Right>(growth: rightGrowth)
+        let (lower, _) = sizeHint()
+        if lower > 0 {
+            left.reserve(lower)
+            right.reserve(lower)
+        }
         forEach { (pair: (Left, Right)) in
             left.push(pair.0)
             right.push(pair.1)

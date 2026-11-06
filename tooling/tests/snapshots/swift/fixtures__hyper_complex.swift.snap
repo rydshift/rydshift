@@ -645,7 +645,7 @@ extension crate {
             public typealias Value = crate.hyper_complex.User
 
             public static func `default`() throws(RydshiftMirror.Panic) -> crate.hyper_complex.User {
-                return crate.hyper_complex.User(id: try RydshiftMirror.Integer<Swift.UInt128>.Default.`default`(), name: try RydshiftMirror.RustString.Default.`default`(), age: try RydshiftMirror.Integer<Swift.UInt32>.Default.`default`(), balance: try crate.hyper_complex.impl10.`default`(), tags: try RydshiftMirror.Vec<RydshiftMirror.RustString>.Default.`default`(), prefs: try RydshiftMirror.BTreeMap<RydshiftMirror.RustString, RydshiftMirror.RustString>.Default<RydshiftMirror.RustString.Ord>.`default`())
+                return crate.hyper_complex.User(id: try RydshiftMirror.Integer<Swift.UInt128>.Default.`default`(), name: try RydshiftMirror.RustString.Default.`default`(), age: try RydshiftMirror.Integer<Swift.UInt32>.Default.`default`(), balance: try crate.hyper_complex.impl10.`default`(), tags: try RydshiftMirror.Vec<RydshiftMirror.RustString>.Default<RydshiftMirror.TableItems.Of<crate.hyper_complex._Layout0>>.`default`(), prefs: try RydshiftMirror.BTreeMap<RydshiftMirror.RustString, RydshiftMirror.RustString>.Default<RydshiftMirror.RustString.Ord>.`default`())
             }
         }
 
@@ -1540,7 +1540,7 @@ extension crate {
             }).map({ (parameter_1: (Swift.UInt, Swift.Int64)) throws(RydshiftMirror.Panic) -> Swift.Int128 in
                 let n: Swift.Int64 = parameter_1.1
                 return try RydshiftMirror.Integer<Swift.Int128>.mul(Swift.Int128(n), (2 as Swift.Int128), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (205 as Swift.UInt32), column: (23 as Swift.UInt32)))
-            }).take((10 as Swift.UInt)).collectVec()
+            }).take((10 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (16 as Swift.Int)))
         }
 
         public struct Boxed<T> {
@@ -1832,7 +1832,7 @@ extension crate {
                 value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("stderr: Cents: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.eprint(value_14)
             }
-            let u: crate.hyper_complex.User = crate.hyper_complex.User(id: (7 as Swift.UInt128), name: RydshiftMirror.RustString(RydshiftMirror.Str("Jakob")), age: (25 as Swift.UInt32), balance: crate.hyper_complex.Cents((2500 as Swift.UInt64)), tags: RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("dev")), RydshiftMirror.RustString(RydshiftMirror.Str("rust"))]), prefs: try RydshiftMirror.BTreeMap<RydshiftMirror.RustString, RydshiftMirror.RustString>.gathered(RydshiftMirror.Elements([(RydshiftMirror.RustString(RydshiftMirror.Str("theme")), RydshiftMirror.RustString(RydshiftMirror.Str("dark")))], .sequential), RydshiftMirror.RustString.Ord.self, RydshiftMirror.RustString.PartialEq.self, RydshiftMirror.SortLayout(size: (48 as Swift.Int), copy: false, freeze: true)))
+            let u: crate.hyper_complex.User = crate.hyper_complex.User(id: (7 as Swift.UInt128), name: RydshiftMirror.RustString(RydshiftMirror.Str("Jakob")), age: (25 as Swift.UInt32), balance: crate.hyper_complex.Cents((2500 as Swift.UInt64)), tags: RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("dev")), RydshiftMirror.RustString(RydshiftMirror.Str("rust"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))), prefs: try RydshiftMirror.BTreeMap<RydshiftMirror.RustString, RydshiftMirror.RustString>.gathered(RydshiftMirror.Elements([(RydshiftMirror.RustString(RydshiftMirror.Str("theme")), RydshiftMirror.RustString(RydshiftMirror.Str("dark")))], .sequential), RydshiftMirror.RustString.Ord.self, RydshiftMirror.RustString.PartialEq.self, RydshiftMirror.SortLayout(size: (48 as Swift.Int), copy: false, freeze: true)))
             if !(u.age > (18 as Swift.UInt32)) {
                 try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("must be adult")), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (336 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
@@ -1971,7 +1971,7 @@ extension crate {
                     RydshiftMirror.Panics.unmatched()
                 }
             }
-            let nums: RydshiftMirror.Vec<Swift.Int64> = try RydshiftMirror.RustRangeInclusive<Swift.Int64>((0 as Swift.Int64), (20 as Swift.Int64)).collectVec()
+            let nums: RydshiftMirror.Vec<Swift.Int64> = try RydshiftMirror.RustRangeInclusive<Swift.Int64>((0 as Swift.Int64), (20 as Swift.Int64)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
             let tx: RydshiftMirror.Vec<Swift.Int128> = try crate.hyper_complex.transform_numbers(nums.elements[...])
             do {
                 var value_39: RydshiftMirror.Arguments
@@ -1983,7 +1983,7 @@ extension crate {
                 value_39 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("transform: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_23)
                 try RydshiftMirror.Io.print(value_39)
             }
-            let words: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("ab")), RydshiftMirror.RustString(RydshiftMirror.Str("cd")), RydshiftMirror.RustString(RydshiftMirror.Str("ab"))])
+            let words: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("ab")), RydshiftMirror.RustString(RydshiftMirror.Str("cd")), RydshiftMirror.RustString(RydshiftMirror.Str("ab"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             let hist: RydshiftMirror.BTreeMap<RydshiftMirror.RustString, Swift.UInt> = try crate.hyper_complex.histogram(words.elements[...])
             do {
                 let value_41 = hist.iter().enumerate()
@@ -2126,7 +2126,7 @@ extension crate {
                         try RydshiftMirror.Io.print(value_70)
                     }
                 }
-                let users: RydshiftMirror.Vec<crate.hyper_complex.User> = RydshiftMirror.Vec<crate.hyper_complex.User>(elements: [u])
+                let users: RydshiftMirror.Vec<crate.hyper_complex.User> = RydshiftMirror.Vec<crate.hyper_complex.User>(elements: [u], growth: RydshiftMirror.VecGrowth(size: (112 as Swift.Int), align: (16 as Swift.Int)))
                 do {
                     var value_72: RydshiftMirror.Arguments
                     let temporary_2: RydshiftMirror.RustString = try (try (try crate.hyper_complex.first(users, crate.hyper_complex.impl41.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<crate.hyper_complex.User>>.self)).map({ (u_1: crate.hyper_complex.User) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
@@ -2277,6 +2277,20 @@ extension crate {
 
             public static func value() -> Swift.UInt {
                 return (3 as Swift.UInt)
+            }
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (24 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (0 as Swift.UInt128), end: (9223372036854775807 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("alloc::string::String")
             }
         }
     }

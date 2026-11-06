@@ -104,7 +104,7 @@ extension crate {
                 value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
                 try RydshiftMirror.Io.print(value_20)
             }
-            let temporary: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.Vec<Swift.UInt8>.fromElem((0 as Swift.UInt8), (3 as Swift.UInt), RydshiftMirror.Integer<Swift.UInt8>.Clone.self)
+            let temporary: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.Vec<Swift.UInt8>.fromElem((0 as Swift.UInt8), (3 as Swift.UInt), RydshiftMirror.Integer<Swift.UInt8>.Clone.self, RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             let length: Swift.UInt = temporary.len
             do {
                 var value_24: RydshiftMirror.Arguments

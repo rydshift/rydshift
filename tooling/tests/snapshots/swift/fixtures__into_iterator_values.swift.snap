@@ -196,7 +196,7 @@ extension crate {
                     try DropIntoIter1.drop(dropped)
                 }).map({ (value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                     return try RydshiftMirror.Integer<Swift.UInt32>.add(value, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/into_iterator_values.rs", line: (69 as Swift.UInt32), column: (36 as Swift.UInt32)))
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 if RydshiftMirror.Live.holds(live_values) {
                     live_values = false
                     try DropJ.drop(values)
@@ -219,7 +219,7 @@ extension crate {
                 live_values = false
                 let result: RydshiftMirror.Vec<Swift.UInt32> = try value.chain(RydshiftMirror.SteppedOwning<Witness1.IntoIterBound0>(try Witness1.intoIter(values), { (dropped: Witness1.IntoIter) throws(RydshiftMirror.Panic) -> () in
                     try DropIntoIter1.drop(dropped)
-                })).collectVec()
+                })).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 if RydshiftMirror.Live.holds(live_values) {
                     live_values = false
                     try DropJ.drop(values)
@@ -343,8 +343,8 @@ extension crate {
         }
 
         public static func extended() throws(RydshiftMirror.Panic) -> () {
-            let values: RydshiftMirror.Vec<Swift.UInt32> = RydshiftMirror.Vec<Swift.UInt32>(elements: [(0 as Swift.UInt32)])
-            try values.extend(RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl3.IntoIterBound0>(try crate.into_iterator_values.impl3.intoIter(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32)]))), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
+            let values: RydshiftMirror.Vec<Swift.UInt32> = RydshiftMirror.Vec<Swift.UInt32>(elements: [(0 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            try values.extend(RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl3.IntoIterBound0>(try crate.into_iterator_values.impl3.intoIter(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
                 try crate.into_iterator_values.Books._drop(dropped)
             }))
             try values.extend(RydshiftMirror.Stepped<crate.into_iterator_values.impl4>(crate.into_iterator_values.Countdown(left: (2 as Swift.UInt32))))
@@ -359,7 +359,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value)
             }
             let set: RydshiftMirror.BTreeSet<Swift.UInt32> = RydshiftMirror.BTreeSet<Swift.UInt32>.new(RydshiftMirror.Integer<Swift.UInt32>.Ord.self)
-            try set.extend(RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl3.IntoIterBound0>(try crate.into_iterator_values.impl3.intoIter(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(5 as Swift.UInt32), (3 as Swift.UInt32)]))), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
+            try set.extend(RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl3.IntoIterBound0>(try crate.into_iterator_values.impl3.intoIter(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(5 as Swift.UInt32), (3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
                 try crate.into_iterator_values.Books._drop(dropped)
             }))
             do {
@@ -384,9 +384,9 @@ extension crate {
                 value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_4)
             }
-            let collected: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl3.IntoIterBound0>(try crate.into_iterator_values.impl3.intoIter(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(7 as Swift.UInt32), (8 as Swift.UInt32)]))), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
+            let collected: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl3.IntoIterBound0>(try crate.into_iterator_values.impl3.intoIter(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(7 as Swift.UInt32), (8 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
                 try crate.into_iterator_values.Books._drop(dropped)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_6: RydshiftMirror.Arguments
                 let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(collected)
@@ -419,7 +419,7 @@ extension crate {
             try crate.into_iterator_values.extended()
             do {
                 var value: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.into_iterator_values.looped(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32)])), crate.into_iterator_values.impl3.self, RydshiftMirror.NoGlue<crate.into_iterator_values.Shelf>.self, crate.into_iterator_values.drop_glue_0.self))
+                let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.into_iterator_values.looped(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))), crate.into_iterator_values.impl3.self, RydshiftMirror.NoGlue<crate.into_iterator_values.Shelf>.self, crate.into_iterator_values.drop_glue_0.self))
                 let value_1: Swift.UInt32 = args._0
                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
@@ -429,7 +429,7 @@ extension crate {
             }
             do {
                 var value_2: RydshiftMirror.Arguments
-                let args_2: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.into_iterator_values.looped(RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32), (4 as Swift.UInt32)]), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.UInt32>>.self))
+                let args_2: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.into_iterator_values.looped(RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32), (4 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.UInt32>>.self))
                 let value_3: Swift.UInt32 = args_2._0
                 let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_3, formatter_1)
@@ -479,7 +479,7 @@ extension crate {
             }
             do {
                 var value_12: RydshiftMirror.Arguments
-                let temporary: RydshiftMirror.Vec<Swift.UInt32> = try crate.into_iterator_values.gathered(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32), (3 as Swift.UInt32)])), crate.into_iterator_values.impl3.self, RydshiftMirror.NoGlue<crate.into_iterator_values.Shelf>.self, crate.into_iterator_values.drop_glue_0.self)
+                let temporary: RydshiftMirror.Vec<Swift.UInt32> = try crate.into_iterator_values.gathered(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32), (3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))), crate.into_iterator_values.impl3.self, RydshiftMirror.NoGlue<crate.into_iterator_values.Shelf>.self, crate.into_iterator_values.drop_glue_0.self)
                 let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary)
                 let value_13: RydshiftMirror.Vec<Swift.UInt32> = args_12._0
                 let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -490,7 +490,7 @@ extension crate {
             }
             do {
                 var value_14: RydshiftMirror.Arguments
-                let temporary_1: RydshiftMirror.Vec<Swift.UInt32> = try crate.into_iterator_values.gathered(RydshiftMirror.Vec<Swift.UInt32>(elements: [(4 as Swift.UInt32), (5 as Swift.UInt32)]), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.UInt32>>.self)
+                let temporary_1: RydshiftMirror.Vec<Swift.UInt32> = try crate.into_iterator_values.gathered(RydshiftMirror.Vec<Swift.UInt32>(elements: [(4 as Swift.UInt32), (5 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.UInt32>>.self)
                 let args_14: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary_1)
                 let value_15: RydshiftMirror.Vec<Swift.UInt32> = args_14._0
                 let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -524,7 +524,7 @@ extension crate {
             }
             do {
                 var value_20: RydshiftMirror.Arguments
-                let temporary_4: RydshiftMirror.Vec<Swift.UInt32> = try crate.into_iterator_values.appended(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(7 as Swift.UInt32), (8 as Swift.UInt32)])), crate.into_iterator_values.impl3.self, RydshiftMirror.NoGlue<crate.into_iterator_values.Shelf>.self, crate.into_iterator_values.drop_glue_0.self)
+                let temporary_4: RydshiftMirror.Vec<Swift.UInt32> = try crate.into_iterator_values.appended(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(7 as Swift.UInt32), (8 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))), crate.into_iterator_values.impl3.self, RydshiftMirror.NoGlue<crate.into_iterator_values.Shelf>.self, crate.into_iterator_values.drop_glue_0.self)
                 let args_20: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary_4)
                 let value_21: RydshiftMirror.Vec<Swift.UInt32> = args_20._0
                 let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -546,7 +546,7 @@ extension crate {
             }
             do {
                 var value_24: RydshiftMirror.Arguments
-                let args_24: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try crate.into_iterator_values.first_of(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(9 as Swift.UInt32)])), crate.into_iterator_values.impl3.self, RydshiftMirror.NoGlue<crate.into_iterator_values.Shelf>.self, crate.into_iterator_values.drop_glue_0.self, RydshiftMirror.NoGlue<Swift.UInt32>.self))
+                let args_24: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try crate.into_iterator_values.first_of(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(9 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))), crate.into_iterator_values.impl3.self, RydshiftMirror.NoGlue<crate.into_iterator_values.Shelf>.self, crate.into_iterator_values.drop_glue_0.self, RydshiftMirror.NoGlue<Swift.UInt32>.self))
                 let value_25: Swift.Optional<Swift.UInt32> = args_24._0
                 let args_25: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_25, formatter_12)
@@ -556,7 +556,7 @@ extension crate {
             }
             do {
                 var value_26: RydshiftMirror.Arguments
-                let args_26: RydshiftMirror.Tuple1<Swift.Optional<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(try crate.into_iterator_values.first_of(RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("a"), RydshiftMirror.Str("b")]), RydshiftMirror.Vec<RydshiftMirror.Str>.IntoIteratorCopy.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<RydshiftMirror.Str>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<RydshiftMirror.Str>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Str>.self))
+                let args_26: RydshiftMirror.Tuple1<Swift.Optional<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(try crate.into_iterator_values.first_of(RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("a"), RydshiftMirror.Str("b")], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))), RydshiftMirror.Vec<RydshiftMirror.Str>.IntoIteratorCopy.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<RydshiftMirror.Str>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<RydshiftMirror.Str>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Str>.self))
                 let value_27: Swift.Optional<RydshiftMirror.Str> = args_26._0
                 let args_27: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_27, formatter_13)
@@ -566,9 +566,9 @@ extension crate {
             }
             do {
                 var value_28: RydshiftMirror.Arguments
-                let temporary_6: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), (2 as Swift.UInt32)).chain(RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl3.IntoIterBound0>(try crate.into_iterator_values.impl3.intoIter(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(5 as Swift.UInt32)]))), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
+                let temporary_6: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), (2 as Swift.UInt32)).chain(RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl3.IntoIterBound0>(try crate.into_iterator_values.impl3.intoIter(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(5 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
                     try crate.into_iterator_values.Books._drop(dropped)
-                })).collectVec()
+                })).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 let args_28: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary_6)
                 let value_29: RydshiftMirror.Vec<Swift.UInt32> = args_28._0
                 let args_29: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -579,9 +579,9 @@ extension crate {
             }
             do {
                 var value_30: RydshiftMirror.Arguments
-                let temporary_7: RydshiftMirror.Vec<(Swift.Int32, Swift.UInt32)> = try (try RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (9 as Swift.Int32)).zip(RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl3.IntoIterBound0>(try crate.into_iterator_values.impl3.intoIter(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(5 as Swift.UInt32), (6 as Swift.UInt32)]))), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
+                let temporary_7: RydshiftMirror.Vec<(Swift.Int32, Swift.UInt32)> = try (try RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (9 as Swift.Int32)).zip(RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl3.IntoIterBound0>(try crate.into_iterator_values.impl3.intoIter(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(5 as Swift.UInt32), (6 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
                     try crate.into_iterator_values.Books._drop(dropped)
-                }))).collectVec()
+                }))).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
                 let args_30: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(Swift.Int32, Swift.UInt32)>> = RydshiftMirror.Tuple1(temporary_7)
                 let value_31: RydshiftMirror.Vec<(Swift.Int32, Swift.UInt32)> = args_30._0
                 let args_31: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -591,12 +591,12 @@ extension crate {
                 try RydshiftMirror.Io.print(value_30)
             }
             let shelves: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.RustRange<Swift.UInt32>((1 as Swift.UInt32), (3 as Swift.UInt32)).flatMap({ (count: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.into_iterator_values.Shelf in
-                return crate.into_iterator_values.Shelf(books: try RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), count).collectVec())
+                return crate.into_iterator_values.Shelf(books: try RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), count).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
             }, { (inner: crate.into_iterator_values.Shelf) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.UInt32> in
                 return RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl3.IntoIterBound0>(try crate.into_iterator_values.impl3.intoIter(inner), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
                     try crate.into_iterator_values.Books._drop(dropped)
                 })
-            }, RydshiftMirror.Holds.many).collectVec()
+            }, RydshiftMirror.Holds.many).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_32: RydshiftMirror.Arguments
                 let args_32: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(shelves)
@@ -607,11 +607,11 @@ extension crate {
                 value_32 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_33)
                 try RydshiftMirror.Io.print(value_32)
             }
-            let nested: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.Elements(RydshiftMirror.Vec<crate.into_iterator_values.Shelf>(elements: [crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32)])), crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(2 as Swift.UInt32), (3 as Swift.UInt32)]))]).elements, .sequential).flatten({ (inner_1: crate.into_iterator_values.Shelf) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.UInt32> in
+            let nested: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.Vec<crate.into_iterator_values.Shelf>(elements: [crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))), crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(2 as Swift.UInt32), (3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).flatten({ (inner_1: crate.into_iterator_values.Shelf) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.UInt32> in
                 return RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl3.IntoIterBound0>(try crate.into_iterator_values.impl3.intoIter(inner_1), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
                     try crate.into_iterator_values.Books._drop(dropped)
                 })
-            }, RydshiftMirror.Holds.many).collectVec()
+            }, RydshiftMirror.Holds.many).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_34: RydshiftMirror.Arguments
                 let args_34: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(nested)
@@ -622,7 +622,7 @@ extension crate {
                 value_34 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_35)
                 try RydshiftMirror.Io.print(value_34)
             }
-            let partly: RydshiftMirror.Iter<Swift.UInt32> = RydshiftMirror.RustRange<Swift.UInt32>((1 as Swift.UInt32), (3 as Swift.UInt32)).chain(RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl3.IntoIterBound0>(try crate.into_iterator_values.impl3.intoIter(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(4 as Swift.UInt32), (5 as Swift.UInt32), (6 as Swift.UInt32)]))), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
+            let partly: RydshiftMirror.Iter<Swift.UInt32> = RydshiftMirror.RustRange<Swift.UInt32>((1 as Swift.UInt32), (3 as Swift.UInt32)).chain(RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl3.IntoIterBound0>(try crate.into_iterator_values.impl3.intoIter(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(4 as Swift.UInt32), (5 as Swift.UInt32), (6 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
                 try crate.into_iterator_values.Books._drop(dropped)
             }))
             var live_partly: Swift.Bool = true
@@ -644,7 +644,7 @@ extension crate {
                 }
                 do {
                     var value_39: RydshiftMirror.Arguments
-                    let args_38: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.into_iterator_values.louds(RydshiftMirror.Vec<crate.into_iterator_values.Loud>(elements: [crate.into_iterator_values.Loud((1 as Swift.UInt32)), crate.into_iterator_values.Loud((2 as Swift.UInt32)), crate.into_iterator_values.Loud((3 as Swift.UInt32))]), RydshiftMirror.Vec<crate.into_iterator_values.Loud>.IntoIteratorDropping<crate.into_iterator_values.drop_glue_3>.self, crate.into_iterator_values.drop_glue_1.self, crate.into_iterator_values.drop_glue_2.self))
+                    let args_38: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.into_iterator_values.louds(RydshiftMirror.Vec<crate.into_iterator_values.Loud>(elements: [crate.into_iterator_values.Loud((1 as Swift.UInt32)), crate.into_iterator_values.Loud((2 as Swift.UInt32)), crate.into_iterator_values.Loud((3 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<crate.into_iterator_values.Loud>.IntoIteratorDropping<crate.into_iterator_values.drop_glue_3>.self, crate.into_iterator_values.drop_glue_1.self, crate.into_iterator_values.drop_glue_2.self))
                     let value_40: Swift.UInt32 = args_38._0
                     let args_39: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_40, formatter_19)
@@ -664,7 +664,7 @@ extension crate {
                 }
                 do {
                     var value_43: RydshiftMirror.Arguments
-                    let value_44 = RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl1>(try crate.into_iterator_values.impl3.intoIter(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32)]))), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
+                    let value_44 = RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl1>(try crate.into_iterator_values.impl3.intoIter(crate.into_iterator_values.Shelf(books: RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))), { (dropped: crate.into_iterator_values.Books) throws(RydshiftMirror.Panic) -> () in
                         try crate.into_iterator_values.Books._drop(dropped)
                     })
                     let args_42: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.Bool in
@@ -741,7 +741,7 @@ extension crate {
         }
 
         public static func panic_case_extend_panics() throws(RydshiftMirror.Panic) -> () {
-            let values: RydshiftMirror.Vec<Swift.UInt32> = RydshiftMirror.Vec<Swift.UInt32>(elements: [(0 as Swift.UInt32)])
+            let values: RydshiftMirror.Vec<Swift.UInt32> = RydshiftMirror.Vec<Swift.UInt32>(elements: [(0 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             try values.extend(RydshiftMirror.SteppedOwning<crate.into_iterator_values.impl5>(crate.into_iterator_values.Failing(given: false), { (dropped: crate.into_iterator_values.Failing) throws(RydshiftMirror.Panic) -> () in
                 try crate.into_iterator_values.Failing._drop(dropped)
             }))

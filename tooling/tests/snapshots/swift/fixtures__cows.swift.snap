@@ -294,16 +294,16 @@ extension crate {
         }
 
         public static func names(_ names: RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>) throws(RydshiftMirror.Panic) -> Swift.UInt {
-            return Swift.UInt(names.deref(RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone>.self).count)
+            return Swift.UInt(names.deref(RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>.self).count)
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let listed: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("a")), RydshiftMirror.RustString(RydshiftMirror.Str("b"))])
+            let listed: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("a")), RydshiftMirror.RustString(RydshiftMirror.Str("b"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             let borrowed: RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Borrowed(listed.elements[...])
-            let owned: RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Owned(RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("c"))]))
+            let owned: RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Owned(RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("c"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
             do {
                 var value: RydshiftMirror.Arguments
-                let args: (Swift.UInt, Swift.UInt) = (try crate.cows.names(try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Clone<RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone>>.clone(borrowed, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (68 as Swift.UInt32), column: (38 as Swift.UInt32)))), try crate.cows.names(try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Clone<RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone>>.clone(owned, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (68 as Swift.UInt32), column: (60 as Swift.UInt32)))))
+                let args: (Swift.UInt, Swift.UInt) = (try crate.cows.names(try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Clone<RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>>.clone(borrowed, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (68 as Swift.UInt32), column: (38 as Swift.UInt32)))), try crate.cows.names(try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Clone<RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>>.clone(owned, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (68 as Swift.UInt32), column: (60 as Swift.UInt32)))))
                 let value_1: Swift.UInt = args.0
                 let value_3 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
@@ -317,9 +317,9 @@ extension crate {
             }
             do {
                 var value_4: RydshiftMirror.Arguments
-                let temporary: RydshiftMirror.RustString = try crate.cows.impl10<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone>, RydshiftMirror.Slices<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>, RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>, RydshiftMirror.NoGlue<Swift.ArraySlice<RydshiftMirror.RustString>>>.shown(borrowed)
+                let temporary: RydshiftMirror.RustString = try crate.cows.impl10<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>, RydshiftMirror.Slices<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>, RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>, RydshiftMirror.NoGlue<Swift.ArraySlice<RydshiftMirror.RustString>>>.shown(borrowed)
                 let value_5 = temporary
-                let temporary_1: RydshiftMirror.RustString = try crate.cows.impl10<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone>, RydshiftMirror.Slices<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>, RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>, RydshiftMirror.NoGlue<Swift.ArraySlice<RydshiftMirror.RustString>>>.shown(owned)
+                let temporary_1: RydshiftMirror.RustString = try crate.cows.impl10<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>, RydshiftMirror.Slices<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>, RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>, RydshiftMirror.NoGlue<Swift.ArraySlice<RydshiftMirror.RustString>>>.shown(owned)
                 let args_2: (RydshiftMirror.RustString, RydshiftMirror.RustString) = (value_5, temporary_1)
                 let value_6: RydshiftMirror.RustString = args_2.0
                 let value_8 = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -335,7 +335,7 @@ extension crate {
             let same: RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Owned(try RydshiftMirror.Vec<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(listed, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (70 as Swift.UInt32), column: (53 as Swift.UInt32))))
             do {
                 var value_9: RydshiftMirror.Arguments
-                let args_4: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.PartialEq<RydshiftMirror.Slices<RydshiftMirror.RustString>.PartialEq<RydshiftMirror.RustString.PartialEq>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone>>.eq(borrowed, same, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (71 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                let args_4: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.PartialEq<RydshiftMirror.Slices<RydshiftMirror.RustString>.PartialEq<RydshiftMirror.RustString.PartialEq>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>>.eq(borrowed, same, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (71 as Swift.UInt32), column: (20 as Swift.UInt32))))
                 let value_10: Swift.Bool = args_4._0
                 let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_10, formatter_4)
@@ -343,22 +343,22 @@ extension crate {
                 value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_9)
             }
-            var changed: RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> = try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Clone<RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone>>.clone(borrowed, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (72 as Swift.UInt32), column: (32 as Swift.UInt32)))
-            (try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.toMutObject(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> in
+            var changed: RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> = try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Clone<RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>>.clone(borrowed, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (72 as Swift.UInt32), column: (32 as Swift.UInt32)))
+            try (try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.toMutObject(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> in
                 return changed
             }, set: { (written: RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>) -> () in
                 changed = written
-            }), RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone>.self)).push(RydshiftMirror.RustString(RydshiftMirror.Str("z")))
+            }), RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>.self)).push(RydshiftMirror.RustString(RydshiftMirror.Str("z")))
             do {
                 var value_11: RydshiftMirror.Arguments
-                let args_6: (RydshiftMirror.Str, RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>, RydshiftMirror.Vec<RydshiftMirror.RustString>) = (try crate.cows.impl10<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone>, RydshiftMirror.Slices<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>, RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>, RydshiftMirror.NoGlue<Swift.ArraySlice<RydshiftMirror.RustString>>>.kind(changed), changed, listed)
+                let args_6: (RydshiftMirror.Str, RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>, RydshiftMirror.Vec<RydshiftMirror.RustString>) = (try crate.cows.impl10<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>, RydshiftMirror.Slices<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>, RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>, RydshiftMirror.NoGlue<Swift.ArraySlice<RydshiftMirror.RustString>>>.kind(changed), changed, listed)
                 let value_12: RydshiftMirror.Str = args_6.0
                 let value_14 = RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_12, formatter_5)
                 })
                 let value_13: RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> = args_6.1
                 let value_16 = RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Debug<RydshiftMirror.Slices<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone>, RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>>.fmt(value_13, formatter_6)
+                    return try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Debug<RydshiftMirror.Slices<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>, RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>>.fmt(value_13, formatter_6)
                 })
                 let value_15: RydshiftMirror.Vec<RydshiftMirror.RustString> = args_6.2
                 let args_7: Swift.Array<RydshiftMirror.Argument> = [value_14, value_16, RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -425,12 +425,12 @@ extension crate {
                 try RydshiftMirror.Io.print(value_30)
             }
             let from_slice: RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>> = RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>>.Borrowed([(1 as Swift.UInt8), (2 as Swift.UInt8)][...])
-            let from_vec: RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>> = RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>>.Owned(RydshiftMirror.Vec<Swift.UInt8>(elements: [(3 as Swift.UInt8)]))
-            let kept: RydshiftMirror.Vec<Swift.UInt8> = RydshiftMirror.Vec<Swift.UInt8>(elements: [(4 as Swift.UInt8)])
+            let from_vec: RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>> = RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>>.Owned(RydshiftMirror.Vec<Swift.UInt8>(elements: [(3 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
+            let kept: RydshiftMirror.Vec<Swift.UInt8> = RydshiftMirror.Vec<Swift.UInt8>(elements: [(4 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             let from_borrowed_vec: RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>> = RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>>.Borrowed(kept.elements[...])
             do {
                 var value_32: RydshiftMirror.Arguments
-                let args_14: (RydshiftMirror.Str, RydshiftMirror.Str, RydshiftMirror.Str) = (try crate.cows.impl10<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone>, RydshiftMirror.Slices<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.UInt8>>>.kind(from_slice), try crate.cows.impl10<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone>, RydshiftMirror.Slices<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.UInt8>>>.kind(from_vec), try crate.cows.impl10<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone>, RydshiftMirror.Slices<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.UInt8>>>.kind(from_borrowed_vec))
+                let args_14: (RydshiftMirror.Str, RydshiftMirror.Str, RydshiftMirror.Str) = (try crate.cows.impl10<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout1>>, RydshiftMirror.Slices<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.UInt8>>>.kind(from_slice), try crate.cows.impl10<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout1>>, RydshiftMirror.Slices<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.UInt8>>>.kind(from_vec), try crate.cows.impl10<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout1>>, RydshiftMirror.Slices<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.UInt8>>>.kind(from_borrowed_vec))
                 let value_33: RydshiftMirror.Str = args_14.0
                 let value_35 = RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_33, formatter_15)
@@ -446,17 +446,17 @@ extension crate {
                 value_32 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
                 try RydshiftMirror.Io.print(value_32)
             }
-            let empty: RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>> = try RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>>.Default<RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone>, RydshiftMirror.Vec<Swift.UInt8>.Default>.`default`()
+            let empty: RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>> = try RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>>.Default<RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout1>>, RydshiftMirror.Vec<Swift.UInt8>.Default<RydshiftMirror.TableItems.Of<crate.cows._Layout1>>>.`default`()
             do {
                 var value_38: RydshiftMirror.Arguments
-                let args_16: (RydshiftMirror.Str, RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>>) = (try crate.cows.impl10<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone>, RydshiftMirror.Slices<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.UInt8>>>.kind(empty), empty)
+                let args_16: (RydshiftMirror.Str, RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>>) = (try crate.cows.impl10<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout1>>, RydshiftMirror.Slices<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.UInt8>>>.kind(empty), empty)
                 let value_39: RydshiftMirror.Str = args_16.0
                 let value_41 = RydshiftMirror.Argument({ (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_39, formatter_18)
                 })
                 let value_40: RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>> = args_16.1
                 let args_17: Swift.Array<RydshiftMirror.Argument> = [value_41, RydshiftMirror.Argument({ (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>>.Debug<RydshiftMirror.Slices<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone>, RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>.fmt(value_40, formatter_19)
+                    return try RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>>.Debug<RydshiftMirror.Slices<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.OwnedSlice<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout1>>, RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>.fmt(value_40, formatter_19)
                 })]
                 value_38 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
                 try RydshiftMirror.Io.print(value_38)
@@ -469,7 +469,7 @@ extension crate {
                     var live_lent: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         live_lent = false
-                        let made: RydshiftMirror.Vec<crate.cows.Loud> = try lent.intoOwned(RydshiftMirror.OwnedSlice<crate.cows.Loud, crate.cows.impl8>.self, { (dropped: RydshiftMirror.Vec<crate.cows.Loud>) throws(RydshiftMirror.Panic) -> () in
+                        let made: RydshiftMirror.Vec<crate.cows.Loud> = try lent.intoOwned(RydshiftMirror.OwnedSlice<crate.cows.Loud, crate.cows.impl8, RydshiftMirror.TableItems.Of<crate.cows._Layout2>>.self, { (dropped: RydshiftMirror.Vec<crate.cows.Loud>) throws(RydshiftMirror.Panic) -> () in
                             try RydshiftMirror.Panics.dropAll(dropped.elements, { (element: crate.cows.Loud) throws(RydshiftMirror.Panic) -> () in
                                 try crate.cows.Loud._drop(element)
                             })
@@ -523,7 +523,7 @@ extension crate {
                             return owning
                         }, set: { (written_2: RydshiftMirror.Cow<Swift.ArraySlice<crate.cows.Loud>, RydshiftMirror.Vec<crate.cows.Loud>>) -> () in
                             owning = written_2
-                        }), RydshiftMirror.OwnedSlice<crate.cows.Loud, crate.cows.impl8>.self, { (dropped: RydshiftMirror.Vec<crate.cows.Loud>) throws(RydshiftMirror.Panic) -> () in
+                        }), RydshiftMirror.OwnedSlice<crate.cows.Loud, crate.cows.impl8, RydshiftMirror.TableItems.Of<crate.cows._Layout2>>.self, { (dropped: RydshiftMirror.Vec<crate.cows.Loud>) throws(RydshiftMirror.Panic) -> () in
                             try RydshiftMirror.Panics.dropAll(dropped.elements, { (element: crate.cows.Loud) throws(RydshiftMirror.Panic) -> () in
                                 try crate.cows.Loud._drop(element)
                             })
@@ -532,14 +532,14 @@ extension crate {
                             return owning
                         }, set: { (written_3: RydshiftMirror.Cow<Swift.ArraySlice<crate.cows.Loud>, RydshiftMirror.Vec<crate.cows.Loud>>) -> () in
                             owning = written_3
-                        }), RydshiftMirror.OwnedSlice<crate.cows.Loud, crate.cows.impl8>.self, { (dropped: RydshiftMirror.Vec<crate.cows.Loud>) throws(RydshiftMirror.Panic) -> () in
+                        }), RydshiftMirror.OwnedSlice<crate.cows.Loud, crate.cows.impl8, RydshiftMirror.TableItems.Of<crate.cows._Layout2>>.self, { (dropped: RydshiftMirror.Vec<crate.cows.Loud>) throws(RydshiftMirror.Panic) -> () in
                             try RydshiftMirror.Panics.dropAll(dropped.elements, { (element: crate.cows.Loud) throws(RydshiftMirror.Panic) -> () in
                                 try crate.cows.Loud._drop(element)
                             })
                         })
                         do {
                             var value_44: RydshiftMirror.Arguments
-                            let args_20: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try crate.cows.impl10<Swift.ArraySlice<crate.cows.Loud>, RydshiftMirror.OwnedSlice<crate.cows.Loud, crate.cows.impl8>, RydshiftMirror.Slices<crate.cows.Loud>.Debug<crate.cows.impl5>, RydshiftMirror.Vec<crate.cows.Loud>.Debug<crate.cows.impl5>, RydshiftMirror.NoGlue<Swift.ArraySlice<crate.cows.Loud>>>.kind(owning))
+                            let args_20: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try crate.cows.impl10<Swift.ArraySlice<crate.cows.Loud>, RydshiftMirror.OwnedSlice<crate.cows.Loud, crate.cows.impl8, RydshiftMirror.TableItems.Of<crate.cows._Layout2>>, RydshiftMirror.Slices<crate.cows.Loud>.Debug<crate.cows.impl5>, RydshiftMirror.Vec<crate.cows.Loud>.Debug<crate.cows.impl5>, RydshiftMirror.NoGlue<Swift.ArraySlice<crate.cows.Loud>>>.kind(owning))
                             let value_45: RydshiftMirror.Str = args_20._0
                             let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_21: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                 return try RydshiftMirror.Str.Display.fmt(value_45, formatter_21)
@@ -565,10 +565,10 @@ extension crate {
                 }
                 let words: RydshiftMirror.Vec<RydshiftMirror.RustString> = try RydshiftMirror.Elements([RydshiftMirror.Str("a"), RydshiftMirror.Str("bc")], .positional).map({ (value_46: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                     return RydshiftMirror.RustString(value_46)
-                }).collectVec()
-                let made_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try RydshiftMirror.Elements(RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("def"))]).elements, .sequential).map({ (value_47: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
+                let made_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("def"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).map({ (value_47: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                     return value_47
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                 let text: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("ghij"))
                 let lengths: Swift.UInt = try RydshiftMirror.Elements(words.elements[...], .coercible).chain(RydshiftMirror.Elements(made_1.elements, .coercible)).map({ (word: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> Swift.UInt in
                     return word.str.len
@@ -612,6 +612,48 @@ extension crate {
                     }
                 })
                 throw panic_3
+            }
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (24 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (0 as Swift.UInt128), end: (9223372036854775807 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("alloc::string::String")
+            }
+        }
+
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (1 as Swift.Int), align: (1 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u8")
+            }
+        }
+
+        public enum _Layout2: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (1 as Swift.UInt128), end: (18446744073709551615 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("fixtures::cows::Loud")
             }
         }
     }

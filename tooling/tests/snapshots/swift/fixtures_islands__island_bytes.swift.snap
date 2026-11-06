@@ -170,9 +170,9 @@ extension crate {
             }
             do {
                 var value_4: RydshiftMirror.Arguments
-                let temporary: RydshiftMirror.Vec<Swift.UInt8> = try crate.island_bytes.reversed(RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8), (2 as Swift.UInt8), (3 as Swift.UInt8)]))
+                let temporary: RydshiftMirror.Vec<Swift.UInt8> = try crate.island_bytes.reversed(RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8), (2 as Swift.UInt8), (3 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
                 let value_5 = temporary
-                let temporary_1: RydshiftMirror.Vec<Swift.UInt8> = try crate.island_bytes.reversed(RydshiftMirror.Vec<Swift.UInt8>())
+                let temporary_1: RydshiftMirror.Vec<Swift.UInt8> = try crate.island_bytes.reversed(RydshiftMirror.Vec<Swift.UInt8>(growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
                 let args_2: (RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>) = (value_5, temporary_1)
                 let value_6: RydshiftMirror.Vec<Swift.UInt8> = args_2.0
                 let value_8 = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -272,7 +272,7 @@ extension crate {
             }
             do {
                 var value_31: RydshiftMirror.Arguments
-                let args_16: (Swift.Int64, Swift.Int64, Swift.Int64) = (try crate.island_bytes.widest(RydshiftMirror.Vec<Swift.Int64>(elements: [(1 as Swift.Int64), (9223372036854775807 as Swift.Int64), (-5 as Swift.Int64)])), try crate.island_bytes.widest(RydshiftMirror.Vec<Swift.Int64>(elements: [try RydshiftMirror.Integer<Swift.Int64>.add((-9223372036854775808 as Swift.Int64), (1 as Swift.Int64), at: RydshiftMirror.Location(file: "fixtures/islands/src/island_bytes.rs", line: (122 as Swift.UInt32), column: (21 as Swift.UInt32)))])), try crate.island_bytes.widest(RydshiftMirror.Vec<Swift.Int64>()))
+                let args_16: (Swift.Int64, Swift.Int64, Swift.Int64) = (try crate.island_bytes.widest(RydshiftMirror.Vec<Swift.Int64>(elements: [(1 as Swift.Int64), (9223372036854775807 as Swift.Int64), (-5 as Swift.Int64)], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))), try crate.island_bytes.widest(RydshiftMirror.Vec<Swift.Int64>(elements: [try RydshiftMirror.Integer<Swift.Int64>.add((-9223372036854775808 as Swift.Int64), (1 as Swift.Int64), at: RydshiftMirror.Location(file: "fixtures/islands/src/island_bytes.rs", line: (122 as Swift.UInt32), column: (21 as Swift.UInt32)))], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))), try crate.island_bytes.widest(RydshiftMirror.Vec<Swift.Int64>(growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))))
                 let value_32: Swift.Int64 = args_16.0
                 let value_34 = RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_32, formatter_15)
@@ -288,7 +288,7 @@ extension crate {
                 value_31 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("widest: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
                 try RydshiftMirror.Io.print(value_31)
             }
-            let named: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("one")), RydshiftMirror.RustString(), RydshiftMirror.RustString(RydshiftMirror.Str("gr\u{fc}n"))])
+            let named: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("one")), RydshiftMirror.RustString(), RydshiftMirror.RustString(RydshiftMirror.Str("gr\u{fc}n"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 var value_37: RydshiftMirror.Arguments
                 let temporary_5: RydshiftMirror.Vec<Swift.UInt32> = try crate.island_bytes.lengths(named.elements[...])
@@ -324,7 +324,7 @@ extension crate {
             }
             do {
                 var value_43: RydshiftMirror.Arguments
-                let temporary_8: RydshiftMirror.Vec<Swift.UInt16> = try crate.island_bytes.flattened(RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt16>>(elements: [RydshiftMirror.Vec<Swift.UInt16>(elements: [(1 as Swift.UInt16), (2 as Swift.UInt16)]), RydshiftMirror.Vec<Swift.UInt16>(), RydshiftMirror.Vec<Swift.UInt16>(elements: [(3 as Swift.UInt16)]), RydshiftMirror.Vec<Swift.UInt16>(elements: [(4 as Swift.UInt16), (5 as Swift.UInt16), (6 as Swift.UInt16)])]))
+                let temporary_8: RydshiftMirror.Vec<Swift.UInt16> = try crate.island_bytes.flattened(RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt16>>(elements: [RydshiftMirror.Vec<Swift.UInt16>(elements: [(1 as Swift.UInt16), (2 as Swift.UInt16)], growth: RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (2 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt16>(growth: RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (2 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt16>(elements: [(3 as Swift.UInt16)], growth: RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (2 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt16>(elements: [(4 as Swift.UInt16), (5 as Swift.UInt16), (6 as Swift.UInt16)], growth: RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (2 as Swift.Int)))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
                 let args_24: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt16>> = RydshiftMirror.Tuple1(temporary_8)
                 let value_44: RydshiftMirror.Vec<Swift.UInt16> = args_24._0
                 let args_25: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_21: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -378,7 +378,7 @@ extension crate {
             }
             do {
                 var value_53: RydshiftMirror.Arguments
-                let temporary_12: RydshiftMirror.Vec<Swift.Double> = try crate.island_bytes.halves(RydshiftMirror.Vec<Swift.Double>(elements: [(1.0 as Swift.Double), -(0.0 as Swift.Double), Swift.Double.infinity, Swift.Double(bitPattern: (1 as Swift.UInt64))]))
+                let temporary_12: RydshiftMirror.Vec<Swift.Double> = try crate.island_bytes.halves(RydshiftMirror.Vec<Swift.Double>(elements: [(1.0 as Swift.Double), -(0.0 as Swift.Double), Swift.Double.infinity, Swift.Double(bitPattern: (1 as Swift.UInt64))], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))))
                 let args_34: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Double>> = RydshiftMirror.Tuple1(temporary_12)
                 let value_54: RydshiftMirror.Vec<Swift.Double> = args_34._0
                 let args_35: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_26: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -389,7 +389,7 @@ extension crate {
             }
             do {
                 var value_55: RydshiftMirror.Arguments
-                let temporary_13: RydshiftMirror.Vec<Swift.UInt8> = RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8), (2 as Swift.UInt8), (3 as Swift.UInt8)])
+                let temporary_13: RydshiftMirror.Vec<Swift.UInt8> = RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8), (2 as Swift.UInt8), (3 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
                 let args_36: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.island_bytes.owned_borrow(temporary_13))
                 let value_56: Swift.UInt32 = args_36._0
                 let args_37: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_27: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

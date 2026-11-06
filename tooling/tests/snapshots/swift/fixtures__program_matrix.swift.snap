@@ -50,7 +50,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.program_matrix.Matrix<T>) throws(RydshiftMirror.Panic) -> crate.program_matrix.Matrix<T> {
-                return crate.program_matrix.Matrix<T>(rows: try RydshiftMirror.Integer<Swift.UInt>.Clone.clone(this.rows, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), columns: try RydshiftMirror.Integer<Swift.UInt>.Clone.clone(this.columns, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), values: try RydshiftMirror.Vec<T>.cloned(this.values.elements, Witness1.self, { (dropped: T) throws(RydshiftMirror.Panic) -> () in
+                return crate.program_matrix.Matrix<T>(rows: try RydshiftMirror.Integer<Swift.UInt>.Clone.clone(this.rows, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), columns: try RydshiftMirror.Integer<Swift.UInt>.Clone.clone(this.columns, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), values: try this.values.clone(Witness1.self, { (dropped: T) throws(RydshiftMirror.Panic) -> () in
                     try DropT.drop(dropped)
                 }))
             }
@@ -120,7 +120,7 @@ extension crate {
             }
         }
 
-        public enum impl8<T, Witness0: RydshiftMirror.CopyWitness, Witness1: RydshiftMirror.CloneWitness, Witness2: RydshiftMirror.AddWitness>: RydshiftMirror.AddWitness where Witness0.Value == T, Witness1.Value == T, Witness2.Value == T, Witness2.Rhs == T, Witness2.Output == T {
+        public enum impl8<T, Witness0: RydshiftMirror.CopyWitness, Witness1: RydshiftMirror.CloneWitness, Witness2: RydshiftMirror.AddWitness, Layout0: RydshiftMirror.TableItemsKind>: RydshiftMirror.AddWitness where Witness0.Value == T, Witness1.Value == T, Witness2.Value == T, Witness2.Rhs == T, Witness2.Output == T {
             public typealias Value = crate.program_matrix.Matrix<T>
 
             public typealias Rhs = crate.program_matrix.Matrix<T>
@@ -157,16 +157,16 @@ extension crate {
                         }
                     }
                 }
-                let values: RydshiftMirror.Vec<T> = try (try RydshiftMirror.Elements(this.values.elements, .sequential).zip(RydshiftMirror.Elements(right.values.elements, .sequential))).map({ (parameter: (T, T)) throws(RydshiftMirror.Panic) -> T in
+                let values: RydshiftMirror.Vec<T> = try (try this.values.intoIter(.sequential).zip(right.values.intoIter(.sequential))).map({ (parameter: (T, T)) throws(RydshiftMirror.Panic) -> T in
                     let left: T = parameter.0
                     let right_1: T = parameter.1
                     return try Witness2.add(left, right_1, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (97 as Swift.UInt32), column: (34 as Swift.UInt32)))
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(Layout0.self))
                 return try crate.program_matrix.Matrix.new(this.rows, this.columns, values, RydshiftMirror.NoGlue<T>.self)
             }
         }
 
-        public enum impl9<T, Witness0: RydshiftMirror.AddWitness, Witness2: RydshiftMirror.MulWitness, Witness3: RydshiftMirror.CopyWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DefaultWitness>: RydshiftMirror.MulWitness where Witness0.Value == T, Witness0.Rhs == T, Witness0.Output == T, Witness2.Value == T, Witness2.Rhs == T, Witness2.Output == T, Witness3.Value == T, Witness4.Value == T, Witness5.Value == T {
+        public enum impl9<T, Witness0: RydshiftMirror.AddWitness, Witness2: RydshiftMirror.MulWitness, Witness3: RydshiftMirror.CopyWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DefaultWitness, Layout0: RydshiftMirror.TableItemsKind>: RydshiftMirror.MulWitness where Witness0.Value == T, Witness0.Rhs == T, Witness0.Output == T, Witness2.Value == T, Witness2.Rhs == T, Witness2.Output == T, Witness3.Value == T, Witness4.Value == T, Witness5.Value == T {
             public typealias Value = crate.program_matrix.Matrix<T>
 
             public typealias Rhs = crate.program_matrix.Matrix<T>
@@ -203,7 +203,7 @@ extension crate {
                         }
                     }
                 }
-                let values: RydshiftMirror.Vec<T> = RydshiftMirror.Vec<T>.withCapacity(try RydshiftMirror.Integer<Swift.UInt>.mul(this.rows, right.columns, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (114 as Swift.UInt32), column: (45 as Swift.UInt32))))
+                let values: RydshiftMirror.Vec<T> = try RydshiftMirror.Vec<T>.withCapacity(try RydshiftMirror.Integer<Swift.UInt>.mul(this.rows, right.columns, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (114 as Swift.UInt32), column: (45 as Swift.UInt32))), RydshiftMirror.VecGrowth(Layout0.self))
                 do {
                     let value_3 = (0 as Swift.UInt)
                     let value_4 = this.rows
@@ -228,7 +228,7 @@ extension crate {
                                     }
                                 }
                             }
-                            values.push(total)
+                            try values.push(total)
                         }
                     }
                 }
@@ -330,12 +330,12 @@ extension crate {
             })
         }
 
-        public static func row_sums<T, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.AddWitness, Witness4: RydshiftMirror.MulWitness, Witness5: RydshiftMirror.DefaultWitness>(_ matrix: crate.program_matrix.Matrix<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<T> where Witness1.Value == T, Witness2.Value == T, Witness3.Value == T, Witness3.Rhs == T, Witness3.Output == T, Witness4.Value == T, Witness4.Rhs == T, Witness4.Output == T, Witness5.Value == T {
+        public static func row_sums<T, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.AddWitness, Witness4: RydshiftMirror.MulWitness, Witness5: RydshiftMirror.DefaultWitness, Layout0: RydshiftMirror.TableItemsKind>(_ matrix: crate.program_matrix.Matrix<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<T> where Witness1.Value == T, Witness2.Value == T, Witness3.Value == T, Witness3.Rhs == T, Witness3.Output == T, Witness4.Value == T, Witness4.Rhs == T, Witness4.Output == T, Witness5.Value == T {
             return try RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), matrix.rows).map({ (row: Swift.UInt) throws(RydshiftMirror.Panic) -> T in
-                return try RydshiftMirror.Elements((try crate.program_matrix.Matrix.row(matrix, row, Witness1.self, Witness2.self)).elements, .sequential).fold(try Witness5.`default`(), { (total: T, value: T) throws(RydshiftMirror.Panic) -> T in
+                return try (try crate.program_matrix.Matrix.row(matrix, row, Witness1.self, Witness2.self, Layout0.self)).intoIter(.sequential).fold(try Witness5.`default`(), { (total: T, value: T) throws(RydshiftMirror.Panic) -> T in
                     return try Witness3.add(total, value, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (180 as Swift.UInt32), column: (52 as Swift.UInt32)))
                 })
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(Layout0.self))
         }
 
         public static func dot<T, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.AddWitness, Witness4: RydshiftMirror.MulWitness, Witness5: RydshiftMirror.DefaultWitness>(_ left: Swift.ArraySlice<T>, _ right: Swift.ArraySlice<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness2.Value == T, Witness3.Value == T, Witness3.Rhs == T, Witness3.Output == T, Witness4.Value == T, Witness4.Rhs == T, Witness4.Output == T, Witness5.Value == T {
@@ -369,9 +369,9 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let left: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.Matrix.new((2 as Swift.UInt), (3 as Swift.UInt), RydshiftMirror.Vec<Swift.Int64>(elements: [(1 as Swift.Int64), (2 as Swift.Int64), (3 as Swift.Int64), (4 as Swift.Int64), (5 as Swift.Int64), (6 as Swift.Int64)]), RydshiftMirror.NoGlue<Swift.Int64>.self)
-            let right: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.Matrix.new((3 as Swift.UInt), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.Int64>(elements: [(7 as Swift.Int64), (8 as Swift.Int64), (9 as Swift.Int64), (10 as Swift.Int64), (11 as Swift.Int64), (12 as Swift.Int64)]), RydshiftMirror.NoGlue<Swift.Int64>.self)
-            let product: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.impl9<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Add, RydshiftMirror.Integer<Swift.Int64>.Mul, RydshiftMirror.Integer<Swift.Int64>.Copy, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.Integer<Swift.Int64>.Default>.mul(try crate.program_matrix.impl1<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.NoGlue<Swift.Int64>>.clone(left, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (199 as Swift.UInt32), column: (24 as Swift.UInt32))), right)
+            let left: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.Matrix.new((2 as Swift.UInt), (3 as Swift.UInt), RydshiftMirror.Vec<Swift.Int64>(elements: [(1 as Swift.Int64), (2 as Swift.Int64), (3 as Swift.Int64), (4 as Swift.Int64), (5 as Swift.Int64), (6 as Swift.Int64)], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))), RydshiftMirror.NoGlue<Swift.Int64>.self)
+            let right: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.Matrix.new((3 as Swift.UInt), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.Int64>(elements: [(7 as Swift.Int64), (8 as Swift.Int64), (9 as Swift.Int64), (10 as Swift.Int64), (11 as Swift.Int64), (12 as Swift.Int64)], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))), RydshiftMirror.NoGlue<Swift.Int64>.self)
+            let product: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.impl9<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Add, RydshiftMirror.Integer<Swift.Int64>.Mul, RydshiftMirror.Integer<Swift.Int64>.Copy, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.Integer<Swift.Int64>.Default, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout0>>.mul(try crate.program_matrix.impl1<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.NoGlue<Swift.Int64>>.clone(left, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (199 as Swift.UInt32), column: (24 as Swift.UInt32))), right)
             do {
                 var value: RydshiftMirror.Arguments
                 let args: (Swift.UInt, Swift.UInt, crate.program_matrix.Matrix<Swift.Int64>) = (left.rows, left.columns, left)
@@ -392,7 +392,7 @@ extension crate {
             }
             do {
                 var value_6: RydshiftMirror.Arguments
-                let temporary: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.Matrix.transpose(left, RydshiftMirror.Integer<Swift.Int64>.Copy.self, RydshiftMirror.Integer<Swift.Int64>.Clone.self)
+                let temporary: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.Matrix.transpose(left, RydshiftMirror.Integer<Swift.Int64>.Copy.self, RydshiftMirror.Integer<Swift.Int64>.Clone.self, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout0>.self)
                 let args_2: RydshiftMirror.Tuple1<crate.program_matrix.Matrix<Swift.Int64>> = RydshiftMirror.Tuple1(temporary)
                 let value_7: crate.program_matrix.Matrix<Swift.Int64> = args_2._0
                 let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -423,7 +423,7 @@ extension crate {
             }
             do {
                 var value_12: RydshiftMirror.Arguments
-                let temporary_1: RydshiftMirror.Vec<Swift.Int64> = try crate.program_matrix.row_sums(product, RydshiftMirror.Integer<Swift.Int64>.Copy.self, RydshiftMirror.Integer<Swift.Int64>.Clone.self, RydshiftMirror.Integer<Swift.Int64>.Add.self, RydshiftMirror.Integer<Swift.Int64>.Mul.self, RydshiftMirror.Integer<Swift.Int64>.Default.self)
+                let temporary_1: RydshiftMirror.Vec<Swift.Int64> = try crate.program_matrix.row_sums(product, RydshiftMirror.Integer<Swift.Int64>.Copy.self, RydshiftMirror.Integer<Swift.Int64>.Clone.self, RydshiftMirror.Integer<Swift.Int64>.Add.self, RydshiftMirror.Integer<Swift.Int64>.Mul.self, RydshiftMirror.Integer<Swift.Int64>.Default.self, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout0>.self)
                 let args_8: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Int64>> = RydshiftMirror.Tuple1(temporary_1)
                 let value_13: RydshiftMirror.Vec<Swift.Int64> = args_8._0
                 let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -434,9 +434,9 @@ extension crate {
             }
             do {
                 var value_14: RydshiftMirror.Arguments
-                let temporary_2: RydshiftMirror.Vec<Swift.Int64> = try crate.program_matrix.Matrix.row(left, (0 as Swift.UInt), RydshiftMirror.Integer<Swift.Int64>.Copy.self, RydshiftMirror.Integer<Swift.Int64>.Clone.self)
+                let temporary_2: RydshiftMirror.Vec<Swift.Int64> = try crate.program_matrix.Matrix.row(left, (0 as Swift.UInt), RydshiftMirror.Integer<Swift.Int64>.Copy.self, RydshiftMirror.Integer<Swift.Int64>.Clone.self, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout0>.self)
                 let value_15 = temporary_2.elements[...]
-                let temporary_3: RydshiftMirror.Vec<Swift.Int64> = try crate.program_matrix.Matrix.row(left, (1 as Swift.UInt), RydshiftMirror.Integer<Swift.Int64>.Copy.self, RydshiftMirror.Integer<Swift.Int64>.Clone.self)
+                let temporary_3: RydshiftMirror.Vec<Swift.Int64> = try crate.program_matrix.Matrix.row(left, (1 as Swift.UInt), RydshiftMirror.Integer<Swift.Int64>.Copy.self, RydshiftMirror.Integer<Swift.Int64>.Clone.self, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout0>.self)
                 let args_10: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(try crate.program_matrix.dot(value_15, temporary_3.elements[...], RydshiftMirror.Integer<Swift.Int64>.Copy.self, RydshiftMirror.Integer<Swift.Int64>.Clone.self, RydshiftMirror.Integer<Swift.Int64>.Add.self, RydshiftMirror.Integer<Swift.Int64>.Mul.self, RydshiftMirror.Integer<Swift.Int64>.Default.self))
                 let value_16: Swift.Int64 = args_10._0
                 let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -447,7 +447,7 @@ extension crate {
             }
             do {
                 var value_17: RydshiftMirror.Arguments
-                let temporary_4: RydshiftMirror.Vec<Swift.Int64> = try crate.program_matrix.Matrix.column(left, (1 as Swift.UInt), RydshiftMirror.Integer<Swift.Int64>.Copy.self, RydshiftMirror.Integer<Swift.Int64>.Clone.self)
+                let temporary_4: RydshiftMirror.Vec<Swift.Int64> = try crate.program_matrix.Matrix.column(left, (1 as Swift.UInt), RydshiftMirror.Integer<Swift.Int64>.Copy.self, RydshiftMirror.Integer<Swift.Int64>.Clone.self, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout0>.self)
                 let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Int64>> = RydshiftMirror.Tuple1(temporary_4)
                 let value_18: RydshiftMirror.Vec<Swift.Int64> = args_12._0
                 let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -456,7 +456,7 @@ extension crate {
                 value_17 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("second column "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                 try RydshiftMirror.Io.print(value_17)
             }
-            let identity: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.Matrix.identity((2 as Swift.UInt), RydshiftMirror.Integer<Swift.Int64>.Copy.self, RydshiftMirror.Integer<Swift.Int64>.Clone.self, RydshiftMirror.Integer<Swift.Int64>.Default.self, RydshiftMirror.IntegerFrom<Swift.UInt8, Swift.Int64>.self)
+            let identity: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.Matrix.identity((2 as Swift.UInt), RydshiftMirror.Integer<Swift.Int64>.Copy.self, RydshiftMirror.Integer<Swift.Int64>.Clone.self, RydshiftMirror.Integer<Swift.Int64>.Default.self, RydshiftMirror.IntegerFrom<Swift.UInt8, Swift.Int64>.self, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout0>.self)
             do {
                 var value_19: RydshiftMirror.Arguments
                 let args_14: RydshiftMirror.Tuple1<crate.program_matrix.Matrix<Swift.Int64>> = RydshiftMirror.Tuple1(identity)
@@ -469,7 +469,7 @@ extension crate {
             }
             do {
                 var value_21: RydshiftMirror.Arguments
-                let temporary_5: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.impl9<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Add, RydshiftMirror.Integer<Swift.Int64>.Mul, RydshiftMirror.Integer<Swift.Int64>.Copy, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.Integer<Swift.Int64>.Default>.mul(try crate.program_matrix.impl1<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.NoGlue<Swift.Int64>>.clone(product, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (210 as Swift.UInt32), column: (48 as Swift.UInt32))), try crate.program_matrix.impl1<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.NoGlue<Swift.Int64>>.clone(identity, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (210 as Swift.UInt32), column: (67 as Swift.UInt32))))
+                let temporary_5: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.impl9<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Add, RydshiftMirror.Integer<Swift.Int64>.Mul, RydshiftMirror.Integer<Swift.Int64>.Copy, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.Integer<Swift.Int64>.Default, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout0>>.mul(try crate.program_matrix.impl1<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.NoGlue<Swift.Int64>>.clone(product, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (210 as Swift.UInt32), column: (48 as Swift.UInt32))), try crate.program_matrix.impl1<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.NoGlue<Swift.Int64>>.clone(identity, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (210 as Swift.UInt32), column: (67 as Swift.UInt32))))
                 let args_16: RydshiftMirror.Tuple1<crate.program_matrix.Matrix<Swift.Int64>> = RydshiftMirror.Tuple1(temporary_5)
                 let value_22: crate.program_matrix.Matrix<Swift.Int64> = args_16._0
                 let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -480,7 +480,7 @@ extension crate {
             }
             do {
                 var value_23: RydshiftMirror.Arguments
-                let temporary_6: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.impl8<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Copy, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.Integer<Swift.Int64>.Add>.add(product, identity)
+                let temporary_6: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.impl8<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Copy, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.Integer<Swift.Int64>.Add, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout0>>.add(product, identity)
                 let args_18: RydshiftMirror.Tuple1<crate.program_matrix.Matrix<Swift.Int64>> = RydshiftMirror.Tuple1(temporary_6)
                 let value_24: crate.program_matrix.Matrix<Swift.Int64> = args_18._0
                 let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -489,9 +489,9 @@ extension crate {
                 value_23 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("product + identity\n"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
                 try RydshiftMirror.Io.print(value_23)
             }
-            let floats: crate.program_matrix.Matrix<Swift.Double> = try crate.program_matrix.Matrix.new((2 as Swift.UInt), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.Double>(elements: [(1.5 as Swift.Double), (2.0 as Swift.Double), (-0.5 as Swift.Double), (4.0 as Swift.Double)]), RydshiftMirror.NoGlue<Swift.Double>.self)
-            let scale: crate.program_matrix.Matrix<Swift.Double> = try crate.program_matrix.Matrix.new((2 as Swift.UInt), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.Double>(elements: [(2.0 as Swift.Double), (0.0 as Swift.Double), (0.0 as Swift.Double), (0.5 as Swift.Double)]), RydshiftMirror.NoGlue<Swift.Double>.self)
-            let transformed: crate.program_matrix.Matrix<Swift.Double> = try crate.program_matrix.impl9<Swift.Double, RydshiftMirror.Floating<Swift.Double>.Add, RydshiftMirror.Floating<Swift.Double>.Mul, RydshiftMirror.Floating<Swift.Double>.Copy, RydshiftMirror.Floating<Swift.Double>.Clone, RydshiftMirror.Floating<Swift.Double>.Default>.mul(try crate.program_matrix.impl1<Swift.Double, RydshiftMirror.Floating<Swift.Double>.Clone, RydshiftMirror.NoGlue<Swift.Double>>.clone(floats, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (215 as Swift.UInt32), column: (30 as Swift.UInt32))), scale)
+            let floats: crate.program_matrix.Matrix<Swift.Double> = try crate.program_matrix.Matrix.new((2 as Swift.UInt), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.Double>(elements: [(1.5 as Swift.Double), (2.0 as Swift.Double), (-0.5 as Swift.Double), (4.0 as Swift.Double)], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))), RydshiftMirror.NoGlue<Swift.Double>.self)
+            let scale: crate.program_matrix.Matrix<Swift.Double> = try crate.program_matrix.Matrix.new((2 as Swift.UInt), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.Double>(elements: [(2.0 as Swift.Double), (0.0 as Swift.Double), (0.0 as Swift.Double), (0.5 as Swift.Double)], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))), RydshiftMirror.NoGlue<Swift.Double>.self)
+            let transformed: crate.program_matrix.Matrix<Swift.Double> = try crate.program_matrix.impl9<Swift.Double, RydshiftMirror.Floating<Swift.Double>.Add, RydshiftMirror.Floating<Swift.Double>.Mul, RydshiftMirror.Floating<Swift.Double>.Copy, RydshiftMirror.Floating<Swift.Double>.Clone, RydshiftMirror.Floating<Swift.Double>.Default, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout1>>.mul(try crate.program_matrix.impl1<Swift.Double, RydshiftMirror.Floating<Swift.Double>.Clone, RydshiftMirror.NoGlue<Swift.Double>>.clone(floats, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (215 as Swift.UInt32), column: (30 as Swift.UInt32))), scale)
             do {
                 var value_25: RydshiftMirror.Arguments
                 let args_20: RydshiftMirror.Tuple1<crate.program_matrix.Matrix<Swift.Double>> = RydshiftMirror.Tuple1(floats)
@@ -526,7 +526,7 @@ extension crate {
                 var value_31: RydshiftMirror.Arguments
                 let temporary_7: crate.program_matrix.Matrix<Swift.Double> = try crate.program_matrix.Matrix.map(transformed, RydshiftMirror.Owning({ (argument0: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double in
                     return RydshiftMirror.Floating<Swift.Double>.round(argument0)
-                }, drop: nil), RydshiftMirror.Floating<Swift.Double>.Copy.self, RydshiftMirror.Floating<Swift.Double>.Clone.self, RydshiftMirror.NoGlue<Swift.Double>.self)
+                }, drop: nil), RydshiftMirror.Floating<Swift.Double>.Copy.self, RydshiftMirror.Floating<Swift.Double>.Clone.self, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout1>.self, RydshiftMirror.NoGlue<Swift.Double>.self)
                 let args_26: RydshiftMirror.Tuple1<crate.program_matrix.Matrix<Swift.Double>> = RydshiftMirror.Tuple1(temporary_7)
                 let value_32: crate.program_matrix.Matrix<Swift.Double> = args_26._0
                 let args_27: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -535,7 +535,7 @@ extension crate {
                 value_31 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("rounded\n"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_27)
                 try RydshiftMirror.Io.print(value_31)
             }
-            var edited: crate.program_matrix.Matrix<Swift.Double> = try crate.program_matrix.Matrix.identity((3 as Swift.UInt), RydshiftMirror.Floating<Swift.Double>.Copy.self, RydshiftMirror.Floating<Swift.Double>.Clone.self, RydshiftMirror.Floating<Swift.Double>.Default.self, RydshiftMirror.FloatFromInteger<Swift.UInt8, Swift.Double>.self)
+            var edited: crate.program_matrix.Matrix<Swift.Double> = try crate.program_matrix.Matrix.identity((3 as Swift.UInt), RydshiftMirror.Floating<Swift.Double>.Copy.self, RydshiftMirror.Floating<Swift.Double>.Clone.self, RydshiftMirror.Floating<Swift.Double>.Default.self, RydshiftMirror.FloatFromInteger<Swift.UInt8, Swift.Double>.self, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout1>.self)
             do {
                 let value_33 = try crate.program_matrix.impl7<Swift.Double, RydshiftMirror.NoGlue<Swift.Double>>.indexMut(RydshiftMirror.MutRef(get: { () -> crate.program_matrix.Matrix<Swift.Double> in
                     return edited
@@ -570,11 +570,39 @@ extension crate {
         }
 
         public static func panic_case_shape_mismatch() throws(RydshiftMirror.Panic) -> () {
-            let left: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.Matrix.new((1 as Swift.UInt), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.Int64>(elements: [(1 as Swift.Int64), (2 as Swift.Int64)]), RydshiftMirror.NoGlue<Swift.Int64>.self)
-            let right: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.Matrix.new((1 as Swift.UInt), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.Int64>(elements: [(3 as Swift.Int64), (4 as Swift.Int64)]), RydshiftMirror.NoGlue<Swift.Int64>.self)
-            let temporary: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.impl9<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Add, RydshiftMirror.Integer<Swift.Int64>.Mul, RydshiftMirror.Integer<Swift.Int64>.Copy, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.Integer<Swift.Int64>.Default>.mul(left, right)
+            let left: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.Matrix.new((1 as Swift.UInt), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.Int64>(elements: [(1 as Swift.Int64), (2 as Swift.Int64)], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))), RydshiftMirror.NoGlue<Swift.Int64>.self)
+            let right: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.Matrix.new((1 as Swift.UInt), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.Int64>(elements: [(3 as Swift.Int64), (4 as Swift.Int64)], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))), RydshiftMirror.NoGlue<Swift.Int64>.self)
+            let temporary: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.impl9<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Add, RydshiftMirror.Integer<Swift.Int64>.Mul, RydshiftMirror.Integer<Swift.Int64>.Copy, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.Integer<Swift.Int64>.Default, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout0>>.mul(left, right)
             _ = temporary
             return
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("i64")
+            }
+        }
+
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("f64")
+            }
         }
     }
 }
@@ -634,8 +662,8 @@ extension crate.program_matrix.Matrix {
 }
 
 extension crate.program_matrix.Matrix {
-    public static func transpose<Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness>(_ this: crate.program_matrix.Matrix<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> crate.program_matrix.Matrix<T> where Witness1.Value == T, Witness2.Value == T {
-        let values: RydshiftMirror.Vec<T> = RydshiftMirror.Vec<T>.withCapacity(this.values.len)
+    public static func transpose<Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, Layout0: RydshiftMirror.TableItemsKind>(_ this: crate.program_matrix.Matrix<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> crate.program_matrix.Matrix<T> where Witness1.Value == T, Witness2.Value == T {
+        let values: RydshiftMirror.Vec<T> = try RydshiftMirror.Vec<T>.withCapacity(this.values.len, RydshiftMirror.VecGrowth(Layout0.self))
         do {
             let value = (0 as Swift.UInt)
             let value_1 = this.columns
@@ -647,26 +675,26 @@ extension crate.program_matrix.Matrix {
                 var next_1: Swift.Optional<Swift.UInt> = RydshiftMirror.Integer<Swift.UInt>.rangeStart(value_2, value_3)
                 block_1: while let row: Swift.UInt = next_1 {
                     next_1 = RydshiftMirror.Integer<Swift.UInt>.rangeNext(row, value_3)
-                    values.push(try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(this, (row, column), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (31 as Swift.UInt32), column: (33 as Swift.UInt32))))
+                    try values.push(try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(this, (row, column), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (31 as Swift.UInt32), column: (33 as Swift.UInt32))))
                 }
             }
         }
         return try crate.program_matrix.Matrix.new(this.columns, this.rows, values, RydshiftMirror.NoGlue<T>.self)
     }
 
-    public static func row<Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness>(_ this: crate.program_matrix.Matrix<T>, _ row: Swift.UInt, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<T> where Witness1.Value == T, Witness2.Value == T {
+    public static func row<Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, Layout0: RydshiftMirror.TableItemsKind>(_ this: crate.program_matrix.Matrix<T>, _ row: Swift.UInt, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<T> where Witness1.Value == T, Witness2.Value == T {
         return try RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), this.columns).map({ (column: Swift.UInt) throws(RydshiftMirror.Panic) -> T in
             return try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(this, (row, column), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (39 as Swift.UInt32), column: (31 as Swift.UInt32)))
-        }).collectVec()
+        }).collectVec(RydshiftMirror.VecGrowth(Layout0.self))
     }
 
-    public static func column<Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness>(_ this: crate.program_matrix.Matrix<T>, _ column: Swift.UInt, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<T> where Witness1.Value == T, Witness2.Value == T {
+    public static func column<Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, Layout0: RydshiftMirror.TableItemsKind>(_ this: crate.program_matrix.Matrix<T>, _ column: Swift.UInt, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<T> where Witness1.Value == T, Witness2.Value == T {
         return try RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), this.rows).map({ (row: Swift.UInt) throws(RydshiftMirror.Panic) -> T in
             return try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(this, (row, column), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (44 as Swift.UInt32), column: (38 as Swift.UInt32)))
-        }).collectVec()
+        }).collectVec(RydshiftMirror.VecGrowth(Layout0.self))
     }
 
-    public static func map<U, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, DropU: RydshiftMirror.DropGlue>(_ this: crate.program_matrix.Matrix<T>, _ transform: RydshiftMirror.Owning<T, U>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> crate.program_matrix.Matrix<U> where Witness1.Value == T, Witness2.Value == T, DropU.Value == U {
+    public static func map<U, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, DropU: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ this: crate.program_matrix.Matrix<T>, _ transform: RydshiftMirror.Owning<T, U>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ layout0: Layout0.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> crate.program_matrix.Matrix<U> where Witness1.Value == T, Witness2.Value == T, DropU.Value == U {
         var transform_1: RydshiftMirror.Owning<T, U> = transform
         var live_transform_1: Swift.Bool = true
         do throws(RydshiftMirror.Panic) {
@@ -681,7 +709,7 @@ extension crate.program_matrix.Matrix {
                 return try value.value.call(argument)
             }).dropping({ (dropped: U) throws(RydshiftMirror.Panic) -> () in
                 try DropU.drop(dropped)
-            }).collectVec(), DropU.self)
+            }).collectVec(RydshiftMirror.VecGrowth(Layout0.self)), DropU.self)
             if RydshiftMirror.Live.holds(live_transform_1) {
                 live_transform_1 = false
                 try transform_1.drop()
@@ -699,8 +727,8 @@ extension crate.program_matrix.Matrix {
 }
 
 extension crate.program_matrix.Matrix {
-    public static func identity<Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.DefaultWitness, Witness4: RydshiftMirror.FromWitness>(_ size: Swift.UInt, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> crate.program_matrix.Matrix<T> where Witness1.Value == T, Witness2.Value == T, Witness3.Value == T, Witness4.Value == T, Witness4.Source == Swift.UInt8 {
-        var matrix: crate.program_matrix.Matrix<T> = try crate.program_matrix.Matrix.new(size, size, try RydshiftMirror.Vec<T>.fromElem(try Witness3.`default`(), try RydshiftMirror.Integer<Swift.UInt>.mul(size, size, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (133 as Swift.UInt32), column: (67 as Swift.UInt32))), Witness2.self), RydshiftMirror.NoGlue<T>.self)
+    public static func identity<Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.DefaultWitness, Witness4: RydshiftMirror.FromWitness, Layout0: RydshiftMirror.TableItemsKind>(_ size: Swift.UInt, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> crate.program_matrix.Matrix<T> where Witness1.Value == T, Witness2.Value == T, Witness3.Value == T, Witness4.Value == T, Witness4.Source == Swift.UInt8 {
+        var matrix: crate.program_matrix.Matrix<T> = try crate.program_matrix.Matrix.new(size, size, try RydshiftMirror.Vec<T>.fromElem(try Witness3.`default`(), try RydshiftMirror.Integer<Swift.UInt>.mul(size, size, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (133 as Swift.UInt32), column: (67 as Swift.UInt32))), Witness2.self, RydshiftMirror.VecGrowth(Layout0.self)), RydshiftMirror.NoGlue<T>.self)
         do {
             let value = (0 as Swift.UInt)
             let value_1 = size

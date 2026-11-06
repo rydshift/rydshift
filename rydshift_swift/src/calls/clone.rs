@@ -60,20 +60,15 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             };
             let cloning = self.module.witness_type(element_proof, span)?;
-            let vector = self.ty(&proof.trait_ref.self_ty, span)?;
             let Some(value) = self.operands(arguments.iter(), out)?.into_iter().next() else {
                 self.module
                     .error(span, "rydshift: a method of a vector without the vector");
                 return None;
             };
             return Some(
-                SwiftExpression::TypeName(vector)
-                    .member("cloned")
-                    .call(vec![
-                        value.member("elements"),
-                        SwiftExpression::Metatype(cloning),
-                        dropping,
-                    ])
+                value
+                    .member("clone")
+                    .call(vec![SwiftExpression::Metatype(cloning), dropping])
                     .tried(),
             );
         }

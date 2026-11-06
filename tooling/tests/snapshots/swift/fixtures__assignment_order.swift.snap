@@ -62,7 +62,7 @@ extension crate {
                 value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_9)
             }
-            let grid: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt>> = try RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt>>.fromElem(try RydshiftMirror.Vec<Swift.UInt>.fromElem((0 as Swift.UInt), (2 as Swift.UInt), RydshiftMirror.Integer<Swift.UInt>.Clone.self), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.UInt>.Clone<RydshiftMirror.Integer<Swift.UInt>.Clone>.self)
+            let grid: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt>> = try RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt>>.fromElem(try RydshiftMirror.Vec<Swift.UInt>.fromElem((0 as Swift.UInt), (2 as Swift.UInt), RydshiftMirror.Integer<Swift.UInt>.Clone.self, RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.UInt>.Clone<RydshiftMirror.Integer<Swift.UInt>.Clone>.self, RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 let value_13: Swift.UInt = try crate.assignment_order.step(log, RydshiftMirror.Str("cell"), (9 as Swift.UInt))
                 let value_14 = grid

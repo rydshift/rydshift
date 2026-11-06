@@ -83,7 +83,7 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let log: crate.operand_order_places.Log = crate.operand_order_places.Log(RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.Str>>(RydshiftMirror.Vec<RydshiftMirror.Str>()))
+            let log: crate.operand_order_places.Log = crate.operand_order_places.Log(RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.Str>>(RydshiftMirror.Vec<RydshiftMirror.Str>(growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))))
             let value: Swift.UInt32 = (0 as Swift.UInt32)
             var cells: Swift.Array<Swift.UInt32> = Swift.Array<Swift.UInt32>(repeating: value, count: (4 as Swift.Int))
             do {
@@ -220,8 +220,8 @@ extension crate {
                 value_34 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("tuple: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                 try RydshiftMirror.Io.print(value_34)
             }
-            let items: RydshiftMirror.Vec<Swift.UInt32> = RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32)])
-            items.push(RydshiftMirror.Integer<Swift.UInt32>.tryFrom(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("pushed"), items.len, RydshiftMirror.NoGlue<Swift.UInt>.self)).unwrapOr((0 as Swift.UInt32)))
+            let items: RydshiftMirror.Vec<Swift.UInt32> = RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            try items.push(RydshiftMirror.Integer<Swift.UInt32>.tryFrom(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("pushed"), items.len, RydshiftMirror.NoGlue<Swift.UInt>.self)).unwrapOr((0 as Swift.UInt32)))
             do {
                 var value_38: RydshiftMirror.Arguments
                 let temporary_7: RydshiftMirror.RustString = try crate.operand_order_places.Log.take(log)
@@ -318,7 +318,7 @@ extension crate.operand_order_places.Log {
                 var temporary: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Str>>> = nil
                 do throws(RydshiftMirror.Panic) {
                     temporary = .`some`(try this._0.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (11 as Swift.UInt32), column: (16 as Swift.UInt32))))
-                    RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Str>> in
+                    try RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Str>> in
                         return temporary!
                     }, set: { (written: RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Str>>) -> () in
                         temporary! = written

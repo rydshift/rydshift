@@ -16,7 +16,7 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)])
+            let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value = values
                 let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (9 as Swift.UInt32), column: (11 as Swift.UInt32)))
@@ -101,7 +101,7 @@ extension crate {
                 value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("slice = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_18)
             }
-            let grid: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt8>> = try RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt8>>.fromElem(try RydshiftMirror.Vec<Swift.UInt8>.fromElem((0 as Swift.UInt8), (2 as Swift.UInt), RydshiftMirror.Integer<Swift.UInt8>.Clone.self), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.UInt8>.Clone<RydshiftMirror.Integer<Swift.UInt8>.Clone>.self)
+            let grid: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt8>> = try RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt8>>.fromElem(try RydshiftMirror.Vec<Swift.UInt8>.fromElem((0 as Swift.UInt8), (2 as Swift.UInt), RydshiftMirror.Integer<Swift.UInt8>.Clone.self, RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.UInt8>.Clone<RydshiftMirror.Integer<Swift.UInt8>.Clone>.self, RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 let value_22 = grid
                 let value_23 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_22.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (24 as Swift.UInt32), column: (9 as Swift.UInt32)))
@@ -136,7 +136,7 @@ extension crate {
                 value_32 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("grid = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                 try RydshiftMirror.Io.print(value_32)
             }
-            let names: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("ann")), RydshiftMirror.RustString(RydshiftMirror.Str("bob"))])
+            let names: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("ann")), RydshiftMirror.RustString(RydshiftMirror.Str("bob"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 let value_34: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("cy"))
                 let value_35 = names
@@ -162,7 +162,7 @@ extension crate {
         }
 
         public static func panic_case_vec_store_past_the_end() throws(RydshiftMirror.Panic) -> () {
-            let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)])
+            let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value = values
                 let value_1 = try RydshiftMirror.Bounds.checked((3 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (36 as Swift.UInt32), column: (11 as Swift.UInt32)))
@@ -187,7 +187,7 @@ extension crate {
         }
 
         public static func panic_case_vec_compound_store_past_the_end() throws(RydshiftMirror.Panic) -> () {
-            let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)])
+            let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value = values
                 let value_1 = try RydshiftMirror.Bounds.checked((7 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (42 as Swift.UInt32), column: (11 as Swift.UInt32)))
@@ -253,7 +253,7 @@ extension crate {
         }
 
         public static func panic_case_nested_store_past_the_end() throws(RydshiftMirror.Panic) -> () {
-            let grid: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt8>> = try RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt8>>.fromElem(try RydshiftMirror.Vec<Swift.UInt8>.fromElem((0 as Swift.UInt8), (2 as Swift.UInt), RydshiftMirror.Integer<Swift.UInt8>.Clone.self), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.UInt8>.Clone<RydshiftMirror.Integer<Swift.UInt8>.Clone>.self)
+            let grid: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt8>> = try RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt8>>.fromElem(try RydshiftMirror.Vec<Swift.UInt8>.fromElem((0 as Swift.UInt8), (2 as Swift.UInt), RydshiftMirror.Integer<Swift.UInt8>.Clone.self, RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.UInt8>.Clone<RydshiftMirror.Integer<Swift.UInt8>.Clone>.self, RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 let value = grid
                 let value_1 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (60 as Swift.UInt32), column: (9 as Swift.UInt32)))
@@ -280,7 +280,7 @@ extension crate {
         }
 
         public static func panic_case_empty_vec_store() throws(RydshiftMirror.Panic) -> () {
-            let values: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>()
+            let values: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 let value: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("first"))
                 let value_1 = values

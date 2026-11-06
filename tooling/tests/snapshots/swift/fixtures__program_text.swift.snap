@@ -91,7 +91,7 @@ extension crate {
                 return try (!trimmed.isEmpty).then({ () throws(RydshiftMirror.Panic) -> (Swift.UInt, RydshiftMirror.RustString, Swift.UInt) in
                     return (try RydshiftMirror.Integer<Swift.UInt>.add(index, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_text.rs", line: (66 as Swift.UInt32), column: (21 as Swift.UInt32))), RydshiftMirror.RustString(trimmed), try trimmed.splitWhitespace().count())
                 })
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (40 as Swift.Int), align: (8 as Swift.Int)))
         }
 
         public static func render_report(_ stats: crate.program_text.TextStats) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
@@ -208,15 +208,15 @@ extension crate {
                             return inner
                         }, RydshiftMirror.Holds.many).collectString()
                         if !word.isEmpty {
-                            let line_numbers: RydshiftMirror.Vec<Swift.UInt> = (try (try positions.entry(word)).orDefault(RydshiftMirror.Vec<Swift.UInt>.Default.self)).value
+                            let line_numbers: RydshiftMirror.Vec<Swift.UInt> = (try (try positions.entry(word)).orDefault(RydshiftMirror.Vec<Swift.UInt>.Default<RydshiftMirror.TableItems.Of<crate.program_text._Layout1>>.self)).value
                             if try RydshiftMirror.Option<Swift.UInt>.PartialEq<RydshiftMirror.Referred<Swift.UInt, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Integer<Swift.UInt>.PartialEq>>.ne(line_numbers.elements[...].last, Swift.Optional<Swift.UInt>.`some`(try RydshiftMirror.Integer<Swift.UInt>.add(line_number, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_text.rs", line: (117 as Swift.UInt32), column: (49 as Swift.UInt32))))) {
-                                line_numbers.push(try RydshiftMirror.Integer<Swift.UInt>.add(line_number, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_text.rs", line: (118 as Swift.UInt32), column: (39 as Swift.UInt32))))
+                                try line_numbers.push(try RydshiftMirror.Integer<Swift.UInt>.add(line_number, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_text.rs", line: (118 as Swift.UInt32), column: (39 as Swift.UInt32))))
                             }
                         }
                     }
                 }
             }
-            let rows: RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)> = try positions.intoIter().collectVec()
+            let rows: RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)> = try positions.intoIter().collectVec(RydshiftMirror.VecGrowth(size: (48 as Swift.Int), align: (8 as Swift.Int)))
             try RydshiftMirror.Sorts.sortBy(&rows.elements, { (left: (RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>), right: (RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
                 return try RydshiftMirror.RustString.Ord.cmp(left.0, right.0)
             }, RydshiftMirror.SortLayout(size: (48 as Swift.Int), copy: false, freeze: true))
@@ -224,7 +224,7 @@ extension crate {
         }
 
         public static func wrap_words(_ text: RydshiftMirror.Str, _ width: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.RustString> {
-            let lines: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>()
+            let lines: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             let current: RydshiftMirror.RustString = RydshiftMirror.RustString()
             do {
                 let value = text.splitWhitespace()
@@ -236,7 +236,7 @@ extension crate {
                             decided = (try RydshiftMirror.Integer<Swift.UInt>.add(try RydshiftMirror.Integer<Swift.UInt>.add(try RydshiftMirror.Chars(current.str).count(), separator, at: RydshiftMirror.Location(file: "fixtures/src/program_text.rs", line: (133 as Swift.UInt32), column: (35 as Swift.UInt32))), try RydshiftMirror.Chars(word).count(), at: RydshiftMirror.Location(file: "fixtures/src/program_text.rs", line: (133 as Swift.UInt32), column: (35 as Swift.UInt32)))) > width
                         }
                         if decided {
-                            lines.push(current.replace(with: try RydshiftMirror.RustString.Default.`default`()))
+                            try lines.push(current.replace(with: try RydshiftMirror.RustString.Default.`default`()))
                         }
                     }
                     if !current.isEmpty {
@@ -246,7 +246,7 @@ extension crate {
                 }
             }
             if !current.isEmpty {
-                lines.push(current)
+                try lines.push(current)
             }
             return lines
         }
@@ -277,7 +277,7 @@ extension crate {
                 }
                 let `class`: RydshiftMirror.Str = value
                 return (ch_1, `class`)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
@@ -379,7 +379,7 @@ extension crate {
                 var value_26: RydshiftMirror.Arguments
                 let value_27 = unicode.len
                 let value_28 = try RydshiftMirror.Chars(unicode).count()
-                let temporary_2: RydshiftMirror.Vec<RydshiftMirror.Str> = try unicode.splitWhitespace().collectVec()
+                let temporary_2: RydshiftMirror.Vec<RydshiftMirror.Str> = try unicode.splitWhitespace().collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_10: (Swift.UInt, Swift.UInt, RydshiftMirror.Vec<RydshiftMirror.Str>) = (value_27, value_28, temporary_2)
                 let value_29: Swift.UInt = args_10.0
                 let value_31 = RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -402,7 +402,7 @@ extension crate {
                     return argument0.trim()
                 }).filter({ (part: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.Bool in
                     return !part.isEmpty
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(temporary_3)
                 let value_35: RydshiftMirror.Vec<RydshiftMirror.Str> = args_12._0
                 let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -411,10 +411,10 @@ extension crate {
                 value_34 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("trim/split "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                 try RydshiftMirror.Io.print(value_34)
             }
-            let repeated: RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)> = try RydshiftMirror.Elements((try crate.program_text.concordance(text)).elements, .sequential).filter({ (parameter: (RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)) throws(RydshiftMirror.Panic) -> Swift.Bool in
+            let repeated: RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)> = try (try crate.program_text.concordance(text)).intoIter(.sequential).filter({ (parameter: (RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 let lines: RydshiftMirror.Vec<Swift.UInt> = parameter.1
                 return lines.len > (1 as Swift.UInt)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (48 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 var value_36: RydshiftMirror.Arguments
                 let args_14: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)>> = RydshiftMirror.Tuple1(repeated)
@@ -461,6 +461,20 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("(alloc::string::String, usize)")
+            }
+        }
+
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("usize")
             }
         }
     }
@@ -519,7 +533,7 @@ extension crate.program_text.TextStats {
             let word: RydshiftMirror.RustString = parameter.0
             let count: Swift.UInt = parameter.1
             return (word.str, count)
-        }).collectVec()
+        }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
         try RydshiftMirror.Sorts.sortBy(&words.elements, { (left: (RydshiftMirror.Str, Swift.UInt), right: (RydshiftMirror.Str, Swift.UInt)) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
             return try (try RydshiftMirror.Integer<Swift.UInt>.Ord.cmp(right.1, left.1)).thenWith({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
                 return try RydshiftMirror.Str.Ord.cmp(left.0, right.0)

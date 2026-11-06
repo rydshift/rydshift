@@ -25,7 +25,8 @@ public enum OwnedClone<Cloning: CloneWitness>: ToOwnedWitness {
 
 /// `impl<T: Clone> ToOwned for [T]`: `to_vec`, a vector of each element's clone, which a borrow
 /// of is its elements.
-public enum OwnedSlice<T, Cloning: CloneWitness>: ToOwnedWitness where Cloning.Value == T {
+public enum OwnedSlice<T, Cloning: CloneWitness, Items: TableItemsKind>: ToOwnedWitness
+where Cloning.Value == T {
     public typealias Value = ArraySlice<T>
     public typealias Owned = Vec<T>
 
@@ -33,9 +34,10 @@ public enum OwnedSlice<T, Cloning: CloneWitness>: ToOwnedWitness where Cloning.V
     public static func toOwned(
         _ value: ArraySlice<T>, _ dropping: ((Vec<T>) throws(Panic) -> Void)?
     ) throws(Panic) -> Vec<T> {
-        guard let dropping else { return try Vec<T>.cloned(value, Cloning.self) }
-        return try Vec<T>.cloned(value, Cloning.self) { (element: T) throws(Panic) in
-            try dropping(Vec(elements: [element]))
+        let growth = VecGrowth(Items.self)
+        guard let dropping else { return try Vec<T>.cloned(value, Cloning.self, growth) }
+        return try Vec<T>.cloned(value, Cloning.self, growth) { (element: T) throws(Panic) in
+            try dropping(Vec(elements: [element], growth: growth))
         }
     }
 

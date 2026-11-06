@@ -107,8 +107,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         // A collection built from values is handed what it builds itself with, and a
         // map or a set of the tree the layout it sorts them by.
         let built = self.built_collection(method.method, site.output, span);
-        let layouts =
-            built.and_then(|(kind, collection)| self.building_layouts(kind, collection, span));
+        let layouts = built
+            .and_then(|(kind, collection)| self.building_layouts(kind, collection, span))
+            .or_else(|| self.built_vector(method.method, site.output, span));
         match (method.method, built) {
             (StdTraitMethodName::FromIterator, Some((kind, collection))) => {
                 proof.nested =

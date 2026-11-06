@@ -6,7 +6,7 @@ import fixtures_dependency_base_0_1_0
 
 extension crate {
     public enum sorted_callbacks {
-        public static func callbacks<T, Witness1: RydshiftMirror.CloneWitness, DropT: RydshiftMirror.DropGlue>(_ keys: Swift.ArraySlice<T>, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(T, RydshiftMirror.Owning<Swift.UInt8>)> where Witness1.Value == T, DropT.Value == T {
+        public static func callbacks<T, Witness1: RydshiftMirror.CloneWitness, DropT: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ keys: Swift.ArraySlice<T>, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(T, RydshiftMirror.Owning<Swift.UInt8>)> where Witness1.Value == T, DropT.Value == T {
             return try (try RydshiftMirror.Elements(keys, .coercible).zip(RydshiftMirror.RustRangeFrom<Swift.UInt8>((0 as Swift.UInt8), RydshiftMirror.OverflowChecks.checked))).map({ (parameter: (T, Swift.UInt8)) throws(RydshiftMirror.Panic) -> (T, RydshiftMirror.Owning<Swift.UInt8>) in
                 let key: T = parameter.0
                 let position: Swift.UInt8 = parameter.1
@@ -42,11 +42,11 @@ extension crate {
                     throw dropping
                 }
                 try dropped.1.drop()
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(crate.sorted_callbacks._Composed0<Layout0, RydshiftMirror.TableItems.Of<crate.sorted_callbacks._Layout0>>.self))
         }
 
         public static func called<T, Witness1: RydshiftMirror.OrdWitness, Witness2: RydshiftMirror.PartialOrdWitness, Witness3: RydshiftMirror.PartialEqWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness, DropT: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ keys: Swift.ArraySlice<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ layout0: Layout0.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness2.Value == T, Witness2.Other == T, Witness3.Value == T, Witness3.Other == T, Witness4.Value == T, Witness5.Value == T, DropT.Value == T {
-            let shown: RydshiftMirror.Vec<(T, Swift.UInt8)> = try RydshiftMirror.Elements((try fixtures_dependency_base_0_1_0.crate.by_key(try crate.sorted_callbacks.callbacks(keys, Witness4.self, DropT.self), Witness1.self, Witness2.self, Witness3.self, Layout0.self, DropT.self)).elements, .sequential).dropping({ (dropped: (T, RydshiftMirror.Owning<Swift.UInt8>)) throws(RydshiftMirror.Panic) -> () in
+            let shown: RydshiftMirror.Vec<(T, Swift.UInt8)> = try (try fixtures_dependency_base_0_1_0.crate.by_key(try crate.sorted_callbacks.callbacks(keys, Witness4.self, RydshiftMirror.TableItems.Of<Layout0>.self, DropT.self), Witness1.self, Witness2.self, Witness3.self, Layout0.self, DropT.self)).intoIter(.sequential).dropping({ (dropped: (T, RydshiftMirror.Owning<Swift.UInt8>)) throws(RydshiftMirror.Panic) -> () in
                 do throws(RydshiftMirror.Panic) {
                     try DropT.drop(dropped.0)
                 } catch let dropping {
@@ -142,7 +142,7 @@ extension crate {
                 }
             }).dropping({ (dropped: (T, Swift.UInt8)) throws(RydshiftMirror.Panic) -> () in
                 try DropT.drop(dropped.0)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.sorted_callbacks._Composed1<Layout0, crate.sorted_callbacks._Layout1>>.self))
             var live_shown: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -188,14 +188,14 @@ extension crate {
                     live_first = false
                     let value = ((2 as Swift.Int32), first)
                     live_second = false
-                    let sorted: RydshiftMirror.Vec<(Swift.Int32, RydshiftMirror.Owning<Swift.UInt8>)> = try fixtures_dependency_base_0_1_0.crate.by_key(RydshiftMirror.Vec<(Swift.Int32, RydshiftMirror.Owning<Swift.UInt8>)>(elements: [value, ((1 as Swift.Int32), second)]), RydshiftMirror.Integer<Swift.Int32>.Ord.self, RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self, RydshiftMirror.Integer<Swift.Int32>.PartialEq.self, crate.sorted_callbacks._Layout0.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+                    let sorted: RydshiftMirror.Vec<(Swift.Int32, RydshiftMirror.Owning<Swift.UInt8>)> = try fixtures_dependency_base_0_1_0.crate.by_key(RydshiftMirror.Vec<(Swift.Int32, RydshiftMirror.Owning<Swift.UInt8>)>(elements: [value, ((1 as Swift.Int32), second)], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))), RydshiftMirror.Integer<Swift.Int32>.Ord.self, RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self, RydshiftMirror.Integer<Swift.Int32>.PartialEq.self, crate.sorted_callbacks._Layout2.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
                     var live_sorted: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         let shown: RydshiftMirror.Vec<(Swift.Int32, Swift.UInt8)> = try RydshiftMirror.Elements(sorted.elements[...], .coercible).map({ (parameter: (Swift.Int32, RydshiftMirror.Owning<Swift.UInt8>)) throws(RydshiftMirror.Panic) -> (Swift.Int32, Swift.UInt8) in
                             let key: Swift.Int32 = parameter.0
                             let callback: RydshiftMirror.Owning<Swift.UInt8> = parameter.1
                             return (key, try callback.call())
-                        }).collectVec()
+                        }).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
                         do {
                             var value_1: RydshiftMirror.Arguments
                             let args: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(Swift.Int32, Swift.UInt8)>> = RydshiftMirror.Tuple1(shown)
@@ -211,13 +211,13 @@ extension crate {
                             let temporary: Swift.Array<RydshiftMirror.RustString> = try [RydshiftMirror.Str("pear"), RydshiftMirror.Str("fig"), RydshiftMirror.Str("pear"), RydshiftMirror.Str("apple")].map({ (argument0: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                                 return RydshiftMirror.RustString(argument0)
                             })
-                            try crate.sorted_callbacks.called(temporary[...], RydshiftMirror.RustString.Ord.self, RydshiftMirror.RustString.PartialOrd.self, RydshiftMirror.RustString.PartialEq.self, RydshiftMirror.RustString.Clone.self, RydshiftMirror.RustString.Debug.self, crate.sorted_callbacks._Layout2.self, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
+                            try crate.sorted_callbacks.called(temporary[...], RydshiftMirror.RustString.Ord.self, RydshiftMirror.RustString.PartialOrd.self, RydshiftMirror.RustString.PartialEq.self, RydshiftMirror.RustString.Clone.self, RydshiftMirror.RustString.Debug.self, crate.sorted_callbacks._Layout3.self, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
                         }
-                        try crate.sorted_callbacks.called([((2 as Swift.UInt64), ("b" as Swift.Unicode.Scalar)), ((1 as Swift.UInt64), ("z" as Swift.Unicode.Scalar)), ((2 as Swift.UInt64), ("a" as Swift.Unicode.Scalar))][...], RydshiftMirror.TupleOrd<RydshiftMirror.Integer<Swift.UInt64>.Ord, RydshiftMirror.Char.Ord>.self, RydshiftMirror.TuplePartialOrd<RydshiftMirror.Integer<Swift.UInt64>.PartialOrd, RydshiftMirror.Ordered<Swift.Unicode.Scalar>>.self, RydshiftMirror.TuplePartialEq<RydshiftMirror.Integer<Swift.UInt64>.PartialEq, RydshiftMirror.Primitive<Swift.Unicode.Scalar>>.self, RydshiftMirror.TupleClone<RydshiftMirror.Integer<Swift.UInt64>.Clone, RydshiftMirror.Copied<Swift.Unicode.Scalar>>.self, RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt64>.Debug, RydshiftMirror.Char.Debug>.self, crate.sorted_callbacks._Layout3.self, RydshiftMirror.NoGlue<(Swift.UInt64, Swift.Unicode.Scalar)>.self)
+                        try crate.sorted_callbacks.called([((2 as Swift.UInt64), ("b" as Swift.Unicode.Scalar)), ((1 as Swift.UInt64), ("z" as Swift.Unicode.Scalar)), ((2 as Swift.UInt64), ("a" as Swift.Unicode.Scalar))][...], RydshiftMirror.TupleOrd<RydshiftMirror.Integer<Swift.UInt64>.Ord, RydshiftMirror.Char.Ord>.self, RydshiftMirror.TuplePartialOrd<RydshiftMirror.Integer<Swift.UInt64>.PartialOrd, RydshiftMirror.Ordered<Swift.Unicode.Scalar>>.self, RydshiftMirror.TuplePartialEq<RydshiftMirror.Integer<Swift.UInt64>.PartialEq, RydshiftMirror.Primitive<Swift.Unicode.Scalar>>.self, RydshiftMirror.TupleClone<RydshiftMirror.Integer<Swift.UInt64>.Clone, RydshiftMirror.Copied<Swift.Unicode.Scalar>>.self, RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt64>.Debug, RydshiftMirror.Char.Debug>.self, crate.sorted_callbacks._Layout4.self, RydshiftMirror.NoGlue<(Swift.UInt64, Swift.Unicode.Scalar)>.self)
                         let many: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), (40 as Swift.UInt32)).map({ (value_3: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                             return try RydshiftMirror.Integer<Swift.UInt32>.rem(RydshiftMirror.Integer<Swift.UInt32>.wrappingMul(value_3, (7 as Swift.UInt32)), (5 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/dependent/src/sorted_callbacks.rs", line: (42 as Swift.UInt32), column: (49 as Swift.UInt32)))
-                        }).collectVec()
-                        try crate.sorted_callbacks.called(many.elements[...], RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.Integer<Swift.UInt32>.PartialEq.self, RydshiftMirror.Integer<Swift.UInt32>.Clone.self, RydshiftMirror.Integer<Swift.UInt32>.Debug.self, crate.sorted_callbacks._Layout4.self, RydshiftMirror.NoGlue<Swift.UInt32>.self)
+                        }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                        try crate.sorted_callbacks.called(many.elements[...], RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.Integer<Swift.UInt32>.PartialEq.self, RydshiftMirror.Integer<Swift.UInt32>.Clone.self, RydshiftMirror.Integer<Swift.UInt32>.Debug.self, crate.sorted_callbacks._Layout5.self, RydshiftMirror.NoGlue<Swift.UInt32>.self)
                         if RydshiftMirror.Live.holds(live_sorted) {
                             live_sorted = false
                             try RydshiftMirror.Panics.dropAll(sorted.elements, { (element: (Swift.Int32, RydshiftMirror.Owning<Swift.UInt8>)) throws(RydshiftMirror.Panic) -> () in
@@ -263,15 +263,15 @@ extension crate {
 
         public enum _Layout0: RydshiftMirror.TypeLayoutKind {
             public static var rust: RydshiftMirror.RustLayout {
-                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (1 as Swift.UInt128), end: (18446744073709551615 as Swift.UInt128)))
             }
 
             public static var layout: RydshiftMirror.SortLayout {
-                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
             public static func name() -> RydshiftMirror.Str {
-                return RydshiftMirror.Str("i32")
+                return RydshiftMirror.Str("alloc::boxed::Box<dyn core::ops::function::Fn() -> u8>")
             }
         }
 
@@ -291,6 +291,20 @@ extension crate {
 
         public enum _Layout2: RydshiftMirror.TypeLayoutKind {
             public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("i32")
+            }
+        }
+
+        public enum _Layout3: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
                     return RydshiftMirror.RustLayout(size: (24 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (0 as Swift.UInt128), end: (9223372036854775807 as Swift.UInt128)))
             }
 
@@ -303,7 +317,7 @@ extension crate {
             }
         }
 
-        public enum _Layout3: RydshiftMirror.TypeLayoutKind {
+        public enum _Layout4: RydshiftMirror.TypeLayoutKind {
             public static var rust: RydshiftMirror.RustLayout {
                     return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (8 as Swift.Int), bytes: (4 as Swift.Int), start: (0 as Swift.UInt128), end: (1114111 as Swift.UInt128)))
             }
@@ -317,7 +331,7 @@ extension crate {
             }
         }
 
-        public enum _Layout4: RydshiftMirror.TypeLayoutKind {
+        public enum _Layout5: RydshiftMirror.TypeLayoutKind {
             public static var rust: RydshiftMirror.RustLayout {
                     return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
             }
@@ -328,6 +342,31 @@ extension crate {
 
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("u32")
+            }
+        }
+
+        public enum _Composed0<Part0: RydshiftMirror.TableItemsKind, Part1: RydshiftMirror.TableItemsKind>: RydshiftMirror.TableItemsKind {
+            public static var rust: Swift.Optional<RydshiftMirror.RustLayout> {
+                    if case .`some`(let part0) = Part0.rust {
+                        if case .`some`(let part1) = Part1.rust {
+                            return RydshiftMirror.RustLayout.univariant([part0, part1], RydshiftMirror.LayoutRepr.rust, maybeUnsized: true)
+                        }
+                    }
+                    return nil
+            }
+        }
+
+        public enum _Composed1<Part0: RydshiftMirror.TypeLayoutKind, Part1: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout.univariant([Part0.rust, Part1.rust], RydshiftMirror.LayoutRepr.rust, maybeUnsized: true)
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: Part0.layout.copy && Part1.layout.copy, freeze: Part0.layout.freeze && Part1.layout.freeze)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("("), Part0.name(), RydshiftMirror.Str(", "), Part1.name(), RydshiftMirror.Str(")")])
             }
         }
     }

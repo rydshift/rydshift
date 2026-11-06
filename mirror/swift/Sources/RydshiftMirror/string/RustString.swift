@@ -238,9 +238,10 @@ extension RustString {
         bytes[...]
     }
 
-    /// `into_bytes`: the text's bytes, as a vector of its own.
+    /// `into_bytes`: the text's bytes, as a vector of its own, of the buffer whose capacity the
+    /// string does not keep.
     public func intoBytes() -> Vec<UInt8> {
-        Vec(elements: bytes)
+        Vec(elements: bytes, growth: .bytes, cap: nil)
     }
 
     /// `FromStr` of `String`, whose error is `Infallible`: a string of the text.

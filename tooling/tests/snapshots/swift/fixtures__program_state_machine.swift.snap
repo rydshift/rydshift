@@ -111,7 +111,7 @@ extension crate {
             public typealias Value = crate.program_state_machine.EventLog
 
             public static func `default`() throws(RydshiftMirror.Panic) -> crate.program_state_machine.EventLog {
-                return crate.program_state_machine.EventLog(messages: try RydshiftMirror.Vec<RydshiftMirror.RustString>.Default.`default`())
+                return crate.program_state_machine.EventLog(messages: try RydshiftMirror.Vec<RydshiftMirror.RustString>.Default<RydshiftMirror.TableItems.Of<crate.program_state_machine._Layout0>>.`default`())
             }
         }
 
@@ -134,7 +134,7 @@ extension crate {
                     })]
                     value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(": "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
                     value = try RydshiftMirror.RustString.format(value_1)
-                    value_5.push(value)
+                    try value_5.push(value)
                 }
                 return
             }
@@ -482,7 +482,7 @@ extension crate {
             public typealias Value = crate.program_state_machine.TrafficLight
 
             public static func `default`() throws(RydshiftMirror.Panic) -> crate.program_state_machine.TrafficLight {
-                return crate.program_state_machine.TrafficLight(state: try crate.program_state_machine.impl7.`default`(), history: try RydshiftMirror.Option<RydshiftMirror.Box<crate.program_state_machine.History>>.Default.`default`(), observers: try RydshiftMirror.Vec<RydshiftMirror.Rc<RydshiftMirror.RefCell<any crate.program_state_machine.Object_Observer>>>.Default.`default`())
+                return crate.program_state_machine.TrafficLight(state: try crate.program_state_machine.impl7.`default`(), history: try RydshiftMirror.Option<RydshiftMirror.Box<crate.program_state_machine.History>>.Default.`default`(), observers: try RydshiftMirror.Vec<RydshiftMirror.Rc<RydshiftMirror.RefCell<any crate.program_state_machine.Object_Observer>>>.Default<RydshiftMirror.TableItems.Of<crate.program_state_machine._Layout1>>.`default`())
             }
         }
 
@@ -1053,7 +1053,7 @@ extension crate {
             public typealias Value = crate.program_state_machine.VendingMachine
 
             public static func `default`() throws(RydshiftMirror.Panic) -> crate.program_state_machine.VendingMachine {
-                return crate.program_state_machine.VendingMachine(state: try crate.program_state_machine.impl23.`default`(), sales: try RydshiftMirror.Vec<(RydshiftMirror.RustString, Swift.UInt32)>.Default.`default`(), observers: try RydshiftMirror.Vec<RydshiftMirror.Rc<RydshiftMirror.RefCell<any crate.program_state_machine.Object_Observer>>>.Default.`default`())
+                return crate.program_state_machine.VendingMachine(state: try crate.program_state_machine.impl23.`default`(), sales: try RydshiftMirror.Vec<(RydshiftMirror.RustString, Swift.UInt32)>.Default<RydshiftMirror.TableItems.Of<crate.program_state_machine._Layout2>>.`default`(), observers: try RydshiftMirror.Vec<RydshiftMirror.Rc<RydshiftMirror.RefCell<any crate.program_state_machine.Object_Observer>>>.Default<RydshiftMirror.TableItems.Of<crate.program_state_machine._Layout1>>.`default`())
             }
         }
 
@@ -1344,6 +1344,48 @@ extension crate {
                 throw panic_5
             }
         }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (24 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (0 as Swift.UInt128), end: (9223372036854775807 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("alloc::string::String")
+            }
+        }
+
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (1 as Swift.UInt128), end: (18446744073709551615 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("alloc::rcs::rc::Rc<core::cell::RefCell<dyn fixtures::program_state_machine::Observer>>")
+            }
+        }
+
+        public enum _Layout2: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (32 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (0 as Swift.UInt128), end: (9223372036854775807 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("(alloc::string::String, u32)")
+            }
+        }
     }
 }
 
@@ -1363,7 +1405,7 @@ extension crate.program_state_machine.TrafficLight {
             do {
                 let value = this.value.observers
                 live_observer = false
-                value.push(observer)
+                try value.push(observer)
             }
             if RydshiftMirror.Live.holds(live_observer) {
                 live_observer = false
@@ -1506,7 +1548,7 @@ extension crate.program_state_machine.TrafficLight {
     }
 
     public static func history(_ this: crate.program_state_machine.TrafficLight) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Str> {
-        let result: RydshiftMirror.Vec<RydshiftMirror.Str> = RydshiftMirror.Vec<RydshiftMirror.Str>()
+        let result: RydshiftMirror.Vec<RydshiftMirror.Str> = RydshiftMirror.Vec<RydshiftMirror.Str>(growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
         var current: Swift.Optional<crate.program_state_machine.History> = this.history.map({ (held: RydshiftMirror.Box<crate.program_state_machine.History>) -> crate.program_state_machine.History in
             return held.value
         })
@@ -1518,7 +1560,7 @@ extension crate.program_state_machine.TrafficLight {
                         break block_2
                     }
                     let item: crate.program_state_machine.History = value!
-                    result.push(item.description.str)
+                    try result.push(item.description.str)
                     do {
                         let value_1: Swift.Optional<crate.program_state_machine.History> = item.previous.map({ (held_1: RydshiftMirror.Box<crate.program_state_machine.History>) -> crate.program_state_machine.History in
                             return held_1.value
@@ -1551,7 +1593,7 @@ extension crate.program_state_machine.VendingMachine {
             do {
                 let value = this.value.observers
                 live_observer = false
-                value.push(observer)
+                try value.push(observer)
             }
             if RydshiftMirror.Live.holds(live_observer) {
                 live_observer = false
@@ -1620,7 +1662,7 @@ extension crate.program_state_machine.VendingMachine {
                 if !(credit_1 >= price) {
                     break block_4
                 }
-                this.value.sales.push((try RydshiftMirror.RustString.Clone.clone(item, at: RydshiftMirror.Location(file: "fixtures/src/program_state_machine.rs", line: (168 as Swift.UInt32), column: (39 as Swift.UInt32))), price))
+                try this.value.sales.push((try RydshiftMirror.RustString.Clone.clone(item, at: RydshiftMirror.Location(file: "fixtures/src/program_state_machine.rs", line: (168 as Swift.UInt32), column: (39 as Swift.UInt32))), price))
                 value = (crate.program_state_machine.VendingState.Dispensing(item: item, change: try RydshiftMirror.Integer<Swift.UInt32>.sub(credit_1, price, at: RydshiftMirror.Location(file: "fixtures/src/program_state_machine.rs", line: (172 as Swift.UInt32), column: (33 as Swift.UInt32)))), (0 as Swift.UInt32))
                 break block
             }

@@ -468,7 +468,7 @@ extension crate {
             try RydshiftMirror.Sorts.sort(&words, RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialOrd<RydshiftMirror.Str.PartialOrd>.self, RydshiftMirror.SortLayout(size: (16 as Swift.Int), copy: true, freeze: true))
             let lengths: RydshiftMirror.Vec<Swift.UInt> = try RydshiftMirror.Elements(words[...], .coercible).map({ (word: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.UInt in
                 return word.len
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 var value_22: RydshiftMirror.Arguments
                 let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt>> = RydshiftMirror.Tuple1(lengths)
@@ -790,9 +790,9 @@ extension crate {
             }
             do {
                 var value_14: RydshiftMirror.Arguments
-                let temporary: RydshiftMirror.Vec<crate.comparison_semantics.Tag> = RydshiftMirror.Vec<crate.comparison_semantics.Tag>(elements: [upper, lower])
+                let temporary: RydshiftMirror.Vec<crate.comparison_semantics.Tag> = RydshiftMirror.Vec<crate.comparison_semantics.Tag>(elements: [upper, lower], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 let value_15 = temporary
-                let temporary_1: RydshiftMirror.Vec<crate.comparison_semantics.Tag> = RydshiftMirror.Vec<crate.comparison_semantics.Tag>(elements: [lower, upper])
+                let temporary_1: RydshiftMirror.Vec<crate.comparison_semantics.Tag> = RydshiftMirror.Vec<crate.comparison_semantics.Tag>(elements: [lower, upper], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 let args_8: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.Vec<crate.comparison_semantics.Tag>.PartialEq<crate.comparison_semantics.impl4>.eq(value_15, temporary_1, at: RydshiftMirror.Location(file: "fixtures/src/comparison_semantics.rs", line: (178 as Swift.UInt32), column: (26 as Swift.UInt32))))
                 let value_16: Swift.Bool = args_8._0
                 let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

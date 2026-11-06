@@ -462,7 +462,7 @@ impl<'ir> Lowering<'ir, '_> {
                 return self.fill_with(arguments, output, span, out);
             }
             LibraryFunction::SliceRotateRight => (Called::Method("rotateRight"), Panics::May),
-            LibraryFunction::VecAppend => (Called::Method("append"), Panics::Never),
+            LibraryFunction::VecAppend => (Called::Method("append"), Panics::May),
             LibraryFunction::SliceSplitFirst => {
                 return self.split_end(Split::First, arguments, span, out);
             }

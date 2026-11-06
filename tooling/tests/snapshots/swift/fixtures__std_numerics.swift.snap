@@ -767,10 +767,10 @@ extension crate {
             }
             let rounded: RydshiftMirror.Vec<Swift.Double> = try RydshiftMirror.Elements([(1.4 as Swift.Double), (2.6 as Swift.Double)][...], .coercible).copied().map({ (argument0: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double in
                 return RydshiftMirror.Floating<Swift.Double>.ceil(argument0)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
             let magnitudes: RydshiftMirror.Vec<Swift.Int32> = try RydshiftMirror.Elements([(-1 as Swift.Int32), (2 as Swift.Int32)][...], .coercible).copied().map({ (argument0_1: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                 return try RydshiftMirror.Integer<Swift.Int32>.abs(argument0_1)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_253: RydshiftMirror.Arguments
                 let args_80: (RydshiftMirror.Vec<Swift.Double>, RydshiftMirror.Vec<Swift.Int32>) = (rounded, magnitudes)

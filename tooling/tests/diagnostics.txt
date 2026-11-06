@@ -51,6 +51,9 @@ internal: rydshift: `Location::caller` without its caller location
 internal: rydshift: `Ord::clamp` without its caller location
 internal: rydshift: a `#[track_caller]` function as a value without its caller location
 internal: rydshift: a `NonZero` without the integer it holds
+internal: rydshift: a collection made without the layout it grows by
+internal: rydshift: a hash map built without the layout it grows by
+internal: rydshift: a vector made without the layout it grows by
 internal: rydshift: a wrapper of an integer without the integer it holds
 internal: rydshift: a checked index without its caller location
 internal: rydshift: a checked operator without its caller location
@@ -221,7 +224,6 @@ internal: rydshift: a downcast without its trait object
 internal: rydshift: a formatted argument without its trait
 internal: rydshift: a function value that is not a function
 internal: rydshift: a later operand makes a temporary that outlives this value, and the order of their drops on a panic is not generated yet
-internal: rydshift: a hash map built without the layout it grows by
 internal: rydshift: a layout its item is not handed
 internal: rydshift: a poll test without its value
 internal: rydshift: a range of a tree without its record

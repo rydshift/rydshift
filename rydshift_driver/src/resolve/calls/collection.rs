@@ -3,12 +3,14 @@
 use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
 use rustc_span::{Span, sym};
 use rydshift_ir::call::{Proof, StdTraitMethodName};
-use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
+use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::super::body::BodyResolver;
 use super::site::CallSite;
+use crate::resolve::paths::std_path;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The records of a collection function whose result is `ty`: for one that builds a
@@ -69,6 +71,39 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// The collection a conversion to `output` builds from values: `output` itself, or the
+    /// What the vector `method` makes, gathered from an iterator or made by `From` or `Into`,
+    /// grows by: the layout of its elements.
+    pub(super) fn built_vector(
+        &self,
+        method: StdTraitMethodName,
+        output: Ty<'tcx>,
+        span: Span,
+    ) -> Option<LayoutSite> {
+        let tcx = self.resolver.tcx;
+        let gathered = method == StdTraitMethodName::FromIterator;
+        let made = if gathered
+            && let TyKind::Adt(adt, arguments) = output.kind()
+            && [sym::Option, sym::Result]
+                .into_iter()
+                .any(|item| tcx.is_diagnostic_item(item, adt.did()))
+        {
+            arguments.types().next()?
+        } else if gathered || matches!(method, StdTraitMethodName::From | StdTraitMethodName::Into)
+        {
+            output
+        } else {
+            return None;
+        };
+        let TyKind::Adt(adt, arguments) = made.kind() else {
+            return None;
+        };
+        if StdType::parse(&std_path(tcx, adt.did())) != Some(StdType::Vec) {
+            return None;
+        }
+        let element = arguments.types().next()?;
+        Some(self.resolver.growth_layout_site(self.owner, span, element))
+    }
+
     /// collection an `Option` or a `Result` holds when an iterator is gathered into one.
     pub(super) fn built_collection(
         &self,

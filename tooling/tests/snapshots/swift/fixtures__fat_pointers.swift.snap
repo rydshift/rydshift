@@ -490,10 +490,10 @@ extension crate {
                                     try crate.fat_pointers.Log._drop(place_1.value)
                                 }
                                 return (crate.fat_pointers.Dyn_Observer.Placed<crate.fat_pointers.impl2>(place_1, value_19) as any crate.fat_pointers.Object_Observer)
-                            })])
+                            })], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                             var live_observers: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
-                                observers.push(RydshiftMirror.Rc<crate.fat_pointers.Log>(crate.fat_pointers.Log(prefix: RydshiftMirror.Str("second"))).unsized({ (place_2: RydshiftMirror.MutRef<crate.fat_pointers.Log>) -> any crate.fat_pointers.Object_Observer in
+                                try observers.push(RydshiftMirror.Rc<crate.fat_pointers.Log>(crate.fat_pointers.Log(prefix: RydshiftMirror.Str("second"))).unsized({ (place_2: RydshiftMirror.MutRef<crate.fat_pointers.Log>) -> any crate.fat_pointers.Object_Observer in
                                     let value_20 = { () throws(RydshiftMirror.Panic) -> () in
                                         try crate.fat_pointers.Log._drop(place_2.value)
                                     }

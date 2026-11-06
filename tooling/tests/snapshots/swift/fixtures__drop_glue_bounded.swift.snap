@@ -649,7 +649,7 @@ extension crate {
                 })
             }).dropping({ (dropped: crate.drop_glue_bounded.Guard<Swift.UInt32>) throws(RydshiftMirror.Panic) -> () in
                 try crate.drop_glue_bounded.Guard<Swift.UInt32>._drop(dropped, RydshiftMirror.NoGlue<Swift.UInt32>.self)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             var live_guards: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -673,7 +673,7 @@ extension crate {
                     var live__pair: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
-                            let _full: crate.drop_glue_bounded.Slot<RydshiftMirror.Vec<Swift.Int32>> = crate.drop_glue_bounded.Slot<RydshiftMirror.Vec<Swift.Int32>>.Full(RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32)]), _destructor: { (place: RydshiftMirror.MutRef<crate.drop_glue_bounded.Slot<RydshiftMirror.Vec<Swift.Int32>>>) throws(RydshiftMirror.Panic) -> () in
+                            let _full: crate.drop_glue_bounded.Slot<RydshiftMirror.Vec<Swift.Int32>> = crate.drop_glue_bounded.Slot<RydshiftMirror.Vec<Swift.Int32>>.Full(RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), _destructor: { (place: RydshiftMirror.MutRef<crate.drop_glue_bounded.Slot<RydshiftMirror.Vec<Swift.Int32>>>) throws(RydshiftMirror.Panic) -> () in
                                 try crate.drop_glue_bounded.impl3<RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>>.drop(place, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.Int32>>.self)
                             })
                             do throws(RydshiftMirror.Panic) {

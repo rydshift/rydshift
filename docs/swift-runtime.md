@@ -24,7 +24,13 @@ tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std
 `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String`, `Vec` and `Box` are
 final classes (`RustString`, `Vec`, `Box`) that hold what they own alone, so a move shares the
 object (and a type may hold itself through a box, which a Swift value cannot) and
-a `&mut` of one is the object; its iterators (`iter/`) are subclasses of `Iter`, each adapter
+a `&mut` of one is the object; a `Vec` keeps `RawVec`'s cap beside its elements and moves it as
+each operation of Rust's does, by the layout of its elements (`VecGrowth`, `vec/Capacity.swift`),
+which the code that makes it knows or is handed as a hash map's growth is, and which is unknown
+only where nothing can hand it (a destructor's, an island's, a framework's array, a heap's or a
+string's buffer until they keep theirs), where reading the capacity fails, saying so; a `collect`
+takes the path Rust's `SpecFromIter` takes, a vector's own `IntoIter` kept and an
+`InPlaceIterable` adapter of one gathered in its buffer (`Iter.inPlace`); its iterators (`iter/`) are subclasses of `Iter`, each adapter
 and source ported from the standard library of the pinned toolchain, which is what they are
 held to: each overrides the methods of `Iterator` its Rust type overrides (`advance_by`,
 `nth`, `fold`, `try_fold` and their kin) and forwards them as it does, so the program's

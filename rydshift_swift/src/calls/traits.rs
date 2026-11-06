@@ -101,7 +101,7 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 let (source, target) = self.conversion(target, arguments, span)?;
                 let value = self.one(arguments, span, out)?;
-                self.converted(value, source, target, span)
+                self.converted(value, source, target, call.layouts, span)
             }
             StdTraitMethodName::TryFrom | StdTraitMethodName::TryInto => {
                 let target = if method.method == StdTraitMethodName::TryFrom {

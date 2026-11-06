@@ -54,7 +54,7 @@ extension crate {
             let total: RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>> = RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>>(RydshiftMirror.Cell<Swift.Int32>((0 as Swift.Int32)))
             var live_total: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                var bus: crate.closure_captures.Bus = crate.closure_captures.Bus(listeners: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.Int32, ()>>())
+                var bus: crate.closure_captures.Bus = crate.closure_captures.Bus(listeners: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.Int32, ()>>(growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))))
                 var live_bus: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     let listener_total: RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>> = try RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>>.Clone.clone(total, at: RydshiftMirror.Location(file: "fixtures/src/closure_captures.rs", line: (31 as Swift.UInt32), column: (26 as Swift.UInt32)))
@@ -486,7 +486,7 @@ extension crate.closure_captures.Bus {
             do {
                 let value = this.value.listeners
                 live_listener = false
-                value.push(listener)
+                try value.push(listener)
             }
             if RydshiftMirror.Live.holds(live_listener) {
                 live_listener = false

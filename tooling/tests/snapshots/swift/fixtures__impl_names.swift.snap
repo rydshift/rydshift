@@ -171,7 +171,7 @@ extension crate {
         public static func all_spoken<T, Witness1: crate.impl_names.Spoken, DropT: RydshiftMirror.DropGlue>(_ items: Swift.ArraySlice<T>, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.RustString> where Witness1.Value == T, DropT.Value == T {
             return try RydshiftMirror.Elements(items, .coercible).map({ (argument: T) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                 return try Witness1.spoken(argument)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {

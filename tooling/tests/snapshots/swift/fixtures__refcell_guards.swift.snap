@@ -108,7 +108,7 @@ extension crate {
                         var temporary_2: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>>> = nil
                         do throws(RydshiftMirror.Panic) {
                             temporary_2 = .`some`(try values.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/refcell_guards.rs", line: (24 as Swift.UInt32), column: (16 as Swift.UInt32))))
-                            RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>> in
+                            try RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>> in
                                 return temporary_2!
                             }, set: { (written: RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>>) -> () in
                                 temporary_2! = written
@@ -187,7 +187,7 @@ extension crate {
                         var temporary_2: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>>> = nil
                         do throws(RydshiftMirror.Panic) {
                             temporary_2 = .`some`(try values.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/refcell_guards.rs", line: (33 as Swift.UInt32), column: (20 as Swift.UInt32))))
-                            RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>> in
+                            try RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>> in
                                 return temporary_2!
                             }, set: { (written: RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>>) -> () in
                                 temporary_2! = written
@@ -253,7 +253,7 @@ extension crate {
                 var temporary_1: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>>> = nil
                 do throws(RydshiftMirror.Panic) {
                     temporary_1 = .`some`(try values.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/refcell_guards.rs", line: (43 as Swift.UInt32), column: (12 as Swift.UInt32))))
-                    RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>> in
+                    try RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>> in
                         return temporary_1!
                     }, set: { (written: RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>>) -> () in
                         temporary_1! = written
@@ -382,7 +382,7 @@ extension crate {
                     dropped_3.drop()
                 }
             }
-            let values: RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>>(RydshiftMirror.Vec<Swift.Int32>())
+            let values: RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>>(RydshiftMirror.Vec<Swift.Int32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
             try crate.refcell_guards.grow(values, (4 as Swift.UInt))
             do {
                 var temporary_4: Swift.Optional<RydshiftMirror.Ref<RydshiftMirror.Vec<Swift.Int32>>> = nil
@@ -433,7 +433,7 @@ extension crate {
                     }, set: { (written_1: RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>>) -> () in
                         `guard` = written_1
                     }).value.value.clear()
-                    RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>> in
+                    try RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>> in
                         return `guard`
                     }, set: { (written_2: RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>>) -> () in
                         `guard` = written_2
@@ -447,7 +447,7 @@ extension crate {
                         var temporary_5: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>>> = nil
                         do throws(RydshiftMirror.Panic) {
                             temporary_5 = .`some`(try values.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/refcell_guards.rs", line: (66 as Swift.UInt32), column: (16 as Swift.UInt32))))
-                            RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>> in
+                            try RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>> in
                                 return temporary_5!
                             }, set: { (written_3: RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>>) -> () in
                                 temporary_5! = written_3

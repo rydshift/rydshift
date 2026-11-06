@@ -169,11 +169,13 @@ impl<'ir> Lowering<'ir, '_> {
                     .unsupported(Some(span), "gathering an iterator into this type");
             }
         };
-        Some(
-            iterator
-                .member(&stops.method(name))
-                .call(Vec::new())
-                .tried(),
-        )
+        // A vector grows by the layout its `FromIterator` is handed.
+        let handed = if name == "Vec" {
+            let layouts = built.and_then(|call| call.layouts);
+            vec![self.vec_growth(layouts, span)?]
+        } else {
+            Vec::new()
+        };
+        Some(iterator.member(&stops.method(name)).call(handed).tried())
     }
 }

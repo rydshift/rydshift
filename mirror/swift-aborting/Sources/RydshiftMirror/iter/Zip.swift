@@ -3,6 +3,9 @@
 /// a count of its own, and reads no item of the longer side past the shorter's end; where it
 /// may read them so only uncoerced, a fold of it does.
 public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
+    /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
+    override var inPlace: VecBuffer? { left.inPlace }
+
     public typealias Item = (Left, Right)
 
     let left: Iter<Left>

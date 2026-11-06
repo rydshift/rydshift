@@ -6,7 +6,7 @@ import RydshiftMirror
 extension crate {
     public enum float_single_precision {
         public static func values() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Float> {
-            return RydshiftMirror.Vec<Swift.Float>(elements: [(0.1 as Swift.Float), (0.2 as Swift.Float), (1.0 as Swift.Float) / (3.0 as Swift.Float), (16777216.0 as Swift.Float), (3.4028235e38 as Swift.Float), (1.1754944e-38 as Swift.Float), (1.1920929e-7 as Swift.Float), Swift.Float((1.401298464324817e-45 as Swift.Double)), -(0.0 as Swift.Float), Swift.Float.infinity])
+            return RydshiftMirror.Vec<Swift.Float>(elements: [(0.1 as Swift.Float), (0.2 as Swift.Float), (1.0 as Swift.Float) / (3.0 as Swift.Float), (16777216.0 as Swift.Float), (3.4028235e38 as Swift.Float), (1.1754944e-38 as Swift.Float), (1.1920929e-7 as Swift.Float), Swift.Float((1.401298464324817e-45 as Swift.Double)), -(0.0 as Swift.Float), Swift.Float.infinity], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {

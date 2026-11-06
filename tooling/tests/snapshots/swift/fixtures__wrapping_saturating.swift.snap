@@ -804,7 +804,7 @@ extension crate {
         }
 
         public static func values() throws(RydshiftMirror.Panic) -> () {
-            let sorted: RydshiftMirror.Vec<Swift.UInt8> = RydshiftMirror.Vec<Swift.UInt8>(elements: [(3 as Swift.UInt8), (1 as Swift.UInt8), (2 as Swift.UInt8)])
+            let sorted: RydshiftMirror.Vec<Swift.UInt8> = RydshiftMirror.Vec<Swift.UInt8>(elements: [(3 as Swift.UInt8), (1 as Swift.UInt8), (2 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             try RydshiftMirror.Sorts.sort(&sorted.elements, RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, RydshiftMirror.SortLayout(size: (1 as Swift.Int), copy: true, freeze: true))
             do {
                 var value: RydshiftMirror.Arguments
@@ -906,7 +906,7 @@ extension crate {
             let wrapped: Swift.UInt8 = try RydshiftMirror.Elements([(200 as Swift.UInt8), (100 as Swift.UInt8)], .positional).accumulate((0 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.wrappingAdd)
             let saturated: Swift.UInt8 = try RydshiftMirror.Elements([(200 as Swift.UInt8), (100 as Swift.UInt8)][...], .coercible).accumulate((0 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.saturatingAdd)
             let product: Swift.UInt8 = try RydshiftMirror.Elements([(16 as Swift.UInt8), (17 as Swift.UInt8)][...], .coercible).accumulate((1 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.wrappingMul)
-            let held: Swift.UInt16 = try RydshiftMirror.Elements(RydshiftMirror.Vec<Swift.UInt16>(elements: [(300 as Swift.UInt16), (300 as Swift.UInt16)]).elements, .positional).accumulate((1 as Swift.UInt16), RydshiftMirror.Integer<Swift.UInt16>.saturatingMul)
+            let held: Swift.UInt16 = try RydshiftMirror.Vec<Swift.UInt16>(elements: [(300 as Swift.UInt16), (300 as Swift.UInt16)], growth: RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (2 as Swift.Int))).intoIter(.positional).accumulate((1 as Swift.UInt16), RydshiftMirror.Integer<Swift.UInt16>.saturatingMul)
             do {
                 var value_28: RydshiftMirror.Arguments
                 let args_12: (Swift.UInt8, Swift.UInt8, Swift.UInt8, Swift.UInt16) = (wrapped, saturated, product, held)

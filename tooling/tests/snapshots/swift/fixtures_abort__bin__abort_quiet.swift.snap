@@ -43,7 +43,7 @@ public enum crate {
                 return crate.Guard(field0)
             }).dropping({ (dropped: crate.Guard) -> () in
                 crate.Guard._drop(dropped)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             var live_values: Swift.Bool = true
             do {
                 do {

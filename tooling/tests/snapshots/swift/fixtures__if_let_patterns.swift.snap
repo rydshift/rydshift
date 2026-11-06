@@ -573,7 +573,7 @@ extension crate {
                         break block_1
                     }
                     let vec: RydshiftMirror.Vec<Swift.Int32> = value!
-                    vec.push((42 as Swift.Int32))
+                    try vec.push((42 as Swift.Int32))
                     return Swift.Int32(truncatingIfNeeded: vec.len)
                 }
                 return (0 as Swift.Int32)
@@ -819,7 +819,7 @@ extension crate {
             }
             do {
                 var value_40: RydshiftMirror.Arguments
-                let args_32: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.if_let_patterns.test_if_let_with_mutable_binding(Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>.`some`(RydshiftMirror.Vec<Swift.Int32>())))
+                let args_32: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.if_let_patterns.test_if_let_with_mutable_binding(Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>.`some`(RydshiftMirror.Vec<Swift.Int32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))))
                 let value_41: Swift.Int32 = args_32._0
                 let args_33: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_41, formatter_19)

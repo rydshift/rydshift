@@ -284,7 +284,7 @@ extension crate {
                 value_13 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_13)
             }
-            let shapes: RydshiftMirror.Vec<crate.mutable_bindings.Shape> = RydshiftMirror.Vec<crate.mutable_bindings.Shape>(elements: [crate.mutable_bindings.Shape.Circle(radius: (1 as Swift.Int32)), crate.mutable_bindings.Shape.Rectangle(width: (2 as Swift.Int32), height: (3 as Swift.Int32)), crate.mutable_bindings.Shape.Empty])
+            let shapes: RydshiftMirror.Vec<crate.mutable_bindings.Shape> = RydshiftMirror.Vec<crate.mutable_bindings.Shape>(elements: [crate.mutable_bindings.Shape.Circle(radius: (1 as Swift.Int32)), crate.mutable_bindings.Shape.Rectangle(width: (2 as Swift.Int32), height: (3 as Swift.Int32)), crate.mutable_bindings.Shape.Empty], growth: RydshiftMirror.VecGrowth(size: (12 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value_15 = shapes
                 block_6: for index: Swift.Int in value_15.elements.indices {
@@ -369,7 +369,7 @@ extension crate {
                 value_27 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
                 try RydshiftMirror.Io.print(value_27)
             }
-            var list: Swift.Optional<RydshiftMirror.Vec<Swift.Int32>> = Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>.`some`(RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32)]))
+            var list: Swift.Optional<RydshiftMirror.Vec<Swift.Int32>> = Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>.`some`(RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
             block_7: do {
                 block_8: do {
                     let value_31: RydshiftMirror.MutRef<Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>> = RydshiftMirror.MutRef(get: { () -> Swift.Optional<RydshiftMirror.Vec<Swift.Int32>> in
@@ -381,7 +381,7 @@ extension crate {
                         break block_8
                     }
                     let values: RydshiftMirror.Vec<Swift.Int32> = value_31.value!
-                    values.push((2 as Swift.Int32))
+                    try values.push((2 as Swift.Int32))
                     break block_7
                 }
             }

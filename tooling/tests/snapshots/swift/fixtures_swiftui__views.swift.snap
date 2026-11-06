@@ -334,7 +334,7 @@ extension crate {
                     let value_4 = temporary.str
                     let value_5 = RydshiftApple.Bridge.platformText(value_4)
                     return SwiftUI.Text(verbatim: value_5)
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(size: (0 as Swift.Int), align: (1 as Swift.Int)))
                 _ = this.platform
                 let value_6 = this.ids
                 let value_7 = rows
@@ -556,7 +556,7 @@ extension crate {
             _ = platform
             let value_18 = RydshiftMirror.Str("b")
             let value_19 = RydshiftApple.Bridge.platformText(value_18)
-            let rows: RydshiftMirror.Vec<SwiftUI.Text> = RydshiftMirror.Vec<SwiftUI.Text>(elements: [value_20, SwiftUI.Text(verbatim: value_19)])
+            let rows: RydshiftMirror.Vec<SwiftUI.Text> = RydshiftMirror.Vec<SwiftUI.Text>(elements: [value_20, SwiftUI.Text(verbatim: value_19)], growth: RydshiftMirror.VecGrowth(size: (0 as Swift.Int), align: (1 as Swift.Int)))
             _ = platform
             let value_21 = [(1 as Swift.Int64), (1 as Swift.Int64)][...]
             let value_22 = rows

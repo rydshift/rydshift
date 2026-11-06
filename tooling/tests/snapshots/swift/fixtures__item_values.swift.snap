@@ -179,7 +179,7 @@ extension crate {
         })
 
         public static func EMPTY() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt32> {
-            return RydshiftMirror.Vec<Swift.UInt32>()
+            return RydshiftMirror.Vec<Swift.UInt32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         }
 
         nonisolated(unsafe) public static var TABLE: Swift.Array<Swift.UInt32> = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.Array<Swift.UInt32> in
@@ -393,13 +393,13 @@ extension crate {
                 value_11 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("again = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                 try RydshiftMirror.Io.print(value_11)
             }
-            let first: crate.item_values.Profile = crate.item_values.Profile(name: RydshiftMirror.RustString(RydshiftMirror.Str("ann")), tags: RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("a"))]), frame: crate.item_values.UNIT, level: (1 as Swift.UInt8))
+            let first: crate.item_values.Profile = crate.item_values.Profile(name: RydshiftMirror.RustString(RydshiftMirror.Str("ann")), tags: RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("a"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))), frame: crate.item_values.UNIT, level: (1 as Swift.UInt8))
             let value_15 = RydshiftMirror.RustString(RydshiftMirror.Str("bob"))
             var updated_3: crate.item_values.Profile = try crate.item_values.impl11.clone(first, at: RydshiftMirror.Location(file: "fixtures/src/item_values.rs", line: (121 as Swift.UInt32), column: (17 as Swift.UInt32)))
             updated_3.name = value_15
             updated_3.level = (2 as Swift.UInt8)
             var second: crate.item_values.Profile = updated_3
-            second.tags.push(RydshiftMirror.RustString(RydshiftMirror.Str("b")))
+            try second.tags.push(RydshiftMirror.RustString(RydshiftMirror.Str("b")))
             do {
                 let value_16 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), second.frame.cells.count, at: RydshiftMirror.Location(file: "fixtures/src/item_values.rs", line: (124 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 second.frame.cells[value_16] = (9 as Swift.UInt8)
@@ -536,7 +536,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_14)
             }
             let grown: RydshiftMirror.Vec<Swift.UInt32> = try crate.item_values.EMPTY()
-            grown.push((1 as Swift.UInt32))
+            try grown.push((1 as Swift.UInt32))
             let fresh: RydshiftMirror.Vec<Swift.UInt32> = try crate.item_values.EMPTY()
             do {
                 var value_18: RydshiftMirror.Arguments
@@ -563,12 +563,12 @@ extension crate {
             do {
                 let value_24 = rows
                 let value_25 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_24.count, at: RydshiftMirror.Location(file: "fixtures/src/item_values.rs", line: (157 as Swift.UInt32), column: (5 as Swift.UInt32)))
-                value_24[value_25].push((4 as Swift.UInt32))
+                try value_24[value_25].push((4 as Swift.UInt32))
             }
             do {
                 let value_26 = rows
                 let value_27 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_26.count, at: RydshiftMirror.Location(file: "fixtures/src/item_values.rs", line: (158 as Swift.UInt32), column: (5 as Swift.UInt32)))
-                value_26[value_27].push((5 as Swift.UInt32))
+                try value_26[value_27].push((5 as Swift.UInt32))
             }
             do {
                 var value_28: RydshiftMirror.Arguments

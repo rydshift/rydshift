@@ -144,7 +144,7 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let bytes: RydshiftMirror.Vec<Swift.UInt8> = RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8), (2 as Swift.UInt8), (250 as Swift.UInt8), (255 as Swift.UInt8)])
+            let bytes: RydshiftMirror.Vec<Swift.UInt8> = RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8), (2 as Swift.UInt8), (250 as Swift.UInt8), (255 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.UInt64> = RydshiftMirror.Tuple1(try crate.island_slices.total(bytes.elements[...]))
@@ -302,7 +302,7 @@ extension crate {
                 value_28 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("halve: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_29)
                 try RydshiftMirror.Io.print(value_28)
             }
-            let numbers: RydshiftMirror.Vec<Swift.UInt32> = RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32), (3 as Swift.UInt32), (4 as Swift.UInt32), (5 as Swift.UInt32)])
+            let numbers: RydshiftMirror.Vec<Swift.UInt32> = RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32), (3 as Swift.UInt32), (4 as Swift.UInt32), (5 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             try crate.island_slices.scale(RydshiftMirror.MutSlice(vector: numbers), (3 as Swift.UInt32))
             do {
                 var value_30: RydshiftMirror.Arguments
@@ -388,7 +388,7 @@ extension crate {
         }
 
         public static func panic_case_what_a_slice_had_changed_before_a_panic_stays_changed() throws(RydshiftMirror.Panic) -> () {
-            let holder: crate.island_slices.Holder = crate.island_slices.Holder(values: RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32), (300 as Swift.UInt32), (4 as Swift.UInt32)]))
+            let holder: crate.island_slices.Holder = crate.island_slices.Holder(values: RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32), (300 as Swift.UInt32), (4 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
             var live_holder: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 try crate.island_slices.double_each(try RydshiftMirror.MutSlice(vector: holder.values).to((2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/islands/src/island_slices.rs", line: (145 as Swift.UInt32), column: (35 as Swift.UInt32))))

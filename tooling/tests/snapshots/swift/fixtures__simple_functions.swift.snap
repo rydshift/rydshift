@@ -39,11 +39,11 @@ extension crate {
         }
 
         public static func process_list_items(_ input_list: RydshiftMirror.Vec<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.RustString> {
-            let processed_items: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>()
+            let processed_items: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             block: for current_item: RydshiftMirror.RustString in input_list.elements {
                 let trimmed_item: RydshiftMirror.RustString = RydshiftMirror.RustString(current_item.str.trim())
                 if !trimmed_item.isEmpty {
-                    processed_items.push(trimmed_item)
+                    try processed_items.push(trimmed_item)
                 }
             }
             return processed_items
@@ -123,7 +123,7 @@ extension crate {
             }
             do {
                 var value_14: RydshiftMirror.Arguments
-                let temporary_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.simple_functions.process_list_items(RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str(" first ")), RydshiftMirror.RustString(RydshiftMirror.Str(" ")), RydshiftMirror.RustString(RydshiftMirror.Str("second"))]))
+                let temporary_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.simple_functions.process_list_items(RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str(" first ")), RydshiftMirror.RustString(RydshiftMirror.Str(" ")), RydshiftMirror.RustString(RydshiftMirror.Str("second"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
                 let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_1)
                 let value_15: RydshiftMirror.Vec<RydshiftMirror.RustString> = args_12._0
                 let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -134,7 +134,7 @@ extension crate {
             }
             do {
                 var value_16: RydshiftMirror.Arguments
-                let temporary_2: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.simple_functions.process_list_items(RydshiftMirror.Vec<RydshiftMirror.RustString>())
+                let temporary_2: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.simple_functions.process_list_items(RydshiftMirror.Vec<RydshiftMirror.RustString>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
                 let args_14: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_2)
                 let value_17: RydshiftMirror.Vec<RydshiftMirror.RustString> = args_14._0
                 let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

@@ -156,7 +156,7 @@ extension crate {
         public static func bumped_places() throws(RydshiftMirror.Panic) -> (Swift.Int32, crate.value_semantics.Point, RydshiftMirror.Vec<Swift.Int32>) {
             var local: Swift.Int32 = (1 as Swift.Int32)
             var point: crate.value_semantics.Point = crate.value_semantics.Point(horizontal: (2 as Swift.Int32), vertical: (3 as Swift.Int32))
-            let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(4 as Swift.Int32), (5 as Swift.Int32), (6 as Swift.Int32)])
+            let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(4 as Swift.Int32), (5 as Swift.Int32), (6 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value = RydshiftMirror.MutRef(get: { () -> Swift.Int32 in
                     return local
@@ -236,7 +236,7 @@ extension crate {
         public static func takes() throws(RydshiftMirror.Panic) -> (crate.value_semantics.Holder, RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.Int32>) {
             let holder: crate.value_semantics.Holder = crate.value_semantics.Holder(text: RydshiftMirror.RustString(RydshiftMirror.Str("held")), value: (7 as Swift.Int32))
             let text: RydshiftMirror.RustString = holder.text.replace(with: try RydshiftMirror.RustString.Default.`default`())
-            let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(4 as Swift.Int32), (5 as Swift.Int32)])
+            let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(4 as Swift.Int32), (5 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             let value = values
             let value_1 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/value_semantics.rs", line: (82 as Swift.UInt32), column: (44 as Swift.UInt32)))
             let value_2 = RydshiftMirror.MutRef(get: { () -> Swift.Int32 in
@@ -252,7 +252,7 @@ extension crate {
             let value_7 = value_3.elements[value_4]
             let value_5 = values
             let value_6 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_5.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/value_semantics.rs", line: (83 as Swift.UInt32), column: (42 as Swift.UInt32)))
-            return (value_8, value_9, RydshiftMirror.Vec<Swift.Int32>(elements: [value_7, value_5.elements[value_6], old]))
+            return (value_8, value_9, RydshiftMirror.Vec<Swift.Int32>(elements: [value_7, value_5.elements[value_6], old], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
         }
 
         public static func memory_places() throws(RydshiftMirror.Panic) -> (RydshiftMirror.RustString, RydshiftMirror.RustString, crate.value_semantics.Point, RydshiftMirror.Vec<RydshiftMirror.RustString>) {
@@ -279,7 +279,7 @@ extension crate {
                 point.horizontal = written_2
             })
             _ = RydshiftMirror.Memory.replace(&value_2.value, (8 as Swift.Int32))
-            let values: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("left")), RydshiftMirror.RustString(RydshiftMirror.Str("right"))])
+            let values: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("left")), RydshiftMirror.RustString(RydshiftMirror.Str("right"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             let value_3: (RydshiftMirror.MutSlice<RydshiftMirror.RustString>, RydshiftMirror.MutSlice<RydshiftMirror.RustString>) = try RydshiftMirror.MutSlice(vector: values).splitAtMut((1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/value_semantics.rs", line: (97 as Swift.UInt32), column: (46 as Swift.UInt32)))
             let left_values: RydshiftMirror.MutSlice<RydshiftMirror.RustString> = value_3.0
             let right_values: RydshiftMirror.MutSlice<RydshiftMirror.RustString> = value_3.1
@@ -292,7 +292,7 @@ extension crate {
             let value_7 = values
             let value_8 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_7.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/value_semantics.rs", line: (99 as Swift.UInt32), column: (51 as Swift.UInt32)))
             let taken_element: RydshiftMirror.RustString = value_7.elements[value_8].replace(with: try RydshiftMirror.RustString.Default.`default`())
-            values.push(taken_element)
+            try values.push(taken_element)
             return (taken_local, replaced_local, point, values)
         }
 
@@ -328,9 +328,9 @@ extension crate {
         }
 
         public static func cloned_vector() throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>) {
-            let original: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32)])
+            let original: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             let clone: RydshiftMirror.Vec<Swift.Int32> = try RydshiftMirror.Vec<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>.clone(original, at: RydshiftMirror.Location(file: "fixtures/src/value_semantics.rs", line: (126 as Swift.UInt32), column: (30 as Swift.UInt32)))
-            clone.push((3 as Swift.Int32))
+            try clone.push((3 as Swift.Int32))
             return (original, clone)
         }
 
@@ -358,7 +358,7 @@ extension crate {
         }
 
         public static func nested_mutation() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>> {
-            let values: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>>(elements: [RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32)]), RydshiftMirror.Vec<Swift.Int32>(elements: [(3 as Swift.Int32)])])
+            let values: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>>(elements: [RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.Int32>(elements: [(3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 let value = values
                 let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/value_semantics.rs", line: (144 as Swift.UInt32), column: (11 as Swift.UInt32)))
@@ -374,7 +374,7 @@ extension crate {
             do {
                 let value_5 = values
                 let value_6 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_5.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/value_semantics.rs", line: (145 as Swift.UInt32), column: (11 as Swift.UInt32)))
-                value_5.elements[value_6].push((4 as Swift.Int32))
+                try value_5.elements[value_6].push((4 as Swift.Int32))
             }
             return values
         }
@@ -512,7 +512,7 @@ extension crate {
                 value_24 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("memory_places = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
                 try RydshiftMirror.Io.print(value_24)
             }
-            block_2: for values: RydshiftMirror.Vec<Swift.Int32> in [RydshiftMirror.Vec<Swift.Int32>(), RydshiftMirror.Vec<Swift.Int32>(elements: [(0 as Swift.Int32)]), RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)])] {
+            block_2: for values: RydshiftMirror.Vec<Swift.Int32> in [RydshiftMirror.Vec<Swift.Int32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.Int32>(elements: [(0 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))] {
                 do {
                     var value_26: RydshiftMirror.Arguments
                     let temporary_8: RydshiftMirror.Vec<Swift.Int32> = try crate.value_semantics.mutate_all(try RydshiftMirror.Vec<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>.clone(values, at: RydshiftMirror.Location(file: "fixtures/src/value_semantics.rs", line: (196 as Swift.UInt32), column: (69 as Swift.UInt32))))

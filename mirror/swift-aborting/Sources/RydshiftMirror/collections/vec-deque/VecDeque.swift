@@ -29,7 +29,7 @@ public final class VecDeque<T> {
     /// `FromIterator`: the items gathered into a vector, as `Vec`'s `FromIterator` gathers them,
     /// which becomes the deque.
     public static func gathered(_ items: Iter<T>) -> VecDeque<T> {
-        VecDeque(elements: items.collectVec().elements)
+        VecDeque(elements: items.collectVec(.unknown).elements)
     }
 
     /// Where the element `index` from the front is in the ring.

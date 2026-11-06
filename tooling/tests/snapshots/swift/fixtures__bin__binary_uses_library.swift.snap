@@ -191,7 +191,7 @@ public enum crate {
         }
         do {
             var value_37: RydshiftMirror.Arguments
-            let temporary_2: RydshiftMirror.Vec<Swift.UInt> = try fixtures.crate.library_api.produce_all([crate.Word(RydshiftMirror.Str("one")), crate.Word(RydshiftMirror.Str("three"))][...], crate.impl1.self, RydshiftMirror.NoGlue<crate.Word>.self)
+            let temporary_2: RydshiftMirror.Vec<Swift.UInt> = try fixtures.crate.library_api.produce_all([crate.Word(RydshiftMirror.Str("one")), crate.Word(RydshiftMirror.Str("three"))][...], crate.impl1.self, RydshiftMirror.TableItems.Of<crate._Layout0>.self, RydshiftMirror.NoGlue<crate.Word>.self)
             let args_14: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt>> = RydshiftMirror.Tuple1(temporary_2)
             let value_38: RydshiftMirror.Vec<Swift.UInt> = args_14._0
             let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -328,6 +328,20 @@ public enum crate {
                 }
             })
             throw panic_2
+        }
+    }
+
+    public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+        public static var rust: RydshiftMirror.RustLayout {
+                return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int))
+        }
+
+        public static var layout: RydshiftMirror.SortLayout {
+                return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+        }
+
+        public static func name() -> RydshiftMirror.Str {
+            return RydshiftMirror.Str("usize")
         }
     }
 

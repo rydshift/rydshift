@@ -264,7 +264,7 @@ extension crate {
         public static func sorted(_ map: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt32> {
             let keys: RydshiftMirror.Vec<Swift.UInt32> = try map.keys().map({ (key: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 return key.key
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             try RydshiftMirror.Sorts.sortUnstable(&keys.elements, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.SortLayout(size: (4 as Swift.Int), copy: true, freeze: true))
             return keys
         }

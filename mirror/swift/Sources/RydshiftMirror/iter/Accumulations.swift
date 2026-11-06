@@ -48,38 +48,38 @@ func foldStepped<I, Witness0: IteratorWitness, Total>(
 
 extension Vec {
     /// `FromIterator<T>` of a vector.
-    public enum FromIterator: FromIteratorWitness {
+    public enum FromIterator<Items: TableItemsKind>: FromIteratorWitness {
         public typealias Value = Vec<T>
         public typealias A = T
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
             throws(Panic) -> Vec<T> where Witness0.Value == I, Witness0.Item == T
         {
-            try madeIterator(iterable, witness0).collectVec()
+            try madeIterator(iterable, witness0).collectVec(VecGrowth(Items.self))
         }
     }
 
     /// `FromIterator<Option<T>>` of `Option<Vec<T>>`: the payloads, until one is `None`.
-    public enum FromOptions: FromIteratorWitness {
+    public enum FromOptions<Items: TableItemsKind>: FromIteratorWitness {
         public typealias Value = Vec<T>?
         public typealias A = T?
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
             throws(Panic) -> Vec<T>? where Witness0.Value == I, Witness0.Item == T?
         {
-            try madeIterator(iterable, witness0).collectOptionVec()
+            try madeIterator(iterable, witness0).collectOptionVec(VecGrowth(Items.self))
         }
     }
 
     /// `FromIterator<Result<T, E>>` of `Result<Vec<T>, E>`: what is `Ok`, until one is an `Err`.
-    public enum FromResults<E>: FromIteratorWitness {
+    public enum FromResults<E, Items: TableItemsKind>: FromIteratorWitness {
         public typealias Value = RustResult<Vec<T>, E>
         public typealias A = RustResult<T, E>
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
             throws(Panic) -> RustResult<Vec<T>, E> where Witness0.Value == I, Witness0.Item == RustResult<T, E>
         {
-            try madeIterator(iterable, witness0).collectResultVec()
+            try madeIterator(iterable, witness0).collectResultVec(VecGrowth(Items.self))
         }
     }
 }

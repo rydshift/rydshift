@@ -74,22 +74,20 @@ extension MutSlice {
 }
 
 extension Slices {
-    /// `repeat` of a slice of primitives, whose size is Rust's: `count` copies of its elements,
-    /// one after another. A count whose elements a `usize` does not count, or whose bytes pass
-    /// `isize::MAX`, panics.
-    public static func `repeat`(_ slice: ArraySlice<T>, _ count: Swift.UInt) -> Vec<T> {
-        guard count > 0 else { return Vec() }
+    /// `repeat`: `count` copies of the slice's elements, one after another, in a vector made with
+    /// room for them. A count whose elements a `usize` does not count panics at `repeat`'s
+    /// `expect`, and one whose bytes pass `isize::MAX` as `with_capacity` does.
+    public static func `repeat`(_ slice: ArraySlice<T>, _ count: Swift.UInt, _ growth: VecGrowth)-> Vec<T>
+    {
+        guard count > 0 else { return Vec(growth: growth) }
         let (capacity, overflowed) = Swift.UInt(slice.count).multipliedReportingOverflow(by: count)
-        let size = Swift.UInt(MemoryLayout<T>.size)
-        let (bytes, past) = capacity.multipliedReportingOverflow(by: size)
-        if overflowed || past || bytes > Swift.UInt(Swift.Int.max) {
+        if overflowed {
             Panics.raise(
                 "capacity overflow", at: StdLocations.current.slices.repeatCapacityOverflow)
         }
-        var elements: [T] = []
-        guard capacity > 0 else { return Vec(elements: elements) }
-        elements.reserveCapacity(Swift.Int(clamping: capacity))
-        for _ in 0..<count { elements.append(contentsOf: slice) }
-        return Vec(elements: elements)
+        let vector = Vec<T>.withCapacity(capacity, growth)
+        guard capacity > 0 else { return vector }
+        for _ in 0..<count { vector.elements.append(contentsOf: slice) }
+        return vector
     }
 }

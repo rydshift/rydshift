@@ -382,7 +382,7 @@ extension crate.static_vs_instance_methods.Calculator {
     }
 
     public static func get_supported_operations() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.RustString> {
-        return RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("add")), RydshiftMirror.RustString(RydshiftMirror.Str("subtract")), RydshiftMirror.RustString(RydshiftMirror.Str("multiply")), RydshiftMirror.RustString(RydshiftMirror.Str("divide"))])
+        return RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("add")), RydshiftMirror.RustString(RydshiftMirror.Str("subtract")), RydshiftMirror.RustString(RydshiftMirror.Str("multiply")), RydshiftMirror.RustString(RydshiftMirror.Str("divide"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
     }
 }
 

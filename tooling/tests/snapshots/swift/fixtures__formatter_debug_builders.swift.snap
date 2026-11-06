@@ -182,9 +182,9 @@ extension crate {
             }
             do {
                 var value_10: RydshiftMirror.Arguments
-                let temporary: crate.formatter_debug_builders.Bag = crate.formatter_debug_builders.Bag(RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8), (2 as Swift.UInt8)]))
+                let temporary: crate.formatter_debug_builders.Bag = crate.formatter_debug_builders.Bag(RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8), (2 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
                 let value_11 = temporary
-                let temporary_1: crate.formatter_debug_builders.Bag = crate.formatter_debug_builders.Bag(RydshiftMirror.Vec<Swift.UInt8>())
+                let temporary_1: crate.formatter_debug_builders.Bag = crate.formatter_debug_builders.Bag(RydshiftMirror.Vec<Swift.UInt8>(growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
                 let args_8: (crate.formatter_debug_builders.Bag, crate.formatter_debug_builders.Bag) = (value_11, temporary_1)
                 let value_12: crate.formatter_debug_builders.Bag = args_8.0
                 let value_14 = RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -199,7 +199,7 @@ extension crate {
             }
             do {
                 var value_15: RydshiftMirror.Arguments
-                let temporary_2: crate.formatter_debug_builders.Table = crate.formatter_debug_builders.Table(RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)>(elements: [(RydshiftMirror.Str("a"), (1 as Swift.Int32)), (RydshiftMirror.Str("b"), (-2 as Swift.Int32))]))
+                let temporary_2: crate.formatter_debug_builders.Table = crate.formatter_debug_builders.Table(RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)>(elements: [(RydshiftMirror.Str("a"), (1 as Swift.Int32)), (RydshiftMirror.Str("b"), (-2 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
                 let args_10: RydshiftMirror.Tuple1<crate.formatter_debug_builders.Table> = RydshiftMirror.Tuple1(temporary_2)
                 let value_16: crate.formatter_debug_builders.Table = args_10._0
                 let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -210,7 +210,7 @@ extension crate {
             }
             do {
                 var value_17: RydshiftMirror.Arguments
-                let temporary_3: crate.formatter_debug_builders.Table = crate.formatter_debug_builders.Table(RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)>(elements: [(RydshiftMirror.Str("a"), (1 as Swift.Int32))]))
+                let temporary_3: crate.formatter_debug_builders.Table = crate.formatter_debug_builders.Table(RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)>(elements: [(RydshiftMirror.Str("a"), (1 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
                 let args_12: RydshiftMirror.Tuple1<crate.formatter_debug_builders.Table> = RydshiftMirror.Tuple1(temporary_3)
                 let value_18: crate.formatter_debug_builders.Table = args_12._0
                 let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -221,7 +221,7 @@ extension crate {
             }
             do {
                 var value_19: RydshiftMirror.Arguments
-                let temporary_4: crate.formatter_debug_builders.Tags = crate.formatter_debug_builders.Tags(RydshiftMirror.Vec<Swift.Unicode.Scalar>(elements: [("x" as Swift.Unicode.Scalar), ("y" as Swift.Unicode.Scalar)]))
+                let temporary_4: crate.formatter_debug_builders.Tags = crate.formatter_debug_builders.Tags(RydshiftMirror.Vec<Swift.Unicode.Scalar>(elements: [("x" as Swift.Unicode.Scalar), ("y" as Swift.Unicode.Scalar)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
                 let args_14: (crate.formatter_debug_builders.Tags, crate.formatter_debug_builders.Secret) = (temporary_4, crate.formatter_debug_builders.Secret(shown: (3 as Swift.UInt8)))
                 let value_20: crate.formatter_debug_builders.Tags = args_14.0
                 let value_22 = RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -237,7 +237,7 @@ extension crate {
             do {
                 var value_23: RydshiftMirror.Arguments
                 let value_24 = crate.formatter_debug_builders.Pair((2 as Swift.UInt8), RydshiftMirror.Str("x"))
-                let temporary_5: crate.formatter_debug_builders.Bag = crate.formatter_debug_builders.Bag(RydshiftMirror.Vec<Swift.UInt8>(elements: [(4 as Swift.UInt8)]))
+                let temporary_5: crate.formatter_debug_builders.Bag = crate.formatter_debug_builders.Bag(RydshiftMirror.Vec<Swift.UInt8>(elements: [(4 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
                 let args_16: (crate.formatter_debug_builders.Pair, crate.formatter_debug_builders.Bag) = (value_24, temporary_5)
                 let value_25: crate.formatter_debug_builders.Pair = args_16.0
                 let value_27 = RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

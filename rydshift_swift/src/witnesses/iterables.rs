@@ -149,19 +149,23 @@ impl SwiftCodegen<'_> {
         };
         Some(match &proof.trait_ref.self_ty {
             Type::Std(StdType::Vec, arguments) if let Some(element) = arguments.first() => {
-                runtime_type(Runtime::Vec, vec![swift(element)?]).member("FromIterator", Vec::new())
+                runtime_type(Runtime::Vec, vec![swift(element)?])
+                    .member("FromIterator", vec![self.table_items_kind(proof, span)?])
             }
             Type::Std(StdType::Option, parts)
                 if let Some(element) = parts.first().and_then(vector) =>
             {
-                runtime_type(Runtime::Vec, vec![swift(&element)?]).member("FromOptions", Vec::new())
+                runtime_type(Runtime::Vec, vec![swift(&element)?])
+                    .member("FromOptions", vec![self.table_items_kind(proof, span)?])
             }
             Type::Std(StdType::Result, parts)
                 if let [held, error] = parts.as_slice()
                     && let Some(element) = vector(held) =>
             {
-                runtime_type(Runtime::Vec, vec![swift(&element)?])
-                    .member("FromResults", vec![swift(error)?])
+                runtime_type(Runtime::Vec, vec![swift(&element)?]).member(
+                    "FromResults",
+                    vec![swift(error)?, self.table_items_kind(proof, span)?],
+                )
             }
             // Any other option or result is gathered by the impl of what it holds.
             Type::Std(StdType::Option, parts) if let Some(held) = parts.first() => {

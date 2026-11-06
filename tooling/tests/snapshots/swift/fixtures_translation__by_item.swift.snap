@@ -22,7 +22,7 @@ extension crate {
                     current = try RydshiftMirror.Integer<Swift.Int16>.add(current, value_1, at: RydshiftMirror.Location(file: "fixtures/translation/src/by_item.rs", line: (22 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 }
                 return value
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (2 as Swift.Int)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {

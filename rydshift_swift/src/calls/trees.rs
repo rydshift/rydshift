@@ -241,9 +241,13 @@ impl<'ir> Lowering<'ir, '_> {
                 None => called("drain", Vec::new()),
             },
             (Ordered::Heap, CollectionOperation::IntoSortedVec) => {
-                called("intoSortedVec", element_drop(self)?).tried()
+                let mut handed = vec![self.vec_growth(call.layouts, span)?];
+                handed.extend(element_drop(self)?);
+                called("intoSortedVec", handed).tried()
             }
-            (Ordered::Heap, CollectionOperation::IntoVec) => called("intoVec", Vec::new()),
+            (Ordered::Heap, CollectionOperation::IntoVec) => {
+                called("intoVec", vec![self.vec_growth(call.layouts, span)?])
+            }
             (
                 Ordered::Map | Ordered::Set | Ordered::Heap,
                 CollectionOperation::New

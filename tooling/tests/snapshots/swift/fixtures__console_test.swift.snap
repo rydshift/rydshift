@@ -213,7 +213,7 @@ extension crate {
 
         public static func test_println_with_arrays_and_vectors() throws(RydshiftMirror.Panic) -> () {
             let numbers: Swift.Array<Swift.Int32> = [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32), (4 as Swift.Int32), (5 as Swift.Int32)]
-            let names: RydshiftMirror.Vec<RydshiftMirror.Str> = RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("Alice"), RydshiftMirror.Str("Bob"), RydshiftMirror.Str("Charlie")])
+            let names: RydshiftMirror.Vec<RydshiftMirror.Str> = RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("Alice"), RydshiftMirror.Str("Bob"), RydshiftMirror.Str("Charlie")], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.Array<Swift.Int32>> = RydshiftMirror.Tuple1(numbers)

@@ -46,7 +46,10 @@ extension IslandCodecs {
             },
             decode: { (reader: inout IslandReader) -> Vec<Element> in
                 let length = reader.length()
-                return Vec(elements: IslandCodecs.repeated(element, length, &reader))
+                // What the island made the vector with is not sent: its capacity is unknown.
+                return Vec(
+                    elements: IslandCodecs.repeated(element, length, &reader), growth: .unknown,
+                    cap: nil)
             })
     }
 

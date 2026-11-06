@@ -306,7 +306,7 @@ extension crate {
                                 if case .ok(let payload) = dropped {
                                     try crate.collect_fallible.Noisy._drop(payload)
                                 }
-                            }).collectResultVec()
+                            }).collectResultVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                             var live_result_1: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 do {

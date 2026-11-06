@@ -1084,8 +1084,8 @@ extension crate {
             }
         }
 
-        public static func make_all<T, Witness1: crate.impl_selection.Make, Witness2: RydshiftMirror.DefaultWitness, Witness3: RydshiftMirror.PartialEqWitness, Witness4: RydshiftMirror.DebugWitness, DropT: RydshiftMirror.DropGlue>(_ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == T, Witness2.Value == T, Witness3.Value == T, Witness3.Other == T, Witness4.Value == T, DropT.Value == T {
-            let made: RydshiftMirror.Vec<T> = RydshiftMirror.Vec<T>()
+        public static func make_all<T, Witness1: crate.impl_selection.Make, Witness2: RydshiftMirror.DefaultWitness, Witness3: RydshiftMirror.PartialEqWitness, Witness4: RydshiftMirror.DebugWitness, DropT: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ layout0: Layout0.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == T, Witness2.Value == T, Witness3.Value == T, Witness3.Other == T, Witness4.Value == T, DropT.Value == T {
+            let made: RydshiftMirror.Vec<T> = RydshiftMirror.Vec<T>(growth: RydshiftMirror.VecGrowth(Layout0.self))
             var live_made: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -1094,7 +1094,7 @@ extension crate {
                     var next: Swift.Optional<Swift.Int32> = RydshiftMirror.Integer<Swift.Int32>.rangeStart(value, value_1)
                     block: while let seed: Swift.Int32 = next {
                         next = RydshiftMirror.Integer<Swift.Int32>.rangeNext(seed, value_1)
-                        made.push(try Witness1.make(seed))
+                        try made.push(try Witness1.make(seed))
                     }
                 }
                 let empty: T = try Witness2.`default`()
@@ -1248,7 +1248,7 @@ extension crate {
                 value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                 try RydshiftMirror.Io.print(value_16)
             }
-            let holder: crate.impl_selection.Holder<crate.impl_selection.Counted> = crate.impl_selection.Holder<crate.impl_selection.Counted>(first: crate.impl_selection.Counted((0 as Swift.UInt32)), second: crate.impl_selection.Counted((10 as Swift.UInt32)), rest: RydshiftMirror.Vec<crate.impl_selection.Counted>(elements: [crate.impl_selection.Counted((20 as Swift.UInt32)), crate.impl_selection.Counted((30 as Swift.UInt32))]))
+            let holder: crate.impl_selection.Holder<crate.impl_selection.Counted> = crate.impl_selection.Holder<crate.impl_selection.Counted>(first: crate.impl_selection.Counted((0 as Swift.UInt32)), second: crate.impl_selection.Counted((10 as Swift.UInt32)), rest: RydshiftMirror.Vec<crate.impl_selection.Counted>(elements: [crate.impl_selection.Counted((20 as Swift.UInt32)), crate.impl_selection.Counted((30 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
             let copy: crate.impl_selection.Holder<crate.impl_selection.Counted> = try crate.impl_selection.impl14<crate.impl_selection.Counted, crate.impl_selection.impl13, RydshiftMirror.NoGlue<crate.impl_selection.Counted>>.clone(holder, at: RydshiftMirror.Location(file: "fixtures/src/impl_selection.rs", line: (312 as Swift.UInt32), column: (23 as Swift.UInt32)))
             do {
                 var value_22: RydshiftMirror.Arguments
@@ -1430,7 +1430,7 @@ extension crate {
             }
             do {
                 var value_81: RydshiftMirror.Arguments
-                let temporary_7: RydshiftMirror.RustString = try crate.impl_selection.weigh(RydshiftMirror.Vec<crate.impl_selection.Parcel>(elements: [crate.impl_selection.Parcel((1 as Swift.Int32)), crate.impl_selection.Parcel((4 as Swift.Int32))]), crate.impl_selection.impl25<crate.impl_selection.Parcel, crate.impl_selection.impl24, RydshiftMirror.NoGlue<crate.impl_selection.Parcel>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<crate.impl_selection.Parcel>>.self)
+                let temporary_7: RydshiftMirror.RustString = try crate.impl_selection.weigh(RydshiftMirror.Vec<crate.impl_selection.Parcel>(elements: [crate.impl_selection.Parcel((1 as Swift.Int32)), crate.impl_selection.Parcel((4 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), crate.impl_selection.impl25<crate.impl_selection.Parcel, crate.impl_selection.impl24, RydshiftMirror.NoGlue<crate.impl_selection.Parcel>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<crate.impl_selection.Parcel>>.self)
                 let args_34: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_7)
                 let value_82: RydshiftMirror.RustString = args_34._0
                 let args_35: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_31: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1458,7 +1458,7 @@ extension crate {
             }
             do {
                 var value_88: RydshiftMirror.Arguments
-                let temporary_10: RydshiftMirror.RustString = try crate.impl_selection.weigh((Swift.Optional<crate.impl_selection.Parcel>.`some`(parcel), RydshiftMirror.Vec<Swift.Optional<crate.impl_selection.Parcel>>(elements: [Swift.Optional<crate.impl_selection.Parcel>.`some`(crate.impl_selection.Parcel((5 as Swift.Int32)))])), crate.impl_selection.impl28<Swift.Optional<crate.impl_selection.Parcel>, RydshiftMirror.Vec<Swift.Optional<crate.impl_selection.Parcel>>, crate.impl_selection.impl26<crate.impl_selection.Parcel, crate.impl_selection.impl27<crate.impl_selection.Parcel, crate.impl_selection.impl24, RydshiftMirror.NoGlue<crate.impl_selection.Parcel>>, RydshiftMirror.NoGlue<crate.impl_selection.Parcel>>, crate.impl_selection.impl25<Swift.Optional<crate.impl_selection.Parcel>, crate.impl_selection.impl26<crate.impl_selection.Parcel, crate.impl_selection.impl24, RydshiftMirror.NoGlue<crate.impl_selection.Parcel>>, RydshiftMirror.NoGlue<Swift.Optional<crate.impl_selection.Parcel>>>, RydshiftMirror.NoGlue<Swift.Optional<crate.impl_selection.Parcel>>, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.Optional<crate.impl_selection.Parcel>>>>.self, RydshiftMirror.NoGlue<(Swift.Optional<crate.impl_selection.Parcel>, RydshiftMirror.Vec<Swift.Optional<crate.impl_selection.Parcel>>)>.self)
+                let temporary_10: RydshiftMirror.RustString = try crate.impl_selection.weigh((Swift.Optional<crate.impl_selection.Parcel>.`some`(parcel), RydshiftMirror.Vec<Swift.Optional<crate.impl_selection.Parcel>>(elements: [Swift.Optional<crate.impl_selection.Parcel>.`some`(crate.impl_selection.Parcel((5 as Swift.Int32)))], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))), crate.impl_selection.impl28<Swift.Optional<crate.impl_selection.Parcel>, RydshiftMirror.Vec<Swift.Optional<crate.impl_selection.Parcel>>, crate.impl_selection.impl26<crate.impl_selection.Parcel, crate.impl_selection.impl27<crate.impl_selection.Parcel, crate.impl_selection.impl24, RydshiftMirror.NoGlue<crate.impl_selection.Parcel>>, RydshiftMirror.NoGlue<crate.impl_selection.Parcel>>, crate.impl_selection.impl25<Swift.Optional<crate.impl_selection.Parcel>, crate.impl_selection.impl26<crate.impl_selection.Parcel, crate.impl_selection.impl24, RydshiftMirror.NoGlue<crate.impl_selection.Parcel>>, RydshiftMirror.NoGlue<Swift.Optional<crate.impl_selection.Parcel>>>, RydshiftMirror.NoGlue<Swift.Optional<crate.impl_selection.Parcel>>, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.Optional<crate.impl_selection.Parcel>>>>.self, RydshiftMirror.NoGlue<(Swift.Optional<crate.impl_selection.Parcel>, RydshiftMirror.Vec<Swift.Optional<crate.impl_selection.Parcel>>)>.self)
                 let args_38: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_10)
                 let value_89: RydshiftMirror.RustString = args_38._0
                 let args_39: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_34: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1480,7 +1480,7 @@ extension crate {
             }
             do {
                 var value_92: RydshiftMirror.Arguments
-                let temporary_12: RydshiftMirror.RustString = try crate.impl_selection.make_all(crate.impl_selection.impl36.self, crate.impl_selection.impl32.self, crate.impl_selection.impl35.self, crate.impl_selection.impl31.self, RydshiftMirror.NoGlue<crate.impl_selection.Token>.self)
+                let temporary_12: RydshiftMirror.RustString = try crate.impl_selection.make_all(crate.impl_selection.impl36.self, crate.impl_selection.impl32.self, crate.impl_selection.impl35.self, crate.impl_selection.impl31.self, RydshiftMirror.TableItems.Of<crate.impl_selection._Layout0>.self, RydshiftMirror.NoGlue<crate.impl_selection.Token>.self)
                 let args_42: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_12)
                 let value_93: RydshiftMirror.RustString = args_42._0
                 let args_43: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_36: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1490,6 +1490,20 @@ extension crate {
                 try RydshiftMirror.Io.print(value_92)
             }
             return
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("fixtures::impl_selection::Token")
+            }
         }
     }
 }

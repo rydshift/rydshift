@@ -6,38 +6,38 @@
 extension Slices {
     /// `[Vec<T>]::join(&T)`.
     public static func join<Element, Cloned: CloneWitness>(
-        _ parts: ArraySlice<Vec<Element>>, _ separator: Element, _ witness: Cloned.Type
+        _ parts: ArraySlice<Vec<Element>>, _ separator: Element, _ witness: Cloned.Type, _ growth: VecGrowth
     ) -> Vec<Element> where T == Vec<Element>, Cloned.Value == Element {
         joined(
-            parts.map { (part: Vec<Element>) in part.elements[...] }, [separator], witness,
+            parts.map { (part: Vec<Element>) in part.elements[...] }, [separator], witness, growth,
             at: StdLocations.current.slices.sliceJoinSeparatorClone)
     }
 
     /// `[&[T]]::join(&T)`.
     public static func join<Element, Cloned: CloneWitness>(
-        _ parts: ArraySlice<ArraySlice<Element>>, _ separator: Element, _ witness: Cloned.Type
+        _ parts: ArraySlice<ArraySlice<Element>>, _ separator: Element, _ witness: Cloned.Type, _ growth: VecGrowth
     ) -> Vec<Element> where T == ArraySlice<Element>, Cloned.Value == Element {
         joined(
-            Array(parts), [separator], witness,
+            Array(parts), [separator], witness, growth,
             at: StdLocations.current.slices.sliceJoinSeparatorClone)
     }
 
     /// `[Vec<T>]::join(&[T])`.
     public static func joinSlice<Element, Cloned: CloneWitness>(
-        _ parts: ArraySlice<Vec<Element>>, _ separator: ArraySlice<Element>, _ witness: Cloned.Type
+        _ parts: ArraySlice<Vec<Element>>, _ separator: ArraySlice<Element>, _ witness: Cloned.Type, _ growth: VecGrowth
     ) -> Vec<Element> where T == Vec<Element>, Cloned.Value == Element {
         joined(
-            parts.map { (part: Vec<Element>) in part.elements[...] }, separator, witness,
+            parts.map { (part: Vec<Element>) in part.elements[...] }, separator, witness, growth,
             at: StdLocations.current.slices.sliceExtendFromSliceClone)
     }
 
     /// `[&[T]]::join(&[T])`.
     public static func joinSlice<Element, Cloned: CloneWitness>(
         _ parts: ArraySlice<ArraySlice<Element>>, _ separator: ArraySlice<Element>,
-        _ witness: Cloned.Type
+        _ witness: Cloned.Type, _ growth: VecGrowth
     ) -> Vec<Element> where T == ArraySlice<Element>, Cloned.Value == Element {
         joined(
-            Array(parts), separator, witness,
+            Array(parts), separator, witness, growth,
             at: StdLocations.current.slices.sliceExtendFromSliceClone)
     }
 
@@ -45,10 +45,13 @@ extension Slices {
     /// separator of one element is `Join<&T>`'s, cloned as its `push(sep.clone())` clones it.
     static func joined<Separator: Collection, Element, Cloned: CloneWitness>(
         _ parts: [ArraySlice<Element>], _ separator: Separator, _ witness: Cloned.Type,
-        at separatorLocation: Location
+        _ growth: VecGrowth, at separatorLocation: Location
     ) -> Vec<Element> where Separator.Element == Element, Cloned.Value == Element {
-        guard let first = parts.first else { return Vec() }
+        guard let first = parts.first else { return Vec(growth: growth) }
+        let total = parts.reduce(0) { (sum: Swift.Int, part: ArraySlice<Element>) in sum + part.count }
+            + separator.count * (parts.count - 1)
         var elements: [Element] = []
+        elements.reserveCapacity(total)
         for element in first {
             elements.append(Cloned.clone(
                 element, at: StdLocations.current.slices.sliceExtendFromSliceClone))
@@ -62,7 +65,7 @@ extension Slices {
                     element, at: StdLocations.current.slices.sliceExtendFromSliceClone))
             }
         }
-        return Vec(elements: elements)
+        return Vec(elements: elements, growth: growth, cap: Swift.UInt(total))
     }
 }
 
@@ -73,33 +76,33 @@ extension Slices {
 extension Slices {
     /// `[Vec<T>]::concat`.
     public static func concat<Element, Cloned: CloneWitness>(
-        _ parts: ArraySlice<Vec<Element>>, _ witness: Cloned.Type,
+        _ parts: ArraySlice<Vec<Element>>, _ witness: Cloned.Type, _ growth: VecGrowth,
         _ dropping: ((Element) -> Void)? = nil
     ) -> Vec<Element> where T == Vec<Element>, Cloned.Value == Element {
         cloned(
-            parts.flatMap { (part: Vec<Element>) in part.elements }, witness, dropping)
+            parts.flatMap { (part: Vec<Element>) in part.elements }, witness, growth, dropping)
     }
 
     /// `[[T; N]]::concat`.
     public static func concat<Element, Cloned: CloneWitness>(
-        _ parts: ArraySlice<[Element]>, _ witness: Cloned.Type,
+        _ parts: ArraySlice<[Element]>, _ witness: Cloned.Type, _ growth: VecGrowth,
         _ dropping: ((Element) -> Void)? = nil
     ) -> Vec<Element> where T == [Element], Cloned.Value == Element {
-        cloned(parts.flatMap { (part: [Element]) in part }, witness, dropping)
+        cloned(parts.flatMap { (part: [Element]) in part }, witness, growth, dropping)
     }
 
     /// `[&[T]]::concat`.
     public static func concat<Element, Cloned: CloneWitness>(
-        _ parts: ArraySlice<ArraySlice<Element>>, _ witness: Cloned.Type,
+        _ parts: ArraySlice<ArraySlice<Element>>, _ witness: Cloned.Type, _ growth: VecGrowth,
         _ dropping: ((Element) -> Void)? = nil
     ) -> Vec<Element> where T == ArraySlice<Element>, Cloned.Value == Element {
         cloned(
-            parts.flatMap { (part: ArraySlice<Element>) in part }, witness, dropping)
+            parts.flatMap { (part: ArraySlice<Element>) in part }, witness, growth, dropping)
     }
 
     /// The clones made by `Vec::extend_from_slice`, dropping those already made if one panics.
     static func cloned<Element, Cloned: CloneWitness>(
-        _ elements: [Element], _ witness: Cloned.Type,
+        _ elements: [Element], _ witness: Cloned.Type, _ growth: VecGrowth,
         _ dropping: ((Element) -> Void)?
     ) -> Vec<Element> where Cloned.Value == Element {
         var made: [Element] = []
@@ -110,6 +113,6 @@ extension Slices {
                     element, at: StdLocations.current.slices.sliceExtendFromSliceClone))
             }
         }
-        return Vec(elements: made)
+        return Vec(elements: made, growth: growth)
     }
 }

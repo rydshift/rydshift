@@ -150,7 +150,7 @@ extension crate {
                 })
                 throw panic_4
             }
-            return RydshiftMirror.Vec<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)>(elements: [value_4, value_8, value_9])
+            return RydshiftMirror.Vec<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)>(elements: [value_4, value_8, value_9], growth: RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (1 as Swift.Int)))
         }
 
         public static func both(_ pairs: RydshiftMirror.Vec<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
@@ -159,7 +159,7 @@ extension crate {
                 var total: Swift.UInt8 = (0 as Swift.UInt8)
                 do {
                     live_pairs = false
-                    let value = RydshiftMirror.Elements(pairs.elements, .sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                    let value = pairs.intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                         do throws(RydshiftMirror.Panic) {
                             try crate.drop_destructuring.Noisy._drop(dropped.0)
                         } catch let dropping {
@@ -298,7 +298,7 @@ extension crate {
             var live_pairs: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_pairs = false
-                let value = RydshiftMirror.Elements(pairs.elements, .sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                let value = pairs.intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                     do throws(RydshiftMirror.Panic) {
                         try crate.drop_destructuring.Noisy._drop(dropped.0)
                     } catch let dropping {
@@ -407,7 +407,7 @@ extension crate {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_values = false
-                let value = RydshiftMirror.Elements(values.elements, .sequential).dropping({ (dropped: crate.drop_destructuring.Noisy) throws(RydshiftMirror.Panic) -> () in
+                let value = values.intoIter(.sequential).dropping({ (dropped: crate.drop_destructuring.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.drop_destructuring.Noisy._drop(dropped)
                 })
                 do throws(RydshiftMirror.Panic) {
@@ -452,7 +452,7 @@ extension crate {
             var live_pairs: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_pairs = false
-                let value = RydshiftMirror.Elements(pairs.elements, .sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                let value = pairs.intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                     do throws(RydshiftMirror.Panic) {
                         try crate.drop_destructuring.Noisy._drop(dropped.0)
                     } catch let dropping {
@@ -725,12 +725,12 @@ extension crate {
         public static func moved_on(_ pairs: RydshiftMirror.Vec<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.drop_destructuring.Noisy> {
             var live_pairs: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let kept: RydshiftMirror.Vec<crate.drop_destructuring.Noisy> = RydshiftMirror.Vec<crate.drop_destructuring.Noisy>()
+                let kept: RydshiftMirror.Vec<crate.drop_destructuring.Noisy> = RydshiftMirror.Vec<crate.drop_destructuring.Noisy>(growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
                 var live_kept: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
                         live_pairs = false
-                        let value = RydshiftMirror.Elements(pairs.elements, .sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                        let value = pairs.intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                             do throws(RydshiftMirror.Panic) {
                                 try crate.drop_destructuring.Noisy._drop(dropped.0)
                             } catch let dropping {
@@ -755,7 +755,7 @@ extension crate {
                                         do {
                                             let value_1 = kept
                                             live_right = false
-                                            value_1.push(right)
+                                            try value_1.push(right)
                                         }
                                         do {
                                             var value_2: RydshiftMirror.Arguments
@@ -1249,7 +1249,7 @@ extension crate {
             var live_pairs: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_pairs = false
-                let value = RydshiftMirror.Elements(pairs.elements, .sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                let value = pairs.intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                     do throws(RydshiftMirror.Panic) {
                         try crate.drop_destructuring.Noisy._drop(dropped.0)
                     } catch let dropping {
@@ -1367,7 +1367,7 @@ extension crate {
             var live_pairs: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_pairs = false
-                let value = RydshiftMirror.Elements(pairs.elements, .sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                let value = pairs.intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                     do throws(RydshiftMirror.Panic) {
                         try crate.drop_destructuring.Noisy._drop(dropped.0)
                     } catch let dropping {
@@ -1476,7 +1476,7 @@ extension crate {
             var live_pairs: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_pairs = false
-                let value = RydshiftMirror.Elements(pairs.elements, .sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                let value = pairs.intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                     do throws(RydshiftMirror.Panic) {
                         try crate.drop_destructuring.Noisy._drop(dropped.0)
                     } catch let dropping {
@@ -1605,7 +1605,7 @@ extension crate {
             var live_pairs: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_pairs = false
-                let value = RydshiftMirror.Elements(pairs.elements, .sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                let value = pairs.intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                     do throws(RydshiftMirror.Panic) {
                         try crate.drop_destructuring.Noisy._drop(dropped.0)
                     } catch let dropping {
@@ -1795,7 +1795,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 do {
                     live_pairs = false
-                    let value = RydshiftMirror.Elements(pairs.elements, .sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                    let value = pairs.intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                         do throws(RydshiftMirror.Panic) {
                             try crate.drop_destructuring.Noisy._drop(dropped.0)
                         } catch let dropping {
@@ -1975,7 +1975,7 @@ extension crate {
                 var total: Swift.UInt8 = (0 as Swift.UInt8)
                 do {
                     live_pairs = false
-                    let value = RydshiftMirror.Elements(pairs.elements, .sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                    let value = pairs.intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                         do throws(RydshiftMirror.Panic) {
                             try crate.drop_destructuring.Noisy._drop(dropped.0)
                         } catch let dropping {
@@ -2185,7 +2185,7 @@ extension crate {
             var live_outer: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_outer = false
-                let value = RydshiftMirror.Elements(outer.elements, .sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                let value = outer.intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                     do throws(RydshiftMirror.Panic) {
                         try crate.drop_destructuring.Noisy._drop(dropped.0)
                     } catch let dropping {
@@ -2205,7 +2205,7 @@ extension crate {
                             holds_part = false
                             var live_left: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
-                                let value_1 = RydshiftMirror.Elements((try crate.drop_destructuring.pairs(try RydshiftMirror.Integer<Swift.UInt8>.add(left._0, (100 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (158 as Swift.UInt32), column: (33 as Swift.UInt32))))).elements, .sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                                let value_1 = (try crate.drop_destructuring.pairs(try RydshiftMirror.Integer<Swift.UInt8>.add(left._0, (100 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (158 as Swift.UInt32), column: (33 as Swift.UInt32))))).intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                                     do throws(RydshiftMirror.Panic) {
                                         try crate.drop_destructuring.Noisy._drop(dropped.0)
                                     } catch let dropping {
@@ -2507,7 +2507,7 @@ extension crate {
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("lefts\n")))
             try crate.drop_destructuring.lefts(try crate.drop_destructuring.pairs((10 as Swift.UInt8)))
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("nothing bound\n")))
-            try crate.drop_destructuring.nothing_bound(RydshiftMirror.Vec<crate.drop_destructuring.Noisy>(elements: [crate.drop_destructuring.Noisy((20 as Swift.UInt8)), crate.drop_destructuring.Noisy((21 as Swift.UInt8))]))
+            try crate.drop_destructuring.nothing_bound(RydshiftMirror.Vec<crate.drop_destructuring.Noisy>(elements: [crate.drop_destructuring.Noisy((20 as Swift.UInt8)), crate.drop_destructuring.Noisy((21 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("until\n")))
             try crate.drop_destructuring.until(try crate.drop_destructuring.pairs((30 as Swift.UInt8)), (32 as Swift.UInt8))
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("structs\n")))
@@ -2683,7 +2683,7 @@ extension crate {
                                 try RydshiftMirror.Io.print(value_17)
                             }
                             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("adapter closure\n")))
-                            let lefts: RydshiftMirror.Vec<crate.drop_destructuring.Noisy> = try RydshiftMirror.Elements((try crate.drop_destructuring.pairs((130 as Swift.UInt8))).elements, .sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                            let lefts: RydshiftMirror.Vec<crate.drop_destructuring.Noisy> = try (try crate.drop_destructuring.pairs((130 as Swift.UInt8))).intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                                 do throws(RydshiftMirror.Panic) {
                                     try crate.drop_destructuring.Noisy._drop(dropped.0)
                                 } catch let dropping {
@@ -2750,7 +2750,7 @@ extension crate {
                                 }
                             }).dropping({ (dropped: crate.drop_destructuring.Noisy) throws(RydshiftMirror.Panic) -> () in
                                 try crate.drop_destructuring.Noisy._drop(dropped)
-                            }).collectVec()
+                            }).collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
                             var live_lefts: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 do {
@@ -2901,7 +2901,7 @@ extension crate {
         public static func panic_case_loop_body_panics() throws(RydshiftMirror.Panic) -> () {
             let value: Swift.UInt8 = (0 as Swift.UInt8)
             let values: Swift.Array<Swift.UInt8> = Swift.Array<Swift.UInt8>(repeating: value, count: (2 as Swift.Int))
-            let value_1 = RydshiftMirror.Elements((try crate.drop_destructuring.pairs((90 as Swift.UInt8))).elements, .sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+            let value_1 = (try crate.drop_destructuring.pairs((90 as Swift.UInt8))).intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                 do throws(RydshiftMirror.Panic) {
                     try crate.drop_destructuring.Noisy._drop(dropped.0)
                 } catch let dropping {

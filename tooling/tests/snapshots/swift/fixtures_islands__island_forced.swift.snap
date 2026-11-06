@@ -69,7 +69,7 @@ extension crate {
                 value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("dot "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_4)
             }
-            let values: RydshiftMirror.Vec<Swift.Double> = RydshiftMirror.Vec<Swift.Double>(elements: [(1.0 as Swift.Double), (-2.5 as Swift.Double), (4.0 as Swift.Double)])
+            let values: RydshiftMirror.Vec<Swift.Double> = RydshiftMirror.Vec<Swift.Double>(elements: [(1.0 as Swift.Double), (-2.5 as Swift.Double), (4.0 as Swift.Double)], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
             try crate.island_forced.kernels.scale(RydshiftMirror.MutSlice(vector: values), (1.5 as Swift.Double))
             do {
                 var value_6: RydshiftMirror.Arguments

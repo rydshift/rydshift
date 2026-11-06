@@ -68,10 +68,10 @@ private func lefts(_ log: ProbeLog) -> [Int32] {
 }
 
 @Test(.stdLocations) func aRepeatOfMoreThanAnAllocationHoldsPanics() throws {
-    #expect(try Slices<Int32>.repeat([1, 2], 2).elements == [1, 2, 1, 2])
-    #expect(try Slices<Int32>.repeat([], Swift.UInt.max).elements.isEmpty)
-    #expect(panicked { () throws(Panic) in try Slices<Int32>.repeat([1], Swift.UInt.max / 2) } == "capacity overflow")
-    #expect(panicked { () throws(Panic) in try Slices<Int32>.repeat([1, 2], Swift.UInt.max) } == "capacity overflow")
+    #expect(try Slices<Int32>.repeat([1, 2], 2, VecGrowth(size: 4, align: 4)).elements == [1, 2, 1, 2])
+    #expect(try Slices<Int32>.repeat([], Swift.UInt.max, VecGrowth(size: 4, align: 4)).elements.isEmpty)
+    #expect(panicked { () throws(Panic) in try Slices<Int32>.repeat([1], Swift.UInt.max / 2, VecGrowth(size: 4, align: 4)) } == "capacity overflow")
+    #expect(panicked { () throws(Panic) in try Slices<Int32>.repeat([1, 2], Swift.UInt.max, VecGrowth(size: 4, align: 4)) } == "capacity overflow")
     let filled = Vec<Int32>(elements: [1, 2, 3])
     MutSlice(vector: filled).fill(4)
     #expect(filled.elements == [4, 4, 4])

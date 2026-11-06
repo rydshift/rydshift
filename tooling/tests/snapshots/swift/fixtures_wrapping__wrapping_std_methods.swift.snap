@@ -6,7 +6,7 @@ import RydshiftMirror
 extension crate {
     public enum wrapping_std_methods {
         public static func values() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Int32> {
-            return RydshiftMirror.Vec<Swift.Int32>(elements: [(2147483647 as Swift.Int32), (2147483647 as Swift.Int32), (3 as Swift.Int32)])
+            return RydshiftMirror.Vec<Swift.Int32>(elements: [(2147483647 as Swift.Int32), (2147483647 as Swift.Int32), (3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {

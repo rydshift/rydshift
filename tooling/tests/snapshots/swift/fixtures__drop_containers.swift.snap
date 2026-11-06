@@ -106,7 +106,7 @@ extension crate {
         }
 
         public static func several(_ count: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.drop_containers.Noisy> {
-            let items: RydshiftMirror.Vec<crate.drop_containers.Noisy> = RydshiftMirror.Vec<crate.drop_containers.Noisy>()
+            let items: RydshiftMirror.Vec<crate.drop_containers.Noisy> = RydshiftMirror.Vec<crate.drop_containers.Noisy>(growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -115,7 +115,7 @@ extension crate {
                     var next: Swift.Optional<Swift.UInt> = RydshiftMirror.Integer<Swift.UInt>.rangeStart(value, value_1)
                     block: while let item: Swift.UInt = next {
                         next = RydshiftMirror.Integer<Swift.UInt>.rangeNext(item, value_1)
-                        items.push(try crate.drop_containers.make(RydshiftMirror.Str("element")))
+                        try items.push(try crate.drop_containers.make(RydshiftMirror.Str("element")))
                     }
                 }
                 live_items = false
@@ -591,7 +591,7 @@ extension crate {
         }
 
         public static func tree() throws(RydshiftMirror.Panic) -> () {
-            let leaf: RydshiftMirror.Rc<crate.drop_containers.Node> = RydshiftMirror.Rc<crate.drop_containers.Node>(crate.drop_containers.Node(name: RydshiftMirror.Str("leaf"), parent: RydshiftMirror.RefCell<RydshiftMirror.Weak<crate.drop_containers.Node>>(RydshiftMirror.Weak<crate.drop_containers.Node>()), children: RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.drop_containers.Node>>>(RydshiftMirror.Vec<RydshiftMirror.Rc<crate.drop_containers.Node>>())))
+            let leaf: RydshiftMirror.Rc<crate.drop_containers.Node> = RydshiftMirror.Rc<crate.drop_containers.Node>(crate.drop_containers.Node(name: RydshiftMirror.Str("leaf"), parent: RydshiftMirror.RefCell<RydshiftMirror.Weak<crate.drop_containers.Node>>(RydshiftMirror.Weak<crate.drop_containers.Node>()), children: RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.drop_containers.Node>>>(RydshiftMirror.Vec<RydshiftMirror.Rc<crate.drop_containers.Node>>(growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))))))
             var live_leaf: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -652,7 +652,7 @@ extension crate {
                 let value_3 = RydshiftMirror.RefCell<RydshiftMirror.Weak<crate.drop_containers.Node>>(RydshiftMirror.Weak<crate.drop_containers.Node>())
                 var value_4: RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.drop_containers.Node>>>
                 do throws(RydshiftMirror.Panic) {
-                    value_4 = RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.drop_containers.Node>>>(RydshiftMirror.Vec<RydshiftMirror.Rc<crate.drop_containers.Node>>(elements: [try RydshiftMirror.Rc<crate.drop_containers.Node>.Clone.clone(leaf, at: RydshiftMirror.Location(file: "fixtures/src/drop_containers.rs", line: (87 as Swift.UInt32), column: (37 as Swift.UInt32)))]))
+                    value_4 = RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.drop_containers.Node>>>(RydshiftMirror.Vec<RydshiftMirror.Rc<crate.drop_containers.Node>>(elements: [try RydshiftMirror.Rc<crate.drop_containers.Node>.Clone.clone(leaf, at: RydshiftMirror.Location(file: "fixtures/src/drop_containers.rs", line: (87 as Swift.UInt32), column: (37 as Swift.UInt32)))], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))))
                 } catch let panic_1 {
                     RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
                         value_3.value.release()

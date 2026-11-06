@@ -1,5 +1,8 @@
 /// `inspect`: runs its closure before it gives each item.
 public final class InspectIter<Item>: Iter<Item> {
+    /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
+    override var inPlace: VecBuffer? { source.inPlace }
+
     let source: Iter<Item>
     let inspector: (Item) throws(Panic) -> Void
     let remaking: Owning<Item, Void>?

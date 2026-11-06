@@ -251,9 +251,9 @@ extension crate {
             }
             do {
                 var value_26: RydshiftMirror.Arguments
-                let temporary_2: Swift.Optional<RydshiftMirror.RustString> = try crate.island_options.longest(RydshiftMirror.Vec<Swift.Optional<RydshiftMirror.RustString>>(elements: [Swift.Optional<RydshiftMirror.RustString>.`some`(RydshiftMirror.RustString(RydshiftMirror.Str("ab"))), Swift.Optional<RydshiftMirror.RustString>.none, Swift.Optional<RydshiftMirror.RustString>.`some`(RydshiftMirror.RustString(RydshiftMirror.Str("abcd")))]))
+                let temporary_2: Swift.Optional<RydshiftMirror.RustString> = try crate.island_options.longest(RydshiftMirror.Vec<Swift.Optional<RydshiftMirror.RustString>>(elements: [Swift.Optional<RydshiftMirror.RustString>.`some`(RydshiftMirror.RustString(RydshiftMirror.Str("ab"))), Swift.Optional<RydshiftMirror.RustString>.none, Swift.Optional<RydshiftMirror.RustString>.`some`(RydshiftMirror.RustString(RydshiftMirror.Str("abcd")))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
                 let value_27 = temporary_2
-                let temporary_3: Swift.Optional<RydshiftMirror.RustString> = try crate.island_options.longest(RydshiftMirror.Vec<Swift.Optional<RydshiftMirror.RustString>>(elements: [Swift.Optional<RydshiftMirror.RustString>.none, Swift.Optional<RydshiftMirror.RustString>.none]))
+                let temporary_3: Swift.Optional<RydshiftMirror.RustString> = try crate.island_options.longest(RydshiftMirror.Vec<Swift.Optional<RydshiftMirror.RustString>>(elements: [Swift.Optional<RydshiftMirror.RustString>.none, Swift.Optional<RydshiftMirror.RustString>.none], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
                 let args_12: (Swift.Optional<RydshiftMirror.RustString>, Swift.Optional<RydshiftMirror.RustString>) = (value_27, temporary_3)
                 let value_28: Swift.Optional<RydshiftMirror.RustString> = args_12.0
                 let value_30 = RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -360,9 +360,9 @@ extension crate {
             }
             do {
                 var value_60: RydshiftMirror.Arguments
-                let temporary_13: RydshiftMirror.RustResult<Swift.UInt32, (Swift.UInt32, RydshiftMirror.RustString)> = try crate.island_options.total(RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("1")), RydshiftMirror.RustString(RydshiftMirror.Str("2"))]))
+                let temporary_13: RydshiftMirror.RustResult<Swift.UInt32, (Swift.UInt32, RydshiftMirror.RustString)> = try crate.island_options.total(RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("1")), RydshiftMirror.RustString(RydshiftMirror.Str("2"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
                 let value_61 = temporary_13
-                let temporary_14: RydshiftMirror.RustResult<Swift.UInt32, (Swift.UInt32, RydshiftMirror.RustString)> = try crate.island_options.total(RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("1")), RydshiftMirror.RustString(RydshiftMirror.Str("two")), RydshiftMirror.RustString(RydshiftMirror.Str("3"))]))
+                let temporary_14: RydshiftMirror.RustResult<Swift.UInt32, (Swift.UInt32, RydshiftMirror.RustString)> = try crate.island_options.total(RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("1")), RydshiftMirror.RustString(RydshiftMirror.Str("two")), RydshiftMirror.RustString(RydshiftMirror.Str("3"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
                 let args_24: (RydshiftMirror.RustResult<Swift.UInt32, (Swift.UInt32, RydshiftMirror.RustString)>, RydshiftMirror.RustResult<Swift.UInt32, (Swift.UInt32, RydshiftMirror.RustString)>) = (value_61, temporary_14)
                 let value_62: RydshiftMirror.RustResult<Swift.UInt32, (Swift.UInt32, RydshiftMirror.RustString)> = args_24.0
                 let value_64 = RydshiftMirror.Argument({ (formatter_26: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

@@ -257,7 +257,7 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let events: RydshiftMirror.Vec<crate.issue_enum_tag_field.Event> = RydshiftMirror.Vec<crate.issue_enum_tag_field.Event>(elements: [crate.issue_enum_tag_field.Event.Click(tag: (7 as Swift.UInt32), x: (-3 as Swift.Int32)), crate.issue_enum_tag_field.Event.Key(tag: RydshiftMirror.RustString(RydshiftMirror.Str("Enter"))), crate.issue_enum_tag_field.Event.Plain])
+            let events: RydshiftMirror.Vec<crate.issue_enum_tag_field.Event> = RydshiftMirror.Vec<crate.issue_enum_tag_field.Event>(elements: [crate.issue_enum_tag_field.Event.Click(tag: (7 as Swift.UInt32), x: (-3 as Swift.Int32)), crate.issue_enum_tag_field.Event.Key(tag: RydshiftMirror.RustString(RydshiftMirror.Str("Enter"))), crate.issue_enum_tag_field.Event.Plain], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             block: for event: crate.issue_enum_tag_field.Event in events.elements {
                 do {
                     var value: RydshiftMirror.Arguments

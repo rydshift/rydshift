@@ -14,6 +14,7 @@ mod entries;
 pub(crate) mod fmt;
 mod functions;
 mod futures;
+mod growth;
 mod hash_drops;
 mod hash_entries;
 mod hash_maps;
@@ -251,7 +252,9 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::OptionResult(function) => {
                 self.option_result_call(function, call, arguments, &expression.ty, span, out)
             }
-            StdItem::Num(function) => self.num_call(function, arguments, &expression.ty, span, out),
+            StdItem::Num(function) => {
+                self.num_call(function, call.layouts, arguments, &expression.ty, span, out)
+            }
             StdItem::Mem(function) => self.mem_call(function, call, arguments, span, out),
             StdItem::Char(function) => self.char_call(function, arguments, out),
             StdItem::Range(function) => {

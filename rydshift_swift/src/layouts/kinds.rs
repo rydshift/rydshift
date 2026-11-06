@@ -2,7 +2,10 @@
 //! and each it composes of what it is handed (`ArgumentLayout::Composed`) a caseless enum generic
 //! at the layouts of the atoms it reads, whose members compose theirs (`composer.rs`): all of a
 //! layout where each atom's must be there, and of one an atom's may be missing from, only the
-//! layout a hash map's growth reads, missing where any atom's is.
+//! layout a hash map's or a vector's growth reads, missing where any atom's is.
+
+use std::cell::RefCell;
+use std::collections::BTreeSet;
 
 use rydshift_ir::layout::TypeLayout;
 use rydshift_ir::layout::recipe::LayoutRecipe;
@@ -121,6 +124,7 @@ impl SwiftCodegen<'_> {
             codegen: self,
             span,
             parts: Parts::Kinds,
+            read_bound: RefCell::new(BTreeSet::new()),
         };
         let members = LayoutMembers {
             rust: composer.read(shape, Read::Rust)?,
@@ -148,12 +152,14 @@ impl SwiftCodegen<'_> {
             codegen: self,
             span,
             parts: Parts::Bound,
+            read_bound: RefCell::new(BTreeSet::new()),
         };
         let mut body = vec![Statement::Return(Some(composer.read(shape, Read::Rust)?))];
+        let read = composer.read_bound.take();
         for part in (0..parts).rev() {
             body = vec![Statement::IfCase {
                 case: "some".to_owned(),
-                bindings: vec![Some(bound_name(part))],
+                bindings: vec![read.contains(&part).then(|| bound_name(part))],
                 value: Expression::TypeName(Type::Named {
                     path: vec![part_name(part)],
                     arguments: Vec::new(),

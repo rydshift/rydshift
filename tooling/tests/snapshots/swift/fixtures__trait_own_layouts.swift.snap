@@ -219,9 +219,9 @@ extension crate {
             public static func ranked<K, Witness2: RydshiftMirror.OrdWitness, Witness3: RydshiftMirror.PartialOrdWitness, Witness4: RydshiftMirror.PartialEqWitness, Witness5: RydshiftMirror.CopyWitness, Witness6: RydshiftMirror.CloneWitness, Witness7: RydshiftMirror.DebugWitness, Required0: RydshiftMirror.TypeLayoutKind>(_ this: crate.trait_own_layouts.Overriding, _ key: RydshiftMirror.Owning<Swift.UInt32, K>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ witness7: Witness7.Type, _ required0: Required0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(K, Swift.UInt32)> where Witness2.Value == K, Witness3.Value == K, Witness3.Other == K, Witness4.Value == K, Witness4.Other == K, Witness5.Value == K, Witness6.Value == K, Witness7.Value == K {
                 var live_key: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let flipped: RydshiftMirror.Vec<(Swift.UInt32, K)> = try RydshiftMirror.Elements((try crate.trait_own_layouts.impl10.values(this)).elements, .positional).map({ (value: Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.UInt32, K) in
+                    let flipped: RydshiftMirror.Vec<(Swift.UInt32, K)> = try (try crate.trait_own_layouts.impl10.values(this)).intoIter(.positional).map({ (value: Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.UInt32, K) in
                         return (value, try key.call(value))
-                    }).collectVec()
+                    }).collectVec(RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.trait_own_layouts._Composed0<crate.trait_own_layouts._Layout0, Required0>>.self))
                     try RydshiftMirror.Sorts.sortBy(&flipped.elements, { (left: (Swift.UInt32, K), right: (Swift.UInt32, K)) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
                         return try Witness2.cmp(right.1, left.1)
                     }, crate.trait_own_layouts._Composed0<crate.trait_own_layouts._Layout0, Required0>.layout)
@@ -230,14 +230,14 @@ extension crate {
                         let key_1: K = parameter.1
                         let value_1: K = key_1
                         return Swift.Array<K>(repeating: value_1, count: (3 as Swift.Int))
-                    }).collectVec()
+                    }).collectVec(RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.trait_own_layouts._Composed1<Required0>>.self))
                     try RydshiftMirror.Sorts.sort(&triples.elements, RydshiftMirror.Arrays<K>.PartialOrd<Witness3>.self, crate.trait_own_layouts._Composed1<Required0>.layout)
                     try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("\n")))
-                    let result: RydshiftMirror.Vec<(K, Swift.UInt32)> = try RydshiftMirror.Elements(flipped.elements, .sequential).map({ (parameter_1: (Swift.UInt32, K)) throws(RydshiftMirror.Panic) -> (K, Swift.UInt32) in
+                    let result: RydshiftMirror.Vec<(K, Swift.UInt32)> = try flipped.intoIter(.sequential).map({ (parameter_1: (Swift.UInt32, K)) throws(RydshiftMirror.Panic) -> (K, Swift.UInt32) in
                         let value_2: Swift.UInt32 = parameter_1.0
                         let key_2: K = parameter_1.1
                         return (key_2, value_2)
-                    }).collectVec()
+                    }).collectVec(RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.trait_own_layouts._Composed0<Required0, crate.trait_own_layouts._Layout0>>.self))
                     if RydshiftMirror.Live.holds(live_key) {
                         live_key = false
                         try key.drop()
@@ -286,7 +286,7 @@ extension crate {
         }
 
         public static func values() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt32> {
-            return RydshiftMirror.Vec<Swift.UInt32>(elements: [(17 as Swift.UInt32), (3 as Swift.UInt32), (25 as Swift.UInt32), (8 as Swift.UInt32), (11 as Swift.UInt32), (30 as Swift.UInt32), (2 as Swift.UInt32), (19 as Swift.UInt32), (6 as Swift.UInt32), (14 as Swift.UInt32), (27 as Swift.UInt32), (1 as Swift.UInt32), (22 as Swift.UInt32), (9 as Swift.UInt32), (16 as Swift.UInt32), (4 as Swift.UInt32), (28 as Swift.UInt32), (12 as Swift.UInt32), (20 as Swift.UInt32), (5 as Swift.UInt32)])
+            return RydshiftMirror.Vec<Swift.UInt32>(elements: [(17 as Swift.UInt32), (3 as Swift.UInt32), (25 as Swift.UInt32), (8 as Swift.UInt32), (11 as Swift.UInt32), (30 as Swift.UInt32), (2 as Swift.UInt32), (19 as Swift.UInt32), (6 as Swift.UInt32), (14 as Swift.UInt32), (27 as Swift.UInt32), (1 as Swift.UInt32), (22 as Swift.UInt32), (9 as Swift.UInt32), (16 as Swift.UInt32), (4 as Swift.UInt32), (28 as Swift.UInt32), (12 as Swift.UInt32), (20 as Swift.UInt32), (5 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
@@ -459,7 +459,7 @@ extension crate.trait_own_layouts.Ranking {
     public static func _laid_ranked<K, Witness4: RydshiftMirror.OrdWitness, Witness5: RydshiftMirror.PartialOrdWitness, Witness6: RydshiftMirror.PartialEqWitness, Witness7: RydshiftMirror.CopyWitness, Witness8: RydshiftMirror.CloneWitness, Witness9: RydshiftMirror.DebugWitness, Layout0: RydshiftMirror.TypeLayoutKind>(_ this: Value, _ key: RydshiftMirror.Owning<Swift.UInt32, K>, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ witness7: Witness7.Type, _ witness8: Witness8.Type, _ witness9: Witness9.Type, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(K, Swift.UInt32)> where Witness4.Value == K, Witness5.Value == K, Witness5.Other == K, Witness6.Value == K, Witness6.Other == K, Witness7.Value == K, Witness8.Value == K, Witness9.Value == K {
         var live_key: Swift.Bool = true
         do throws(RydshiftMirror.Panic) {
-            let keys: RydshiftMirror.Vec<K> = try RydshiftMirror.Elements((try Self.values(this)).elements, .positional).map(key).collectVec()
+            let keys: RydshiftMirror.Vec<K> = try (try Self.values(this)).intoIter(.positional).map(key).collectVec(RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<Layout0>.self))
             try RydshiftMirror.Sorts.sort(&keys.elements, Witness5.self, Layout0.layout)
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("\n")))
             do {
@@ -472,9 +472,9 @@ extension crate.trait_own_layouts.Ranking {
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("keys "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
-            let pairs: RydshiftMirror.Vec<(K, Swift.UInt32)> = try RydshiftMirror.Elements((try Self.values(this)).elements, .positional).map({ (value_2: Swift.UInt32) throws(RydshiftMirror.Panic) -> (K, Swift.UInt32) in
+            let pairs: RydshiftMirror.Vec<(K, Swift.UInt32)> = try (try Self.values(this)).intoIter(.positional).map({ (value_2: Swift.UInt32) throws(RydshiftMirror.Panic) -> (K, Swift.UInt32) in
                 return (try key.call(value_2), value_2)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.trait_own_layouts._Composed0<Layout0, crate.trait_own_layouts._Layout0>>.self))
             try RydshiftMirror.Sorts.sortUnstable(&pairs.elements, RydshiftMirror.TuplePartialOrd<Witness5, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd>.self, crate.trait_own_layouts._Composed0<Layout0, crate.trait_own_layouts._Layout0>.layout)
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("\n")))
             let result: RydshiftMirror.Vec<(K, Swift.UInt32)> = pairs

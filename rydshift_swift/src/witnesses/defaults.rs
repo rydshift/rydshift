@@ -72,9 +72,12 @@ impl SwiftCodegen<'_> {
                     .map(|payload| self.swift_type(payload, Some(span)))
                     .collect::<Option<_>>()?)
                 .member("Default", Vec::new()),
+            // An empty vector, made with the layout it grows by.
+            Type::Std(StdType::Vec, _) => self
+                .swift_type(ty, Some(span))?
+                .member("Default", vec![self.table_items_kind(proof, span)?]),
             Type::Std(
-                StdType::Vec
-                | StdType::BuildHasherDefault
+                StdType::BuildHasherDefault
                 | StdType::VecDeque
                 | StdType::PhantomData
                 | StdType::RangeFull,
@@ -207,10 +210,11 @@ impl SwiftCodegen<'_> {
         runtime_type(Runtime::TableGroup, Vec::new()).member(kind, Vec::new())
     }
 
-    /// The runtime's type of the size of the entries of the table `proof` makes, which decides
-    /// how many buckets a small one starts with, as hashbrown's `capacity_to_buckets` reads it.
-    pub(super) fn table_items_kind(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
-        let missing = "rydshift: a hash map built without the layout it grows by";
+    /// The runtime's type of the layout of what the collection `proof` makes holds: a table's
+    /// entries, whose size decides how many buckets a small one starts with, as hashbrown's
+    /// `capacity_to_buckets` reads it, or a vector's elements, which it grows by.
+    pub(crate) fn table_items_kind(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        let missing = "rydshift: a collection made without the layout it grows by";
         let Some(site) = proof.layouts else {
             self.error(span, missing);
             return None;

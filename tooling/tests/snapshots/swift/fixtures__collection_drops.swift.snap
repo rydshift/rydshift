@@ -121,21 +121,21 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let values: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("vec-clear-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("vec-clear-b"))])
+            let values: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("vec-clear-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("vec-clear-b"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 try values.clear({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.collection_drops.Noisy._drop(dropped)
                 })
                 try crate.collection_drops.marker(RydshiftMirror.Str("vec clear"))
-                let values_1: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("vec-keep")), crate.collection_drops.Noisy(RydshiftMirror.Str("vec-truncate-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("vec-truncate-b"))])
+                let values_1: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("vec-keep")), crate.collection_drops.Noisy(RydshiftMirror.Str("vec-truncate-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("vec-truncate-b"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 var live_values_1: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     try values_1.truncate((1 as Swift.UInt), { (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                         try crate.collection_drops.Noisy._drop(dropped)
                     })
                     try crate.collection_drops.marker(RydshiftMirror.Str("vec truncate"))
-                    let values_2: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("vec-retain-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("vec-retain-b"))])
+                    let values_2: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("vec-retain-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("vec-retain-b"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                     var live_values_2: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         try values_2.retain({ (value: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
@@ -144,7 +144,7 @@ extension crate {
                             try crate.collection_drops.Noisy._drop(dropped)
                         })
                         try crate.collection_drops.marker(RydshiftMirror.Str("vec retain"))
-                        let values_3: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("vec-retain-mut-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("vec-retain-mut-b"))])
+                        let values_3: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("vec-retain-mut-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("vec-retain-mut-b"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                         var live_values_3: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             try values_3.retainMut({ (value_1: RydshiftMirror.MutRef<crate.collection_drops.Noisy>) throws(RydshiftMirror.Panic) -> Swift.Bool in
@@ -153,14 +153,14 @@ extension crate {
                                 try crate.collection_drops.Noisy._drop(dropped)
                             })
                             try crate.collection_drops.marker(RydshiftMirror.Str("vec retain_mut"))
-                            let values_4: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("same")), crate.collection_drops.Noisy(RydshiftMirror.Str("same")), crate.collection_drops.Noisy(RydshiftMirror.Str("different"))])
+                            let values_4: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("same")), crate.collection_drops.Noisy(RydshiftMirror.Str("same")), crate.collection_drops.Noisy(RydshiftMirror.Str("different"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                             var live_values_4: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 try values_4.dedup(crate.collection_drops.impl6.self, { (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                     try crate.collection_drops.Noisy._drop(dropped)
                                 })
                                 try crate.collection_drops.marker(RydshiftMirror.Str("vec dedup"))
-                                let values_5: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("key-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("key-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("key-b"))])
+                                let values_5: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("key-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("key-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("key-b"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                                 var live_values_5: Swift.Bool = true
                                 do throws(RydshiftMirror.Panic) {
                                     try values_5.dedupByKey({ (value_2: RydshiftMirror.MutRef<crate.collection_drops.Noisy>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
@@ -169,14 +169,14 @@ extension crate {
                                         try crate.collection_drops.Noisy._drop(dropped)
                                     })
                                     try crate.collection_drops.marker(RydshiftMirror.Str("vec dedup_by_key"))
-                                    let values_6: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("resize-keep")), crate.collection_drops.Noisy(RydshiftMirror.Str("resize-drop"))])
+                                    let values_6: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("resize-keep")), crate.collection_drops.Noisy(RydshiftMirror.Str("resize-drop"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                                     var live_values_6: Swift.Bool = true
                                     do throws(RydshiftMirror.Panic) {
                                         try values_6.resize((1 as Swift.UInt), crate.collection_drops.Noisy(RydshiftMirror.Str("resize-value")), crate.collection_drops.impl0.self, { (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                             try crate.collection_drops.Noisy._drop(dropped)
                                         })
                                         try crate.collection_drops.marker(RydshiftMirror.Str("vec resize"))
-                                        let values_7: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("resize-with-keep")), crate.collection_drops.Noisy(RydshiftMirror.Str("resize-with-drop"))])
+                                        let values_7: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("resize-with-keep")), crate.collection_drops.Noisy(RydshiftMirror.Str("resize-with-drop"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                                         var live_values_7: Swift.Bool = true
                                         do throws(RydshiftMirror.Panic) {
                                             try values_7.resizeWith((1 as Swift.UInt), { () throws(RydshiftMirror.Panic) -> crate.collection_drops.Noisy in
@@ -186,7 +186,7 @@ extension crate {
                                             })
                                             try crate.collection_drops.marker(RydshiftMirror.Str("vec resize_with"))
                                             do {
-                                                let values_8: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("splice-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("splice-b")), crate.collection_drops.Noisy(RydshiftMirror.Str("splice-c"))])
+                                                let values_8: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("splice-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("splice-b")), crate.collection_drops.Noisy(RydshiftMirror.Str("splice-c"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                                                 do throws(RydshiftMirror.Panic) {
                                                     let splice: RydshiftMirror.Iter<crate.collection_drops.Noisy> = try values_8.splice(RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), (2 as Swift.UInt)), [crate.collection_drops.Noisy(RydshiftMirror.Str("splice-new"))], { (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                         try crate.collection_drops.Noisy._drop(dropped)
@@ -220,7 +220,7 @@ extension crate {
                                             }
                                             try crate.collection_drops.marker(RydshiftMirror.Str("vec splice dropped"))
                                             do {
-                                                let values_9: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("drain-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("drain-b")), crate.collection_drops.Noisy(RydshiftMirror.Str("drain-c"))])
+                                                let values_9: RydshiftMirror.Vec<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("drain-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("drain-b")), crate.collection_drops.Noisy(RydshiftMirror.Str("drain-c"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                                                 do throws(RydshiftMirror.Panic) {
                                                     let drain: RydshiftMirror.Iter<crate.collection_drops.Noisy> = (try values_9.drain(RydshiftMirror.RustRangeFull())).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                         try crate.collection_drops.Noisy._drop(dropped)
@@ -623,7 +623,7 @@ extension crate {
                                                                                                                     }
                                                                                                                     try crate.collection_drops.marker(RydshiftMirror.Str("mem moves"))
                                                                                                                     do {
-                                                                                                                        let iterator: RydshiftMirror.Iter<crate.collection_drops.Noisy> = RydshiftMirror.Elements(RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("iter-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("iter-b")), crate.collection_drops.Noisy(RydshiftMirror.Str("iter-c"))]).elements, .sequential).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                                                                                        let iterator: RydshiftMirror.Iter<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("iter-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("iter-b")), crate.collection_drops.Noisy(RydshiftMirror.Str("iter-c"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                                                                             try crate.collection_drops.Noisy._drop(dropped)
                                                                                                                         })
                                                                                                                         do throws(RydshiftMirror.Panic) {
@@ -644,7 +644,7 @@ extension crate {
                                                                                                                     }
                                                                                                                     try crate.collection_drops.marker(RydshiftMirror.Str("iterator dropped"))
                                                                                                                     do {
-                                                                                                                        let iterator_1: RydshiftMirror.Iter<crate.collection_drops.Noisy> = RydshiftMirror.Elements(RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("skip-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("skip-b")), crate.collection_drops.Noisy(RydshiftMirror.Str("skip-c"))]).elements, .sequential).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                                                                                        let iterator_1: RydshiftMirror.Iter<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("skip-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("skip-b")), crate.collection_drops.Noisy(RydshiftMirror.Str("skip-c"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                                                                             try crate.collection_drops.Noisy._drop(dropped)
                                                                                                                         }).skip((2 as Swift.UInt)).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                                                                             try crate.collection_drops.Noisy._drop(dropped)
@@ -667,7 +667,7 @@ extension crate {
                                                                                                                     }
                                                                                                                     try crate.collection_drops.marker(RydshiftMirror.Str("skip dropped"))
                                                                                                                     do {
-                                                                                                                        let iterator_2: RydshiftMirror.Iter<crate.collection_drops.Noisy> = RydshiftMirror.Elements(RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("filter-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("filter-b")), crate.collection_drops.Noisy(RydshiftMirror.Str("filter-c"))]).elements, .sequential).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                                                                                        let iterator_2: RydshiftMirror.Iter<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("filter-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("filter-b")), crate.collection_drops.Noisy(RydshiftMirror.Str("filter-c"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                                                                             try crate.collection_drops.Noisy._drop(dropped)
                                                                                                                         }).filter({ (value_19: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
                                                                                                                             return value_19._0.endsWith(("b" as Swift.Unicode.Scalar))
@@ -692,7 +692,7 @@ extension crate {
                                                                                                                     }
                                                                                                                     try crate.collection_drops.marker(RydshiftMirror.Str("filter dropped"))
                                                                                                                     do {
-                                                                                                                        let iterator_3: RydshiftMirror.Iter<crate.collection_drops.Noisy> = RydshiftMirror.Elements(RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("take-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("take-b")), crate.collection_drops.Noisy(RydshiftMirror.Str("take-c"))]).elements, .sequential).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                                                                                        let iterator_3: RydshiftMirror.Iter<crate.collection_drops.Noisy> = RydshiftMirror.Vec<crate.collection_drops.Noisy>(elements: [crate.collection_drops.Noisy(RydshiftMirror.Str("take-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("take-b")), crate.collection_drops.Noisy(RydshiftMirror.Str("take-c"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                                                                             try crate.collection_drops.Noisy._drop(dropped)
                                                                                                                         }).take((1 as Swift.UInt)).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                                                                             try crate.collection_drops.Noisy._drop(dropped)
@@ -745,7 +745,7 @@ extension crate {
                                                                                                                             })
                                                                                                                             throw panic_13
                                                                                                                         }
-                                                                                                                        let counts: RydshiftMirror.Vec<RydshiftMirror.Rc<Swift.Int32>> = RydshiftMirror.Vec<RydshiftMirror.Rc<Swift.Int32>>(elements: [value_22, value_24, value_25])
+                                                                                                                        let counts: RydshiftMirror.Vec<RydshiftMirror.Rc<Swift.Int32>> = RydshiftMirror.Vec<RydshiftMirror.Rc<Swift.Int32>>(elements: [value_22, value_24, value_25], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
                                                                                                                         var live_counts: Swift.Bool = true
                                                                                                                         do throws(RydshiftMirror.Panic) {
                                                                                                                             do {

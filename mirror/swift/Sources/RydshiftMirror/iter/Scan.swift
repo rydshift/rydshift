@@ -12,6 +12,9 @@ final class ScanState<State> {
 /// `scan`: each item handed to the closure with the state, which it may change, until the closure
 /// gives `None`, as `map_while` stops.
 public final class ScanIter<Source, State, Item>: Iter<Item> {
+    /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
+    override var inPlace: VecBuffer? { mapped.inPlace }
+
     let held: ScanState<State>
     let step: (MutRef<State>, Source) throws(Panic) -> Item?
     let mapped: MapWhileIter<Source, Item>

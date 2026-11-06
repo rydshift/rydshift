@@ -6,7 +6,7 @@ import RydshiftMirror
 extension crate {
     public enum float_precision_ties {
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let values: RydshiftMirror.Vec<Swift.Double> = RydshiftMirror.Vec<Swift.Double>(elements: [(0.125 as Swift.Double), (0.375 as Swift.Double), (2.5 as Swift.Double), (3.5 as Swift.Double), (2.675 as Swift.Double), (1.005 as Swift.Double), (0.045 as Swift.Double), (1e-7 as Swift.Double), (123456.785 as Swift.Double), (0.5 as Swift.Double)])
+            let values: RydshiftMirror.Vec<Swift.Double> = RydshiftMirror.Vec<Swift.Double>(elements: [(0.125 as Swift.Double), (0.375 as Swift.Double), (2.5 as Swift.Double), (3.5 as Swift.Double), (2.675 as Swift.Double), (1.005 as Swift.Double), (0.045 as Swift.Double), (1e-7 as Swift.Double), (123456.785 as Swift.Double), (0.5 as Swift.Double)], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
             block: for value: Swift.Double in values.elements {
                 do {
                     var value_1: RydshiftMirror.Arguments
@@ -23,7 +23,7 @@ extension crate {
                     try RydshiftMirror.Io.print(value_1)
                 }
             }
-            let singles: RydshiftMirror.Vec<Swift.Float> = RydshiftMirror.Vec<Swift.Float>(elements: [(0.125 as Swift.Float), (2.675 as Swift.Float), (0.3 as Swift.Float), (16777216.0 as Swift.Float), (1.5 as Swift.Float)])
+            let singles: RydshiftMirror.Vec<Swift.Float> = RydshiftMirror.Vec<Swift.Float>(elements: [(0.125 as Swift.Float), (2.675 as Swift.Float), (0.3 as Swift.Float), (16777216.0 as Swift.Float), (1.5 as Swift.Float)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             block_1: for value_5: Swift.Float in singles.elements {
                 do {
                     var value_6: RydshiftMirror.Arguments

@@ -75,7 +75,7 @@ extension crate {
             block: for bytes: Swift.ArraySlice<Swift.UInt8> in cases {
                 try crate.text_utf8_conversion.describe(bytes)
             }
-            let owned: RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.FromUtf8Error> = RydshiftMirror.RustString.fromUtf8(RydshiftMirror.Vec<Swift.UInt8>(elements: [(239 as Swift.UInt8), (187 as Swift.UInt8), (191 as Swift.UInt8), (104 as Swift.UInt8), (105 as Swift.UInt8)]))
+            let owned: RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.FromUtf8Error> = RydshiftMirror.RustString.fromUtf8(RydshiftMirror.Vec<Swift.UInt8>(elements: [(239 as Swift.UInt8), (187 as Swift.UInt8), (191 as Swift.UInt8), (104 as Swift.UInt8), (105 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
             do {
                 let value: RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.FromUtf8Error> = owned
                 block_1: do {
@@ -121,7 +121,7 @@ extension crate {
                 }
             }
             do {
-                let value_7: RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.FromUtf8Error> = RydshiftMirror.RustString.fromUtf8(RydshiftMirror.Vec<Swift.UInt8>(elements: [(111 as Swift.UInt8), (107 as Swift.UInt8), (255 as Swift.UInt8), (33 as Swift.UInt8)]))
+                let value_7: RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.FromUtf8Error> = RydshiftMirror.RustString.fromUtf8(RydshiftMirror.Vec<Swift.UInt8>(elements: [(111 as Swift.UInt8), (107 as Swift.UInt8), (255 as Swift.UInt8), (33 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
                 block_4: do {
                     block_5: do {
                         if !value_7.isOk {

@@ -16,9 +16,42 @@ func extending<Item>(_ items: Iter<Item>, _ push: (Item) -> Void) throws(Panic) 
 }
 
 extension Vec {
-    /// `Extend::extend`.
+    /// `Extend::extend`: a `TrustedLen` iterator reserved for at once by its upper bound, and any
+    /// other as `extend_desugared` takes it, reserving one more than its hint says is left
+    /// wherever the vector is full. The iterator is dropped once it is done, and as a panic
+    /// unwinds, which leaves what was pushed.
     public func extend(_ items: Iter<T>) throws(Panic) {
-        try extending(items) { (item: T) in elements.append(item) }
+        try items.owning { () throws(Panic) in
+            if items.trustedLen {
+                guard let upper = try items.sizeHint().1 else { try Vec.capacityOverflow() }
+                try reserve(upper)
+                try items.forEach { (item: T) in elements.append(item) }
+                return
+            }
+            try extendDesugared(items)
+        }
+        try items.drop()
+    }
+
+    /// `extend_desugared`: each item pushed, one more than the iterator's hint says is left
+    /// reserved first wherever the vector is full.
+    func extendDesugared(_ items: Iter<T>) throws(Panic) {
+        while let item = try items.next() {
+            if isFull {
+                try items.guarding(item) { () throws(Panic) in
+                    let (lower, _) = try items.sizeHint()
+                    let (more, overflow) = lower.addingReportingOverflow(1)
+                    try reserve(overflow ? Swift.UInt.max : more)
+                }
+            }
+            elements.append(item)
+        }
+    }
+
+    /// Whether every place the vector has room for is taken, as `extend_desugared` reads it.
+    var isFull: Swift.Bool {
+        guard let element = growth.element, let held = cap else { return false }
+        return len == (element.isZeroSized ? Swift.UInt.max : held)
     }
 
     /// `extend_from_slice`: a clone of each of `other`'s elements pushed in order. A clone that
@@ -26,7 +59,7 @@ extension Vec {
     public func extendFromSlice<Cloned: CloneWitness, Others: Collection>(
         _ other: Others, _ witness: Cloned.Type
     ) throws(Panic) where Cloned.Value == T, Others.Element == T {
-        elements.reserveCapacity(elements.count + other.count)
+        try reserve(Swift.UInt(other.count))
         for element in other {
             elements.append(try Cloned.clone(
                 element, at: StdLocations.current.collections.clonedIteratorElement))

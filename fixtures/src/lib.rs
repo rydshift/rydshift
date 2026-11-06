@@ -346,4 +346,5 @@ pub mod trait_own_consts;
 pub mod trait_own_layouts;
 pub mod trait_self_bounds;
 pub mod usize_limits;
+pub mod vec_capacity;
 pub mod wrapping_saturating;

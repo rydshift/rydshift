@@ -31,7 +31,7 @@ extension crate {
 
         public static func picked(_ index: Swift.UInt) throws(RydshiftMirror.Panic) -> (Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.UInt) {
             let array: Swift.Array<Swift.UInt32> = [(3 as Swift.UInt32), (5 as Swift.UInt32), (7 as Swift.UInt32), (11 as Swift.UInt32)]
-            let nested: Swift.Array<RydshiftMirror.Vec<Swift.UInt32>> = [RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32)]), RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32), (4 as Swift.UInt32), (5 as Swift.UInt32)])]
+            let nested: Swift.Array<RydshiftMirror.Vec<Swift.UInt32>> = [RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32), (4 as Swift.UInt32), (5 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))]
             do {
                 let value = nested
                 let value_1 = Swift.Int((1 as Swift.UInt))
@@ -47,7 +47,7 @@ extension crate {
             do {
                 let value_5 = nested
                 let value_6 = Swift.Int(index)
-                value_5[value_6].push((6 as Swift.UInt32))
+                try value_5[value_6].push((6 as Swift.UInt32))
             }
             let slice: Swift.ArraySlice<Swift.UInt32> = try RydshiftMirror.Slices<Swift.UInt32>.from(array[...], (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/translation/src/bounds.rs", line: (23 as Swift.UInt32), column: (31 as Swift.UInt32)))
             let value_7 = array

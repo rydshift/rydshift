@@ -2,6 +2,9 @@
 // The adapters that count what they take of an iterator: `enumerate`, `take`, `skip`, `step_by`.
 
 public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
+    /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
+    override var inPlace: VecBuffer? { source.inPlace }
+
     let source: Iter<Source>
     var counted: Swift.UInt = 0
 
@@ -117,6 +120,9 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
 }
 
 public final class TakeIter<Item>: Iter<Item> {
+    /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
+    override var inPlace: VecBuffer? { source.inPlace }
+
     let source: Iter<Item>
     var remaining: Swift.UInt
 
@@ -269,6 +275,9 @@ public final class TakeIter<Item>: Iter<Item> {
 }
 
 public final class SkipIter<Item>: Iter<Item> {
+    /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
+    override var inPlace: VecBuffer? { source.inPlace }
+
     let source: Iter<Item>
     var skipping: Swift.UInt
 

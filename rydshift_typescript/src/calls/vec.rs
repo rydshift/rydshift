@@ -72,7 +72,21 @@ impl<'a> TsCodegen<'_, 'a> {
         // A mutable borrow of an element that is an object is the object itself.
         let objects = element.is_some_and(|element| !boxed_mutable_reference(element, self.index));
         let method = match function {
-            VecFunction::BoxIntoVec | VecFunction::BoxNew | VecFunction::AsSlice => {
+            // A vector's capacity follows `RawVec`'s growth, which the runtime does not keep yet.
+            VecFunction::Capacity
+            | VecFunction::Reserve
+            | VecFunction::ReserveExact
+            | VecFunction::ShrinkToFit
+            | VecFunction::ShrinkTo => {
+                return self.rejected(
+                    span,
+                    "rydshift: the TypeScript back end does not translate a vector's capacity",
+                );
+            }
+            VecFunction::BoxIntoVec
+            | VecFunction::BoxNew
+            | VecFunction::AsSlice
+            | VecFunction::IntoVec => {
                 return match values.into_iter().next() {
                     Some(value) => value,
                     None => self.rejected(span, "rydshift: Vec wrapper without a value"),
@@ -203,11 +217,17 @@ pub(crate) fn hands_element_glue(function: VecFunction) -> bool {
         | VecFunction::First
         | VecFunction::IsEmpty
         | VecFunction::AsSlice
+        | VecFunction::IntoVec
         | VecFunction::Insert
         | VecFunction::Remove
         | VecFunction::SwapRemove
         | VecFunction::Extend
         | VecFunction::ExtendFromSlice
-        | VecFunction::SplitOff => false,
+        | VecFunction::SplitOff
+        | VecFunction::Capacity
+        | VecFunction::Reserve
+        | VecFunction::ReserveExact
+        | VecFunction::ShrinkToFit
+        | VecFunction::ShrinkTo => false,
     }
 }

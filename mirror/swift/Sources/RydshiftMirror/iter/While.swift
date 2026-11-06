@@ -2,6 +2,9 @@
 
 /// `take_while`: it stops at the first item that fails, and stays stopped.
 public final class TakeWhileIter<Item>: Iter<Item> {
+    /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
+    override var inPlace: VecBuffer? { source.inPlace }
+
     let source: Iter<Item>
     let predicate: (Item) throws(Panic) -> Swift.Bool
     let remaking: Owning<Item, Swift.Bool>?
@@ -63,6 +66,9 @@ public final class TakeWhileIter<Item>: Iter<Item> {
 
 /// `skip_while`: its `next` is the source's `find` of the first item that fails.
 public final class SkipWhileIter<Item>: Iter<Item> {
+    /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
+    override var inPlace: VecBuffer? { source.inPlace }
+
     let source: Iter<Item>
     let predicate: (Item) throws(Panic) -> Swift.Bool
     let remaking: Owning<Item, Swift.Bool>?

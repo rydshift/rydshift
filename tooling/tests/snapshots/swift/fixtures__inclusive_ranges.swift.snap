@@ -16,7 +16,7 @@ extension crate {
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
-            let all: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.RustRangeInclusive<Swift.UInt8>((253 as Swift.UInt8), (255 as Swift.UInt8)).collectVec()
+            let all: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.RustRangeInclusive<Swift.UInt8>((253 as Swift.UInt8), (255 as Swift.UInt8)).collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             do {
                 var value_2: RydshiftMirror.Arguments
                 let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt8>> = RydshiftMirror.Tuple1(all)
@@ -27,7 +27,7 @@ extension crate {
                 value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_2)
             }
-            let backwards: RydshiftMirror.Vec<Swift.Int8> = try RydshiftMirror.RustRangeInclusive<Swift.Int8>((-128 as Swift.Int8), (-126 as Swift.Int8)).rev().collectVec()
+            let backwards: RydshiftMirror.Vec<Swift.Int8> = try RydshiftMirror.RustRangeInclusive<Swift.Int8>((-128 as Swift.Int8), (-126 as Swift.Int8)).rev().collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             do {
                 var value_4: RydshiftMirror.Arguments
                 let args_4: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Int8>> = RydshiftMirror.Tuple1(backwards)
@@ -40,7 +40,7 @@ extension crate {
             }
             do {
                 var value_6: RydshiftMirror.Arguments
-                let temporary: RydshiftMirror.Vec<Swift.Int32> = try (try RydshiftMirror.RustRangeInclusive<Swift.Int32>((0 as Swift.Int32), (10 as Swift.Int32)).stepBy((4 as Swift.UInt))).collectVec()
+                let temporary: RydshiftMirror.Vec<Swift.Int32> = try (try RydshiftMirror.RustRangeInclusive<Swift.Int32>((0 as Swift.Int32), (10 as Swift.Int32)).stepBy((4 as Swift.UInt))).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.Tuple1(temporary)
                 let value_7: RydshiftMirror.Vec<Swift.Int32> = args_6._0
                 let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -122,7 +122,7 @@ extension crate {
             }
             do {
                 var value_29: RydshiftMirror.Arguments
-                let temporary_1: RydshiftMirror.Vec<Swift.UInt64> = try RydshiftMirror.RustRangeInclusive<Swift.UInt64>(try RydshiftMirror.Integer<Swift.UInt64>.sub((18446744073709551615 as Swift.UInt64), (1 as Swift.UInt64), at: RydshiftMirror.Location(file: "fixtures/src/inclusive_ranges.rs", line: (24 as Swift.UInt32), column: (23 as Swift.UInt32))), (18446744073709551615 as Swift.UInt64)).collectVec()
+                let temporary_1: RydshiftMirror.Vec<Swift.UInt64> = try RydshiftMirror.RustRangeInclusive<Swift.UInt64>(try RydshiftMirror.Integer<Swift.UInt64>.sub((18446744073709551615 as Swift.UInt64), (1 as Swift.UInt64), at: RydshiftMirror.Location(file: "fixtures/src/inclusive_ranges.rs", line: (24 as Swift.UInt32), column: (23 as Swift.UInt32))), (18446744073709551615 as Swift.UInt64)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
                 let args_16: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt64>> = RydshiftMirror.Tuple1(temporary_1)
                 let value_30: RydshiftMirror.Vec<Swift.UInt64> = args_16._0
                 let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

@@ -8,6 +8,10 @@ public final class Elements<Item>: Iter<Item> {
     let reading: Access
     var front: Swift.Int
     var back: Swift.Int
+    /// The buffer of the vector it gives up the elements of, where it is a `vec::IntoIter`, and
+    /// whether it is that iterator itself rather than `Copied` or `Cloned` of it.
+    var buffer: VecBuffer?
+    var direct = true
 
     public init(_ elements: ArraySlice<Item>, _ reading: Access) {
         self.elements = elements
@@ -57,6 +61,7 @@ public final class Elements<Item>: Iter<Item> {
     override public var trustedLen: Swift.Bool { true }
     override public var access: Access { reading }
     override public var sideEffects: Swift.Bool { false }
+    override var inPlace: VecBuffer? { buffer }
 
     override public func item(at index: Swift.UInt) -> Item {
         elements[front + Swift.Int(index)]
@@ -91,7 +96,36 @@ extension Elements {
                 cloned.append(Element.clone(held, at: location))
             }
         }
-        return Elements(cloned, reading).dropsAs(self)
+        let made = Elements(cloned, reading).dropsAs(self)
+        made.buffer = buffer
+        made.direct = false
+        return made
+    }
+
+    /// `SpecFromIter` of a vector's own `IntoIter`: the vector it was, kept where it has not
+    /// advanced or holds at least half its cap, and otherwise its elements moved into a new one,
+    /// which reserves for them.
+    func collectedBack(_ growth: VecGrowth, _ buffer: VecBuffer) -> Vec<Item> {
+        let advanced = front != elements.startIndex
+        let kept = Swift.Array(elements[front..<back])
+        front = back
+        guard let cap = buffer.cap, advanced, Swift.UInt(kept.count) < cap / 2 else {
+            return Vec(elements: kept, growth: growth, cap: buffer.cap)
+        }
+        let vector = Vec<Item>(growth: growth)
+        vector.reserve(Swift.UInt(kept.count))
+        vector.elements = kept
+        return vector
+    }
+
+    /// `Copied` of a vector's `IntoIter`: the same elements, no longer the iterator itself.
+    func adapted() -> Elements<Item> {
+        let made = Elements(elements, reading).dropsAs(self)
+        made.front = front
+        made.back = back
+        made.buffer = buffer
+        made.direct = false
+        return made
     }
 }
 

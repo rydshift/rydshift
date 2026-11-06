@@ -520,8 +520,8 @@ extension crate {
         }
 
         public static func test_closure_with_destructuring() throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            let points: RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> = RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)>(elements: [((1 as Swift.Int32), (2 as Swift.Int32)), ((3 as Swift.Int32), (4 as Swift.Int32)), ((5 as Swift.Int32), (6 as Swift.Int32))])
-            return try RydshiftMirror.Elements(points.elements, .positional).map({ (parameter: (Swift.Int32, Swift.Int32)) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+            let points: RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> = RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)>(elements: [((1 as Swift.Int32), (2 as Swift.Int32)), ((3 as Swift.Int32), (4 as Swift.Int32)), ((5 as Swift.Int32), (6 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
+            return try points.intoIter(.positional).map({ (parameter: (Swift.Int32, Swift.Int32)) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                 let x: Swift.Int32 = parameter.0
                 let y: Swift.Int32 = parameter.1
                 return try RydshiftMirror.Integer<Swift.Int32>.add(x, y, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (181 as Swift.UInt32), column: (37 as Swift.UInt32)))
@@ -811,7 +811,7 @@ extension crate {
             }
             do {
                 var value_47: RydshiftMirror.Arguments
-                let temporary_7: RydshiftMirror.RustString = try crate.parameter_destructuring.test_mixed_tuple_destructuring((RydshiftMirror.RustString(RydshiftMirror.Str("data")), crate.parameter_destructuring.Point(x: (1 as Swift.Int32), y: (2 as Swift.Int32)), RydshiftMirror.Vec<Swift.Int32>(elements: [(3 as Swift.Int32), (4 as Swift.Int32)])))
+                let temporary_7: RydshiftMirror.RustString = try crate.parameter_destructuring.test_mixed_tuple_destructuring((RydshiftMirror.RustString(RydshiftMirror.Str("data")), crate.parameter_destructuring.Point(x: (1 as Swift.Int32), y: (2 as Swift.Int32)), RydshiftMirror.Vec<Swift.Int32>(elements: [(3 as Swift.Int32), (4 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))))
                 let args_46: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_7)
                 let value_48: RydshiftMirror.RustString = args_46._0
                 let args_47: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_23: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

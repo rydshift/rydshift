@@ -40,7 +40,7 @@ extension crate {
         }
 
         public static func for_controls() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Int32> {
-            let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>()
+            let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value = (0 as Swift.Int32)
                 let value_1 = (10 as Swift.Int32)
@@ -53,14 +53,14 @@ extension crate {
                     if value_2 > (5 as Swift.Int32) {
                         break block
                     }
-                    values.push(value_2)
+                    try values.push(value_2)
                 }
             }
             return values
         }
 
         public static func loop_controls() throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<Swift.Int32>, Swift.Int32) {
-            let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>()
+            let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             var current: Swift.Int32 = (0 as Swift.Int32)
             var value: Swift.Int32
             block: while true {
@@ -72,7 +72,7 @@ extension crate {
                     value = current
                     break block
                 }
-                values.push(current)
+                try values.push(current)
             }
             let stopped: Swift.Int32 = value
             return (values, stopped)
@@ -109,7 +109,7 @@ extension crate {
         }
 
         public static func labeled_for(_ stop: Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> {
-            let seen: RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> = RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)>()
+            let seen: RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> = RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)>(growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value = (0 as Swift.Int32)
                 let value_1 = (5 as Swift.Int32)
@@ -124,7 +124,7 @@ extension crate {
                         if (try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(row, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (91 as Swift.UInt32), column: (16 as Swift.UInt32))), column, at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (91 as Swift.UInt32), column: (16 as Swift.UInt32)))) == stop {
                             break block
                         }
-                        seen.push((row, column))
+                        try seen.push((row, column))
                     }
                 }
             }
@@ -132,7 +132,7 @@ extension crate {
         }
 
         public static func labeled_while(_ stop: Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> {
-            let seen: RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> = RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)>()
+            let seen: RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> = RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)>(growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             var row: Swift.Int32 = (0 as Swift.Int32)
             block: while true {
                 if row < (4 as Swift.Int32) {
@@ -142,7 +142,7 @@ extension crate {
                             if (try RydshiftMirror.Integer<Swift.Int32>.add(row, column, at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (106 as Swift.UInt32), column: (16 as Swift.UInt32)))) >= stop {
                                 break block
                             }
-                            seen.push((row, column))
+                            try seen.push((row, column))
                             column = try RydshiftMirror.Integer<Swift.Int32>.add(column, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (110 as Swift.UInt32), column: (13 as Swift.UInt32)))
                         } else {
                             break block_1
@@ -157,7 +157,7 @@ extension crate {
         }
 
         public static func labeled_loop(_ stop: Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> {
-            let seen: RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> = RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)>()
+            let seen: RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> = RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)>(growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             var row: Swift.Int32 = (0 as Swift.Int32)
             block: while true {
                 var column: Swift.Int32 = (0 as Swift.Int32)
@@ -165,7 +165,7 @@ extension crate {
                     if (try RydshiftMirror.Integer<Swift.Int32>.add(row, column, at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (123 as Swift.UInt32), column: (16 as Swift.UInt32)))) >= stop {
                         break block
                     }
-                    seen.push((row, column))
+                    try seen.push((row, column))
                     column = try RydshiftMirror.Integer<Swift.Int32>.add(column, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (127 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     if column == (3 as Swift.Int32) {
                         break block_1
@@ -177,7 +177,7 @@ extension crate {
         }
 
         public static func labeled_continue() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> {
-            let seen: RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> = RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)>()
+            let seen: RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> = RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)>(growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value = (0 as Swift.Int32)
                 let value_1 = (4 as Swift.Int32)
@@ -192,7 +192,7 @@ extension crate {
                         if column == (2 as Swift.Int32) {
                             continue block
                         }
-                        seen.push((row, column))
+                        try seen.push((row, column))
                     }
                 }
             }

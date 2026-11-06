@@ -45,35 +45,35 @@ func foldStepped<I, Witness0: IteratorWitness, Total>(
 
 extension Vec {
     /// `FromIterator<T>` of a vector.
-    public enum FromIterator: FromIteratorWitness {
+    public enum FromIterator<Items: TableItemsKind>: FromIteratorWitness {
         public typealias Value = Vec<T>
         public typealias A = T
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> Vec<T> where Witness0.Value == I, Witness0.Item == T
         {
-            madeIterator(iterable, witness0).collectVec()
+            madeIterator(iterable, witness0).collectVec(VecGrowth(Items.self))
         }
     }
 
     /// `FromIterator<Option<T>>` of `Option<Vec<T>>`: the payloads, until one is `None`.
-    public enum FromOptions: FromIteratorWitness {
+    public enum FromOptions<Items: TableItemsKind>: FromIteratorWitness {
         public typealias Value = Vec<T>?
         public typealias A = T?
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> Vec<T>? where Witness0.Value == I, Witness0.Item == T?
         {
-            madeIterator(iterable, witness0).collectOptionVec()
+            madeIterator(iterable, witness0).collectOptionVec(VecGrowth(Items.self))
         }
     }
 
     /// `FromIterator<Result<T, E>>` of `Result<Vec<T>, E>`: what is `Ok`, until one is an `Err`.
-    public enum FromResults<E>: FromIteratorWitness {
+    public enum FromResults<E, Items: TableItemsKind>: FromIteratorWitness {
         public typealias Value = RustResult<Vec<T>, E>
         public typealias A = RustResult<T, E>
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> RustResult<Vec<T>, E> where Witness0.Value == I, Witness0.Item == RustResult<T, E>
         {
-            madeIterator(iterable, witness0).collectResultVec()
+            madeIterator(iterable, witness0).collectResultVec(VecGrowth(Items.self))
         }
     }
 }

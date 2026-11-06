@@ -41,7 +41,7 @@ extension crate {
                 return crate.loop_drops.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add(base, offset, at: RydshiftMirror.Location(file: "fixtures/src/loop_drops.rs", line: (13 as Swift.UInt32), column: (35 as Swift.UInt32))))
             }).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.loop_drops.Noisy._drop(dropped)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         }
 
         public static func first_over(_ values: RydshiftMirror.Vec<crate.loop_drops.Noisy>, _ limit: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> {
@@ -49,7 +49,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 do {
                     live_values = false
-                    let value = RydshiftMirror.Elements(values.elements, .sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    let value = values.intoIter(.sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                         try crate.loop_drops.Noisy._drop(dropped)
                     })
                     var live_iterator: Swift.Bool = true
@@ -134,12 +134,12 @@ extension crate {
         public static func keep_odd(_ values: RydshiftMirror.Vec<crate.loop_drops.Noisy>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.loop_drops.Noisy> {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let kept: RydshiftMirror.Vec<crate.loop_drops.Noisy> = RydshiftMirror.Vec<crate.loop_drops.Noisy>()
+                let kept: RydshiftMirror.Vec<crate.loop_drops.Noisy> = RydshiftMirror.Vec<crate.loop_drops.Noisy>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 var live_kept: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
                         live_values = false
-                        let value = RydshiftMirror.Elements(values.elements, .sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                        let value = values.intoIter(.sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                             try crate.loop_drops.Noisy._drop(dropped)
                         })
                         do throws(RydshiftMirror.Panic) {
@@ -150,7 +150,7 @@ extension crate {
                                         do {
                                             let value_2 = kept
                                             live_value_1 = false
-                                            value_2.push(value_1)
+                                            try value_2.push(value_1)
                                         }
                                         if RydshiftMirror.Live.holds(live_value_1) {
                                             live_value_1 = false
@@ -228,7 +228,7 @@ extension crate {
         public static func main() throws(RydshiftMirror.Panic) -> () {
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("whole\n")))
             do {
-                let value = RydshiftMirror.Elements((try crate.loop_drops.noisy((0 as Swift.UInt32), (3 as Swift.UInt32))).elements, .sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                let value = (try crate.loop_drops.noisy((0 as Swift.UInt32), (3 as Swift.UInt32))).intoIter(.sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.loop_drops.Noisy._drop(dropped)
                 })
                 do throws(RydshiftMirror.Panic) {
@@ -262,7 +262,7 @@ extension crate {
             }
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("break\n")))
             do {
-                let value_4 = RydshiftMirror.Elements((try crate.loop_drops.noisy((10 as Swift.UInt32), (4 as Swift.UInt32))).elements, .sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                let value_4 = (try crate.loop_drops.noisy((10 as Swift.UInt32), (4 as Swift.UInt32))).intoIter(.sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.loop_drops.Noisy._drop(dropped)
                 })
                 do throws(RydshiftMirror.Panic) {
@@ -374,7 +374,7 @@ extension crate {
                 }
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("adapted\n")))
                 do {
-                    let value_17 = RydshiftMirror.Elements((try crate.loop_drops.noisy((50 as Swift.UInt32), (4 as Swift.UInt32))).elements, .sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    let value_17 = (try crate.loop_drops.noisy((50 as Swift.UInt32), (4 as Swift.UInt32))).intoIter(.sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                         try crate.loop_drops.Noisy._drop(dropped)
                     }).skip((1 as Swift.UInt)).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                         try crate.loop_drops.Noisy._drop(dropped)
@@ -411,7 +411,7 @@ extension crate {
                     try value_17.drop()
                 }
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("borrowed\n")))
-                let iterator: RydshiftMirror.Iter<crate.loop_drops.Noisy> = RydshiftMirror.Elements((try crate.loop_drops.noisy((60 as Swift.UInt32), (4 as Swift.UInt32))).elements, .sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                let iterator: RydshiftMirror.Iter<crate.loop_drops.Noisy> = (try crate.loop_drops.noisy((60 as Swift.UInt32), (4 as Swift.UInt32))).intoIter(.sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.loop_drops.Noisy._drop(dropped)
                 })
                 var live_iterator_4: Swift.Bool = true
@@ -458,14 +458,14 @@ extension crate {
                     }
                     try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("labelled\n")))
                     do {
-                        let value_26 = RydshiftMirror.Elements((try crate.loop_drops.noisy((70 as Swift.UInt32), (2 as Swift.UInt32))).elements, .sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                        let value_26 = (try crate.loop_drops.noisy((70 as Swift.UInt32), (2 as Swift.UInt32))).intoIter(.sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                             try crate.loop_drops.Noisy._drop(dropped)
                         })
                         do throws(RydshiftMirror.Panic) {
                             block_5: while let outer: crate.loop_drops.Noisy = try value_26.next() {
                                 var live_outer: Swift.Bool = true
                                 do throws(RydshiftMirror.Panic) {
-                                    let value_27 = RydshiftMirror.Elements((try crate.loop_drops.noisy((80 as Swift.UInt32), (3 as Swift.UInt32))).elements, .sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                    let value_27 = (try crate.loop_drops.noisy((80 as Swift.UInt32), (3 as Swift.UInt32))).intoIter(.sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                         try crate.loop_drops.Noisy._drop(dropped)
                                     })
                                     var live_iterator_6: Swift.Bool = true
@@ -578,7 +578,7 @@ extension crate {
         }
 
         public static func panic_case_body_panics() throws(RydshiftMirror.Panic) -> () {
-            let value = RydshiftMirror.Elements((try crate.loop_drops.noisy((90 as Swift.UInt32), (4 as Swift.UInt32))).elements, .sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+            let value = (try crate.loop_drops.noisy((90 as Swift.UInt32), (4 as Swift.UInt32))).intoIter(.sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.loop_drops.Noisy._drop(dropped)
             })
             do throws(RydshiftMirror.Panic) {

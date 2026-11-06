@@ -4,32 +4,46 @@
 /// the vector itself.
 public final class Vec<T> {
     public var elements: [T]
+    /// What its capacity grows by, and `RawVec`'s cap (`Capacity.swift`).
+    var growth: VecGrowth
+    var cap: Cap
 
-    public init(elements: [T]) {
+    init(elements: [T], growth: VecGrowth, cap: Cap) {
         self.elements = elements
+        self.growth = growth
+        self.cap = cap
+    }
+
+    /// A vector of `elements` as long as its capacity: an array's, a boxed slice's.
+    public convenience init(elements: [T], growth: VecGrowth) {
+        self.init(elements: elements, growth: growth, cap: Swift.UInt(elements.count))
     }
 
     /// `Vec::new`.
-    public convenience init() {
-        self.init(elements: [])
+    public convenience init(growth: VecGrowth) {
+        self.init(elements: [], growth: growth, cap: 0)
     }
 
     /// `mem::replace` of the vector a `&mut` is, and an assignment through one: it holds
     /// `other`'s elements, and what it held is a vector of its own.
     public func replace(with other: Vec<T>) -> Vec<T> {
-        let old = Vec(elements: elements)
+        let old = Vec(elements: elements, growth: growth, cap: cap)
         elements = other.elements
+        growth = other.growth
+        cap = other.cap
         return old
     }
 
     /// `mem::swap` of two vectors.
     public func swap(with other: Vec<T>) {
         Swift.swap(&elements, &other.elements)
+        Swift.swap(&growth, &other.growth)
+        Swift.swap(&cap, &other.cap)
     }
 
     /// `Vec::with_capacity`.
-    public static func withCapacity(_ capacity: Swift.UInt) -> Vec<T> {
-        let vector = Vec<T>()
+    public static func withCapacity(_ capacity: Swift.UInt, _ growth: VecGrowth) -> Vec<T> {
+        let vector = Vec<T>(elements: [], growth: growth, cap: checkedCap(capacity, growth))
         vector.elements.reserveCapacity(Swift.Int(clamping: capacity))
         return vector
     }
@@ -39,15 +53,17 @@ public final class Vec<T> {
     /// have any: a count of zero drops `value`, and a clone that panics drops `value`, then the
     /// clones made, in order, as `extend_with` and then `from_elem` unwind.
     public static func fromElem<Cloned: CloneWitness>(
-        _ value: T, _ count: Swift.UInt, _ witness: Cloned.Type,
+        _ value: T, _ count: Swift.UInt, _ witness: Cloned.Type, _ growth: VecGrowth,
         _ dropping: ((T) -> Void)? = nil
     ) -> Vec<T> where Cloned.Value == T {
-        let vector = Vec<T>()
+        let vector: Vec<T>
+        do {
+            vector = withCapacity(count, growth)
+        }
         guard count > 0 else {
             dropping?(value)
             return vector
         }
-        vector.elements.reserveCapacity(Swift.Int(clamping: count))
         for _ in 1..<count {
             do {
                 vector.elements.append(Cloned.clone(
@@ -62,7 +78,8 @@ public final class Vec<T> {
     /// is the elements' glue, where they have any: a clone that panics drops those made before
     /// it, in order, as the guard of `to_vec` leaves them to the vector's drop.
     public static func cloned<Cloned: CloneWitness, Elements: Collection>(
-        _ elements: Elements, _ witness: Cloned.Type, _ dropping: ((T) -> Void)? = nil
+        _ elements: Elements, _ witness: Cloned.Type, _ growth: VecGrowth,
+        _ dropping: ((T) -> Void)? = nil
     ) -> Vec<T> where Cloned.Value == T, Elements.Element == T {
         var made: [T] = []
         made.reserveCapacity(elements.count)
@@ -72,7 +89,14 @@ public final class Vec<T> {
                     element, at: StdLocations.current.collections.vecCloneElement))
             }
         }
-        return Vec(elements: made)
+        return Vec(elements: made, growth: growth)
+    }
+
+    /// `Clone` of the vector: `to_vec` of its elements, which grows as it does.
+    public func clone<Cloned: CloneWitness>(
+        _ witness: Cloned.Type, _ dropping: ((T) -> Void)? = nil
+    ) -> Vec<T> where Cloned.Value == T {
+        Vec.cloned(elements, witness, growth, dropping)
     }
 
     /// `len`.
@@ -96,11 +120,13 @@ public final class Vec<T> {
 
     /// `Vec::append`: every element of `other` moved to the end, in order, `other` left empty.
     public func append(_ other: Vec<T>) {
+        reserve(other.len)
         elements.append(contentsOf: other.elements)
         other.elements.removeAll()
     }
 
     public func push(_ value: T) {
+        growOne()
         elements.append(value)
     }
 
@@ -123,6 +149,7 @@ public final class Vec<T> {
         guard index <= len else {
             Panics.raise("insertion index (is \(index)) should be <= len (is \(len))", at: location)
         }
+        growOne()
         elements.insert(value, at: Swift.Int(index))
     }
 
@@ -272,7 +299,9 @@ public final class Vec<T> {
             Panics.raise("`at` split index (is \(at)) should be <= len (is \(len))", at: location)
         }
         let position = Swift.Int(at)
-        let rest = Vec(elements: Array(elements[position...]))
+        let rest = Vec(
+            elements: Array(elements[position...]), growth: growth,
+            cap: Vec.checkedCap(len - at, growth))
         elements.removeSubrange(position...)
         return rest
     }
@@ -311,7 +340,9 @@ public final class Vec<T> {
             return
         }
         let added = length - len
-        elements.reserveCapacity(Swift.Int(clamping: length))
+        do {
+            reserve(added)
+        }
         for _ in 1..<added {
             do {
                 elements.append(Cloned.clone(
@@ -331,7 +362,9 @@ public final class Vec<T> {
             if let dropping { truncate(length, dropping) } else { truncate(length) }
             return
         }
-        for _ in 0..<(length - len) {
+        let added = length - len
+        reserve(added)
+        for _ in 0..<added {
             let made = make()
             elements.append(made)
         }
@@ -359,10 +392,10 @@ extension Vec {
     }
 
     /// `Default` of a vector: an empty one.
-    public enum Default: DefaultWitness {
+    public enum Default<Items: TableItemsKind>: DefaultWitness {
         public typealias Value = Vec<T>
 
-        public static func `default`() -> Vec<T> { Vec() }
+        public static func `default`() -> Vec<T> { Vec(growth: VecGrowth(Items.self)) }
     }
 
     /// `Clone` of a vector of elements without glue: a vector of their clones. One of elements
@@ -371,7 +404,7 @@ extension Vec {
         public typealias Value = Vec<T>
 
         public static func clone(_ value: Vec<T>, at location: Location) -> Vec<T> {
-            Vec.cloned(value.elements, Element.self)
+            Vec.cloned(value.elements, Element.self, value.growth)
         }
     }
 

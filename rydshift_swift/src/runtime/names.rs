@@ -173,6 +173,7 @@ impl Runtime {
             Runtime::StringIdentity => "StringIdentity",
             Runtime::CharEscapeDebug => "CharEscapeDebug",
             Runtime::StrEscapeDebug => "StrEscapeDebug",
+            Runtime::VecGrowth => "VecGrowth",
             Runtime::PhantomData => "PhantomData",
             Runtime::OwnedSlice => "OwnedSlice",
             Runtime::OwnedClone => "OwnedClone",

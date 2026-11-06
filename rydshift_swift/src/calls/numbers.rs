@@ -3,6 +3,7 @@
 
 use convert_case::{Case, Casing};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::non_zero::{held_integer, integer_of};
 use rydshift_ir::std_item::num::{NumFunction, NumMethod, Numeric};
@@ -11,13 +12,14 @@ use rydshift_ir::types::{IntType, Type};
 
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::{float, integer};
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn num_call(
         &mut self,
         function: NumFunction,
+        layouts: Option<LayoutSite>,
         arguments: &'ir [Expression],
         output: &Type,
         span: SpanId,
@@ -57,7 +59,7 @@ impl<'ir> Lowering<'ir, '_> {
             NumFunction::From => {
                 let source = arguments.first().map(|argument| &argument.ty)?;
                 let value = self.one(arguments, span, out)?;
-                self.converted(value, source, output, span)
+                self.converted(value, source, output, layouts, span)
             }
             NumFunction::NonZero(function) => {
                 self.non_zero_call(function, arguments, output, span, out)
@@ -79,18 +81,20 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// `value`, of `source`, as `target` by the standard library's `From`: a `String` of text or
-    /// of a `char`, a `Vec` of an array, or a primitive of another, which never loses a value.
+    /// of a `char`, a `Vec` of an array, which grows by the layout `layouts` hands on, or a
+    /// primitive of another, which never loses a value.
     pub(crate) fn converted(
         &self,
         value: SwiftExpression,
         source: &Type,
         target: &Type,
+        layouts: Option<LayoutSite>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let pair = (source.peel_references(), target.peel_references());
         // A `NonZero` is the integer it holds, and each `From` of or to one the integers'.
         if held_integer(pair.0).is_some() || held_integer(pair.1).is_some() {
-            return self.converted(value, integer_of(pair.0), integer_of(pair.1), span);
+            return self.converted(value, integer_of(pair.0), integer_of(pair.1), layouts, span);
         }
         if let (Type::Str | Type::Std(StdType::String, _), Type::Std(StdType::String, _)) = pair {
             return Some(self.owned_text(value, Some(source)));
@@ -104,7 +108,17 @@ impl<'ir> Lowering<'ir, '_> {
         // An array's elements move into the vector, and a `char` is written as its UTF-8.
         if let (Type::Array { .. }, Type::Std(StdType::Vec, _)) = (source, target) {
             let ty = self.module.swift_type(target, Some(span))?;
-            return Some(SwiftExpression::TypeName(ty).call_labelled("elements", value));
+            let growth = self.vec_growth(layouts, span)?;
+            return Some(SwiftExpression::TypeName(ty).call_with(vec![
+                Argument {
+                    label: Some("elements".to_owned()),
+                    value,
+                },
+                Argument {
+                    label: Some("growth".to_owned()),
+                    value: growth,
+                },
+            ]));
         }
         if let (Type::Char, Type::Std(StdType::String, _)) = (source, target) {
             return Some(Runtime::RustString.value().call_labelled("char", value));

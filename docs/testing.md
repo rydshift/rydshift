@@ -264,4 +264,8 @@ arrays, structs and enums of every `repr`, nested over primitives with and witho
 a seed `LAYOUT_SEED` can change), and the sizes of an option and of an option of an option of
 it, which follow from its niche; the Swift runtime's `Layouts` composes each case's recipe as
 generic code composes a layout it is handed parts of (`slice/sort/layout/`), and must agree with
-every case (`pixi run test:layouts-swift`).
+every case (`pixi run test:layouts-swift`). Its binary `vec_oracle` runs sequences of a vector's
+operations over elements of each size class (zero-sized, 1, 2, 3, 8 and over 1024 bytes) and
+writes the capacity after each, and collects vectors given up mapped to elements of another
+layout; the Swift runtime's `Vectors` replays each on its `Vec` and must leave the same
+capacities (`pixi run test:vectors-swift`).

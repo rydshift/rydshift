@@ -46,7 +46,7 @@ extension crate {
                 let value_10 = text
                 let value_11 = RydshiftMirror.Str(", ")
                 let value_12 = RydshiftApple.Bridge.platformText(value_11)
-                let temporary_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try RydshiftApple.Bridge.rustVec(value_10.components(separatedBy: value_12), { (held: Swift.String) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                let temporary_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try RydshiftApple.Bridge.rustVec(value_10.components(separatedBy: value_12), RydshiftMirror.VecGrowth.unknown, { (held: Swift.String) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                     return RydshiftApple.Bridge.rustText(held)
                 })
                 let args_4: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_1)

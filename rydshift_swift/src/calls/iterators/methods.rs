@@ -224,7 +224,9 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     "unzip"
                 };
-                call_method(name, rest, Panics::May)
+                let mut handed = rest;
+                handed.extend(self.vec_growths(call.layouts, span)?);
+                call_method(name, handed, Panics::May)
             }
             IterFunction::TryFoldOption => call_method("tryFoldOption", rest, Panics::May),
             IterFunction::TryFoldResult => call_method("tryFoldResult", rest, Panics::May),

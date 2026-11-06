@@ -304,7 +304,7 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("shelf into_iter\n")))
                     holds_part = false
-                    let result: RydshiftMirror.Iter<crate.from_iterator_drops.Noisy> = RydshiftMirror.Elements(this._0.elements, .sequential).dropping({ (dropped: crate.from_iterator_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    let result: RydshiftMirror.Iter<crate.from_iterator_drops.Noisy> = this._0.intoIter(.sequential).dropping({ (dropped: crate.from_iterator_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                         try crate.from_iterator_drops.Noisy._drop(dropped)
                     })
                     if RydshiftMirror.Live.holds(live_this) {
@@ -427,14 +427,14 @@ extension crate {
                 return crate.from_iterator_drops.Noisy(name)
             }).dropping({ (dropped: crate.from_iterator_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.from_iterator_drops.Noisy._drop(dropped)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
         }
 
         public static func lengths(_ names: RydshiftMirror.Vec<crate.from_iterator_drops.Noisy>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.UInt> {
             var live_names: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_names = false
-                let result_1: RydshiftMirror.Iter<Swift.UInt> = RydshiftMirror.Elements(names.elements, .sequential).dropping({ (dropped: crate.from_iterator_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                let result_1: RydshiftMirror.Iter<Swift.UInt> = names.intoIter(.sequential).dropping({ (dropped: crate.from_iterator_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.from_iterator_drops.Noisy._drop(dropped)
                 }).map({ (noisy: crate.from_iterator_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt in
                     var live_noisy: Swift.Bool = true
@@ -524,7 +524,7 @@ extension crate {
                 value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("head through a bound "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_2)
             }
-            let total: RydshiftMirror.Vec<Swift.UInt> = try crate.from_iterator_drops.gathered(try crate.from_iterator_drops.noisy([RydshiftMirror.Str("q"), RydshiftMirror.Str("rs")][...]), RydshiftMirror.Vec<Swift.UInt>.FromIterator.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt>>.self)
+            let total: RydshiftMirror.Vec<Swift.UInt> = try crate.from_iterator_drops.gathered(try crate.from_iterator_drops.noisy([RydshiftMirror.Str("q"), RydshiftMirror.Str("rs")][...]), RydshiftMirror.Vec<Swift.UInt>.FromIterator<RydshiftMirror.TableItems.Of<crate.from_iterator_drops._Layout0>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt>>.self)
             do {
                 var value_4: RydshiftMirror.Arguments
                 let args_4: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt>> = RydshiftMirror.Tuple1(total)
@@ -668,6 +668,20 @@ extension crate {
 
             public static func drop(_ value: crate.from_iterator_drops.Countdown) throws(RydshiftMirror.Panic) -> () {
                 try crate.from_iterator_drops.Countdown._drop(value)
+            }
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("usize")
             }
         }
     }

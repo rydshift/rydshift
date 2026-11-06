@@ -225,14 +225,14 @@ extension crate {
                 return crate.sum_wrapped.Noisy(name)
             }).dropping({ (dropped: crate.sum_wrapped.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.sum_wrapped.Noisy._drop(dropped)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
         }
 
         public static func summed<T, Witness1: RydshiftMirror.SumWitness, DropT: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<Swift.Optional<T>>, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<T> where Witness1.Value == T, Witness1.A == T, DropT.Value == T {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_values = false
-                let value = RydshiftMirror.Elements(values.elements, .sequential).dropping({ (dropped: Swift.Optional<T>) throws(RydshiftMirror.Panic) -> () in
+                let value = values.intoIter(.sequential).dropping({ (dropped: Swift.Optional<T>) throws(RydshiftMirror.Panic) -> () in
                     if case .`some`(let payload) = dropped {
                         try DropT.drop(payload)
                     }
@@ -270,7 +270,7 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let value = RydshiftMirror.Elements(RydshiftMirror.Vec<Swift.Optional<crate.sum_wrapped.Money>>(elements: [Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((1 as Swift.Int64))), Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((2 as Swift.Int64)))]).elements, .sequential).dropping({ (dropped: Swift.Optional<crate.sum_wrapped.Money>) throws(RydshiftMirror.Panic) -> () in
+            let value = RydshiftMirror.Vec<Swift.Optional<crate.sum_wrapped.Money>>(elements: [Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((1 as Swift.Int64))), Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((2 as Swift.Int64)))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping({ (dropped: Swift.Optional<crate.sum_wrapped.Money>) throws(RydshiftMirror.Panic) -> () in
                 if case .`some`(let payload) = dropped {
                     try crate.sum_wrapped.Money._drop(payload)
                 }
@@ -303,7 +303,7 @@ extension crate {
                         try crate.sum_wrapped.Money._drop(payload)
                     }
                 }
-                let value_4 = RydshiftMirror.Elements(RydshiftMirror.Vec<Swift.Optional<crate.sum_wrapped.Money>>(elements: [Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((3 as Swift.Int64))), Swift.Optional<crate.sum_wrapped.Money>.none, Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((4 as Swift.Int64)))]).elements, .sequential).dropping({ (dropped: Swift.Optional<crate.sum_wrapped.Money>) throws(RydshiftMirror.Panic) -> () in
+                let value_4 = RydshiftMirror.Vec<Swift.Optional<crate.sum_wrapped.Money>>(elements: [Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((3 as Swift.Int64))), Swift.Optional<crate.sum_wrapped.Money>.none, Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((4 as Swift.Int64)))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping({ (dropped: Swift.Optional<crate.sum_wrapped.Money>) throws(RydshiftMirror.Panic) -> () in
                     if case .`some`(let payload) = dropped {
                         try crate.sum_wrapped.Money._drop(payload)
                     }
@@ -329,7 +329,7 @@ extension crate {
                         value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("none "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                         try RydshiftMirror.Io.print(value_5)
                     }
-                    let value_7 = RydshiftMirror.Elements(RydshiftMirror.Vec<RydshiftMirror.RustResult<crate.sum_wrapped.Money, RydshiftMirror.RustString>>(elements: [RydshiftMirror.RustResult<crate.sum_wrapped.Money, RydshiftMirror.RustString>.ok(crate.sum_wrapped.Money((5 as Swift.Int64))), RydshiftMirror.RustResult<crate.sum_wrapped.Money, RydshiftMirror.RustString>.err(RydshiftMirror.RustString(RydshiftMirror.Str("short"))), RydshiftMirror.RustResult<crate.sum_wrapped.Money, RydshiftMirror.RustString>.ok(crate.sum_wrapped.Money((6 as Swift.Int64)))]).elements, .sequential).dropping({ (dropped: RydshiftMirror.RustResult<crate.sum_wrapped.Money, RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> () in
+                    let value_7 = RydshiftMirror.Vec<RydshiftMirror.RustResult<crate.sum_wrapped.Money, RydshiftMirror.RustString>>(elements: [RydshiftMirror.RustResult<crate.sum_wrapped.Money, RydshiftMirror.RustString>.ok(crate.sum_wrapped.Money((5 as Swift.Int64))), RydshiftMirror.RustResult<crate.sum_wrapped.Money, RydshiftMirror.RustString>.err(RydshiftMirror.RustString(RydshiftMirror.Str("short"))), RydshiftMirror.RustResult<crate.sum_wrapped.Money, RydshiftMirror.RustString>.ok(crate.sum_wrapped.Money((6 as Swift.Int64)))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping({ (dropped: RydshiftMirror.RustResult<crate.sum_wrapped.Money, RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> () in
                         if case .ok(let payload) = dropped {
                             try crate.sum_wrapped.Money._drop(payload)
                         }
@@ -362,7 +362,7 @@ extension crate {
                                 try crate.sum_wrapped.Money._drop(payload)
                             }
                         }
-                        let value_11 = RydshiftMirror.Elements(RydshiftMirror.Vec<Swift.Optional<crate.sum_wrapped.Money>>(elements: [Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((2 as Swift.Int64))), Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((7 as Swift.Int64)))]).elements, .sequential).dropping({ (dropped: Swift.Optional<crate.sum_wrapped.Money>) throws(RydshiftMirror.Panic) -> () in
+                        let value_11 = RydshiftMirror.Vec<Swift.Optional<crate.sum_wrapped.Money>>(elements: [Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((2 as Swift.Int64))), Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((7 as Swift.Int64)))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping({ (dropped: Swift.Optional<crate.sum_wrapped.Money>) throws(RydshiftMirror.Panic) -> () in
                             if case .`some`(let payload) = dropped {
                                 try crate.sum_wrapped.Money._drop(payload)
                             }
@@ -457,7 +457,7 @@ extension crate {
                                         value_22 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("outer "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                                         try RydshiftMirror.Io.print(value_22)
                                     }
-                                    let mixed: RydshiftMirror.RustResult<Swift.Optional<Swift.UInt8>, RydshiftMirror.RustString> = try RydshiftMirror.Elements(RydshiftMirror.Vec<RydshiftMirror.RustResult<Swift.Optional<Swift.UInt8>, RydshiftMirror.RustString>>(elements: [RydshiftMirror.RustResult<Swift.Optional<Swift.UInt8>, RydshiftMirror.RustString>.ok(Swift.Optional<Swift.UInt8>.`some`((200 as Swift.UInt8))), RydshiftMirror.RustResult<Swift.Optional<Swift.UInt8>, RydshiftMirror.RustString>.ok(Swift.Optional<Swift.UInt8>.`some`((50 as Swift.UInt8)))]).elements, .sequential).collectResult({ (payloads: RydshiftMirror.Iter<Swift.Optional<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> in
+                                    let mixed: RydshiftMirror.RustResult<Swift.Optional<Swift.UInt8>, RydshiftMirror.RustString> = try RydshiftMirror.Vec<RydshiftMirror.RustResult<Swift.Optional<Swift.UInt8>, RydshiftMirror.RustString>>(elements: [RydshiftMirror.RustResult<Swift.Optional<Swift.UInt8>, RydshiftMirror.RustString>.ok(Swift.Optional<Swift.UInt8>.`some`((200 as Swift.UInt8))), RydshiftMirror.RustResult<Swift.Optional<Swift.UInt8>, RydshiftMirror.RustString>.ok(Swift.Optional<Swift.UInt8>.`some`((50 as Swift.UInt8)))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).collectResult({ (payloads: RydshiftMirror.Iter<Swift.Optional<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> in
                                         return try payloads.foldSome((0 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.sumAdd)
                                     }, nil)
                                     do {
@@ -483,7 +483,7 @@ extension crate {
                                         value_26 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("durations "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
                                         try RydshiftMirror.Io.print(value_26)
                                     }
-                                    let value_28 = RydshiftMirror.Elements((try crate.sum_wrapped.noisy([RydshiftMirror.Str("ab"), RydshiftMirror.Str(""), RydshiftMirror.Str("cde")][...])).elements, .sequential).dropping({ (dropped: crate.sum_wrapped.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                    let value_28 = (try crate.sum_wrapped.noisy([RydshiftMirror.Str("ab"), RydshiftMirror.Str(""), RydshiftMirror.Str("cde")][...])).intoIter(.sequential).dropping({ (dropped: crate.sum_wrapped.Noisy) throws(RydshiftMirror.Panic) -> () in
                                         try crate.sum_wrapped.Noisy._drop(dropped)
                                     }).map({ (name: crate.sum_wrapped.Noisy) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt> in
                                         var live_name: Swift.Bool = true
@@ -518,7 +518,7 @@ extension crate {
                                         value_29 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("lengths "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
                                         try RydshiftMirror.Io.print(value_29)
                                     }
-                                    let value_31 = RydshiftMirror.Elements((try crate.sum_wrapped.noisy([RydshiftMirror.Str("f"), RydshiftMirror.Str("gh")][...])).elements, .sequential).dropping({ (dropped: crate.sum_wrapped.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                    let value_31 = (try crate.sum_wrapped.noisy([RydshiftMirror.Str("f"), RydshiftMirror.Str("gh")][...])).intoIter(.sequential).dropping({ (dropped: crate.sum_wrapped.Noisy) throws(RydshiftMirror.Panic) -> () in
                                         try crate.sum_wrapped.Noisy._drop(dropped)
                                     }).map({ (name_1: crate.sum_wrapped.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt in
                                         var live_name_1: Swift.Bool = true
@@ -557,7 +557,7 @@ extension crate {
                                         var temporary: Swift.Optional<Swift.Optional<crate.sum_wrapped.Money>> = nil
                                         do throws(RydshiftMirror.Panic) {
                                             var value_34: RydshiftMirror.Arguments
-                                            temporary = .`some`(try crate.sum_wrapped.summed(RydshiftMirror.Vec<Swift.Optional<crate.sum_wrapped.Money>>(elements: [Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((10 as Swift.Int64))), Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((11 as Swift.Int64)))]), crate.sum_wrapped.impl2.self, crate.sum_wrapped.drop_glue_0.self))
+                                            temporary = .`some`(try crate.sum_wrapped.summed(RydshiftMirror.Vec<Swift.Optional<crate.sum_wrapped.Money>>(elements: [Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((10 as Swift.Int64))), Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((11 as Swift.Int64)))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))), crate.sum_wrapped.impl2.self, crate.sum_wrapped.drop_glue_0.self))
                                             let args_22: RydshiftMirror.Tuple1<Swift.Optional<crate.sum_wrapped.Money>> = RydshiftMirror.Tuple1(temporary!)
                                             let value_35: Swift.Optional<crate.sum_wrapped.Money> = args_22._0
                                             let args_23: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -587,7 +587,7 @@ extension crate {
                                         var temporary_1: Swift.Optional<Swift.Optional<crate.sum_wrapped.Money>> = nil
                                         do throws(RydshiftMirror.Panic) {
                                             var value_36: RydshiftMirror.Arguments
-                                            temporary_1 = .`some`(try crate.sum_wrapped.summed(RydshiftMirror.Vec<Swift.Optional<crate.sum_wrapped.Money>>(elements: [Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((12 as Swift.Int64))), Swift.Optional<crate.sum_wrapped.Money>.none]), crate.sum_wrapped.impl2.self, crate.sum_wrapped.drop_glue_0.self))
+                                            temporary_1 = .`some`(try crate.sum_wrapped.summed(RydshiftMirror.Vec<Swift.Optional<crate.sum_wrapped.Money>>(elements: [Swift.Optional<crate.sum_wrapped.Money>.`some`(crate.sum_wrapped.Money((12 as Swift.Int64))), Swift.Optional<crate.sum_wrapped.Money>.none], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))), crate.sum_wrapped.impl2.self, crate.sum_wrapped.drop_glue_0.self))
                                             let args_24: RydshiftMirror.Tuple1<Swift.Optional<crate.sum_wrapped.Money>> = RydshiftMirror.Tuple1(temporary_1!)
                                             let value_37: Swift.Optional<crate.sum_wrapped.Money> = args_24._0
                                             let args_25: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -615,7 +615,7 @@ extension crate {
                                     }
                                     do {
                                         var value_38: RydshiftMirror.Arguments
-                                        let args_26: RydshiftMirror.Tuple1<Swift.Optional<Swift.Double>> = RydshiftMirror.Tuple1(try crate.sum_wrapped.summed(RydshiftMirror.Vec<Swift.Optional<Swift.Double>>(elements: [Swift.Optional<Swift.Double>.`some`((1.5 as Swift.Double)), Swift.Optional<Swift.Double>.`some`((2.25 as Swift.Double))]), RydshiftMirror.FloatSum<RydshiftMirror.Floating<Swift.Double>.Add>.self, RydshiftMirror.NoGlue<Swift.Double>.self))
+                                        let args_26: RydshiftMirror.Tuple1<Swift.Optional<Swift.Double>> = RydshiftMirror.Tuple1(try crate.sum_wrapped.summed(RydshiftMirror.Vec<Swift.Optional<Swift.Double>>(elements: [Swift.Optional<Swift.Double>.`some`((1.5 as Swift.Double)), Swift.Optional<Swift.Double>.`some`((2.25 as Swift.Double))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))), RydshiftMirror.FloatSum<RydshiftMirror.Floating<Swift.Double>.Add>.self, RydshiftMirror.NoGlue<Swift.Double>.self))
                                         let value_39: Swift.Optional<Swift.Double> = args_26._0
                                         let args_27: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                             return try RydshiftMirror.Option<Swift.Double>.Debug<RydshiftMirror.Floating<Swift.Double>.Debug>.fmt(value_39, formatter_13)
@@ -723,7 +723,7 @@ extension crate {
         }
 
         public static func panic_case_overflow_drops_what_the_iterator_holds() throws(RydshiftMirror.Panic) -> () {
-            let value_1 = RydshiftMirror.Elements((try crate.sum_wrapped.noisy([RydshiftMirror.Str("x"), RydshiftMirror.Str("y"), RydshiftMirror.Str("z")][...])).elements, .sequential).dropping({ (dropped: crate.sum_wrapped.Noisy) throws(RydshiftMirror.Panic) -> () in
+            let value_1 = (try crate.sum_wrapped.noisy([RydshiftMirror.Str("x"), RydshiftMirror.Str("y"), RydshiftMirror.Str("z")][...])).intoIter(.sequential).dropping({ (dropped: crate.sum_wrapped.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.sum_wrapped.Noisy._drop(dropped)
             }).map({ (name: crate.sum_wrapped.Noisy) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> in
                 var live_name: Swift.Bool = true

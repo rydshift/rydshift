@@ -8,7 +8,7 @@ extension crate {
         public static func sized(_ length: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt32> {
             return try RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), length).map({ (index: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 return Swift.UInt32(truncatingIfNeeded: index)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
@@ -114,7 +114,7 @@ extension crate {
         }
 
         public static func panic_case_deque_index() throws(RydshiftMirror.Panic) -> () {
-            let queue: RydshiftMirror.VecDeque<Swift.UInt32> = try RydshiftMirror.VecDeque<Swift.UInt32>.gathered(RydshiftMirror.Elements((try crate.collection_panics.sized((2 as Swift.UInt))).elements, .positional))
+            let queue: RydshiftMirror.VecDeque<Swift.UInt32> = try RydshiftMirror.VecDeque<Swift.UInt32>.gathered((try crate.collection_panics.sized((2 as Swift.UInt))).intoIter(.positional))
             do {
                 var value: RydshiftMirror.Arguments
                 let value_1 = queue
@@ -147,7 +147,7 @@ extension crate {
         }
 
         public static func panic_case_btree_index() throws(RydshiftMirror.Panic) -> () {
-            let map: RydshiftMirror.BTreeMap<Swift.UInt32, Swift.UInt32> = try RydshiftMirror.BTreeMap<Swift.UInt32, Swift.UInt32>.gathered(RydshiftMirror.Elements((try crate.collection_panics.sized((2 as Swift.UInt))).elements, .positional).map({ (key: Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.UInt32, Swift.UInt32) in
+            let map: RydshiftMirror.BTreeMap<Swift.UInt32, Swift.UInt32> = try RydshiftMirror.BTreeMap<Swift.UInt32, Swift.UInt32>.gathered((try crate.collection_panics.sized((2 as Swift.UInt))).intoIter(.positional).map({ (key: Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.UInt32, Swift.UInt32) in
                 return (key, key)
             }), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialEq.self, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: true, freeze: true))
             do {

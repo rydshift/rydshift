@@ -7,7 +7,7 @@ extension crate {
     public enum ordered_ranges {
         public static func char_ranges() throws(RydshiftMirror.Panic) -> () {
             let letters: RydshiftMirror.RustString = try RydshiftMirror.RustRangeInclusive<Swift.Unicode.Scalar>(("a" as Swift.Unicode.Scalar), ("e" as Swift.Unicode.Scalar)).collectString()
-            let backwards: RydshiftMirror.Vec<Swift.Unicode.Scalar> = try RydshiftMirror.RustRange<Swift.Unicode.Scalar>(("a" as Swift.Unicode.Scalar), ("e" as Swift.Unicode.Scalar)).rev().collectVec()
+            let backwards: RydshiftMirror.Vec<Swift.Unicode.Scalar> = try RydshiftMirror.RustRange<Swift.Unicode.Scalar>(("a" as Swift.Unicode.Scalar), ("e" as Swift.Unicode.Scalar)).rev().collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: (RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.Unicode.Scalar>) = (letters, backwards)
@@ -66,7 +66,7 @@ extension crate {
                 var value_13: RydshiftMirror.Arguments
                 let value_14 = ages
                 let value_15 = RydshiftMirror.ValueRange<RydshiftMirror.Str>(RydshiftMirror.Str("b"), RydshiftMirror.Str("d"))
-                let temporary: RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)> = try (try value_14.range(try RydshiftMirror.ValueRange<RydshiftMirror.Str>.RangeBounds.startBound(value_15), try RydshiftMirror.ValueRange<RydshiftMirror.Str>.RangeBounds.endBound(value_15), RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialOrd<RydshiftMirror.Str.PartialOrd>.self, RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.self)).collectVec()
+                let temporary: RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)> = try (try value_14.range(try RydshiftMirror.ValueRange<RydshiftMirror.Str>.RangeBounds.startBound(value_15), try RydshiftMirror.ValueRange<RydshiftMirror.Str>.RangeBounds.endBound(value_15), RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialOrd<RydshiftMirror.Str.PartialOrd>.self, RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.self)).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)>> = RydshiftMirror.Tuple1(temporary)
                 let value_16: RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)> = args_6._0
                 let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -79,7 +79,7 @@ extension crate {
                 var value_17: RydshiftMirror.Arguments
                 let value_18 = ages
                 let value_19 = RydshiftMirror.ValueRangeFrom<RydshiftMirror.Str>(RydshiftMirror.Str("cy"))
-                let temporary_1: RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)> = try (try value_18.range(try RydshiftMirror.ValueRangeFrom<RydshiftMirror.Str>.RangeBounds.startBound(value_19), try RydshiftMirror.ValueRangeFrom<RydshiftMirror.Str>.RangeBounds.endBound(value_19), RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialOrd<RydshiftMirror.Str.PartialOrd>.self, RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.self)).collectVec()
+                let temporary_1: RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)> = try (try value_18.range(try RydshiftMirror.ValueRangeFrom<RydshiftMirror.Str>.RangeBounds.startBound(value_19), try RydshiftMirror.ValueRangeFrom<RydshiftMirror.Str>.RangeBounds.endBound(value_19), RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialOrd<RydshiftMirror.Str.PartialOrd>.self, RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.self)).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_8: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)>> = RydshiftMirror.Tuple1(temporary_1)
                 let value_20: RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)> = args_8._0
                 let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -92,7 +92,7 @@ extension crate {
                 var value_21: RydshiftMirror.Arguments
                 let value_22 = ages
                 let value_23 = RydshiftMirror.RustRangeToInclusive<RydshiftMirror.Str>(RydshiftMirror.Str("bob"))
-                let temporary_2: RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)> = try (try value_22.range(try RydshiftMirror.RustRangeToInclusive<RydshiftMirror.Str>.RangeBounds.startBound(value_23), try RydshiftMirror.RustRangeToInclusive<RydshiftMirror.Str>.RangeBounds.endBound(value_23), RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialOrd<RydshiftMirror.Str.PartialOrd>.self, RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.self)).collectVec()
+                let temporary_2: RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)> = try (try value_22.range(try RydshiftMirror.RustRangeToInclusive<RydshiftMirror.Str>.RangeBounds.startBound(value_23), try RydshiftMirror.RustRangeToInclusive<RydshiftMirror.Str>.RangeBounds.endBound(value_23), RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialOrd<RydshiftMirror.Str.PartialOrd>.self, RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.self)).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)>> = RydshiftMirror.Tuple1(temporary_2)
                 let value_24: RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Int32)> = args_10._0
                 let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -145,7 +145,7 @@ extension crate {
                 value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("empty = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_4)
             }
-            let astral: RydshiftMirror.Vec<Swift.Unicode.Scalar> = try RydshiftMirror.RustRangeInclusive<Swift.Unicode.Scalar>(("\u{ffff}" as Swift.Unicode.Scalar), ("\u{10001}" as Swift.Unicode.Scalar)).collectVec()
+            let astral: RydshiftMirror.Vec<Swift.Unicode.Scalar> = try RydshiftMirror.RustRangeInclusive<Swift.Unicode.Scalar>(("\u{ffff}" as Swift.Unicode.Scalar), ("\u{10001}" as Swift.Unicode.Scalar)).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_8: RydshiftMirror.Arguments
                 let args_4: (Swift.Bool, RydshiftMirror.Vec<Swift.Unicode.Scalar>) = (RydshiftMirror.RustRangeInclusive<Swift.Unicode.Scalar>(("\u{ffff}" as Swift.Unicode.Scalar), ("\u{10001}" as Swift.Unicode.Scalar)).contains(("\u{10000}" as Swift.Unicode.Scalar)), astral)
@@ -162,7 +162,7 @@ extension crate {
             }
             let gap: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.RustRangeInclusive<Swift.Unicode.Scalar>(("\u{d7fe}" as Swift.Unicode.Scalar), ("\u{e001}" as Swift.Unicode.Scalar)).map({ (scalar: Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 return Swift.UInt32(truncatingIfNeeded: scalar.value)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_12: RydshiftMirror.Arguments
                 let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(gap)

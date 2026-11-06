@@ -1078,7 +1078,7 @@ extension crate {
             let value_30: RydshiftMirror.Box<crate.traits_generics.Rectangle> = RydshiftMirror.Box<crate.traits_generics.Rectangle>(crate.traits_generics.Rectangle((2 as Swift.Int32), (5 as Swift.Int32)))
             let value_31 = { () throws(RydshiftMirror.Panic) -> () in
             }
-            let shapes: RydshiftMirror.Vec<RydshiftMirror.Box<any crate.traits_generics.Object_Shape>> = RydshiftMirror.Vec<RydshiftMirror.Box<any crate.traits_generics.Object_Shape>>(elements: [value_32, RydshiftMirror.Box<any crate.traits_generics.Object_Shape>((crate.traits_generics.Dyn_Shape.Boxed<crate.traits_generics.impl20>(value_30, value_31) as any crate.traits_generics.Object_Shape))])
+            let shapes: RydshiftMirror.Vec<RydshiftMirror.Box<any crate.traits_generics.Object_Shape>> = RydshiftMirror.Vec<RydshiftMirror.Box<any crate.traits_generics.Object_Shape>>(elements: [value_32, RydshiftMirror.Box<any crate.traits_generics.Object_Shape>((crate.traits_generics.Dyn_Shape.Boxed<crate.traits_generics.impl20>(value_30, value_31) as any crate.traits_generics.Object_Shape))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             var live_shapes: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 block: for shape: RydshiftMirror.Box<any crate.traits_generics.Object_Shape> in shapes.elements {
@@ -1163,7 +1163,7 @@ extension crate {
                 }
                 do {
                     var value_50: RydshiftMirror.Arguments
-                    let temporary_4: crate.traits_generics.Bag = crate.traits_generics.Bag(RydshiftMirror.Vec<Swift.Int32>(elements: [(4 as Swift.Int32), (5 as Swift.Int32), (6 as Swift.Int32)]))
+                    let temporary_4: crate.traits_generics.Bag = crate.traits_generics.Bag(RydshiftMirror.Vec<Swift.Int32>(elements: [(4 as Swift.Int32), (5 as Swift.Int32), (6 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
                     let args_38: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.traits_generics.impl22.index(temporary_4, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/traits_generics.rs", line: (213 as Swift.UInt32), column: (48 as Swift.UInt32))))
                     let value_51: Swift.Int32 = args_38._0
                     let args_39: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_22: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1212,7 +1212,7 @@ extension crate {
                     value_58 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("priority ordering = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_45)
                     try RydshiftMirror.Io.print(value_58)
                 }
-                let ranked: RydshiftMirror.Vec<crate.traits_generics.Ranked> = RydshiftMirror.Vec<crate.traits_generics.Ranked>(elements: [crate.traits_generics.Ranked(rank: (2 as Swift.Int32), name: RydshiftMirror.RustString(RydshiftMirror.Str("b"))), crate.traits_generics.Ranked(rank: (1 as Swift.Int32), name: RydshiftMirror.RustString(RydshiftMirror.Str("a"))), crate.traits_generics.Ranked(rank: (2 as Swift.Int32), name: RydshiftMirror.RustString(RydshiftMirror.Str("a")))])
+                let ranked: RydshiftMirror.Vec<crate.traits_generics.Ranked> = RydshiftMirror.Vec<crate.traits_generics.Ranked>(elements: [crate.traits_generics.Ranked(rank: (2 as Swift.Int32), name: RydshiftMirror.RustString(RydshiftMirror.Str("b"))), crate.traits_generics.Ranked(rank: (1 as Swift.Int32), name: RydshiftMirror.RustString(RydshiftMirror.Str("a"))), crate.traits_generics.Ranked(rank: (2 as Swift.Int32), name: RydshiftMirror.RustString(RydshiftMirror.Str("a")))], growth: RydshiftMirror.VecGrowth(size: (32 as Swift.Int), align: (8 as Swift.Int)))
                 try RydshiftMirror.Sorts.sort(&ranked.elements, crate.traits_generics.impl31.self, RydshiftMirror.SortLayout(size: (32 as Swift.Int), copy: false, freeze: true))
                 block_3: for item: crate.traits_generics.Ranked in ranked.elements {
                     do {
@@ -1228,7 +1228,7 @@ extension crate {
                 }
                 do {
                     live_shapes = false
-                    let value_64 = RydshiftMirror.Elements(shapes.elements, .sequential).dropping({ (dropped: RydshiftMirror.Box<any crate.traits_generics.Object_Shape>) throws(RydshiftMirror.Panic) -> () in
+                    let value_64 = shapes.intoIter(.sequential).dropping({ (dropped: RydshiftMirror.Box<any crate.traits_generics.Object_Shape>) throws(RydshiftMirror.Panic) -> () in
                         try dropped.value.drop()
                     })
                     do throws(RydshiftMirror.Panic) {

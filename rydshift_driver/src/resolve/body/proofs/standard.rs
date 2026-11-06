@@ -111,14 +111,19 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         proofs
     }
 
-    /// What an empty hash map or set that `Default` makes reads of its entries: their size,
-    /// to grow as Rust's does.
+    /// What an empty hash map, set or vector that `Default` makes reads of its entries, and the
+    /// vector a slice's `ToOwned` makes of its elements: their layout, to grow as Rust's does.
     pub(super) fn default_growth(
         &self,
         selected: RustTraitRef<'tcx>,
         span: Span,
     ) -> Option<LayoutSite> {
         let tcx = self.resolver.tcx;
+        if let TyKind::Slice(element) = selected.self_ty().kind()
+            && StdTrait::parse(&std_path(tcx, selected.def_id)) == Some(StdTrait::ToOwned)
+        {
+            return Some(self.resolver.growth_layout_site(self.owner, span, *element));
+        }
         if tcx.get_diagnostic_item(sym::Default) != Some(selected.def_id) {
             return None;
         }
@@ -131,7 +136,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 let (key, value) = parts.next().zip(parts.next())?;
                 Ty::new_tup(tcx, &[key, value])
             }
-            Some(StdType::HashSet) => parts.next()?,
+            Some(StdType::HashSet | StdType::Vec) => parts.next()?,
             Some(_) | None => return None,
         };
         Some(self.resolver.growth_layout_site(self.owner, span, entry))

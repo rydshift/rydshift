@@ -43,7 +43,7 @@ public final class BinaryHeap<T> {
         _ items: Iter<T>, _ ordered: Ordered.Type, _ dropElement: ((T) -> Void)? = nil
     ) -> BinaryHeap<T> where Ordered.Value == T, Ordered.Other == T {
         let heap = new(ordered)
-        heap.values = items.collectVec().elements
+        heap.values = items.collectVec(.unknown).elements
         heap.dropping(dropElement) { () in heap.rebuild() }
         return heap
     }
@@ -242,7 +242,8 @@ public final class BinaryHeap<T> {
 
     /// `into_sorted_vec`: the greatest swapped to the end, again and again. A comparison that
     /// panics drops the heap's values as the heap it consumed unwinds.
-    public func intoSortedVec(_ dropElement: ((T) -> Void)? = nil) -> Vec<T> {
+    public func intoSortedVec(_ growth: VecGrowth, _ dropElement: ((T) -> Void)? = nil)-> Vec<T>
+    {
         dropping(dropElement) { () in
             var end = values.count - 1
             while end > 0 {
@@ -253,13 +254,14 @@ public final class BinaryHeap<T> {
         }
         let sorted = values
         values.removeAll()
-        return Vec(elements: sorted)
+        return Vec(elements: sorted, growth: growth, cap: nil)
     }
 
-    public func intoVec() -> Vec<T> {
+    /// `into_vec`: the heap's buffer, whose capacity the heap does not keep.
+    public func intoVec(_ growth: VecGrowth) -> Vec<T> {
         let held = values
         values.removeAll()
-        return Vec(elements: held)
+        return Vec(elements: held, growth: growth, cap: nil)
     }
 }
 

@@ -5,6 +5,7 @@
 //! known, and one of what its item needs otherwise.
 
 mod composed;
+mod demands;
 mod portable;
 mod records;
 mod requirements;
@@ -16,11 +17,11 @@ use rustc_middle::ty::{
 };
 use rustc_span::Span;
 use rydshift_ir::backend::LayoutHanding;
-use rydshift_ir::layout::{ArgumentLayout, LayoutSite, Layouts, TypeLayout};
+use rydshift_ir::layout::{ArgumentLayout, Layouts, TypeLayout};
 use rydshift_ir::link::PortableNeed;
 use rydshift_ir::symbol::SymbolId;
 
-use super::{Resolver, local_crate_key};
+use super::Resolver;
 
 /// How many layouts one item may need. An item that would need more needs ever more, as one
 /// that calls itself at ever larger types does.
@@ -64,8 +65,9 @@ struct Demand<'tcx> {
     span: Span,
     kind: DemandKind<'tcx>,
     /// Whether what the site reads must be handed to it. A hash map reads the size of its
-    /// entries only to grow as Rust's does, and grows as for entries of four bytes or more where
-    /// nothing can hand it.
+    /// entries and a vector the layout of its elements only to grow as Rust's do: where nothing
+    /// can hand it, the map grows as for entries of four bytes or more, and the vector's
+    /// capacity is unknown.
     hard: bool,
 }
 
@@ -93,41 +95,6 @@ pub(super) struct Settled {
 type Needs<'tcx> = FxHashMap<DefId, Vec<LayoutNeed<'tcx>>>;
 
 impl<'tcx> Resolver<'tcx> {
-    /// Records what a site written in `owner` demands, and names where what it hands on is kept.
-    pub(in crate::resolve) fn layout_site(
-        &self,
-        owner: DefId,
-        span: Span,
-        kind: DemandKind<'tcx>,
-    ) -> LayoutSite {
-        self.demand(owner, span, kind, true)
-    }
-
-    /// Records what a hash map reads of its entries, which nothing has to hand it.
-    pub(in crate::resolve) fn growth_layout_site(
-        &self,
-        owner: DefId,
-        span: Span,
-        entry: Ty<'tcx>,
-    ) -> LayoutSite {
-        self.demand(owner, span, DemandKind::Standard(vec![entry]), false)
-    }
-
-    fn demand(&self, owner: DefId, span: Span, kind: DemandKind<'tcx>, hard: bool) -> LayoutSite {
-        let mut demands = self.layout_demands.borrow_mut();
-        let index = demands.demands.len();
-        demands.demands.push(Demand {
-            owner: self.tcx.typeck_root_def_id(owner),
-            span,
-            kind,
-            hard,
-        });
-        LayoutSite {
-            krate: local_crate_key(self.tcx),
-            index,
-        }
-    }
-
     /// Settles what each item needs and each site hands on.
     pub(super) fn settle_layouts(&self) -> Settled {
         let demands = std::mem::take(&mut self.layout_demands.borrow_mut().demands);

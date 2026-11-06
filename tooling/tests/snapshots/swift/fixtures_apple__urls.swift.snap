@@ -41,7 +41,7 @@ extension crate {
                         do {
                             var value_7: RydshiftMirror.Arguments
                             let value_8 = url
-                            let temporary_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try RydshiftApple.Bridge.rustVec(value_8.pathComponents, { (held_1: Swift.String) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                            let temporary_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try RydshiftApple.Bridge.rustVec(value_8.pathComponents, RydshiftMirror.VecGrowth.unknown, { (held_1: Swift.String) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                                 return RydshiftApple.Bridge.rustText(held_1)
                             })
                             let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_1)

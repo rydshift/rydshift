@@ -160,6 +160,16 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             }
             _ => selected.self_ty(),
         };
+        // A vector grows by the layout of its elements.
+        if let TyKind::Adt(adt, arguments) = collection.kind()
+            && StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::Vec)
+        {
+            let element = arguments.types().next()?;
+            return Some((
+                Vec::new(),
+                Some(self.resolver.growth_layout_site(self.owner, span, element)),
+            ));
+        }
         // Any other collection is built with nothing beside its values.
         let (Some(kind), TyKind::Adt(_, arguments)) = (
             CollectionKind::of(&self.ty(collection, span)),

@@ -191,6 +191,7 @@ pub(crate) enum Runtime {
     StringIdentity,
     CharEscapeDebug,
     StrEscapeDebug,
+    VecGrowth,
     DebugStruct,
     DebugTuple,
     DebugList,

@@ -82,12 +82,12 @@ extension crate {
                     }
                 }).dropping({ (dropped: RydshiftMirror.JoinHandle<()>) throws(RydshiftMirror.Panic) -> () in
                     dropped.drop()
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                 var live_handles: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
                         live_handles = false
-                        let value_4 = RydshiftMirror.Elements(handles.elements, .sequential).dropping({ (dropped: RydshiftMirror.JoinHandle<()>) throws(RydshiftMirror.Panic) -> () in
+                        let value_4 = handles.intoIter(.sequential).dropping({ (dropped: RydshiftMirror.JoinHandle<()>) throws(RydshiftMirror.Panic) -> () in
                             dropped.drop()
                         })
                         do throws(RydshiftMirror.Panic) {
@@ -233,7 +233,7 @@ extension crate {
                 let producer: RydshiftMirror.JoinHandle<()> = try RydshiftMirror.Threads.spawn(make(value_1, sender), drop: nil)
                 var live_producer: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let received: RydshiftMirror.Vec<Swift.UInt32> = try receiver.iter().collectVec()
+                    let received: RydshiftMirror.Vec<Swift.UInt32> = try receiver.iter().collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                     live_producer = false
                     try producer.join().unwrap(RydshiftMirror.Box<RydshiftMirror.DynAny>.Debug<RydshiftMirror.DynAny.Debug>.self, { (dropped: RydshiftMirror.Box<RydshiftMirror.DynAny>) throws(RydshiftMirror.Panic) -> () in
                         try dropped.value.drop()
@@ -420,13 +420,13 @@ extension crate {
                     }, drop: nil)
                 }).dropping({ (dropped: RydshiftMirror.ScopedJoinHandle<Swift.UInt64>) throws(RydshiftMirror.Panic) -> () in
                     dropped.drop()
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                 var live_handles: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     var temporary: Swift.Optional<RydshiftMirror.Iter<RydshiftMirror.ScopedJoinHandle<Swift.UInt64>>> = nil
                     do throws(RydshiftMirror.Panic) {
                         live_handles = false
-                        temporary = .`some`(RydshiftMirror.Elements(handles.elements, .sequential).dropping({ (dropped: RydshiftMirror.ScopedJoinHandle<Swift.UInt64>) throws(RydshiftMirror.Panic) -> () in
+                        temporary = .`some`(handles.intoIter(.sequential).dropping({ (dropped: RydshiftMirror.ScopedJoinHandle<Swift.UInt64>) throws(RydshiftMirror.Panic) -> () in
                             dropped.drop()
                         }))
                         let result_1: Swift.Bool = try temporary!.all({ (handle: RydshiftMirror.ScopedJoinHandle<Swift.UInt64>) throws(RydshiftMirror.Panic) -> Swift.Bool in
@@ -680,11 +680,11 @@ extension crate {
                     }, drop: nil)
                 }).dropping({ (dropped: RydshiftMirror.ScopedJoinHandle<Swift.UInt32>) throws(RydshiftMirror.Panic) -> () in
                     dropped.drop()
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                 var live_readers: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_readers = false
-                    let result_2: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.Elements(readers.elements, .sequential).dropping({ (dropped: RydshiftMirror.ScopedJoinHandle<Swift.UInt32>) throws(RydshiftMirror.Panic) -> () in
+                    let result_2: RydshiftMirror.Vec<Swift.UInt32> = try readers.intoIter(.sequential).dropping({ (dropped: RydshiftMirror.ScopedJoinHandle<Swift.UInt32>) throws(RydshiftMirror.Panic) -> () in
                         dropped.drop()
                     }).map({ (reader: RydshiftMirror.ScopedJoinHandle<Swift.UInt32>) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                         var live_reader: Swift.Bool = true
@@ -706,7 +706,7 @@ extension crate {
                             })
                             throw panic_2
                         }
-                    }).collectVec()
+                    }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                     if RydshiftMirror.Live.holds(live_readers) {
                         live_readers = false
                         try RydshiftMirror.Panics.dropAll(readers.elements, { (element: RydshiftMirror.ScopedJoinHandle<Swift.UInt32>) throws(RydshiftMirror.Panic) -> () in

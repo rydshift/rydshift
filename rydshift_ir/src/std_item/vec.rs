@@ -36,6 +36,12 @@ pub enum VecFunction {
     ResizeWith,
     RetainMut,
     DedupBy,
+    IntoVec,
+    Capacity,
+    Reserve,
+    ReserveExact,
+    ShrinkToFit,
+    ShrinkTo,
 }
 
 impl VecFunction {
@@ -62,9 +68,9 @@ impl VecFunction {
             "alloc::vec::Vec::as_slice"
             | "alloc::vec::Vec::as_mut_slice"
             | "alloc::vec::Vec::into_boxed_slice"
-            | "alloc::slice::slice::into_vec"
-            | "core::slice::slice::into_vec"
             | "core::array::array::as_slice" => Self::AsSlice,
+            // A boxed slice is its elements: the vector made of them holds no more.
+            "alloc::slice::slice::into_vec" | "core::slice::slice::into_vec" => Self::IntoVec,
             "alloc::vec::Vec::insert" => Self::Insert,
             "alloc::vec::Vec::remove" => Self::Remove,
             "alloc::vec::Vec::swap_remove" => Self::SwapRemove,
@@ -82,6 +88,11 @@ impl VecFunction {
             "alloc::vec::Vec::resize_with" => Self::ResizeWith,
             "alloc::vec::Vec::retain_mut" => Self::RetainMut,
             "alloc::vec::Vec::dedup_by" => Self::DedupBy,
+            "alloc::vec::Vec::capacity" => Self::Capacity,
+            "alloc::vec::Vec::reserve" => Self::Reserve,
+            "alloc::vec::Vec::reserve_exact" => Self::ReserveExact,
+            "alloc::vec::Vec::shrink_to_fit" => Self::ShrinkToFit,
+            "alloc::vec::Vec::shrink_to" => Self::ShrinkTo,
             _ => return None,
         })
     }

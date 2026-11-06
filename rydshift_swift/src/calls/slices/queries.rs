@@ -120,21 +120,18 @@ impl<'ir> Lowering<'ir, '_> {
         Some(slice.member("fill").call(vec![value]))
     }
 
-    /// `repeat` of a slice of primitives, whose size the runtime reads as Rust's.
+    /// `repeat` of a slice of `Copy` elements, into a vector made with room for the copies.
     pub(super) fn slice_repeat(
         &mut self,
+        call: &'ir Call,
         arguments: &'ir [Expression],
         element: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        if !primitive(element) {
-            return self
-                .module
-                .unsupported(Some(span), "`repeat` of a slice of other than primitives");
-        }
         let slices = Runtime::Slices.ty(vec![self.ty(element, span)?]);
-        let values = self.operands(arguments.iter(), out)?;
+        let mut values = self.operands(arguments.iter(), out)?;
+        values.push(self.vec_growth(call.layouts, span)?);
         Some(
             SwiftExpression::TypeName(slices)
                 .member("repeat")

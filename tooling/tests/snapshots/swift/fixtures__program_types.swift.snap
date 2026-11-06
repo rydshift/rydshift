@@ -888,7 +888,7 @@ extension crate {
             public static func collect_values(_ values: Swift.ArraySlice<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Int32> {
                 return try RydshiftMirror.Elements(values, .coercible).map({ (value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (220 as Swift.UInt32), column: (35 as Swift.UInt32)))
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             }
         }
 
@@ -1069,7 +1069,7 @@ extension crate {
                 value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("builder error "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
                 try RydshiftMirror.Io.print(value_16)
             }
-            let versions: RydshiftMirror.Vec<crate.program_types.Version> = RydshiftMirror.Vec<crate.program_types.Version>(elements: [crate.program_types.Version(major: (2 as Swift.UInt8), minor: (0 as Swift.UInt8), patch: (0 as Swift.UInt8)), crate.program_types.Version(major: (1 as Swift.UInt8), minor: (9 as Swift.UInt8), patch: (4 as Swift.UInt8)), crate.program_types.Version(major: (1 as Swift.UInt8), minor: (10 as Swift.UInt8), patch: (0 as Swift.UInt8))])
+            let versions: RydshiftMirror.Vec<crate.program_types.Version> = RydshiftMirror.Vec<crate.program_types.Version>(elements: [crate.program_types.Version(major: (2 as Swift.UInt8), minor: (0 as Swift.UInt8), patch: (0 as Swift.UInt8)), crate.program_types.Version(major: (1 as Swift.UInt8), minor: (9 as Swift.UInt8), patch: (4 as Swift.UInt8)), crate.program_types.Version(major: (1 as Swift.UInt8), minor: (10 as Swift.UInt8), patch: (0 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (3 as Swift.Int), align: (1 as Swift.Int)))
             try RydshiftMirror.Sorts.sort(&versions.elements, crate.program_types.impl33.self, RydshiftMirror.SortLayout(size: (3 as Swift.Int), copy: true, freeze: true))
             let version_names: RydshiftMirror.BTreeMap<crate.program_types.Version, RydshiftMirror.Str> = try RydshiftMirror.BTreeMap<crate.program_types.Version, RydshiftMirror.Str>.gathered(try RydshiftMirror.Elements(versions.elements[...], .coercible).copied().zip(RydshiftMirror.Elements([RydshiftMirror.Str("old"), RydshiftMirror.Str("current"), RydshiftMirror.Str("next")], .positional)), crate.program_types.impl34.self, crate.program_types.impl31.self, RydshiftMirror.SortLayout(size: (24 as Swift.Int), copy: true, freeze: true))
             do {
@@ -1086,7 +1086,7 @@ extension crate {
                 value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("ordered "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                 try RydshiftMirror.Io.print(value_18)
             }
-            let stability: RydshiftMirror.Vec<crate.program_types.Stability> = RydshiftMirror.Vec<crate.program_types.Stability>(elements: [crate.program_types.Stability.Deprecated, crate.program_types.Stability.Experimental, crate.program_types.Stability.Stable])
+            let stability: RydshiftMirror.Vec<crate.program_types.Stability> = RydshiftMirror.Vec<crate.program_types.Stability>(elements: [crate.program_types.Stability.Deprecated, crate.program_types.Stability.Experimental, crate.program_types.Stability.Stable], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             try RydshiftMirror.Sorts.sort(&stability.elements, crate.program_types.impl43.self, RydshiftMirror.SortLayout(size: (1 as Swift.Int), copy: true, freeze: true))
             do {
                 var value_22: RydshiftMirror.Arguments
@@ -1234,7 +1234,7 @@ extension crate {
 
 extension crate.program_types.Request {
     public static func new() throws(RydshiftMirror.Panic) -> crate.program_types.Request<crate.program_types.NoUrl> {
-        return crate.program_types.Request<crate.program_types.NoUrl>(url: Swift.Optional<RydshiftMirror.RustString>.none, headers: RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.RustString)>(), state: RydshiftMirror.PhantomData())
+        return crate.program_types.Request<crate.program_types.NoUrl>(url: Swift.Optional<RydshiftMirror.RustString>.none, headers: RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.RustString)>(growth: RydshiftMirror.VecGrowth(size: (48 as Swift.Int), align: (8 as Swift.Int))), state: RydshiftMirror.PhantomData())
     }
 
     public static func url(_ this: crate.program_types.Request<crate.program_types.NoUrl>, _ url: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.program_types.Request<crate.program_types.HasUrl> {
@@ -1244,7 +1244,7 @@ extension crate.program_types.Request {
 
 extension crate.program_types.Request {
     public static func header<DropState: RydshiftMirror.DropGlue>(_ this: crate.program_types.Request<State>, _ name: RydshiftMirror.Str, _ value: RydshiftMirror.Str, _ dropState: DropState.Type) throws(RydshiftMirror.Panic) -> crate.program_types.Request<State> where DropState.Value == State {
-        this.headers.push((RydshiftMirror.RustString(name), RydshiftMirror.RustString(value)))
+        try this.headers.push((RydshiftMirror.RustString(name), RydshiftMirror.RustString(value)))
         return this
     }
 }

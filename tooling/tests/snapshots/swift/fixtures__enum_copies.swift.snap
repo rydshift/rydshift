@@ -789,7 +789,7 @@ extension crate {
         }
 
         public static func indexed_copies() throws(RydshiftMirror.Panic) -> () {
-            let slots: RydshiftMirror.Vec<crate.enum_copies.Slot> = RydshiftMirror.Vec<crate.enum_copies.Slot>(elements: [crate.enum_copies.Slot.Holding(Swift.Optional<crate.enum_copies.Point>.`some`(crate.enum_copies.Point(x: (1 as Swift.Int32), y: (1 as Swift.Int32)))), crate.enum_copies.Slot.Pair(crate.enum_copies.Point(x: (2 as Swift.Int32), y: (2 as Swift.Int32)), crate.enum_copies.Point(x: (3 as Swift.Int32), y: (3 as Swift.Int32))), crate.enum_copies.Slot.Empty])
+            let slots: RydshiftMirror.Vec<crate.enum_copies.Slot> = RydshiftMirror.Vec<crate.enum_copies.Slot>(elements: [crate.enum_copies.Slot.Holding(Swift.Optional<crate.enum_copies.Point>.`some`(crate.enum_copies.Point(x: (1 as Swift.Int32), y: (1 as Swift.Int32)))), crate.enum_copies.Slot.Pair(crate.enum_copies.Point(x: (2 as Swift.Int32), y: (2 as Swift.Int32)), crate.enum_copies.Point(x: (3 as Swift.Int32), y: (3 as Swift.Int32))), crate.enum_copies.Slot.Empty], growth: RydshiftMirror.VecGrowth(size: (20 as Swift.Int), align: (4 as Swift.Int)))
             let value = slots
             let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/enum_copies.rs", line: (121 as Swift.UInt32), column: (26 as Swift.UInt32)))
             var first: crate.enum_copies.Slot = value.elements[value_1]

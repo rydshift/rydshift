@@ -12,7 +12,7 @@ import Testing
 @Test(.stdLocations) func aClonedBoxHoldsAValueOfItsOwn() throws {
     let original = Box(Vec(elements: [Int32(1), 2]))
     let cloned = try Box<Vec<Int32>>.Clone<Vec<Int32>.Clone<Copied<Int32>>>.clone(original, at: testPanicLocation)
-    cloned.value.push(3)
+    try cloned.value.push(3)
     #expect(original.value.elements == [1, 2])
     #expect(cloned.value.elements == [1, 2, 3])
     #expect(try Box<Int32>.Default<Integer<Int32>.Default>.default().value == 0)

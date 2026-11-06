@@ -135,7 +135,7 @@ extension crate {
                     RydshiftMirror.Panics.unmatched()
                 }
             }
-            let sorted: RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.UInt)> = try counts.intoIter().collectVec()
+            let sorted: RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.UInt)> = try counts.intoIter().collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             try RydshiftMirror.Sorts.sort(&sorted.elements, RydshiftMirror.TuplePartialOrd<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialOrd<RydshiftMirror.Str.PartialOrd>, RydshiftMirror.Integer<Swift.UInt>.PartialOrd>.self, RydshiftMirror.SortLayout(size: (24 as Swift.Int), copy: true, freeze: true))
             return sorted
         }
@@ -1175,7 +1175,7 @@ extension crate {
                     })
                     let derefed_5: RydshiftMirror.Vec<Swift.Int32> = try crate.standard_patterns.impl10.derefMut(derefed_4)
                     let values: RydshiftMirror.Vec<Swift.Int32> = derefed_5
-                    values.push((4 as Swift.Int32))
+                    try values.push((4 as Swift.Int32))
                     return Swift.Int32(truncatingIfNeeded: values.len)
                 }
             }
@@ -1222,7 +1222,7 @@ extension crate {
             }
             do {
                 var value_6: RydshiftMirror.Arguments
-                let args_2: (Swift.UInt8, Swift.UInt8) = (try crate.standard_patterns.first_byte(RydshiftMirror.Vec<Swift.UInt8>(elements: [(7 as Swift.UInt8), (8 as Swift.UInt8)])), try crate.standard_patterns.first_byte(RydshiftMirror.Vec<Swift.UInt8>()))
+                let args_2: (Swift.UInt8, Swift.UInt8) = (try crate.standard_patterns.first_byte(RydshiftMirror.Vec<Swift.UInt8>(elements: [(7 as Swift.UInt8), (8 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))), try crate.standard_patterns.first_byte(RydshiftMirror.Vec<Swift.UInt8>(growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))))
                 let value_7: Swift.UInt8 = args_2.0
                 let value_9 = RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_7, formatter_3)
@@ -1265,7 +1265,7 @@ extension crate {
                 value_15 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                 try RydshiftMirror.Io.print(value_15)
             }
-            var stack: crate.standard_patterns.Stack = crate.standard_patterns.Stack(RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)]))
+            var stack: crate.standard_patterns.Stack = crate.standard_patterns.Stack(RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
             do {
                 var value_19: RydshiftMirror.Arguments
                 let value_20 = RydshiftMirror.MutRef(get: { () -> crate.standard_patterns.Stack in
@@ -1285,7 +1285,7 @@ extension crate {
                 value_19 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
                 try RydshiftMirror.Io.print(value_19)
             }
-            var empty: crate.standard_patterns.Stack = crate.standard_patterns.Stack(RydshiftMirror.Vec<Swift.Int32>())
+            var empty: crate.standard_patterns.Stack = crate.standard_patterns.Stack(RydshiftMirror.Vec<Swift.Int32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
             do {
                 var value_24: RydshiftMirror.Arguments
                 let value_25 = RydshiftMirror.MutRef(get: { () -> crate.standard_patterns.Stack in

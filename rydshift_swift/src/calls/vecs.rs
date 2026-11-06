@@ -10,7 +10,9 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use crate::body::Lowering;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{
+    Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
+};
 use crate::types::changed_in_place;
 
 /// Whether a value of `ty` is a range of `usize` the runtime's `SliceBounds` reads, as a `drain`
@@ -86,10 +88,17 @@ impl<'ir> Lowering<'ir, '_> {
             receiver
         };
         Some(match function {
-            VecFunction::New => made(self)?.call(Vec::new()),
+            VecFunction::New => {
+                let growth = self.vec_growth(call.layouts, span)?;
+                made(self)?.call_labelled("growth", growth)
+            }
             VecFunction::WithCapacity => {
                 let capacity = receiver()?;
-                made(self)?.member("withCapacity").call(vec![capacity])
+                let growth = self.vec_growth(call.layouts, span)?;
+                made(self)?
+                    .member("withCapacity")
+                    .call(vec![capacity, growth])
+                    .tried()
             }
             // `vec![a, b]` is `into_vec` of a box the array is moved into: the array, which
             // the vector is made of.
@@ -105,13 +114,54 @@ impl<'ir> Lowering<'ir, '_> {
             }
             VecFunction::BoxIntoVec => {
                 let array = receiver()?;
-                made(self)?.call_labelled("elements", array)
+                let growth = self.vec_growth(call.layouts, span)?;
+                made(self)?.call_with(vec![
+                    Argument {
+                        label: Some("elements".to_owned()),
+                        value: array,
+                    },
+                    Argument {
+                        label: Some("growth".to_owned()),
+                        value: growth,
+                    },
+                ])
             }
             VecFunction::Len => receiver()?.member("len"),
             VecFunction::IsEmpty => receiver()?.member("isEmpty"),
             VecFunction::Push => {
                 let vector = receiver()?;
-                vector.member("push").call(values.collect())
+                vector.member("push").call(values.collect()).tried()
+            }
+            VecFunction::Capacity => receiver()?.member("capacity"),
+            VecFunction::Reserve | VecFunction::ReserveExact => {
+                let vector = receiver()?;
+                let method = if function == VecFunction::Reserve {
+                    "reserve"
+                } else {
+                    "reserveExact"
+                };
+                vector.member(method).call(values.collect()).tried()
+            }
+            VecFunction::ShrinkToFit => receiver()?.member("shrinkToFit").call(Vec::new()),
+            // A boxed slice is its elements, which the vector made of them holds no more than.
+            VecFunction::IntoVec => {
+                let slice = receiver()?;
+                let growth = self.vec_growth(call.layouts, span)?;
+                made(self)?.call_with(vec![
+                    Argument {
+                        label: Some("elements".to_owned()),
+                        value: SwiftExpression::TypeName(SwiftType::named("Swift", &["Array"]))
+                            .call(vec![slice]),
+                    },
+                    Argument {
+                        label: Some("growth".to_owned()),
+                        value: growth,
+                    },
+                ])
+            }
+            VecFunction::ShrinkTo => {
+                let vector = receiver()?;
+                vector.member("shrinkTo").call(values.collect())
             }
             VecFunction::Pop => receiver()?.member("pop").call(Vec::new()),
             VecFunction::Clear => match element_drop {
@@ -154,7 +204,8 @@ impl<'ir> Lowering<'ir, '_> {
                 let witness = self.module.witness_type(proof, span)?;
                 let dropping = self.glue_drop(element, span)?;
                 let slice = receiver()?;
-                let mut handed = vec![slice, SwiftExpression::Metatype(witness)];
+                let growth = self.vec_growth(call.layouts, span)?;
+                let mut handed = vec![slice, SwiftExpression::Metatype(witness), growth];
                 handed.extend(dropping);
                 made(self)?.member("cloned").call(handed).tried()
             }
@@ -203,7 +254,8 @@ impl<'ir> Lowering<'ir, '_> {
                         .error(span, "rydshift: `vec![value; n]` without its count");
                     return None;
                 };
-                let mut handed = vec![value, count, SwiftExpression::Metatype(witness)];
+                let growth = self.vec_growth(call.layouts, span)?;
+                let mut handed = vec![value, count, SwiftExpression::Metatype(witness), growth];
                 handed.extend(dropping);
                 made(self)?.member("fromElem").call(handed).tried()
             }

@@ -6,7 +6,7 @@ import RydshiftMirror
 extension crate {
     public enum runtime_kernels {
         public static func inputs() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Float> {
-            let values: RydshiftMirror.Vec<Swift.Float> = RydshiftMirror.Vec<Swift.Float>(elements: [(0.0 as Swift.Float), -(0.0 as Swift.Float), (1.0 as Swift.Float), (-1.0 as Swift.Float), (0.5 as Swift.Float), (-0.5 as Swift.Float), (2.0 as Swift.Float), (10.0 as Swift.Float), (-10.0 as Swift.Float), (100.0 as Swift.Float), (1e-7 as Swift.Float), Swift.Float((9.99994610111476e-41 as Swift.Double)), (1e30 as Swift.Float), Swift.Float.infinity, -Swift.Float.infinity, Swift.Float.nan])
+            let values: RydshiftMirror.Vec<Swift.Float> = RydshiftMirror.Vec<Swift.Float>(elements: [(0.0 as Swift.Float), -(0.0 as Swift.Float), (1.0 as Swift.Float), (-1.0 as Swift.Float), (0.5 as Swift.Float), (-0.5 as Swift.Float), (2.0 as Swift.Float), (10.0 as Swift.Float), (-10.0 as Swift.Float), (100.0 as Swift.Float), (1e-7 as Swift.Float), Swift.Float((9.99994610111476e-41 as Swift.Double)), (1e30 as Swift.Float), Swift.Float.infinity, -Swift.Float.infinity, Swift.Float.nan], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             try values.extend(RydshiftMirror.RustRange<Swift.UInt8>((0 as Swift.UInt8), (41 as Swift.UInt8)).map({ (step: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.Float in
                 return (Swift.Float(step) - (20.0 as Swift.Float)) / (3.7 as Swift.Float)
             }))
@@ -47,7 +47,7 @@ extension crate {
                         })
                         throw panic
                     }
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                 let result_1: RydshiftMirror.RustString = try RydshiftMirror.Str.join(temporary.elements[...], RydshiftMirror.Str(" "))
                 if RydshiftMirror.Live.holds(live_values) {
                     live_values = false
@@ -118,7 +118,7 @@ extension crate {
                 })
             }, { (inner: RydshiftMirror.Iter<(Swift.Float, Swift.Float)>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<(Swift.Float, Swift.Float)> in
                 return inner
-            }, RydshiftMirror.Holds.many).collectVec()
+            }, RydshiftMirror.Holds.many).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_6: RydshiftMirror.Arguments
                 let temporary_1: RydshiftMirror.RustString = try crate.runtime_kernels.shown(RydshiftMirror.Elements(pairs.elements[...], .coercible).map({ (parameter: (Swift.Float, Swift.Float)) throws(RydshiftMirror.Panic) -> Swift.Float in
@@ -166,7 +166,7 @@ extension crate {
             }
             let wide: RydshiftMirror.Vec<Swift.Double> = try RydshiftMirror.Elements(values.elements[...], .coercible).map({ (value_15: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Double in
                 return Swift.Double(value_15) * (1.75 as Swift.Double)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 var value_16: RydshiftMirror.Arguments
                 let temporary_4: RydshiftMirror.RustString = try crate.runtime_kernels.shown(RydshiftMirror.Elements(wide.elements[...], .coercible).map({ (value_17: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double in

@@ -41,7 +41,7 @@ extension crate {
                 return crate.closure_panic_drops.Noisy(field0)
             }).dropping({ (dropped: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.closure_panic_drops.Noisy._drop(dropped)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
         }
 
         public struct Key {
@@ -199,7 +199,7 @@ extension crate {
         }
 
         public static func keys() throws(RydshiftMirror.Panic) -> () {
-            let value = RydshiftMirror.Elements((try crate.closure_panic_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((10 as Swift.UInt8), (14 as Swift.UInt8)))).elements, .sequential).dropping({ (dropped: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+            let value = (try crate.closure_panic_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((10 as Swift.UInt8), (14 as Swift.UInt8)))).intoIter(.sequential).dropping({ (dropped: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.closure_panic_drops.Noisy._drop(dropped)
             })
             let largest: Swift.Optional<crate.closure_panic_drops.Noisy> = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.closure_panic_drops.Noisy> in
@@ -232,7 +232,7 @@ extension crate {
                         try crate.closure_panic_drops.Noisy._drop(payload)
                     }
                 }
-                let value_4 = RydshiftMirror.Elements((try crate.closure_panic_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((20 as Swift.UInt8), (24 as Swift.UInt8)))).elements, .sequential).dropping({ (dropped: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                let value_4 = (try crate.closure_panic_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((20 as Swift.UInt8), (24 as Swift.UInt8)))).intoIter(.sequential).dropping({ (dropped: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.closure_panic_drops.Noisy._drop(dropped)
                 })
                 let smallest: Swift.Optional<crate.closure_panic_drops.Noisy> = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.closure_panic_drops.Noisy> in
@@ -544,7 +544,7 @@ extension crate {
         }
 
         public static func panic_case_vec_dedup_by_panics() throws(RydshiftMirror.Panic) -> () {
-            let values: RydshiftMirror.Vec<crate.closure_panic_drops.Noisy> = RydshiftMirror.Vec<crate.closure_panic_drops.Noisy>(elements: [crate.closure_panic_drops.Noisy((20 as Swift.UInt8)), crate.closure_panic_drops.Noisy((20 as Swift.UInt8)), crate.closure_panic_drops.Noisy((21 as Swift.UInt8)), crate.closure_panic_drops.Noisy((21 as Swift.UInt8)), crate.closure_panic_drops.Noisy((22 as Swift.UInt8))])
+            let values: RydshiftMirror.Vec<crate.closure_panic_drops.Noisy> = RydshiftMirror.Vec<crate.closure_panic_drops.Noisy>(elements: [crate.closure_panic_drops.Noisy((20 as Swift.UInt8)), crate.closure_panic_drops.Noisy((20 as Swift.UInt8)), crate.closure_panic_drops.Noisy((21 as Swift.UInt8)), crate.closure_panic_drops.Noisy((21 as Swift.UInt8)), crate.closure_panic_drops.Noisy((22 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 try values.dedupBy({ (later: RydshiftMirror.MutRef<crate.closure_panic_drops.Noisy>, earlier: RydshiftMirror.MutRef<crate.closure_panic_drops.Noisy>) throws(RydshiftMirror.Panic) -> Swift.Bool in
@@ -598,7 +598,7 @@ extension crate {
         }
 
         public static func panic_case_deque_retain_panics() throws(RydshiftMirror.Panic) -> () {
-            let values: RydshiftMirror.VecDeque<crate.closure_panic_drops.Noisy> = try RydshiftMirror.VecDeque<crate.closure_panic_drops.Noisy>.gathered(RydshiftMirror.Elements((try crate.closure_panic_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((30 as Swift.UInt8), (35 as Swift.UInt8)))).elements, .sequential).dropping({ (dropped: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+            let values: RydshiftMirror.VecDeque<crate.closure_panic_drops.Noisy> = try RydshiftMirror.VecDeque<crate.closure_panic_drops.Noisy>.gathered((try crate.closure_panic_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((30 as Swift.UInt8), (35 as Swift.UInt8)))).intoIter(.sequential).dropping({ (dropped: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.closure_panic_drops.Noisy._drop(dropped)
             }))
             var live_values: Swift.Bool = true
@@ -811,7 +811,7 @@ extension crate {
         }
 
         public static func panic_case_min_by_panics() throws(RydshiftMirror.Panic) -> () {
-            let value_4 = RydshiftMirror.Elements((try crate.closure_panic_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((70 as Swift.UInt8), (74 as Swift.UInt8)))).elements, .sequential).dropping({ (dropped: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+            let value_4 = (try crate.closure_panic_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((70 as Swift.UInt8), (74 as Swift.UInt8)))).intoIter(.sequential).dropping({ (dropped: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.closure_panic_drops.Noisy._drop(dropped)
             })
             let smallest: Swift.Optional<crate.closure_panic_drops.Noisy> = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.closure_panic_drops.Noisy> in
@@ -869,7 +869,7 @@ extension crate {
         }
 
         public static func panic_case_min_by_key_panics() throws(RydshiftMirror.Panic) -> () {
-            let value_2 = RydshiftMirror.Elements((try crate.closure_panic_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((80 as Swift.UInt8), (84 as Swift.UInt8)))).elements, .sequential).dropping({ (dropped: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+            let value_2 = (try crate.closure_panic_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((80 as Swift.UInt8), (84 as Swift.UInt8)))).intoIter(.sequential).dropping({ (dropped: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.closure_panic_drops.Noisy._drop(dropped)
             })
             let smallest: Swift.Optional<crate.closure_panic_drops.Noisy> = try RydshiftMirror.Panics.withCleanup({ () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.closure_panic_drops.Noisy> in

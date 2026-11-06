@@ -93,7 +93,7 @@ extension crate {
             }
             let doubled: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.Stepped<crate.iterator_protocol.impl0>(crate.iterator_protocol.Countdown(from: (4 as Swift.UInt32))).map({ (value_7: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 return try RydshiftMirror.Integer<Swift.UInt32>.mul(value_7, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_protocol.rs", line: (33 as Swift.UInt32), column: (63 as Swift.UInt32)))
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_8: RydshiftMirror.Arguments
                 let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(doubled)

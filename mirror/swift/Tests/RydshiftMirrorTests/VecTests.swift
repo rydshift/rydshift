@@ -49,10 +49,10 @@ private final class ElementDrops {
 @Test(.stdLocations) func aCloneThatPanicsDropsTheClonesMadeBeforeItInOrder() throws {
     let drops = ElementDrops()
     let vector = Vec<Int32>(elements: [1, 2, 0, 3])
-    let failed = panicked { () throws(Panic) in try Vec<Int32>.cloned(vector.elements, PanicsOnZero.self, drops.glue) }
+    let failed = panicked { () throws(Panic) in try Vec<Int32>.cloned(vector.elements, PanicsOnZero.self, .unknown, drops.glue) }
     #expect(failed == "clone of zero")
     #expect(drops.dropped == [-1, -2])
-    #expect(try Vec<Int32>.cloned(vector.elements[0..<2], PanicsOnZero.self, drops.glue).elements == [-1, -2])
+    #expect(try Vec<Int32>.cloned(vector.elements[0..<2], PanicsOnZero.self, .unknown, drops.glue).elements == [-1, -2])
     #expect(drops.dropped == [-1, -2])
     #expect(try Vec<Int32>.Clone<PanicsOnZero>.clone(Vec(elements: [4, 5]), at: testPanicLocation).elements == [-4, -5])
     #expect(panicked { () throws(Panic) in try Vec<Int32>.Clone<PanicsOnZero>.clone(vector, at: testPanicLocation) } == "clone of zero")
@@ -63,40 +63,40 @@ private final class ElementDrops {
     @Test(.stdLocations) func aRepeatedValueWhoseClonePanicsDropsTheValueThenTheClonesMade() throws {
         clones = []
         let drops = ElementDrops()
-        let failed = panicked { () throws(Panic) in try Vec<Int32>.fromElem(7, 5, RecordedTwice.self, drops.glue) }
+        let failed = panicked { () throws(Panic) in try Vec<Int32>.fromElem(7, 5, RecordedTwice.self, .unknown, drops.glue) }
         #expect(failed == "third clone")
         #expect(drops.dropped == [7, -7, -7])
         drops.dropped = []
         clones = []
-        #expect(try Vec<Int32>.fromElem(7, 0, Recorded.self, drops.glue).elements.isEmpty)
+        #expect(try Vec<Int32>.fromElem(7, 0, Recorded.self, .unknown, drops.glue).elements.isEmpty)
         #expect(drops.dropped == [7])
-        #expect(try Vec<Int32>.fromElem(7, 3, Recorded.self, drops.glue).elements == [-7, -7, 7])
+        #expect(try Vec<Int32>.fromElem(7, 3, Recorded.self, .unknown, drops.glue).elements == [-7, -7, 7])
         #expect(drops.dropped == [7])
         #expect(clones == [7, 7])
     }
 
     @Test(.stdLocations) func aRepeatedValueIsClonedThenMovedInLast() throws {
         clones = []
-        #expect(try Vec<Int32>.fromElem(7, 3, Recorded.self).elements == [-7, -7, 7])
+        #expect(try Vec<Int32>.fromElem(7, 3, Recorded.self, .unknown).elements == [-7, -7, 7])
         #expect(clones == [7, 7])
-        #expect(try Vec<Int32>.fromElem(7, 1, Recorded.self).elements == [7])
-        #expect(try Vec<Int32>.fromElem(7, 0, Recorded.self).elements.isEmpty)
+        #expect(try Vec<Int32>.fromElem(7, 1, Recorded.self, .unknown).elements == [7])
+        #expect(try Vec<Int32>.fromElem(7, 0, Recorded.self, .unknown).elements.isEmpty)
         #expect(clones == [7, 7])
     }
 
     @Test(.stdLocations) func aJoinClonesEachPartThenTheSeparatorBeforeTheNext() throws {
         clones = []
         let vectors: ArraySlice<Vec<Int32>> = [Vec(elements: [1, 2]), Vec(elements: [3])]
-        #expect(try Slices<Vec<Int32>>.join(vectors, 9, Recorded.self).elements == [-1, -2, -9, -3])
+        #expect(try Slices<Vec<Int32>>.join(vectors, 9, Recorded.self, .unknown).elements == [-1, -2, -9, -3])
         #expect(clones == [1, 2, 9, 3])
         clones = []
         let slices: ArraySlice<ArraySlice<Int32>> = [[1], [], [2]]
         let separator: ArraySlice<Int32> = [8, 9]
-        let joined = try Slices<ArraySlice<Int32>>.joinSlice(slices, separator, Recorded.self)
+        let joined = try Slices<ArraySlice<Int32>>.joinSlice(slices, separator, Recorded.self, .unknown)
         #expect(joined.elements == [-1, -8, -9, -8, -9, -2])
         #expect(clones == [1, 8, 9, 8, 9, 2])
         let empty = ArraySlice<Vec<Int32>>()
-        #expect(try Slices<Vec<Int32>>.join(empty, 9, Recorded.self).elements.isEmpty)
+        #expect(try Slices<Vec<Int32>>.join(empty, 9, Recorded.self, .unknown).elements.isEmpty)
         #expect(clones == [1, 8, 9, 8, 9, 2])
     }
 }

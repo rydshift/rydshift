@@ -352,10 +352,10 @@ extension crate {
                     return try crate.island_handles.Cell.new(temporary.str, try RydshiftMirror.Integer<Swift.Int64>.mul(index, (11 as Swift.Int64), at: RydshiftMirror.Location(file: "fixtures/islands/src/island_handles.rs", line: (178 as Swift.UInt32), column: (57 as Swift.UInt32))))
                 }).dropping({ (dropped: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () in
                     try crate.island_handles.Cell._drop(dropped)
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(size: (32 as Swift.Int), align: (8 as Swift.Int)))
                 var live_cells: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    cells.push(try crate.island_handles.Cell.new(RydshiftMirror.Str("pushed"), (5 as Swift.Int64)))
+                    try cells.push(try crate.island_handles.Cell.new(RydshiftMirror.Str("pushed"), (5 as Swift.Int64)))
                     do {
                         var value_3: RydshiftMirror.Arguments
                         let args_2: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(try crate.island_handles.total(cells.elements[...]))
@@ -392,7 +392,7 @@ extension crate {
                     }, RydshiftMirror.Integer<Swift.Int64>.PartialOrd.self, RydshiftMirror.SortLayout(size: (32 as Swift.Int), copy: false, freeze: true))
                     let order: RydshiftMirror.Vec<RydshiftMirror.RustString> = try RydshiftMirror.Elements(cells.elements[...], .coercible).map({ (cell_1: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                         return try crate.island_handles.Cell.label(cell_1)
-                    }).collectVec()
+                    }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                     do {
                         var value_8: RydshiftMirror.Arguments
                         let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(order)
@@ -657,7 +657,7 @@ extension crate {
                                                 })
                                                 throw panic_6
                                             }
-                                            let several: RydshiftMirror.Vec<crate.island_handles.Cell> = RydshiftMirror.Vec<crate.island_handles.Cell>(elements: [value_39, value_40])
+                                            let several: RydshiftMirror.Vec<crate.island_handles.Cell> = RydshiftMirror.Vec<crate.island_handles.Cell>(elements: [value_39, value_40], growth: RydshiftMirror.VecGrowth(size: (32 as Swift.Int), align: (8 as Swift.Int)))
                                             var live_several: Swift.Bool = true
                                             do throws(RydshiftMirror.Panic) {
                                                 do {

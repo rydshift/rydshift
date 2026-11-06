@@ -143,7 +143,7 @@ extension crate {
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_items = false
-                let iter: RydshiftMirror.Iter<crate.peek_mut.Ranked> = RydshiftMirror.Elements(items.elements, .sequential).dropping({ (dropped: crate.peek_mut.Ranked) throws(RydshiftMirror.Panic) -> () in
+                let iter: RydshiftMirror.Iter<crate.peek_mut.Ranked> = items.intoIter(.sequential).dropping({ (dropped: crate.peek_mut.Ranked) throws(RydshiftMirror.Panic) -> () in
                     try crate.peek_mut.Ranked._drop(dropped)
                 })
                 var live_iter: Swift.Bool = true
@@ -217,7 +217,7 @@ extension crate {
                             try value.drop()
                         }
                         live_heap = false
-                        let result: RydshiftMirror.Vec<crate.peek_mut.Ranked> = try heap.intoSortedVec({ (dropped: crate.peek_mut.Ranked) throws(RydshiftMirror.Panic) -> () in
+                        let result: RydshiftMirror.Vec<crate.peek_mut.Ranked> = try heap.intoSortedVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)), { (dropped: crate.peek_mut.Ranked) throws(RydshiftMirror.Panic) -> () in
                             try crate.peek_mut.Ranked._drop(dropped)
                         })
                         if RydshiftMirror.Live.holds(live_heap) {
@@ -268,7 +268,7 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let smallest: RydshiftMirror.Vec<crate.peek_mut.Ranked> = try crate.peek_mut.k_smallest((2 as Swift.UInt), RydshiftMirror.Vec<crate.peek_mut.Ranked>(elements: [crate.peek_mut.Ranked((5 as Swift.UInt32), RydshiftMirror.Str("e")), crate.peek_mut.Ranked((3 as Swift.UInt32), RydshiftMirror.Str("c")), crate.peek_mut.Ranked((4 as Swift.UInt32), RydshiftMirror.Str("d")), crate.peek_mut.Ranked((1 as Swift.UInt32), RydshiftMirror.Str("a")), crate.peek_mut.Ranked((2 as Swift.UInt32), RydshiftMirror.Str("b"))]))
+            let smallest: RydshiftMirror.Vec<crate.peek_mut.Ranked> = try crate.peek_mut.k_smallest((2 as Swift.UInt), RydshiftMirror.Vec<crate.peek_mut.Ranked>(elements: [crate.peek_mut.Ranked((5 as Swift.UInt32), RydshiftMirror.Str("e")), crate.peek_mut.Ranked((3 as Swift.UInt32), RydshiftMirror.Str("c")), crate.peek_mut.Ranked((4 as Swift.UInt32), RydshiftMirror.Str("d")), crate.peek_mut.Ranked((1 as Swift.UInt32), RydshiftMirror.Str("a")), crate.peek_mut.Ranked((2 as Swift.UInt32), RydshiftMirror.Str("b"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
             var live_smallest: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -310,7 +310,7 @@ extension crate {
                         var value_5: RydshiftMirror.Arguments
                         let temporary: RydshiftMirror.Vec<Swift.UInt32> = try changed.iter().map({ (ranked: crate.peek_mut.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                             return ranked._0
-                        }).collectVec()
+                        }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                         let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary)
                         let value_6: RydshiftMirror.Vec<Swift.UInt32> = args_2._0
                         let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -351,7 +351,7 @@ extension crate {
                         var value_10: RydshiftMirror.Arguments
                         let temporary_1: RydshiftMirror.Vec<Swift.UInt32> = try changed.iter().map({ (ranked_1: crate.peek_mut.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                             return ranked_1._0
-                        }).collectVec()
+                        }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                         let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary_1)
                         let value_11: RydshiftMirror.Vec<Swift.UInt32> = args_6._0
                         let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -417,7 +417,7 @@ extension crate {
                         var value_18: RydshiftMirror.Arguments
                         let temporary_2: RydshiftMirror.Vec<Swift.UInt32> = try changed.iter().map({ (ranked_2: crate.peek_mut.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                             return ranked_2._0
-                        }).collectVec()
+                        }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                         let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary_2)
                         let value_19: RydshiftMirror.Vec<Swift.UInt32> = args_10._0
                         let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -571,7 +571,7 @@ extension crate {
                             }
                             do {
                                 var value_34: RydshiftMirror.Arguments
-                                let temporary_5: RydshiftMirror.Vec<Swift.UInt32> = try bounded.intoSortedVec()
+                                let temporary_5: RydshiftMirror.Vec<Swift.UInt32> = try bounded.intoSortedVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                                 let args_20: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary_5)
                                 let value_35: RydshiftMirror.Vec<Swift.UInt32> = args_20._0
                                 let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

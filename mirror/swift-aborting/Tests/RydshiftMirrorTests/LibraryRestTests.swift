@@ -79,7 +79,7 @@ import Testing
     #expect(try taken(Char.escapeDebug("\n")) == ["\\", "n"])
 }
 
-@Test func aVectorAppendsAnotherLeavingItEmpty() {
+@Test func aVectorAppendsAnotherLeavingItEmpty() throws {
     let left = Vec(elements: [Int32(1)])
     let right = Vec(elements: [Int32(2), 3])
     left.append(right)

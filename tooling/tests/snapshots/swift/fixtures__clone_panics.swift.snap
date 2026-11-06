@@ -206,12 +206,12 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let original: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>>(elements: [RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32)]), RydshiftMirror.Vec<Swift.Int32>(elements: [(3 as Swift.Int32)])])
-            let copied: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>> = try RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>>.cloned(original.elements[...], RydshiftMirror.Vec<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>.self)
+            let original: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>>(elements: [RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.Int32>(elements: [(3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
+            let copied: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>> = try RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>>.cloned(original.elements[...], RydshiftMirror.Vec<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>.self, RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 let value = copied
                 let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/clone_panics.rs", line: (59 as Swift.UInt32), column: (11 as Swift.UInt32)))
-                value.elements[value_1].push((9 as Swift.Int32))
+                try value.elements[value_1].push((9 as Swift.Int32))
             }
             do {
                 var value_2: RydshiftMirror.Arguments
@@ -228,7 +228,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_2)
             }
             let points: Swift.Array<crate.clone_panics.Point> = [crate.clone_panics.Point(x: (1 as Swift.Int32)), crate.clone_panics.Point(x: (2 as Swift.Int32))]
-            let moved: RydshiftMirror.Vec<crate.clone_panics.Point> = try RydshiftMirror.Vec<crate.clone_panics.Point>.cloned(points[...], crate.clone_panics.impl10.self)
+            let moved: RydshiftMirror.Vec<crate.clone_panics.Point> = try RydshiftMirror.Vec<crate.clone_panics.Point>.cloned(points[...], crate.clone_panics.impl10.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value_6 = moved
                 let value_7 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_6.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/clone_panics.rs", line: (63 as Swift.UInt32), column: (10 as Swift.UInt32)))
@@ -253,7 +253,7 @@ extension crate {
                 value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_9)
             }
-            let filled: RydshiftMirror.Vec<crate.clone_panics.Fragile> = try RydshiftMirror.Vec<crate.clone_panics.Fragile>.fromElem(try crate.clone_panics.fragile((4 as Swift.UInt32)), (2 as Swift.UInt), crate.clone_panics.impl7.self, { (dropped: crate.clone_panics.Fragile) throws(RydshiftMirror.Panic) -> () in
+            let filled: RydshiftMirror.Vec<crate.clone_panics.Fragile> = try RydshiftMirror.Vec<crate.clone_panics.Fragile>.fromElem(try crate.clone_panics.fragile((4 as Swift.UInt32)), (2 as Swift.UInt), crate.clone_panics.impl7.self, RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)), { (dropped: crate.clone_panics.Fragile) throws(RydshiftMirror.Panic) -> () in
                 try crate.clone_panics.Fragile._drop(dropped)
             })
             var live_filled: Swift.Bool = true
@@ -328,11 +328,11 @@ extension crate {
                 })
                 throw panic_1
             }
-            let values: RydshiftMirror.Vec<crate.clone_panics.Fragile> = RydshiftMirror.Vec<crate.clone_panics.Fragile>(elements: [value, value_2, value_3])
+            let values: RydshiftMirror.Vec<crate.clone_panics.Fragile> = RydshiftMirror.Vec<crate.clone_panics.Fragile>(elements: [value, value_2, value_3], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 try crate.clone_panics.panic_on((3 as Swift.UInt32))
-                let _copy: RydshiftMirror.Vec<crate.clone_panics.Fragile> = try RydshiftMirror.Vec<crate.clone_panics.Fragile>.cloned(values.elements, crate.clone_panics.impl7.self, { (dropped: crate.clone_panics.Fragile) throws(RydshiftMirror.Panic) -> () in
+                let _copy: RydshiftMirror.Vec<crate.clone_panics.Fragile> = try values.clone(crate.clone_panics.impl7.self, { (dropped: crate.clone_panics.Fragile) throws(RydshiftMirror.Panic) -> () in
                     try crate.clone_panics.Fragile._drop(dropped)
                 })
                 var live__copy: Swift.Bool = true
@@ -405,7 +405,7 @@ extension crate {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 try crate.clone_panics.panic_on((2 as Swift.UInt32))
-                let _copy: RydshiftMirror.Vec<crate.clone_panics.Fragile> = try RydshiftMirror.Vec<crate.clone_panics.Fragile>.cloned(values[...], crate.clone_panics.impl7.self, { (dropped: crate.clone_panics.Fragile) throws(RydshiftMirror.Panic) -> () in
+                let _copy: RydshiftMirror.Vec<crate.clone_panics.Fragile> = try RydshiftMirror.Vec<crate.clone_panics.Fragile>.cloned(values[...], crate.clone_panics.impl7.self, RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)), { (dropped: crate.clone_panics.Fragile) throws(RydshiftMirror.Panic) -> () in
                     try crate.clone_panics.Fragile._drop(dropped)
                 })
                 var live__copy: Swift.Bool = true
@@ -460,12 +460,12 @@ extension crate {
                     })
                     throw panic
                 }
-                let _made: RydshiftMirror.Vec<crate.clone_panics.Fragile> = RydshiftMirror.Vec<crate.clone_panics.Fragile>(elements: [value_1, value_2])
+                let _made: RydshiftMirror.Vec<crate.clone_panics.Fragile> = RydshiftMirror.Vec<crate.clone_panics.Fragile>(elements: [value_1, value_2], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
                 var live__made: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     try crate.clone_panics.panic_on((5 as Swift.UInt32))
                     live_value = false
-                    let _filled: RydshiftMirror.Vec<crate.clone_panics.Fragile> = try RydshiftMirror.Vec<crate.clone_panics.Fragile>.fromElem(value, (4 as Swift.UInt), crate.clone_panics.impl7.self, { (dropped: crate.clone_panics.Fragile) throws(RydshiftMirror.Panic) -> () in
+                    let _filled: RydshiftMirror.Vec<crate.clone_panics.Fragile> = try RydshiftMirror.Vec<crate.clone_panics.Fragile>.fromElem(value, (4 as Swift.UInt), crate.clone_panics.impl7.self, RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)), { (dropped: crate.clone_panics.Fragile) throws(RydshiftMirror.Panic) -> () in
                         try crate.clone_panics.Fragile._drop(dropped)
                     })
                     var live__filled: Swift.Bool = true
@@ -776,7 +776,7 @@ extension crate {
         }
 
         public static func panic_case_concat() throws(RydshiftMirror.Panic) -> () {
-            let value_2 = RydshiftMirror.Vec<crate.clone_panics.Fragile>(elements: [try crate.clone_panics.fragile((1 as Swift.UInt32))])
+            let value_2 = RydshiftMirror.Vec<crate.clone_panics.Fragile>(elements: [try crate.clone_panics.fragile((1 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             var value_3: RydshiftMirror.Vec<crate.clone_panics.Fragile>
             do throws(RydshiftMirror.Panic) {
                 let value = try crate.clone_panics.fragile((2 as Swift.UInt32))
@@ -789,7 +789,7 @@ extension crate {
                     })
                     throw panic
                 }
-                value_3 = RydshiftMirror.Vec<crate.clone_panics.Fragile>(elements: [value, value_1])
+                value_3 = RydshiftMirror.Vec<crate.clone_panics.Fragile>(elements: [value, value_1], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             } catch let panic_1 {
                 RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
                     try RydshiftMirror.Panics.dropAll(value_2.elements, { (element: crate.clone_panics.Fragile) throws(RydshiftMirror.Panic) -> () in
@@ -802,7 +802,7 @@ extension crate {
             var live_parts: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 try crate.clone_panics.panic_on((3 as Swift.UInt32))
-                let _joined: RydshiftMirror.Vec<crate.clone_panics.Fragile> = try RydshiftMirror.Slices<RydshiftMirror.Vec<crate.clone_panics.Fragile>>.concat(parts[...], crate.clone_panics.impl7.self, { (dropped: crate.clone_panics.Fragile) throws(RydshiftMirror.Panic) -> () in
+                let _joined: RydshiftMirror.Vec<crate.clone_panics.Fragile> = try RydshiftMirror.Slices<RydshiftMirror.Vec<crate.clone_panics.Fragile>>.concat(parts[...], crate.clone_panics.impl7.self, RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)), { (dropped: crate.clone_panics.Fragile) throws(RydshiftMirror.Panic) -> () in
                     try crate.clone_panics.Fragile._drop(dropped)
                 })
                 var live__joined: Swift.Bool = true

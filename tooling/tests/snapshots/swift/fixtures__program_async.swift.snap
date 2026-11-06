@@ -147,12 +147,12 @@ extension crate {
             }
         }
 
-        public static func run_all<T, DropT: RydshiftMirror.DropGlue>(_ futures: RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<T>>>, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<T> where DropT.Value == T {
+        public static func run_all<T, DropT: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ futures: RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<T>>>, _ layout0: Layout0.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<T> where DropT.Value == T {
             var live_futures: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let waker: RydshiftMirror.Waker = RydshiftMirror.Waker.noop
                 let context: RydshiftMirror.Context = RydshiftMirror.Context(fromWaker: waker)
-                let completed: RydshiftMirror.Vec<T> = RydshiftMirror.Vec<T>()
+                let completed: RydshiftMirror.Vec<T> = RydshiftMirror.Vec<T>(growth: RydshiftMirror.VecGrowth(Layout0.self))
                 var live_completed: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     block: while true {
@@ -183,7 +183,7 @@ extension crate {
                                                     do {
                                                         let value_5 = completed
                                                         live_value_3 = false
-                                                        value_5.push(value_3)
+                                                        try value_5.push(value_3)
                                                     }
                                                     made_progress = true
                                                 } catch let panic {
@@ -299,13 +299,13 @@ extension crate {
                 })
                 throw panic_1
             }
-            let countdowns: RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>> = RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>>(elements: [value, value_2, value_3])
+            let countdowns: RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>> = RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>>(elements: [value, value_2, value_3], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             var live_countdowns: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
                     var value_4: RydshiftMirror.Arguments
                     live_countdowns = false
-                    let temporary: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.program_async.run_all(countdowns, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
+                    let temporary: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.program_async.run_all(countdowns, RydshiftMirror.TableItems.Of<crate.program_async._Layout0>.self, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
                     let args: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary)
                     let value_5: RydshiftMirror.Vec<RydshiftMirror.RustString> = args._0
                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -314,13 +314,13 @@ extension crate {
                     value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("completion "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value_4)
                 }
-                let programs: RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>> = RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>>(elements: [RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>(try crate.program_async.pipeline((3 as Swift.Int32))), RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>(crate.program_async.Future_4()), RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>(crate.program_async.Future_5())])
+                let programs: RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>> = RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>>(elements: [RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>(try crate.program_async.pipeline((3 as Swift.Int32))), RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>(crate.program_async.Future_4()), RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>(crate.program_async.Future_5())], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 var live_programs: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
                         var value_17: RydshiftMirror.Arguments
                         live_programs = false
-                        let temporary_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.program_async.run_all(programs, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
+                        let temporary_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.program_async.run_all(programs, RydshiftMirror.TableItems.Of<crate.program_async._Layout0>.self, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
                         let args_4: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_1)
                         let value_18: RydshiftMirror.Vec<RydshiftMirror.RustString> = args_4._0
                         let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -339,13 +339,13 @@ extension crate {
                         })
                         throw panic_6
                     }
-                    let joined: RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<(Swift.Int32, Swift.Int32)>>> = RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<(Swift.Int32, Swift.Int32)>>>(elements: [value_21, value_22])
+                    let joined: RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<(Swift.Int32, Swift.Int32)>>> = RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<(Swift.Int32, Swift.Int32)>>>(elements: [value_21, value_22], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                     var live_joined: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
                             var value_23: RydshiftMirror.Arguments
                             live_joined = false
-                            let temporary_2: RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> = try crate.program_async.run_all(joined, RydshiftMirror.NoGlue<(Swift.Int32, Swift.Int32)>.self)
+                            let temporary_2: RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> = try crate.program_async.run_all(joined, RydshiftMirror.TableItems.Of<crate.program_async._Layout1>.self, RydshiftMirror.NoGlue<(Swift.Int32, Swift.Int32)>.self)
                             let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)>> = RydshiftMirror.Tuple1(temporary_2)
                             let value_24: RydshiftMirror.Vec<(Swift.Int32, Swift.Int32)> = args_6._0
                             let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -407,7 +407,7 @@ extension crate {
 
         public static func panic_case_async_assertion() throws(RydshiftMirror.Panic) -> () {
             let results: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.program_async.run_all(RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>>(elements: [RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>(RydshiftMirror.Future.boxing(crate.program_async.impl1.self, RydshiftMirror.Box<crate.program_async.Countdown>(try crate.program_async.Countdown.new(RydshiftMirror.Str("only"), (1 as Swift.UInt), (1 as Swift.Int32))).value, dropping: { (future: crate.program_async.Countdown) throws(RydshiftMirror.Panic) -> () in
-            }))]), RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
+            }))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))), RydshiftMirror.TableItems.Of<crate.program_async._Layout0>.self, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
             do {
                 let value: (RydshiftMirror.Vec<RydshiftMirror.RustString>, Swift.Array<RydshiftMirror.Str>) = (results, [RydshiftMirror.Str("wrong=1")])
                 block: do {
@@ -431,6 +431,34 @@ extension crate {
                 }
             }
             return
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (24 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (0 as Swift.UInt128), end: (9223372036854775807 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("alloc::string::String")
+            }
+        }
+
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("(i32, i32)")
+            }
         }
 
         public final class Future_0: RydshiftMirror.Future<()> {

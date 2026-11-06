@@ -90,7 +90,7 @@ extension crate {
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_items = false
-                let result_1: RydshiftMirror.Vec<(T, Swift.Unicode.Scalar)> = try fixtures_dependency_base_0_1_0.crate.ranked(try RydshiftMirror.Elements(items.elements, .sequential).dropping({ (dropped: T) throws(RydshiftMirror.Panic) -> () in
+                let result_1: RydshiftMirror.Vec<(T, Swift.Unicode.Scalar)> = try fixtures_dependency_base_0_1_0.crate.ranked(try items.intoIter(.sequential).dropping({ (dropped: T) throws(RydshiftMirror.Panic) -> () in
                     try DropT.drop(dropped)
                 }).map({ (item: T) throws(RydshiftMirror.Panic) -> (T, Swift.Unicode.Scalar) in
                     var live_item: Swift.Bool = true
@@ -112,7 +112,7 @@ extension crate {
                     }
                 }).dropping({ (dropped: (T, Swift.Unicode.Scalar)) throws(RydshiftMirror.Panic) -> () in
                     try DropT.drop(dropped.0)
-                }).collectVec(), RydshiftMirror.TupleOrd<Witness1, RydshiftMirror.Char.Ord>.self, RydshiftMirror.TuplePartialOrd<Witness2, RydshiftMirror.Ordered<Swift.Unicode.Scalar>>.self, RydshiftMirror.TuplePartialEq<Witness3, RydshiftMirror.Primitive<Swift.Unicode.Scalar>>.self, crate.across_crates._Composed0<Layout0, crate.across_crates._Layout0>.self, crate.across_crates.drop_glue_0<T, DropT>.self)
+                }).collectVec(RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.across_crates._Composed0<Layout0, crate.across_crates._Layout0>>.self)), RydshiftMirror.TupleOrd<Witness1, RydshiftMirror.Char.Ord>.self, RydshiftMirror.TuplePartialOrd<Witness2, RydshiftMirror.Ordered<Swift.Unicode.Scalar>>.self, RydshiftMirror.TuplePartialEq<Witness3, RydshiftMirror.Primitive<Swift.Unicode.Scalar>>.self, crate.across_crates._Composed0<Layout0, crate.across_crates._Layout0>.self, crate.across_crates.drop_glue_0<T, DropT>.self)
                 if RydshiftMirror.Live.holds(live_items) {
                     live_items = false
                     try RydshiftMirror.Panics.dropAll(items.elements, { (element: T) throws(RydshiftMirror.Panic) -> () in
@@ -325,7 +325,7 @@ extension crate {
                 let shown: (Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.across_crates.Shown> = { (values: Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.across_crates.Shown> in
                     return try RydshiftMirror.Elements(values, .coercible).map({ (value_32: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.across_crates.Shown in
                         return crate.across_crates.Shown(value_32)
-                    }).collectVec()
+                    }).collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
                 }
                 do {
                     var value_33: RydshiftMirror.Arguments

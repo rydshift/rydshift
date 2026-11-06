@@ -585,12 +585,12 @@ extension crate {
             }
         }
 
-        public static func produce_all<T, Witness1: crate.library_api.Producer, DropT: RydshiftMirror.DropGlue>(_ items: Swift.ArraySlice<T>, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Witness1.Output> where Witness1.Value == T, DropT.Value == T {
+        public static func produce_all<T, Witness1: crate.library_api.Producer, DropT: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ items: Swift.ArraySlice<T>, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Witness1.Output> where Witness1.Value == T, DropT.Value == T {
             return try RydshiftMirror.Elements(items, .coercible).map({ (argument: T) throws(RydshiftMirror.Panic) -> Witness1.Output in
                 return try Witness1.produce(argument)
             }).dropping({ (dropped: Witness1.Output) throws(RydshiftMirror.Panic) -> () in
                 try Witness1._dropOutput(dropped)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(Layout0.self))
         }
 
         public static func apply_twice(_ function: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>, _ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
@@ -724,7 +724,7 @@ extension crate {
                 }
                 do {
                     var value_18: RydshiftMirror.Arguments
-                    let temporary: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.Stepped<crate.library_api.impl14>(crate.library_api.Countdown(from: (3 as Swift.UInt32))).collectVec()
+                    let temporary: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.Stepped<crate.library_api.impl14>(crate.library_api.Countdown(from: (3 as Swift.UInt32))).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                     let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary)
                     let value_19: RydshiftMirror.Vec<Swift.UInt32> = args_10._0
                     let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

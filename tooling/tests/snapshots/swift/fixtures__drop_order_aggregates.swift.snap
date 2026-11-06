@@ -173,9 +173,9 @@ extension crate {
                             do throws(RydshiftMirror.Panic) {
                                 let _array: Swift.Array<crate.drop_order_aggregates.Noisy> = [crate.drop_order_aggregates.Noisy(RydshiftMirror.Str("array 0")), crate.drop_order_aggregates.Noisy(RydshiftMirror.Str("array 1"))]
                                 do throws(RydshiftMirror.Panic) {
-                                    let vector: RydshiftMirror.Vec<crate.drop_order_aggregates.Noisy> = RydshiftMirror.Vec<crate.drop_order_aggregates.Noisy>(elements: [crate.drop_order_aggregates.Noisy(RydshiftMirror.Str("vec 0"))])
+                                    let vector: RydshiftMirror.Vec<crate.drop_order_aggregates.Noisy> = RydshiftMirror.Vec<crate.drop_order_aggregates.Noisy>(elements: [crate.drop_order_aggregates.Noisy(RydshiftMirror.Str("vec 0"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                                     do throws(RydshiftMirror.Panic) {
-                                        vector.push(crate.drop_order_aggregates.Noisy(RydshiftMirror.Str("vec 1")))
+                                        try vector.push(crate.drop_order_aggregates.Noisy(RydshiftMirror.Str("vec 1")))
                                         let two: crate.drop_order_aggregates.Holder = crate.drop_order_aggregates.Holder.Two(crate.drop_order_aggregates.Noisy(RydshiftMirror.Str("variant 0")), crate.drop_order_aggregates.Noisy(RydshiftMirror.Str("variant 1")))
                                         do throws(RydshiftMirror.Panic) {
                                             let named: crate.drop_order_aggregates.Holder = crate.drop_order_aggregates.Holder.Named(only: crate.drop_order_aggregates.Noisy(RydshiftMirror.Str("variant named")))

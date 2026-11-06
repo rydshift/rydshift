@@ -264,7 +264,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | VecFunction::Clear
                 | VecFunction::First
                 | VecFunction::IsEmpty
-                | VecFunction::AsSlice,
+                | VecFunction::AsSlice
+                | VecFunction::IntoVec
+                | VecFunction::Capacity
+                | VecFunction::Reserve
+                | VecFunction::ReserveExact
+                | VecFunction::ShrinkToFit
+                | VecFunction::ShrinkTo,
             ) => Vec::new(),
             StdItem::Vec(
                 VecFunction::Insert

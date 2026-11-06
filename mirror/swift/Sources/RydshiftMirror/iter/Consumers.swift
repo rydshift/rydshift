@@ -214,16 +214,16 @@ extension Iter {
     /// `partition` into two vectors: those `predicate` holds of, then the rest.
     /// A panic of `predicate` drops the item it judges, then what the iterator still holds, then
     /// what each vector holds, the second first, as Rust's `fold` and locals unwind.
-    public func partition(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> (Vec<Item>, Vec<Item>) {
-        let accepted = Vec<Item>()
-        let rejected = Vec<Item>()
+    public func partition(_ predicate: (Item) throws(Panic) -> Swift.Bool, _ growth: VecGrowth)
+        throws(Panic) -> (Vec<Item>, Vec<Item>)
+    {
+        let accepted = Vec<Item>(growth: growth)
+        let rejected = Vec<Item>(growth: growth)
         do throws(Panic) {
             try forEach { (item: Item) throws(Panic) in
-                if try guarding(item, { () throws(Panic) in try predicate(item) }) {
-                    accepted.push(item)
-                } else {
-                    rejected.push(item)
-                }
+                let side = try guarding(item, { () throws(Panic) in try predicate(item) }) ? accepted : rejected
+                try guarding(item) { () throws(Panic) in try side.growOne() }
+                side.elements.append(item)
             }
         } catch let panic {
             Panics.unwinding(panic) { () throws(Panic) in
@@ -239,14 +239,21 @@ extension Iter {
         return (accepted, rejected)
     }
 
-    /// `unzip` into two vectors, which reserve for the hint first.
-    public func unzip<Left, Right>() throws(Panic) -> (Vec<Left>, Vec<Right>) where Item == (Left, Right) {
-        let left = Vec<Left>()
-        let right = Vec<Right>()
-        _ = try sizeHint()
+    /// `unzip` into two vectors, which reserve for the hint's lower bound first, and each push
+    /// what it is given.
+    public func unzip<Left, Right>(_ leftGrowth: VecGrowth, _ rightGrowth: VecGrowth) throws(Panic)
+        -> (Vec<Left>, Vec<Right>) where Item == (Left, Right)
+    {
+        let left = Vec<Left>(growth: leftGrowth)
+        let right = Vec<Right>(growth: rightGrowth)
+        let (lower, _) = try sizeHint()
+        if lower > 0 {
+            try left.reserve(lower)
+            try right.reserve(lower)
+        }
         try forEach { (pair: (Left, Right)) throws(Panic) in
-            left.push(pair.0)
-            right.push(pair.1)
+            try left.push(pair.0)
+            try right.push(pair.1)
         }
         return (left, right)
     }

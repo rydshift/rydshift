@@ -104,7 +104,7 @@ func heapCase(_ fields: [Substring]) -> String {
             case "sorted":
                 let taken = heap
                 heap = BinaryHeap<Element>.new(Recorded.self)
-                result = joined(try taken.intoSortedVec().elements.map { (value: Element) in value.id })
+                result = joined(try taken.intoSortedVec(.unknown).elements.map { (value: Element) in value.id })
             default:
                 print("no step \(step)")
                 exit(1)

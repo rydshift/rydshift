@@ -69,11 +69,11 @@ enum FragileClone: CloneWitness {
 
 @Test(.stdLocations) func concatClonesEachPartAndDropsTheClonesAsOnePanics() throws {
     let parts: ArraySlice<Vec<Int32>> = [Vec(elements: [1]), Vec(elements: [2, 4])]
-    #expect(try Slices<Vec<Int32>>.concat(parts, Integer<Int32>.Clone.self).elements == [1, 2, 4])
+    #expect(try Slices<Vec<Int32>>.concat(parts, Integer<Int32>.Clone.self, .unknown).elements == [1, 2, 4])
     let failing: ArraySlice<[Int32]> = [[1], [2, 3]]
     var dropped: [Int32] = []
     let message = panicMessage { () throws(Panic) in
-        _ = try Slices<[Int32]>.concat(failing, FragileClone.self) { (value: Int32) throws(Panic) in dropped.append(value) }
+        _ = try Slices<[Int32]>.concat(failing, FragileClone.self, .unknown) { (value: Int32) throws(Panic) in dropped.append(value) }
     }
     #expect(message == "clone of 3")
     #expect(dropped == [1, 2])

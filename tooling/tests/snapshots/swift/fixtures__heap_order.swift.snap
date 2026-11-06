@@ -164,11 +164,11 @@ extension crate {
         public static func tagged() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.heap_order.Tagged> {
             return try RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), (12 as Swift.UInt32)).map({ (index: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.heap_order.Tagged in
                 return crate.heap_order.Tagged(try RydshiftMirror.Integer<Swift.UInt32>.rem(index, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/heap_order.rs", line: (58 as Swift.UInt32), column: (17 as Swift.UInt32))), Swift.Unicode.Scalar(try RydshiftMirror.Integer<Swift.UInt8>.add((97 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.tryFrom(index).unwrapOr((0 as Swift.UInt8)), at: RydshiftMirror.Location(file: "fixtures/src/heap_order.rs", line: (59 as Swift.UInt32), column: (28 as Swift.UInt32)))))
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let heap: RydshiftMirror.BinaryHeap<Swift.Int32> = try RydshiftMirror.BinaryHeap<Swift.Int32>.from(RydshiftMirror.Elements(RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (5 as Swift.Int32), (2 as Swift.Int32), (8 as Swift.Int32), (3 as Swift.Int32), (9 as Swift.Int32), (4 as Swift.Int32)]).elements, .positional), RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self)
+            let heap: RydshiftMirror.BinaryHeap<Swift.Int32> = try RydshiftMirror.BinaryHeap<Swift.Int32>.from(RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (5 as Swift.Int32), (2 as Swift.Int32), (8 as Swift.Int32), (3 as Swift.Int32), (9 as Swift.Int32), (4 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.positional), RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self)
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.BinaryHeap<Swift.Int32>> = RydshiftMirror.Tuple1(heap)
@@ -240,7 +240,7 @@ extension crate {
                 value_13 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
                 try RydshiftMirror.Io.print(value_13)
             }
-            let other: RydshiftMirror.BinaryHeap<Swift.UInt32> = try RydshiftMirror.BinaryHeap<Swift.UInt32>.from(RydshiftMirror.Elements(RydshiftMirror.Vec<Swift.UInt32>(elements: [(11 as Swift.UInt32), (0 as Swift.UInt32), (13 as Swift.UInt32)]).elements, .positional), RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self)
+            let other: RydshiftMirror.BinaryHeap<Swift.UInt32> = try RydshiftMirror.BinaryHeap<Swift.UInt32>.from(RydshiftMirror.Vec<Swift.UInt32>(elements: [(11 as Swift.UInt32), (0 as Swift.UInt32), (13 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.positional), RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self)
             try heap_1.append(other)
             do {
                 var value_15: RydshiftMirror.Arguments
@@ -263,7 +263,7 @@ extension crate {
             let copy: RydshiftMirror.BinaryHeap<Swift.UInt32> = try RydshiftMirror.BinaryHeap<Swift.UInt32>.Clone<RydshiftMirror.Integer<Swift.UInt32>.Clone>.clone(heap_1, at: RydshiftMirror.Location(file: "fixtures/src/heap_order.rs", line: (81 as Swift.UInt32), column: (21 as Swift.UInt32)))
             do {
                 var value_21: RydshiftMirror.Arguments
-                let temporary: RydshiftMirror.Vec<Swift.UInt32> = copy.intoVec()
+                let temporary: RydshiftMirror.Vec<Swift.UInt32> = copy.intoVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 let args_14: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary)
                 let value_22: RydshiftMirror.Vec<Swift.UInt32> = args_14._0
                 let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -274,7 +274,7 @@ extension crate {
             }
             do {
                 var value_23: RydshiftMirror.Arguments
-                let temporary_1: RydshiftMirror.Vec<Swift.UInt32> = try heap_1.intoSortedVec()
+                let temporary_1: RydshiftMirror.Vec<Swift.UInt32> = try heap_1.intoSortedVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 let args_16: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary_1)
                 let value_24: RydshiftMirror.Vec<Swift.UInt32> = args_16._0
                 let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -283,7 +283,7 @@ extension crate {
                 value_23 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
                 try RydshiftMirror.Io.print(value_23)
             }
-            let heap_2: RydshiftMirror.BinaryHeap<crate.heap_order.Tagged> = try RydshiftMirror.BinaryHeap<crate.heap_order.Tagged>.from(RydshiftMirror.Elements((try crate.heap_order.tagged()).elements, .sequential), crate.heap_order.impl9.self)
+            let heap_2: RydshiftMirror.BinaryHeap<crate.heap_order.Tagged> = try RydshiftMirror.BinaryHeap<crate.heap_order.Tagged>.from((try crate.heap_order.tagged()).intoIter(.sequential), crate.heap_order.impl9.self)
             do {
                 var value_25: RydshiftMirror.Arguments
                 let args_18: RydshiftMirror.Tuple1<RydshiftMirror.BinaryHeap<crate.heap_order.Tagged>> = RydshiftMirror.Tuple1(heap_2)
@@ -296,7 +296,7 @@ extension crate {
             }
             do {
                 var value_27: RydshiftMirror.Arguments
-                let temporary_2: RydshiftMirror.Vec<crate.heap_order.Tagged> = try heap_2.intoSortedVec()
+                let temporary_2: RydshiftMirror.Vec<crate.heap_order.Tagged> = try heap_2.intoSortedVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
                 let args_20: RydshiftMirror.Tuple1<RydshiftMirror.Vec<crate.heap_order.Tagged>> = RydshiftMirror.Tuple1(temporary_2)
                 let value_28: RydshiftMirror.Vec<crate.heap_order.Tagged> = args_20._0
                 let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -305,12 +305,12 @@ extension crate {
                 value_27 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
                 try RydshiftMirror.Io.print(value_27)
             }
-            let heap_3: RydshiftMirror.BinaryHeap<crate.heap_order.Tagged> = try RydshiftMirror.BinaryHeap<crate.heap_order.Tagged>.from(RydshiftMirror.Elements((try crate.heap_order.tagged()).elements, .sequential), crate.heap_order.impl9.self)
+            let heap_3: RydshiftMirror.BinaryHeap<crate.heap_order.Tagged> = try RydshiftMirror.BinaryHeap<crate.heap_order.Tagged>.from((try crate.heap_order.tagged()).intoIter(.sequential), crate.heap_order.impl9.self)
             let popped: RydshiftMirror.Vec<Swift.Unicode.Scalar> = try RydshiftMirror.FromFn<crate.heap_order.Tagged>({ () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.heap_order.Tagged> in
                 return try heap_3.pop()
             }).map({ (tagged: crate.heap_order.Tagged) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar in
                 return tagged._1
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_29: RydshiftMirror.Arguments
                 let args_22: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Unicode.Scalar>> = RydshiftMirror.Tuple1(popped)
@@ -345,10 +345,10 @@ extension crate {
                 value_34 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_27)
                 try RydshiftMirror.Io.print(value_34)
             }
-            let louds_1: RydshiftMirror.BinaryHeap<crate.heap_order.Loud> = try RydshiftMirror.BinaryHeap<crate.heap_order.Loud>.from(RydshiftMirror.Elements(RydshiftMirror.Vec<crate.heap_order.Loud>(elements: [crate.heap_order.Loud((2 as Swift.UInt32)), crate.heap_order.Loud((9 as Swift.UInt32)), crate.heap_order.Loud((5 as Swift.UInt32))]).elements, .sequential), crate.heap_order.impl4.self)
+            let louds_1: RydshiftMirror.BinaryHeap<crate.heap_order.Loud> = try RydshiftMirror.BinaryHeap<crate.heap_order.Loud>.from(RydshiftMirror.Vec<crate.heap_order.Loud>(elements: [crate.heap_order.Loud((2 as Swift.UInt32)), crate.heap_order.Loud((9 as Swift.UInt32)), crate.heap_order.Loud((5 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.sequential), crate.heap_order.impl4.self)
             do {
                 var value_36: RydshiftMirror.Arguments
-                let temporary_3: RydshiftMirror.Vec<crate.heap_order.Loud> = try louds_1.intoSortedVec()
+                let temporary_3: RydshiftMirror.Vec<crate.heap_order.Loud> = try louds_1.intoSortedVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 let args_28: RydshiftMirror.Tuple1<RydshiftMirror.Vec<crate.heap_order.Loud>> = RydshiftMirror.Tuple1(temporary_3)
                 let value_37: RydshiftMirror.Vec<crate.heap_order.Loud> = args_28._0
                 let args_29: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -450,14 +450,14 @@ extension crate {
                 return crate.heap_order.Counted(value: value, budget: try RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.UInt32>>.Clone.clone(budget, at: RydshiftMirror.Location(file: "fixtures/src/heap_order.rs", line: (146 as Swift.UInt32), column: (21 as Swift.UInt32))))
             }).dropping({ (dropped: crate.heap_order.Counted) throws(RydshiftMirror.Panic) -> () in
                 try crate.heap_order.Counted._drop(dropped)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
         }
 
         public static func panic_case_pop_comparison_panics() throws(RydshiftMirror.Panic) -> () {
             let budget: RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.UInt32>> = RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.UInt32>>(RydshiftMirror.Cell<Swift.UInt32>((100 as Swift.UInt32)))
             var live_budget: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let heap: RydshiftMirror.BinaryHeap<crate.heap_order.Counted> = try RydshiftMirror.BinaryHeap<crate.heap_order.Counted>.from(RydshiftMirror.Elements((try crate.heap_order.counted([(3 as Swift.UInt32), (9 as Swift.UInt32), (5 as Swift.UInt32), (1 as Swift.UInt32), (7 as Swift.UInt32), (2 as Swift.UInt32)][...], budget)).elements, .sequential).dropping({ (dropped: crate.heap_order.Counted) throws(RydshiftMirror.Panic) -> () in
+                let heap: RydshiftMirror.BinaryHeap<crate.heap_order.Counted> = try RydshiftMirror.BinaryHeap<crate.heap_order.Counted>.from((try crate.heap_order.counted([(3 as Swift.UInt32), (9 as Swift.UInt32), (5 as Swift.UInt32), (1 as Swift.UInt32), (7 as Swift.UInt32), (2 as Swift.UInt32)][...], budget)).intoIter(.sequential).dropping({ (dropped: crate.heap_order.Counted) throws(RydshiftMirror.Panic) -> () in
                     try crate.heap_order.Counted._drop(dropped)
                 }), crate.heap_order.impl13.self, { (dropped: crate.heap_order.Counted) throws(RydshiftMirror.Panic) -> () in
                     try crate.heap_order.Counted._drop(dropped)
@@ -508,7 +508,7 @@ extension crate {
             let budget: RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.UInt32>> = RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.UInt32>>(RydshiftMirror.Cell<Swift.UInt32>((2 as Swift.UInt32)))
             var live_budget: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let heap: RydshiftMirror.BinaryHeap<crate.heap_order.Counted> = try RydshiftMirror.BinaryHeap<crate.heap_order.Counted>.from(RydshiftMirror.Elements((try crate.heap_order.counted([(4 as Swift.UInt32), (1 as Swift.UInt32), (8 as Swift.UInt32), (2 as Swift.UInt32), (6 as Swift.UInt32), (3 as Swift.UInt32)][...], budget)).elements, .sequential).dropping({ (dropped: crate.heap_order.Counted) throws(RydshiftMirror.Panic) -> () in
+                let heap: RydshiftMirror.BinaryHeap<crate.heap_order.Counted> = try RydshiftMirror.BinaryHeap<crate.heap_order.Counted>.from((try crate.heap_order.counted([(4 as Swift.UInt32), (1 as Swift.UInt32), (8 as Swift.UInt32), (2 as Swift.UInt32), (6 as Swift.UInt32), (3 as Swift.UInt32)][...], budget)).intoIter(.sequential).dropping({ (dropped: crate.heap_order.Counted) throws(RydshiftMirror.Panic) -> () in
                     try crate.heap_order.Counted._drop(dropped)
                 }), crate.heap_order.impl13.self, { (dropped: crate.heap_order.Counted) throws(RydshiftMirror.Panic) -> () in
                     try crate.heap_order.Counted._drop(dropped)
@@ -560,7 +560,7 @@ extension crate {
             let budget: RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.UInt32>> = RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.UInt32>>(RydshiftMirror.Cell<Swift.UInt32>((100 as Swift.UInt32)))
             var live_budget: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let heap: RydshiftMirror.BinaryHeap<crate.heap_order.Counted> = try RydshiftMirror.BinaryHeap<crate.heap_order.Counted>.from(RydshiftMirror.Elements((try crate.heap_order.counted([(4 as Swift.UInt32), (1 as Swift.UInt32), (8 as Swift.UInt32), (2 as Swift.UInt32), (6 as Swift.UInt32), (3 as Swift.UInt32)][...], budget)).elements, .sequential).dropping({ (dropped: crate.heap_order.Counted) throws(RydshiftMirror.Panic) -> () in
+                let heap: RydshiftMirror.BinaryHeap<crate.heap_order.Counted> = try RydshiftMirror.BinaryHeap<crate.heap_order.Counted>.from((try crate.heap_order.counted([(4 as Swift.UInt32), (1 as Swift.UInt32), (8 as Swift.UInt32), (2 as Swift.UInt32), (6 as Swift.UInt32), (3 as Swift.UInt32)][...], budget)).intoIter(.sequential).dropping({ (dropped: crate.heap_order.Counted) throws(RydshiftMirror.Panic) -> () in
                     try crate.heap_order.Counted._drop(dropped)
                 }), crate.heap_order.impl13.self, { (dropped: crate.heap_order.Counted) throws(RydshiftMirror.Panic) -> () in
                     try crate.heap_order.Counted._drop(dropped)
@@ -573,7 +573,7 @@ extension crate {
                         do throws(RydshiftMirror.Panic) {
                             var value: RydshiftMirror.Arguments
                             live_heap = false
-                            temporary = .`some`(try heap.intoSortedVec({ (dropped: crate.heap_order.Counted) throws(RydshiftMirror.Panic) -> () in
+                            temporary = .`some`(try heap.intoSortedVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)), { (dropped: crate.heap_order.Counted) throws(RydshiftMirror.Panic) -> () in
                                 try crate.heap_order.Counted._drop(dropped)
                             }))
                             let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(temporary!.len)

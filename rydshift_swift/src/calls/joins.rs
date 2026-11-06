@@ -67,6 +67,7 @@ impl<'ir> Lowering<'ir, '_> {
         let slices = Runtime::Slices.ty(vec![self.ty(part, span)?]);
         let mut values = self.operands(arguments.iter(), out)?;
         values.push(SwiftExpression::Metatype(witness));
+        values.push(self.vec_growth(call.layouts, span)?);
         Some(
             SwiftExpression::TypeName(slices)
                 .member(name)

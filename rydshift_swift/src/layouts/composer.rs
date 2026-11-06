@@ -2,6 +2,9 @@
 //! holds whole one of the enum's parts, and what each of its members reads of it, as the
 //! runtime's `slice/sort/layout/` composes a layout of its parts'.
 
+use std::cell::RefCell;
+use std::collections::BTreeSet;
+
 use rydshift_ir::layout::ArgumentLayout;
 use rydshift_ir::layout::recipe::{
     Aggregate, AggregateKind, AggregateRepr, IntegerWidth, LayoutFlag, LayoutNiche, LayoutRecipe,
@@ -220,6 +223,9 @@ pub(super) struct Composer<'codegen, 'ir> {
     pub(super) codegen: &'codegen SwiftCodegen<'ir>,
     pub(super) span: SpanId,
     pub(super) parts: Parts,
+    /// The parts read bound, which the enum binds by name: a part whose layout a type lays out
+    /// whatever it is, as a box's, is not read.
+    pub(super) read_bound: RefCell<BTreeSet<usize>>,
 }
 
 impl Composer<'_, '_> {
@@ -241,7 +247,10 @@ impl Composer<'_, '_> {
                     (Parts::Kinds, Read::Copy) => kind.member("layout").member("copy"),
                     (Parts::Kinds, Read::Freeze) => kind.member("layout").member("freeze"),
                     (Parts::Kinds, Read::Name) => kind.member("name").call(Vec::new()),
-                    (Parts::Bound, Read::Rust) => Expression::Name(bound_name(*part)),
+                    (Parts::Bound, Read::Rust) => {
+                        self.read_bound.borrow_mut().insert(*part);
+                        Expression::Name(bound_name(*part))
+                    }
                     (Parts::Bound, Read::Copy | Read::Freeze | Read::Name) => {
                         self.codegen.error(
                             self.span,

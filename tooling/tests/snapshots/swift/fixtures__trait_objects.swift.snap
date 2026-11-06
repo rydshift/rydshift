@@ -774,12 +774,12 @@ extension crate {
             let value_3 = { () throws(RydshiftMirror.Panic) -> () in
                 try crate.trait_objects.Steps._drop(value_2.value)
             }
-            let counters: RydshiftMirror.Vec<RydshiftMirror.Box<any crate.trait_objects.Object_Counter>> = RydshiftMirror.Vec<RydshiftMirror.Box<any crate.trait_objects.Object_Counter>>(elements: [value_4, RydshiftMirror.Box<any crate.trait_objects.Object_Counter>((crate.trait_objects.Dyn_Counter.Boxed<crate.trait_objects.impl5>(value_2, value_3) as any crate.trait_objects.Object_Counter))])
+            let counters: RydshiftMirror.Vec<RydshiftMirror.Box<any crate.trait_objects.Object_Counter>> = RydshiftMirror.Vec<RydshiftMirror.Box<any crate.trait_objects.Object_Counter>>(elements: [value_4, RydshiftMirror.Box<any crate.trait_objects.Object_Counter>((crate.trait_objects.Dyn_Counter.Boxed<crate.trait_objects.impl5>(value_2, value_3) as any crate.trait_objects.Object_Counter))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             var live_counters: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let totals: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.Elements(counters.elements[...], .coercible).map({ (counter: RydshiftMirror.Box<any crate.trait_objects.Object_Counter>) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                     return try counter.value.Counter_total()
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 do {
                     var value_5: RydshiftMirror.Arguments
                     let args: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(totals)

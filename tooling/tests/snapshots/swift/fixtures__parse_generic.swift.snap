@@ -97,7 +97,7 @@ extension crate {
             return value.ok()
         }
 
-        public static func read_all<T, Witness1: RydshiftMirror.FromStrWitness, DropT: RydshiftMirror.DropGlue>(_ texts: Swift.ArraySlice<RydshiftMirror.Str>, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<RydshiftMirror.Vec<T>, Witness1.Err> where Witness1.Value == T, DropT.Value == T {
+        public static func read_all<T, Witness1: RydshiftMirror.FromStrWitness, DropT: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ texts: Swift.ArraySlice<RydshiftMirror.Str>, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<RydshiftMirror.Vec<T>, Witness1.Err> where Witness1.Value == T, DropT.Value == T {
             return try RydshiftMirror.Elements(texts, .coercible).map({ (text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<T, Witness1.Err> in
                 return try Witness1.fromStr(text)
             }).dropping({ (dropped: RydshiftMirror.RustResult<T, Witness1.Err>) throws(RydshiftMirror.Panic) -> () in
@@ -107,7 +107,7 @@ extension crate {
                 if case .err(let payload) = dropped {
                     try Witness1._dropErr(payload)
                 }
-            }).collectResultVec()
+            }).collectResultVec(RydshiftMirror.VecGrowth(Layout0.self))
         }
 
         public static func described<T, Witness1: RydshiftMirror.FromStrWitness, Witness2: RydshiftMirror.DebugWitness, DropT: RydshiftMirror.DropGlue>(_ text: RydshiftMirror.Str, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == T, Witness2.Value == Witness1.Err, DropT.Value == T {
@@ -272,7 +272,7 @@ extension crate {
             }
             do {
                 var value_14: RydshiftMirror.Arguments
-                let temporary_1: RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError> = try crate.parse_generic.read_all([RydshiftMirror.Str("1"), RydshiftMirror.Str("2"), RydshiftMirror.Str("3")][...], RydshiftMirror.Integer<Swift.Int64>.FromStr.self, RydshiftMirror.NoGlue<Swift.Int64>.self)
+                let temporary_1: RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError> = try crate.parse_generic.read_all([RydshiftMirror.Str("1"), RydshiftMirror.Str("2"), RydshiftMirror.Str("3")][...], RydshiftMirror.Integer<Swift.Int64>.FromStr.self, RydshiftMirror.TableItems.Of<crate.parse_generic._Layout0>.self, RydshiftMirror.NoGlue<Swift.Int64>.self)
                 let args_14: RydshiftMirror.Tuple1<RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError>> = RydshiftMirror.Tuple1(temporary_1)
                 let value_15: RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError> = args_14._0
                 let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -283,7 +283,7 @@ extension crate {
             }
             do {
                 var value_16: RydshiftMirror.Arguments
-                let temporary_2: RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError> = try crate.parse_generic.read_all([RydshiftMirror.Str("1"), RydshiftMirror.Str("two")][...], RydshiftMirror.Integer<Swift.Int64>.FromStr.self, RydshiftMirror.NoGlue<Swift.Int64>.self)
+                let temporary_2: RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError> = try crate.parse_generic.read_all([RydshiftMirror.Str("1"), RydshiftMirror.Str("two")][...], RydshiftMirror.Integer<Swift.Int64>.FromStr.self, RydshiftMirror.TableItems.Of<crate.parse_generic._Layout0>.self, RydshiftMirror.NoGlue<Swift.Int64>.self)
                 let args_16: RydshiftMirror.Tuple1<RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError>> = RydshiftMirror.Tuple1(temporary_2)
                 let value_17: RydshiftMirror.RustResult<RydshiftMirror.Vec<Swift.Int64>, RydshiftMirror.ParseIntError> = args_16._0
                 let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -294,7 +294,7 @@ extension crate {
             }
             do {
                 var value_18: RydshiftMirror.Arguments
-                let temporary_3: RydshiftMirror.RustResult<RydshiftMirror.Vec<crate.parse_generic.Point>, RydshiftMirror.RustString> = try crate.parse_generic.read_all([RydshiftMirror.Str("1,2"), RydshiftMirror.Str("3")][...], crate.parse_generic.impl3.self, RydshiftMirror.NoGlue<crate.parse_generic.Point>.self)
+                let temporary_3: RydshiftMirror.RustResult<RydshiftMirror.Vec<crate.parse_generic.Point>, RydshiftMirror.RustString> = try crate.parse_generic.read_all([RydshiftMirror.Str("1,2"), RydshiftMirror.Str("3")][...], crate.parse_generic.impl3.self, RydshiftMirror.TableItems.Of<crate.parse_generic._Layout1>.self, RydshiftMirror.NoGlue<crate.parse_generic.Point>.self)
                 let args_18: RydshiftMirror.Tuple1<RydshiftMirror.RustResult<RydshiftMirror.Vec<crate.parse_generic.Point>, RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_3)
                 let value_19: RydshiftMirror.RustResult<RydshiftMirror.Vec<crate.parse_generic.Point>, RydshiftMirror.RustString> = args_18._0
                 let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -448,6 +448,34 @@ extension crate {
                     return
                 }
                 return
+            }
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("i64")
+            }
+        }
+
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("fixtures::parse_generic::Point")
             }
         }
     }

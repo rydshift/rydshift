@@ -31,6 +31,9 @@ let package = Package(
         // Replays Rust's `BTreeMap` and `BTreeSet`, which `btree_oracle` writes.
         .executableTarget(
             name: "BTrees", dependencies: ["RydshiftMirror", "OracleSupport"], path: "Oracles/BTrees"),
+        // Rust's vector capacities, piped from `vec_oracle`: each case replayed on the runtime's.
+        .executableTarget(
+            name: "Vectors", dependencies: ["RydshiftMirror", "OracleSupport"], path: "Oracles/Vectors"),
         .testTarget(
             name: "RydshiftMirrorTests",
             dependencies: ["RydshiftMirror"],

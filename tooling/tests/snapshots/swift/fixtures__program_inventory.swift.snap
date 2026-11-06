@@ -659,7 +659,7 @@ extension crate {
         }
 
         public static func parse_order(_ source: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<RydshiftMirror.Vec<crate.program_inventory.OrderLine>, RydshiftMirror.Box<RydshiftMirror.DynError>> {
-            let lines: RydshiftMirror.Vec<crate.program_inventory.OrderLine> = RydshiftMirror.Vec<crate.program_inventory.OrderLine>()
+            let lines: RydshiftMirror.Vec<crate.program_inventory.OrderLine> = RydshiftMirror.Vec<crate.program_inventory.OrderLine>(growth: RydshiftMirror.VecGrowth(size: (32 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 let value = source.split(.char(("," as Swift.Unicode.Scalar)))
                 block: while let field: RydshiftMirror.Str = try value.next() {
@@ -697,7 +697,7 @@ extension crate {
                                 return (nil as Swift.Optional<RydshiftMirror.DynError>)
                             }, value_7)))
                         }
-                        value_9.push(crate.program_inventory.OrderLine(sku: value_8, quantity: value_5.okValue))
+                        try value_9.push(crate.program_inventory.OrderLine(sku: value_8, quantity: value_5.okValue))
                     }
                 }
             }
@@ -1015,13 +1015,13 @@ extension crate {
                     return try RydshiftMirror.RustString.Ord.cmp(left.sku, right.sku)
                 })
             }
-            let catalog: RydshiftMirror.Vec<crate.program_inventory.Product> = try inventory.products.values().collectVec()
+            let catalog: RydshiftMirror.Vec<crate.program_inventory.Product> = try inventory.products.values().collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
             try RydshiftMirror.Sorts.sortBy(&catalog.elements, by_price, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: true, freeze: true))
             do {
                 var value_35: RydshiftMirror.Arguments
                 let temporary_9: RydshiftMirror.Vec<(RydshiftMirror.RustString, Swift.UInt64)> = try RydshiftMirror.Elements(catalog.elements[...], .coercible).map({ (product_2: crate.program_inventory.Product) throws(RydshiftMirror.Panic) -> (RydshiftMirror.RustString, Swift.UInt64) in
                     return (product_2.sku, product_2.price_cents)
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_20: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(RydshiftMirror.RustString, Swift.UInt64)>> = RydshiftMirror.Tuple1(temporary_9)
                 let value_36: RydshiftMirror.Vec<(RydshiftMirror.RustString, Swift.UInt64)> = args_20._0
                 let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1054,7 +1054,7 @@ extension crate {
 
 extension crate.program_inventory.Inventory {
     public static func new() throws(RydshiftMirror.Panic) -> crate.program_inventory.Inventory {
-        return crate.program_inventory.Inventory(products: try RydshiftMirror.HashMap<RydshiftMirror.RustString, crate.program_inventory.Product, RydshiftMirror.RandomState>.new(RydshiftMirror.RustString.Hash.self, RydshiftMirror.RustString.PartialEq.self, (88 as Swift.Int), RydshiftMirror.TableGroup.wide), orders: RydshiftMirror.Vec<crate.program_inventory.Receipt>(), units_sold: RydshiftMirror.BTreeMap<RydshiftMirror.RustString, Swift.UInt32>.new(RydshiftMirror.RustString.Ord.self), next_order: (1001 as Swift.UInt32))
+        return crate.program_inventory.Inventory(products: try RydshiftMirror.HashMap<RydshiftMirror.RustString, crate.program_inventory.Product, RydshiftMirror.RandomState>.new(RydshiftMirror.RustString.Hash.self, RydshiftMirror.RustString.PartialEq.self, (88 as Swift.Int), RydshiftMirror.TableGroup.wide), orders: RydshiftMirror.Vec<crate.program_inventory.Receipt>(growth: RydshiftMirror.VecGrowth(size: (40 as Swift.Int), align: (8 as Swift.Int))), units_sold: RydshiftMirror.BTreeMap<RydshiftMirror.RustString, Swift.UInt32>.new(RydshiftMirror.RustString.Ord.self), next_order: (1001 as Swift.UInt32))
     }
 
     public static func add_product(_ this_place: inout crate.program_inventory.Inventory, _ product: crate.program_inventory.Product) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.program_inventory.InventoryError> {
@@ -1093,7 +1093,7 @@ extension crate.program_inventory.Inventory {
                 return RydshiftMirror.RustResult<crate.program_inventory.Receipt, crate.program_inventory.InventoryError>.err(crate.program_inventory.InventoryError.InsufficientStock(sku: try RydshiftMirror.RustString.Clone.clone(line.sku, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (133 as Swift.UInt32), column: (35 as Swift.UInt32))), requested: line.quantity, available: product.quantity))
             }
         }
-        let receipt_lines: RydshiftMirror.Vec<crate.program_inventory.ReceiptLine> = RydshiftMirror.Vec<crate.program_inventory.ReceiptLine>()
+        let receipt_lines: RydshiftMirror.Vec<crate.program_inventory.ReceiptLine> = RydshiftMirror.Vec<crate.program_inventory.ReceiptLine>(growth: RydshiftMirror.VecGrowth(size: (40 as Swift.Int), align: (8 as Swift.Int)))
         var total_cents: Swift.UInt64 = (0 as Swift.UInt64)
         block_1: for line_1: crate.program_inventory.OrderLine in lines.elements {
             let value_1: RydshiftMirror.RustResult<RydshiftMirror.MutRef<crate.program_inventory.Product>, crate.program_inventory.InventoryError> = try (try this.value.products.getMut(line_1.sku)).okOrElse({ () throws(RydshiftMirror.Panic) -> crate.program_inventory.InventoryError in
@@ -1118,7 +1118,7 @@ extension crate.program_inventory.Inventory {
                 let value_6 = try (try this.value.units_sold.entry(line_1.sku)).orDefault(RydshiftMirror.Integer<Swift.UInt32>.Default.self)
                 value_6.value = try RydshiftMirror.Integer<Swift.UInt32>.add(value_6.value, value_5, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (150 as Swift.UInt32), column: (13 as Swift.UInt32)))
             }
-            receipt_lines.push(crate.program_inventory.ReceiptLine(name: try RydshiftMirror.RustString.Clone.clone(product_1.value.name, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (152 as Swift.UInt32), column: (36 as Swift.UInt32))), quantity: line_1.quantity, subtotal_cents: subtotal_cents))
+            try receipt_lines.push(crate.program_inventory.ReceiptLine(name: try RydshiftMirror.RustString.Clone.clone(product_1.value.name, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (152 as Swift.UInt32), column: (36 as Swift.UInt32))), quantity: line_1.quantity, subtotal_cents: subtotal_cents))
         }
         try RydshiftMirror.Sorts.sortBy(&receipt_lines.elements, { (left: crate.program_inventory.ReceiptLine, right: crate.program_inventory.ReceiptLine) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
             return try (try RydshiftMirror.RustString.Ord.cmp(left.name, right.name)).thenWith({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
@@ -1130,12 +1130,12 @@ extension crate.program_inventory.Inventory {
             let value_7 = this
             value_7.value.next_order = try RydshiftMirror.Integer<Swift.UInt32>.add(value_7.value.next_order, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (167 as Swift.UInt32), column: (9 as Swift.UInt32)))
         }
-        this.value.orders.push(receipt)
+        try this.value.orders.push(receipt)
         return RydshiftMirror.RustResult<crate.program_inventory.Receipt, crate.program_inventory.InventoryError>.ok(try this.value.orders.elements[...].last.expect(RydshiftMirror.Str("the receipt was just appended"), at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (169 as Swift.UInt32), column: (31 as Swift.UInt32))))
     }
 
     public static func restock_report(_ this: crate.program_inventory.Inventory) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.program_inventory.Product> {
-        let products: RydshiftMirror.Vec<crate.program_inventory.Product> = try this.products.values().collectVec()
+        let products: RydshiftMirror.Vec<crate.program_inventory.Product> = try this.products.values().collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
         try RydshiftMirror.Sorts.sortByKey(&products.elements, { (product: crate.program_inventory.Product) throws(RydshiftMirror.Panic) -> (Swift.UInt32, RydshiftMirror.Str) in
             return (product.quantity, product.sku.str)
         }, RydshiftMirror.TuplePartialOrd<RydshiftMirror.Integer<Swift.UInt32>.PartialOrd, RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialOrd<RydshiftMirror.Str.PartialOrd>>.self, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: true, freeze: true))
@@ -1147,7 +1147,7 @@ extension crate.program_inventory.Inventory {
             let sku: RydshiftMirror.RustString = parameter.0
             let quantity: Swift.UInt32 = parameter.1
             return (sku.str, quantity)
-        }).collectVec()
+        }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
         try RydshiftMirror.Sorts.sortByKey(&sold.elements, { (parameter_1: (RydshiftMirror.Str, Swift.UInt32)) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Reverse<Swift.UInt32>, RydshiftMirror.Str) in
             let sku_1: RydshiftMirror.Str = parameter_1.0
             let quantity_1: Swift.UInt32 = parameter_1.1

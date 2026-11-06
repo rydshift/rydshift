@@ -311,7 +311,7 @@ extension crate {
             do {
                 let value_16 = hand.iter()
                 block: while let card: crate.collection_keys.Card = try value_16.next() {
-                    (try (try by_suit.entry(card.suit)).orDefault(RydshiftMirror.Vec<Swift.UInt8>.Default.self)).value.push(card.rank)
+                    try (try (try by_suit.entry(card.suit)).orDefault(RydshiftMirror.Vec<Swift.UInt8>.Default<RydshiftMirror.TableItems.Of<crate.collection_keys._Layout0>>.self)).value.push(card.rank)
                 }
             }
             do {
@@ -334,7 +334,7 @@ extension crate {
                     }
                 }
             }
-            let counted: RydshiftMirror.Vec<(RydshiftMirror.RustString, Swift.UInt)> = try words.iter().collectVec()
+            let counted: RydshiftMirror.Vec<(RydshiftMirror.RustString, Swift.UInt)> = try words.iter().collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             try RydshiftMirror.Sorts.sort(&counted.elements, RydshiftMirror.TuplePartialOrd<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialOrd<RydshiftMirror.RustString.PartialOrd>, RydshiftMirror.Referred<Swift.UInt, RydshiftMirror.SharedReference>.PartialOrd<RydshiftMirror.Integer<Swift.UInt>.PartialOrd>>.self, RydshiftMirror.SortLayout(size: (16 as Swift.Int), copy: true, freeze: true))
             do {
                 var value_21: RydshiftMirror.Arguments
@@ -359,6 +359,20 @@ extension crate {
                 try RydshiftMirror.Io.print(value_23)
             }
             return
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (1 as Swift.Int), align: (1 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u8")
+            }
         }
     }
 }

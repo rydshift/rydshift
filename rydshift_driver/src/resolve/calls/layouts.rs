@@ -2,16 +2,21 @@
 //! by the size of the type they sort and by whether it is `Copy` and `Freeze`, so the order they
 //! compare in, and where an unstable sort leaves equal elements, follow it.
 
-use rustc_middle::ty::{GenericArgsRef, Ty};
+use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
 use rustc_span::Span;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdItem;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
+use rydshift_ir::std_item::iter::IterFunction;
+use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::slice::SliceFunction;
+use rydshift_ir::std_item::vec::VecFunction;
 
 use crate::resolve::body::BodyResolver;
 use crate::resolve::layouts::DemandKind;
+use crate::resolve::paths::std_path;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// What `item`, called at `generic_args`, reads the layouts of, when it reads any.
@@ -22,6 +27,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         span: Span,
     ) -> Option<LayoutSite> {
         let tcx = self.resolver.tcx;
+        if let Some(elements) = self.vector_elements(item, generic_args) {
+            return Some(
+                self.resolver
+                    .growth_layouts_site(self.owner, span, elements),
+            );
+        }
         // A hash map or a set made empty reads the size of its entries, to grow as Rust's does.
         if let StdItem::CollectionMethod(call) = item
             && matches!(
@@ -96,5 +107,76 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             self.resolver
                 .layout_site(self.owner, span, DemandKind::Standard(sorted)),
         )
+    }
+
+    /// The elements of each vector `item`, called at `generic_args`, makes, whose layout it grows
+    /// by: a vector made empty or with room, of clones, of a slice's parts or repeats, of what an
+    /// iterator splits, or of a heap's buffer.
+    fn vector_elements(
+        &self,
+        item: StdItem,
+        generic_args: GenericArgsRef<'tcx>,
+    ) -> Option<Vec<Ty<'tcx>>> {
+        let mut types = generic_args.types();
+        // The element a slice of `&T` or `&[T]` separates or concatenates parts by, where the
+        // parts are of elements and not of text.
+        let element_of = |part: Ty<'tcx>| match part.peel_refs().kind() {
+            TyKind::Str => None,
+            TyKind::Slice(element) => Some(*element),
+            _ => Some(part.peel_refs()),
+        };
+        if matches!(
+            item,
+            StdItem::Vec(
+                VecFunction::New
+                    | VecFunction::WithCapacity
+                    | VecFunction::FromElem
+                    | VecFunction::ToVec
+                    | VecFunction::IntoVec
+                    | VecFunction::BoxIntoVec
+            ) | StdItem::Slice(SliceFunction::Repeat)
+        ) {
+            return Some(vec![types.next()?]);
+        }
+        if let StdItem::CollectionMethod(call) = item
+            && call.kind == CollectionKind::BinaryHeap
+            && matches!(
+                call.operation,
+                CollectionOperation::IntoVec | CollectionOperation::IntoSortedVec
+            )
+        {
+            return Some(vec![types.next()?]);
+        }
+        if matches!(
+            item,
+            StdItem::Slice(SliceFunction::Concat | SliceFunction::Join)
+        ) {
+            return Some(vec![element_of(types.nth(1)?)?]);
+        }
+        // `From` into a vector, of an array or a slice, made at the length of what it is made of.
+        if item == StdItem::Num(NumFunction::From) {
+            return Some(vec![self.vector_element(types.next()?)?]);
+        }
+        if item == StdItem::Iter(IterFunction::Partition) {
+            return Some(vec![self.vector_element(types.nth(1)?)?]);
+        }
+        if item == StdItem::Iter(IterFunction::Unzip) {
+            let (left, right) = (types.nth(3)?, types.next()?);
+            return Some(vec![
+                self.vector_element(left)?,
+                self.vector_element(right)?,
+            ]);
+        }
+        None
+    }
+
+    /// The element of `ty`, where it is a vector.
+    fn vector_element(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
+        let TyKind::Adt(adt, arguments) = ty.kind() else {
+            return None;
+        };
+        (StdType::parse(&std_path(self.resolver.tcx, adt.did())) == Some(StdType::Vec))
+            .then(|| arguments.types().next())
+            .flatten()
     }
 }

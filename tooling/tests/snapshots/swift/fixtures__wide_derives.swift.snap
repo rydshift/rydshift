@@ -554,7 +554,7 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let reading: crate.wide_derives.Reading = crate.wide_derives.Reading(station: RydshiftMirror.RustString(RydshiftMirror.Str("north")), hour: (7 as Swift.UInt8), temperature: crate.wide_derives.Celsius((-3 as Swift.Int32)), humidity: (0.5 as Swift.Double), gusts: RydshiftMirror.Vec<Swift.UInt16>(elements: [(12 as Swift.UInt16), (30 as Swift.UInt16)]), note: Swift.Optional<RydshiftMirror.Str>.`some`(RydshiftMirror.Str("icy")), calibrated: true)
+            let reading: crate.wide_derives.Reading = crate.wide_derives.Reading(station: RydshiftMirror.RustString(RydshiftMirror.Str("north")), hour: (7 as Swift.UInt8), temperature: crate.wide_derives.Celsius((-3 as Swift.Int32)), humidity: (0.5 as Swift.Double), gusts: RydshiftMirror.Vec<Swift.UInt16>(elements: [(12 as Swift.UInt16), (30 as Swift.UInt16)], growth: RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (2 as Swift.Int))), note: Swift.Optional<RydshiftMirror.Str>.`some`(RydshiftMirror.Str("icy")), calibrated: true)
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<crate.wide_derives.Reading> = RydshiftMirror.Tuple1(reading)
@@ -596,7 +596,7 @@ extension crate {
                 value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                 try RydshiftMirror.Io.print(value_6)
             }
-            block: for event: crate.wide_derives.Event in [crate.wide_derives.Event.Quiet, crate.wide_derives.Event.Storm(name: RydshiftMirror.RustString(RydshiftMirror.Str("ana")), level: (3 as Swift.UInt8), wind: (90 as Swift.UInt16), rain: (1.25 as Swift.Float), cells: RydshiftMirror.Vec<Swift.Int8>(elements: [(-1 as Swift.Int8), (2 as Swift.Int8)]), warned: false), crate.wide_derives.Event.Front((1 as Swift.UInt8), (2 as Swift.UInt8), (3 as Swift.UInt8), (4 as Swift.UInt8), (5 as Swift.UInt8), crate.wide_derives.Celsius((18 as Swift.Int32)))] {
+            block: for event: crate.wide_derives.Event in [crate.wide_derives.Event.Quiet, crate.wide_derives.Event.Storm(name: RydshiftMirror.RustString(RydshiftMirror.Str("ana")), level: (3 as Swift.UInt8), wind: (90 as Swift.UInt16), rain: (1.25 as Swift.Float), cells: RydshiftMirror.Vec<Swift.Int8>(elements: [(-1 as Swift.Int8), (2 as Swift.Int8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))), warned: false), crate.wide_derives.Event.Front((1 as Swift.UInt8), (2 as Swift.UInt8), (3 as Swift.UInt8), (4 as Swift.UInt8), (5 as Swift.UInt8), crate.wide_derives.Celsius((18 as Swift.Int32)))] {
                 do {
                     var value_8: RydshiftMirror.Arguments
                     let args_8: RydshiftMirror.Tuple1<crate.wide_derives.Event> = RydshiftMirror.Tuple1(event)
@@ -608,7 +608,7 @@ extension crate {
                     try RydshiftMirror.Io.print(value_8)
                 }
             }
-            let wide: crate.wide_derives.Wide<crate.wide_derives.Celsius> = crate.wide_derives.Wide<crate.wide_derives.Celsius>(first: crate.wide_derives.Celsius((1 as Swift.Int32)), second: crate.wide_derives.Celsius((2 as Swift.Int32)), third: Swift.Optional<crate.wide_derives.Celsius>.none, fourth: RydshiftMirror.Vec<crate.wide_derives.Celsius>(elements: [crate.wide_derives.Celsius((4 as Swift.Int32))]), fifth: (crate.wide_derives.Celsius((5 as Swift.Int32)), (5 as Swift.UInt8)), sixth: (6 as Swift.UInt8))
+            let wide: crate.wide_derives.Wide<crate.wide_derives.Celsius> = crate.wide_derives.Wide<crate.wide_derives.Celsius>(first: crate.wide_derives.Celsius((1 as Swift.Int32)), second: crate.wide_derives.Celsius((2 as Swift.Int32)), third: Swift.Optional<crate.wide_derives.Celsius>.none, fourth: RydshiftMirror.Vec<crate.wide_derives.Celsius>(elements: [crate.wide_derives.Celsius((4 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), fifth: (crate.wide_derives.Celsius((5 as Swift.Int32)), (5 as Swift.UInt8)), sixth: (6 as Swift.UInt8))
             do {
                 var value_10: RydshiftMirror.Arguments
                 let args_10: RydshiftMirror.Tuple1<crate.wide_derives.Wide<crate.wide_derives.Celsius>> = RydshiftMirror.Tuple1(wide)
@@ -621,7 +621,7 @@ extension crate {
             }
             do {
                 var value_12: RydshiftMirror.Arguments
-                let temporary: crate.wide_derives.Wide<Swift.UInt8> = crate.wide_derives.Wide<Swift.UInt8>(first: (1 as Swift.UInt8), second: (2 as Swift.UInt8), third: Swift.Optional<Swift.UInt8>.`some`((3 as Swift.UInt8)), fourth: RydshiftMirror.Vec<Swift.UInt8>(), fifth: ((5 as Swift.UInt8), (5 as Swift.UInt8)), sixth: (6 as Swift.UInt8))
+                let temporary: crate.wide_derives.Wide<Swift.UInt8> = crate.wide_derives.Wide<Swift.UInt8>(first: (1 as Swift.UInt8), second: (2 as Swift.UInt8), third: Swift.Optional<Swift.UInt8>.`some`((3 as Swift.UInt8)), fourth: RydshiftMirror.Vec<Swift.UInt8>(growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))), fifth: ((5 as Swift.UInt8), (5 as Swift.UInt8)), sixth: (6 as Swift.UInt8))
                 let args_12: RydshiftMirror.Tuple1<crate.wide_derives.Wide<Swift.UInt8>> = RydshiftMirror.Tuple1(temporary)
                 let value_13: crate.wide_derives.Wide<Swift.UInt8> = args_12._0
                 let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

@@ -45,7 +45,7 @@ public struct FromUtf8Error {
         public typealias Value = FromUtf8Error
 
         public static func clone(_ value: FromUtf8Error, at location: Location) throws(Panic) -> FromUtf8Error {
-            FromUtf8Error(bytes: Vec(elements: value.bytes.elements), error: value.error)
+            FromUtf8Error(bytes: Vec(elements: value.bytes.elements, growth: .bytes), error: value.error)
         }
     }
 

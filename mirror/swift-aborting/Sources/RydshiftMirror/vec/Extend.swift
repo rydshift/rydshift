@@ -17,9 +17,42 @@ func extending<Item>(_ items: Iter<Item>, _ push: (Item) -> Void) {
 }
 
 extension Vec {
-    /// `Extend::extend`.
+    /// `Extend::extend`: a `TrustedLen` iterator reserved for at once by its upper bound, and any
+    /// other as `extend_desugared` takes it, reserving one more than its hint says is left
+    /// wherever the vector is full. The iterator is dropped once it is done, and as a panic
+    /// unwinds, which leaves what was pushed.
     public func extend(_ items: Iter<T>) {
-        extending(items) { (item: T) in elements.append(item) }
+        items.owning { () in
+            if items.trustedLen {
+                guard let upper = items.sizeHint().1 else { Vec.capacityOverflow() }
+                reserve(upper)
+                items.forEach { (item: T) in elements.append(item) }
+                return
+            }
+            extendDesugared(items)
+        }
+        items.drop()
+    }
+
+    /// `extend_desugared`: each item pushed, one more than the iterator's hint says is left
+    /// reserved first wherever the vector is full.
+    func extendDesugared(_ items: Iter<T>) {
+        while let item = items.next() {
+            if isFull {
+                items.guarding(item) { () in
+                    let (lower, _) = items.sizeHint()
+                    let (more, overflow) = lower.addingReportingOverflow(1)
+                    reserve(overflow ? Swift.UInt.max : more)
+                }
+            }
+            elements.append(item)
+        }
+    }
+
+    /// Whether every place the vector has room for is taken, as `extend_desugared` reads it.
+    var isFull: Swift.Bool {
+        guard let element = growth.element, let held = cap else { return false }
+        return len == (element.isZeroSized ? Swift.UInt.max : held)
     }
 
     /// `extend_from_slice`: a clone of each of `other`'s elements pushed in order. A clone that
@@ -27,7 +60,7 @@ extension Vec {
     public func extendFromSlice<Cloned: CloneWitness, Others: Collection>(
         _ other: Others, _ witness: Cloned.Type
     ) where Cloned.Value == T, Others.Element == T {
-        elements.reserveCapacity(elements.count + other.count)
+        reserve(Swift.UInt(other.count))
         for element in other {
             elements.append(Cloned.clone(
                 element, at: StdLocations.current.collections.clonedIteratorElement))

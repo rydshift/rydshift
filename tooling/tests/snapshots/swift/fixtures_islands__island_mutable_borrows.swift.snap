@@ -645,7 +645,7 @@ extension crate {
                 value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("append: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_3)
             }
-            let numbers: RydshiftMirror.Vec<Swift.UInt8> = RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8), (2 as Swift.UInt8)])
+            let numbers: RydshiftMirror.Vec<Swift.UInt8> = RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8), (2 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             try crate.island_mutable_borrows.push(numbers, (3 as Swift.UInt8))
             try crate.island_mutable_borrows.push(numbers, (4 as Swift.UInt8))
             do {
@@ -658,7 +658,7 @@ extension crate {
                 value_7 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("push: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_7)
             }
-            let words: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("one")), RydshiftMirror.RustString(RydshiftMirror.Str("three")), RydshiftMirror.RustString(RydshiftMirror.Str("of"))])
+            let words: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("one")), RydshiftMirror.RustString(RydshiftMirror.Str("three")), RydshiftMirror.RustString(RydshiftMirror.Str("of"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             let found: RydshiftMirror.RustString = RydshiftMirror.RustString(try crate.island_mutable_borrows.longest(RydshiftMirror.MutSlice(vector: words)))
             do {
                 var value_9: RydshiftMirror.Arguments
@@ -720,7 +720,7 @@ extension crate {
                 value_19 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("reverse a part: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                 try RydshiftMirror.Io.print(value_19)
             }
-            let list: RydshiftMirror.Vec<Swift.UInt16> = RydshiftMirror.Vec<Swift.UInt16>(elements: [(10 as Swift.UInt16), (20 as Swift.UInt16), (30 as Swift.UInt16)])
+            let list: RydshiftMirror.Vec<Swift.UInt16> = RydshiftMirror.Vec<Swift.UInt16>(elements: [(10 as Swift.UInt16), (20 as Swift.UInt16), (30 as Swift.UInt16)], growth: RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (2 as Swift.Int)))
             try crate.island_mutable_borrows.reverse(RydshiftMirror.MutSlice(vector: list))
             do {
                 var value_21: RydshiftMirror.Arguments
@@ -975,7 +975,7 @@ extension crate {
                 value_68 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("relabel: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_37)
                 try RydshiftMirror.Io.print(value_68)
             }
-            var counter: crate.island_mutable_borrows.Counter = crate.island_mutable_borrows.Counter(count: (0 as Swift.UInt32), history: RydshiftMirror.Vec<Swift.UInt32>())
+            var counter: crate.island_mutable_borrows.Counter = crate.island_mutable_borrows.Counter(count: (0 as Swift.UInt32), history: RydshiftMirror.Vec<Swift.UInt32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
             let first_1: Swift.UInt32 = try crate.island_mutable_borrows.Counter.advance(&counter, (2 as Swift.UInt32))
             let second_1: Swift.UInt32 = try crate.island_mutable_borrows.Counter.advance(&counter, (5 as Swift.UInt32))
             do {
@@ -1036,7 +1036,7 @@ extension crate {
         }
 
         public static func panic_case_what_was_changed_before_a_panic_stays_changed() throws(RydshiftMirror.Panic) -> () {
-            let holder: crate.island_mutable_borrows.Holder = crate.island_mutable_borrows.Holder(numbers: RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8)]))
+            let holder: crate.island_mutable_borrows.Holder = crate.island_mutable_borrows.Holder(numbers: RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
             var live_holder: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 try crate.island_mutable_borrows.push_then_fail(holder.numbers, (2 as Swift.UInt8))

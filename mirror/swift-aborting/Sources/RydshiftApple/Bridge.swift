@@ -59,7 +59,7 @@ public enum Bridge {
 
     /// Foundation's `Data` as a `Vec<u8>`.
     public static func rustData(_ data: Data) -> Vec<UInt8> {
-        Vec(elements: Array(data))
+        Vec(elements: Array(data), growth: .bytes)
     }
 
     /// A `Vec<T>` as an array of what `convert` makes of each element, in order.
@@ -83,14 +83,14 @@ public enum Bridge {
 
     /// An array a framework gives, as a `Vec` of what `convert` makes of each element.
     public static func rustVec<T, U>(
-        _ values: [T], _ convert: (T) -> U
+        _ values: [T], _ growth: VecGrowth, _ convert: (T) -> U
     ) -> Vec<U> {
         var converted: [U] = []
         converted.reserveCapacity(values.count)
         for value in values {
             converted.append(convert(value))
         }
-        return Vec(elements: converted)
+        return Vec(elements: converted, growth: growth)
     }
 
     /// What a raw value the program hands a framework makes of its enum, which a value it has no

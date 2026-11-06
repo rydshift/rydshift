@@ -113,7 +113,11 @@ impl SwiftCodegen<'_> {
         };
         let cloning = self.witness_type(clone, span)?;
         Some(if let Type::Slice(element) = &proof.trait_ref.self_ty {
-            Runtime::OwnedSlice.ty(vec![self.swift_type(element, Some(span))?, cloning])
+            Runtime::OwnedSlice.ty(vec![
+                self.swift_type(element, Some(span))?,
+                cloning,
+                self.table_items_kind(proof, span)?,
+            ])
         } else {
             Runtime::OwnedClone.ty(vec![cloning])
         })

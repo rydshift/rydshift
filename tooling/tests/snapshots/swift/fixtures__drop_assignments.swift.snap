@@ -498,7 +498,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value)
             }
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("vec\n")))
-            let values: RydshiftMirror.Vec<crate.drop_assignments.Noisy> = RydshiftMirror.Vec<crate.drop_assignments.Noisy>(elements: [crate.drop_assignments.Noisy((10 as Swift.UInt8)), crate.drop_assignments.Noisy((11 as Swift.UInt8)), crate.drop_assignments.Noisy((12 as Swift.UInt8))])
+            let values: RydshiftMirror.Vec<crate.drop_assignments.Noisy> = RydshiftMirror.Vec<crate.drop_assignments.Noisy>(elements: [crate.drop_assignments.Noisy((10 as Swift.UInt8)), crate.drop_assignments.Noisy((11 as Swift.UInt8)), crate.drop_assignments.Noisy((12 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -577,7 +577,7 @@ extension crate {
                     })
                 }
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("nested\n")))
-                let grid: RydshiftMirror.Vec<RydshiftMirror.Vec<crate.drop_assignments.Noisy>> = RydshiftMirror.Vec<RydshiftMirror.Vec<crate.drop_assignments.Noisy>>(elements: [RydshiftMirror.Vec<crate.drop_assignments.Noisy>(elements: [crate.drop_assignments.Noisy((40 as Swift.UInt8)), crate.drop_assignments.Noisy((41 as Swift.UInt8))]), RydshiftMirror.Vec<crate.drop_assignments.Noisy>(elements: [crate.drop_assignments.Noisy((42 as Swift.UInt8))])])
+                let grid: RydshiftMirror.Vec<RydshiftMirror.Vec<crate.drop_assignments.Noisy>> = RydshiftMirror.Vec<RydshiftMirror.Vec<crate.drop_assignments.Noisy>>(elements: [RydshiftMirror.Vec<crate.drop_assignments.Noisy>(elements: [crate.drop_assignments.Noisy((40 as Swift.UInt8)), crate.drop_assignments.Noisy((41 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))), RydshiftMirror.Vec<crate.drop_assignments.Noisy>(elements: [crate.drop_assignments.Noisy((42 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                 var live_grid: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
@@ -634,7 +634,7 @@ extension crate {
                         })
                     }
                     try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("index_mut\n")))
-                    var shelf: crate.drop_assignments.Shelf = crate.drop_assignments.Shelf(slots: RydshiftMirror.Vec<crate.drop_assignments.Noisy>(elements: [crate.drop_assignments.Noisy((60 as Swift.UInt8)), crate.drop_assignments.Noisy((61 as Swift.UInt8))]))
+                    var shelf: crate.drop_assignments.Shelf = crate.drop_assignments.Shelf(slots: RydshiftMirror.Vec<crate.drop_assignments.Noisy>(elements: [crate.drop_assignments.Noisy((60 as Swift.UInt8)), crate.drop_assignments.Noisy((61 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
                     var live_shelf: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
@@ -936,7 +936,7 @@ extension crate {
                                                 try crate.drop_assignments.Noisy._drop(value_75.value)
                                             }
                                             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("get_mut\n")))
-                                            let values_1: RydshiftMirror.Vec<crate.drop_assignments.Noisy> = RydshiftMirror.Vec<crate.drop_assignments.Noisy>(elements: [crate.drop_assignments.Noisy((150 as Swift.UInt8)), crate.drop_assignments.Noisy((151 as Swift.UInt8))])
+                                            let values_1: RydshiftMirror.Vec<crate.drop_assignments.Noisy> = RydshiftMirror.Vec<crate.drop_assignments.Noisy>(elements: [crate.drop_assignments.Noisy((150 as Swift.UInt8)), crate.drop_assignments.Noisy((151 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
                                             var live_values_1: Swift.Bool = true
                                             do throws(RydshiftMirror.Panic) {
                                                 do {
@@ -1596,7 +1596,7 @@ extension crate {
         }
 
         public static func panic_case_vec_index_past_the_end() throws(RydshiftMirror.Panic) -> () {
-            let values: RydshiftMirror.Vec<crate.drop_assignments.Noisy> = RydshiftMirror.Vec<crate.drop_assignments.Noisy>(elements: [crate.drop_assignments.Noisy((1 as Swift.UInt8))])
+            let values: RydshiftMirror.Vec<crate.drop_assignments.Noisy> = RydshiftMirror.Vec<crate.drop_assignments.Noisy>(elements: [crate.drop_assignments.Noisy((1 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -1659,7 +1659,7 @@ extension crate {
         }
 
         public static func panic_case_field_behind_an_index_past_the_end() throws(RydshiftMirror.Panic) -> () {
-            let holders: RydshiftMirror.Vec<crate.drop_assignments.Holder> = RydshiftMirror.Vec<crate.drop_assignments.Holder>(elements: [crate.drop_assignments.Holder(inner: crate.drop_assignments.Noisy((5 as Swift.UInt8)))])
+            let holders: RydshiftMirror.Vec<crate.drop_assignments.Holder> = RydshiftMirror.Vec<crate.drop_assignments.Holder>(elements: [crate.drop_assignments.Holder(inner: crate.drop_assignments.Noisy((5 as Swift.UInt8)))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             var live_holders: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -1828,7 +1828,7 @@ extension crate {
         }
 
         public static func panic_case_destructor_panics_in_an_element() throws(RydshiftMirror.Panic) -> () {
-            let values: RydshiftMirror.Vec<crate.drop_assignments.Fragile> = RydshiftMirror.Vec<crate.drop_assignments.Fragile>(elements: [crate.drop_assignments.Fragile((0 as Swift.UInt8)), crate.drop_assignments.Fragile((2 as Swift.UInt8))])
+            let values: RydshiftMirror.Vec<crate.drop_assignments.Fragile> = RydshiftMirror.Vec<crate.drop_assignments.Fragile>(elements: [crate.drop_assignments.Fragile((0 as Swift.UInt8)), crate.drop_assignments.Fragile((2 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {

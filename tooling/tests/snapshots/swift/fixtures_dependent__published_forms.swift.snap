@@ -268,7 +268,7 @@ extension crate {
                 value_32 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_27)
                 try RydshiftMirror.Io.print(value_32)
             }
-            let points: RydshiftMirror.Vec<fixtures_dependency_base_0_1_0.crate.values.Point> = RydshiftMirror.Vec<fixtures_dependency_base_0_1_0.crate.values.Point>(elements: [fixtures_dependency_base_0_1_0.crate.values.Point(x: (2 as Swift.Int32), y: (0 as Swift.Int32)), fixtures_dependency_base_0_1_0.crate.values.Point(x: (1 as Swift.Int32), y: (5 as Swift.Int32)), moved])
+            let points: RydshiftMirror.Vec<fixtures_dependency_base_0_1_0.crate.values.Point> = RydshiftMirror.Vec<fixtures_dependency_base_0_1_0.crate.values.Point>(elements: [fixtures_dependency_base_0_1_0.crate.values.Point(x: (2 as Swift.Int32), y: (0 as Swift.Int32)), fixtures_dependency_base_0_1_0.crate.values.Point(x: (1 as Swift.Int32), y: (5 as Swift.Int32)), moved], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             try RydshiftMirror.Sorts.sort(&points.elements, fixtures_dependency_base_0_1_0.crate.values.impl8.self, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: true, freeze: true))
             do {
                 var value_38: RydshiftMirror.Arguments
@@ -308,7 +308,7 @@ extension crate {
             }
             do {
                 var value_46: RydshiftMirror.Arguments
-                let temporary_4: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.Stepped<fixtures_dependency_base_0_1_0.crate.values.impl13>(fixtures_dependency_base_0_1_0.crate.values.Countdown((3 as Swift.UInt8))).collectVec()
+                let temporary_4: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.Stepped<fixtures_dependency_base_0_1_0.crate.values.impl13>(fixtures_dependency_base_0_1_0.crate.values.Countdown((3 as Swift.UInt8))).collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
                 let args_34: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt8>> = RydshiftMirror.Tuple1(temporary_4)
                 let value_47: RydshiftMirror.Vec<Swift.UInt8> = args_34._0
                 let args_35: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_21: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -356,7 +356,7 @@ extension crate {
             let value_56: RydshiftMirror.Box<fixtures_dependency_0_1_0.crate.Tagged> = RydshiftMirror.Box<fixtures_dependency_0_1_0.crate.Tagged>(fixtures_dependency_0_1_0.crate.Tagged())
             let value_57 = { () throws(RydshiftMirror.Panic) -> () in
             }
-            let described: RydshiftMirror.Vec<RydshiftMirror.Box<any fixtures_dependency_base_0_1_0.crate.Object_Describe>> = RydshiftMirror.Vec<RydshiftMirror.Box<any fixtures_dependency_base_0_1_0.crate.Object_Describe>>(elements: [value_55, value_58, RydshiftMirror.Box<any fixtures_dependency_base_0_1_0.crate.Object_Describe>((fixtures_dependency_base_0_1_0.crate.Dyn_Describe.Boxed<fixtures_dependency_0_1_0.crate.impl1>(value_56, value_57) as any fixtures_dependency_base_0_1_0.crate.Object_Describe))])
+            let described: RydshiftMirror.Vec<RydshiftMirror.Box<any fixtures_dependency_base_0_1_0.crate.Object_Describe>> = RydshiftMirror.Vec<RydshiftMirror.Box<any fixtures_dependency_base_0_1_0.crate.Object_Describe>>(elements: [value_55, value_58, RydshiftMirror.Box<any fixtures_dependency_base_0_1_0.crate.Object_Describe>((fixtures_dependency_base_0_1_0.crate.Dyn_Describe.Boxed<fixtures_dependency_0_1_0.crate.impl1>(value_56, value_57) as any fixtures_dependency_base_0_1_0.crate.Object_Describe))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             var live_described: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 block_5: for item: RydshiftMirror.Box<any fixtures_dependency_base_0_1_0.crate.Object_Describe> in described.elements {

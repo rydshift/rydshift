@@ -18,7 +18,7 @@ enum PanickingClone: CloneWitness {
 }
 
 typealias Ints = Cow<ArraySlice<Int32>, Vec<Int32>>
-typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone>
+typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone, TableItems.Missing>
 
 @Test(.stdLocations) func aBoundIsWrittenComparedAndHashedAsItsDerivesDo() throws {
     typealias Written = Bound<Int32>.Debug<Integer<Int32>.Debug>
@@ -66,7 +66,7 @@ typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone>
     var dropped: [Int32] = []
     let message = panicMessage { () throws(Panic) in
         _ = try Cow<ArraySlice<Int32>, Vec<Int32>>.Borrowed([1, 2, 3][...]).intoOwned(
-            OwnedSlice<Int32, PanickingClone>.self
+            OwnedSlice<Int32, PanickingClone, TableItems.Missing>.self
         ) { (vector: Vec<Int32>) throws(Panic) in dropped.append(contentsOf: vector.elements) }
     }
     #expect(message == "clone of 2")

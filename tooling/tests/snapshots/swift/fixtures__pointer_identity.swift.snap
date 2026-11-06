@@ -33,7 +33,7 @@ extension crate {
                             value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                             try RydshiftMirror.Io.print(value)
                         }
-                        let cell: RydshiftMirror.Rc<RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>>> = RydshiftMirror.Rc<RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>>>(RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>>(RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32)])))
+                        let cell: RydshiftMirror.Rc<RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>>> = RydshiftMirror.Rc<RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>>>(RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>>(RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))))
                         var live_cell: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             let other: RydshiftMirror.Rc<RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>>> = try RydshiftMirror.Rc<RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.Int32>>>.Clone.clone(cell, at: RydshiftMirror.Location(file: "fixtures/src/pointer_identity.rs", line: (18 as Swift.UInt32), column: (22 as Swift.UInt32)))
@@ -43,7 +43,7 @@ extension crate {
                                     var temporary: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>>> = nil
                                     do throws(RydshiftMirror.Panic) {
                                         temporary = .`some`(try other.value.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/pointer_identity.rs", line: (19 as Swift.UInt32), column: (11 as Swift.UInt32))))
-                                        RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>> in
+                                        try RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>> in
                                             return temporary!
                                         }, set: { (written: RydshiftMirror.RefMut<RydshiftMirror.Vec<Swift.Int32>>) -> () in
                                             temporary! = written

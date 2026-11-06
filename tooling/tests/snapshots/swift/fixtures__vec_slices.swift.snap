@@ -88,7 +88,7 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let points: RydshiftMirror.Vec<crate.vec_slices.Point> = RydshiftMirror.Vec<crate.vec_slices.Point>(elements: [crate.vec_slices.Point(x: (1 as Swift.Int32), y: (2 as Swift.Int32)), crate.vec_slices.Point(x: (3 as Swift.Int32), y: (4 as Swift.Int32)), crate.vec_slices.Point(x: (3 as Swift.Int32), y: (9 as Swift.Int32))])
+            let points: RydshiftMirror.Vec<crate.vec_slices.Point> = RydshiftMirror.Vec<crate.vec_slices.Point>(elements: [crate.vec_slices.Point(x: (1 as Swift.Int32), y: (2 as Swift.Int32)), crate.vec_slices.Point(x: (3 as Swift.Int32), y: (4 as Swift.Int32)), crate.vec_slices.Point(x: (3 as Swift.Int32), y: (9 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value = RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: points).places(), .coercible)
                 block: while let point: RydshiftMirror.MutRef<crate.vec_slices.Point> = try value.next() {
@@ -184,7 +184,7 @@ extension crate {
                 value_15 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
                 try RydshiftMirror.Io.print(value_15)
             }
-            let numbers: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(5 as Swift.Int32), (3 as Swift.Int32), (8 as Swift.Int32), (1 as Swift.Int32)])
+            let numbers: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(5 as Swift.Int32), (3 as Swift.Int32), (8 as Swift.Int32), (1 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value_17 = RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: numbers).places(), .coercible)
                 block_3: while let number: RydshiftMirror.MutRef<Swift.Int32> = try value_17.next() {
@@ -241,7 +241,7 @@ extension crate {
             do {
                 var value_27: RydshiftMirror.Arguments
                 let value_28 = numbers
-                let temporary: RydshiftMirror.Vec<Swift.Int32> = try RydshiftMirror.Slices<Swift.Int32>.`repeat`([(1 as Swift.Int32), (2 as Swift.Int32)][...], (2 as Swift.UInt))
+                let temporary: RydshiftMirror.Vec<Swift.Int32> = try RydshiftMirror.Slices<Swift.Int32>.`repeat`([(1 as Swift.Int32), (2 as Swift.Int32)][...], (2 as Swift.UInt), RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 let args_20: (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>) = (value_28, temporary)
                 let value_29: RydshiftMirror.Vec<Swift.Int32> = args_20.0
                 let value_31 = RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -267,7 +267,7 @@ extension crate {
                 value_32 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_23)
                 try RydshiftMirror.Io.print(value_32)
             }
-            let removed: RydshiftMirror.Vec<Swift.Int32> = try (try numbers.splice(RydshiftMirror.RustRange<Swift.UInt>((1 as Swift.UInt), (3 as Swift.UInt)), [(0 as Swift.Int32), (0 as Swift.Int32), (0 as Swift.Int32)])).collectVec()
+            let removed: RydshiftMirror.Vec<Swift.Int32> = try (try numbers.splice(RydshiftMirror.RustRange<Swift.UInt>((1 as Swift.UInt), (3 as Swift.UInt)), [(0 as Swift.Int32), (0 as Swift.Int32), (0 as Swift.Int32)])).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_34: RydshiftMirror.Arguments
                 let args_24: (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>) = (removed, numbers)
@@ -282,7 +282,7 @@ extension crate {
                 value_34 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_25)
                 try RydshiftMirror.Io.print(value_34)
             }
-            let noisy: RydshiftMirror.Vec<crate.vec_slices.Noisy> = RydshiftMirror.Vec<crate.vec_slices.Noisy>(elements: [crate.vec_slices.Noisy(RydshiftMirror.Str("a")), crate.vec_slices.Noisy(RydshiftMirror.Str("b")), crate.vec_slices.Noisy(RydshiftMirror.Str("c")), crate.vec_slices.Noisy(RydshiftMirror.Str("d"))])
+            let noisy: RydshiftMirror.Vec<crate.vec_slices.Noisy> = RydshiftMirror.Vec<crate.vec_slices.Noisy>(elements: [crate.vec_slices.Noisy(RydshiftMirror.Str("a")), crate.vec_slices.Noisy(RydshiftMirror.Str("b")), crate.vec_slices.Noisy(RydshiftMirror.Str("c")), crate.vec_slices.Noisy(RydshiftMirror.Str("d"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             var live_noisy: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 try noisy.retain({ (item: crate.vec_slices.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
@@ -355,7 +355,7 @@ extension crate {
                         value_46 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drained "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_33)
                         try RydshiftMirror.Io.print(value_46)
                     }
-                    let more: RydshiftMirror.Vec<crate.vec_slices.Noisy> = RydshiftMirror.Vec<crate.vec_slices.Noisy>(elements: [crate.vec_slices.Noisy(RydshiftMirror.Str("x")), crate.vec_slices.Noisy(RydshiftMirror.Str("y")), crate.vec_slices.Noisy(RydshiftMirror.Str("z"))])
+                    let more: RydshiftMirror.Vec<crate.vec_slices.Noisy> = RydshiftMirror.Vec<crate.vec_slices.Noisy>(elements: [crate.vec_slices.Noisy(RydshiftMirror.Str("x")), crate.vec_slices.Noisy(RydshiftMirror.Str("y")), crate.vec_slices.Noisy(RydshiftMirror.Str("z"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                     var live_more: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {

@@ -426,7 +426,7 @@ extension crate {
                 value_31 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("turn one: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
                 try RydshiftMirror.Io.print(value_31)
             }
-            let list: RydshiftMirror.Vec<crate.issue_enum_references.Direction> = try RydshiftMirror.Vec<crate.issue_enum_references.Direction>.fromElem(crate.issue_enum_references.Direction.East, (2 as Swift.UInt), crate.issue_enum_references.impl2.self)
+            let list: RydshiftMirror.Vec<crate.issue_enum_references.Direction> = try RydshiftMirror.Vec<crate.issue_enum_references.Direction>.fromElem(crate.issue_enum_references.Direction.East, (2 as Swift.UInt), crate.issue_enum_references.impl2.self, RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             try crate.issue_enum_references.turn_all(RydshiftMirror.MutSlice(vector: list))
             block: do {
                 block_1: do {
@@ -484,7 +484,7 @@ extension crate {
                 value_39 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("turn present: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
                 try RydshiftMirror.Io.print(value_39)
             }
-            var ship: crate.issue_enum_references.Ship = crate.issue_enum_references.Ship(heading: crate.issue_enum_references.Direction.West, log: RydshiftMirror.Vec<crate.issue_enum_references.Direction>())
+            var ship: crate.issue_enum_references.Ship = crate.issue_enum_references.Ship(heading: crate.issue_enum_references.Direction.West, log: RydshiftMirror.Vec<crate.issue_enum_references.Direction>(growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
             try crate.issue_enum_references.Ship.come_about(&ship)
             do {
                 let value_43 = RydshiftMirror.MutRef(get: { () -> crate.issue_enum_references.Direction in
@@ -571,7 +571,7 @@ extension crate.issue_enum_references.Ship {
         }, set: { (written: crate.issue_enum_references.Ship) -> () in
             this_held = written
         })
-        this.value.log.push(this.value.heading)
+        try this.value.log.push(this.value.heading)
         do {
             let value = this
             let value_1 = RydshiftMirror.MutRef(get: { () -> crate.issue_enum_references.Direction in

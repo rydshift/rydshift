@@ -21,7 +21,7 @@ extension crate {
 
         nonisolated(unsafe) public static var NAMES: RydshiftMirror.LocalKey<RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.UInt32>>> = RydshiftMirror.LocalKey({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.UInt32>> in
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("NAMES is made\n")))
-            return RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.UInt32>>(RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32)]))
+            return RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.UInt32>>(RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
         })
 
         nonisolated(unsafe) public static var TOTAL: RydshiftMirror.LocalKey<RydshiftMirror.RefCell<Swift.UInt64>> = RydshiftMirror.LocalKey({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.RefCell<Swift.UInt64> in
@@ -29,7 +29,7 @@ extension crate {
         })
 
         nonisolated(unsafe) public static var GUARDED: RydshiftMirror.LocalKey<RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.UInt32>>> = RydshiftMirror.LocalKey({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.UInt32>> in
-            return RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.UInt32>>(RydshiftMirror.Vec<Swift.UInt32>())
+            return RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.UInt32>>(RydshiftMirror.Vec<Swift.UInt32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
         })
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
@@ -167,7 +167,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_21)
             }
             try crate.thread_locals.NAMES.withBorrowMutObject({ (names: RydshiftMirror.Vec<Swift.UInt32>) throws(RydshiftMirror.Panic) -> () in
-                names.push((3 as Swift.UInt32))
+                try names.push((3 as Swift.UInt32))
                 return
             })
             do {
@@ -213,7 +213,7 @@ extension crate {
             }
             do {
                 var value_29: RydshiftMirror.Arguments
-                let temporary_1: RydshiftMirror.Vec<Swift.UInt32> = try crate.thread_locals.NAMES.replace(RydshiftMirror.Vec<Swift.UInt32>(elements: [(9 as Swift.UInt32)]))
+                let temporary_1: RydshiftMirror.Vec<Swift.UInt32> = try crate.thread_locals.NAMES.replace(RydshiftMirror.Vec<Swift.UInt32>(elements: [(9 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
                 let args_26: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary_1)
                 let value_30: RydshiftMirror.Vec<Swift.UInt32> = args_26._0
                 let args_27: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -224,7 +224,7 @@ extension crate {
             }
             do {
                 var value_31: RydshiftMirror.Arguments
-                let temporary_2: RydshiftMirror.Vec<Swift.UInt32> = try crate.thread_locals.NAMES.take(RydshiftMirror.Vec<Swift.UInt32>.Default.self)
+                let temporary_2: RydshiftMirror.Vec<Swift.UInt32> = try crate.thread_locals.NAMES.take(RydshiftMirror.Vec<Swift.UInt32>.Default<RydshiftMirror.TableItems.Of<crate.thread_locals._Layout0>>.self)
                 let args_28: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary_2)
                 let value_32: RydshiftMirror.Vec<Swift.UInt32> = args_28._0
                 let args_29: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -233,7 +233,7 @@ extension crate {
                 value_31 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("names taken "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_29)
                 try RydshiftMirror.Io.print(value_31)
             }
-            try crate.thread_locals.NAMES.set(RydshiftMirror.Vec<Swift.UInt32>(elements: [(4 as Swift.UInt32), (5 as Swift.UInt32)]))
+            try crate.thread_locals.NAMES.set(RydshiftMirror.Vec<Swift.UInt32>(elements: [(4 as Swift.UInt32), (5 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
             try crate.thread_locals.NAMES.withBorrow({ (names_3: RydshiftMirror.Vec<Swift.UInt32>) throws(RydshiftMirror.Panic) -> () in
                 do {
                     var value_33: RydshiftMirror.Arguments
@@ -297,12 +297,26 @@ extension crate {
         public static func panic_case_with_borrow_mut_while_borrowed() throws(RydshiftMirror.Panic) -> () {
             try crate.thread_locals.GUARDED.withBorrow({ (_held: RydshiftMirror.Vec<Swift.UInt32>) throws(RydshiftMirror.Panic) -> () in
                 try crate.thread_locals.GUARDED.withBorrowMutObject({ (held: RydshiftMirror.Vec<Swift.UInt32>) throws(RydshiftMirror.Panic) -> () in
-                    held.push((1 as Swift.UInt32))
+                    try held.push((1 as Swift.UInt32))
                     return
                 })
                 return
             })
             return
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u32")
+            }
         }
     }
 }

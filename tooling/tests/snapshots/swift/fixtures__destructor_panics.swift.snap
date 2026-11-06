@@ -220,7 +220,7 @@ extension crate {
                 })
                 throw panic_1
             }
-            let _values: RydshiftMirror.Vec<crate.destructor_panics.Bomb> = RydshiftMirror.Vec<crate.destructor_panics.Bomb>(elements: [value, value_2, value_3])
+            let _values: RydshiftMirror.Vec<crate.destructor_panics.Bomb> = RydshiftMirror.Vec<crate.destructor_panics.Bomb>(elements: [value, value_2, value_3], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             var live__values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 if RydshiftMirror.Live.holds(live__values) {
@@ -389,7 +389,7 @@ extension crate {
                 return try crate.destructor_panics.quiet(name)
             }).dropping({ (dropped: crate.destructor_panics.Bomb) throws(RydshiftMirror.Panic) -> () in
                 try crate.destructor_panics.Bomb._drop(dropped)
-            }).collectVec()
+            }).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             var live__values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 if RydshiftMirror.Live.holds(live__values) {

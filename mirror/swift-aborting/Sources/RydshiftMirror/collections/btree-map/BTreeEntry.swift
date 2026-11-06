@@ -140,7 +140,7 @@ extension BTreeMap {
         _ items: Iter<(K, V)>, _ ordered: Ordered.Type, _ comparing: Comparing.Type, _ layout: SortLayout,
         _ drops: EntryDrops<K, V> = .none
     ) -> BTreeMap<K, V> where Ordered.Value == K, Comparing.Value == K, Comparing.Other == K {
-        let pairs = items.collectVec().elements
+        let pairs = items.collectVec(.unknown).elements
         let map = new(ordered, drops)
         let kept = sortedDistinct(
             pairs,

@@ -17,7 +17,7 @@ extension crate {
                         let pairs: RydshiftMirror.HashMap<(K, Swift.UInt8), Swift.Optional<V>, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<(K, Swift.UInt8), Swift.Optional<V>, RydshiftMirror.RandomState>.Default<RydshiftMirror.RandomState.Default, RydshiftMirror.TupleHash<Witness2, RydshiftMirror.Integer<Swift.UInt8>.Hash>, RydshiftMirror.TuplePartialEq<Witness4, RydshiftMirror.Integer<Swift.UInt8>.PartialEq>, RydshiftMirror.RandomState.BuildHasher, RydshiftMirror.TableGroup.Wide, RydshiftMirror.TableItems.Of<crate.generic_tables._Composed1<Layout0, crate.generic_tables._Layout0, Layout1>>>.`default`()
                         var live_pairs: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
-                            let capacities: RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt)> = RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt)>()
+                            let capacities: RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt)> = RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt)>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                             block: for key: K in keys {
                                 do {
                                     let value_1 = map
@@ -68,9 +68,9 @@ extension crate {
                                         }
                                     }
                                 }
-                                capacities.push((map.capacity, set.capacity, pairs.capacity))
+                                try capacities.push((map.capacity, set.capacity, pairs.capacity))
                             }
-                            let entries: RydshiftMirror.Vec<(K, V)> = try map.iter().collectVec()
+                            let entries: RydshiftMirror.Vec<(K, V)> = try map.iter().collectVec(RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.generic_tables._Composed2<Layout0, Layout1>>.self))
                             try RydshiftMirror.Sorts.sortBy(&entries.elements, { (left: (K, V), right: (K, V)) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
                                 return try Witness6.cmp(left.0, right.0)
                             }, crate.generic_tables._Composed2<Layout0, Layout1>.layout)
@@ -212,7 +212,7 @@ extension crate {
                         try DropK.drop(dropped)
                     }, value: nil))
                     return index.seen.capacity
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
                 if RydshiftMirror.Live.holds(live_index) {
                     live_index = false
                     try crate.generic_tables.Index<K>._drop(index, DropK.self)
@@ -319,9 +319,9 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let bytes: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.RustRange<Swift.UInt8>((0 as Swift.UInt8), (20 as Swift.UInt8)).collectVec()
-            let pairs: RydshiftMirror.Vec<Swift.UInt16> = try RydshiftMirror.RustRange<Swift.UInt16>((0 as Swift.UInt16), (20 as Swift.UInt16)).collectVec()
-            let wide: RydshiftMirror.Vec<Swift.UInt64> = try RydshiftMirror.RustRange<Swift.UInt64>((0 as Swift.UInt64), (20 as Swift.UInt64)).collectVec()
+            let bytes: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.RustRange<Swift.UInt8>((0 as Swift.UInt8), (20 as Swift.UInt8)).collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
+            let pairs: RydshiftMirror.Vec<Swift.UInt16> = try RydshiftMirror.RustRange<Swift.UInt16>((0 as Swift.UInt16), (20 as Swift.UInt16)).collectVec(RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (2 as Swift.Int)))
+            let wide: RydshiftMirror.Vec<Swift.UInt64> = try RydshiftMirror.RustRange<Swift.UInt64>((0 as Swift.UInt64), (20 as Swift.UInt64)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
             try crate.generic_tables.grown(bytes.elements[...], (), RydshiftMirror.Integer<Swift.UInt8>.Hash.self, RydshiftMirror.Integer<Swift.UInt8>.PartialEq.self, RydshiftMirror.Integer<Swift.UInt8>.Clone.self, RydshiftMirror.Integer<Swift.UInt8>.Ord.self, RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, RydshiftMirror.Copied<()>.self, RydshiftMirror.Unit.Debug.self, crate.generic_tables._Layout0.self, crate.generic_tables._Layout1.self, RydshiftMirror.NoGlue<Swift.UInt8>.self, RydshiftMirror.NoGlue<()>.self)
             try crate.generic_tables.grown(bytes.elements[...], (7 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Hash.self, RydshiftMirror.Integer<Swift.UInt8>.PartialEq.self, RydshiftMirror.Integer<Swift.UInt8>.Clone.self, RydshiftMirror.Integer<Swift.UInt8>.Ord.self, RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, RydshiftMirror.Integer<Swift.UInt8>.Clone.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.generic_tables._Layout0.self, crate.generic_tables._Layout0.self, RydshiftMirror.NoGlue<Swift.UInt8>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
             try crate.generic_tables.grown(pairs.elements[...], (), RydshiftMirror.Integer<Swift.UInt16>.Hash.self, RydshiftMirror.Integer<Swift.UInt16>.PartialEq.self, RydshiftMirror.Integer<Swift.UInt16>.Clone.self, RydshiftMirror.Integer<Swift.UInt16>.Ord.self, RydshiftMirror.Integer<Swift.UInt16>.PartialOrd.self, RydshiftMirror.Integer<Swift.UInt16>.Debug.self, RydshiftMirror.Copied<()>.self, RydshiftMirror.Unit.Debug.self, crate.generic_tables._Layout3.self, crate.generic_tables._Layout1.self, RydshiftMirror.NoGlue<Swift.UInt16>.self, RydshiftMirror.NoGlue<()>.self)
@@ -710,7 +710,7 @@ extension crate.generic_tables.Tallied {
                 live_tallies = false
                 let entries: RydshiftMirror.Vec<((Swift.UInt, Self.Bound1.Item), Swift.UInt)> = try tallies.intoIter().dropping({ (dropped: ((Swift.UInt, Self.Bound1.Item), Swift.UInt)) throws(RydshiftMirror.Panic) -> () in
                     try crate.generic_tables.Tallied_Bound1Item_Glue<Self>.drop(dropped.0.1)
-                }).collectVec()
+                }).collectVec(RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.generic_tables._Composed4<crate.generic_tables._Layout2, Layout0>>.self))
                 var live_entries: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     try RydshiftMirror.Sorts.sort(&entries.elements, RydshiftMirror.TuplePartialOrd<RydshiftMirror.TuplePartialOrd<RydshiftMirror.Integer<Swift.UInt>.PartialOrd, Witness7>, RydshiftMirror.Integer<Swift.UInt>.PartialOrd>.self, crate.generic_tables._Composed4<crate.generic_tables._Layout2, Layout0>.layout)

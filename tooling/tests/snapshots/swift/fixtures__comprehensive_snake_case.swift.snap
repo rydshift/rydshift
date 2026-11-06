@@ -47,7 +47,7 @@ extension crate {
         }
 
         public static func process_user_data(_ user_list: RydshiftMirror.Vec<crate.comprehensive_snake_case.UserProfile>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.RustString> {
-            let processed_names: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>()
+            let processed_names: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             block: for current_user: crate.comprehensive_snake_case.UserProfile in user_list.elements {
                 let full_name: RydshiftMirror.RustString = try crate.comprehensive_snake_case.UserProfile.get_full_name(current_user)
                 let loyalty_points: Swift.UInt32 = try crate.comprehensive_snake_case.UserProfile.calculate_loyalty_points(current_user, (100.0 as Swift.Double))
@@ -65,7 +65,7 @@ extension crate {
                 value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" - Points: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
                 value = try RydshiftMirror.RustString.format(value_1)
                 let user_summary: RydshiftMirror.RustString = value
-                processed_names.push(user_summary)
+                try processed_names.push(user_summary)
             }
             return processed_names
         }
@@ -133,7 +133,7 @@ extension crate {
             inactive_user.is_active = false
             do {
                 var value_10: RydshiftMirror.Arguments
-                let temporary_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.comprehensive_snake_case.process_user_data(RydshiftMirror.Vec<crate.comprehensive_snake_case.UserProfile>(elements: [test_user, inactive_user]))
+                let temporary_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.comprehensive_snake_case.process_user_data(RydshiftMirror.Vec<crate.comprehensive_snake_case.UserProfile>(elements: [test_user, inactive_user], growth: RydshiftMirror.VecGrowth(size: (112 as Swift.Int), align: (8 as Swift.Int))))
                 let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_1)
                 let value_11: RydshiftMirror.Vec<RydshiftMirror.RustString> = args_10._0
                 let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -144,7 +144,7 @@ extension crate {
             }
             do {
                 var value_12: RydshiftMirror.Arguments
-                let temporary_2: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.comprehensive_snake_case.process_user_data(RydshiftMirror.Vec<crate.comprehensive_snake_case.UserProfile>())
+                let temporary_2: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.comprehensive_snake_case.process_user_data(RydshiftMirror.Vec<crate.comprehensive_snake_case.UserProfile>(growth: RydshiftMirror.VecGrowth(size: (112 as Swift.Int), align: (8 as Swift.Int))))
                 let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_2)
                 let value_13: RydshiftMirror.Vec<RydshiftMirror.RustString> = args_12._0
                 let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

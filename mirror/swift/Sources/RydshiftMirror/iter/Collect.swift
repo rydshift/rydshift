@@ -4,6 +4,9 @@
 /// Rust's `GenericShunt`: the payloads of an iterator of options or results, until one is a
 /// `None` or an `Err`, which it keeps. Each item is taken by a `try_fold` of the source.
 final class Shunt<Source, Payload, Residual>: Iter<Payload> {
+    /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
+    override var inPlace: VecBuffer? { source.inPlace }
+
     let source: Iter<Source>
     let branch: (Source) -> Flow<Payload, Residual>
     var residual: Residual?
@@ -114,31 +117,49 @@ extension Iter {
         }
     }
 
-    /// `Vec`'s `FromIterator`. A `TrustedLen` iterator is gathered by a fold, after its hint says
-    /// how many, and any other by `next`, its hint asked after its first item. The iterator is
-    /// dropped once it is gathered.
-    public func collectVec() throws(Panic) -> Vec<Item> {
-        if trustedLen {
-            guard let upper = try owning({ () throws(Panic) in try sizeHint().1 }) else {
-                try owning {
-                    () throws(Panic) in
-                    try Panics.raise("capacity overflow", at: StdLocations.current.collections.capacityOverflow)
-                }
+    /// `Vec`'s `FromIterator`, as `SpecFromIter` chooses: a vector's own `IntoIter` kept as the
+    /// vector it was where it has given up little of it, an `InPlaceIterable` adapter of one
+    /// gathered in that vector's buffer where the layouts allow, a `TrustedLen` iterator by a fold
+    /// once its hint says how many, and any other by `next`, its hint asked after its first item
+    /// and wherever the vector fills. The iterator is dropped once it is gathered.
+    public func collectVec(_ growth: VecGrowth) throws(Panic) -> Vec<Item> {
+        if let elements = self as? Elements<Item>, elements.direct, let buffer = elements.buffer {
+            return try elements.collectedBack(growth, buffer)
+        }
+        if let buffer = inPlace, let cap = Vec<Item>.inPlaceCap(buffer, growth) {
+            let vector = Vec<Item>(elements: [], growth: growth, cap: cap)
+            try gathering(vector) { () throws(Panic) in
+                try forEach { (item: Item) throws(Panic) in vector.elements.append(item) }
             }
-            let vector = Vec<Item>.withCapacity(upper)
-            try gathering(vector) { () throws(Panic) in try forEach { (item: Item) throws(Panic) in vector.push(item) } }
+            try drop()
+            return vector
+        }
+        if trustedLen {
+            let vector = try owning { () throws(Panic) -> Vec<Item> in
+                guard let upper = try sizeHint().1 else { try Vec<Item>.capacityOverflow() }
+                return try Vec<Item>.withCapacity(upper, growth)
+            }
+            try gathering(vector) { () throws(Panic) in
+                try forEach { (item: Item) throws(Panic) in vector.elements.append(item) }
+            }
             try drop()
             return vector
         }
         guard let first = try owning({ () throws(Panic) in try next() }) else {
             try drop()
-            return Vec()
+            return Vec(growth: growth)
         }
-        _ = try owning { () throws(Panic) in try guarding(first) { () throws(Panic) in try sizeHint() } }
-        let vector = Vec<Item>(elements: [first])
-        try gathering(vector) { () throws(Panic) in
-            while let item = try next() { vector.push(item) }
+        let vector = try owning { () throws(Panic) -> Vec<Item> in
+            try guarding(first) { () throws(Panic) -> Vec<Item> in
+                let (lower, _) = try sizeHint()
+                let (more, overflow) = lower.addingReportingOverflow(1)
+                let wanted = overflow ? Swift.UInt.max : more
+                let minimum = growth.element.map(VecGrowth.minimumNonZero) ?? 0
+                return try Vec<Item>.withCapacity(Swift.max(minimum, wanted), growth)
+            }
         }
+        vector.elements.append(first)
+        try gathering(vector) { () throws(Panic) in try vector.extendDesugared(self) }
         try drop()
         return vector
     }
@@ -150,9 +171,10 @@ extension Iter {
 
     /// `try_process`: what the shunt gathered, which is dropped once the iterator is where it
     /// stopped at a `None`.
-    public func collectOptionVec<Payload>() throws(Panic) -> Vec<Payload>? where Item == Payload? {
+    public func collectOptionVec<Payload>(_ growth: VecGrowth) throws(Panic) -> Vec<Payload>?
+    where Item == Payload? {
         let shunt = Shunt(self, optionBranch, someOf)
-        let vector = try shunt.collectVec()
+        let vector = try shunt.collectVec(growth)
         guard shunt.residual == nil else {
             try shunt.abandon(vector)
             return nil
@@ -160,10 +182,11 @@ extension Iter {
         return vector
     }
 
-    public func collectResultVec<Payload, Failure>() throws(Panic) -> RustResult<Vec<Payload>, Failure>
+    public func collectResultVec<Payload, Failure>(_ growth: VecGrowth) throws(Panic)
+        -> RustResult<Vec<Payload>, Failure>
     where Item == RustResult<Payload, Failure> {
         let shunt = Shunt(self, resultBranch, okOf)
-        let vector = try shunt.collectVec()
+        let vector = try shunt.collectVec(growth)
         if let failure = shunt.residual {
             try shunt.abandon(vector)
             return .err(failure)

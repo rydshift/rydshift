@@ -48,7 +48,7 @@ extension crate {
                 let value_2 = try RydshiftMirror.Bounds.checked(node, value_1.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (52 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 value_1[value_2] = true
             }
-            order.push(node)
+            try order.push(node)
             let value_3 = graph.adjacency
             let value_4 = try RydshiftMirror.Bounds.checked(node, value_3.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (54 as Swift.UInt32), column: (51 as Swift.UInt32)))
             block: for item: (Swift.UInt, Swift.UInt64) in value_3.elements[value_4].elements {
@@ -90,7 +90,7 @@ extension crate {
         }
 
         public static func minimum_spanning_forest(_ node_count: Swift.UInt, _ edges: Swift.ArraySlice<(Swift.UInt, Swift.UInt, Swift.UInt64)>) throws(RydshiftMirror.Panic) -> (Swift.UInt64, RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt64)>) {
-            let sorted: RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt64)> = try RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt64)>.cloned(edges, RydshiftMirror.TupleClone<RydshiftMirror.Integer<Swift.UInt>.Clone, RydshiftMirror.Integer<Swift.UInt>.Clone, RydshiftMirror.Integer<Swift.UInt64>.Clone>.self)
+            let sorted: RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt64)> = try RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt64)>.cloned(edges, RydshiftMirror.TupleClone<RydshiftMirror.Integer<Swift.UInt>.Clone, RydshiftMirror.Integer<Swift.UInt>.Clone, RydshiftMirror.Integer<Swift.UInt64>.Clone>.self, RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             try RydshiftMirror.Sorts.sortByKey(&sorted.elements, { (parameter: (Swift.UInt, Swift.UInt, Swift.UInt64)) throws(RydshiftMirror.Panic) -> (Swift.UInt64, Swift.UInt, Swift.UInt) in
                 let left: Swift.UInt = parameter.0
                 let right: Swift.UInt = parameter.1
@@ -98,7 +98,7 @@ extension crate {
                 return (weight, left, right)
             }, RydshiftMirror.TuplePartialOrd<RydshiftMirror.Integer<Swift.UInt64>.PartialOrd, RydshiftMirror.Integer<Swift.UInt>.PartialOrd, RydshiftMirror.Integer<Swift.UInt>.PartialOrd>.self, RydshiftMirror.SortLayout(size: (24 as Swift.Int), copy: true, freeze: true))
             var sets: crate.program_graph.UnionFind = try crate.program_graph.UnionFind.new(node_count)
-            let chosen: RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt64)> = RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt64)>()
+            let chosen: RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt64)> = RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt64)>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             var total: Swift.UInt64 = (0 as Swift.UInt64)
             block: for item: (Swift.UInt, Swift.UInt, Swift.UInt64) in sorted.elements {
                 let left_1: Swift.UInt = item.0
@@ -109,7 +109,7 @@ extension crate {
                         let value = weight_1
                         total = try RydshiftMirror.Integer<Swift.UInt64>.add(total, value, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (173 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
-                    chosen.push((left_1, right_1, weight_1))
+                    try chosen.push((left_1, right_1, weight_1))
                 }
             }
             return (total, chosen)
@@ -254,7 +254,7 @@ extension crate {
 
 extension crate.program_graph.Graph {
     public static func from_edges(_ node_count: Swift.UInt, _ edges: Swift.ArraySlice<(Swift.UInt, Swift.UInt, Swift.UInt64)>) throws(RydshiftMirror.Panic) -> crate.program_graph.Graph {
-        let adjacency: RydshiftMirror.Vec<RydshiftMirror.Vec<(Swift.UInt, Swift.UInt64)>> = try RydshiftMirror.Vec<RydshiftMirror.Vec<(Swift.UInt, Swift.UInt64)>>.fromElem(RydshiftMirror.Vec<(Swift.UInt, Swift.UInt64)>(), node_count, RydshiftMirror.Vec<(Swift.UInt, Swift.UInt64)>.Clone<RydshiftMirror.TupleClone<RydshiftMirror.Integer<Swift.UInt>.Clone, RydshiftMirror.Integer<Swift.UInt64>.Clone>>.self)
+        let adjacency: RydshiftMirror.Vec<RydshiftMirror.Vec<(Swift.UInt, Swift.UInt64)>> = try RydshiftMirror.Vec<RydshiftMirror.Vec<(Swift.UInt, Swift.UInt64)>>.fromElem(RydshiftMirror.Vec<(Swift.UInt, Swift.UInt64)>(growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))), node_count, RydshiftMirror.Vec<(Swift.UInt, Swift.UInt64)>.Clone<RydshiftMirror.TupleClone<RydshiftMirror.Integer<Swift.UInt>.Clone, RydshiftMirror.Integer<Swift.UInt64>.Clone>>.self, RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
         block: for item: (Swift.UInt, Swift.UInt, Swift.UInt64) in edges {
             let from: Swift.UInt = item.0
             let to: Swift.UInt = item.1
@@ -262,7 +262,7 @@ extension crate.program_graph.Graph {
             do {
                 let value = adjacency
                 let value_1 = try RydshiftMirror.Bounds.checked(from, value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (13 as Swift.UInt32), column: (22 as Swift.UInt32)))
-                value.elements[value_1].push((to, weight))
+                try value.elements[value_1].push((to, weight))
             }
         }
         block_1: for neighbors: RydshiftMirror.Vec<(Swift.UInt, Swift.UInt64)> in adjacency.elements {
@@ -276,21 +276,21 @@ extension crate.program_graph.Graph {
     }
 
     public static func undirected(_ node_count: Swift.UInt, _ edges: Swift.ArraySlice<(Swift.UInt, Swift.UInt, Swift.UInt64)>) throws(RydshiftMirror.Panic) -> crate.program_graph.Graph {
-        let doubled: RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt64)> = RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt64)>()
+        let doubled: RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt64)> = RydshiftMirror.Vec<(Swift.UInt, Swift.UInt, Swift.UInt64)>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
         block: for item: (Swift.UInt, Swift.UInt, Swift.UInt64) in edges {
             let left: Swift.UInt = item.0
             let right: Swift.UInt = item.1
             let weight: Swift.UInt64 = item.2
-            doubled.push((left, right, weight))
-            doubled.push((right, left, weight))
+            try doubled.push((left, right, weight))
+            try doubled.push((right, left, weight))
         }
         return try crate.program_graph.Graph.from_edges(node_count, doubled.elements[...])
     }
 
     public static func bfs(_ this: crate.program_graph.Graph, _ start: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt> {
-        let visited: RydshiftMirror.Vec<Swift.Bool> = try RydshiftMirror.Vec<Swift.Bool>.fromElem(false, this.adjacency.len, RydshiftMirror.Copied<Swift.Bool>.self)
+        let visited: RydshiftMirror.Vec<Swift.Bool> = try RydshiftMirror.Vec<Swift.Bool>.fromElem(false, this.adjacency.len, RydshiftMirror.Copied<Swift.Bool>.self, RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
         let queue: RydshiftMirror.VecDeque<Swift.UInt> = try RydshiftMirror.VecDeque<Swift.UInt>.gathered(RydshiftMirror.Elements([start], .positional))
-        let order: RydshiftMirror.Vec<Swift.UInt> = RydshiftMirror.Vec<Swift.UInt>()
+        let order: RydshiftMirror.Vec<Swift.UInt> = RydshiftMirror.Vec<Swift.UInt>(growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
         do {
             let value = visited
             let value_1 = try RydshiftMirror.Bounds.checked(start, value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (34 as Swift.UInt32), column: (16 as Swift.UInt32)))
@@ -309,7 +309,7 @@ extension crate.program_graph.Graph {
                         break block_2
                     }
                     let node: Swift.UInt = value_3!
-                    order.push(node)
+                    try order.push(node)
                     let value_4 = this.adjacency
                     let value_5 = try RydshiftMirror.Bounds.checked(node, value_4.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (37 as Swift.UInt32), column: (50 as Swift.UInt32)))
                     block_3: for item: (Swift.UInt, Swift.UInt64) in value_4.elements[value_5].elements {
@@ -339,14 +339,14 @@ extension crate.program_graph.Graph {
     }
 
     public static func dfs(_ this: crate.program_graph.Graph, _ start: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt> {
-        let visited: RydshiftMirror.Vec<Swift.Bool> = try RydshiftMirror.Vec<Swift.Bool>.fromElem(false, this.adjacency.len, RydshiftMirror.Copied<Swift.Bool>.self)
-        let order: RydshiftMirror.Vec<Swift.UInt> = RydshiftMirror.Vec<Swift.UInt>()
+        let visited: RydshiftMirror.Vec<Swift.Bool> = try RydshiftMirror.Vec<Swift.Bool>.fromElem(false, this.adjacency.len, RydshiftMirror.Copied<Swift.Bool>.self, RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
+        let order: RydshiftMirror.Vec<Swift.UInt> = RydshiftMirror.Vec<Swift.UInt>(growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
         try crate.program_graph.visit(this, start, RydshiftMirror.MutSlice(vector: visited), order)
         return order
     }
 
     public static func topological_sort(_ this: crate.program_graph.Graph) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<Swift.UInt>> {
-        let incoming: RydshiftMirror.Vec<Swift.Int32> = try RydshiftMirror.Vec<Swift.Int32>.fromElem((0 as Swift.Int32), this.adjacency.len, RydshiftMirror.Integer<Swift.Int32>.Clone.self)
+        let incoming: RydshiftMirror.Vec<Swift.Int32> = try RydshiftMirror.Vec<Swift.Int32>.fromElem((0 as Swift.Int32), this.adjacency.len, RydshiftMirror.Integer<Swift.Int32>.Clone.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         block: for neighbors: RydshiftMirror.Vec<(Swift.UInt, Swift.UInt64)> in this.adjacency.elements {
             block_1: for item: (Swift.UInt, Swift.UInt64) in neighbors.elements {
                 let neighbor: Swift.UInt = item.0
@@ -373,7 +373,7 @@ extension crate.program_graph.Graph {
                 }
             }
         }
-        let order: RydshiftMirror.Vec<Swift.UInt> = RydshiftMirror.Vec<Swift.UInt>()
+        let order: RydshiftMirror.Vec<Swift.UInt> = RydshiftMirror.Vec<Swift.UInt>(growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
         block_3: while true {
             block_4: do {
                 block_5: do {
@@ -382,7 +382,7 @@ extension crate.program_graph.Graph {
                         break block_5
                     }
                     let node_1: Swift.UInt = value_4!._0
-                    order.push(node_1)
+                    try order.push(node_1)
                     let value_5 = this.adjacency
                     let value_6 = try RydshiftMirror.Bounds.checked(node_1, value_5.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (81 as Swift.UInt32), column: (50 as Swift.UInt32)))
                     block_6: for item_2: (Swift.UInt, Swift.UInt64) in value_5.elements[value_6].elements {
@@ -412,7 +412,7 @@ extension crate.program_graph.Graph {
     }
 
     public static func dijkstra(_ this: crate.program_graph.Graph, _ start: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Optional<Swift.UInt64>> {
-        let distances: RydshiftMirror.Vec<Swift.Optional<Swift.UInt64>> = try RydshiftMirror.Vec<Swift.Optional<Swift.UInt64>>.fromElem(Swift.Optional<Swift.UInt64>.none, this.adjacency.len, RydshiftMirror.Option<Swift.UInt64>.Clone<RydshiftMirror.Integer<Swift.UInt64>.Clone>.self)
+        let distances: RydshiftMirror.Vec<Swift.Optional<Swift.UInt64>> = try RydshiftMirror.Vec<Swift.Optional<Swift.UInt64>>.fromElem(Swift.Optional<Swift.UInt64>.none, this.adjacency.len, RydshiftMirror.Option<Swift.UInt64>.Clone<RydshiftMirror.Integer<Swift.UInt64>.Clone>.self, RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
         let queue: RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<(Swift.UInt64, Swift.UInt)>> = RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<(Swift.UInt64, Swift.UInt)>>.new(RydshiftMirror.Reverse<(Swift.UInt64, Swift.UInt)>.PartialOrd<RydshiftMirror.TuplePartialOrd<RydshiftMirror.Integer<Swift.UInt64>.PartialOrd, RydshiftMirror.Integer<Swift.UInt>.PartialOrd>>.self)
         do {
             let value: Swift.Optional<Swift.UInt64> = Swift.Optional<Swift.UInt64>.`some`((0 as Swift.UInt64))
@@ -480,7 +480,7 @@ extension crate.program_graph.Graph {
 
 extension crate.program_graph.UnionFind {
     public static func new(_ count: Swift.UInt) throws(RydshiftMirror.Panic) -> crate.program_graph.UnionFind {
-        return crate.program_graph.UnionFind(parent: try RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), count).collectVec(), size: try RydshiftMirror.Vec<Swift.UInt>.fromElem((1 as Swift.UInt), count, RydshiftMirror.Integer<Swift.UInt>.Clone.self), components: count)
+        return crate.program_graph.UnionFind(parent: try RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), count).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))), size: try RydshiftMirror.Vec<Swift.UInt>.fromElem((1 as Swift.UInt), count, RydshiftMirror.Integer<Swift.UInt>.Clone.self, RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))), components: count)
     }
 
     public static func find(_ this_place: inout crate.program_graph.UnionFind, _ node: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt {
@@ -589,7 +589,7 @@ extension crate.program_graph.UnionFind {
     }
 
     public static func groups(_ this: inout crate.program_graph.UnionFind) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt>> {
-        let groups: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt>> = try RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt>>.fromElem(RydshiftMirror.Vec<Swift.UInt>(), this.parent.len, RydshiftMirror.Vec<Swift.UInt>.Clone<RydshiftMirror.Integer<Swift.UInt>.Clone>.self)
+        let groups: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt>> = try RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt>>.fromElem(RydshiftMirror.Vec<Swift.UInt>(growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))), this.parent.len, RydshiftMirror.Vec<Swift.UInt>.Clone<RydshiftMirror.Integer<Swift.UInt>.Clone>.self, RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
         do {
             let value = (0 as Swift.UInt)
             let value_1 = this.parent.len
@@ -600,7 +600,7 @@ extension crate.program_graph.UnionFind {
                 do {
                     let value_2 = groups
                     let value_3 = try RydshiftMirror.Bounds.checked(root, value_2.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (154 as Swift.UInt32), column: (19 as Swift.UInt32)))
-                    value_2.elements[value_3].push(node)
+                    try value_2.elements[value_3].push(node)
                 }
             }
         }
