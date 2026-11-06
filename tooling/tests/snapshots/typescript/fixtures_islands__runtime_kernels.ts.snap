@@ -1,0 +1,386 @@
+---
+source: tooling/tests/generated.rs
+---
+import { F32, F64, Str, Fmt, format, print, Vec, unwinding, Range, Iter } from "@rydshift/mirror";
+import { Kernels } from "@rydshift/mirror/kernels";
+import type { Option, Arguments, Argument, Formatter, ArrayIter, MapIter } from "@rydshift/mirror";
+function inputs(): number[] {
+	let values: number[] = [
+		0,
+		-0,
+		1,
+		-1,
+		.5,
+		-.5,
+		2,
+		10,
+		-10,
+		100,
+		1.0000000116860974e-7,
+		999994610111476e-55,
+		10000000150474662e14,
+		Number.POSITIVE_INFINITY,
+		-Infinity,
+		Number.NaN
+	] satisfies number[];
+	Vec.extend(values, Iter.map(Range.new(0, 41), (step: number): number => {
+		return Math.fround(Math.fround(Math.fround(step) - 20) / 3.700000047683716);
+	}));
+	return values;
+}
+type Unary = [string, (arg0: number) => number];
+function shown<
+	T,
+	Parameter1
+>(values: Parameter1, dictionary2: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, dictionary3: {
+	readonly next: (iterator: Parameter1) => Option<T>;
+	readonly sizeHint?: ((iterator: Parameter1) => [number, Option<number>]) | undefined;
+} & {
+	readonly Item_drop?: ((value: T) => void) | undefined;
+}, drop0?: (value: T) => void, drop1?: (value: Parameter1) => void): string {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const held: Parameter1 = values;
+			let s!: (arg0: T) => string;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s = (value: T): string => {
+						{
+							let unwound = false;
+							try {
+								let v!: string;
+								let v2!: Arguments;
+								const args: [T] = [value] satisfies [T];
+								const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+								v2 = Fmt.compose(["", ""], args2, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: 4,
+									debugHex: null
+								}]);
+								v = format(v2);
+								return v;
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (drop0 !== void 0) {
+										drop0(value);
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (drop0 !== void 0) {
+										drop0(value);
+									}
+								}
+							}
+						}
+					};
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(held);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(held);
+							}
+						}
+					}
+				}
+			}
+			return Str.join(Iter.collectVec(Iter.map(Iter.fromRecord(held, dictionary3, drop1), s)), " ");
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(values);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(values);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const values: number[] = inputs();
+	const unary: [string, (arg0: number) => number][] = [
+		["acos", (argument0_: number): number => {
+			return Kernels.f32Acos(argument0_);
+		}] satisfies [string, (arg0: number) => number],
+		["atan", (argument0_2: number): number => {
+			return Kernels.f32Atan(argument0_2);
+		}] satisfies [string, (arg0: number) => number],
+		["sinh", (argument0_3: number): number => {
+			return Kernels.f32Sinh(argument0_3);
+		}] satisfies [string, (arg0: number) => number],
+		["cosh", (argument0_4: number): number => {
+			return Kernels.f32Cosh(argument0_4);
+		}] satisfies [string, (arg0: number) => number],
+		["tanh", (argument0_5: number): number => {
+			return Kernels.f32Tanh(argument0_5);
+		}] satisfies [string, (arg0: number) => number],
+		["asinh", (argument0_6: number): number => {
+			return Kernels.f32Asinh(argument0_6);
+		}] satisfies [string, (arg0: number) => number],
+		["atanh", (argument0_7: number): number => {
+			return Kernels.f32Atanh(argument0_7);
+		}] satisfies [string, (arg0: number) => number],
+		["exp", (argument0_8: number): number => {
+			return Kernels.f32Exp(argument0_8);
+		}] satisfies [string, (arg0: number) => number],
+		["exp_m1", (argument0_9: number): number => {
+			return Kernels.f32ExpM1(argument0_9);
+		}] satisfies [string, (arg0: number) => number],
+		["ln_1p", (argument0_10: number): number => {
+			return Kernels.f32Ln1p(argument0_10);
+		}] satisfies [string, (arg0: number) => number],
+		["log2", (argument0_11: number): number => {
+			return Kernels.f32Log2(argument0_11);
+		}] satisfies [string, (arg0: number) => number],
+		["log10", (argument0_12: number): number => {
+			return Kernels.f32Log10(argument0_12);
+		}] satisfies [string, (arg0: number) => number]
+	] satisfies [string, (arg0: number) => number][];
+	loop: for (const item of unary.slice()) {
+		const item2: [string, (arg0: number) => number] = item;
+		let name!: string;
+		let function_!: (arg0: number) => number;
+		const patternValue = item2;
+		true && (name = patternValue[0], true) && (function_ = patternValue[1], true);
+		let v!: Arguments;
+		const args: [string, string] = [shown(Iter.map(Vec.iter(values), (value: number): number => {
+			return function_(value);
+		}), F32.LowerExp, {
+			next: (iterator: MapIter<number, number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: MapIter<number, number>) => {
+				return Iter.sizeHint(iterator);
+			}
+		}), name] satisfies [string, string];
+		const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	const pairs: [number, number][] = Iter.collectVec(Iter.flatMap<number, MapIter<number, [number, number]>, [number, number]>(Iter.stepBy(Vec.iter(values), 5), (value2: number): MapIter<number, [number, number]> => {
+		return Iter.map(Iter.stepBy(Vec.iter(values), 7), (other: number): [number, number] => {
+			return [value2, other] satisfies [number, number];
+		});
+	}, "keeps"));
+	let v2!: Arguments;
+	const args3: [string] = [shown(Iter.map(Vec.iter(pairs), (parameter: [number, number]): number => {
+		let value3!: number;
+		let other2!: number;
+		const patternValue2 = parameter;
+		true && (value3 = patternValue2[0], true) && (other2 = patternValue2[1], true);
+		return Kernels.f32Atan2(value3, other2);
+	}), F32.LowerExp, {
+		next: (iterator: MapIter<[number, number], number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<[number, number], number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	})] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["atan2 ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string] = [shown(Iter.map(Vec.iter(pairs), (parameter2: [number, number]): number => {
+		let value4!: number;
+		let other3!: number;
+		const patternValue3 = parameter2;
+		true && (value4 = patternValue3[0], true) && (other3 = patternValue3[1], true);
+		return Kernels.f32Log(value4, other3);
+	}), F32.LowerExp, {
+		next: (iterator: MapIter<[number, number], number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<[number, number], number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	})] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["log ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [string] = [shown(Iter.map(Vec.iter(pairs), (parameter3: [number, number]): number => {
+		let value5!: number;
+		let other4!: number;
+		const patternValue4 = parameter3;
+		true && (value5 = patternValue4[0], true) && (other4 = patternValue4[1], true);
+		return Kernels.f32Powf(value5, other4);
+	}), F32.LowerExp, {
+		next: (iterator: MapIter<[number, number], number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<[number, number], number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	})] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["powf ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const wide: number[] = Iter.collectVec(Iter.map(Vec.iter(values), (value6: number): number => {
+		return F64.Mul.mul(value6, 1.75);
+	}));
+	let v5!: Arguments;
+	const args9: [string] = [shown(Iter.map(Vec.iter(wide), (value7: number): number => {
+		return Kernels.f64Exp2(value7);
+	}), F64.LowerExp, {
+		next: (iterator: MapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<number, number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	})] satisfies [string];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["exp2 ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [string] = [shown(Iter.map(Iter.stepBy(Vec.iter(wide), 3), (value8: number): number => {
+		return Kernels.f64MulAdd(value8, 1 / 3, -.1);
+	}), F64.LowerExp, {
+		next: (iterator: MapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<number, number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	})] satisfies [string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["mul_add ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const tanh: (arg0: number) => number = (argument0_13: number): number => {
+		return Kernels.f32Tanh(argument0_13);
+	};
+	let v7!: Arguments;
+	const args13: [string] = [shown(Vec.intoIter(Vec.map([.25, 3] satisfies number[], tanh), void 0, "positional"), F32.LowerExp, {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	})] satisfies [string];
+	const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}

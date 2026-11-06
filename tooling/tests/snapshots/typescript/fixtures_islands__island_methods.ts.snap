@@ -1,0 +1,743 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I64, U8, U32, F64, Bool, Str, Fmt, Dyn, format, print, Island } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+import { Meter } from "./island_methods/inner.ts";
+import { impl1 as impl1_2 } from "./island_methods/inner/deeper.ts";
+import { island } from "./fixtures_islands.island.ts";
+type Counter = {
+	count: number;
+	step: number;
+};
+const Counter = {
+	make: function(step: number): Counter {
+		return {
+			count: 0,
+			step
+		} satisfies Counter;
+	},
+	startingAt: function(count: number): Counter {
+		const call = Island.begin();
+		Island.u32.encode(call, count);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:159", call);
+		const value = Island.of<Counter>({
+			encode: (writer, value2) => {
+				Island.u32.encode(writer, value2.count);
+				Island.u8.encode(writer, value2.step);
+			},
+			decode: (reader) => {
+				return {
+					count: Island.u32.decode(reader),
+					step: Island.u8.decode(reader)
+				};
+			}
+		}).decode(answer);
+		Island.finish(answer);
+		return value;
+	},
+	width: function(): number {
+		return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:160"));
+	},
+	peek: function(self: Counter): number {
+		const call = Island.begin();
+		Island.of<Counter>({
+			encode: (writer, value) => {
+				Island.u32.encode(writer, value.count);
+				Island.u8.encode(writer, value.step);
+			},
+			decode: (reader) => {
+				return {
+					count: Island.u32.decode(reader),
+					step: Island.u8.decode(reader)
+				};
+			}
+		}).encode(call, self);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:161", call);
+		const value2 = Island.u32.decode(answer);
+		Island.finish(answer);
+		return value2;
+	},
+	advanced: function(self: Counter, times: number): Counter {
+		const call = Island.begin();
+		Island.of<Counter>({
+			encode: (writer, value) => {
+				Island.u32.encode(writer, value.count);
+				Island.u8.encode(writer, value.step);
+			},
+			decode: (reader) => {
+				return {
+					count: Island.u32.decode(reader),
+					step: Island.u8.decode(reader)
+				};
+			}
+		}).encode(call, self);
+		Island.u32.encode(call, times);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:162", call);
+		const value2 = Island.of<Counter>({
+			encode: (writer2, value3) => {
+				Island.u32.encode(writer2, value3.count);
+				Island.u8.encode(writer2, value3.step);
+			},
+			decode: (reader2) => {
+				return {
+					count: Island.u32.decode(reader2),
+					step: Island.u8.decode(reader2)
+				};
+			}
+		}).decode(answer);
+		Island.finish(answer);
+		return value2;
+	},
+	aheadOf: function(self: Counter, other: Counter): boolean {
+		const call = Island.begin();
+		Island.of<Counter>({
+			encode: (writer, value) => {
+				Island.u32.encode(writer, value.count);
+				Island.u8.encode(writer, value.step);
+			},
+			decode: (reader) => {
+				return {
+					count: Island.u32.decode(reader),
+					step: Island.u8.decode(reader)
+				};
+			}
+		}).encode(call, self);
+		Island.of<Counter>({
+			encode: (writer2, value2) => {
+				Island.u32.encode(writer2, value2.count);
+				Island.u8.encode(writer2, value2.step);
+			},
+			decode: (reader2) => {
+				return {
+					count: Island.u32.decode(reader2),
+					step: Island.u8.decode(reader2)
+				};
+			}
+		}).encode(call, other);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:163", call);
+		const value3 = Island.bool.decode(answer);
+		Island.finish(answer);
+		return value3;
+	},
+	match: function(self: Counter, type: number): boolean {
+		const call = Island.begin();
+		Island.of<Counter>({
+			encode: (writer, value) => {
+				Island.u32.encode(writer, value.count);
+				Island.u8.encode(writer, value.step);
+			},
+			decode: (reader) => {
+				return {
+					count: Island.u32.decode(reader),
+					step: Island.u8.decode(reader)
+				};
+			}
+		}).encode(call, self);
+		Island.u32.encode(call, type);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:164", call);
+		const value2 = Island.bool.decode(answer);
+		Island.finish(answer);
+		return value2;
+	},
+	summary: function(self: Counter): string {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number, number] = [self.count, Counter.peek(self)] satisfies [number, number];
+		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" then ",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+};
+export function fmt(self: Counter, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Counter", ["count", "step"], [self.count, self.step], [U32.Debug, U8.Debug]);
+}
+export const impl0 = { fmt: (arg0: Counter, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Counter): Counter {
+	return {
+		count: U32.Clone.clone(self.count),
+		step: U8.Clone.clone(self.step)
+	} satisfies Counter;
+}
+export const impl1 = { clone: (arg0: Counter) => {
+	return clone(arg0);
+} };
+export function described<Self>(self: Self, dictionary1: {
+	"area"(arg0: Self): number;
+	"name"(arg0: Self): string;
+	"sides"(): number;
+	"described"(arg0: Self): string;
+}, drop0?: (value: Self) => void): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, number] = [dictionary1.name(self), dictionary1.area(self)] satisfies [string, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], F64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" of ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+type Square = {
+	0: number;
+};
+export function fmt2(self: Square, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Square", [self[0]], [F64.Debug]);
+}
+export const impl3 = { fmt: (arg0: Square, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+type Circle = {
+	radius: number;
+};
+export function fmt3(self: Circle, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Circle", ["radius"], [self.radius], [F64.Debug]);
+}
+export const impl4 = { fmt: (arg0: Circle, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export function area(self: Square): number {
+	const call = Island.begin();
+	Island.of<Square>({
+		encode: (writer, value) => {
+			Island.f64.encode(writer, value[0]);
+		},
+		decode: (reader) => {
+			return { 0: Island.f64.decode(reader) };
+		}
+	}).encode(call, self);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:178", call);
+	const value2 = Island.f64.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function name(self: Square): string {
+	return "square";
+}
+export function sides(): number {
+	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:180"));
+}
+export const impl5 = {
+	area: (arg0: Square) => {
+		return area(arg0);
+	},
+	name: (arg0: Square) => {
+		return name(arg0);
+	},
+	sides: () => {
+		return sides();
+	},
+	described: (arg0: Square) => {
+		return described<Square>(arg0, impl5);
+	}
+};
+export function area2(self: Circle): number {
+	return F64.Mul.mul(F64.Mul.mul(self.radius, self.radius), 3);
+}
+export function name2(self: Circle): string {
+	const call = Island.begin();
+	Island.of<Circle>({
+		encode: (writer, value) => {
+			Island.f64.encode(writer, value.radius);
+		},
+		decode: (reader) => {
+			return { radius: Island.f64.decode(reader) };
+		}
+	}).encode(call, self);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:183", call);
+	const value2 = Island.text.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function sides2(): number {
+	return 0;
+}
+export const impl6 = {
+	area: (arg0: Circle) => {
+		return area2(arg0);
+	},
+	name: (arg0: Circle) => {
+		return name2(arg0);
+	},
+	sides: () => {
+		return sides2();
+	},
+	described: (arg0: Circle) => {
+		return described<Circle>(arg0, impl6);
+	}
+};
+function measured<Measured>(shape: Measured, dictionary1: {
+	"area"(arg0: Measured): number;
+	"name"(arg0: Measured): string;
+	"sides"(): number;
+	"described"(arg0: Measured): string;
+}, drop0?: (value: Measured) => void): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, number] = [dictionary1.described(shape), dictionary1.sides()] satisfies [string, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" with ",
+		" sides"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function main(): undefined {
+	const counter: Counter = Counter.make(3);
+	let v!: Arguments;
+	const args: [Counter, number] = [counter, Counter.peek(counter)] satisfies [Counter, number];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"new: ",
+		" peek ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const later: Counter = Counter.advanced(impl1.clone(counter), 4);
+	let v2!: Arguments;
+	const args3: [Counter, Counter] = [later, counter] satisfies [Counter, Counter];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt), Fmt.arg(args3[1], impl0.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"advanced: ",
+		" and the first is ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean, boolean] = [Counter.aheadOf(later, counter), Counter.aheadOf(counter, later)] satisfies [boolean, boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"ahead: ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [boolean, boolean] = [Counter.match(later, 12), Counter.match(later, 13)] satisfies [boolean, boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"match: ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [string] = [Counter.summary(later)] satisfies [string];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["summary: ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Counter] = [Counter.startingAt(40)] satisfies [Counter];
+	const args12: Argument[] = [Fmt.arg(args11[0], impl0.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["starting at: ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number] = [Counter.width()] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["width: ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [string] = [measured<Square>({ 0: 1.5 } satisfies Square, impl5)] satisfies [string];
+	const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["square: ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [string] = [measured<Circle>({ radius: 2 } satisfies Circle, impl6)] satisfies [string];
+	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["circle: ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const meter: Meter = { reading: 21n } satisfies Meter;
+	let v10!: Arguments;
+	const args19: [bigint, bigint, string] = [
+		Meter.doubled(meter),
+		Meter.halved(meter),
+		measured<Meter>(meter, impl1_2)
+	] satisfies [bigint, bigint, string];
+	const args20: Argument[] = [
+		Fmt.arg(args19[0], I64.Display.fmt),
+		Fmt.arg(args19[1], I64.Display.fmt),
+		Fmt.arg(args19[2], Str.Display.fmt)
+	] satisfies Argument[];
+	v10 = Fmt.compose([
+		"meter: ",
+		" ",
+		" ",
+		"\n"
+	], args20, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v10);
+	const vt = impl5;
+	const s: Dyn<{
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): string;
+		"sides"(): number;
+		"described"(arg0: unknown): string;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+			"sides"(): number;
+			"described"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}> = {
+		data: { 0: 2 } satisfies Square,
+		vtable: {
+			...vt,
+			Shape: vt
+		}
+	};
+	const vt2 = impl6;
+	const shapes: Dyn<{
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): string;
+		"sides"(): number;
+		"described"(arg0: unknown): string;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+			"sides"(): number;
+			"described"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>[] = [s, {
+		data: { radius: 1 } satisfies Circle,
+		vtable: {
+			...vt2,
+			Shape: vt2
+		}
+	}] satisfies Dyn<{
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): string;
+		"sides"(): number;
+		"described"(arg0: unknown): string;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+			"sides"(): number;
+			"described"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>[];
+	loop: for (const item of shapes.slice()) {
+		const shape: Dyn<{
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+			"sides"(): number;
+			"described"(arg0: unknown): string;
+		} & {
+			readonly Shape: {
+				"area"(arg0: unknown): number;
+				"name"(arg0: unknown): string;
+				"sides"(): number;
+				"described"(arg0: unknown): string;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: never): void;
+		}> = item;
+		let v11!: Arguments;
+		const dyn: Dyn<{
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+			"sides"(): number;
+			"described"(arg0: unknown): string;
+		} & {
+			readonly Shape: {
+				"area"(arg0: unknown): number;
+				"name"(arg0: unknown): string;
+				"sides"(): number;
+				"described"(arg0: unknown): string;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: never): void;
+		}> = shape;
+		const s2: string = dyn.vtable.name(dyn.data);
+		const dyn2: Dyn<{
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+			"sides"(): number;
+			"described"(arg0: unknown): string;
+		} & {
+			readonly Shape: {
+				"area"(arg0: unknown): number;
+				"name"(arg0: unknown): string;
+				"sides"(): number;
+				"described"(arg0: unknown): string;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: never): void;
+		}> = shape;
+		const args21: [string, number] = [s2, dyn2.vtable.area(dyn2.data)] satisfies [string, number];
+		const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt), Fmt.arg(args21[1], F64.Display.fmt)] satisfies Argument[];
+		v11 = Fmt.compose([
+			"through an object: ",
+			" ",
+			"\n"
+		], args22, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v11);
+	}
+	return;
+}
+export function panicCaseOverflowInAMethod(): undefined {
+	Counter.advanced(Counter.startingAt(4294967295), 1);
+	return;
+}

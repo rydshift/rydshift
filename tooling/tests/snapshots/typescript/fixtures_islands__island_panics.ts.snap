@@ -1,0 +1,356 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U8, U32, Str, Fmt, print, Island, unwinding } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { island } from "./fixtures_islands.island.ts";
+function dropGlue0(value: Guard): void {
+	drop(value);
+}
+type Guard = {
+	0: string;
+};
+export function drop(self: Guard): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["dropped ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function checked(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:296", Island.u32.lower(value)));
+}
+function incremented(value: number): number {
+	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:297", Island.u8.lower(value)));
+}
+function divided(dividend: number, divisor: number): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:298", Island.i32.lower(dividend), Island.i32.lower(divisor)));
+}
+function indexed(index: number): number {
+	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:299", Island.u32.lower(index)));
+}
+function unwrapped(present: boolean): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:300", Island.bool.lower(present)));
+}
+function parsed(valid: boolean): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:301", Island.bool.lower(valid)));
+}
+function guarded(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:302", Island.u32.lower(value)));
+}
+function plain(panics: boolean): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:303", Island.bool.lower(panics));
+}
+function withAPayload(panics: boolean): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:304", Island.bool.lower(panics));
+}
+function withText(panics: boolean): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:305", Island.bool.lower(panics));
+}
+function halfALine(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:306", Island.u32.lower(value)));
+}
+function caught(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:307", Island.u32.lower(value)));
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [checked(9)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["checked: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [incremented(254)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["incremented: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number, number] = [divided(7, 2), divided(-7, 2)] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"divided: ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [indexed(2)] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U8.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["indexed: ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number] = [unwrapped(true)] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["unwrapped: ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [parsed(true)] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["parsed: ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number] = [guarded(3)] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["guarded: ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	plain(false);
+	withAPayload(false);
+	withText(false);
+	let v8!: Arguments;
+	const args15: [number] = [halfALine(1)] satisfies [number];
+	const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["half a line: ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [number, number] = [caught(4), caught(40)] satisfies [number, number];
+	const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt), Fmt.arg(args17[1], U32.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"caught: ",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [number] = [checked(5)] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], U32.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["and the island still answers: ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	return;
+}
+export function panicCaseMessage(): undefined {
+	checked(12);
+	return;
+}
+export function panicCaseOverflow(): undefined {
+	incremented(255);
+	return;
+}
+export function panicCaseDivisionByZero(): undefined {
+	divided(1, 0);
+	return;
+}
+export function panicCaseDivisionOverflow(): undefined {
+	divided(-2147483648, -1);
+	return;
+}
+export function panicCaseIndex(): undefined {
+	indexed(7);
+	return;
+}
+export function panicCaseUnwrap(): undefined {
+	unwrapped(false);
+	return;
+}
+export function panicCaseExpect(): undefined {
+	parsed(false);
+	return;
+}
+export function panicCaseExplicit(): undefined {
+	plain(true);
+	return;
+}
+export function panicCasePayload(): undefined {
+	withAPayload(true);
+	return;
+}
+export function panicCaseText(): undefined {
+	withText(true);
+	return;
+}
+export function panicCaseIslandDestructors(): undefined {
+	print(Fmt.compose(["before\n"], [], []));
+	guarded(11);
+	print(Fmt.compose(["never printed\n"], [], []));
+	return;
+}
+export function panicCaseProgramDestructors(): undefined {
+	const _guard: Guard = { 0: "the guard of the program" } satisfies Guard;
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["calling\n"], [], []));
+			checked(13);
+			print(Fmt.compose(["never printed\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(_guard);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(_guard);
+			}
+		}
+	}
+}
+export function panicCaseAfterCallsThatReturned(): undefined {
+	let v!: Arguments;
+	const args: [number] = [checked(1)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["first: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [guarded(2)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["second: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	checked(14);
+	return;
+}
+export function panicCaseAfterHalfALine(): undefined {
+	halfALine(15);
+	return;
+}

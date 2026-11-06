@@ -1,0 +1,147 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I8, U16, Fmt, print, Vec, Iter } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+export type Meters = {
+	0: number;
+};
+export const Meters = { doubled: function(self: Meters): Meters {
+	return { 0: U16.Mul.mul(self[0], 2) } satisfies Meters;
+} };
+export function clone(self: Meters): Meters {
+	const copy: Meters = self;
+	return { 0: copy[0] } satisfies Meters;
+}
+export const impl1 = { clone: (arg0: Meters) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Meters): Meters => {
+	const copy2: Meters = value;
+	return { 0: copy2[0] } satisfies Meters;
+} };
+export function fmt(self: Meters, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [U16.Debug]);
+}
+export const impl3 = { fmt: (arg0: Meters, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function add(self: Meters, other: Meters): Meters {
+	return { 0: U16.Add.add(self[0], other[0]) } satisfies Meters;
+}
+export const impl4 = { add: (arg0: Meters, arg1: Meters) => {
+	return add(arg0, arg1);
+} };
+export function total(parts: Meters[]): Meters {
+	return Iter.fold(Iter.copied(Vec.iter(parts), (value: Meters): Meters => {
+		const copy: Meters = value;
+		return { 0: copy[0] } satisfies Meters;
+	}), { 0: 0 } satisfies Meters, (argument0_: Meters, argument1_: Meters): Meters => {
+		return add(argument0_, argument1_);
+	});
+}
+export function negated(value: number): number {
+	return I8.neg(value);
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [Meters] = [total([{ 0: 6e4 } satisfies Meters, { 0: 5535 } satisfies Meters] satisfies Meters[])] satisfies [Meters];
+	const args2: Argument[] = [Fmt.arg(args[0], impl3.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Meters] = [Meters.doubled({ 0: 32767 } satisfies Meters)] satisfies [Meters];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl3.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [negated(-127)] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I8.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function panicCaseTotal(): undefined {
+	let v!: Arguments;
+	const args: [Meters] = [total([{ 0: 6e4 } satisfies Meters, { 0: 5536 } satisfies Meters] satisfies Meters[])] satisfies [Meters];
+	const args2: Argument[] = [Fmt.arg(args[0], impl3.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseDoubled(): undefined {
+	let v!: Arguments;
+	const args: [Meters] = [Meters.doubled({ 0: 32768 } satisfies Meters)] satisfies [Meters];
+	const args2: Argument[] = [Fmt.arg(args[0], impl3.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseNegated(): undefined {
+	let v!: Arguments;
+	const args: [number] = [negated(-128)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

@@ -1,0 +1,477 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I8, I16, I32, I64, I128, U8, U16, U64, U128, Usize, Fmt, print, unwinding } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function add<T>(left: T, right: T, dictionary1: {
+	readonly add: (left: T, right: T) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, drop0?: (value: T) => void): T {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const s: T = left;
+					live2 = false;
+					return dictionary1.add(s, right);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			}
+		}
+	}
+}
+function sub<T>(left: T, right: T, dictionary1: {
+	readonly sub: (left: T, right: T) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, drop0?: (value: T) => void): T {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const s: T = left;
+					live2 = false;
+					return dictionary1.sub(s, right);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			}
+		}
+	}
+}
+function mul<T>(left: T, right: T, dictionary1: {
+	readonly mul: (left: T, right: T) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, drop0?: (value: T) => void): T {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const s: T = left;
+					live2 = false;
+					return dictionary1.mul(s, right);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			}
+		}
+	}
+}
+function neg<T>(value: T, dictionary1: {
+	readonly neg: (value: T) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, drop0?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary1.neg(value);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function shl(value: number, amount: number): number {
+	return I32.wrappingShl(value, amount);
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number, number, number] = [
+		add(127, 1, { add: I8.wrappingAdd }),
+		add(255, 1, { add: U8.wrappingAdd }),
+		add(2147483647, 1, { add: I32.wrappingAdd })
+	] satisfies [number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], I8.Display.fmt),
+		Fmt.arg(args[1], U8.Display.fmt),
+		Fmt.arg(args[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [bigint, bigint] = [add(9223372036854775807n, 1n, { add: I64.wrappingAdd }), add(340282366920938463463374607431768211455n, 1n, { add: U128.wrappingAdd })] satisfies [bigint, bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], I64.Display.fmt), Fmt.arg(args3[1], U128.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number, number, number] = [
+		sub(0, 1, { sub: U16.wrappingSub }),
+		sub(-32768, 1, { sub: I16.wrappingSub }),
+		sub(0, 1, { sub: Usize.wrappingSub })
+	] satisfies [number, number, number];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], U16.Display.fmt),
+		Fmt.arg(args5[1], I16.Display.fmt),
+		Fmt.arg(args5[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number, bigint] = [mul(2147483647, 2, { mul: I32.wrappingMul }), mul(18446744073709551615n, 3n, { mul: U64.wrappingMul })] satisfies [number, bigint];
+	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt), Fmt.arg(args7[1], U64.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number, bigint] = [neg(-2147483648, { neg: I32.wrappingNeg }), neg(-170141183460469231731687303715884105728n, { neg: I128.wrappingNeg })] satisfies [number, bigint];
+	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt), Fmt.arg(args9[1], I128.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let counter: number = 255;
+	counter = U8.wrappingAdd(counter, 2);
+	let v6!: Arguments;
+	const args11: [number] = [counter] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U8.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number] = [shl(1, 33)] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}
+export function panicCaseDivisionByZeroStillPanics(): undefined {
+	const divisor: number = sub(1, 1, { sub: I32.wrappingSub });
+	let v!: Arguments;
+	const args: [number] = [I32.div(7, divisor)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseMinimumOverNegativeOneStillPanics(): undefined {
+	let v!: Arguments;
+	const args: [number] = [I32.div(-2147483648, neg(1, { neg: I32.wrappingNeg }))] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

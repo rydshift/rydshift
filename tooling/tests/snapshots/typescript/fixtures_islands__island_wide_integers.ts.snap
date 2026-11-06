@@ -1,0 +1,469 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I64, U32, U64, Bool, Fmt, print, Island } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { island } from "./fixtures_islands.island.ts";
+function bump(value: bigint): bigint {
+	return Island.i64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:453", Island.i64.lower(value)));
+}
+function bumpUnsigned(value: bigint): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:454", Island.u64.lower(value)));
+}
+function negate(value: bigint): bigint {
+	return Island.i64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:455", Island.i64.lower(value)));
+}
+function highHalf(value: bigint): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:456", Island.u64.lower(value)));
+}
+function lowHalf(value: bigint): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:457", Island.u64.lower(value)));
+}
+function join(high: number, low: number): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:458", Island.u32.lower(high), Island.u32.lower(low)));
+}
+function isPastSigned(value: bigint): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:459", Island.u64.lower(value)));
+}
+function isNegative(value: bigint): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:460", Island.i64.lower(value)));
+}
+function widen(value: number): bigint {
+	return Island.i64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:461", Island.i32.lower(value)));
+}
+function widenUnsigned(value: number): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:462", Island.u32.lower(value)));
+}
+function asUnsigned(value: bigint): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:463", Island.i64.lower(value)));
+}
+function asSigned(value: bigint): bigint {
+	return Island.i64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:464", Island.u64.lower(value)));
+}
+function multiply(left: bigint, right: bigint): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:465", Island.u64.lower(left), Island.u64.lower(right)));
+}
+function sum(first: bigint, second: number, third: bigint, fourth: number): bigint {
+	return Island.i64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:466", Island.i64.lower(first), Island.u8.lower(second), Island.u64.lower(third), Island.i32.lower(fourth)));
+}
+function largest(): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:467"));
+}
+function lowest(): bigint {
+	return Island.i64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:468"));
+}
+export function main(): undefined {
+	const signed: bigint[] = [
+		-9223372036854775808n,
+		I64.Add.add(-9223372036854775808n, 1n),
+		-9007199254740993n,
+		-9007199254740992n,
+		-1n,
+		0n,
+		1n,
+		9007199254740991n,
+		9007199254740992n,
+		9007199254740993n,
+		I64.sub(9223372036854775807n, 1n),
+		9223372036854775807n
+	] satisfies bigint[];
+	loop: for (const item of signed.slice()) {
+		const value: bigint = item;
+		let v!: Arguments;
+		const args: [bigint, bigint, bigint, boolean, bigint] = [
+			value,
+			bump(value),
+			negate(value),
+			isNegative(value),
+			asUnsigned(value)
+		] satisfies [bigint, bigint, bigint, boolean, bigint];
+		const args2: Argument[] = [
+			Fmt.arg(args[0], I64.Display.fmt),
+			Fmt.arg(args[1], I64.Display.fmt),
+			Fmt.arg(args[2], I64.Display.fmt),
+			Fmt.arg(args[3], Bool.Display.fmt),
+			Fmt.arg(args[4], U64.Display.fmt)
+		] satisfies Argument[];
+		v = Fmt.compose([
+			"i64 ",
+			": bump ",
+			" negate ",
+			" negative ",
+			" unsigned ",
+			"\n"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 4,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v);
+	}
+	const unsigned: bigint[] = [
+		0n,
+		1n,
+		4294967295n,
+		4294967296n,
+		9007199254740992n,
+		9007199254740993n,
+		9223372036854775807n,
+		9223372036854775808n,
+		9223372036854775809n,
+		U64.sub(18446744073709551615n, 1n),
+		18446744073709551615n
+	] satisfies bigint[];
+	loop2: for (const item2 of unsigned.slice()) {
+		const value2: bigint = item2;
+		let v2!: Arguments;
+		const args3: [bigint, bigint, number, number, boolean, bigint] = [
+			value2,
+			bumpUnsigned(value2),
+			highHalf(value2),
+			lowHalf(value2),
+			isPastSigned(value2),
+			asSigned(value2)
+		] satisfies [bigint, bigint, number, number, boolean, bigint];
+		const args4: Argument[] = [
+			Fmt.arg(args3[0], U64.Display.fmt),
+			Fmt.arg(args3[1], U64.Display.fmt),
+			Fmt.arg(args3[2], U32.Display.fmt),
+			Fmt.arg(args3[3], U32.Display.fmt),
+			Fmt.arg(args3[4], Bool.Display.fmt),
+			Fmt.arg(args3[5], I64.Display.fmt)
+		] satisfies Argument[];
+		v2 = Fmt.compose([
+			"u64 ",
+			": bump ",
+			" halves ",
+			" ",
+			" past ",
+			" signed ",
+			"\n"
+		], args4, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 4,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 5,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v2);
+	}
+	let v3!: Arguments;
+	const args5: [bigint, bigint, bigint] = [
+		join(0, 0),
+		join(4294967295, 4294967295),
+		join(2147483648, 1)
+	] satisfies [bigint, bigint, bigint];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], U64.Display.fmt),
+		Fmt.arg(args5[1], U64.Display.fmt),
+		Fmt.arg(args5[2], U64.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"join: ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [bigint, bigint, bigint, bigint] = [
+		widen(-2147483648),
+		widen(2147483647),
+		widenUnsigned(0),
+		widenUnsigned(4294967295)
+	] satisfies [bigint, bigint, bigint, bigint];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], I64.Display.fmt),
+		Fmt.arg(args7[1], I64.Display.fmt),
+		Fmt.arg(args7[2], U64.Display.fmt),
+		Fmt.arg(args7[3], U64.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"widen: ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [bigint, bigint] = [multiply(4294967295n, 4294967295n), multiply(18446744073709551615n, 18446744073709551615n)] satisfies [bigint, bigint];
+	const args10: Argument[] = [Fmt.arg(args9[0], U64.Display.fmt), Fmt.arg(args9[1], U64.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"multiply: ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [bigint, bigint] = [sum(9223372036854775807n, 255, 18446744073709551615n, -2147483648), sum(-1n, 0, 0n, 1)] satisfies [bigint, bigint];
+	const args12: Argument[] = [Fmt.arg(args11[0], I64.Display.fmt), Fmt.arg(args11[1], I64.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"sum: ",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [bigint, bigint] = [largest(), lowest()] satisfies [bigint, bigint];
+	const args14: Argument[] = [Fmt.arg(args13[0], U64.Display.fmt), Fmt.arg(args13[1], I64.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"constants: ",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}

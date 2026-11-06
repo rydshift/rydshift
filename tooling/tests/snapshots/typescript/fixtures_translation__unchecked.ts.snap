@@ -1,0 +1,112 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, I64, I128, U32, U64, Fmt, print, Tuple } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function operated(small: number, wide: bigint, widest: bigint): [number, number, bigint, bigint, bigint, bigint] {
+	const sum: number = small + 7;
+	const product: number = Math.trunc(small * -3 / 2) % 5;
+	const shifted: bigint = U64.wrappingShr(U64.wrappingShl(wide, 3), 1);
+	const quotient: bigint = wide * 4n / 3n - 1n;
+	const negated: bigint = -widest * 2n;
+	const remainder: bigint = widest % 7n + I128.wrappingShr(widest, 2);
+	return [
+		sum,
+		product,
+		shifted,
+		quotient,
+		negated,
+		remainder
+	] satisfies [number, number, bigint, bigint, bigint, bigint];
+}
+function accumulated(steps: number): [number, bigint] {
+	let left: number = steps;
+	let total: bigint = 0n;
+	loop: while (true) {
+		if (left > 0) {
+			total = total + I64.cast(left, "u32") * 3n;
+			total = total - 1n;
+			left = left - 1;
+		} else {
+			break loop;
+		}
+	}
+	return [left, total] satisfies [number, bigint];
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [[number, number, bigint, bigint, bigint, bigint]] = [operated(41, 1000000007n, -12345678901234567n)] satisfies [[number, number, bigint, bigint, bigint, bigint]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, number, bigint, bigint, bigint, bigint]>([
+		I32.Debug,
+		I32.Debug,
+		U64.Debug,
+		U64.Debug,
+		I128.Debug,
+		I128.Debug
+	]).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[number, number, bigint, bigint, bigint, bigint]] = [operated(-9, 3n, 1n)] satisfies [[number, number, bigint, bigint, bigint, bigint]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number, number, bigint, bigint, bigint, bigint]>([
+		I32.Debug,
+		I32.Debug,
+		U64.Debug,
+		U64.Debug,
+		I128.Debug,
+		I128.Debug
+	]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [[number, bigint]] = [accumulated(10)] satisfies [[number, bigint]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number, bigint]>([U32.Debug, I64.Debug]).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [[number, bigint]] = [accumulated(0)] satisfies [[number, bigint]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number, bigint]>([U32.Debug, I64.Debug]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}

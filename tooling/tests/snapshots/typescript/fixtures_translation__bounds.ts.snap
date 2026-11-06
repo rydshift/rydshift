@@ -1,0 +1,221 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Usize, Str, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, Range, RangeFrom } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, SliceMut } from "@rydshift/mirror";
+function scaled(values: number[] | SliceMut<number>, factor: number): number {
+	let total: number = 0;
+	let index: number = 0;
+	loop: while (true) {
+		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(index, Vec.len(values));
+		if (false || ordering === "Less") {
+			const index2 = Vec.indexMutUnchecked(values, index);
+			index2.v = U32.wrappingMul(index2.v, factor);
+			total = U32.wrappingAdd(total, Vec.indexUnchecked(values, index));
+			index = Usize.wrappingAdd(index, 1);
+		} else {
+			break loop;
+		}
+	}
+	return total;
+}
+function picked(index: number): [number, number, number, number] {
+	const array: number[] = [
+		3,
+		5,
+		7,
+		11
+	] satisfies number[];
+	let nested: number[][] = [[1, 2] satisfies number[], [
+		3,
+		4,
+		5
+	] satisfies number[]] satisfies number[][];
+	const place: Ref<number> = Vec.indexMutUnchecked(Vec.indexUnchecked(nested, 1), 2);
+	place.v = U32.wrappingAdd(place.v, 10);
+	Vec.push(Vec.indexUnchecked(nested, index), 6);
+	const slice: number[] = Vec.indexRange(array, RangeFrom.new(1, Usize.MAX));
+	return [
+		Vec.indexUnchecked(array, index),
+		Vec.indexUnchecked(Vec.indexUnchecked(nested, 1), 2),
+		Vec.indexUnchecked(slice, index),
+		Vec.len(Vec.indexUnchecked(nested, index))
+	] satisfies [number, number, number, number];
+}
+function unwrapped(nested: Option<Option<number>>, present: Option<number>, parsed: Result<number, string>, failed: Result<number, string>): [number, number, string, string, number, number] {
+	let asked: number = 0;
+	const s: Option<number> = Option.unwrapUnchecked(nested);
+	let v!: string;
+	asked = U32.wrappingAdd(asked, 1);
+	v = "the inner option is there";
+	const s3: number = Option.expectUnchecked(s, v);
+	const s4: number = Option.unwrapUnchecked(present);
+	const s5: string = Result.unwrapErrUnchecked(Result.Clone(U32.Clone, Str.Clone).clone(failed));
+	const s2: Result<number, string> = failed;
+	let v2!: string;
+	asked = U32.wrappingAdd(asked, 1);
+	v2 = "the error is there";
+	const s7: number = s3;
+	const s8: number = s4;
+	const s9: string = s5;
+	const s10: string = Result.expectErrUnchecked(s2, v2);
+	const s6: Result<number, string> = parsed;
+	let v3!: string;
+	asked = U32.wrappingAdd(asked, 1);
+	v3 = "the parse is there";
+	const unwrapped2: [number, number, string, string, number] = [
+		s7,
+		s8,
+		s9,
+		s10,
+		Result.expectUnchecked(s6, v3)
+	] satisfies [number, number, string, string, number];
+	return [
+		unwrapped2[0],
+		unwrapped2[1],
+		unwrapped2[2],
+		unwrapped2[3],
+		unwrapped2[4],
+		asked
+	] satisfies [number, number, string, string, number, number];
+}
+function checkedAgain(values: number[], index: number): number {
+	return Vec.index(values, index);
+}
+export function main(): undefined {
+	let values: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[];
+	let v!: Arguments;
+	const slice: number[] = values;
+	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
+	const args: [number] = [scaled(Vec.sliceMut(slice2, 0, Vec.len(slice2)), 2)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [scaled(Vec.indexMutRange(values, Range.new(1, 4)), 3)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number[]] = [values] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [[number, number, number, number]] = [picked(1)] satisfies [[number, number, number, number]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number, number, number, number]>([
+		U32.Debug,
+		U32.Debug,
+		U32.Debug,
+		Usize.Debug
+	]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [[number, number, string, string, number, number]] = [unwrapped(some(some(4)), some(9), ok(12), err("no number"))] satisfies [[number, number, string, string, number, number]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[number, number, string, string, number, number]>([
+		U32.Debug,
+		U32.Debug,
+		Str.Debug,
+		Str.Debug,
+		U32.Debug,
+		U32.Debug
+	]).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [checkedAgain(values, 4)] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+export function panicCaseCheckedAgain(): undefined {
+	const values: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	let v!: Arguments;
+	const args: [number] = [checkedAgain(values, 3)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

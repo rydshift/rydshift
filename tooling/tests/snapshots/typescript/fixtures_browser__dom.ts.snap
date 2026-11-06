@@ -1,0 +1,178 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Str, Fmt, Vec, some, ok, err, unwrapSome, panic, Option, Result, Iter, Browser } from "@rydshift/mirror";
+import type { Host } from "@rydshift/mirror";
+import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
+import { dynInto } from "./deps/rydshift-0.1.0/web/host.ts";
+import { impl7180, impl7183, impl7184, impl7701, impl7704, impl7705, impl8164, impl8167, impl8168, impl11003, impl11412, impl11473, impl11495, impl11516 } from "./deps/rydshift-0.1.0/web/sys.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0/web.ts";
+import type { NodeOrString, SyntaxError, NoModificationAllowedError, DocumentCreateElementError, ElementReplaceChildrenError, DomTokenListAddError } from "./deps/rydshift-0.1.0/web/sys.ts";
+export function appendItem(document: Host.Document, list: Host.Element, text: string): Result<Host.Element, Error_> {
+	const try_: Result<Host.Element, DocumentCreateElementError> = Browser.attempt(() => {
+		return document.createElement("li");
+	}, (thrown: unknown): DocumentCreateElementError | undefined => {
+		return Browser.isDomException(thrown, "InvalidCharacterError") ? {
+			tag: "InvalidCharacter",
+			0: thrown
+		} : Browser.isDomException(thrown, "NotSupportedError") ? {
+			tag: "NotSupported",
+			0: thrown
+		} : void 0;
+	});
+	if (!try_.ok) {
+		return err(impl11473.from(try_.error));
+	}
+	const item: Host.Element = try_.value;
+	item.textContent = some(text), void 0;
+	const try_2: Result<undefined, unknown> = Browser.attempt(() => {
+		return item.setAttribute("data-kind", Browser.mapped(impl11003.from("item"), (union) => {
+			return union.tag === "TrustedHtml" ? union[0] : union.tag === "TrustedScript" ? union[0] : union.tag === "TrustedScriptUrl" ? union[0] : union[0];
+		})), void 0;
+	});
+	if (!try_2.ok) {
+		return err(impl0.from(try_2.error));
+	}
+	try_2.value;
+	const try_3: Result<undefined, DomTokenListAddError> = Browser.attempt(() => {
+		return item.classList.add(...["entry", "fresh"] satisfies string[]), void 0;
+	}, (thrown3: unknown): DomTokenListAddError | undefined => {
+		return Browser.isDomException(thrown3, "SyntaxError") ? {
+			tag: "Syntax",
+			0: thrown3
+		} : Browser.isDomException(thrown3, "InvalidCharacterError") ? {
+			tag: "InvalidCharacter",
+			0: thrown3
+		} : void 0;
+	});
+	if (!try_3.ok) {
+		return err(impl11516.from(try_3.error));
+	}
+	try_3.value;
+	let styled!: Host.HTMLElement;
+	let patternValue: Result<Host.HTMLElement, Host.Element> = dynInto<Host.Element, Host.HTMLElement>(item, impl7183(impl7180), impl7184(impl7183(impl7180)), impl7705(impl7704(impl7701)));
+	if (true && patternValue.ok && (styled = patternValue.value, true)) {
+		const try_4: Result<undefined, NoModificationAllowedError> = Browser.attempt(() => {
+			return styled.style.setProperty("color", "rebeccapurple"), void 0;
+		}, (thrown4: unknown): NoModificationAllowedError | undefined => {
+			return Browser.isDomException(thrown4, "NoModificationAllowedError") ? { 0: thrown4 } : void 0;
+		});
+		if (!try_4.ok) {
+			return err(impl11412.from(try_4.error));
+		}
+		try_4.value;
+	}
+	const try_5: Result<Host.Node, unknown> = Browser.attempt(() => {
+		return list.appendChild(item);
+	});
+	if (!try_5.ok) {
+		return err(impl0.from(try_5.error));
+	}
+	try_5.value;
+	return ok(item);
+}
+export function texts(document: Host.Document, selectors: string): Result<string[], Error_> {
+	const try_: Result<Host.NodeList, unknown> = Browser.attempt(() => {
+		return document.querySelectorAll(selectors);
+	});
+	if (!try_.ok) {
+		return err(impl0.from(try_.error));
+	}
+	const found: Host.NodeList = try_.value;
+	return ok(Iter.collectVec(Iter.map(Vec.iter(Browser.fromSequence(found.values())), (node: Host.Node): string => {
+		return Option.unwrapOr(node.textContent ?? null, "");
+	})));
+}
+export function nearest(element: Host.Element, selectors: string): Result<Option<Host.Element>, SyntaxError> {
+	return Browser.attempt(() => {
+		return element.closest(selectors) ?? null;
+	}, (thrown: unknown): SyntaxError | undefined => {
+		return Browser.isDomException(thrown, "SyntaxError") ? { 0: thrown } : void 0;
+	});
+}
+export function replace(document: Host.Document, element: Host.Element): Result<undefined, Error_> {
+	const try_: Result<Host.Element, DocumentCreateElementError> = Browser.attempt(() => {
+		return document.createElement("strong");
+	}, (thrown: unknown): DocumentCreateElementError | undefined => {
+		return Browser.isDomException(thrown, "InvalidCharacterError") ? {
+			tag: "InvalidCharacter",
+			0: thrown
+		} : Browser.isDomException(thrown, "NotSupportedError") ? {
+			tag: "NotSupported",
+			0: thrown
+		} : void 0;
+	});
+	if (!try_.ok) {
+		return err(impl11473.from(try_.error));
+	}
+	const strong: Host.Element = try_.value;
+	strong.textContent = some("now"), void 0;
+	const try_2: Result<undefined, ElementReplaceChildrenError> = Browser.attempt(() => {
+		return element.replaceChildren(...Browser.toSequence([({
+			tag: "String",
+			0: Fmt.display("Updated ", Str.Display.fmt)
+		} satisfies NodeOrString) as NodeOrString, ({
+			tag: "Node",
+			0: strong
+		} satisfies NodeOrString) as NodeOrString] satisfies NodeOrString[], (element2) => {
+			return Browser.mapped(element2, (union) => {
+				return union.tag === "Node" ? union[0] : union[0];
+			});
+		})), void 0;
+	}, (thrown2: unknown): ElementReplaceChildrenError | undefined => {
+		return Browser.isDomException(thrown2, "HierarchyRequestError") ? {
+			tag: "HierarchyRequest",
+			0: thrown2
+		} : Browser.isDomException(thrown2, "NotFoundError") ? {
+			tag: "NotFound",
+			0: thrown2
+		} : void 0;
+	});
+	if (!try_2.ok) {
+		return err(impl11495.from(try_2.error));
+	}
+	try_2.value;
+	return ok(void 0);
+}
+export function made(document: Host.Document, name: string): string {
+	let patternValue: Result<Host.Element, DocumentCreateElementError> = Browser.attempt(() => {
+		return document.createElement(name);
+	}, (thrown: unknown): DocumentCreateElementError | undefined => {
+		return Browser.isDomException(thrown, "InvalidCharacterError") ? {
+			tag: "InvalidCharacter",
+			0: thrown
+		} : Browser.isDomException(thrown, "NotSupportedError") ? {
+			tag: "NotSupported",
+			0: thrown
+		} : void 0;
+	});
+	let matched: boolean = false;
+	let element!: Host.Element;
+	if (!matched && true && patternValue.ok && (element = patternValue.value, true)) {
+		matched = true;
+		return element.tagName;
+	}
+	let exception!: Host.DOMException;
+	if (!matched && true && !patternValue.ok && true && patternValue.error.tag === "InvalidCharacter" && (exception = patternValue.error[0], true)) {
+		matched = true;
+		return exception.message;
+	}
+	let exception2!: Host.DOMException;
+	if (!matched && true && !patternValue.ok && true && patternValue.error.tag === "NotSupported" && (exception2 = patternValue.error[0], true)) {
+		matched = true;
+		return exception2.name;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function field(document: Host.Document, id: string): Option<[string, boolean]> {
+	const try_: Option<Host.Element> = document.getElementById(id) ?? null;
+	if (try_ === null) {
+		return null;
+	}
+	const try_2: Option<Host.HTMLInputElement> = Result.ok(dynInto<Host.Element, Host.HTMLInputElement>(unwrapSome<Host.Element>(try_), impl7183(impl7180), impl7184(impl7183(impl7180)), impl8168(impl8167(impl8164))));
+	if (try_2 === null) {
+		return null;
+	}
+	const input: Host.HTMLInputElement = unwrapSome<Host.HTMLInputElement>(try_2);
+	return some([input.value, input.checked] satisfies [string, boolean]);
+}

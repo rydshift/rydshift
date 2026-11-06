@@ -1,0 +1,1304 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Isize, U8, F32, F64, Bool, Str, Fmt, Formatter, print, Island, Vec, panic, Option } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+import { island } from "./fixtures_islands.island.ts";
+type Direction = "North" | "East" | "South" | "West";
+export function fmt(self: Direction, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "North") {
+		matched = true;
+		v = "North";
+	}
+	if (!matched && self === "East") {
+		matched = true;
+		v = "East";
+	}
+	if (!matched && self === "South") {
+		matched = true;
+		v = "South";
+	}
+	if (!matched && self === "West") {
+		matched = true;
+		v = "West";
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export const impl0 = { fmt: (arg0: Direction, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Direction): Direction {
+	return self;
+}
+export const impl2 = { clone: (arg0: Direction) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Direction): Direction => {
+	return value;
+} };
+export function eq(self: Direction, other: Direction): boolean {
+	const enum_: Direction = self;
+	const s: number = enum_ === "North" ? 0 : enum_ === "East" ? 1 : enum_ === "South" ? 2 : 3;
+	const enum_2: Direction = other;
+	return Isize.PartialEq.eq(s, enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
+}
+export const impl5 = { eq: (arg0: Direction, arg1: Direction) => {
+	return eq(arg0, arg1);
+} };
+type Shape = {
+	readonly tag: "Empty";
+} | {
+	readonly tag: "Circle";
+	0: number;
+} | {
+	readonly tag: "Rectangle";
+	width: number;
+	height: number;
+} | {
+	readonly tag: "Label";
+	0: string;
+	1: Direction;
+};
+export function fmt2(self: Shape, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Empty") {
+		matched = true;
+		return Formatter.writeStr(f, "Empty");
+	}
+	let __self0!: number;
+	if (!matched && true && self.tag === "Circle" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Circle", [__self0], [F64.Debug]);
+	}
+	let __self0_2!: number;
+	let __self1!: number;
+	if (!matched && true && self.tag === "Rectangle" && (__self0_2 = self.width, true) && (__self1 = self.height, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Rectangle", ["width", "height"], [__self0_2, __self1], [F32.Debug, F32.Debug]);
+	}
+	let __self0_3!: string;
+	let __self1_2!: Direction;
+	if (!matched && true && self.tag === "Label" && (__self0_3 = self[0], true) && (__self1_2 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Label", [__self0_3, __self1_2], [Str.Debug, impl0]);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl6 = { fmt: (arg0: Shape, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function clone2(self: Shape): Shape {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Empty") {
+		matched = true;
+		return ({ tag: "Empty" } satisfies Shape) as Shape;
+	}
+	let __self0!: number;
+	if (!matched && true && self.tag === "Circle" && (__self0 = self[0], true)) {
+		matched = true;
+		return ({
+			tag: "Circle",
+			0: F64.Clone.clone(__self0)
+		} satisfies Shape) as Shape;
+	}
+	let __self0_2!: number;
+	let __self1!: number;
+	if (!matched && true && self.tag === "Rectangle" && (__self0_2 = self.width, true) && (__self1 = self.height, true)) {
+		matched = true;
+		return ({
+			tag: "Rectangle",
+			width: F32.Clone.clone(__self0_2),
+			height: F32.Clone.clone(__self1)
+		} satisfies Shape) as Shape;
+	}
+	let __self0_3!: string;
+	let __self1_2!: Direction;
+	if (!matched && true && self.tag === "Label" && (__self0_3 = self[0], true) && (__self1_2 = self[1], true)) {
+		matched = true;
+		return ({
+			tag: "Label",
+			0: Str.Clone.clone(__self0_3),
+			1: impl2.clone(__self1_2)
+		} satisfies Shape) as Shape;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl7 = { clone: (arg0: Shape) => {
+	return clone2(arg0);
+} };
+export function eq2(self: Shape, other: Shape): boolean {
+	const enum_: Shape = self;
+	const s: number = enum_.tag === "Empty" ? 0 : enum_.tag === "Circle" ? 1 : enum_.tag === "Rectangle" ? 2 : 3;
+	const enum_2: Shape = other;
+	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Empty" ? 0 : enum_2.tag === "Circle" ? 1 : enum_2.tag === "Rectangle" ? 2 : 3);
+	let v!: boolean;
+	let __self0!: number;
+	let __arg10!: number;
+	let __self0_2!: number;
+	let __self1!: number;
+	let __arg10_2!: number;
+	let __arg11!: number;
+	let __self0_3!: string;
+	let __self1_2!: Direction;
+	let __arg10_3!: string;
+	let __arg11_2!: Direction;
+	if (b) {
+		let patternValue: [Shape, Shape] = [self, other] satisfies [Shape, Shape];
+		let matched: boolean = false;
+		if (!matched && true && true && patternValue[0].tag === "Circle" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Circle" && (__arg10 = patternValue[1][0], true)) {
+			matched = true;
+			v = F64.PartialEq.eq(__self0, __arg10);
+		}
+		if (!matched && true && true && patternValue[0].tag === "Rectangle" && (__self0_2 = patternValue[0].width, true) && (__self1 = patternValue[0].height, true) && true && patternValue[1].tag === "Rectangle" && (__arg10_2 = patternValue[1].width, true) && (__arg11 = patternValue[1].height, true)) {
+			matched = true;
+			v = F32.PartialEq.eq(__self0_2, __arg10_2) && F32.PartialEq.eq(__self1, __arg11);
+		}
+		if (!matched && true && true && patternValue[0].tag === "Label" && (__self0_3 = patternValue[0][0], true) && (__self1_2 = patternValue[0][1], true) && true && patternValue[1].tag === "Label" && (__arg10_3 = patternValue[1][0], true) && (__arg11_2 = patternValue[1][1], true)) {
+			matched = true;
+			v = Str.PartialEq.eq(__self0_3, __arg10_3) && impl5.eq(__self1_2, __arg11_2);
+		}
+		if (!matched && true) {
+			matched = true;
+			v = true;
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		b = v;
+	}
+	return b;
+}
+export const impl9 = { eq: (arg0: Shape, arg1: Shape) => {
+	return eq2(arg0, arg1);
+} };
+type Only = {
+	readonly tag: "One";
+	value: number;
+};
+export function fmt3(self: Only, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: number;
+	if (!matched && true && self.tag === "One" && (__self0 = self.value, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "One", ["value"], [__self0], [U8.Debug]);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl10 = { fmt: (arg0: Only, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+type Level = "Low" | "High";
+export function fmt4(self: Level, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Low") {
+		matched = true;
+		v = "Low";
+	}
+	if (!matched && self === "High") {
+		matched = true;
+		v = "High";
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export const impl11 = { fmt: (arg0: Level, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+type Sign = {
+	facing: Direction;
+	shape: Shape;
+	levels: Level[];
+};
+export function fmt5(self: Sign, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Sign", [
+		"facing",
+		"shape",
+		"levels"
+	], [
+		self.facing,
+		self.shape,
+		self.levels
+	], [
+		impl0,
+		impl6,
+		Vec.Debug(impl11)
+	]);
+}
+export const impl12 = { fmt: (arg0: Sign, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+function turned(direction: Direction): Direction {
+	const call = Island.begin();
+	Island.names<Direction>([
+		"North",
+		"East",
+		"South",
+		"West"
+	]).encode(call, direction);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:44", call);
+	const value = Island.names<Direction>([
+		"North",
+		"East",
+		"South",
+		"West"
+	]).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function opposite(direction: Direction): Direction {
+	const call = Island.begin();
+	Island.names<Direction>([
+		"North",
+		"East",
+		"South",
+		"West"
+	]).encode(call, direction);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:45", call);
+	const value = Island.names<Direction>([
+		"North",
+		"East",
+		"South",
+		"West"
+	]).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function heading(degrees: number): Option<Direction> {
+	const call = Island.begin();
+	Island.u16.encode(call, degrees);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:46", call);
+	const value = Island.option(Island.names<Direction>([
+		"North",
+		"East",
+		"South",
+		"West"
+	])).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function area(shape: Shape): number {
+	const call = Island.begin();
+	Island.of<Shape>({
+		encode: (writer, value) => {
+			if (value.tag === "Empty") {
+				Island.writeVariant(writer, 0);
+			} else if (value.tag === "Circle") {
+				Island.writeVariant(writer, 1);
+				Island.f64.encode(writer, value[0]);
+			} else if (value.tag === "Rectangle") {
+				Island.writeVariant(writer, 2);
+				Island.f32.encode(writer, value.width);
+				Island.f32.encode(writer, value.height);
+			} else {
+				Island.writeVariant(writer, 3);
+				Island.text.encode(writer, value[0]);
+				Island.names<Direction>([
+					"North",
+					"East",
+					"South",
+					"West"
+				]).encode(writer, value[1]);
+			}
+		},
+		decode: (reader) => {
+			return Island.variant<Shape>(reader, [
+				(reader2) => {
+					return { tag: "Empty" };
+				},
+				(reader3) => {
+					return {
+						tag: "Circle",
+						0: Island.f64.decode(reader3)
+					};
+				},
+				(reader4) => {
+					return {
+						tag: "Rectangle",
+						width: Island.f32.decode(reader4),
+						height: Island.f32.decode(reader4)
+					};
+				},
+				(reader5) => {
+					return {
+						tag: "Label",
+						0: Island.text.decode(reader5),
+						1: Island.names<Direction>([
+							"North",
+							"East",
+							"South",
+							"West"
+						]).decode(reader5)
+					};
+				}
+			]);
+		}
+	}).encode(call, shape);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:47", call);
+	const value2 = Island.f64.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+function scaled(shape: Shape, factor: number): Shape {
+	const call = Island.begin();
+	Island.of<Shape>({
+		encode: (writer, value) => {
+			if (value.tag === "Empty") {
+				Island.writeVariant(writer, 0);
+			} else if (value.tag === "Circle") {
+				Island.writeVariant(writer, 1);
+				Island.f64.encode(writer, value[0]);
+			} else if (value.tag === "Rectangle") {
+				Island.writeVariant(writer, 2);
+				Island.f32.encode(writer, value.width);
+				Island.f32.encode(writer, value.height);
+			} else {
+				Island.writeVariant(writer, 3);
+				Island.text.encode(writer, value[0]);
+				Island.names<Direction>([
+					"North",
+					"East",
+					"South",
+					"West"
+				]).encode(writer, value[1]);
+			}
+		},
+		decode: (reader) => {
+			return Island.variant<Shape>(reader, [
+				(reader2) => {
+					return { tag: "Empty" };
+				},
+				(reader3) => {
+					return {
+						tag: "Circle",
+						0: Island.f64.decode(reader3)
+					};
+				},
+				(reader4) => {
+					return {
+						tag: "Rectangle",
+						width: Island.f32.decode(reader4),
+						height: Island.f32.decode(reader4)
+					};
+				},
+				(reader5) => {
+					return {
+						tag: "Label",
+						0: Island.text.decode(reader5),
+						1: Island.names<Direction>([
+							"North",
+							"East",
+							"South",
+							"West"
+						]).decode(reader5)
+					};
+				}
+			]);
+		}
+	}).encode(call, shape);
+	Island.f32.encode(call, factor);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:48", call);
+	const value2 = Island.of<Shape>({
+		encode: (writer2, value3) => {
+			if (value3.tag === "Empty") {
+				Island.writeVariant(writer2, 0);
+			} else if (value3.tag === "Circle") {
+				Island.writeVariant(writer2, 1);
+				Island.f64.encode(writer2, value3[0]);
+			} else if (value3.tag === "Rectangle") {
+				Island.writeVariant(writer2, 2);
+				Island.f32.encode(writer2, value3.width);
+				Island.f32.encode(writer2, value3.height);
+			} else {
+				Island.writeVariant(writer2, 3);
+				Island.text.encode(writer2, value3[0]);
+				Island.names<Direction>([
+					"North",
+					"East",
+					"South",
+					"West"
+				]).encode(writer2, value3[1]);
+			}
+		},
+		decode: (reader6) => {
+			return Island.variant<Shape>(reader6, [
+				(reader7) => {
+					return { tag: "Empty" };
+				},
+				(reader8) => {
+					return {
+						tag: "Circle",
+						0: Island.f64.decode(reader8)
+					};
+				},
+				(reader9) => {
+					return {
+						tag: "Rectangle",
+						width: Island.f32.decode(reader9),
+						height: Island.f32.decode(reader9)
+					};
+				},
+				(reader10) => {
+					return {
+						tag: "Label",
+						0: Island.text.decode(reader10),
+						1: Island.names<Direction>([
+							"North",
+							"East",
+							"South",
+							"West"
+						]).decode(reader10)
+					};
+				}
+			]);
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+function everyShape(): Shape[] {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:49", call);
+	const value = Island.vec(Island.of<Shape>({
+		encode: (writer, value2) => {
+			if (value2.tag === "Empty") {
+				Island.writeVariant(writer, 0);
+			} else if (value2.tag === "Circle") {
+				Island.writeVariant(writer, 1);
+				Island.f64.encode(writer, value2[0]);
+			} else if (value2.tag === "Rectangle") {
+				Island.writeVariant(writer, 2);
+				Island.f32.encode(writer, value2.width);
+				Island.f32.encode(writer, value2.height);
+			} else {
+				Island.writeVariant(writer, 3);
+				Island.text.encode(writer, value2[0]);
+				Island.names<Direction>([
+					"North",
+					"East",
+					"South",
+					"West"
+				]).encode(writer, value2[1]);
+			}
+		},
+		decode: (reader) => {
+			return Island.variant<Shape>(reader, [
+				(reader2) => {
+					return { tag: "Empty" };
+				},
+				(reader3) => {
+					return {
+						tag: "Circle",
+						0: Island.f64.decode(reader3)
+					};
+				},
+				(reader4) => {
+					return {
+						tag: "Rectangle",
+						width: Island.f32.decode(reader4),
+						height: Island.f32.decode(reader4)
+					};
+				},
+				(reader5) => {
+					return {
+						tag: "Label",
+						0: Island.text.decode(reader5),
+						1: Island.names<Direction>([
+							"North",
+							"East",
+							"South",
+							"West"
+						]).decode(reader5)
+					};
+				}
+			]);
+		}
+	})).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function bumped(only: Only): Only {
+	const call = Island.begin();
+	Island.of<Only>({
+		encode: (writer, value) => {
+			Island.writeVariant(writer, 0);
+			Island.u8.encode(writer, value.value);
+		},
+		decode: (reader) => {
+			return Island.variant<Only>(reader, [(reader2) => {
+				return {
+					tag: "One",
+					value: Island.u8.decode(reader2)
+				};
+			}]);
+		}
+	}).encode(call, only);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:50", call);
+	const value2 = Island.of<Only>({
+		encode: (writer2, value3) => {
+			Island.writeVariant(writer2, 0);
+			Island.u8.encode(writer2, value3.value);
+		},
+		decode: (reader3) => {
+			return Island.variant<Only>(reader3, [(reader4) => {
+				return {
+					tag: "One",
+					value: Island.u8.decode(reader4)
+				};
+			}]);
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+function raised(level: Level): Level {
+	const call = Island.begin();
+	Island.names<Level>(["Low", "High"]).encode(call, level);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:51", call);
+	const value = Island.names<Level>(["Low", "High"]).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function numberOf(level: Level): number {
+	const call = Island.begin();
+	Island.names<Level>(["Low", "High"]).encode(call, level);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:52", call);
+	const value = Island.u8.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function posted(facing: Direction, text: string): Sign {
+	const call = Island.begin();
+	Island.names<Direction>([
+		"North",
+		"East",
+		"South",
+		"West"
+	]).encode(call, facing);
+	Island.text.encode(call, text);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:53", call);
+	const value = Island.of<Sign>({
+		encode: (writer, value2) => {
+			Island.names<Direction>([
+				"North",
+				"East",
+				"South",
+				"West"
+			]).encode(writer, value2.facing);
+			Island.of<Shape>({
+				encode: (writer2, value3) => {
+					if (value3.tag === "Empty") {
+						Island.writeVariant(writer2, 0);
+					} else if (value3.tag === "Circle") {
+						Island.writeVariant(writer2, 1);
+						Island.f64.encode(writer2, value3[0]);
+					} else if (value3.tag === "Rectangle") {
+						Island.writeVariant(writer2, 2);
+						Island.f32.encode(writer2, value3.width);
+						Island.f32.encode(writer2, value3.height);
+					} else {
+						Island.writeVariant(writer2, 3);
+						Island.text.encode(writer2, value3[0]);
+						Island.names<Direction>([
+							"North",
+							"East",
+							"South",
+							"West"
+						]).encode(writer2, value3[1]);
+					}
+				},
+				decode: (reader2) => {
+					return Island.variant<Shape>(reader2, [
+						(reader3) => {
+							return { tag: "Empty" };
+						},
+						(reader4) => {
+							return {
+								tag: "Circle",
+								0: Island.f64.decode(reader4)
+							};
+						},
+						(reader5) => {
+							return {
+								tag: "Rectangle",
+								width: Island.f32.decode(reader5),
+								height: Island.f32.decode(reader5)
+							};
+						},
+						(reader6) => {
+							return {
+								tag: "Label",
+								0: Island.text.decode(reader6),
+								1: Island.names<Direction>([
+									"North",
+									"East",
+									"South",
+									"West"
+								]).decode(reader6)
+							};
+						}
+					]);
+				}
+			}).encode(writer, value2.shape);
+			Island.vec(Island.names<Level>(["Low", "High"])).encode(writer, value2.levels);
+		},
+		decode: (reader) => {
+			return {
+				facing: Island.names<Direction>([
+					"North",
+					"East",
+					"South",
+					"West"
+				]).decode(reader),
+				shape: Island.of<Shape>({
+					encode: (writer3, value4) => {
+						if (value4.tag === "Empty") {
+							Island.writeVariant(writer3, 0);
+						} else if (value4.tag === "Circle") {
+							Island.writeVariant(writer3, 1);
+							Island.f64.encode(writer3, value4[0]);
+						} else if (value4.tag === "Rectangle") {
+							Island.writeVariant(writer3, 2);
+							Island.f32.encode(writer3, value4.width);
+							Island.f32.encode(writer3, value4.height);
+						} else {
+							Island.writeVariant(writer3, 3);
+							Island.text.encode(writer3, value4[0]);
+							Island.names<Direction>([
+								"North",
+								"East",
+								"South",
+								"West"
+							]).encode(writer3, value4[1]);
+						}
+					},
+					decode: (reader7) => {
+						return Island.variant<Shape>(reader7, [
+							(reader8) => {
+								return { tag: "Empty" };
+							},
+							(reader9) => {
+								return {
+									tag: "Circle",
+									0: Island.f64.decode(reader9)
+								};
+							},
+							(reader10) => {
+								return {
+									tag: "Rectangle",
+									width: Island.f32.decode(reader10),
+									height: Island.f32.decode(reader10)
+								};
+							},
+							(reader11) => {
+								return {
+									tag: "Label",
+									0: Island.text.decode(reader11),
+									1: Island.names<Direction>([
+										"North",
+										"East",
+										"South",
+										"West"
+									]).decode(reader11)
+								};
+							}
+						]);
+					}
+				}).decode(reader),
+				levels: Island.vec(Island.names<Level>(["Low", "High"])).decode(reader)
+			};
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function read(sign: Sign): string {
+	const call = Island.begin();
+	Island.of<Sign>({
+		encode: (writer, value) => {
+			Island.names<Direction>([
+				"North",
+				"East",
+				"South",
+				"West"
+			]).encode(writer, value.facing);
+			Island.of<Shape>({
+				encode: (writer2, value2) => {
+					if (value2.tag === "Empty") {
+						Island.writeVariant(writer2, 0);
+					} else if (value2.tag === "Circle") {
+						Island.writeVariant(writer2, 1);
+						Island.f64.encode(writer2, value2[0]);
+					} else if (value2.tag === "Rectangle") {
+						Island.writeVariant(writer2, 2);
+						Island.f32.encode(writer2, value2.width);
+						Island.f32.encode(writer2, value2.height);
+					} else {
+						Island.writeVariant(writer2, 3);
+						Island.text.encode(writer2, value2[0]);
+						Island.names<Direction>([
+							"North",
+							"East",
+							"South",
+							"West"
+						]).encode(writer2, value2[1]);
+					}
+				},
+				decode: (reader2) => {
+					return Island.variant<Shape>(reader2, [
+						(reader3) => {
+							return { tag: "Empty" };
+						},
+						(reader4) => {
+							return {
+								tag: "Circle",
+								0: Island.f64.decode(reader4)
+							};
+						},
+						(reader5) => {
+							return {
+								tag: "Rectangle",
+								width: Island.f32.decode(reader5),
+								height: Island.f32.decode(reader5)
+							};
+						},
+						(reader6) => {
+							return {
+								tag: "Label",
+								0: Island.text.decode(reader6),
+								1: Island.names<Direction>([
+									"North",
+									"East",
+									"South",
+									"West"
+								]).decode(reader6)
+							};
+						}
+					]);
+				}
+			}).encode(writer, value.shape);
+			Island.vec(Island.names<Level>(["Low", "High"])).encode(writer, value.levels);
+		},
+		decode: (reader) => {
+			return {
+				facing: Island.names<Direction>([
+					"North",
+					"East",
+					"South",
+					"West"
+				]).decode(reader),
+				shape: Island.of<Shape>({
+					encode: (writer3, value3) => {
+						if (value3.tag === "Empty") {
+							Island.writeVariant(writer3, 0);
+						} else if (value3.tag === "Circle") {
+							Island.writeVariant(writer3, 1);
+							Island.f64.encode(writer3, value3[0]);
+						} else if (value3.tag === "Rectangle") {
+							Island.writeVariant(writer3, 2);
+							Island.f32.encode(writer3, value3.width);
+							Island.f32.encode(writer3, value3.height);
+						} else {
+							Island.writeVariant(writer3, 3);
+							Island.text.encode(writer3, value3[0]);
+							Island.names<Direction>([
+								"North",
+								"East",
+								"South",
+								"West"
+							]).encode(writer3, value3[1]);
+						}
+					},
+					decode: (reader7) => {
+						return Island.variant<Shape>(reader7, [
+							(reader8) => {
+								return { tag: "Empty" };
+							},
+							(reader9) => {
+								return {
+									tag: "Circle",
+									0: Island.f64.decode(reader9)
+								};
+							},
+							(reader10) => {
+								return {
+									tag: "Rectangle",
+									width: Island.f32.decode(reader10),
+									height: Island.f32.decode(reader10)
+								};
+							},
+							(reader11) => {
+								return {
+									tag: "Label",
+									0: Island.text.decode(reader11),
+									1: Island.names<Direction>([
+										"North",
+										"East",
+										"South",
+										"West"
+									]).decode(reader11)
+								};
+							}
+						]);
+					}
+				}).decode(reader),
+				levels: Island.vec(Island.names<Level>(["Low", "High"])).decode(reader)
+			};
+		}
+	}).encode(call, sign);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:54", call);
+	const value4 = Island.text.decode(answer);
+	Island.finish(answer);
+	return value4;
+}
+export function main(): undefined {
+	loop: for (const item of [
+		("North" satisfies Direction) as Direction,
+		("East" satisfies Direction) as Direction,
+		("South" satisfies Direction) as Direction,
+		("West" satisfies Direction) as Direction
+	] satisfies Direction[]) {
+		const direction: Direction = item;
+		let v!: Arguments;
+		const args: [Direction, Direction, Direction] = [
+			direction,
+			turned(direction),
+			opposite(direction)
+		] satisfies [Direction, Direction, Direction];
+		const args2: Argument[] = [
+			Fmt.arg(args[0], impl0.fmt),
+			Fmt.arg(args[1], impl0.fmt),
+			Fmt.arg(args[2], impl0.fmt)
+		] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			": turned ",
+			" opposite ",
+			"\n"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v);
+	}
+	let v2!: Arguments;
+	const args3: [Option<Direction>, Option<Direction>, Option<Direction>] = [
+		heading(0),
+		heading(270),
+		heading(45)
+	] satisfies [Option<Direction>, Option<Direction>, Option<Direction>];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Option.Debug(impl0).fmt),
+		Fmt.arg(args3[1], Option.Debug(impl0).fmt),
+		Fmt.arg(args3[2], Option.Debug(impl0).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"heading: ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	loop2: for (const item2 of everyShape()) {
+		const shape: Shape = item2;
+		const twice: Shape = scaled(impl7.clone(shape), 2);
+		let v3!: Arguments;
+		const args5: [Shape, number, Shape] = [
+			shape,
+			area(shape),
+			twice
+		] satisfies [Shape, number, Shape];
+		const args6: Argument[] = [
+			Fmt.arg(args5[0], impl6.fmt),
+			Fmt.arg(args5[1], F64.Display.fmt),
+			Fmt.arg(args5[2], impl6.fmt)
+		] satisfies Argument[];
+		v3 = Fmt.compose([
+			"",
+			": area ",
+			" twice ",
+			"\n"
+		], args6, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v3);
+		let matched: boolean = false;
+		if (!matched && true && twice.tag === "Empty") {
+			matched = true;
+			print(Fmt.compose(["  nothing\n"], [], []));
+		}
+		let radius!: number;
+		if (!matched && true && twice.tag === "Circle" && (radius = twice[0], true)) {
+			matched = true;
+			let v4!: Arguments;
+			const args7: [number] = [radius] satisfies [number];
+			const args8: Argument[] = [Fmt.arg(args7[0], F64.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["  a circle of ", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+		}
+		let width!: number;
+		let height!: number;
+		if (!matched && true && twice.tag === "Rectangle" && (width = twice.width, true) && (height = twice.height, true)) {
+			matched = true;
+			let v5!: Arguments;
+			const args9: [number, number] = [width, height] satisfies [number, number];
+			const args10: Argument[] = [Fmt.arg(args9[0], F32.Display.fmt), Fmt.arg(args9[1], F32.Display.fmt)] satisfies Argument[];
+			v5 = Fmt.compose([
+				"  ",
+				" by ",
+				"\n"
+			], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+		}
+		let text!: string;
+		let direction2!: Direction;
+		if (!matched && true && twice.tag === "Label" && (text = twice[0], true) && (direction2 = twice[1], true)) {
+			matched = true;
+			let v6!: Arguments;
+			const args11: [string, Direction] = [text, direction2] satisfies [string, Direction];
+			const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt), Fmt.arg(args11[1], impl0.fmt)] satisfies Argument[];
+			v6 = Fmt.compose([
+				"  ",
+				" facing ",
+				"\n"
+			], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+		}
+		if (!matched) {
+			panic("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	let value!: number;
+	let patternValue: Only = bumped({
+		tag: "One",
+		value: 41
+	} satisfies Only);
+	true && patternValue.tag === "One" && (value = patternValue.value, true);
+	let v7!: Arguments;
+	const args13: [number] = [value] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["only: ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const level: Level = raised(("Low" satisfies Level) as Level);
+	let v8!: Arguments;
+	const args15: [Level, number] = [level, numberOf(level)] satisfies [Level, number];
+	const args16: Argument[] = [Fmt.arg(args15[0], impl11.fmt), Fmt.arg(args15[1], U8.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"level: ",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [Level] = [raised(level)] satisfies [Level];
+	const args18: Argument[] = [Fmt.arg(args17[0], impl11.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["and back: ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const sign: Sign = posted(("East" satisfies Direction) as Direction, "exit");
+	let v10!: Arguments;
+	const args19: [string] = [read(sign)] satisfies [string];
+	const args20: Argument[] = [Fmt.arg(args19[0], Str.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["sign: ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [Direction, Shape, Level[]] = [
+		sign.facing,
+		sign.shape,
+		sign.levels
+	] satisfies [Direction, Shape, Level[]];
+	const args22: Argument[] = [
+		Fmt.arg(args21[0], impl0.fmt),
+		Fmt.arg(args21[1], impl6.fmt),
+		Fmt.arg(args21[2], Vec.Debug(impl11).fmt)
+	] satisfies Argument[];
+	v11 = Fmt.compose([
+		"sign here: ",
+		" ",
+		" ",
+		"\n"
+	], args22, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [boolean, boolean] = [eq(turned(("West" satisfies Direction) as Direction), ("North" satisfies Direction) as Direction), eq2(scaled(({
+		tag: "Circle",
+		0: 1
+	} satisfies Shape) as Shape, 3), ({
+		tag: "Circle",
+		0: 3
+	} satisfies Shape) as Shape)] satisfies [boolean, boolean];
+	const args24: Argument[] = [Fmt.arg(args23[0], Bool.Display.fmt), Fmt.arg(args23[1], Bool.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"same: ",
+		" ",
+		"\n"
+	], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	return;
+}
+export function panicCaseOverflowInAVariant(): undefined {
+	bumped({
+		tag: "One",
+		value: 255
+	} satisfies Only);
+	return;
+}

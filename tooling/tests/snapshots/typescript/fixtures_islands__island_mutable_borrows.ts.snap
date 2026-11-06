@@ -1,0 +1,1024 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, I64, Isize, U8, U16, U32, F64, Bool, Str, Fmt, Formatter, print, Island, Vec, some, ok, panic, unwinding, Option, Result, Tuple, Range, ref, assignInPlace } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
+import { island } from "./fixtures_islands.island.ts";
+function dropGlue0(value: Holder): void {
+	drop(value);
+}
+type Point = {
+	x: number;
+	y: number;
+};
+export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
+}
+export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Point): Point {
+	return {
+		x: I32.Clone.clone(self.x),
+		y: I32.Clone.clone(self.y)
+	} satisfies Point;
+}
+export const impl1 = { clone: (arg0: Point) => {
+	return clone(arg0);
+} };
+type Direction = "North" | "East" | "South" | "West";
+export function fmt2(self: Direction, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "North") {
+		matched = true;
+		v = "North";
+	}
+	if (!matched && self === "East") {
+		matched = true;
+		v = "East";
+	}
+	if (!matched && self === "South") {
+		matched = true;
+		v = "South";
+	}
+	if (!matched && self === "West") {
+		matched = true;
+		v = "West";
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export const impl2 = { fmt: (arg0: Direction, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function clone2(self: Direction): Direction {
+	return self;
+}
+export const impl4 = { clone: (arg0: Direction) => {
+	return clone2(arg0);
+} };
+export const impl5 = { clone: (value: Direction): Direction => {
+	return value;
+} };
+export function eq(self: Direction, other: Direction): boolean {
+	const enum_: Direction = self;
+	const s: number = enum_ === "North" ? 0 : enum_ === "East" ? 1 : enum_ === "South" ? 2 : 3;
+	const enum_2: Direction = other;
+	return Isize.PartialEq.eq(s, enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
+}
+export const impl7 = { eq: (arg0: Direction, arg1: Direction) => {
+	return eq(arg0, arg1);
+} };
+type Shape = {
+	readonly tag: "Empty";
+} | {
+	readonly tag: "Circle";
+	0: number;
+} | {
+	readonly tag: "Label";
+	0: string;
+};
+export function fmt3(self: Shape, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Empty") {
+		matched = true;
+		return Formatter.writeStr(f, "Empty");
+	}
+	let __self0!: number;
+	if (!matched && true && self.tag === "Circle" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Circle", [__self0], [F64.Debug]);
+	}
+	let __self0_2!: string;
+	if (!matched && true && self.tag === "Label" && (__self0_2 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Label", [__self0_2], [Str.Debug]);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl8 = { fmt: (arg0: Shape, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+type Counter = {
+	count: number;
+	history: number[];
+};
+const Counter = { advance: function(self: Counter, by: number): number {
+	const call = Island.begin();
+	Island.of<Counter>({
+		encode: (writer2, value2) => {
+			Island.u32.encode(writer2, value2.count);
+			Island.vec(Island.u32).encode(writer2, value2.history);
+		},
+		decode: (reader2) => {
+			return {
+				count: Island.u32.decode(reader2),
+				history: Island.vec(Island.u32).decode(reader2)
+			};
+		}
+	}).encode(call, self);
+	Island.u32.encode(call, by);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:242", call, (changed) => {
+		assignInPlace(self, Island.of<Counter>({
+			encode: (writer, value) => {
+				Island.u32.encode(writer, value.count);
+				Island.vec(Island.u32).encode(writer, value.history);
+			},
+			decode: (reader) => {
+				return {
+					count: Island.u32.decode(reader),
+					history: Island.vec(Island.u32).decode(reader)
+				};
+			}
+		}).decode(changed));
+	});
+	const value3 = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value3;
+} };
+export function fmt4(self: Counter, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Counter", ["count", "history"], [self.count, self.history], [U32.Debug, Vec.Debug(U32.Debug)]);
+}
+export const impl9 = { fmt: (arg0: Counter, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+function bump(count: Ref<number>): undefined {
+	const call = Island.begin();
+	Island.u32.encode(call, count.v);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:243", call, (changed) => {
+		count.v = Island.u32.decode(changed);
+	});
+	Island.finish(answer);
+}
+function append(text: Ref<string>, suffix: string): number {
+	const call = Island.begin();
+	Island.text.encode(call, text.v);
+	Island.text.encode(call, suffix);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:244", call, (changed) => {
+		text.v = Island.text.decode(changed);
+	});
+	const value = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function push(numbers: number[], value: number): undefined {
+	const call = Island.begin();
+	Island.vec(Island.u8).encode(call, numbers);
+	Island.u8.encode(call, value);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:245", call, (changed) => {
+		assignInPlace(numbers, Island.vec(Island.u8).decode(changed));
+	});
+	Island.finish(answer);
+}
+function emptied(words: string[]): number {
+	const call = Island.begin();
+	Island.vec(Island.text).encode(call, words);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:246", call, (changed) => {
+		assignInPlace(words, Island.vec(Island.text).decode(changed));
+	});
+	const value = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function reverse(numbers: number[] | SliceMut<number>): undefined {
+	const call = Island.begin();
+	Island.vec(Island.u16).encode(call, Vec.toVec(numbers));
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:247", call, (changed) => {
+		Vec.copyFromSlice(numbers, Island.vec(Island.u16).decode(changed));
+	});
+	Island.finish(answer);
+}
+function swap(left: Ref<bigint>, right: Ref<bigint>): undefined {
+	const call = Island.begin();
+	Island.i64.encode(call, left.v);
+	Island.i64.encode(call, right.v);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:248", call, (changed) => {
+		left.v = Island.i64.decode(changed);
+		right.v = Island.i64.decode(changed);
+	});
+	Island.finish(answer);
+}
+function shift(point: Point, by: number): undefined {
+	const call = Island.begin();
+	Island.of<Point>({
+		encode: (writer2, value2) => {
+			Island.i32.encode(writer2, value2.x);
+			Island.i32.encode(writer2, value2.y);
+		},
+		decode: (reader2) => {
+			return {
+				x: Island.i32.decode(reader2),
+				y: Island.i32.decode(reader2)
+			};
+		}
+	}).encode(call, point);
+	Island.i32.encode(call, by);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:249", call, (changed) => {
+		assignInPlace(point, Island.of<Point>({
+			encode: (writer, value) => {
+				Island.i32.encode(writer, value.x);
+				Island.i32.encode(writer, value.y);
+			},
+			decode: (reader) => {
+				return {
+					x: Island.i32.decode(reader),
+					y: Island.i32.decode(reader)
+				};
+			}
+		}).decode(changed));
+	});
+	Island.finish(answer);
+}
+function turn(direction: Ref<Direction>): undefined {
+	const call = Island.begin();
+	Island.names<Direction>([
+		"North",
+		"East",
+		"South",
+		"West"
+	]).encode(call, direction.v);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:250", call, (changed) => {
+		direction.v = Island.names<Direction>([
+			"North",
+			"East",
+			"South",
+			"West"
+		]).decode(changed);
+	});
+	Island.finish(answer);
+}
+function grow(shape: Shape): undefined {
+	const call = Island.begin();
+	Island.of<Shape>({
+		encode: (writer2, value2) => {
+			if (value2.tag === "Empty") {
+				Island.writeVariant(writer2, 0);
+			} else if (value2.tag === "Circle") {
+				Island.writeVariant(writer2, 1);
+				Island.f64.encode(writer2, value2[0]);
+			} else {
+				Island.writeVariant(writer2, 2);
+				Island.text.encode(writer2, value2[0]);
+			}
+		},
+		decode: (reader5) => {
+			return Island.variant<Shape>(reader5, [
+				(reader6) => {
+					return { tag: "Empty" };
+				},
+				(reader7) => {
+					return {
+						tag: "Circle",
+						0: Island.f64.decode(reader7)
+					};
+				},
+				(reader8) => {
+					return {
+						tag: "Label",
+						0: Island.text.decode(reader8)
+					};
+				}
+			]);
+		}
+	}).encode(call, shape);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:251", call, (changed) => {
+		assignInPlace(shape, Island.of<Shape>({
+			encode: (writer, value) => {
+				if (value.tag === "Empty") {
+					Island.writeVariant(writer, 0);
+				} else if (value.tag === "Circle") {
+					Island.writeVariant(writer, 1);
+					Island.f64.encode(writer, value[0]);
+				} else {
+					Island.writeVariant(writer, 2);
+					Island.text.encode(writer, value[0]);
+				}
+			},
+			decode: (reader) => {
+				return Island.variant<Shape>(reader, [
+					(reader2) => {
+						return { tag: "Empty" };
+					},
+					(reader3) => {
+						return {
+							tag: "Circle",
+							0: Island.f64.decode(reader3)
+						};
+					},
+					(reader4) => {
+						return {
+							tag: "Label",
+							0: Island.text.decode(reader4)
+						};
+					}
+				]);
+			}
+		}).decode(changed));
+	});
+	Island.finish(answer);
+}
+function taken(slot: Ref<Option<string>>): Option<string> {
+	const call = Island.begin();
+	Island.option(Island.text).encode(call, slot.v);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:252", call, (changed) => {
+		slot.v = Island.option(Island.text).decode(changed);
+	});
+	const value = Island.option(Island.text).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function settled(outcome: Ref<Result<number, string>>): undefined {
+	const call = Island.begin();
+	Island.result(Island.u8, Island.text).encode(call, outcome.v);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:253", call, (changed) => {
+		outcome.v = Island.result(Island.u8, Island.text).decode(changed);
+	});
+	Island.finish(answer);
+}
+function rotate(values: number[]): undefined {
+	const call = Island.begin();
+	Island.array(Island.u8, 4).encode(call, values);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:254", call, (changed) => {
+		assignInPlace(values, Island.array(Island.u8, 4).decode(changed));
+	});
+	Island.finish(answer);
+}
+function relabel(pair: Ref<[number, string]>): undefined {
+	const call = Island.begin();
+	Island.of<[number, string]>({
+		encode: (writer2, value2) => {
+			Island.u8.encode(writer2, value2[0]);
+			Island.text.encode(writer2, value2[1]);
+		},
+		decode: (reader2) => {
+			return [Island.u8.decode(reader2), Island.text.decode(reader2)];
+		}
+	}).encode(call, pair.v);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:255", call, (changed) => {
+		pair.v = Island.of<[number, string]>({
+			encode: (writer, value) => {
+				Island.u8.encode(writer, value[0]);
+				Island.text.encode(writer, value[1]);
+			},
+			decode: (reader) => {
+				return [Island.u8.decode(reader), Island.text.decode(reader)];
+			}
+		}).decode(changed);
+	});
+	Island.finish(answer);
+}
+function longest(words: string[] | SliceMut<string>): string {
+	const call = Island.begin();
+	Island.vec(Island.text).encode(call, Vec.toVec(words));
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:256", call, (changed) => {
+		Vec.copyFromSlice(words, Island.vec(Island.text).decode(changed));
+	});
+	const value = Island.text.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function pushThenFail(numbers: number[], value: number): undefined {
+	const call = Island.begin();
+	Island.vec(Island.u8).encode(call, numbers);
+	Island.u8.encode(call, value);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:257", call, (changed) => {
+		assignInPlace(numbers, Island.vec(Island.u8).decode(changed));
+	});
+	Island.finish(answer);
+}
+type Holder = {
+	numbers: number[];
+};
+export function drop(self: Holder): undefined {
+	let v!: Arguments;
+	const args: [number[]] = [self.numbers] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["dropped holding ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	let count: number = 41;
+	bump(ref(() => {
+		return count;
+	}, (value: number) => {
+		count = value;
+	}));
+	let v!: Arguments;
+	const args: [number] = [count] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["bump: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let text: string = "caf";
+	const length: number = append(ref(() => {
+		return text;
+	}, (value2: string) => {
+		text = value2;
+	}), "é");
+	let v2!: Arguments;
+	const args3: [number, string] = [length, text] satisfies [number, string];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], Str.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"append: ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let numbers: number[] = [1, 2] satisfies number[];
+	push(numbers, 3);
+	push(numbers, 4);
+	let v3!: Arguments;
+	const args5: [number[]] = [numbers] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["push: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let words: string[] = [
+		"one",
+		"three",
+		"of"
+	] satisfies string[];
+	const found: string = longest(words);
+	let v4!: Arguments;
+	const args7: [string, string[]] = [found, words] satisfies [string, string[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Debug.fmt), Fmt.arg(args7[1], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"longest: ",
+		" then ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const count2: number = emptied(words);
+	let v5!: Arguments;
+	const args9: [number, string[]] = [count2, words] satisfies [number, string[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt), Fmt.arg(args9[1], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"emptied: ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let shorts: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[];
+	const slice: number[] = shorts;
+	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
+	reverse(Vec.sliceMut(slice2, 0, Vec.len(slice2)));
+	let v6!: Arguments;
+	const args11: [number[]] = [shorts] satisfies [number[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U16.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["reverse: ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	reverse(Vec.indexMutRange(shorts, Range.new(1, 4)));
+	let v7!: Arguments;
+	const args13: [number[]] = [shorts] satisfies [number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U16.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["reverse a part: ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let list: number[] = [
+		10,
+		20,
+		30
+	] satisfies number[];
+	reverse(list);
+	let v8!: Arguments;
+	const args15: [number[]] = [list] satisfies [number[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(U16.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["reverse a vector: ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let left!: bigint;
+	let right!: bigint;
+	let patternValue: [bigint, bigint] = [-9223372036854775808n, 9223372036854775807n] satisfies [bigint, bigint];
+	true && (left = patternValue[0], true) && (right = patternValue[1], true);
+	swap(ref(() => {
+		return left;
+	}, (value3: bigint) => {
+		left = value3;
+	}), ref(() => {
+		return right;
+	}, (value4: bigint) => {
+		right = value4;
+	}));
+	let v9!: Arguments;
+	const args17: [bigint, bigint] = [left, right] satisfies [bigint, bigint];
+	const args18: Argument[] = [Fmt.arg(args17[0], I64.Display.fmt), Fmt.arg(args17[1], I64.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"swap: ",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let point: Point = {
+		x: 1,
+		y: 1
+	} satisfies Point;
+	shift(point, 5);
+	let v10!: Arguments;
+	const args19: [Point] = [point] satisfies [Point];
+	const args20: Argument[] = [Fmt.arg(args19[0], impl0.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["shift: ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	bumpField(point);
+	let v11!: Arguments;
+	const args21: [Point] = [point] satisfies [Point];
+	const args22: Argument[] = [Fmt.arg(args21[0], impl0.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["a field: ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let counts: number[] = [
+		7,
+		8,
+		9
+	] satisfies number[];
+	bump(Vec.indexMut(counts, 1));
+	let v12!: Arguments;
+	const args23: [number[]] = [counts] satisfies [number[]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["an element: ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let direction: Direction = ("West" satisfies Direction) as Direction;
+	turn(ref(() => {
+		return direction;
+	}, (value5: Direction) => {
+		direction = value5;
+	}));
+	let v13!: Arguments;
+	const args25: [Direction, boolean] = [direction, eq(direction, ("North" satisfies Direction) as Direction)] satisfies [Direction, boolean];
+	const args26: Argument[] = [Fmt.arg(args25[0], impl2.fmt), Fmt.arg(args25[1], Bool.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose([
+		"turn: ",
+		" ",
+		"\n"
+	], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let shape: Shape = ({ tag: "Empty" } satisfies Shape) as Shape;
+	loop: for (const item of Range.new(0, 3)) {
+		const _: number = item;
+		grow(shape);
+		let v14!: Arguments;
+		const args27: [Shape] = [shape] satisfies [Shape];
+		const args28: Argument[] = [Fmt.arg(args27[0], impl8.fmt)] satisfies Argument[];
+		v14 = Fmt.compose(["grow: ", "\n"], args28, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v14);
+	}
+	let slot: Option<string> = some("held");
+	const first: Option<string> = taken(ref(() => {
+		return slot;
+	}, (value6: Option<string>) => {
+		slot = value6;
+	}));
+	const second: Option<string> = taken(ref(() => {
+		return slot;
+	}, (value7: Option<string>) => {
+		slot = value7;
+	}));
+	let v15!: Arguments;
+	const args29: [Option<string>, Option<string>, Option<string>] = [
+		first,
+		second,
+		slot
+	] satisfies [Option<string>, Option<string>, Option<string>];
+	const args30: Argument[] = [
+		Fmt.arg(args29[0], Option.Debug(Str.Debug).fmt),
+		Fmt.arg(args29[1], Option.Debug(Str.Debug).fmt),
+		Fmt.arg(args29[2], Option.Debug(Str.Debug).fmt)
+	] satisfies Argument[];
+	v15 = Fmt.compose([
+		"taken: ",
+		" ",
+		" ",
+		"\n"
+	], args30, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v15);
+	let outcome: Result<number, string> = ok(7);
+	settled(ref(() => {
+		return outcome;
+	}, (value8: Result<number, string>) => {
+		outcome = value8;
+	}));
+	let v16!: Arguments;
+	const args31: [Result<number, string>] = [outcome] satisfies [Result<number, string>];
+	const args32: Argument[] = [Fmt.arg(args31[0], Result.Debug(U8.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["settled: ", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	settled(ref(() => {
+		return outcome;
+	}, (value9: Result<number, string>) => {
+		outcome = value9;
+	}));
+	let v17!: Arguments;
+	const args33: [Result<number, string>] = [outcome] satisfies [Result<number, string>];
+	const args34: Argument[] = [Fmt.arg(args33[0], Result.Debug(U8.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v17 = Fmt.compose(["settled again: ", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let values: number[] = [
+		1,
+		2,
+		3,
+		4
+	] satisfies number[];
+	rotate(values);
+	let v18!: Arguments;
+	const args35: [number[]] = [values] satisfies [number[]];
+	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["rotate: ", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let pair: [number, string] = [9, "nine"] satisfies [number, string];
+	relabel(ref(() => {
+		return pair;
+	}, (value10: [number, string]) => {
+		pair = value10;
+	}));
+	let v19!: Arguments;
+	const args37: [[number, string]] = [pair] satisfies [[number, string]];
+	const args38: Argument[] = [Fmt.arg(args37[0], Tuple.Debug<[number, string]>([U8.Debug, Str.Debug]).fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["relabel: ", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	let counter: Counter = {
+		count: 0,
+		history: Vec.new() satisfies number[]
+	} satisfies Counter;
+	const first2: number = Counter.advance(counter, 2);
+	const second2: number = Counter.advance(counter, 5);
+	let v20!: Arguments;
+	const args39: [number, number] = [first2, second2] satisfies [number, number];
+	const args40: Argument[] = [Fmt.arg(args39[0], U32.Display.fmt), Fmt.arg(args39[1], U32.Display.fmt)] satisfies Argument[];
+	v20 = Fmt.compose([
+		"advance: ",
+		" ",
+		"\n"
+	], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v20);
+	let v21!: Arguments;
+	const args41: [Counter] = [counter] satisfies [Counter];
+	const args42: Argument[] = [Fmt.arg(args41[0], impl9.fmt)] satisfies Argument[];
+	v21 = Fmt.compose(["counter: ", "\n"], args42, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v21);
+	return;
+}
+function bumpField(point: Point): undefined {
+	let y: number = U32.cast(point.y, "i32");
+	bump(ref(() => {
+		return y;
+	}, (value: number) => {
+		y = value;
+	}));
+	const value2: number = I32.cast(y, "u32");
+	point.y = value2;
+	let x: number = U32.cast(point.x, "i32");
+	bump(ref(() => {
+		return x;
+	}, (value3: number) => {
+		x = value3;
+	}));
+	const value4: number = I32.cast(x, "u32");
+	point.x = value4;
+	return;
+}
+export function panicCaseWhatWasChangedBeforeAPanicStaysChanged(): undefined {
+	let holder: Holder = { numbers: [1] satisfies number[] } satisfies Holder;
+	{
+		let unwound = false;
+		try {
+			pushThenFail(holder.numbers, 2);
+			let v!: Arguments;
+			const args: [number[]] = [holder.numbers] satisfies [number[]];
+			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose(["after the first: ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			pushThenFail(holder.numbers, 200);
+			print(Fmt.compose(["never printed\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(holder);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(holder);
+			}
+		}
+	}
+}

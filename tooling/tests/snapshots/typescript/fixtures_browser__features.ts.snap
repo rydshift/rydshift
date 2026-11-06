@@ -1,0 +1,479 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Str, Fmt, Vec, some, ok, err, unwrapSome, panic, Option, Future, Browser } from "@rydshift/mirror";
+import type { Result, Context, Poll, Host, PromiseFuture } from "@rydshift/mirror";
+import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
+import { Detected } from "./deps/rydshift-0.1.0/web/host.ts";
+import { impl3941 } from "./deps/rydshift-0.1.0/web/sys.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0/web.ts";
+import type { ColorSelectionResult, ShareData, MediaCapabilitiesDecodingInfo, MediaDecodingConfiguration, VideoConfiguration, MediaDecodingType } from "./deps/rydshift-0.1.0/web/sys.ts";
+import type { EyeDropper, NavigatorShare, ShareDataFiles, ShareDataText } from "./deps/rydshift-0.1.0/web/sys/features.ts";
+export function shareFuture(window: Host.Window, title: string): Future<Result<boolean, Error_>> {
+	const window2: Host.Window = window;
+	const title2: string = title;
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, Result<boolean, Error_>, Context> {
+		const window3: Host.Window = window2;
+		const title3: string = title2;
+		let feature!: NavigatorShare;
+		let patternValue: Option<NavigatorShare> = Browser.detectMember(window3, "Navigator", "share") ? { _detected: void 0 } : null;
+		if (!(true && patternValue !== null && (feature = function(): NavigatorShare {
+			const copy2: NavigatorShare = unwrapSome<NavigatorShare>(patternValue);
+			return { _detected: copy2._detected } satisfies NavigatorShare;
+		}(), true))) {
+			return ok(false);
+		}
+		const field: Option<string> = some(Fmt.display(title3, Str.Display.fmt));
+		const base: ShareData = impl3941.default();
+		const data: ShareData = {
+			title: field,
+			files: base.files,
+			text: base.text,
+			url: base.url
+		} satisfies ShareData;
+		let v!: Result<undefined, unknown>;
+		let patternValue2: PromiseFuture<Result<undefined, unknown>> = Browser.promiseResult(() => {
+			return Browser.mapped(window3.navigator, (object_) => {
+				return Browser.gated(object_, "share").call(object_, Browser.mapped(data, (dictionary) => {
+					return {
+						...{},
+						...dictionary.files === null ? {} : { files: dictionary.files.value },
+						...dictionary.title === null ? {} : { title: dictionary.title },
+						...dictionary.text === null ? {} : { text: dictionary.text.value },
+						...dictionary.url === null ? {} : { url: dictionary.url }
+					};
+				}));
+			});
+		}, (settled) => {
+			return void 0;
+		});
+		let matched: boolean = false;
+		let __awaitee!: PromiseFuture<Result<undefined, unknown>>;
+		if (!matched && (__awaitee = patternValue2, true)) {
+			matched = true;
+			let polled!: Poll<Result<undefined, unknown>>;
+			while (true) {
+				polled = Browser.pollPromise(__awaitee, _taskContext);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v = polled[0];
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const try_: Result<undefined, unknown> = v;
+		if (!try_.ok) {
+			return err(impl0.from(try_.error));
+		}
+		try_.value;
+		return ok(true);
+	});
+}
+export function share(window: Host.Window, title: string): Promise<Result<boolean, Error_>> {
+	return Future.promise(shareFuture(window, title));
+}
+export function pickFuture(window: Host.Window): Future<Result<Option<string>, Error_>> {
+	const window2: Host.Window = window;
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, Result<Option<string>, Error_>, Context> {
+		const window3: Host.Window = window2;
+		let feature!: EyeDropper;
+		let patternValue: Option<EyeDropper> = Browser.detectGlobal(window3, "EyeDropper") ? { _detected: void 0 } : null;
+		if (!(true && patternValue !== null && (feature = function(): EyeDropper {
+			const copy2: EyeDropper = unwrapSome<EyeDropper>(patternValue);
+			return { _detected: copy2._detected } satisfies EyeDropper;
+		}(), true))) {
+			return ok(null);
+		}
+		let v!: Result<ColorSelectionResult, unknown>;
+		let patternValue2: PromiseFuture<Result<ColorSelectionResult, unknown>> = Browser.promiseResult(() => {
+			return new (Browser.gated(window3, "EyeDropper"))().open();
+		}, (settled) => {
+			return Browser.mapped(settled, (dictionary) => {
+				return { sRgbHex: dictionary.sRGBHex === void 0 ? null : dictionary.sRGBHex };
+			});
+		});
+		let matched: boolean = false;
+		let __awaitee!: PromiseFuture<Result<ColorSelectionResult, unknown>>;
+		if (!matched && (__awaitee = patternValue2, true)) {
+			matched = true;
+			let polled!: Poll<Result<ColorSelectionResult, unknown>>;
+			while (true) {
+				polled = Browser.pollPromise(__awaitee, _taskContext);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v = polled[0];
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const try_: Result<ColorSelectionResult, unknown> = v;
+		if (!try_.ok) {
+			return err(impl0.from(try_.error));
+		}
+		const picked: ColorSelectionResult = try_.value;
+		return ok(picked.sRgbHex);
+	});
+}
+export function pick(window: Host.Window): Promise<Result<Option<string>, Error_>> {
+	return Future.promise(pickFuture(window));
+}
+export function shareFileFuture(window: Host.Window, file: Host.File, text: string): Future<Result<boolean, Error_>> {
+	const window2: Host.Window = window;
+	const file2: Host.File = file;
+	const text2: string = text;
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, Result<boolean, Error_>, Context> {
+		const window3: Host.Window = window2;
+		const file3: Host.File = file2;
+		const text3: string = text2;
+		const navigator: Host.Navigator = window3.navigator;
+		let share2!: NavigatorShare;
+		let files!: ShareDataFiles;
+		let texts!: ShareDataText;
+		let patternValue: [Option<NavigatorShare>, Option<ShareDataFiles>, Option<ShareDataText>] = [
+			Browser.detectMember(window3, "Navigator", "share") ? { _detected: void 0 } : null,
+			Browser.detectArguments(navigator, [{
+				call: {
+					kind: "method",
+					member: "share"
+				},
+				leading: [],
+				route: [{
+					member: "files",
+					before: []
+				}],
+				value: void 0,
+				trailing: 0
+			}]) ? { _detected: void 0 } : null,
+			Browser.detectArguments(navigator, [{
+				call: {
+					kind: "method",
+					member: "share"
+				},
+				leading: [],
+				route: [{
+					member: "text",
+					before: [["files", void 0]]
+				}],
+				value: void 0,
+				trailing: 0
+			}, {
+				call: {
+					kind: "method",
+					member: "canShare"
+				},
+				leading: [],
+				route: [{
+					member: "text",
+					before: [["files", void 0]]
+				}],
+				value: void 0,
+				trailing: 0
+			}]) ? { _detected: void 0 } : null
+		] satisfies [Option<NavigatorShare>, Option<ShareDataFiles>, Option<ShareDataText>];
+		if (!(true && true && patternValue[0] !== null && (share2 = function(): NavigatorShare {
+			const copy2: NavigatorShare = unwrapSome<NavigatorShare>(patternValue[0]);
+			return { _detected: copy2._detected } satisfies NavigatorShare;
+		}(), true) && true && patternValue[1] !== null && (files = function(): ShareDataFiles {
+			const copy4: ShareDataFiles = unwrapSome<ShareDataFiles>(patternValue[1]);
+			return { _detected: copy4._detected } satisfies ShareDataFiles;
+		}(), true) && true && patternValue[2] !== null && (texts = function(): ShareDataText {
+			const copy6: ShareDataText = unwrapSome<ShareDataText>(patternValue[2]);
+			return { _detected: copy6._detected } satisfies ShareDataText;
+		}(), true))) {
+			return ok(false);
+		}
+		const copy7: ShareDataFiles = files;
+		const field: Option<Detected<ShareDataFiles, Host.File[]>> = some(Detected.make<ShareDataFiles, Host.File[]>({ _detected: copy7._detected } satisfies ShareDataFiles, [file3] satisfies Host.File[]));
+		const copy8: ShareDataText = texts;
+		const field2: Option<Detected<ShareDataText, string>> = some(Detected.make<ShareDataText, string>({ _detected: copy8._detected } satisfies ShareDataText, Fmt.display(text3, Str.Display.fmt)));
+		const base: ShareData = impl3941.default();
+		const data: ShareData = {
+			files: field,
+			text: field2,
+			title: base.title,
+			url: base.url
+		} satisfies ShareData;
+		let v!: Result<undefined, unknown>;
+		let patternValue2: PromiseFuture<Result<undefined, unknown>> = Browser.promiseResult(() => {
+			return Browser.mapped(navigator, (object_) => {
+				return Browser.gated(object_, "share").call(object_, Browser.mapped(data, (dictionary) => {
+					return {
+						...{},
+						...dictionary.files === null ? {} : { files: dictionary.files.value },
+						...dictionary.title === null ? {} : { title: dictionary.title },
+						...dictionary.text === null ? {} : { text: dictionary.text.value },
+						...dictionary.url === null ? {} : { url: dictionary.url }
+					};
+				}));
+			});
+		}, (settled) => {
+			return void 0;
+		});
+		let matched: boolean = false;
+		let __awaitee!: PromiseFuture<Result<undefined, unknown>>;
+		if (!matched && (__awaitee = patternValue2, true)) {
+			matched = true;
+			let polled!: Poll<Result<undefined, unknown>>;
+			while (true) {
+				polled = Browser.pollPromise(__awaitee, _taskContext);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v = polled[0];
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const try_: Result<undefined, unknown> = v;
+		if (!try_.ok) {
+			return err(impl0.from(try_.error));
+		}
+		try_.value;
+		return ok(true);
+	});
+}
+export function shareFile(window: Host.Window, file: Host.File, text: string): Promise<Result<boolean, Error_>> {
+	return Future.promise(shareFileFuture(window, file, text));
+}
+export function decodesFuture(window: Host.Window, contentType: string): Future<Result<[boolean, boolean], Error_>> {
+	const window2: Host.Window = window;
+	const contentType2: string = contentType;
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, Result<[boolean, boolean], Error_>, Context> {
+		const window3: Host.Window = window2;
+		const contentType3: string = contentType2;
+		const configuration: MediaDecodingConfiguration = {
+			video: some({
+				contentType: Fmt.display(contentType3, Str.Display.fmt),
+				width: 640,
+				height: 480,
+				bitrate: 10000n,
+				framerate: 30,
+				hasAlphaChannel: null,
+				hdrMetadataType: null,
+				colorGamut: null,
+				transferFunction: null,
+				scalabilityMode: null,
+				spatialScalability: null
+			} satisfies VideoConfiguration),
+			audio: null,
+			type: ({ tag: "File" } satisfies MediaDecodingType) as MediaDecodingType,
+			keySystemConfiguration: null
+		} satisfies MediaDecodingConfiguration;
+		let v!: Result<MediaCapabilitiesDecodingInfo, unknown>;
+		let patternValue: PromiseFuture<Result<MediaCapabilitiesDecodingInfo, unknown>> = Browser.promiseResult(() => {
+			return window3.navigator.mediaCapabilities.decodingInfo(Browser.mapped(configuration, (dictionary) => {
+				return {
+					...{ type: Browser.toEnumeration(dictionary.type.tag, {
+						File: "file",
+						MediaSource: "media-source",
+						Webrtc: "webrtc"
+					}) },
+					...dictionary.video === null ? {} : { video: Browser.mapped(dictionary.video, (dictionary_2) => {
+						return {
+							...{
+								contentType: dictionary_2.contentType,
+								width: dictionary_2.width,
+								height: dictionary_2.height,
+								bitrate: Browser.toNumber(dictionary_2.bitrate),
+								framerate: dictionary_2.framerate
+							},
+							...dictionary_2.hasAlphaChannel === null ? {} : { hasAlphaChannel: dictionary_2.hasAlphaChannel },
+							...dictionary_2.hdrMetadataType === null ? {} : { hdrMetadataType: Browser.toEnumeration(dictionary_2.hdrMetadataType, {
+								SmpteSt2086: "smpteSt2086",
+								SmpteSt209410: "smpteSt2094-10",
+								SmpteSt209440: "smpteSt2094-40"
+							}) },
+							...dictionary_2.colorGamut === null ? {} : { colorGamut: Browser.toEnumeration(dictionary_2.colorGamut, {
+								Srgb: "srgb",
+								P3: "p3",
+								Rec2020: "rec2020"
+							}) },
+							...dictionary_2.transferFunction === null ? {} : { transferFunction: Browser.toEnumeration(dictionary_2.transferFunction, {
+								Srgb: "srgb",
+								Pq: "pq",
+								Hlg: "hlg"
+							}) },
+							...dictionary_2.scalabilityMode === null ? {} : { scalabilityMode: dictionary_2.scalabilityMode },
+							...dictionary_2.spatialScalability === null ? {} : { spatialScalability: dictionary_2.spatialScalability }
+						};
+					}) },
+					...dictionary.audio === null ? {} : { audio: Browser.mapped(dictionary.audio, (dictionary_3) => {
+						return {
+							...{ contentType: dictionary_3.contentType },
+							...dictionary_3.channels === null ? {} : { channels: dictionary_3.channels },
+							...dictionary_3.bitrate === null ? {} : { bitrate: Browser.toNumber(dictionary_3.bitrate) },
+							...dictionary_3.samplerate === null ? {} : { samplerate: dictionary_3.samplerate },
+							...dictionary_3.spatialRendering === null ? {} : { spatialRendering: dictionary_3.spatialRendering }
+						};
+					}) },
+					...dictionary.keySystemConfiguration === null ? {} : { keySystemConfiguration: Browser.mapped(dictionary.keySystemConfiguration.value, (dictionary_4) => {
+						return {
+							...{ keySystem: dictionary_4.keySystem },
+							...dictionary_4.initDataType === null ? {} : { initDataType: dictionary_4.initDataType },
+							...dictionary_4.distinctiveIdentifier === null ? {} : { distinctiveIdentifier: Browser.toEnumeration(dictionary_4.distinctiveIdentifier, {
+								Required: "required",
+								Optional: "optional",
+								NotAllowed: "not-allowed"
+							}) },
+							...dictionary_4.persistentState === null ? {} : { persistentState: Browser.toEnumeration(dictionary_4.persistentState, {
+								Required: "required",
+								Optional: "optional",
+								NotAllowed: "not-allowed"
+							}) },
+							...dictionary_4.sessionTypes === null ? {} : { sessionTypes: dictionary_4.sessionTypes },
+							...dictionary_4.audio === null ? {} : { audio: Browser.mapped(dictionary_4.audio, (dictionary_5) => {
+								return {
+									...{},
+									...dictionary_5.robustness === null ? {} : { robustness: dictionary_5.robustness },
+									...dictionary_5.encryptionScheme === null ? {} : { encryptionScheme: unwrapSome(dictionary_5.encryptionScheme) }
+								};
+							}) },
+							...dictionary_4.video === null ? {} : { video: Browser.mapped(dictionary_4.video, (dictionary_6) => {
+								return {
+									...{},
+									...dictionary_6.robustness === null ? {} : { robustness: dictionary_6.robustness },
+									...dictionary_6.encryptionScheme === null ? {} : { encryptionScheme: unwrapSome(dictionary_6.encryptionScheme) }
+								};
+							}) }
+						};
+					}) }
+				};
+			}));
+		}, (settled) => {
+			return Browser.mapped(settled, (dictionary_7) => {
+				return {
+					supported: dictionary_7.supported,
+					smooth: dictionary_7.smooth,
+					powerEfficient: dictionary_7.powerEfficient,
+					keySystemAccess: dictionary_7.keySystemAccess === void 0 ? null : dictionary_7.keySystemAccess,
+					configuration: dictionary_7.configuration === void 0 ? null : Browser.mapped(dictionary_7.configuration, (dictionary_8) => {
+						return {
+							video: dictionary_8.video === void 0 ? null : Browser.mapped(dictionary_8.video, (dictionary_9) => {
+								return {
+									contentType: dictionary_9.contentType,
+									width: dictionary_9.width,
+									height: dictionary_9.height,
+									bitrate: Browser.toBigint(dictionary_9.bitrate),
+									framerate: dictionary_9.framerate,
+									hasAlphaChannel: dictionary_9.hasAlphaChannel === void 0 ? null : dictionary_9.hasAlphaChannel,
+									hdrMetadataType: dictionary_9.hdrMetadataType === void 0 ? null : Browser.fromEnumeration(dictionary_9.hdrMetadataType, {
+										smpteSt2086: "SmpteSt2086",
+										"smpteSt2094-10": "SmpteSt209410",
+										"smpteSt2094-40": "SmpteSt209440"
+									}, "HdrMetadataType"),
+									colorGamut: dictionary_9.colorGamut === void 0 ? null : Browser.fromEnumeration(dictionary_9.colorGamut, {
+										srgb: "Srgb",
+										p3: "P3",
+										rec2020: "Rec2020"
+									}, "ColorGamut"),
+									transferFunction: dictionary_9.transferFunction === void 0 ? null : Browser.fromEnumeration(dictionary_9.transferFunction, {
+										srgb: "Srgb",
+										pq: "Pq",
+										hlg: "Hlg"
+									}, "TransferFunction"),
+									scalabilityMode: dictionary_9.scalabilityMode === void 0 ? null : dictionary_9.scalabilityMode,
+									spatialScalability: dictionary_9.spatialScalability === void 0 ? null : dictionary_9.spatialScalability
+								};
+							}),
+							audio: dictionary_8.audio === void 0 ? null : Browser.mapped(dictionary_8.audio, (dictionary_10) => {
+								return {
+									contentType: dictionary_10.contentType,
+									channels: dictionary_10.channels === void 0 ? null : dictionary_10.channels,
+									bitrate: dictionary_10.bitrate === void 0 ? null : Browser.toBigint(dictionary_10.bitrate),
+									samplerate: dictionary_10.samplerate === void 0 ? null : dictionary_10.samplerate,
+									spatialRendering: dictionary_10.spatialRendering === void 0 ? null : dictionary_10.spatialRendering
+								};
+							}),
+							type: Browser.fromEnumeration(dictionary_8.type, {
+								file: { tag: "File" },
+								"media-source": { tag: "MediaSource" },
+								webrtc: {
+									tag: "Webrtc",
+									0: { _detected: void 0 }
+								}
+							}, "MediaDecodingType"),
+							keySystemConfiguration: dictionary_8.keySystemConfiguration === void 0 ? null : {
+								feature: { _detected: void 0 },
+								value: Browser.mapped(dictionary_8.keySystemConfiguration, (dictionary_11) => {
+									return {
+										keySystem: dictionary_11.keySystem,
+										initDataType: dictionary_11.initDataType === void 0 ? null : dictionary_11.initDataType,
+										distinctiveIdentifier: dictionary_11.distinctiveIdentifier === void 0 ? null : Browser.fromEnumeration(dictionary_11.distinctiveIdentifier, {
+											required: "Required",
+											optional: "Optional",
+											"not-allowed": "NotAllowed"
+										}, "MediaKeysRequirement"),
+										persistentState: dictionary_11.persistentState === void 0 ? null : Browser.fromEnumeration(dictionary_11.persistentState, {
+											required: "Required",
+											optional: "Optional",
+											"not-allowed": "NotAllowed"
+										}, "MediaKeysRequirement"),
+										sessionTypes: dictionary_11.sessionTypes === void 0 ? null : Browser.fromSequence(dictionary_11.sessionTypes),
+										audio: dictionary_11.audio === void 0 ? null : Browser.mapped(dictionary_11.audio, (dictionary_12) => {
+											return {
+												robustness: dictionary_12.robustness === void 0 ? null : dictionary_12.robustness,
+												encryptionScheme: dictionary_12.encryptionScheme === void 0 ? null : some(dictionary_12.encryptionScheme ?? null)
+											};
+										}),
+										video: dictionary_11.video === void 0 ? null : Browser.mapped(dictionary_11.video, (dictionary_13) => {
+											return {
+												robustness: dictionary_13.robustness === void 0 ? null : dictionary_13.robustness,
+												encryptionScheme: dictionary_13.encryptionScheme === void 0 ? null : some(dictionary_13.encryptionScheme ?? null)
+											};
+										})
+									};
+								})
+							}
+						};
+					})
+				};
+			});
+		});
+		let matched: boolean = false;
+		let __awaitee!: PromiseFuture<Result<MediaCapabilitiesDecodingInfo, unknown>>;
+		if (!matched && (__awaitee = patternValue, true)) {
+			matched = true;
+			let polled!: Poll<Result<MediaCapabilitiesDecodingInfo, unknown>>;
+			while (true) {
+				polled = Browser.pollPromise(__awaitee, _taskContext);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v = polled[0];
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const try_: Result<MediaCapabilitiesDecodingInfo, unknown> = v;
+		if (!try_.ok) {
+			return err(impl0.from(try_.error));
+		}
+		const info: MediaCapabilitiesDecodingInfo = try_.value;
+		const webrtc: boolean = Option.isSomeAnd(info.configuration, (answered: MediaDecodingConfiguration): boolean => {
+			let matched2: boolean = false;
+			if (!matched2 && true && answered.type.tag === "Webrtc" && true) {
+				matched2 = true;
+				return true;
+			}
+			if (!matched2 && true) {
+				matched2 = true;
+				return false;
+			}
+			return panic("internal error: entered unreachable code: no match arm matched");
+		});
+		return ok([info.supported, webrtc] satisfies [boolean, boolean]);
+	});
+}
+export function decodes(window: Host.Window, contentType: string): Promise<Result<[boolean, boolean], Error_>> {
+	return Future.promise(decodesFuture(window, contentType));
+}

@@ -1,0 +1,175 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U16, U32, U64, Fmt, print, Island, Vec } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { island } from "./fixtures_islands.island.ts";
+type Bytes = {
+	0: number[];
+};
+const Bytes = { len: function(self: Bytes): number {
+	return U32.cast(Vec.len(self[0]), "usize");
+} };
+function sum(bytes: Bytes): number {
+	const call = Island.begin();
+	Island.of<Bytes>({
+		encode: (writer, value) => {
+			Island.vec(Island.u8).encode(writer, value[0]);
+		},
+		decode: (reader) => {
+			return { 0: Island.vec(Island.u8).decode(reader) };
+		}
+	}).encode(call, bytes);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:136", call);
+	const value2 = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+function firstWord(bytes: number[]): bigint {
+	const call = Island.begin();
+	Island.vec(Island.u8).encode(call, bytes);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:137", call);
+	const value = Island.u64.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function firstHalf(bytes: number[]): number {
+	const call = Island.begin();
+	Island.vec(Island.u8).encode(call, bytes);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:138", call);
+	const value = Island.u16.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function tableSum(scale: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:139", Island.u32.lower(scale)));
+}
+export function main(): undefined {
+	const bytes: Bytes = { 0: [
+		1,
+		2,
+		3,
+		250
+	] satisfies number[] } satisfies Bytes;
+	let v!: Arguments;
+	const args: [number, number] = [sum(bytes), Bytes.len(bytes)] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"sum: ",
+		" of ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [bigint, bigint] = [firstWord([
+		1,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		128,
+		9
+	] satisfies number[]), firstWord([
+		1,
+		2,
+		3
+	] satisfies number[])] satisfies [bigint, bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], U64.Display.fmt), Fmt.arg(args3[1], U64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"first word: ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number, number] = [firstHalf([
+		1,
+		2,
+		3
+	] satisfies number[]), firstHalf([9] satisfies number[])] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U16.Display.fmt), Fmt.arg(args5[1], U16.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"first half: ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [tableSum(2)] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["table sum: ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}

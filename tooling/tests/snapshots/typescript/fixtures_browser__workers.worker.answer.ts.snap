@@ -1,0 +1,41 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Island, Browser } from "@rydshift/mirror";
+import { answer as answer2 } from "./workers.ts";
+import type { Job as Job2, Answer as Answer2 } from "./workers.ts";
+Browser.serveWorker(answer2, Island.of<Job2>({
+	encode: (writer, value) => {
+		if (value.tag === "Sum") {
+			Island.writeVariant(writer, 0);
+			Island.vec(Island.u32).encode(writer, value[0]);
+		} else {
+			Island.writeVariant(writer, 1);
+			Island.text.encode(writer, value[0]);
+		}
+	},
+	decode: (reader) => {
+		return Island.variant<Job2>(reader, [(reader2) => {
+			return {
+				tag: "Sum",
+				0: Island.vec(Island.u32).decode(reader2)
+			};
+		}, (reader3) => {
+			return {
+				tag: "Echo",
+				0: Island.text.decode(reader3)
+			};
+		}]);
+	}
+}), Island.of<Answer2>({
+	encode: (writer2, value2) => {
+		Island.u32.encode(writer2, value2.asked);
+		Island.text.encode(writer2, value2.text);
+	},
+	decode: (reader4) => {
+		return {
+			asked: Island.u32.decode(reader4),
+			text: Island.text.decode(reader4)
+		};
+	}
+}));

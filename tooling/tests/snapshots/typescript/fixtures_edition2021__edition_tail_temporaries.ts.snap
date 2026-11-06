@@ -1,0 +1,264 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Usize, Str, Fmt, print, some, panic, unwinding, Option } from "@rydshift/mirror";
+import type { Arguments, Argument, OrderingType } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+type Noisy = {
+	0: string;
+};
+const Noisy = { len: function(self: Noisy): number {
+	return Str.len(self[0]);
+} };
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function make(name: string): Noisy {
+	let v!: Arguments;
+	const args: [string] = [name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["make ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return { 0: name } satisfies Noisy;
+}
+function tail(): number {
+	let tmp!: Noisy | undefined;
+	{
+		let unwound2 = false;
+		try {
+			const _local: Noisy = make("local");
+			{
+				let unwound = false;
+				try {
+					const t: Noisy = make("tail temporary");
+					tmp = t;
+					return Noisy.len(t);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue0(_local);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue0(_local);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [tail()] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["tail ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v3!: number;
+	let tmp!: Noisy | undefined;
+	{
+		let unwound2 = false;
+		try {
+			let v2!: number;
+			const _inner: Noisy = make("inner");
+			{
+				let unwound = false;
+				try {
+					const t: Noisy = make("block temporary");
+					tmp = t;
+					v2 = Noisy.len(t);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue0(_inner);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue0(_inner);
+					}
+				}
+			}
+			v3 = v2;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
+	const value: number = v3;
+	let v4!: Arguments;
+	const args3: [number] = [value] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["block ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let tmp2!: Noisy | undefined;
+	{
+		let unwound3 = false;
+		try {
+			let length!: number;
+			const t2: Noisy = make("scrutinee");
+			tmp2 = t2;
+			let patternValue: Option<number> = Option.filter(some(Noisy.len(t2)), (length2: number): boolean => {
+				const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(length2, 100);
+				return false || ordering === "Greater";
+			});
+			if (true && patternValue !== null && (length = patternValue, true)) {
+				let v5!: Arguments;
+				const args5: [number] = [length] satisfies [number];
+				const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+				v5 = Fmt.compose(["long ", "\n"], args6, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v5);
+			} else {
+				print(Fmt.compose(["else branch\n"], [], []));
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			}
+		}
+	}
+	let tmp3!: Noisy | undefined;
+	{
+		let unwound4 = false;
+		try {
+			const t3: Noisy = make("matched");
+			tmp3 = t3;
+			let patternValue2: number = Noisy.len(t3);
+			let matched: boolean = false;
+			if (!matched && patternValue2 === 7) {
+				matched = true;
+				print(Fmt.compose(["seven\n"], [], []));
+			}
+			let other!: number;
+			if (!matched && (other = patternValue2, true)) {
+				matched = true;
+				let v6!: Arguments;
+				const args7: [number] = [other] satisfies [number];
+				const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+				v6 = Fmt.compose(["other ", "\n"], args8, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v6);
+			}
+			if (!matched) {
+				panic("internal error: entered unreachable code: no match arm matched");
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (tmp3 !== void 0) {
+					dropGlue0(tmp3);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (tmp3 !== void 0) {
+					dropGlue0(tmp3);
+				}
+			}
+		}
+	}
+	print(Fmt.compose(["end\n"], [], []));
+	return;
+}

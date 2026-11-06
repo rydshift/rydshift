@@ -1,0 +1,39 @@
+---
+source: tooling/tests/generated.rs
+---
+import { island } from "./island_binary_exit.island.ts";
+import { Fmt, print, Process, Island, unwinding } from "@rydshift/mirror";
+function dropGlue0(value: Guard): void {
+	drop(value);
+}
+type Guard = {};
+export function drop(self: Guard): undefined {
+	print(Fmt.compose(["never dropped\n"], [], []));
+	return;
+}
+function leave(status: number): undefined {
+	Island.call(island, "rydshift:bin:island_binary_exit:island:3", Island.i32.lower(status));
+}
+function main(): undefined {
+	const _guard: Guard = {} satisfies Guard;
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["started\n"], [], []));
+			leave(3);
+			print(Fmt.compose(["never printed\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(_guard);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(_guard);
+			}
+		}
+	}
+}
+Process.run(main);

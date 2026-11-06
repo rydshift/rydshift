@@ -1,0 +1,69 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Fmt, print, Island } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { island } from "./fixtures_islands.island.ts";
+export function nextTicket(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:324"));
+}
+export function ticketsHandedOut(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:325"));
+}
+export function main(): undefined {
+	const first: number = nextTicket();
+	const second: number = nextTicket();
+	let v!: Arguments;
+	const args: [number, number, number] = [
+		ticketsHandedOut(),
+		first,
+		second
+	] satisfies [number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[1], U32.Display.fmt),
+		Fmt.arg(args[2], U32.Display.fmt),
+		Fmt.arg(args[0], U32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"tickets: ",
+		" ",
+		", ",
+		" handed out\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}

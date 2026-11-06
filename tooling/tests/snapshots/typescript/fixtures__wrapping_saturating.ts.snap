@@ -1,0 +1,2024 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I8, I16, I32, I64, U8, U16, U32, U64, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, panic, unwinding, Option, ref, Ordering, HashMap, HashSet, Iter, RandomState } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+type Counters = {
+	turns: number;
+	level: number;
+};
+export function fmt(self: Counters, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Counters", ["turns", "level"], [self.turns, self.level], [U8.Debug, I8.Debug]);
+}
+export const impl0 = { fmt: (arg0: Counters, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Counters): Counters {
+	const copy: Counters = self;
+	return {
+		turns: copy.turns,
+		level: copy.level
+	} satisfies Counters;
+}
+export const impl2 = { clone: (arg0: Counters) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Counters): Counters => {
+	const copy2: Counters = value;
+	return {
+		turns: copy2.turns,
+		level: copy2.level
+	} satisfies Counters;
+} };
+export function eq(self: Counters, other: Counters): boolean {
+	return U8.PartialEq.eq(self.turns, other.turns) && I8.PartialEq.eq(self.level, other.level);
+}
+export const impl5 = { eq: (arg0: Counters, arg1: Counters) => {
+	return eq(arg0, arg1);
+} };
+export function assertFieldsAreEq(self: Counters): undefined {
+	return;
+}
+export function partialCmp(self: Counters, other: Counters): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export const impl7 = { partialCmp: (arg0: Counters, arg1: Counters) => {
+	return partialCmp(arg0, arg1);
+} };
+export function cmp(self: Counters, other: Counters): OrderingType {
+	let patternValue: OrderingType = U8.Ord.cmp(self.turns, other.turns);
+	let matched: boolean = false;
+	if (!matched && true && patternValue === Ordering.Equal) {
+		matched = true;
+		return I8.Ord.cmp(self.level, other.level);
+	}
+	let cmp2!: OrderingType;
+	if (!matched && (cmp2 = patternValue, true)) {
+		matched = true;
+		return cmp2;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl8 = { cmp: (arg0: Counters, arg1: Counters) => {
+	return cmp(arg0, arg1);
+} };
+export function hash<__H>(self: Counters, state: Hasher, drop0?: (value: __H) => void): undefined {
+	U8.Hash.hash(self.turns, state);
+	return I8.Hash.hash(self.level, state);
+}
+export const impl9 = { hash: <__H>(arg0: Counters, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export function default_(): Counters {
+	return {
+		turns: U8.Default.default() satisfies number,
+		level: I8.Default.default() satisfies number
+	} satisfies Counters;
+}
+export const impl10 = { default: () => {
+	return default_();
+} };
+function doubled<T>(value: T, dictionary1: {
+	readonly add: (left: T, right: T) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}, dictionary3: {
+	readonly clone: (value: T) => T;
+}): T {
+	return dictionary1.add(dictionary2.clone(value), dictionary2.clone(value));
+}
+function negated<T>(value: T, dictionary1: {
+	readonly neg: (value: T) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, drop0?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary1.neg(value);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function shown<T>(value: T, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): string {
+	{
+		let unwound = false;
+		try {
+			let v!: string;
+			let v2!: Arguments;
+			const args: [T] = [value] satisfies [T];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["[", "]"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function wrapping(): undefined {
+	const big: number = 250;
+	const small: number = 10;
+	let v!: Arguments;
+	const args: [number, number, number] = [
+		{ add: U8.wrappingAdd }.add(big, small),
+		{ sub: U8.wrappingSub }.sub(small, big),
+		{ mul: U8.wrappingMul }.mul(big, small)
+	] satisfies [number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U8.Display.fmt),
+		Fmt.arg(args[1], U8.Display.fmt),
+		Fmt.arg(args[2], U8.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"add ",
+		" sub ",
+		" mul ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number, number] = [{ div: U8.wrappingDiv }.div(big, small), { rem: U8.wrappingRem }.rem(big, 7)] satisfies [number, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt), Fmt.arg(args3[1], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"div ",
+		" rem ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [{ div: I8.wrappingDiv }.div(-128, -1)] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I8.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["min div ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [{ rem: I8.wrappingRem }.rem(-128, -1)] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], I8.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["min rem ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number, number, number, number] = [
+		U8.BitAnd.bitand(big, small),
+		U8.BitOr.bitor(big, small),
+		U8.BitXor.bitxor(big, small),
+		U8.Not.not(small)
+	] satisfies [number, number, number, number];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], U8.Display.fmt),
+		Fmt.arg(args9[1], U8.Display.fmt),
+		Fmt.arg(args9[2], U8.Display.fmt),
+		Fmt.arg(args9[3], U8.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"and ",
+		" or ",
+		" xor ",
+		" not ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number, number] = [{ neg: U8.wrappingNeg }.neg(small), { neg: I32.wrappingNeg }.neg(-2147483648)] satisfies [number, number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U8.Display.fmt), Fmt.arg(args11[1], I32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"neg ",
+		" neg signed ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number, number] = [{ shl: U8.wrappingShl }.shl(1, 9), { shr: U8.wrappingShr }.shr(128, 10)] satisfies [number, number];
+	const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt), Fmt.arg(args13[1], U8.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"shl ",
+		" shr ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number, number, number] = [
+		{ add: U8.wrappingAdd }.add(big, small),
+		{ add: U8.wrappingAdd }.add(big, small),
+		{ add: U8.wrappingAdd }.add(big, small)
+	] satisfies [number, number, number];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], U8.Display.fmt),
+		Fmt.arg(args15[1], U8.Display.fmt),
+		Fmt.arg(args15[2], U8.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"by reference ",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [number, number] = [{ neg: U8.wrappingNeg }.neg(small), U8.Not.not(small)] satisfies [number, number];
+	const args18: Argument[] = [Fmt.arg(args17[0], U8.Display.fmt), Fmt.arg(args17[1], U8.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"neg by reference ",
+		" not by reference ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let counted: number = 200;
+	({ addAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.wrappingAdd(left.v, right);
+	} }).addAssign(ref(() => {
+		return counted;
+	}, (value: number) => {
+		counted = value;
+	}), 100);
+	({ addAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.wrappingAdd(left.v, right);
+	} }).addAssign(ref(() => {
+		return counted;
+	}, (value2: number) => {
+		counted = value2;
+	}), 7);
+	({ subAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.wrappingSub(left.v, right);
+	} }).subAssign(ref(() => {
+		return counted;
+	}, (value3: number) => {
+		counted = value3;
+	}), 1);
+	({ mulAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.wrappingMul(left.v, right);
+	} }).mulAssign(ref(() => {
+		return counted;
+	}, (value4: number) => {
+		counted = value4;
+	}), 3);
+	({ divAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.wrappingDiv(left.v, right);
+	} }).divAssign(ref(() => {
+		return counted;
+	}, (value5: number) => {
+		counted = value5;
+	}), 2);
+	({ remAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.wrappingRem(left.v, right);
+	} }).remAssign(ref(() => {
+		return counted;
+	}, (value6: number) => {
+		counted = value6;
+	}), 50);
+	({ bitandAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.BitAnd.bitand(left.v, right);
+	} }).bitandAssign(ref(() => {
+		return counted;
+	}, (value7: number) => {
+		counted = value7;
+	}), 255);
+	({ bitorAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.BitOr.bitor(left.v, right);
+	} }).bitorAssign(ref(() => {
+		return counted;
+	}, (value8: number) => {
+		counted = value8;
+	}), 1);
+	({ bitxorAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.BitXor.bitxor(left.v, right);
+	} }).bitxorAssign(ref(() => {
+		return counted;
+	}, (value9: number) => {
+		counted = value9;
+	}), 2);
+	({ shlAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.wrappingShl(left.v, right);
+	} }).shlAssign(ref(() => {
+		return counted;
+	}, (value10: number) => {
+		counted = value10;
+	}), 3);
+	({ shrAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.wrappingShr(left.v, right);
+	} }).shrAssign(ref(() => {
+		return counted;
+	}, (value11: number) => {
+		counted = value11;
+	}), 1);
+	let v10!: Arguments;
+	const args19: [number] = [counted] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], U8.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["assigned ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	counted = 255;
+	counted = U8.add(counted, 0);
+	const field: Ref<number> = ref(() => {
+		return counted;
+	}, (value12: number) => {
+		counted = value12;
+	});
+	field.v = U8.sub(field.v, 5);
+	let v11!: Arguments;
+	const args21: [number] = [counted] satisfies [number];
+	const args22: Argument[] = [Fmt.arg(args21[0], U8.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["field ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let inner!: number;
+	true && true && (inner = counted, true);
+	let v12!: Arguments;
+	const args23: [number] = [inner] satisfies [number];
+	const args24: Argument[] = [Fmt.arg(args23[0], U8.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["pattern ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let patternValue: number = 3;
+	let matched: boolean = false;
+	if (!matched && true && true && patternValue === 0) {
+		matched = true;
+		print(Fmt.compose(["zero\n"], [], []));
+		return;
+	}
+	let other!: number;
+	if (!matched && true && true && (other = patternValue, true)) {
+		matched = true;
+		let v13!: Arguments;
+		const args25: [number] = [other] satisfies [number];
+		const args26: Argument[] = [Fmt.arg(args25[0], U16.Display.fmt)] satisfies Argument[];
+		v13 = Fmt.compose(["matched ", "\n"], args26, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v13);
+		return;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+function saturating(): undefined {
+	const big: number = 120;
+	const small: number = -100;
+	let v!: Arguments;
+	const args: [number, number, number] = [
+		{ add: I8.saturatingAdd }.add(big, big),
+		{ sub: I8.saturatingSub }.sub(small, big),
+		{ mul: I8.saturatingMul }.mul(big, small)
+	] satisfies [number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], I8.Display.fmt),
+		Fmt.arg(args[1], I8.Display.fmt),
+		Fmt.arg(args[2], I8.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"add ",
+		" sub ",
+		" mul ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number, number] = [{ div: I8.saturatingDiv }.div(-128, -1), I8.Rem.rem(big, 7)] satisfies [number, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I8.Display.fmt), Fmt.arg(args3[1], I8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"div ",
+		" rem ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number, number, number, number] = [
+		I8.BitAnd.bitand(big, small),
+		I8.BitOr.bitor(big, small),
+		I8.BitXor.bitxor(big, small),
+		I8.Not.not(big)
+	] satisfies [number, number, number, number];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], I8.Display.fmt),
+		Fmt.arg(args5[1], I8.Display.fmt),
+		Fmt.arg(args5[2], I8.Display.fmt),
+		Fmt.arg(args5[3], I8.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"and ",
+		" or ",
+		" xor ",
+		" not ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number, number] = [{ neg: I8.saturatingNeg }.neg(big), { neg: I8.saturatingNeg }.neg(-128)] satisfies [number, number];
+	const args8: Argument[] = [Fmt.arg(args7[0], I8.Display.fmt), Fmt.arg(args7[1], I8.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"neg ",
+		" neg min ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number] = [{ sub: U8.saturatingSub }.sub(3, 5)] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U8.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["unsigned ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number, number] = [{ add: I8.saturatingAdd }.add(big, big), { sub: I8.saturatingSub }.sub(small, big)] satisfies [number, number];
+	const args12: Argument[] = [Fmt.arg(args11[0], I8.Display.fmt), Fmt.arg(args11[1], I8.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"by reference ",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let level: number = 100;
+	({ addAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.saturatingAdd(left.v, right);
+	} }).addAssign(ref(() => {
+		return level;
+	}, (value: number) => {
+		level = value;
+	}), 200);
+	({ subAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.saturatingSub(left.v, right);
+	} }).subAssign(ref(() => {
+		return level;
+	}, (value2: number) => {
+		level = value2;
+	}), 7);
+	({ mulAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.saturatingMul(left.v, right);
+	} }).mulAssign(ref(() => {
+		return level;
+	}, (value3: number) => {
+		level = value3;
+	}), 2);
+	({ divAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.saturatingDiv(left.v, right);
+	} }).divAssign(ref(() => {
+		return level;
+	}, (value4: number) => {
+		level = value4;
+	}), 3);
+	({ remAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.Rem.rem(left.v, right);
+	} }).remAssign(ref(() => {
+		return level;
+	}, (value5: number) => {
+		level = value5;
+	}), 40);
+	({ bitandAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.BitAnd.bitand(left.v, right);
+	} }).bitandAssign(ref(() => {
+		return level;
+	}, (value6: number) => {
+		level = value6;
+	}), 63);
+	({ bitorAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.BitOr.bitor(left.v, right);
+	} }).bitorAssign(ref(() => {
+		return level;
+	}, (value7: number) => {
+		level = value7;
+	}), 128);
+	({ bitxorAssign: (left: Ref<number>, right: number): undefined => {
+		left.v = U8.BitXor.bitxor(left.v, right);
+	} }).bitxorAssign(ref(() => {
+		return level;
+	}, (value8: number) => {
+		level = value8;
+	}), 1);
+	let v7!: Arguments;
+	const args13: [number] = [level] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["assigned ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const value9: number = -6;
+	let v8!: Arguments;
+	const args15: [number, number, number, number, number] = [
+		I32.countOnes(value9),
+		I32.countZeros(value9),
+		I32.leadingZeros(value9),
+		I32.trailingZeros(value9),
+		I32.saturatingAbs(value9)
+	] satisfies [number, number, number, number, number];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], U32.Display.fmt),
+		Fmt.arg(args15[1], U32.Display.fmt),
+		Fmt.arg(args15[2], U32.Display.fmt),
+		Fmt.arg(args15[3], U32.Display.fmt),
+		Fmt.arg(args15[4], I32.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"methods ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [number, boolean, boolean, number] = [
+		I32.signum(value9),
+		I32.isPositive(value9),
+		I32.isNegative(value9),
+		I32.saturatingAbs(-2147483648)
+	] satisfies [number, boolean, boolean, number];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], I32.Display.fmt),
+		Fmt.arg(args17[1], Bool.Display.fmt),
+		Fmt.arg(args17[2], Bool.Display.fmt),
+		Fmt.arg(args17[3], I32.Display.fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"signs ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [number, number, number, number] = [
+		U8.rotateLeft(18, 4),
+		U8.rotateRight(18, 1),
+		U16.swapBytes(4660),
+		U8.reverseBits(1)
+	] satisfies [number, number, number, number];
+	const args20: Argument[] = [
+		Fmt.arg(args19[0], U8.Display.fmt),
+		Fmt.arg(args19[1], U8.Display.fmt),
+		Fmt.arg(args19[2], U16.Display.fmt),
+		Fmt.arg(args19[3], U8.Display.fmt)
+	] satisfies Argument[];
+	v10 = Fmt.compose([
+		"bits ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args20, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [number, number, number] = [
+		I16.saturatingPow(3, 4),
+		I16.saturatingPow(3, 20),
+		I16.saturatingPow(-3, 21)
+	] satisfies [number, number, number];
+	const args22: Argument[] = [
+		Fmt.arg(args21[0], I16.Display.fmt),
+		Fmt.arg(args21[1], I16.Display.fmt),
+		Fmt.arg(args21[2], I16.Display.fmt)
+	] satisfies Argument[];
+	v11 = Fmt.compose([
+		"pow ",
+		" ",
+		" ",
+		"\n"
+	], args22, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [boolean, boolean] = [U32.isPowerOfTwo(64), U32.isPowerOfTwo(65)] satisfies [boolean, boolean];
+	const args24: Argument[] = [Fmt.arg(args23[0], Bool.Display.fmt), Fmt.arg(args23[1], Bool.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"power of two ",
+		" ",
+		"\n"
+	], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [number, bigint, number] = [
+		-32768,
+		18446744073709551615n,
+		128
+	] satisfies [number, bigint, number];
+	const args26: Argument[] = [
+		Fmt.arg(args25[0], I16.Display.fmt),
+		Fmt.arg(args25[1], U64.Display.fmt),
+		Fmt.arg(args25[2], U32.Display.fmt)
+	] satisfies Argument[];
+	v13 = Fmt.compose([
+		"constants ",
+		" ",
+		" ",
+		"\n"
+	], args26, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v13);
+	return;
+}
+function formats(): undefined {
+	const value: number = -42;
+	let v!: Arguments;
+	const args: [number] = [value] satisfies [number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], I16.Display.fmt),
+		Fmt.arg(args[0], I16.Debug.fmt),
+		Fmt.arg(args[0], I16.LowerHex.fmt),
+		Fmt.arg(args[0], I16.UpperHex.fmt),
+		Fmt.arg(args[0], I16.Octal.fmt),
+		Fmt.arg(args[0], I16.Binary.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [value] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I16.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		"| ",
+		"| ",
+		"| ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: "right",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 8,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 0,
+			fill: " ",
+			align: "left",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 8,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 0,
+			fill: " ",
+			align: "center",
+			sign: "+",
+			alternate: false,
+			zeroPad: false,
+			width: 8,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: true,
+			width: 8,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const level: number = 200;
+	let v3!: Arguments;
+	const args5: [number] = [level] satisfies [number];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], U8.Display.fmt),
+		Fmt.arg(args5[0], U8.Debug.fmt),
+		Fmt.arg(args5[0], U8.LowerHex.fmt),
+		Fmt.arg(args5[0], U8.Binary.fmt),
+		Fmt.arg(args5[0], U8.Octal.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"|\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 5,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Counters] = [{
+		turns: 5,
+		level: -3
+	} satisfies Counters] satisfies [Counters];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl0.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Option<bigint>] = [some(1n)] satisfies [Option<bigint>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U64.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [string, string] = [shown<number>(9, U8.Display), shown<number>(-9, I8.Display)] satisfies [string, string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt), Fmt.arg(args11[1], Str.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+function values(): undefined {
+	let sorted: number[] = [
+		3,
+		1,
+		2
+	] satisfies number[];
+	Vec.sort(sorted, U8.PartialOrd, {
+		size: 1,
+		copy: true,
+		freeze: true,
+		name: "core::num::wrapping::Wrapping<u8>"
+	});
+	let v!: Arguments;
+	const args: [number[]] = [sorted] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["sorted ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [boolean, boolean, OrderingType] = [
+		Cmp.lt(U8.PartialOrd, 1, 2),
+		I8.PartialEq.eq(5, 5),
+		U8.Ord.cmp(1, 0)
+	] satisfies [boolean, boolean, OrderingType];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Bool.Display.fmt),
+		Fmt.arg(args3[1], Bool.Display.fmt),
+		Fmt.arg(args3[2], Ordering.Debug.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"compare ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number, number] = [Cmp.max(4, 9, U8.Ord, U8.PartialOrd), Cmp.min(4, -9, I8.Ord, I8.PartialOrd)] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt), Fmt.arg(args5[1], I8.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"max ",
+		" min ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const seen: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter([
+		1,
+		2,
+		1
+	] satisfies number[]), U32.Hash, U32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "core::num::wrapping::Wrapping<u32>"
+	}, HashMap.WIDE);
+	let v4!: Arguments;
+	const args7: [number, boolean] = [HashSet.len(seen), HashSet.contains(seen, 2)] satisfies [number, boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"hashed ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const counters: Counters = impl10.default();
+	const copy: Counters = counters;
+	const copied: Counters = {
+		turns: copy.turns,
+		level: copy.level
+	} satisfies Counters;
+	let v5!: Arguments;
+	const args9: [Counters, boolean] = [copied, eq(counters, copied)] satisfies [Counters, boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], impl0.fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"default ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number, number, number, bigint] = [
+		doubled(200, { add: U8.wrappingAdd }, U8.Clone, U8.Clone),
+		doubled(100, { add: I8.saturatingAdd }, I8.Clone, I8.Clone),
+		negated(1, { neg: U32.wrappingNeg }),
+		negated(-9223372036854775808n, { neg: I64.saturatingNeg })
+	] satisfies [number, number, number, bigint];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], U8.Display.fmt),
+		Fmt.arg(args11[1], I8.Display.fmt),
+		Fmt.arg(args11[2], U32.Display.fmt),
+		Fmt.arg(args11[3], I64.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"generic ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	const wrapped: number = Iter.sum(Vec.intoIter([200, 100] satisfies number[]), {
+		sumIdentity: U8.sumIdentity,
+		add: U8.wrappingAdd
+	});
+	const saturated: number = Iter.sum(Vec.iter([200, 100] satisfies number[]), {
+		sumIdentity: U8.sumIdentity,
+		add: U8.saturatingAdd
+	});
+	const product: number = Iter.product(Vec.iter([16, 17] satisfies number[]), {
+		productIdentity: U8.productIdentity,
+		mul: U8.wrappingMul
+	});
+	const held: number = Iter.product(Vec.intoIter([300, 300] satisfies number[]), {
+		productIdentity: U16.productIdentity,
+		mul: U16.saturatingMul
+	});
+	let v7!: Arguments;
+	const args13: [number, number, number, number] = [
+		wrapped,
+		saturated,
+		product,
+		held
+	] satisfies [number, number, number, number];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], U8.Display.fmt),
+		Fmt.arg(args13[1], U8.Display.fmt),
+		Fmt.arg(args13[2], U8.Display.fmt),
+		Fmt.arg(args13[3], U16.Display.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"sums ",
+		" ",
+		" products ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	const optional: Option<number> = Iter.sumOptions(Vec.intoIter([some(255), some(2)] satisfies Option<number>[]), {
+		sumIdentity: U8.sumIdentity,
+		add: U8.wrappingAdd
+	});
+	let v8!: Arguments;
+	const args15: [Option<number>] = [optional] satisfies [Option<number>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["optional ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}
+export function main(): undefined {
+	wrapping();
+	saturating();
+	formats();
+	values();
+	return;
+}
+export function panicCaseWrappingDividesByZero(): undefined {
+	const zero: number = 0;
+	let v!: Arguments;
+	const args: [number] = [{ div: U32.wrappingDiv }.div(1, zero)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["unreached ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseWrappingRemainderByZero(): undefined {
+	let value: bigint = 9n;
+	({ remAssign: (left: Ref<bigint>, right: bigint): undefined => {
+		left.v = I64.wrappingRem(left.v, right);
+	} }).remAssign(ref(() => {
+		return value;
+	}, (value2: bigint) => {
+		value = value2;
+	}), 0n);
+	let v!: Arguments;
+	const args: [bigint] = [value] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], I64.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["unreached ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseSaturatingDividesByZero(): undefined {
+	const zero: number = 0;
+	let v!: Arguments;
+	const args: [number] = [{ div: U8.saturatingDiv }.div(1, zero)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["unreached ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseSaturatingRemainderOverflows(): undefined {
+	const minusOne: number = -1;
+	let v!: Arguments;
+	const args: [number] = [I8.Rem.rem(-128, minusOne)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["unreached ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

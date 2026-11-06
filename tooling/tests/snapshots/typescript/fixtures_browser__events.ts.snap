@@ -1,0 +1,171 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Str, Closure, some, ok, err, unwinding, Tuple, Rc, Cell, Browser } from "@rydshift/mirror";
+import type { Option, Result, Host, HostFunction, Remade } from "@rydshift/mirror";
+import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
+import { EventListener, drop } from "./deps/rydshift-0.1.0/web/events.ts";
+import { dynInto } from "./deps/rydshift-0.1.0/web/host.ts";
+import { impl7063, impl7066, impl7067, impl7311, impl7313, impl10151, impl10154, impl10155, impl10623, impl10626, impl10627, from65, impl11398 } from "./deps/rydshift-0.1.0/web/sys.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0/web.ts";
+import type { CustomEventInit, AddEventListenerOptions, InvalidStateError } from "./deps/rydshift-0.1.0/web/sys.ts";
+function dropGlue0(value: Rc<Cell<[number, number]>>): void {
+	Rc.drop(value);
+}
+function dropGlue1(value: EventListener): void {
+	drop(value);
+}
+export function track(element: Host.Element, last: Rc<Cell<[number, number]>>): [EventListener, EventListener] {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			const s: Host.EventTarget = element;
+			live = false;
+			const make = (last2: Rc<Cell<[number, number]>>): Remade<(arg0: Host.Event) => undefined> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((event: Host.Event): undefined => {
+					let mouse!: Host.MouseEvent;
+					let patternValue: Result<Host.MouseEvent, Host.Event> = dynInto<Host.Event, Host.MouseEvent>(event, impl7066(impl7063), impl7067(impl7066(impl7063)), impl10155(impl10154(impl10151)));
+					if (true && patternValue.ok && (mouse = patternValue.value, true)) {
+						Cell.set(last2.value, [mouse.clientX, mouse.clientY] satisfies [number, number]);
+						return;
+					}
+				}, (): void => {
+					if (owned) {
+						dropGlue0(last2);
+					}
+				}), (): Remade<(arg0: Host.Event) => undefined> => {
+					const made: [Rc<Cell<[number, number]>>] = Tuple.Clone<[Rc<Cell<[number, number]>>]>([Rc.Clone<Cell<[number, number]>>()], [dropGlue0]).clone([last2]);
+					return make(made[0]);
+				});
+			};
+			const clicks: EventListener = EventListener.make<Remade<(arg0: Host.Event) => undefined>>(s, "click", make(last), (value: Remade<(arg0: Host.Event) => undefined>): void => {
+				Closure.drop(value);
+			});
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					const keys: EventListener = EventListener.make<(arg0: Host.Event) => undefined>(element, "keydown", (event2: Host.Event): undefined => {
+						let key!: Host.KeyboardEvent;
+						let patternValue2: Result<Host.KeyboardEvent, Host.Event> = dynInto<Host.Event, Host.KeyboardEvent>(event2, impl7066(impl7063), impl7067(impl7066(impl7063)), impl10627(impl10626(impl10623)));
+						if (true && patternValue2.ok && (key = patternValue2.value, true) && Str.PartialEq.eq(key.key, "Escape")) {
+							event2.preventDefault(), void 0;
+							return;
+						}
+					});
+					let live3 = true;
+					{
+						let unwound = false;
+						try {
+							live2 = false;
+							const s2: EventListener = clicks;
+							live3 = false;
+							return [s2, keys] satisfies [EventListener, EventListener];
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live3) {
+									dropGlue1(keys);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live3) {
+									dropGlue1(keys);
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue1(clicks);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue1(clicks);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue0(last);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue0(last);
+				}
+			}
+		}
+	}
+}
+export function once(window: Host.Window, function_: HostFunction): undefined {
+	const field: Option<boolean> = some(true);
+	const field2: Option<boolean> = some(true);
+	const base: AddEventListenerOptions = impl7313.default();
+	const options: AddEventListenerOptions = {
+		once: field,
+		passive: field2,
+		capture: base.capture,
+		signal: base.signal
+	} satisfies AddEventListenerOptions;
+	window.addEventListener("resize", some(function_), Browser.mapped(from65(options), (union) => {
+		return union.tag === "AddEventListenerOptions" ? Browser.mapped(union[0], (dictionary) => {
+			return {
+				...{},
+				...dictionary.capture === null ? {} : { capture: dictionary.capture },
+				...dictionary.passive === null ? {} : { passive: dictionary.passive },
+				...dictionary.once === null ? {} : { once: dictionary.once },
+				...dictionary.signal === null ? {} : { signal: dictionary.signal }
+			};
+		}) : union[0];
+	})), void 0;
+	return;
+}
+export function announce(window: Host.Window, element: Host.Element): Result<boolean, Error_> {
+	const field: Option<boolean> = some(true);
+	const base: CustomEventInit = impl7311.default();
+	const init: CustomEventInit = {
+		bubbles: field,
+		cancelable: base.cancelable,
+		composed: base.composed,
+		detail: base.detail
+	} satisfies CustomEventInit;
+	const try_: Result<Host.CustomEvent, unknown> = Browser.attempt(() => {
+		return new (Browser.gated(window, "CustomEvent"))("announce", Browser.mapped(init, (dictionary) => {
+			return {
+				...{},
+				...dictionary.bubbles === null ? {} : { bubbles: dictionary.bubbles },
+				...dictionary.cancelable === null ? {} : { cancelable: dictionary.cancelable },
+				...dictionary.composed === null ? {} : { composed: dictionary.composed },
+				...dictionary.detail === null ? {} : { detail: dictionary.detail }
+			};
+		}));
+	});
+	if (!try_.ok) {
+		return err(impl0.from(try_.error));
+	}
+	const event: Host.CustomEvent = try_.value;
+	const try_2: Result<boolean, InvalidStateError> = Browser.attempt(() => {
+		return element.dispatchEvent(event);
+	}, (thrown2: unknown): InvalidStateError | undefined => {
+		return Browser.isDomException(thrown2, "InvalidStateError") ? { 0: thrown2 } : void 0;
+	});
+	if (!try_2.ok) {
+		return err(impl11398.from(try_2.error));
+	}
+	return ok(try_2.value);
+}

@@ -1,0 +1,204 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Str, Fmt, Closure, Island, Vec, ok, err, panic, unwinding, Tuple, Rc, RefCell, BorrowRefMut, Iter, Browser } from "@rydshift/mirror";
+import type { Result, Host, SpawnedWorker, WorkerScope, Remade } from "@rydshift/mirror";
+import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
+import { EventListener, drop } from "./deps/rydshift-0.1.0/web/events.ts";
+import { onMessage, onMessage2 } from "./deps/rydshift-0.1.0/web/worker.ts";
+import { impl1 } from "./deps/rydshift-0.1.0/web/worker/sides.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0/web.ts";
+function dropGlue0(value: Rc<RefCell<string>>): void {
+	Rc.drop(value);
+}
+function dropGlue1(value: EventListener): void {
+	drop(value);
+}
+export type Job = {
+	readonly tag: "Sum";
+	0: number[];
+} | {
+	readonly tag: "Echo";
+	0: string;
+};
+export type Answer = {
+	asked: number;
+	text: string;
+};
+export function answer(scope: WorkerScope<Job, Answer>): undefined {
+	const replying: WorkerScope<Job, Answer> = scope;
+	let asked: number = 0;
+	const s: WorkerScope<Job, Answer> = scope;
+	const make = (asked2: number, replying2: WorkerScope<Job, Answer>): Remade<(arg0: Job) => undefined> => {
+		return Closure.remade((job: Job): undefined => {
+			asked2 = U32.saturatingAdd(asked2, 1);
+			let v!: string;
+			let matched: boolean = false;
+			let values!: number[];
+			if (!matched && true && job.tag === "Sum" && (values = job[0], true)) {
+				matched = true;
+				v = Fmt.display(Iter.fold(Iter.copied(Vec.iter(values)), 0, (argument0_: number, argument1_: number): number => {
+					return U32.saturatingAdd(argument0_, argument1_);
+				}), U32.Display.fmt);
+			}
+			let text!: string;
+			if (!matched && true && job.tag === "Echo" && (text = job[0], true)) {
+				matched = true;
+				v = text;
+			}
+			if (!matched) {
+				v = panic("internal error: entered unreachable code: no match arm matched");
+			}
+			const text2: string = v;
+			Browser.postMessage(replying2, {
+				asked: asked2,
+				text: text2
+			} satisfies Answer);
+			return;
+		}, (): Remade<(arg0: Job) => undefined> => {
+			const made: [number, WorkerScope<Job, Answer>] = Tuple.Clone<[number, WorkerScope<Job, Answer>]>([U32.Clone, impl1<Job, Answer>()], [void 0, void 0]).clone([asked2, replying2]);
+			return make(made[0], made[1]);
+		});
+	};
+	EventListener.forget(onMessage2<Job, Answer, Remade<(arg0: Job) => undefined>>(s, make(asked, replying)));
+	return;
+}
+export function ask(scope: Host.Global, last: Rc<RefCell<string>>): Result<[SpawnedWorker<Job, Answer>, EventListener], Error_> {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			const try_: Result<SpawnedWorker<Job, Answer>, unknown> = Browser.attempt(() => {
+				return Browser.spawnWorker(new Worker(new URL("./workers.worker.answer.ts", import.meta.url), { type: "module" }), Island.of<Job>({
+					encode: (writer, value) => {
+						if (value.tag === "Sum") {
+							Island.writeVariant(writer, 0);
+							Island.vec(Island.u32).encode(writer, value[0]);
+						} else {
+							Island.writeVariant(writer, 1);
+							Island.text.encode(writer, value[0]);
+						}
+					},
+					decode: (reader) => {
+						return Island.variant<Job>(reader, [(reader2) => {
+							return {
+								tag: "Sum",
+								0: Island.vec(Island.u32).decode(reader2)
+							};
+						}, (reader3) => {
+							return {
+								tag: "Echo",
+								0: Island.text.decode(reader3)
+							};
+						}]);
+					}
+				}), Island.of<Answer>({
+					encode: (writer2, value2) => {
+						Island.u32.encode(writer2, value2.asked);
+						Island.text.encode(writer2, value2.text);
+					},
+					decode: (reader4) => {
+						return {
+							asked: Island.u32.decode(reader4),
+							text: Island.text.decode(reader4)
+						};
+					}
+				}));
+			});
+			if (!try_.ok) {
+				return err(impl0.from(try_.error));
+			}
+			const worker: SpawnedWorker<Job, Answer> = try_.value;
+			const s: SpawnedWorker<Job, Answer> = worker;
+			live = false;
+			const make = (last2: Rc<RefCell<string>>): Remade<(arg0: Answer) => undefined> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((answer2: Answer): undefined => {
+					let tmp!: BorrowRefMut<string> | undefined;
+					{
+						let unwound = false;
+						try {
+							const t: BorrowRefMut<string> = RefCell.borrowMut(last2.value);
+							tmp = t;
+							t.v = answer2.text;
+							return;
+						} catch (thrown2) {
+							unwound = true;
+							unwinding(thrown2, () => {
+								if (tmp !== void 0) {
+									BorrowRefMut.drop(tmp);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									BorrowRefMut.drop(tmp);
+								}
+							}
+						}
+					}
+				}, (): void => {
+					if (owned) {
+						dropGlue0(last2);
+					}
+				}), (): Remade<(arg0: Answer) => undefined> => {
+					const made: [Rc<RefCell<string>>] = Tuple.Clone<[Rc<RefCell<string>>]>([Rc.Clone<RefCell<string>>()], [dropGlue0]).clone([last2]);
+					return make(made[0]);
+				});
+			};
+			const listener: EventListener = onMessage<Job, Answer, Remade<(arg0: Answer) => undefined>>(s, make(last), void 0, void 0, (value: Remade<(arg0: Answer) => undefined>): void => {
+				Closure.drop(value);
+			});
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					Browser.postMessage(worker, ({
+						tag: "Sum",
+						0: [
+							1,
+							2,
+							3
+						] satisfies number[]
+					} satisfies Job) as Job);
+					Browser.postMessage(worker, ({
+						tag: "Echo",
+						0: Fmt.display("hello", Str.Display.fmt)
+					} satisfies Job) as Job);
+					const s2: SpawnedWorker<Job, Answer> = worker;
+					live2 = false;
+					return ok([s2, listener] satisfies [SpawnedWorker<Job, Answer>, EventListener]);
+				} catch (thrown3) {
+					unwound2 = true;
+					unwinding(thrown3, () => {
+						if (live2) {
+							dropGlue1(listener);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue1(listener);
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound3 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					dropGlue0(last);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue0(last);
+				}
+			}
+		}
+	}
+}

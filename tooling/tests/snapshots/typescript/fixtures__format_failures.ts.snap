@@ -1,0 +1,191 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Str, Fmt, Formatter, format, print, ok, err, panic, Result, Unit, ref, FmtError } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+type Failing = {};
+export function fmt(self: Failing, f: Formatter): Result<undefined, FmtError> {
+	const try_: Result<undefined, FmtError> = Formatter.writeStr(f, "partial");
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	try_.value;
+	return err(FmtError.error());
+}
+export const impl0 = { fmt: (arg0: Failing, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+function failed(fails: boolean): Result<undefined, FmtError> {
+	if (fails) {
+		return err(FmtError.error());
+	} else {
+		return ok(void 0);
+	}
+}
+export function main(): undefined {
+	let text: string = "";
+	const s: Ref<string> = ref(() => {
+		return text;
+	}, (value: string) => {
+		text = value;
+	});
+	let v!: Arguments;
+	const args: [Failing] = [{} satisfies Failing] satisfies [Failing];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
+	v = Fmt.compose(["<", "> never"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	const written: Result<undefined, FmtError> = Fmt.writeString(s, v);
+	let v2!: Arguments;
+	const args3: [Result<undefined, FmtError>, string] = [written, text] satisfies [Result<undefined, FmtError>, string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt), Fmt.arg(args3[1], Str.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Result<undefined, FmtError>, Result<undefined, FmtError>] = [failed(true), failed(false)] satisfies [Result<undefined, FmtError>, Result<undefined, FmtError>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt), Fmt.arg(args5[1], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let patternValue: Result<undefined, FmtError> = failed(true);
+	let matched: boolean = false;
+	if (!matched && true && !patternValue.ok && true && true) {
+		matched = true;
+		print(Fmt.compose(["matched the error\n"], [], []));
+		return;
+	}
+	if (!matched && true && patternValue.ok) {
+		matched = true;
+		print(Fmt.compose(["never printed\n"], [], []));
+		return;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function panicCaseFormat(): undefined {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [Failing] = [{} satisfies Failing] satisfies [Failing];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["<", ">"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	const text: string = v;
+	let v3!: Arguments;
+	const args3: [string] = [text] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function panicCaseToString(): undefined {
+	const text: string = Fmt.display({} satisfies Failing, impl0.fmt);
+	let v!: Arguments;
+	const args: [string] = [text] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCasePrint(): undefined {
+	print(Fmt.compose(["before "], [], []));
+	let v!: Arguments;
+	const args: [Failing] = [{} satisfies Failing] satisfies [Failing];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
+	v = Fmt.compose(["<", "> never\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

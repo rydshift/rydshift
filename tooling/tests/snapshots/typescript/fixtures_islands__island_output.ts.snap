@@ -1,0 +1,77 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Fmt, print, eprint, Island } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { island } from "./fixtures_islands.island.ts";
+function line(count: number): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:282", Island.u32.lower(count));
+}
+function open(count: number): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:283", Island.u32.lower(count));
+}
+function close(count: number): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:284", Island.u32.lower(count));
+}
+function warn(code: number): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:285", Island.u32.lower(code));
+}
+function openWarning(code: number): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:286", Island.u32.lower(code));
+}
+function rows(count: number): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:287", Island.u32.lower(count));
+}
+function longLine(length: number): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:288", Island.u32.lower(length));
+}
+function wideText(times: number): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:289", Island.u32.lower(times));
+}
+function splitCharacter(times: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:290", Island.u32.lower(times)));
+}
+function both(count: number): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:291", Island.u32.lower(count));
+}
+export function main(): undefined {
+	print(Fmt.compose(["program line\n"], [], []));
+	line(1);
+	print(Fmt.compose(["program start "], [], []));
+	open(2);
+	print(Fmt.compose(["program middle "], [], []));
+	close(2);
+	print(Fmt.compose(["program line again\n"], [], []));
+	open(3);
+	print(Fmt.compose(["closed by the program\n"], [], []));
+	print(Fmt.compose(["opened by the program, "], [], []));
+	line(4);
+	warn(5);
+	eprint(Fmt.compose(["program warning\n"], [], []));
+	openWarning(6);
+	eprint(Fmt.compose(["closed by the program\n"], [], []));
+	eprint(Fmt.compose(["opened by the program, "], [], []));
+	warn(7);
+	both(8);
+	rows(1500);
+	longLine(1e5);
+	wideText(3);
+	let v!: Arguments;
+	const args: [number] = [splitCharacter(2)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["split characters failed: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	print(Fmt.compose(["left open by the program, "], [], []));
+	open(9);
+	return;
+}

@@ -1,0 +1,579 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, U64, F32, F64, Bool, Fmt, print, Island } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { island } from "./fixtures_islands.island.ts";
+function bitsOf(value: number): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:57", Island.f64.lower(value)));
+}
+function fromBits(bits: bigint): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:58", Island.u64.lower(bits)));
+}
+function singleBitsOf(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:59", Island.f32.lower(value)));
+}
+function singleFromBits(bits: number): number {
+	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:60", Island.u32.lower(bits)));
+}
+function halve(value: number): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:61", Island.f64.lower(value)));
+}
+function addSingles(left: number, right: number): number {
+	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:62", Island.f32.lower(left), Island.f32.lower(right)));
+}
+function multiplySingles(left: number, right: number): number {
+	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:63", Island.f32.lower(left), Island.f32.lower(right)));
+}
+function narrow(value: number): number {
+	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:64", Island.f64.lower(value)));
+}
+function widen(value: number): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:65", Island.f32.lower(value)));
+}
+function root(value: number): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:66", Island.f64.lower(value)));
+}
+function isNan(value: number): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:67", Island.f64.lower(value)));
+}
+function isSingleNan(value: number): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:68", Island.f32.lower(value)));
+}
+function notANumber(): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:69"));
+}
+function truncate(value: number): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:70", Island.f64.lower(value)));
+}
+function truncateWide(value: number): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:71", Island.f64.lower(value)));
+}
+function fromInteger(value: bigint): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:72", Island.i64.lower(value)));
+}
+export function main(): undefined {
+	const doubles: number[] = [
+		0,
+		-0,
+		1.5,
+		-2.25,
+		.1,
+		22250738585072014e-324,
+		5e-324,
+		17976931348623157e292,
+		-17976931348623157e292,
+		2220446049250313e-31,
+		9007199254740992,
+		Number.POSITIVE_INFINITY,
+		-Infinity
+	] satisfies number[];
+	loop: for (const item of doubles.slice()) {
+		const value: number = item;
+		let v!: Arguments;
+		const args: [number, bigint, number, number, number, boolean] = [
+			value,
+			bitsOf(value),
+			halve(value),
+			root(value),
+			narrow(value),
+			isNan(value)
+		] satisfies [number, bigint, number, number, number, boolean];
+		const args2: Argument[] = [
+			Fmt.arg(args[0], F64.Debug.fmt),
+			Fmt.arg(args[1], U64.LowerHex.fmt),
+			Fmt.arg(args[2], F64.Debug.fmt),
+			Fmt.arg(args[3], F64.Debug.fmt),
+			Fmt.arg(args[4], F32.Debug.fmt),
+			Fmt.arg(args[5], Bool.Display.fmt)
+		] satisfies Argument[];
+		v = Fmt.compose([
+			"f64 ",
+			": bits ",
+			" halve ",
+			" root ",
+			" narrow ",
+			" nan ",
+			"\n"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: true,
+				zeroPad: true,
+				width: 18,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 4,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 5,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v);
+	}
+	loop2: for (const item2 of [
+		0n,
+		9223372036854775808n,
+		4607182418800017409n,
+		9218868437227405311n,
+		1n,
+		9218868437227405312n,
+		18442240474082181120n
+	] satisfies bigint[]) {
+		const bits: bigint = item2;
+		let v2!: Arguments;
+		const args3: [bigint, number] = [bits, fromBits(bits)] satisfies [bigint, number];
+		const args4: Argument[] = [Fmt.arg(args3[0], U64.LowerHex.fmt), Fmt.arg(args3[1], F64.Debug.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"bits ",
+			": f64 ",
+			"\n"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: true,
+			width: 18,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	const singles: number[] = [
+		0,
+		-0,
+		.10000000149011612,
+		16777216,
+		16777216,
+		11754943508222875e-54,
+		1401298464324817e-60,
+		34028234663852886e22,
+		-34028234663852886e22,
+		1.1920928955078125e-7,
+		Number.POSITIVE_INFINITY,
+		-Infinity
+	] satisfies number[];
+	loop3: for (const item3 of singles.slice()) {
+		const value2: number = item3;
+		let v3!: Arguments;
+		const args5: [number, number, number, boolean] = [
+			value2,
+			singleBitsOf(value2),
+			widen(value2),
+			isSingleNan(value2)
+		] satisfies [number, number, number, boolean];
+		const args6: Argument[] = [
+			Fmt.arg(args5[0], F32.Debug.fmt),
+			Fmt.arg(args5[1], U32.LowerHex.fmt),
+			Fmt.arg(args5[2], F64.Debug.fmt),
+			Fmt.arg(args5[3], Bool.Display.fmt)
+		] satisfies Argument[];
+		v3 = Fmt.compose([
+			"f32 ",
+			": bits ",
+			" widen ",
+			" nan ",
+			"\n"
+		], args6, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: true,
+				zeroPad: true,
+				width: 10,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v3);
+	}
+	loop4: for (const item4 of [
+		0,
+		2147483648,
+		1065353217,
+		2139095039,
+		1,
+		2139095040,
+		4286578688
+	] satisfies number[]) {
+		const bits2: number = item4;
+		let v4!: Arguments;
+		const args7: [number, number] = [bits2, singleFromBits(bits2)] satisfies [number, number];
+		const args8: Argument[] = [Fmt.arg(args7[0], U32.LowerHex.fmt), Fmt.arg(args7[1], F32.Debug.fmt)] satisfies Argument[];
+		v4 = Fmt.compose([
+			"bits ",
+			": f32 ",
+			"\n"
+		], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: true,
+			width: 10,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+	}
+	let v5!: Arguments;
+	const args9: [number, number, number, number] = [
+		addSingles(.10000000149011612, .20000000298023224),
+		addSingles(16777216, 1),
+		multiplySingles(34028234663852886e22, 2),
+		multiplySingles(10000000031710769e-46, 10000000031710769e-46)
+	] satisfies [number, number, number, number];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], F32.Debug.fmt),
+		Fmt.arg(args9[1], F32.Debug.fmt),
+		Fmt.arg(args9[2], F32.Debug.fmt),
+		Fmt.arg(args9[3], F32.Debug.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"single arithmetic: ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [boolean, boolean, number, number] = [
+		isNan(Number.NaN),
+		isSingleNan(Number.NaN),
+		notANumber(),
+		halve(Number.NaN)
+	] satisfies [boolean, boolean, number, number];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Bool.Display.fmt),
+		Fmt.arg(args11[1], Bool.Display.fmt),
+		Fmt.arg(args11[2], F64.Debug.fmt),
+		Fmt.arg(args11[3], F64.Debug.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"nan: ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	loop5: for (const item5 of [
+		.9,
+		-.9,
+		2147483647.9,
+		-2147483648.9,
+		3e9,
+		-3e9,
+		Number.NaN
+	] satisfies number[]) {
+		const value3: number = item5;
+		let v7!: Arguments;
+		const args13: [number, number, bigint] = [
+			value3,
+			truncate(value3),
+			truncateWide(value3)
+		] satisfies [number, number, bigint];
+		const args14: Argument[] = [
+			Fmt.arg(args13[0], F64.Debug.fmt),
+			Fmt.arg(args13[1], I32.Display.fmt),
+			Fmt.arg(args13[2], U64.Display.fmt)
+		] satisfies Argument[];
+		v7 = Fmt.compose([
+			"truncate ",
+			": ",
+			" ",
+			"\n"
+		], args14, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v7);
+	}
+	let v8!: Arguments;
+	const args15: [number, number, number] = [
+		fromInteger(9007199254740993n),
+		fromInteger(-9223372036854775808n),
+		fromInteger(9223372036854775807n)
+	] satisfies [number, number, number];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], F64.Debug.fmt),
+		Fmt.arg(args15[1], F64.Debug.fmt),
+		Fmt.arg(args15[2], F64.Debug.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"from integers: ",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	return;
+}

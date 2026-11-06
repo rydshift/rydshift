@@ -1,0 +1,412 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I64, U64, Usize, Bool, Char, Str, Fmt, Formatter, print, err, panic, Option, Result, ref, FmtError } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, Alignment } from "@rydshift/mirror";
+type Flags = {};
+export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtError> {
+	const s2: Formatter = formatter;
+	let v!: Arguments;
+	const s: string = Formatter.fill(formatter);
+	let v2!: string;
+	let patternValue: Option<Alignment> = Formatter.align(formatter);
+	let matched: boolean = false;
+	if (!matched && true && patternValue !== null && true && patternValue === "Left") {
+		matched = true;
+		v2 = "left";
+	}
+	if (!matched && true && patternValue !== null && true && patternValue === "Right") {
+		matched = true;
+		v2 = "right";
+	}
+	if (!matched && true && patternValue !== null && true && patternValue === "Center") {
+		matched = true;
+		v2 = "center";
+	}
+	if (!matched && true && patternValue === null) {
+		matched = true;
+		v2 = "none";
+	}
+	if (!matched) {
+		v2 = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const args: [string, string, Option<number>, Option<number>, boolean, boolean, boolean, boolean] = [
+		s,
+		v2,
+		Formatter.width(formatter),
+		Formatter.precision(formatter),
+		Formatter.signPlus(formatter),
+		Formatter.signMinus(formatter),
+		Formatter.signAwareZeroPad(formatter),
+		Formatter.alternate(formatter)
+	] satisfies [string, string, Option<number>, Option<number>, boolean, boolean, boolean, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Char.Debug.fmt),
+		Fmt.arg(args[1], Str.Display.fmt),
+		Fmt.arg(args[2], Option.Debug(Usize.Debug).fmt),
+		Fmt.arg(args[3], Option.Debug(Usize.Debug).fmt),
+		Fmt.arg(args[4], Bool.Display.fmt),
+		Fmt.arg(args[5], Bool.Display.fmt),
+		Fmt.arg(args[6], Bool.Display.fmt),
+		Fmt.arg(args[7], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"fill=",
+		" align=",
+		" width=",
+		" precision=",
+		" plus=",
+		" minus=",
+		" zero=",
+		" alt=",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 6,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 7,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	return Formatter.writeFmt(s2, v);
+}
+export const impl0 = { fmt: (arg0: Flags, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+type Letters = {};
+export function fmt2(self: Letters, formatter: Formatter): Result<undefined, FmtError> {
+	const try_: Result<undefined, FmtError> = Formatter.writeChar(formatter, "a");
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	try_.value;
+	const try_2: Result<undefined, FmtError> = Formatter.writeStr(formatter, "bc");
+	if (!try_2.ok) {
+		return err(try_2.error);
+	}
+	try_2.value;
+	return Formatter.writeChar(formatter, "d");
+}
+export const impl1 = { fmt: (arg0: Letters, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+type Number_ = {
+	0: bigint;
+};
+export function fmt3(self: Number_, formatter: Formatter): Result<undefined, FmtError> {
+	const digits: string = Fmt.display(I64.unsignedAbs(self[0]), U64.Display.fmt);
+	const s: Formatter = formatter;
+	const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(self[0], 0n);
+	return Formatter.padIntegral(s, false || ordering === "Greater" || ordering === "Equal", "0x", digits);
+}
+export const impl2 = { fmt: (arg0: Number_, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [Flags] = [{} satisfies Flags] satisfies [Flags];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Flags] = [{} satisfies Flags] satisfies [Flags];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: "*",
+		align: "left",
+		sign: "+",
+		alternate: true,
+		zeroPad: true,
+		width: 8,
+		precision: 3,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Flags] = [{} satisfies Flags] satisfies [Flags];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl0.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: "center",
+		sign: "-",
+		alternate: false,
+		zeroPad: false,
+		width: 9,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Letters, Letters] = [{} satisfies Letters, {} satisfies Letters] satisfies [Letters, Letters];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl1.fmt), Fmt.arg(args7[1], impl1.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"[",
+		"] [",
+		"]\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 6,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Number_, Number_, Number_, Number_, Number_] = [
+		{ 0: 42n } satisfies Number_,
+		{ 0: 42n } satisfies Number_,
+		{ 0: -42n } satisfies Number_,
+		{ 0: -42n } satisfies Number_,
+		{ 0: 7n } satisfies Number_
+	] satisfies [Number_, Number_, Number_, Number_, Number_];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], impl2.fmt),
+		Fmt.arg(args9[1], impl2.fmt),
+		Fmt.arg(args9[2], impl2.fmt),
+		Fmt.arg(args9[3], impl2.fmt),
+		Fmt.arg(args9[4], impl2.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"[",
+		"] [",
+		"] [",
+		"] [",
+		"] [",
+		"]\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: "+",
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: true,
+			width: 8,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: "left",
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: 8,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let text: string = "";
+	Result.unwrap(Fmt.writeString(ref(() => {
+		return text;
+	}, (value: string) => {
+		text = value;
+	}), Fmt.compose(["1-2"], [], [])), FmtError.Debug);
+	const stringWriter: Ref<string> = ref(() => {
+		return text;
+	}, (value2: string) => {
+		text = value2;
+	});
+	stringWriter.v = stringWriter.v + "!";
+	Result.unwrap(Fmt.OK_UNIT, FmtError.Debug);
+	const stringWriter2: Ref<string> = ref(() => {
+		return text;
+	}, (value3: string) => {
+		text = value3;
+	});
+	stringWriter2.v = stringWriter2.v + "?";
+	Result.unwrap(Fmt.OK_UNIT, FmtError.Debug);
+	Result.unwrap(Fmt.writeString(ref(() => {
+		return text;
+	}, (value4: string) => {
+		text = value4;
+	}), Fmt.compose([" done\n"], [], [])), FmtError.Debug);
+	let v6!: Arguments;
+	const args11: [string] = [text] satisfies [string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", ""], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Option<string>, Option<string>] = [Fmt.asStr(Fmt.compose(["plain"], [], [])), Fmt.asStr(Fmt.compose(["1"], [], []))] satisfies [Option<string>, Option<string>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args13[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}

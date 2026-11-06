@@ -1,0 +1,461 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Str, Fmt, Vec, some, ok, err, unwrapSome, panic, ref, deref, Future, Browser } from "@rydshift/mirror";
+import type { Option, Result, Ref, Context, Poll, Host, PromiseFuture } from "@rydshift/mirror";
+import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
+import { getFuture } from "./deps/rydshift-0.1.0/web/net.ts";
+import { impl1612, impl11396 } from "./deps/rydshift-0.1.0/web/sys.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0/web.ts";
+import type { RequestInit, RequestInfo, HeadersInit, BodyInit, TypeError } from "./deps/rydshift-0.1.0/web/sys.ts";
+export function postFuture(scope: Host.Global, url: string, body: string): Future<Result<[number, string], Error_>> {
+	const scope2: Host.Global = scope;
+	const url2: string = url;
+	const body2: string = body;
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, Result<[number, string], Error_>, Context> {
+		const scope3: Host.Global = scope2;
+		const url3: string = url2;
+		const body3: string = body2;
+		const field: Option<string> = some(Fmt.display("POST", Str.Display.fmt));
+		const field2: Option<HeadersInit> = some(({
+			tag: "StringRecord",
+			0: [[Fmt.display("content-type", Str.Display.fmt), Fmt.display("text/plain", Str.Display.fmt)] satisfies [string, string]] satisfies [string, string][]
+		} satisfies HeadersInit) as HeadersInit);
+		const field3: Option<Option<BodyInit>> = some(some(({
+			tag: "String",
+			0: Fmt.display(body3, Str.Display.fmt)
+		} satisfies BodyInit) as BodyInit));
+		const base: RequestInit = impl1612.default();
+		const init: RequestInit = {
+			method: field,
+			headers: field2,
+			body: field3,
+			referrer: base.referrer,
+			referrerPolicy: base.referrerPolicy,
+			mode: base.mode,
+			credentials: base.credentials,
+			cache: base.cache,
+			redirect: base.redirect,
+			integrity: base.integrity,
+			keepalive: base.keepalive,
+			signal: base.signal,
+			duplex: base.duplex,
+			priority: base.priority,
+			window: base.window,
+			targetAddressSpace: base.targetAddressSpace,
+			privateToken: base.privateToken
+		} satisfies RequestInit;
+		let v!: Result<Host.Response, unknown>;
+		let patternValue: PromiseFuture<Result<Host.Response, unknown>> = Browser.promiseResult(() => {
+			return scope3.fetch(Browser.mapped(({
+				tag: "String",
+				0: Fmt.display(url3, Str.Display.fmt)
+			} satisfies RequestInfo) as RequestInfo, (union) => {
+				return union.tag === "Request" ? union[0] : union[0];
+			}), Browser.mapped(init, (dictionary) => {
+				return {
+					...{},
+					...dictionary.method === null ? {} : { method: dictionary.method },
+					...dictionary.headers === null ? {} : { headers: Browser.mapped(dictionary.headers, (union2) => {
+						return union2.tag === "StringSequenceSequence" ? Browser.toSequence(union2[0], (element) => {
+							return element;
+						}) : Browser.toRecord(union2[0]);
+					}) },
+					...dictionary.body === null ? {} : { body: Browser.optional(unwrapSome(dictionary.body), (held) => {
+						return Browser.mapped(held, (union3) => {
+							return union3.tag === "ReadableStream" ? union3[0] : union3.tag === "Blob" ? union3[0] : union3.tag === "BufferSource" ? Browser.toBytes(union3[0]) : union3.tag === "FormData" ? union3[0] : union3.tag === "UrlSearchParams" ? union3[0] : union3[0];
+						});
+					}) },
+					...dictionary.referrer === null ? {} : { referrer: dictionary.referrer },
+					...dictionary.referrerPolicy === null ? {} : { referrerPolicy: Browser.toEnumeration(dictionary.referrerPolicy, {
+						Empty: "",
+						NoReferrer: "no-referrer",
+						NoReferrerWhenDowngrade: "no-referrer-when-downgrade",
+						SameOrigin: "same-origin",
+						Origin: "origin",
+						StrictOrigin: "strict-origin",
+						OriginWhenCrossOrigin: "origin-when-cross-origin",
+						StrictOriginWhenCrossOrigin: "strict-origin-when-cross-origin",
+						UnsafeUrl: "unsafe-url"
+					}) },
+					...dictionary.mode === null ? {} : { mode: Browser.toEnumeration(dictionary.mode, {
+						Navigate: "navigate",
+						SameOrigin: "same-origin",
+						NoCors: "no-cors",
+						Cors: "cors"
+					}) },
+					...dictionary.credentials === null ? {} : { credentials: Browser.toEnumeration(dictionary.credentials, {
+						Omit: "omit",
+						SameOrigin: "same-origin",
+						Include: "include"
+					}) },
+					...dictionary.cache === null ? {} : { cache: Browser.toEnumeration(dictionary.cache, {
+						Default: "default",
+						NoStore: "no-store",
+						Reload: "reload",
+						NoCache: "no-cache",
+						ForceCache: "force-cache",
+						OnlyIfCached: "only-if-cached"
+					}) },
+					...dictionary.redirect === null ? {} : { redirect: Browser.toEnumeration(dictionary.redirect, {
+						Follow: "follow",
+						Error: "error",
+						Manual: "manual"
+					}) },
+					...dictionary.integrity === null ? {} : { integrity: dictionary.integrity },
+					...dictionary.keepalive === null ? {} : { keepalive: dictionary.keepalive },
+					...dictionary.signal === null ? {} : { signal: unwrapSome(dictionary.signal) },
+					...dictionary.duplex === null ? {} : { duplex: Browser.toEnumeration(dictionary.duplex, { Half: "half" }) },
+					...dictionary.priority === null ? {} : { priority: Browser.toEnumeration(dictionary.priority, {
+						High: "high",
+						Low: "low",
+						Auto: "auto"
+					}) },
+					...dictionary.window === null ? {} : { window: dictionary.window },
+					...dictionary.targetAddressSpace === null ? {} : { targetAddressSpace: Browser.toEnumeration(dictionary.targetAddressSpace, {
+						Public: "public",
+						Local: "local",
+						Loopback: "loopback"
+					}) },
+					...dictionary.privateToken === null ? {} : { privateToken: Browser.mapped(dictionary.privateToken, (dictionary_2) => {
+						return {
+							...{
+								version: Browser.toEnumeration(dictionary_2.version, { Value1: "1" }),
+								operation: Browser.toEnumeration(dictionary_2.operation, {
+									TokenRequest: "token-request",
+									SendRedemptionRecord: "send-redemption-record",
+									TokenRedemption: "token-redemption"
+								})
+							},
+							...dictionary_2.refreshPolicy === null ? {} : { refreshPolicy: Browser.toEnumeration(dictionary_2.refreshPolicy, {
+								None: "none",
+								Refresh: "refresh"
+							}) },
+							...dictionary_2.issuers === null ? {} : { issuers: dictionary_2.issuers }
+						};
+					}) }
+				};
+			}));
+		}, (settled) => {
+			return settled;
+		});
+		let matched: boolean = false;
+		let __awaitee!: PromiseFuture<Result<Host.Response, unknown>>;
+		if (!matched && (__awaitee = patternValue, true)) {
+			matched = true;
+			let polled!: Poll<Result<Host.Response, unknown>>;
+			while (true) {
+				polled = Browser.pollPromise(__awaitee, _taskContext);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v = polled[0];
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const try_: Result<Host.Response, unknown> = v;
+		if (!try_.ok) {
+			return err(impl0.from(try_.error));
+		}
+		const response: Host.Response = try_.value;
+		const status: number = response.status;
+		let v2!: Result<string, unknown>;
+		let patternValue2: PromiseFuture<Result<string, unknown>> = Browser.promiseResult(() => {
+			return response.text();
+		}, (settled2) => {
+			return settled2;
+		});
+		let matched2: boolean = false;
+		let __awaitee2!: PromiseFuture<Result<string, unknown>>;
+		if (!matched2 && (__awaitee2 = patternValue2, true)) {
+			matched2 = true;
+			let polled2!: Poll<Result<string, unknown>>;
+			while (true) {
+				polled2 = Browser.pollPromise(__awaitee2, _taskContext);
+				if (polled2.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v2 = polled2[0];
+		}
+		if (!matched2) {
+			v2 = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const try_2: Result<string, unknown> = v2;
+		if (!try_2.ok) {
+			return err(impl0.from(try_2.error));
+		}
+		const text: string = try_2.value;
+		return ok([status, text] satisfies [number, string]);
+	});
+}
+export function post(scope: Host.Global, url: string, body: string): Promise<Result<[number, string], Error_>> {
+	return Future.promise(postFuture(scope, url, body));
+}
+export function jsonFuture(scope: Host.Global, url: string): Future<Result<unknown, Error_>> {
+	const scope2: Host.Global = scope;
+	const url2: string = url;
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, Result<unknown, Error_>, Context> {
+		const scope3: Host.Global = scope2;
+		const url3: string = url2;
+		let v!: Result<Host.Response, Error_>;
+		let patternValue: Future<Result<Host.Response, Error_>> = getFuture(scope3, url3);
+		let matched: boolean = false;
+		let __awaitee!: Future<Result<Host.Response, Error_>>;
+		if (!matched && (__awaitee = patternValue, true)) {
+			matched = true;
+			let polled!: Poll<Result<Host.Response, Error_>>;
+			while (true) {
+				polled = { poll: (value: Future<Result<Host.Response, Error_>> | Ref<Future<Result<Host.Response, Error_>>>, right: Context) => {
+					return Future.Future.poll(value, deref(right));
+				} }.poll(ref(() => {
+					return __awaitee;
+				}, (value: Future<Result<Host.Response, Error_>>) => {
+					__awaitee = value;
+				}), _taskContext);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v = polled[0];
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const try_: Result<Host.Response, Error_> = v;
+		if (!try_.ok) {
+			return err(try_.error);
+		}
+		const response: Host.Response = try_.value;
+		let v2!: Result<unknown, unknown>;
+		let patternValue2: PromiseFuture<Result<unknown, unknown>> = Browser.promiseResult(() => {
+			return response.json();
+		}, (settled) => {
+			return settled;
+		});
+		let matched2: boolean = false;
+		let __awaitee2!: PromiseFuture<Result<unknown, unknown>>;
+		if (!matched2 && (__awaitee2 = patternValue2, true)) {
+			matched2 = true;
+			let polled2!: Poll<Result<unknown, unknown>>;
+			while (true) {
+				polled2 = Browser.pollPromise(__awaitee2, _taskContext);
+				if (polled2.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v2 = polled2[0];
+		}
+		if (!matched2) {
+			v2 = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const try_2: Result<unknown, unknown> = v2;
+		if (!try_2.ok) {
+			return err(impl0.from(try_2.error));
+		}
+		return ok(try_2.value);
+	});
+}
+export function json(scope: Host.Global, url: string): Promise<Result<unknown, Error_>> {
+	return Future.promise(jsonFuture(scope, url));
+}
+export function parameter(scope: Host.Global, href: string, name: string): Result<Option<string>, Error_> {
+	const try_: Result<Host.URL, TypeError> = Browser.attempt(() => {
+		return new (Browser.gated(scope, "URL"))(href);
+	}, (thrown: unknown): TypeError | undefined => {
+		return Browser.isInstance(thrown, "TypeError") ? { 0: thrown } : void 0;
+	});
+	if (!try_.ok) {
+		return err(impl11396.from(try_.error));
+	}
+	const url: Host.URL = try_.value;
+	return ok(url.searchParams.get(name) ?? null);
+}
+export function uploadFuture(scope: Host.Global, url: string, bytes: number[]): Future<Result<number[], Error_>> {
+	const scope2: Host.Global = scope;
+	const url2: string = url;
+	const bytes2: number[] = bytes;
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, Result<number[], Error_>, Context> {
+		const scope3: Host.Global = scope2;
+		const url3: string = url2;
+		const bytes3: number[] = bytes2;
+		const field: Option<string> = some(Fmt.display("PUT", Str.Display.fmt));
+		const field2: Option<Option<BodyInit>> = some(some(({
+			tag: "BufferSource",
+			0: bytes3
+		} satisfies BodyInit) as BodyInit));
+		const base: RequestInit = impl1612.default();
+		const init: RequestInit = {
+			method: field,
+			body: field2,
+			headers: base.headers,
+			referrer: base.referrer,
+			referrerPolicy: base.referrerPolicy,
+			mode: base.mode,
+			credentials: base.credentials,
+			cache: base.cache,
+			redirect: base.redirect,
+			integrity: base.integrity,
+			keepalive: base.keepalive,
+			signal: base.signal,
+			duplex: base.duplex,
+			priority: base.priority,
+			window: base.window,
+			targetAddressSpace: base.targetAddressSpace,
+			privateToken: base.privateToken
+		} satisfies RequestInit;
+		let v!: Result<Host.Response, unknown>;
+		let patternValue: PromiseFuture<Result<Host.Response, unknown>> = Browser.promiseResult(() => {
+			return scope3.fetch(Browser.mapped(({
+				tag: "String",
+				0: Fmt.display(url3, Str.Display.fmt)
+			} satisfies RequestInfo) as RequestInfo, (union) => {
+				return union.tag === "Request" ? union[0] : union[0];
+			}), Browser.mapped(init, (dictionary) => {
+				return {
+					...{},
+					...dictionary.method === null ? {} : { method: dictionary.method },
+					...dictionary.headers === null ? {} : { headers: Browser.mapped(dictionary.headers, (union2) => {
+						return union2.tag === "StringSequenceSequence" ? Browser.toSequence(union2[0], (element) => {
+							return element;
+						}) : Browser.toRecord(union2[0]);
+					}) },
+					...dictionary.body === null ? {} : { body: Browser.optional(unwrapSome(dictionary.body), (held) => {
+						return Browser.mapped(held, (union3) => {
+							return union3.tag === "ReadableStream" ? union3[0] : union3.tag === "Blob" ? union3[0] : union3.tag === "BufferSource" ? Browser.toBytes(union3[0]) : union3.tag === "FormData" ? union3[0] : union3.tag === "UrlSearchParams" ? union3[0] : union3[0];
+						});
+					}) },
+					...dictionary.referrer === null ? {} : { referrer: dictionary.referrer },
+					...dictionary.referrerPolicy === null ? {} : { referrerPolicy: Browser.toEnumeration(dictionary.referrerPolicy, {
+						Empty: "",
+						NoReferrer: "no-referrer",
+						NoReferrerWhenDowngrade: "no-referrer-when-downgrade",
+						SameOrigin: "same-origin",
+						Origin: "origin",
+						StrictOrigin: "strict-origin",
+						OriginWhenCrossOrigin: "origin-when-cross-origin",
+						StrictOriginWhenCrossOrigin: "strict-origin-when-cross-origin",
+						UnsafeUrl: "unsafe-url"
+					}) },
+					...dictionary.mode === null ? {} : { mode: Browser.toEnumeration(dictionary.mode, {
+						Navigate: "navigate",
+						SameOrigin: "same-origin",
+						NoCors: "no-cors",
+						Cors: "cors"
+					}) },
+					...dictionary.credentials === null ? {} : { credentials: Browser.toEnumeration(dictionary.credentials, {
+						Omit: "omit",
+						SameOrigin: "same-origin",
+						Include: "include"
+					}) },
+					...dictionary.cache === null ? {} : { cache: Browser.toEnumeration(dictionary.cache, {
+						Default: "default",
+						NoStore: "no-store",
+						Reload: "reload",
+						NoCache: "no-cache",
+						ForceCache: "force-cache",
+						OnlyIfCached: "only-if-cached"
+					}) },
+					...dictionary.redirect === null ? {} : { redirect: Browser.toEnumeration(dictionary.redirect, {
+						Follow: "follow",
+						Error: "error",
+						Manual: "manual"
+					}) },
+					...dictionary.integrity === null ? {} : { integrity: dictionary.integrity },
+					...dictionary.keepalive === null ? {} : { keepalive: dictionary.keepalive },
+					...dictionary.signal === null ? {} : { signal: unwrapSome(dictionary.signal) },
+					...dictionary.duplex === null ? {} : { duplex: Browser.toEnumeration(dictionary.duplex, { Half: "half" }) },
+					...dictionary.priority === null ? {} : { priority: Browser.toEnumeration(dictionary.priority, {
+						High: "high",
+						Low: "low",
+						Auto: "auto"
+					}) },
+					...dictionary.window === null ? {} : { window: dictionary.window },
+					...dictionary.targetAddressSpace === null ? {} : { targetAddressSpace: Browser.toEnumeration(dictionary.targetAddressSpace, {
+						Public: "public",
+						Local: "local",
+						Loopback: "loopback"
+					}) },
+					...dictionary.privateToken === null ? {} : { privateToken: Browser.mapped(dictionary.privateToken, (dictionary_2) => {
+						return {
+							...{
+								version: Browser.toEnumeration(dictionary_2.version, { Value1: "1" }),
+								operation: Browser.toEnumeration(dictionary_2.operation, {
+									TokenRequest: "token-request",
+									SendRedemptionRecord: "send-redemption-record",
+									TokenRedemption: "token-redemption"
+								})
+							},
+							...dictionary_2.refreshPolicy === null ? {} : { refreshPolicy: Browser.toEnumeration(dictionary_2.refreshPolicy, {
+								None: "none",
+								Refresh: "refresh"
+							}) },
+							...dictionary_2.issuers === null ? {} : { issuers: dictionary_2.issuers }
+						};
+					}) }
+				};
+			}));
+		}, (settled) => {
+			return settled;
+		});
+		let matched: boolean = false;
+		let __awaitee!: PromiseFuture<Result<Host.Response, unknown>>;
+		if (!matched && (__awaitee = patternValue, true)) {
+			matched = true;
+			let polled!: Poll<Result<Host.Response, unknown>>;
+			while (true) {
+				polled = Browser.pollPromise(__awaitee, _taskContext);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v = polled[0];
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const try_: Result<Host.Response, unknown> = v;
+		if (!try_.ok) {
+			return err(impl0.from(try_.error));
+		}
+		const response: Host.Response = try_.value;
+		let v2!: Result<number[], unknown>;
+		let patternValue2: PromiseFuture<Result<number[], unknown>> = Browser.promiseResult(() => {
+			return response.arrayBuffer();
+		}, (settled2) => {
+			return Browser.fromBytes(settled2);
+		});
+		let matched2: boolean = false;
+		let __awaitee2!: PromiseFuture<Result<number[], unknown>>;
+		if (!matched2 && (__awaitee2 = patternValue2, true)) {
+			matched2 = true;
+			let polled2!: Poll<Result<number[], unknown>>;
+			while (true) {
+				polled2 = Browser.pollPromise(__awaitee2, _taskContext);
+				if (polled2.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v2 = polled2[0];
+		}
+		if (!matched2) {
+			v2 = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const try_2: Result<number[], unknown> = v2;
+		if (!try_2.ok) {
+			return err(impl0.from(try_2.error));
+		}
+		return ok(try_2.value);
+	});
+}
+export function upload(scope: Host.Global, url: string, bytes: number[]): Promise<Result<number[], Error_>> {
+	return Future.promise(uploadFuture(scope, url, bytes));
+}

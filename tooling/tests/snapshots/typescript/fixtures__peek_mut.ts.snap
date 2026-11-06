@@ -1,0 +1,1024 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Usize, Bool, Str, Fmt, format, print, LocalKey, Vec, Mem, Cmp, some, panic, unwinding, Option, Range, Cell, BinaryHeap, PeekMut, Iter } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, ArrayIter } from "@rydshift/mirror";
+function dropGlue0(value: Ranked): void {
+	drop(value);
+}
+function dropGlue1(value: BinaryHeap<Ranked>): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue2(value: Ranked[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue3(value: Option<PeekMut<Ranked>>): void {
+	if (value !== null) {
+		PeekMut.drop(value);
+	}
+}
+var PANICKINGCell: {
+	v: LocalKey<Cell<Option<number>>>;
+} | undefined;
+function PANICKING(): LocalKey<Cell<Option<number>>> {
+	if (PANICKINGCell === void 0) {
+		PANICKINGCell = { v: LocalKey.new((): Cell<Option<number>> => {
+			let v!: Cell<Option<number>>;
+			v = Cell.new(null);
+			return v;
+		}) };
+	}
+	return PANICKINGCell.v;
+}
+type Ranked = {
+	0: number;
+	1: string;
+};
+export function fmt(self: Ranked, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Ranked", [self[0], self[1]], [U32.Debug, Str.Debug]);
+}
+export const impl0 = { fmt: (arg0: Ranked, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function drop(self: Ranked): undefined {
+	let v!: Arguments;
+	const args: [number, string] = [self[0], self[1]] satisfies [number, string];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"drop ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function eq(self: Ranked, other: Ranked): boolean {
+	return U32.PartialEq.eq(self[0], other[0]);
+}
+export const impl2 = { eq: (arg0: Ranked, arg1: Ranked) => {
+	return eq(arg0, arg1);
+} };
+export function partialCmp(self: Ranked, other: Ranked): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export const impl4 = { partialCmp: (arg0: Ranked, arg1: Ranked) => {
+	return partialCmp(arg0, arg1);
+} };
+export function cmp(self: Ranked, other: Ranked): OrderingType {
+	let v!: Arguments;
+	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"cmp ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if (Option.isSomeAnd(LocalKey.get(PANICKING()), (rank: number): boolean => {
+		return U32.PartialEq.eq(rank, self[0]) || U32.PartialEq.eq(rank, other[0]);
+	})) {
+		let v2!: Arguments;
+		const args3: [number] = [self[0]] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["comparing ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panic(format(v2));
+	}
+	return U32.Ord.cmp(self[0], other[0]);
+}
+export const impl5 = { cmp: (arg0: Ranked, arg1: Ranked) => {
+	return cmp(arg0, arg1);
+} };
+function heap(ranks: [number, string][]): BinaryHeap<Ranked> {
+	return Iter.collectBinaryHeap(Iter.map(Vec.iter(ranks), (parameter: [number, string]): Ranked => {
+		let rank!: number;
+		let name!: string;
+		const patternValue = parameter;
+		true && (rank = patternValue[0], true) && (name = patternValue[1], true);
+		return {
+			0: rank,
+			1: name
+		} satisfies Ranked;
+	}), impl4, dropGlue0);
+}
+function kSmallest(k: number, items: Ranked[]): Ranked[] {
+	let live = true;
+	{
+		let unwound8 = false;
+		try {
+			live = false;
+			let iter: ArrayIter<Ranked> = Vec.intoIter(items, dropGlue0);
+			let live2 = true;
+			{
+				let unwound7 = false;
+				try {
+					let heap2: BinaryHeap<Ranked> = Iter.collectBinaryHeap(Iter.take(Iter.byRef(Iter.byRef(iter)), k), impl4, dropGlue0);
+					let live3 = true;
+					{
+						let unwound6 = false;
+						try {
+							live2 = false;
+							const iterator: ArrayIter<Ranked> = iter;
+							{
+								let unwound5 = false;
+								try {
+									loop: for (const item of iterator) {
+										const item2: Ranked = item;
+										let live4 = true;
+										{
+											let unwound4 = false;
+											try {
+												if (Option.isSomeAnd(BinaryHeap.peek(heap2), (greatest: Ranked): boolean => {
+													return Cmp.gt(impl4, greatest, item2);
+												})) {
+													let greatest2!: PeekMut<Ranked>;
+													let patternValue: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(heap2);
+													if (true && patternValue !== null && (greatest2 = patternValue, true)) {
+														{
+															let unwound3 = false;
+															try {
+																live4 = false;
+																let live5 = true;
+																{
+																	let unwound2 = false;
+																	try {
+																		const place: Ranked = PeekMut.place(greatest2).v;
+																		live5 = false;
+																		{
+																			let unwound = false;
+																			try {
+																				dropGlue0(place);
+																			} catch (thrown) {
+																				unwound = true;
+																				unwinding(thrown, () => {
+																					Mem.replaceObject(place, item2);
+																				});
+																				throw thrown;
+																			} finally {
+																				if (!unwound) {
+																					Mem.replaceObject(place, item2);
+																				}
+																			}
+																		}
+																	} catch (thrown2) {
+																		unwound2 = true;
+																		unwinding(thrown2, () => {
+																			if (live5) {
+																				dropGlue0(item2);
+																			}
+																		});
+																		throw thrown2;
+																	} finally {
+																		if (!unwound2) {
+																			if (live5) {
+																				dropGlue0(item2);
+																			}
+																		}
+																	}
+																}
+															} catch (thrown3) {
+																unwound3 = true;
+																unwinding(thrown3, () => {
+																	PeekMut.drop(greatest2);
+																});
+																throw thrown3;
+															} finally {
+																if (!unwound3) {
+																	PeekMut.drop(greatest2);
+																}
+															}
+														}
+													}
+												}
+											} catch (thrown4) {
+												unwound4 = true;
+												unwinding(thrown4, () => {
+													if (live4) {
+														dropGlue0(item2);
+													}
+												});
+												throw thrown4;
+											} finally {
+												if (!unwound4) {
+													if (live4) {
+														dropGlue0(item2);
+													}
+												}
+											}
+										}
+									}
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										Iter.drop(iterator);
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										Iter.drop(iterator);
+									}
+								}
+							}
+							live3 = false;
+							return BinaryHeap.intoSortedVec(heap2, dropGlue0);
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (live3) {
+									dropGlue1(heap2);
+								}
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								if (live3) {
+									dropGlue1(heap2);
+								}
+							}
+						}
+					}
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						if (live2) {
+							Iter.drop(iter);
+						}
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						if (live2) {
+							Iter.drop(iter);
+						}
+					}
+				}
+			}
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				if (live) {
+					dropGlue2(items);
+				}
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				if (live) {
+					dropGlue2(items);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const s11: Ranked[] = Vec.new() satisfies Ranked[];
+	const held4: Ranked = {
+		0: 5,
+		1: "e"
+	} satisfies Ranked;
+	let s7!: Ranked;
+	let s8!: Ranked;
+	let s9!: Ranked;
+	let s10!: Ranked;
+	let live4 = true;
+	{
+		let unwound4 = false;
+		try {
+			const held3: Ranked = {
+				0: 3,
+				1: "c"
+			} satisfies Ranked;
+			let s4!: Ranked;
+			let s5!: Ranked;
+			let s6!: Ranked;
+			let live3 = true;
+			{
+				let unwound3 = false;
+				try {
+					const held2: Ranked = {
+						0: 4,
+						1: "d"
+					} satisfies Ranked;
+					let s2!: Ranked;
+					let s3!: Ranked;
+					let live2 = true;
+					{
+						let unwound2 = false;
+						try {
+							const held: Ranked = {
+								0: 1,
+								1: "a"
+							} satisfies Ranked;
+							let s!: Ranked;
+							let live = true;
+							{
+								let unwound = false;
+								try {
+									s = {
+										0: 2,
+										1: "b"
+									} satisfies Ranked;
+									live = false;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live) {
+											dropGlue0(held);
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live) {
+											dropGlue0(held);
+										}
+									}
+								}
+							}
+							s2 = held;
+							s3 = s;
+							live2 = false;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live2) {
+									dropGlue0(held2);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live2) {
+									dropGlue0(held2);
+								}
+							}
+						}
+					}
+					s4 = held2;
+					s5 = s2;
+					s6 = s3;
+					live3 = false;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live3) {
+							dropGlue0(held3);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live3) {
+							dropGlue0(held3);
+						}
+					}
+				}
+			}
+			s7 = held3;
+			s8 = s4;
+			s9 = s5;
+			s10 = s6;
+			live4 = false;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live4) {
+					dropGlue0(held4);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live4) {
+					dropGlue0(held4);
+				}
+			}
+		}
+	}
+	const smallest: Ranked[] = kSmallest(2, [
+		held4,
+		s7,
+		s8,
+		s9,
+		s10
+	] satisfies Ranked[]);
+	let live5 = true;
+	{
+		let unwound18 = false;
+		try {
+			let v!: Arguments;
+			const args: [Ranked[]] = [smallest] satisfies [Ranked[]];
+			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+			v = Fmt.compose(["smallest ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live5 = false;
+			dropGlue2(smallest);
+			let changed: BinaryHeap<Ranked> = heap([
+				[4, "w"] satisfies [number, string],
+				[9, "x"] satisfies [number, string],
+				[7, "y"] satisfies [number, string],
+				[2, "z"] satisfies [number, string]
+			] satisfies [number, string][]);
+			let live6 = true;
+			{
+				let unwound17 = false;
+				try {
+					let greatest!: PeekMut<Ranked>;
+					let patternValue: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(changed);
+					if (true && patternValue !== null && (greatest = patternValue, true)) {
+						{
+							let unwound5 = false;
+							try {
+								PeekMut.place(greatest).v[0] = 1;
+							} catch (thrown5) {
+								unwound5 = true;
+								unwinding(thrown5, () => {
+									PeekMut.drop(greatest);
+								});
+								throw thrown5;
+							} finally {
+								if (!unwound5) {
+									PeekMut.drop(greatest);
+								}
+							}
+						}
+					}
+					let v2!: Arguments;
+					const args3: [number[]] = [Iter.collectVec(Iter.map(BinaryHeap.iter(changed), (ranked: Ranked): number => {
+						return ranked[0];
+					}))] satisfies [number[]];
+					const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["changed ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					let greatest2!: PeekMut<Ranked>;
+					let patternValue2: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(changed);
+					if (true && patternValue2 !== null && (greatest2 = patternValue2, true)) {
+						{
+							let unwound6 = false;
+							try {
+								let v3!: Arguments;
+								const args5: [string] = [greatest2.v[1]] satisfies [string];
+								const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+								v3 = Fmt.compose(["read ", "\n"], args6, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v3);
+							} catch (thrown6) {
+								unwound6 = true;
+								unwinding(thrown6, () => {
+									PeekMut.drop(greatest2);
+								});
+								throw thrown6;
+							} finally {
+								if (!unwound6) {
+									PeekMut.drop(greatest2);
+								}
+							}
+						}
+					}
+					let v4!: Arguments;
+					const args7: [number[]] = [Iter.collectVec(Iter.map(BinaryHeap.iter(changed), (ranked2: Ranked): number => {
+						return ranked2[0];
+					}))] satisfies [number[]];
+					const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["read leaves ", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					let greatest3!: PeekMut<Ranked>;
+					let live7 = false;
+					let patternValue3: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(changed);
+					if (true && patternValue3 !== null && (greatest3 = patternValue3, live7 = true, true)) {
+						{
+							let unwound8 = false;
+							try {
+								PeekMut.place(greatest3).v[0] = 0;
+								live7 = false;
+								const popped: Ranked = PeekMut.pop(greatest3, dropGlue0);
+								{
+									let unwound7 = false;
+									try {
+										let v5!: Arguments;
+										const args9: [number, string] = [popped[0], popped[1]] satisfies [number, string];
+										const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt), Fmt.arg(args9[1], Str.Display.fmt)] satisfies Argument[];
+										v5 = Fmt.compose([
+											"popped ",
+											" ",
+											"\n"
+										], args10, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}, {
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v5);
+									} catch (thrown7) {
+										unwound7 = true;
+										unwinding(thrown7, () => {
+											dropGlue0(popped);
+										});
+										throw thrown7;
+									} finally {
+										if (!unwound7) {
+											dropGlue0(popped);
+										}
+									}
+								}
+							} catch (thrown8) {
+								unwound8 = true;
+								unwinding(thrown8, () => {
+									if (live7) {
+										PeekMut.drop(greatest3);
+									}
+								});
+								throw thrown8;
+							} finally {
+								if (!unwound8) {
+									if (live7) {
+										PeekMut.drop(greatest3);
+									}
+								}
+							}
+						}
+					}
+					let v6!: Arguments;
+					const args11: [number[]] = [Iter.collectVec(Iter.map(BinaryHeap.iter(changed), (ranked3: Ranked): number => {
+						return ranked3[0];
+					}))] satisfies [number[]];
+					const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v6 = Fmt.compose(["after pop ", "\n"], args12, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v6);
+					let tmp!: Option<PeekMut<Ranked>> | undefined;
+					{
+						let unwound9 = false;
+						try {
+							let v7!: Arguments;
+							const t: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(changed);
+							tmp = t;
+							const args13: [Option<PeekMut<Ranked>>] = [t] satisfies [Option<PeekMut<Ranked>>];
+							const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(PeekMut.Debug(impl0)).fmt)] satisfies Argument[];
+							v7 = Fmt.compose(["guard ", "\n"], args14, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v7);
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
+								if (tmp !== void 0) {
+									dropGlue3(tmp);
+								}
+							});
+							throw thrown9;
+						} finally {
+							if (!unwound9) {
+								if (tmp !== void 0) {
+									dropGlue3(tmp);
+								}
+							}
+						}
+					}
+					live6 = false;
+					dropGlue1(changed);
+					let single: BinaryHeap<Ranked> = heap([[3, "only"] satisfies [number, string]] satisfies [number, string][]);
+					let live8 = true;
+					{
+						let unwound16 = false;
+						try {
+							let greatest4!: PeekMut<Ranked>;
+							let patternValue4: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(single);
+							if (true && patternValue4 !== null && (greatest4 = patternValue4, true)) {
+								{
+									let unwound10 = false;
+									try {
+										PeekMut.place(greatest4).v[0] = 8;
+									} catch (thrown10) {
+										unwound10 = true;
+										unwinding(thrown10, () => {
+											PeekMut.drop(greatest4);
+										});
+										throw thrown10;
+									} finally {
+										if (!unwound10) {
+											PeekMut.drop(greatest4);
+										}
+									}
+								}
+							}
+							let v8!: Arguments;
+							const args15: [number] = [BinaryHeap.len(single)] satisfies [number];
+							const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
+							v8 = Fmt.compose(["single ", "\n"], args16, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v8);
+							live8 = false;
+							dropGlue1(single);
+							let empty: BinaryHeap<Ranked> = BinaryHeap.new(impl4) satisfies BinaryHeap<Ranked>;
+							{
+								let unwound15 = false;
+								try {
+									let tmp2!: Option<PeekMut<Ranked>> | undefined;
+									{
+										let unwound11 = false;
+										try {
+											let v9!: Arguments;
+											const t2: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(empty);
+											tmp2 = t2;
+											const args17: [boolean] = [Option.isNone(t2)] satisfies [boolean];
+											const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt)] satisfies Argument[];
+											v9 = Fmt.compose(["empty ", "\n"], args18, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v9);
+										} catch (thrown11) {
+											unwound11 = true;
+											unwinding(thrown11, () => {
+												if (tmp2 !== void 0) {
+													dropGlue3(tmp2);
+												}
+											});
+											throw thrown11;
+										} finally {
+											if (!unwound11) {
+												if (tmp2 !== void 0) {
+													dropGlue3(tmp2);
+												}
+											}
+										}
+									}
+									let bounded: BinaryHeap<number> = Iter.collectBinaryHeap(Range.new(0, 12), U32.PartialOrd);
+									let greatest5!: PeekMut<number>;
+									let patternValue5: Option<PeekMut<number>> = BinaryHeap.peekMut(bounded);
+									if (true && patternValue5 !== null && (greatest5 = patternValue5, true)) {
+										{
+											let unwound12 = false;
+											try {
+												loop: while (true) {
+													PeekMut.place(greatest5).v = 7;
+													if (!PeekMut.refresh(greatest5)) {
+														break loop;
+													}
+												}
+												let v10!: Arguments;
+												const args19: [number] = [greatest5.v] satisfies [number];
+												const args20: Argument[] = [Fmt.arg(args19[0], U32.Display.fmt)] satisfies Argument[];
+												v10 = Fmt.compose(["bounded ", "\n"], args20, [{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}]);
+												print(v10);
+											} catch (thrown12) {
+												unwound12 = true;
+												unwinding(thrown12, () => {
+													PeekMut.drop(greatest5);
+												});
+												throw thrown12;
+											} finally {
+												if (!unwound12) {
+													PeekMut.drop(greatest5);
+												}
+											}
+										}
+									}
+									let v11!: Arguments;
+									const args21: [number[]] = [BinaryHeap.intoSortedVec(bounded)] satisfies [number[]];
+									const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+									v11 = Fmt.compose(["refreshed ", "\n"], args22, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v11);
+									let leaked: BinaryHeap<Ranked> = heap([
+										[6, "p"] satisfies [number, string],
+										[5, "q"] satisfies [number, string],
+										[8, "r"] satisfies [number, string]
+									] satisfies [number, string][]);
+									{
+										let unwound14 = false;
+										try {
+											let greatest6!: PeekMut<Ranked>;
+											let live9 = false;
+											let patternValue6: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(leaked);
+											if (true && patternValue6 !== null && (greatest6 = patternValue6, live9 = true, true)) {
+												{
+													let unwound13 = false;
+													try {
+														PeekMut.place(greatest6).v[0] = 1;
+														live9 = false;
+													} catch (thrown13) {
+														unwound13 = true;
+														unwinding(thrown13, () => {
+															if (live9) {
+																PeekMut.drop(greatest6);
+															}
+														});
+														throw thrown13;
+													} finally {
+														if (!unwound13) {
+															if (live9) {
+																PeekMut.drop(greatest6);
+															}
+														}
+													}
+												}
+											}
+											let v12!: Arguments;
+											const args23: [number] = [BinaryHeap.len(leaked)] satisfies [number];
+											const args24: Argument[] = [Fmt.arg(args23[0], Usize.Display.fmt)] satisfies Argument[];
+											v12 = Fmt.compose(["leaked ", "\n"], args24, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v12);
+											return;
+										} catch (thrown14) {
+											unwound14 = true;
+											unwinding(thrown14, () => {
+												dropGlue1(leaked);
+											});
+											throw thrown14;
+										} finally {
+											if (!unwound14) {
+												dropGlue1(leaked);
+											}
+										}
+									}
+								} catch (thrown15) {
+									unwound15 = true;
+									unwinding(thrown15, () => {
+										dropGlue1(empty);
+									});
+									throw thrown15;
+								} finally {
+									if (!unwound15) {
+										dropGlue1(empty);
+									}
+								}
+							}
+						} catch (thrown16) {
+							unwound16 = true;
+							unwinding(thrown16, () => {
+								if (live8) {
+									dropGlue1(single);
+								}
+							});
+							throw thrown16;
+						} finally {
+							if (!unwound16) {
+								if (live8) {
+									dropGlue1(single);
+								}
+							}
+						}
+					}
+				} catch (thrown17) {
+					unwound17 = true;
+					unwinding(thrown17, () => {
+						if (live6) {
+							dropGlue1(changed);
+						}
+					});
+					throw thrown17;
+				} finally {
+					if (!unwound17) {
+						if (live6) {
+							dropGlue1(changed);
+						}
+					}
+				}
+			}
+		} catch (thrown18) {
+			unwound18 = true;
+			unwinding(thrown18, () => {
+				if (live5) {
+					dropGlue2(smallest);
+				}
+			});
+			throw thrown18;
+		} finally {
+			if (!unwound18) {
+				if (live5) {
+					dropGlue2(smallest);
+				}
+			}
+		}
+	}
+}
+export function panicCaseComparisonPanicsAsTheGuardSifts(): undefined {
+	let heap2: BinaryHeap<Ranked> = heap([
+		[4, "a"] satisfies [number, string],
+		[9, "b"] satisfies [number, string],
+		[7, "c"] satisfies [number, string]
+	] satisfies [number, string][]);
+	{
+		let unwound2 = false;
+		try {
+			LocalKey.setCell(PANICKING(), some(7));
+			let greatest!: PeekMut<Ranked>;
+			let patternValue: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(heap2);
+			if (true && patternValue !== null && (greatest = patternValue, true)) {
+				{
+					let unwound = false;
+					try {
+						PeekMut.place(greatest).v[0] = 1;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							PeekMut.drop(greatest);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							PeekMut.drop(greatest);
+						}
+					}
+				}
+			}
+			let v!: Arguments;
+			const args: [number] = [BinaryHeap.len(heap2)] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["unreached ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue1(heap2);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue1(heap2);
+			}
+		}
+	}
+}

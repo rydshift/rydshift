@@ -1,0 +1,297 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, Fmt, print, Island } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { width } from "./island_modules/inner.ts";
+import { width as width2, shown } from "./island_modules/inner/deeper.ts";
+import { width as width4 } from "./island_modules/of_one_line.ts";
+import { width as width3 } from "./island_modules/sibling.ts";
+import { island } from "./fixtures_islands.island.ts";
+function fromAMacro(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:199"));
+}
+function aroundAFunction(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:200"));
+}
+function aroundAType(scale: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:202", Island.u32.lower(scale)));
+}
+function aroundAClosure(scale: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:206", Island.u32.lower(scale)));
+}
+export function unchecked(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:207", Island.u32.lower(value)));
+}
+function loop(type: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:208", Island.u32.lower(type)));
+}
+export function exported(value: number, flag: boolean): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:209", Island.i32.lower(value), Island.bool.lower(flag)));
+}
+function withTheCConvention(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:210", Island.u32.lower(value)));
+}
+function withAttributes(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:211"));
+}
+function constant(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:212", Island.u32.lower(value)));
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number, number, number, number] = [
+		width(),
+		width2(),
+		width3(),
+		width4()
+	] satisfies [number, number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[1], U32.Display.fmt),
+		Fmt.arg(args[2], U32.Display.fmt),
+		Fmt.arg(args[3], U32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"modules: ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [shown()] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["hidden behind a translated function: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [fromAMacro()] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["from a macro: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number, number, number] = [
+		aroundAFunction(),
+		aroundAClosure(21),
+		aroundAType(9)
+	] satisfies [number, number, number];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], U32.Display.fmt),
+		Fmt.arg(args7[1], U32.Display.fmt),
+		Fmt.arg(args7[2], U32.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"around: ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	let v6!: number;
+	v6 = unchecked(41);
+	const args9: [number] = [v6] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["unsafe: ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v7!: Arguments;
+	const args11: [number] = [loop(40)] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["raw names: ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args13: [number, number] = [exported(46, true), exported(46, false)] satisfies [number, number];
+	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt), Fmt.arg(args13[1], I32.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"exported: ",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args15: [number] = [withTheCConvention(5)] satisfies [number];
+	const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["c convention: ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args17: [number] = [withAttributes()] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["attributes: ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args19: [number] = [constant(38)] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], U32.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["const function: ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	return;
+}

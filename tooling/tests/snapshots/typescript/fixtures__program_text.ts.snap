@@ -1,0 +1,919 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Usize, Char, Str, Fmt, Formatter, print, Vec, Mem, Cmp, some, Option, Result, Tuple, ref, Ordering, FmtError, HashMap, Iter, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, ToLowercase, ToUppercase } from "@rydshift/mirror";
+type TextStats = {
+	lines: number;
+	words: number;
+	characters: number;
+	letters: number;
+	digits: number;
+	whitespace: number;
+	punctuation: number;
+	frequencies: HashMap<string, number, RandomState>;
+};
+const TextStats = {
+	analyze: function(text: string): TextStats {
+		const field: number = Iter.count(Str.lines(text));
+		const field2: number = Iter.count(Str.chars(text));
+		const base: TextStats = impl1.default();
+		let stats: TextStats = {
+			lines: field,
+			characters: field2,
+			words: base.words,
+			letters: base.letters,
+			digits: base.digits,
+			whitespace: base.whitespace,
+			punctuation: base.punctuation,
+			frequencies: base.frequencies
+		} satisfies TextStats;
+		loop: for (const item of Str.chars(text)) {
+			const ch: string = item;
+			if (Char.isAlphabetic(ch)) {
+				stats.letters = Usize.add(stats.letters, 1);
+			} else if (Char.isNumeric(ch)) {
+				stats.digits = Usize.add(stats.digits, 1);
+			} else if (Char.isWhitespace(ch)) {
+				stats.whitespace = Usize.add(stats.whitespace, 1);
+			} else {
+				stats.punctuation = Usize.add(stats.punctuation, 1);
+			}
+		}
+		loop2: for (const item2 of Str.splitWhitespace(text)) {
+			const rawWord: string = item2;
+			const word: string = Iter.collectString(Iter.flatMap<string, ToLowercase, string>(Str.chars(Str.trimMatches(rawWord, (ch2: string): boolean => {
+				return !Char.isAlphanumeric(ch2);
+			})), (argument0_: string): ToLowercase => {
+				return Char.toLowercase(argument0_);
+			}, "keeps"));
+			if (!Str.isEmpty(word)) {
+				stats.words = Usize.add(stats.words, 1);
+				const place: Ref<number> = HashMap.orDefault(HashMap.entry(stats.frequencies, word), Usize.Default);
+				place.v = Usize.add(place.v, 1);
+			}
+		}
+		return stats;
+	},
+	sortedWords: function(self: TextStats): [string, number][] {
+		let words: [string, number][] = Iter.collectVec(Iter.map(HashMap.iter(self.frequencies), (parameter: [string, number]): [string, number] => {
+			let word!: string;
+			let count!: number;
+			const patternValue = parameter;
+			true && (word = patternValue[0], true) && (count = patternValue[1], true);
+			return [word, count] satisfies [string, number];
+		}));
+		Vec.sortBy(words, (left: [string, number], right: [string, number]): OrderingType => {
+			return Ordering.thenWith(Usize.Ord.cmp(right[1], left[1]), (): OrderingType => {
+				return Str.Ord.cmp(left[0], right[0]);
+			});
+		}, {
+			size: 24,
+			copy: true,
+			freeze: true,
+			name: "(&str, usize)"
+		});
+		return words;
+	}
+};
+export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> {
+	const names: string[] = [
+		"lines",
+		"words",
+		"characters",
+		"letters",
+		"digits",
+		"whitespace",
+		"punctuation",
+		"frequencies"
+	] satisfies string[];
+	const vt = Usize.Debug;
+	const s: unknown = {
+		data: self.lines,
+		vtable: {
+			...vt,
+			Debug: vt
+		}
+	};
+	const vt2 = Usize.Debug;
+	const s2: unknown = s;
+	const s3: unknown = {
+		data: self.words,
+		vtable: {
+			...vt2,
+			Debug: vt2
+		}
+	};
+	const vt3 = Usize.Debug;
+	const s4: unknown = s2;
+	const s5: unknown = s3;
+	const s6: unknown = {
+		data: self.characters,
+		vtable: {
+			...vt3,
+			Debug: vt3
+		}
+	};
+	const vt4 = Usize.Debug;
+	const s7: unknown = s4;
+	const s8: unknown = s5;
+	const s9: unknown = s6;
+	const s10: unknown = {
+		data: self.letters,
+		vtable: {
+			...vt4,
+			Debug: vt4
+		}
+	};
+	const vt5 = Usize.Debug;
+	const s11: unknown = s7;
+	const s12: unknown = s8;
+	const s13: unknown = s9;
+	const s14: unknown = s10;
+	const s15: unknown = {
+		data: self.digits,
+		vtable: {
+			...vt5,
+			Debug: vt5
+		}
+	};
+	const vt6 = Usize.Debug;
+	const s16: unknown = s11;
+	const s17: unknown = s12;
+	const s18: unknown = s13;
+	const s19: unknown = s14;
+	const s20: unknown = s15;
+	const s21: unknown = {
+		data: self.whitespace,
+		vtable: {
+			...vt6,
+			Debug: vt6
+		}
+	};
+	const vt7 = Usize.Debug;
+	const s22: unknown = s16;
+	const s23: unknown = s17;
+	const s24: unknown = s18;
+	const s25: unknown = s19;
+	const s26: unknown = s20;
+	const s27: unknown = s21;
+	const s28: unknown = {
+		data: self.punctuation,
+		vtable: {
+			...vt7,
+			Debug: vt7
+		}
+	};
+	const vt8 = HashMap.Debug(Str.Debug, Usize.Debug);
+	const values: unknown[] = [
+		s22,
+		s23,
+		s24,
+		s25,
+		s26,
+		s27,
+		s28,
+		{
+			data: self.frequencies,
+			vtable: {
+				...vt8,
+				Debug: vt8
+			}
+		}
+	] satisfies unknown[];
+	return Formatter.debugStructFieldsFinish(f, "TextStats", names, values);
+}
+export const impl0 = { fmt: (arg0: TextStats, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function default_(): TextStats {
+	return {
+		lines: Usize.Default.default(),
+		words: Usize.Default.default(),
+		characters: Usize.Default.default(),
+		letters: Usize.Default.default(),
+		digits: Usize.Default.default(),
+		whitespace: Usize.Default.default(),
+		punctuation: Usize.Default.default(),
+		frequencies: HashMap.Default<string, number, RandomState>(RandomState.Default, Str.Hash, Str.PartialEq, RandomState.BuildHasher, {
+			size: 32,
+			copy: false,
+			freeze: true,
+			name: "(alloc::string::String, usize)"
+		}, HashMap.WIDE).default() satisfies HashMap<string, number, RandomState>
+	} satisfies TextStats;
+}
+export const impl1 = { default: () => {
+	return default_();
+} };
+function lineSummary(text: string): [number, string, number][] {
+	return Iter.collectVec(Iter.filterMap(Iter.enumerate(Str.lines(text)), (parameter: [number, string]): Option<[number, string, number]> => {
+		let index!: number;
+		let line!: string;
+		const patternValue = parameter;
+		true && (index = patternValue[0], true) && (line = patternValue[1], true);
+		const trimmed: string = Str.trim(line);
+		return !Str.isEmpty(trimmed) ? some(((): [number, string, number] => {
+			return [
+				Usize.Add.add(index, 1),
+				trimmed,
+				Iter.count(Str.splitWhitespace(trimmed))
+			] satisfies [number, string, number];
+		})()) : null;
+	}));
+}
+function renderReport(stats: TextStats): string {
+	const rows: [string, number][] = TextStats.sortedWords(stats);
+	const wordWidth: number = Usize.max(Option.unwrapOr(Iter.max(Iter.map(Vec.iter(rows), (parameter: [string, number]): number => {
+		let word!: string;
+		const patternValue = parameter;
+		true && (word = patternValue[0], true) && true;
+		return Iter.count(Str.chars(word));
+	}), Usize.Ord, Usize.PartialOrd), 4), 4);
+	let output: string = "";
+	const s: Ref<string> = ref(() => {
+		return output;
+	}, (value: string) => {
+		output = value;
+	});
+	let v!: Arguments;
+	const args: [string, string, number] = [
+		"word",
+		"count",
+		wordWidth
+	] satisfies [string, string, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.count(args[2]),
+		Fmt.arg(args[1], Str.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" | ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: "left",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: { arg: 1 },
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 2,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 5,
+		precision: null,
+		debugHex: null
+	}]);
+	Result.unwrap(Fmt.writeString(s, v), FmtError.Debug);
+	const s2: Ref<string> = ref(() => {
+		return output;
+	}, (value2: string) => {
+		output = value2;
+	});
+	let v2!: Arguments;
+	const args3: [string, string, number] = [
+		"",
+		"",
+		wordWidth
+	] satisfies [string, string, number];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Str.Display.fmt),
+		Fmt.count(args3[2]),
+		Fmt.arg(args3[1], Str.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		"-+-",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: "-",
+		align: "left",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: { arg: 1 },
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 2,
+		fill: "-",
+		align: "left",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 5,
+		precision: null,
+		debugHex: null
+	}]);
+	Result.unwrap(Fmt.writeString(s2, v2), FmtError.Debug);
+	loop: for (const item of rows) {
+		const item2: [string, number] = item;
+		let word2!: string;
+		let count!: number;
+		const patternValue2 = item2;
+		true && (word2 = patternValue2[0], true) && (count = patternValue2[1], true);
+		const s3: Ref<string> = ref(() => {
+			return output;
+		}, (value3: string) => {
+			output = value3;
+		});
+		let v3!: Arguments;
+		const args5: [string, number, number] = [
+			word2,
+			wordWidth,
+			count
+		] satisfies [string, number, number];
+		const args6: Argument[] = [
+			Fmt.arg(args5[0], Str.Display.fmt),
+			Fmt.count(args5[1]),
+			Fmt.arg(args5[2], Usize.Display.fmt)
+		] satisfies Argument[];
+		v3 = Fmt.compose([
+			"",
+			" | ",
+			"\n"
+		], args6, [{
+			arg: 0,
+			fill: " ",
+			align: "left",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: { arg: 1 },
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 2,
+			fill: " ",
+			align: "right",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 5,
+			precision: null,
+			debugHex: null
+		}]);
+		Result.unwrap(Fmt.writeString(s3, v3), FmtError.Debug);
+	}
+	const s4: Ref<string> = ref(() => {
+		return output;
+	}, (value4: string) => {
+		output = value4;
+	});
+	let v4!: Arguments;
+	const args7: [string, number, number, number] = [
+		"summary",
+		stats.lines,
+		stats.words,
+		stats.characters
+	] satisfies [string, number, number, number];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Str.Display.fmt),
+		Fmt.arg(args7[1], Usize.Display.fmt),
+		Fmt.arg(args7[2], Usize.Display.fmt),
+		Fmt.arg(args7[3], Usize.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" lines=",
+		" words=",
+		" chars=",
+		""
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: "center",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 12,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	Result.unwrap(Fmt.writeString(s4, v4), FmtError.Debug);
+	return output;
+}
+function initials(name: string): string {
+	return Iter.collectString(Iter.flatMap<string, ToUppercase, string>(Iter.filterMap(Iter.filter(Str.split(name, [
+		"-",
+		" ",
+		"	"
+	] satisfies string[]), (part: string): boolean => {
+		return !Str.isEmpty(part);
+	}), (part2: string): Option<string> => {
+		return Iter.next(Str.chars(part2));
+	}), (argument0_: string): ToUppercase => {
+		return Char.toUppercase(argument0_);
+	}, "keeps"));
+}
+function concordance(text: string): [string, number[]][] {
+	let positions: HashMap<string, number[], RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+		size: 48,
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, alloc::vec::Vec<usize>)"
+	}, HashMap.WIDE) satisfies HashMap<string, number[], RandomState>;
+	loop: for (const item of Iter.enumerate(Str.lines(text))) {
+		const item2: [number, string] = item;
+		let lineNumber!: number;
+		let line!: string;
+		const patternValue = item2;
+		true && (lineNumber = patternValue[0], true) && (line = patternValue[1], true);
+		loop2: for (const item3 of Str.splitWhitespace(line)) {
+			const rawWord: string = item3;
+			const word: string = Iter.collectString(Iter.flatMap<string, ToLowercase, string>(Str.chars(Str.trimMatches(rawWord, (ch: string): boolean => {
+				return !Char.isAlphanumeric(ch);
+			})), (argument0_: string): ToLowercase => {
+				return Char.toLowercase(argument0_);
+			}, "keeps"));
+			if (!Str.isEmpty(word)) {
+				const lineNumbers: number[] = HashMap.orDefaultValue(HashMap.entry(positions, word), Vec.Default<number>());
+				if (Cmp.ne(Option.PartialEq(Usize.PartialEq), Vec.last(lineNumbers), some(Usize.Add.add(lineNumber, 1)))) {
+					Vec.push(lineNumbers, Usize.Add.add(lineNumber, 1));
+				}
+			}
+		}
+	}
+	let rows: [string, number[]][] = Iter.collectVec(HashMap.iter(positions));
+	Vec.sortBy(rows, (left: [string, number[]], right: [string, number[]]): OrderingType => {
+		return Str.Ord.cmp(left[0], right[0]);
+	}, {
+		size: 48,
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, alloc::vec::Vec<usize>)"
+	});
+	return rows;
+}
+function wrapWords(text: string, width: number): string[] {
+	let lines: string[] = Vec.new() satisfies string[];
+	let current: string = "";
+	loop: for (const item of Str.splitWhitespace(text)) {
+		const word: string = item;
+		const separator: number = Usize.cast(!Str.isEmpty(current), "bool");
+		let b: boolean = !Str.isEmpty(current);
+		if (b) {
+			const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Usize.Add.add(Usize.Add.add(Iter.count(Str.chars(current)), separator), Iter.count(Str.chars(word))), width);
+			b = false || ordering === "Greater";
+		}
+		if (b) {
+			Vec.push(lines, Mem.replace(ref(() => {
+				return current;
+			}, (value: string) => {
+				current = value;
+			}), ""));
+		}
+		if (!Str.isEmpty(current)) {
+			const string_: Ref<string> = ref(() => {
+				return current;
+			}, (value2: string) => {
+				current = value2;
+			});
+			string_.v = Str.push(string_.v, " ");
+		}
+		const string_2: Ref<string> = ref(() => {
+			return current;
+		}, (value3: string) => {
+			current = value3;
+		});
+		string_2.v = Str.pushStr(string_2.v, word);
+	}
+	if (!Str.isEmpty(current)) {
+		Vec.push(lines, current);
+	}
+	return lines;
+}
+function characterSamples(text: string): [string, string][] {
+	return Iter.collectVec(Iter.map(Iter.filter(Str.chars(text), (ch: string): boolean => {
+		return !Char.isWhitespace(ch);
+	}), (ch2: string): [string, string] => {
+		const c4: boolean = Char.isAlphabetic(ch2);
+		let v12!: string;
+		if (c4) {
+			v12 = "letter";
+		} else {
+			const c6: boolean = Char.isNumeric(ch2);
+			let v18!: string;
+			if (c6) {
+				v18 = "number";
+			} else {
+				const c7: boolean = Char.isAsciiPunctuation(ch2);
+				let v21!: string;
+				if (c7) {
+					v21 = "ascii punctuation";
+				} else {
+					let v22!: string;
+					v22 = "symbol";
+					v21 = v22;
+				}
+				v18 = v21;
+			}
+			v12 = v18;
+		}
+		const class_: string = v12;
+		return [ch2, class_] satisfies [string, string];
+	}));
+}
+export function main(): undefined {
+	const text: string = "  Rust makes systems programming practical.\nRust makes correctness visible!\n\nΚαλημέρα κόσμε — café costs €5.\nCrab 🦀 says: Rust, rust, RUST.  ";
+	const stats: TextStats = TextStats.analyze(text);
+	let v!: Arguments;
+	const args: [number, number, number] = [
+		stats.lines,
+		stats.words,
+		stats.characters
+	] satisfies [number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Usize.Display.fmt),
+		Fmt.arg(args[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"counts lines=",
+		" words=",
+		" chars=",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number, number, number, number] = [
+		stats.letters,
+		stats.digits,
+		stats.whitespace,
+		stats.punctuation
+	] satisfies [number, number, number, number];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Usize.Display.fmt),
+		Fmt.arg(args3[1], Usize.Display.fmt),
+		Fmt.arg(args3[2], Usize.Display.fmt),
+		Fmt.arg(args3[3], Usize.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"classes letters=",
+		" digits=",
+		" spaces=",
+		" punctuation=",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	loop: for (const item of lineSummary(text)) {
+		const item2: [number, string, number] = item;
+		let number_!: number;
+		let line!: string;
+		let words!: number;
+		const patternValue = item2;
+		true && (number_ = patternValue[0], true) && (line = patternValue[1], true) && (words = patternValue[2], true);
+		let v3!: Arguments;
+		const args5: [number, string, number] = [
+			number_,
+			line,
+			words
+		] satisfies [number, string, number];
+		const args6: Argument[] = [
+			Fmt.arg(args5[0], Usize.Display.fmt),
+			Fmt.arg(args5[1], Str.Display.fmt),
+			Fmt.arg(args5[2], Usize.Display.fmt)
+		] satisfies Argument[];
+		v3 = Fmt.compose([
+			"line ",
+			": ",
+			" words=",
+			"\n"
+		], args6, [
+			{
+				arg: 0,
+				fill: " ",
+				align: "right",
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: 2,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: "left",
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: 45,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: "right",
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: 2,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v3);
+	}
+	let v4!: Arguments;
+	const args7: [string] = [renderReport(stats)] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["frequencies\n", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	loop2: for (const item3 of [
+		"Ada Lovelace",
+		"jean-luc picard",
+		"  two   spaces ",
+		"東京"
+	] satisfies string[]) {
+		const sample: string = item3;
+		let v5!: Arguments;
+		const args9: [string, string] = [initials(sample), sample] satisfies [string, string];
+		const args10: Argument[] = [Fmt.arg(args9[1], Str.Debug.fmt), Fmt.arg(args9[0], Str.Debug.fmt)] satisfies Argument[];
+		v5 = Fmt.compose([
+			"initials ",
+			" => ",
+			"\n"
+		], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+	}
+	const unicode: string = "naïve café 東京 🦀";
+	let v6!: Arguments;
+	const args11: [number, number, string[]] = [
+		Str.len(unicode),
+		Iter.count(Str.chars(unicode)),
+		Iter.collectVec(Str.splitWhitespace(unicode))
+	] satisfies [number, number, string[]];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Usize.Display.fmt),
+		Fmt.arg(args11[1], Usize.Display.fmt),
+		Fmt.arg(args11[2], Vec.Debug(Str.Debug).fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"unicode bytes=",
+		" chars=",
+		" words=",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [string[]] = [Iter.collectVec(Iter.filter(Iter.map(Str.split(Str.trim(" red, green ,, blue "), ","), (argument0_: string): string => {
+		return Str.trim(argument0_);
+	}), (part: string): boolean => {
+		return !Str.isEmpty(part);
+	}))] satisfies [string[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["trim/split ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const repeated: [string, number[]][] = Iter.collectVec(Iter.filter(Vec.intoIter(concordance(text)), (parameter: [string, number[]]): boolean => {
+		let lines!: number[];
+		const patternValue2 = parameter;
+		true && true && (lines = patternValue2[1], true);
+		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Vec.len(lines), 1);
+		return false || ordering === "Greater";
+	}));
+	let v8!: Arguments;
+	const args15: [[string, number[]][]] = [repeated] satisfies [[string, number[]][]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Tuple.Debug<[string, number[]]>([Str.Debug, Vec.Debug(Usize.Debug)])).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["repeated concordance ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [string[]] = [wrapWords("Unicode-aware wrapping counts characters, not UTF-8 bytes.", 18)] satisfies [string[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["wrapped ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [[string, string][]] = [characterSamples("Aé9!?🦀")] satisfies [[string, string][]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(Tuple.Debug<[string, string]>([Char.Debug, Str.Debug])).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["character classes ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	return;
+}

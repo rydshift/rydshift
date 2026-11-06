@@ -1,0 +1,75 @@
+---
+source: tooling/tests/generated.rs
+---
+import { F64, Str, Fmt, ok, err, Browser } from "@rydshift/mirror";
+import type { Option, Result, Host } from "@rydshift/mirror";
+import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
+import { from150, impl11398 } from "./deps/rydshift-0.1.0/web/sys.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0/web.ts";
+import type { CanvasRenderingContext2DDrawImageArguments, RenderingContext, StringOrCanvasGradientOrCanvasPattern, InvalidStateError } from "./deps/rydshift-0.1.0/web/sys.ts";
+export function square(canvas: Host.HTMLCanvasElement, size: number): Result<boolean, Error_> {
+	let context!: Host.CanvasRenderingContext2D;
+	const try_: Result<Option<RenderingContext>, unknown> = Browser.attempt(() => {
+		return Browser.optional(canvas.getContext("2d"), (held) => {
+			return Browser.mapped(held, (union) => {
+				return Browser.isInstance(union, "CanvasRenderingContext2D") ? {
+					tag: "CanvasRenderingContext2D",
+					0: union
+				} : Browser.isInstance(union, "ImageBitmapRenderingContext") ? {
+					tag: "ImageBitmapRenderingContext",
+					0: union
+				} : Browser.isInstance(union, "WebGLRenderingContext") ? {
+					tag: "WebGlRenderingContext",
+					0: union
+				} : Browser.isInstance(union, "WebGL2RenderingContext") ? {
+					tag: "WebGl2RenderingContext",
+					0: union
+				} : Browser.isInstance(union, "GPUCanvasContext") ? {
+					tag: "GpuCanvasContext",
+					0: union
+				} : Browser.unmatched(union, "RenderingContext");
+			});
+		});
+	});
+	if (!try_.ok) {
+		return err(impl0.from(try_.error));
+	}
+	let patternValue: Option<RenderingContext> = try_.value;
+	if (!(true && patternValue !== null && true && patternValue.tag === "CanvasRenderingContext2D" && (context = patternValue[0], true))) {
+		return ok(false);
+	}
+	context.fillStyle = Browser.mapped(({
+		tag: "String",
+		0: Fmt.display("teal", Str.Display.fmt)
+	} satisfies StringOrCanvasGradientOrCanvasPattern) as StringOrCanvasGradientOrCanvasPattern, (union2) => {
+		return union2.tag === "String" ? union2[0] : union2.tag === "CanvasGradient" ? union2[0] : union2[0];
+	}), void 0;
+	context.fillRect(0, 0, size, size), void 0;
+	return ok(true);
+}
+export function scaled(context: Host.CanvasRenderingContext2D, source: Host.HTMLCanvasElement, size: number): Result<undefined, Error_> {
+	const operand: Host.CanvasRenderingContext2D = context;
+	const operand2: CanvasRenderingContext2DDrawImageArguments = {
+		image: from150(source),
+		sx: 0,
+		sy: 0,
+		sw: size,
+		sh: size,
+		dx: size,
+		dy: size,
+		dw: F64.Mul.mul(size, 2),
+		dh: F64.Mul.mul(size, 2)
+	} satisfies CanvasRenderingContext2DDrawImageArguments;
+	const try_: Result<undefined, InvalidStateError> = Browser.attempt(() => {
+		return operand.drawImage(Browser.mapped(operand2.image, (union) => {
+			return union.tag === "HtmlImageElement" ? union[0] : union.tag === "SvgImageElement" ? union[0] : union.tag === "HtmlVideoElement" ? union[0] : union.tag === "HtmlCanvasElement" ? union[0] : union.tag === "ImageBitmap" ? union[0] : union.tag === "OffscreenCanvas" ? union[0] : union[0];
+		}), operand2.sx, operand2.sy, operand2.sw, operand2.sh, operand2.dx, operand2.dy, operand2.dw, operand2.dh), void 0;
+	}, (thrown: unknown): InvalidStateError | undefined => {
+		return Browser.isDomException(thrown, "InvalidStateError") ? { 0: thrown } : void 0;
+	});
+	if (!try_.ok) {
+		return err(impl11398.from(try_.error));
+	}
+	try_.value;
+	return ok(void 0);
+}

@@ -1,0 +1,232 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Closure, some, ok, err, panic, unwinding, Tuple, deref, Rc, Cell, Future, Browser } from "@rydshift/mirror";
+import type { Option, Result, Ref, Context, Poll, Host, PromiseFuture, Remade } from "@rydshift/mirror";
+import { AnimationFrame } from "./deps/rydshift-0.1.0/web/render.ts";
+import { impl1109, from90 } from "./deps/rydshift-0.1.0/web/sys.ts";
+import { Timeout, drop, Interval, drop_2 } from "./deps/rydshift-0.1.0/web/timers.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0/web.ts";
+import type { ScrollIntoViewOptions, ScrollBehavior } from "./deps/rydshift-0.1.0/web/sys.ts";
+function dropGlue0(value: Rc<Cell<number>>): void {
+	Rc.drop(value);
+}
+function dropGlue1(value: Timeout): void {
+	drop(value);
+}
+function dropGlue2(value: Interval): void {
+	drop_2(value);
+}
+function dropGlue3(value: Rc<Cell<number>>): void {
+	Rc.drop(value);
+}
+export function tick(window: Host.Window, milliseconds: number, ticks: Rc<Cell<number>>): Result<[Interval, Timeout], Error_> {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			const scope: Host.Global = window;
+			const s: Host.Global = scope;
+			const s2: number = milliseconds;
+			live = false;
+			const make = (ticks2: Rc<Cell<number>>): Remade<() => undefined> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((): undefined => {
+					return Cell.set(ticks2.value, U32.saturatingAdd(Cell.get(ticks2.value), 1));
+				}, (): void => {
+					if (owned) {
+						dropGlue0(ticks2);
+					}
+				}), (): Remade<() => undefined> => {
+					const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue0]).clone([ticks2]);
+					return make(made[0]);
+				});
+			};
+			const try_: Result<Interval, Error_> = Interval.make<Remade<() => undefined>>(s, s2, make(ticks), (value: Remade<() => undefined>): void => {
+				Closure.drop(value);
+			});
+			if (!try_.ok) {
+				return err(try_.error);
+			}
+			const interval: Interval = try_.value;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					const try_2: Result<Timeout, Error_> = Timeout.make<() => undefined>(scope, 1e3, (): undefined => {
+						return;
+					});
+					if (!try_2.ok) {
+						return err(try_2.error);
+					}
+					const timeout: Timeout = try_2.value;
+					let live3 = true;
+					{
+						let unwound = false;
+						try {
+							live2 = false;
+							const s3: Interval = interval;
+							live3 = false;
+							return ok([s3, timeout] satisfies [Interval, Timeout]);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live3) {
+									dropGlue1(timeout);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live3) {
+									dropGlue1(timeout);
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue2(interval);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue2(interval);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue0(ticks);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue0(ticks);
+				}
+			}
+		}
+	}
+}
+export function frame(window: Host.Window, drawn: Rc<Cell<number>>): Result<AnimationFrame, Error_> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: Host.Window = window;
+			live = false;
+			const make = (drawn2: Rc<Cell<number>>): Remade<(arg0: number) => undefined> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((timestamp: number): undefined => {
+					return Cell.set(drawn2.value, timestamp);
+				}, (): void => {
+					if (owned) {
+						dropGlue3(drawn2);
+					}
+				}), (): Remade<(arg0: number) => undefined> => {
+					const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue3]).clone([drawn2]);
+					return make(made[0]);
+				});
+			};
+			return AnimationFrame.request<Remade<(arg0: number) => undefined>>(s, make(drawn), (value: Remade<(arg0: number) => undefined>): void => {
+				Closure.drop(value);
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue3(drawn);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue3(drawn);
+				}
+			}
+		}
+	}
+}
+export function reveal(window: Host.Window, element: Host.Element): undefined {
+	const field: Option<ScrollBehavior> = some(("Smooth" satisfies ScrollBehavior) as ScrollBehavior);
+	const base: ScrollIntoViewOptions = impl1109.default();
+	const options: ScrollIntoViewOptions = {
+		behavior: field,
+		block: base.block,
+		inline: base.inline,
+		container: base.container
+	} satisfies ScrollIntoViewOptions;
+	const scrolled: Option<PromiseFuture<undefined>> = Browser.optionalPromise(() => {
+		return element.scrollIntoView(Browser.mapped(from90(options), (union) => {
+			return union.tag === "Boolean" ? union[0] : Browser.mapped(union[0], (dictionary) => {
+				return {
+					...{},
+					...dictionary.behavior === null ? {} : { behavior: Browser.toEnumeration(dictionary.behavior, {
+						Auto: "auto",
+						Instant: "instant",
+						Smooth: "smooth"
+					}) },
+					...dictionary.block === null ? {} : { block: Browser.toEnumeration(dictionary.block, {
+						Start: "start",
+						Center: "center",
+						End: "end",
+						Nearest: "nearest"
+					}) },
+					...dictionary.inline === null ? {} : { inline: Browser.toEnumeration(dictionary.inline, {
+						Start: "start",
+						Center: "center",
+						End: "end",
+						Nearest: "nearest"
+					}) },
+					...dictionary.container === null ? {} : { container: Browser.toEnumeration(dictionary.container, {
+						All: "all",
+						Nearest: "nearest"
+					}) }
+				};
+			});
+		}));
+	}, (given) => {
+		return Browser.promise(given, (settled) => {
+			return void 0;
+		});
+	});
+	const s: Host.Global = window;
+	const scrolled2: Option<PromiseFuture<undefined>> = scrolled;
+	Browser.spawnLocal(s, Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		let scrolled3!: PromiseFuture<undefined>;
+		if (true && scrolled2 !== null && (scrolled3 = scrolled2, true)) {
+			let patternValue: PromiseFuture<undefined> = scrolled3;
+			let matched: boolean = false;
+			let __awaitee!: PromiseFuture<undefined>;
+			if (!matched && (__awaitee = patternValue, true)) {
+				matched = true;
+				let polled!: Poll<undefined>;
+				while (true) {
+					polled = Browser.pollPromise(__awaitee, _taskContext);
+					if (polled.tag !== "Pending") {
+						break;
+					}
+					_taskContext = yield void 0;
+				}
+				polled[0];
+			}
+			if (!matched) {
+				panic("internal error: entered unreachable code: no match arm matched");
+			}
+			return;
+		}
+	}), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
+		return Future.Future.poll(value, deref(right));
+	} });
+	return;
+}

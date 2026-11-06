@@ -1,0 +1,770 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I8, I16, I32, U8, U16, U32, Bool, Char, Fmt, print, Island } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { island } from "./fixtures_islands.island.ts";
+function flip(flag: boolean): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:327", Island.bool.lower(flag)));
+}
+function scalarOf(letter: string): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:328", Island.char.lower(letter)));
+}
+function letterOf(scalar: number): string {
+	return Island.char.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:329", Island.u32.lower(scalar)));
+}
+function nextLetter(letter: string): string {
+	return Island.char.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:330", Island.char.lower(letter)));
+}
+function bumpI8(value: number): number {
+	return Island.i8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:331", Island.i8.lower(value)));
+}
+function bumpU8(value: number): number {
+	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:332", Island.u8.lower(value)));
+}
+function bumpI16(value: number): number {
+	return Island.i16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:333", Island.i16.lower(value)));
+}
+function bumpU16(value: number): number {
+	return Island.u16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:334", Island.u16.lower(value)));
+}
+function bumpI32(value: number): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:335", Island.i32.lower(value)));
+}
+function bumpU32(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:336", Island.u32.lower(value)));
+}
+function isLarge(value: number): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:337", Island.u8.lower(value)));
+}
+function isNegative(value: number): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:338", Island.i8.lower(value)));
+}
+function isFar(value: number): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:339", Island.u16.lower(value)));
+}
+function widen(value: number): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:340", Island.i8.lower(value)));
+}
+function widenUnsigned(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:341", Island.u16.lower(value)));
+}
+function lowByte(value: number): number {
+	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:342", Island.u32.lower(value)));
+}
+function lowSignedByte(value: number): number {
+	return Island.i8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:343", Island.i32.lower(value)));
+}
+function lowHalf(value: number): number {
+	return Island.u16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:344", Island.u32.lower(value)));
+}
+function lowSignedHalf(value: number): number {
+	return Island.i16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:345", Island.i32.lower(value)));
+}
+function highBit(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:346"));
+}
+function allBits(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:347"));
+}
+function lowest(): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:348"));
+}
+function nothing(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:349");
+}
+function blendNarrow(flag: boolean, letter: string, small: number, byte: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:350", Island.bool.lower(flag), Island.char.lower(letter), Island.i8.lower(small), Island.u8.lower(byte)));
+}
+function blendWide(short: number, half: number, whole: number, word: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:351", Island.i16.lower(short), Island.u16.lower(half), Island.i32.lower(whole), Island.u32.lower(word)));
+}
+function secondOfTwo(_: number, value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:352", Island.u32.lower(_), Island.u32.lower(value)));
+}
+function rebound(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:353", Island.u32.lower(value)));
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [boolean, boolean] = [flip(true), flip(false)] satisfies [boolean, boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"flip: ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	loop: for (const item of [
+		"a",
+		"\0",
+		"é",
+		"퟿",
+		"",
+		"😀",
+		"􏿿"
+	] satisfies string[]) {
+		const letter: string = item;
+		let v2!: Arguments;
+		const args3: [string, number, string] = [
+			letter,
+			scalarOf(letter),
+			nextLetter(letter)
+		] satisfies [string, number, string];
+		const args4: Argument[] = [
+			Fmt.arg(args3[0], Char.Debug.fmt),
+			Fmt.arg(args3[1], U32.Display.fmt),
+			Fmt.arg(args3[2], Char.Debug.fmt)
+		] satisfies Argument[];
+		v2 = Fmt.compose([
+			"char ",
+			": scalar ",
+			" next ",
+			"\n"
+		], args4, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v2);
+	}
+	loop2: for (const item2 of [
+		65,
+		233,
+		128512,
+		55296,
+		57343,
+		1114111,
+		1114112,
+		4294967295
+	] satisfies number[]) {
+		const scalar: number = item2;
+		let v3!: Arguments;
+		const args5: [number, string] = [scalar, letterOf(scalar)] satisfies [number, string];
+		const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], Char.Debug.fmt)] satisfies Argument[];
+		v3 = Fmt.compose([
+			"scalar ",
+			": char ",
+			"\n"
+		], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+	}
+	loop3: for (const item3 of [
+		-128,
+		-1,
+		0,
+		1,
+		127
+	] satisfies number[]) {
+		const value: number = item3;
+		let v4!: Arguments;
+		const args7: [number, number, boolean, number] = [
+			value,
+			bumpI8(value),
+			isNegative(value),
+			widen(value)
+		] satisfies [number, number, boolean, number];
+		const args8: Argument[] = [
+			Fmt.arg(args7[0], I8.Display.fmt),
+			Fmt.arg(args7[1], I8.Display.fmt),
+			Fmt.arg(args7[2], Bool.Display.fmt),
+			Fmt.arg(args7[3], I32.Display.fmt)
+		] satisfies Argument[];
+		v4 = Fmt.compose([
+			"i8 ",
+			": bump ",
+			" negative ",
+			" widen ",
+			"\n"
+		], args8, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v4);
+	}
+	loop4: for (const item4 of [
+		0,
+		1,
+		127,
+		128,
+		200,
+		201,
+		255
+	] satisfies number[]) {
+		const value2: number = item4;
+		let v5!: Arguments;
+		const args9: [number, number, boolean] = [
+			value2,
+			bumpU8(value2),
+			isLarge(value2)
+		] satisfies [number, number, boolean];
+		const args10: Argument[] = [
+			Fmt.arg(args9[0], U8.Display.fmt),
+			Fmt.arg(args9[1], U8.Display.fmt),
+			Fmt.arg(args9[2], Bool.Display.fmt)
+		] satisfies Argument[];
+		v5 = Fmt.compose([
+			"u8 ",
+			": bump ",
+			" large ",
+			"\n"
+		], args10, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v5);
+	}
+	loop5: for (const item5 of [
+		-32768,
+		-1,
+		0,
+		1,
+		32767
+	] satisfies number[]) {
+		const value3: number = item5;
+		let v6!: Arguments;
+		const args11: [number, number] = [value3, bumpI16(value3)] satisfies [number, number];
+		const args12: Argument[] = [Fmt.arg(args11[0], I16.Display.fmt), Fmt.arg(args11[1], I16.Display.fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"i16 ",
+			": bump ",
+			"\n"
+		], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+	}
+	loop6: for (const item6 of [
+		0,
+		1,
+		32767,
+		32768,
+		4e4,
+		40001,
+		65535
+	] satisfies number[]) {
+		const value4: number = item6;
+		let v7!: Arguments;
+		const args13: [number, number, boolean, number] = [
+			value4,
+			bumpU16(value4),
+			isFar(value4),
+			widenUnsigned(value4)
+		] satisfies [number, number, boolean, number];
+		const args14: Argument[] = [
+			Fmt.arg(args13[0], U16.Display.fmt),
+			Fmt.arg(args13[1], U16.Display.fmt),
+			Fmt.arg(args13[2], Bool.Display.fmt),
+			Fmt.arg(args13[3], U32.Display.fmt)
+		] satisfies Argument[];
+		v7 = Fmt.compose([
+			"u16 ",
+			": bump ",
+			" far ",
+			" widen ",
+			"\n"
+		], args14, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v7);
+	}
+	loop7: for (const item7 of [
+		-2147483648,
+		-1,
+		0,
+		1,
+		2147483647
+	] satisfies number[]) {
+		const value5: number = item7;
+		let v8!: Arguments;
+		const args15: [number, number, number, number] = [
+			value5,
+			bumpI32(value5),
+			lowSignedByte(value5),
+			lowSignedHalf(value5)
+		] satisfies [number, number, number, number];
+		const args16: Argument[] = [
+			Fmt.arg(args15[0], I32.Display.fmt),
+			Fmt.arg(args15[1], I32.Display.fmt),
+			Fmt.arg(args15[2], I8.Display.fmt),
+			Fmt.arg(args15[3], I16.Display.fmt)
+		] satisfies Argument[];
+		v8 = Fmt.compose([
+			"i32 ",
+			": bump ",
+			" low ",
+			" ",
+			"\n"
+		], args16, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v8);
+	}
+	loop8: for (const item8 of [
+		0,
+		1,
+		255,
+		256,
+		2147483647,
+		2147483648,
+		4294967168,
+		4294967295
+	] satisfies number[]) {
+		const value6: number = item8;
+		let v9!: Arguments;
+		const args17: [number, number, number, number] = [
+			value6,
+			bumpU32(value6),
+			lowByte(value6),
+			lowHalf(value6)
+		] satisfies [number, number, number, number];
+		const args18: Argument[] = [
+			Fmt.arg(args17[0], U32.Display.fmt),
+			Fmt.arg(args17[1], U32.Display.fmt),
+			Fmt.arg(args17[2], U8.Display.fmt),
+			Fmt.arg(args17[3], U16.Display.fmt)
+		] satisfies Argument[];
+		v9 = Fmt.compose([
+			"u32 ",
+			": bump ",
+			" low ",
+			" ",
+			"\n"
+		], args18, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v9);
+	}
+	let v10!: Arguments;
+	const args19: [number, number, number] = [
+		highBit(),
+		allBits(),
+		lowest()
+	] satisfies [number, number, number];
+	const args20: Argument[] = [
+		Fmt.arg(args19[0], U32.Display.fmt),
+		Fmt.arg(args19[1], U32.Display.fmt),
+		Fmt.arg(args19[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v10 = Fmt.compose([
+		"constants: ",
+		" ",
+		" ",
+		"\n"
+	], args20, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v10);
+	nothing();
+	let v11!: Arguments;
+	const args21: [number, number] = [blendNarrow(true, "😀", -7, 250), blendWide(-3e4, 6e4, -2147483648, 4294967295)] satisfies [number, number];
+	const args22: Argument[] = [Fmt.arg(args21[0], U32.Display.fmt), Fmt.arg(args21[1], U32.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"blend: ",
+		" ",
+		"\n"
+	], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [number, number] = [blendNarrow(false, "\0", 0, 0), blendWide(0, 0, 0, 0)] satisfies [number, number];
+	const args24: Argument[] = [Fmt.arg(args23[0], U32.Display.fmt), Fmt.arg(args23[1], U32.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"blend of zeros: ",
+		" ",
+		"\n"
+	], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [number] = [secondOfTwo(1, 2)] satisfies [number];
+	const args26: Argument[] = [Fmt.arg(args25[0], U32.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["second of two: ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [number] = [rebound(41)] satisfies [number];
+	const args28: Argument[] = [Fmt.arg(args27[0], U32.Display.fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["rebound: ", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	return;
+}

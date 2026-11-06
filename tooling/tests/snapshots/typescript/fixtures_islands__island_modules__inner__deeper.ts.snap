@@ -1,0 +1,14 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Island } from "@rydshift/mirror";
+import { island } from "../../fixtures_islands.island.ts";
+export function width(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:215"));
+}
+function hidden(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:216"));
+}
+export function shown(): number {
+	return U32.Mul.mul(hidden(), 10);
+}
