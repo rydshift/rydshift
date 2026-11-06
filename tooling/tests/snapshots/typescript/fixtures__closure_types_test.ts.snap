@@ -1,0 +1,88 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Fmt, print, Vec, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+export function testClosureWithExplicitTypes(): number {
+	const add: (arg0: number, arg1: number) => number = (x: number, y: number): number => {
+		return I32.Add.add(x, y);
+	};
+	return add(1, 2);
+}
+export function testClosureInIterator(): undefined {
+	const nums: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[];
+	const doubled: number[] = Iter.collectVec(Iter.map(Vec.iter(nums), (x: number): number => {
+		return I32.mul(x, 2);
+	}));
+	let v!: Arguments;
+	const args: [number[]] = [doubled] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function testFilterClosure(): undefined {
+	const nums: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[];
+	const evens: number[] = Iter.collectVec(Iter.filter(Vec.iter(nums), (n: number): boolean => {
+		return I32.PartialEq.eq(I32.rem(n, 2), 0);
+	}));
+	let v!: Arguments;
+	const args: [number[]] = [evens] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	const result: number = testClosureWithExplicitTypes();
+	let v!: Arguments;
+	const args: [number] = [result] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["Result: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	testClosureInIterator();
+	testFilterClosure();
+	return;
+}

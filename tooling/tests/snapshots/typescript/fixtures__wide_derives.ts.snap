@@ -1,0 +1,658 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I8, I16, I32, U8, U16, F32, F64, Bool, Char, Str, Fmt, Formatter, print, Vec, some, panic, Option, Tuple } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+export type Celsius = {
+	0: number;
+};
+export function fmt(self: Celsius, formatter: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = formatter;
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "°C"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export const impl0 = { fmt: (arg0: Celsius, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export type Reading = {
+	station: string;
+	hour: number;
+	temperature: Celsius;
+	humidity: number;
+	gusts: number[];
+	note: Option<string>;
+	calibrated: boolean;
+};
+export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
+	const names: string[] = [
+		"station",
+		"hour",
+		"temperature",
+		"humidity",
+		"gusts",
+		"note",
+		"calibrated"
+	] satisfies string[];
+	const vt = Str.Debug;
+	const s: unknown = {
+		data: self.station,
+		vtable: {
+			...vt,
+			Debug: vt
+		}
+	};
+	const vt2 = U8.Debug;
+	const s2: unknown = s;
+	const s3: unknown = {
+		data: self.hour,
+		vtable: {
+			...vt2,
+			Debug: vt2
+		}
+	};
+	const vt3 = impl0;
+	const s4: unknown = s2;
+	const s5: unknown = s3;
+	const s6: unknown = {
+		data: self.temperature,
+		vtable: {
+			...vt3,
+			Debug: vt3
+		}
+	};
+	const vt4 = F64.Debug;
+	const s7: unknown = s4;
+	const s8: unknown = s5;
+	const s9: unknown = s6;
+	const s10: unknown = {
+		data: self.humidity,
+		vtable: {
+			...vt4,
+			Debug: vt4
+		}
+	};
+	const vt5 = Vec.Debug(U16.Debug);
+	const s11: unknown = s7;
+	const s12: unknown = s8;
+	const s13: unknown = s9;
+	const s14: unknown = s10;
+	const s15: unknown = {
+		data: self.gusts,
+		vtable: {
+			...vt5,
+			Debug: vt5
+		}
+	};
+	const vt6 = Option.Debug(Str.Debug);
+	const s16: unknown = s11;
+	const s17: unknown = s12;
+	const s18: unknown = s13;
+	const s19: unknown = s14;
+	const s20: unknown = s15;
+	const s21: unknown = {
+		data: self.note,
+		vtable: {
+			...vt6,
+			Debug: vt6
+		}
+	};
+	const vt7 = Bool.Debug;
+	const values: unknown[] = [
+		s16,
+		s17,
+		s18,
+		s19,
+		s20,
+		s21,
+		{
+			data: self.calibrated,
+			vtable: {
+				...vt7,
+				Debug: vt7
+			}
+		}
+	] satisfies unknown[];
+	return Formatter.debugStructFieldsFinish(f, "Reading", names, values);
+}
+export const impl1 = { fmt: (arg0: Reading, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export type Six = {
+	0: number;
+	1: number;
+	2: string;
+	3: string;
+	4: [number, number];
+	5: number[];
+};
+export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
+	const vt = U8.Debug;
+	const s: unknown = {
+		data: self[0],
+		vtable: {
+			...vt,
+			Debug: vt
+		}
+	};
+	const vt2 = I16.Debug;
+	const s2: unknown = s;
+	const s3: unknown = {
+		data: self[1],
+		vtable: {
+			...vt2,
+			Debug: vt2
+		}
+	};
+	const vt3 = Char.Debug;
+	const s4: unknown = s2;
+	const s5: unknown = s3;
+	const s6: unknown = {
+		data: self[2],
+		vtable: {
+			...vt3,
+			Debug: vt3
+		}
+	};
+	const vt4 = Str.Debug;
+	const s7: unknown = s4;
+	const s8: unknown = s5;
+	const s9: unknown = s6;
+	const s10: unknown = {
+		data: self[3],
+		vtable: {
+			...vt4,
+			Debug: vt4
+		}
+	};
+	const vt5 = Tuple.Debug<[number, number]>([U8.Debug, U8.Debug]);
+	const s11: unknown = s7;
+	const s12: unknown = s8;
+	const s13: unknown = s9;
+	const s14: unknown = s10;
+	const s15: unknown = {
+		data: self[4],
+		vtable: {
+			...vt5,
+			Debug: vt5
+		}
+	};
+	const vt6 = Vec.Debug(U8.Debug);
+	const values: unknown[] = [
+		s11,
+		s12,
+		s13,
+		s14,
+		s15,
+		{
+			data: self[5],
+			vtable: {
+				...vt6,
+				Debug: vt6
+			}
+		}
+	] satisfies unknown[];
+	return Formatter.debugTupleFieldsFinish(f, "Six", values);
+}
+export const impl2 = { fmt: (arg0: Six, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export type Event = {
+	readonly tag: "Quiet";
+} | {
+	readonly tag: "Storm";
+	name: string;
+	level: number;
+	wind: number;
+	rain: number;
+	cells: number[];
+	warned: boolean;
+} | {
+	readonly tag: "Front";
+	0: number;
+	1: number;
+	2: number;
+	3: number;
+	4: number;
+	5: Celsius;
+};
+export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Quiet") {
+		matched = true;
+		return Formatter.writeStr(f, "Quiet");
+	}
+	let __self0!: string;
+	let __self1!: number;
+	let __self2!: number;
+	let __self3!: number;
+	let __self4!: number[];
+	let __self5!: boolean;
+	if (!matched && true && self.tag === "Storm" && (__self0 = self.name, true) && (__self1 = self.level, true) && (__self2 = self.wind, true) && (__self3 = self.rain, true) && (__self4 = self.cells, true) && (__self5 = self.warned, true)) {
+		matched = true;
+		const names: string[] = [
+			"name",
+			"level",
+			"wind",
+			"rain",
+			"cells",
+			"warned"
+		] satisfies string[];
+		const vt = Str.Debug;
+		const s: unknown = {
+			data: __self0,
+			vtable: {
+				...vt,
+				Debug: vt
+			}
+		};
+		const vt2 = U8.Debug;
+		const s2: unknown = s;
+		const s3: unknown = {
+			data: __self1,
+			vtable: {
+				...vt2,
+				Debug: vt2
+			}
+		};
+		const vt3 = U16.Debug;
+		const s4: unknown = s2;
+		const s5: unknown = s3;
+		const s6: unknown = {
+			data: __self2,
+			vtable: {
+				...vt3,
+				Debug: vt3
+			}
+		};
+		const vt4 = F32.Debug;
+		const s7: unknown = s4;
+		const s8: unknown = s5;
+		const s9: unknown = s6;
+		const s10: unknown = {
+			data: __self3,
+			vtable: {
+				...vt4,
+				Debug: vt4
+			}
+		};
+		const vt5 = Vec.Debug(I8.Debug);
+		const s11: unknown = s7;
+		const s12: unknown = s8;
+		const s13: unknown = s9;
+		const s14: unknown = s10;
+		const s15: unknown = {
+			data: __self4,
+			vtable: {
+				...vt5,
+				Debug: vt5
+			}
+		};
+		const vt6 = Bool.Debug;
+		const values: unknown[] = [
+			s11,
+			s12,
+			s13,
+			s14,
+			s15,
+			{
+				data: __self5,
+				vtable: {
+					...vt6,
+					Debug: vt6
+				}
+			}
+		] satisfies unknown[];
+		return Formatter.debugStructFieldsFinish(f, "Storm", names, values);
+	}
+	let __self0_2!: number;
+	let __self1_2!: number;
+	let __self2_2!: number;
+	let __self3_2!: number;
+	let __self4_2!: number;
+	let __self5_2!: Celsius;
+	if (!matched && true && self.tag === "Front" && (__self0_2 = self[0], true) && (__self1_2 = self[1], true) && (__self2_2 = self[2], true) && (__self3_2 = self[3], true) && (__self4_2 = self[4], true) && (__self5_2 = self[5], true)) {
+		matched = true;
+		const vt7 = U8.Debug;
+		const s16: unknown = {
+			data: __self0_2,
+			vtable: {
+				...vt7,
+				Debug: vt7
+			}
+		};
+		const vt8 = U8.Debug;
+		const s17: unknown = s16;
+		const s18: unknown = {
+			data: __self1_2,
+			vtable: {
+				...vt8,
+				Debug: vt8
+			}
+		};
+		const vt9 = U8.Debug;
+		const s19: unknown = s17;
+		const s20: unknown = s18;
+		const s21: unknown = {
+			data: __self2_2,
+			vtable: {
+				...vt9,
+				Debug: vt9
+			}
+		};
+		const vt10 = U8.Debug;
+		const s22: unknown = s19;
+		const s23: unknown = s20;
+		const s24: unknown = s21;
+		const s25: unknown = {
+			data: __self3_2,
+			vtable: {
+				...vt10,
+				Debug: vt10
+			}
+		};
+		const vt11 = U8.Debug;
+		const s26: unknown = s22;
+		const s27: unknown = s23;
+		const s28: unknown = s24;
+		const s29: unknown = s25;
+		const s30: unknown = {
+			data: __self4_2,
+			vtable: {
+				...vt11,
+				Debug: vt11
+			}
+		};
+		const vt12 = impl0;
+		const values2: unknown[] = [
+			s26,
+			s27,
+			s28,
+			s29,
+			s30,
+			{
+				data: __self5_2,
+				vtable: {
+					...vt12,
+					Debug: vt12
+				}
+			}
+		] satisfies unknown[];
+		return Formatter.debugTupleFieldsFinish(f, "Front", values2);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl3 = { fmt: (arg0: Event, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export type Wide<T> = {
+	first: T;
+	second: T;
+	third: Option<T>;
+	fourth: T[];
+	fifth: [T, number];
+	sixth: number;
+};
+export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+	const names: string[] = [
+		"first",
+		"second",
+		"third",
+		"fourth",
+		"fifth",
+		"sixth"
+	] satisfies string[];
+	const vt = dictionary1;
+	const s: unknown = {
+		data: self.first,
+		vtable: {
+			...vt,
+			Debug: vt
+		}
+	};
+	const vt2 = dictionary1;
+	const s2: unknown = s;
+	const s3: unknown = {
+		data: self.second,
+		vtable: {
+			...vt2,
+			Debug: vt2
+		}
+	};
+	const vt3 = Option.Debug(dictionary1);
+	const s4: unknown = s2;
+	const s5: unknown = s3;
+	const s6: unknown = {
+		data: self.third,
+		vtable: {
+			...vt3,
+			Debug: vt3
+		}
+	};
+	const vt4 = Vec.Debug(dictionary1);
+	const s7: unknown = s4;
+	const s8: unknown = s5;
+	const s9: unknown = s6;
+	const s10: unknown = {
+		data: self.fourth,
+		vtable: {
+			...vt4,
+			Debug: vt4
+		}
+	};
+	const vt5 = Tuple.Debug<[T, number]>([dictionary1, U8.Debug]);
+	const s11: unknown = s7;
+	const s12: unknown = s8;
+	const s13: unknown = s9;
+	const s14: unknown = s10;
+	const s15: unknown = {
+		data: self.fifth,
+		vtable: {
+			...vt5,
+			Debug: vt5
+		}
+	};
+	const vt6 = U8.Debug;
+	const values: unknown[] = [
+		s11,
+		s12,
+		s13,
+		s14,
+		s15,
+		{
+			data: self.sixth,
+			vtable: {
+				...vt6,
+				Debug: vt6
+			}
+		}
+	] satisfies unknown[];
+	return Formatter.debugStructFieldsFinish(f, "Wide", names, values);
+}
+export function impl4<T>(dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): {
+	readonly fmt: (value: Wide<T>, formatter: Formatter) => unknown;
+} {
+	const record = { fmt: (arg0: Wide<T>, arg1: Formatter) => {
+		return fmt5<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+export function main(): undefined {
+	const reading: Reading = {
+		station: "north",
+		hour: 7,
+		temperature: { 0: -3 } satisfies Celsius,
+		humidity: .5,
+		gusts: [12, 30] satisfies number[],
+		note: some("icy"),
+		calibrated: true
+	} satisfies Reading;
+	let v!: Arguments;
+	const args: [Reading] = [reading] satisfies [Reading];
+	const args2: Argument[] = [Fmt.arg(args[0], impl1.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Reading] = [reading] satisfies [Reading];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const six: Six = {
+		0: 1,
+		1: -2,
+		2: "c",
+		3: "d",
+		4: [5, 6] satisfies [number, number],
+		5: [7, 8] satisfies number[]
+	} satisfies Six;
+	let v3!: Arguments;
+	const args5: [Six] = [six] satisfies [Six];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl2.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Six] = [six] satisfies [Six];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl2.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	loop: for (const item of [
+		({ tag: "Quiet" } satisfies Event) as Event,
+		({
+			tag: "Storm",
+			name: "ana",
+			level: 3,
+			wind: 90,
+			rain: 1.25,
+			cells: [-1, 2] satisfies number[],
+			warned: false
+		} satisfies Event) as Event,
+		({
+			tag: "Front",
+			0: 1,
+			1: 2,
+			2: 3,
+			3: 4,
+			4: 5,
+			5: { 0: 18 } satisfies Celsius
+		} satisfies Event) as Event
+	] satisfies Event[]) {
+		const event: Event = item;
+		let v5!: Arguments;
+		const args9: [Event] = [event] satisfies [Event];
+		const args10: Argument[] = [Fmt.arg(args9[0], impl3.fmt)] satisfies Argument[];
+		v5 = Fmt.compose(["", "\n"], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+	}
+	const wide: Wide<Celsius> = {
+		first: { 0: 1 } satisfies Celsius,
+		second: { 0: 2 } satisfies Celsius,
+		third: null,
+		fourth: [{ 0: 4 } satisfies Celsius] satisfies Celsius[],
+		fifth: [{ 0: 5 } satisfies Celsius, 5] satisfies [Celsius, number],
+		sixth: 6
+	} satisfies Wide<Celsius>;
+	let v6!: Arguments;
+	const args11: [Wide<Celsius>] = [wide] satisfies [Wide<Celsius>];
+	const args12: Argument[] = [Fmt.arg(args11[0], impl4<Celsius>(impl0).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Wide<number>] = [{
+		first: 1,
+		second: 2,
+		third: some(3),
+		fourth: Vec.new() satisfies number[],
+		fifth: [5, 5] satisfies [number, number],
+		sixth: 6
+	} satisfies Wide<number>] satisfies [Wide<number>];
+	const args14: Argument[] = [Fmt.arg(args13[0], impl4<number>(U8.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 8,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}

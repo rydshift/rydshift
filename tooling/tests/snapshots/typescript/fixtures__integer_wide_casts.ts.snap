@@ -1,0 +1,353 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, I64, I128, U64, U128, F32, F64, Fmt, print } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function toF32(): undefined {
+	const pastTie: bigint = U64.Add.add(U64.Add.add(U64.shl(1n, 60), U64.shl(1n, 36)), 1n);
+	let v!: Arguments;
+	const args: [number, bigint] = [F32.fromBigInt(pastTie), pastTie] satisfies [number, bigint];
+	const args2: Argument[] = [Fmt.arg(args[1], U64.Display.fmt), Fmt.arg(args[0], F32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"u64 ",
+		" as f32 = ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const negative: bigint = I64.neg(I64.Add.add(I64.Add.add(I64.shl(1n, 60), I64.shl(1n, 36)), 1n));
+	let v2!: Arguments;
+	const args3: [number, bigint] = [F32.fromBigInt(negative), negative] satisfies [number, bigint];
+	const args4: Argument[] = [Fmt.arg(args3[1], I64.Display.fmt), Fmt.arg(args3[0], F32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"i64 ",
+		" as f32 = ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const wide: bigint = U128.Add.add(U128.Add.add(U128.shl(1n, 100), U128.shl(1n, 76)), 1n);
+	let v3!: Arguments;
+	const args5: [number, bigint] = [F32.fromBigInt(wide), wide] satisfies [number, bigint];
+	const args6: Argument[] = [Fmt.arg(args5[1], U128.Display.fmt), Fmt.arg(args5[0], F32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"u128 ",
+		" as f32 = ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const wideNegative: bigint = I128.neg(I128.Add.add(I128.Add.add(I128.shl(1n, 100), I128.shl(1n, 76)), 1n));
+	let v4!: Arguments;
+	const args7: [number, bigint] = [F32.fromBigInt(wideNegative), wideNegative] satisfies [number, bigint];
+	const args8: Argument[] = [Fmt.arg(args7[1], I128.Display.fmt), Fmt.arg(args7[0], F32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"i128 ",
+		" as f32 = ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number] = [F32.fromBigInt(18446744073709551615n)] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], F32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["u64::MAX as f32 = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [F32.fromBigInt(-9223372036854775808n)] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], F32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["i64::MIN as f32 = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number] = [F32.fromBigInt(340282366920938463463374607431768211455n)] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], F32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["u128::MAX as f32 = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number] = [Math.fround(16777217)] satisfies [number];
+	const args16: Argument[] = [Fmt.arg(args15[0], F32.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["2^24 + 1 as f32 = ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}
+function toF64(): undefined {
+	const pastTie: bigint = U128.Add.add(U128.Add.add(U128.shl(1n, 100), U128.shl(1n, 47)), 1n);
+	let v!: Arguments;
+	const args: [number, bigint] = [F64.fromBigInt(pastTie), pastTie] satisfies [number, bigint];
+	const args2: Argument[] = [Fmt.arg(args[1], U128.Display.fmt), Fmt.arg(args[0], F64.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"u128 ",
+		" as f64 = ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [F64.fromBigInt(18446744073709551615n)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], F64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["u64::MAX as f64 = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [F64.fromBigInt(9007199254740993n)] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], F64.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["2^53 + 1 as f64 = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [F64.fromBigInt(-170141183460469231731687303715884105728n)] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], F64.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["i128::MIN as f64 = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+function toI32(value: number): number {
+	return I32.cast(value, "f64");
+}
+function fromFloats(): undefined {
+	let v!: Arguments;
+	const args: [bigint] = [U64.cast(0x56bc7600000000000, "f32")] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["f32 1e20 as u64 = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [bigint] = [U64.cast(-1.5, "f64")] satisfies [bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], U64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["f64 -1.5 as u64 = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [toI32(Number.NaN)] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["f64 NaN as i32 = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [bigint] = [U128.cast(1e40, "f64")] satisfies [bigint];
+	const args8: Argument[] = [Fmt.arg(args7[0], U128.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["f64 1e40 as u128 = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [bigint] = [I128.cast(Number.POSITIVE_INFINITY, "f32")] satisfies [bigint];
+	const args10: Argument[] = [Fmt.arg(args9[0], I128.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["f32 inf as i128 = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+export function main(): undefined {
+	toF32();
+	toF64();
+	fromFloats();
+	return;
+}

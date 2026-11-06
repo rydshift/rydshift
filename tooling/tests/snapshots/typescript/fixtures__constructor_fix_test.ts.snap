@@ -1,0 +1,283 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Str, Fmt, format, print, ok, err, panic } from "@rydshift/mirror";
+import type { Option, Result, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+export type TestClass = {
+	value: number;
+	name: string;
+};
+export const TestClass = {
+	make: function(value: number): TestClass {
+		return {
+			value,
+			name: Fmt.display("Test", Str.Display.fmt)
+		} satisfies TestClass;
+	},
+	createDefault: function(): TestClass {
+		return TestClass.make(0);
+	},
+	increment: function(self: TestClass): TestClass {
+		let v!: TestClass;
+		self.value = I32.add(self.value, 1);
+		v = self;
+		return v;
+	},
+	multiply: function(self: TestClass, factor: number): TestClass {
+		let v!: TestClass;
+		self.value = I32.mul(self.value, factor);
+		v = self;
+		return v;
+	},
+	validate: function(self: TestClass): Result<undefined, string> {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(self.value, 0);
+		if (false || ordering === "Greater" || ordering === "Equal") {
+			return ok(void 0);
+		} else {
+			return err(Fmt.display("Value cannot be negative", Str.Display.fmt));
+		}
+	},
+	getDoubled: function(self: TestClass): Result<number, string> {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(self.value, 1e3);
+		if (false || ordering === "Less" || ordering === "Equal") {
+			return ok(I32.Mul.mul(self.value, 2));
+		} else {
+			return err(Fmt.display("Value too large to double", Str.Display.fmt));
+		}
+	},
+	resetIfValid: function(self: TestClass): Result<undefined, string> {
+		let patternValue: Result<undefined, string> = TestClass.validate(self);
+		let matched: boolean = false;
+		if (!matched && true && patternValue.ok) {
+			matched = true;
+			self.value = 0;
+			return ok(void 0);
+		}
+		let e!: string;
+		if (!matched && true && !patternValue.ok && (e = patternValue.error, true)) {
+			matched = true;
+			return err(e);
+		}
+		return panic("internal error: entered unreachable code: no match arm matched");
+	}
+};
+export function testConstructorCalls(): TestClass {
+	const instance: TestClass = TestClass.make(42);
+	const _defaultInstance: TestClass = TestClass.createDefault();
+	return instance;
+}
+export function testMethodChaining(): number {
+	let instance: TestClass = TestClass.make(5);
+	TestClass.increment(TestClass.multiply(TestClass.increment(instance), 3));
+	return instance.value;
+}
+export function testVoidResult(): string {
+	let instance: TestClass = TestClass.make(10);
+	let patternValue: Result<undefined, string> = TestClass.validate(instance);
+	let matched: boolean = false;
+	if (!matched && true && patternValue.ok) {
+		matched = true;
+		return Fmt.display("Validation passed", Str.Display.fmt);
+	}
+	let e!: string;
+	if (!matched && true && !patternValue.ok && (e = patternValue.error, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string] = [e] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["Validation failed: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testValueResult(): string {
+	const instance: TestClass = TestClass.make(25);
+	let patternValue: Result<number, string> = TestClass.getDoubled(instance);
+	let matched: boolean = false;
+	let doubled!: number;
+	if (!matched && true && patternValue.ok && (doubled = patternValue.value, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number] = [doubled] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["Doubled value: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let e!: string;
+	if (!matched && true && !patternValue.ok && (e = patternValue.error, true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [string] = [e] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["Error: ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testResultChain(): string {
+	let instance: TestClass = TestClass.make(-5);
+	let patternValue: Result<undefined, string> = TestClass.resetIfValid(instance);
+	let matched: boolean = false;
+	if (!matched && true && patternValue.ok) {
+		matched = true;
+		return Fmt.display("Reset successful", Str.Display.fmt);
+	}
+	let e!: string;
+	if (!matched && true && !patternValue.ok && (e = patternValue.error, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string] = [e] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["Reset failed: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function main(): undefined {
+	const testInstance: TestClass = testConstructorCalls();
+	let v!: Arguments;
+	const args: [number] = [testInstance.value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["Constructor test: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const chainedResult: number = testMethodChaining();
+	let v2!: Arguments;
+	const args3: [number] = [chainedResult] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["Method chaining result: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const voidResult: string = testVoidResult();
+	let v3!: Arguments;
+	const args5: [string] = [voidResult] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["Void Result test: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const valueResult: string = testValueResult();
+	let v4!: Arguments;
+	const args7: [string] = [valueResult] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["Value Result test: ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const chainResult: string = testResultChain();
+	let v5!: Arguments;
+	const args9: [string] = [chainResult] satisfies [string];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["Result chain test: ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let finalTest: TestClass = TestClass.make(1);
+	TestClass.increment(TestClass.multiply(TestClass.increment(finalTest), 10));
+	let v6!: Arguments;
+	const args11: [number] = [finalTest.value] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["Final chaining test: ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}

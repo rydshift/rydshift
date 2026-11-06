@@ -1,0 +1,457 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Usize, Str, Fmt, print, unwinding, ref, deref, Future, Waker, Context } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function blockOn<
+	F,
+	Associated0
+>(future: F, dictionary1: {
+	readonly poll: (value: F | (F | Ref<F>), right: Context) => Poll<Associated0>;
+} & {
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: F) => void): Associated0 {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			let pinned!: F;
+			let live2 = false;
+			{
+				let unwound2 = false;
+				try {
+					let v!: F | Ref<F>;
+					live = false;
+					pinned = future;
+					live2 = true;
+					v = ref(() => {
+						return pinned;
+					}, (value: F) => {
+						pinned = value;
+					});
+					let future2: F | Ref<F> = v;
+					let context: Context = Context.fromWaker(Waker.noop());
+					loop: while (true) {
+						let value2!: Associated0;
+						let live3 = false;
+						let patternValue: Poll<Associated0> = dictionary1.poll(future2, context);
+						if (true && patternValue.tag === "Ready" && (value2 = patternValue[0], live3 = true, true)) {
+							{
+								let unwound = false;
+								try {
+									live3 = false;
+									return value2;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live3) {
+											if (dictionary1.Output_drop !== void 0) {
+												dictionary1.Output_drop(value2);
+											}
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live3) {
+											if (dictionary1.Output_drop !== void 0) {
+												dictionary1.Output_drop(value2);
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(pinned);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(pinned);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(future);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(future);
+					}
+				}
+			}
+		}
+	}
+}
+function takes(value: Noisy): Future<number> {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const value2: Noisy = value;
+			let owned = true;
+			return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+				{
+					let unwound2 = false;
+					try {
+						owned = false;
+						const value3: Noisy = value2;
+						{
+							let unwound = false;
+							try {
+								let v!: Arguments;
+								const args: [string] = [value3[0]] satisfies [string];
+								const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+								v = Fmt.compose(["in takes ", "\n"], args2, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v);
+								return Str.len(value3[0]);
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									dropGlue0(value3);
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									dropGlue0(value3);
+								}
+							}
+						}
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (owned) {
+								dropGlue0(value2);
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (owned) {
+								dropGlue0(value2);
+							}
+						}
+					}
+				}
+			}, (): void => {
+				if (owned) {
+					dropGlue0(value2);
+				}
+			});
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue0(value);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue0(value);
+				}
+			}
+		}
+	}
+}
+function make(label: string): Future<number> {
+	const captured: Noisy = { 0: label } satisfies Noisy;
+	{
+		let unwound2 = false;
+		try {
+			const captured2: string = captured[0];
+			return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+				const local: Noisy = { 0: "local" } satisfies Noisy;
+				{
+					let unwound = false;
+					try {
+						let v!: Arguments;
+						const args: [string, string] = [captured2, local[0]] satisfies [string, string];
+						const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+						v = Fmt.compose([
+							"body ",
+							" ",
+							"\n"
+						], args2, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}, {
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v);
+						return Str.len(captured2);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue0(local);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue0(local);
+						}
+					}
+				}
+			});
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(captured);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(captured);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const awaited: number = blockOn(make("awaited"), { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+		return Future.Future.poll(value, deref(right));
+	} });
+	let v!: Arguments;
+	const args: [number] = [awaited] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["awaited ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const never_: Future<number> = make("never");
+	print(Fmt.compose(["made never\n"], [], []));
+	print(Fmt.compose(["dropped never\n"], [], []));
+	const movedIn: Noisy = { 0: "moved-in" } satisfies Noisy;
+	let live = true;
+	{
+		let unwound5 = false;
+		try {
+			live = false;
+			const movedIn2: Noisy = movedIn;
+			let owned = true;
+			const future: Future<undefined> = Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+				{
+					let unwound2 = false;
+					try {
+						owned = false;
+						const inner: Noisy = movedIn2;
+						{
+							let unwound = false;
+							try {
+								let v2!: Arguments;
+								const args3: [string] = [inner[0]] satisfies [string];
+								const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+								v2 = Fmt.compose(["inner ", "\n"], args4, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v2);
+								return;
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									dropGlue0(inner);
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									dropGlue0(inner);
+								}
+							}
+						}
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (owned) {
+								dropGlue0(movedIn2);
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (owned) {
+								dropGlue0(movedIn2);
+							}
+						}
+					}
+				}
+			}, (): void => {
+				if (owned) {
+					dropGlue0(movedIn2);
+				}
+			});
+			let live2 = true;
+			{
+				let unwound4 = false;
+				try {
+					live2 = false;
+					blockOn(future, { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
+						return Future.Future.poll(value, deref(right));
+					} }, (value: Future<undefined>): void => {
+						Future.drop(value);
+					});
+					print(Fmt.compose(["after moved_in\n"], [], []));
+					const total: number = blockOn(takes({ 0: "argument" } satisfies Noisy), { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+						return Future.Future.poll(value, deref(right));
+					} }, (value: Future<number>): void => {
+						Future.drop(value);
+					});
+					let v3!: Arguments;
+					const args5: [number] = [total] satisfies [number];
+					const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["total ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					const unpolled: Future<number> = takes({ 0: "unpolled" } satisfies Noisy);
+					let live3 = true;
+					{
+						let unwound3 = false;
+						try {
+							live3 = false;
+							Future.drop(unpolled);
+							print(Fmt.compose(["end\n"], [], []));
+							return;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live3) {
+									Future.drop(unpolled);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live3) {
+									Future.drop(unpolled);
+								}
+							}
+						}
+					}
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live2) {
+							Future.drop(future);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live2) {
+							Future.drop(future);
+						}
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live) {
+					dropGlue0(movedIn);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live) {
+					dropGlue0(movedIn);
+				}
+			}
+		}
+	}
+}

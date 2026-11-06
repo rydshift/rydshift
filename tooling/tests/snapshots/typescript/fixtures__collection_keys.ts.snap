@@ -1,0 +1,367 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Isize, U8, U32, Usize, Bool, Char, Str, Fmt, Formatter, print, Vec, some, panic, Option, Tuple, RangeFrom, Ordering, HashMap, HashSet, BTreeMap, BTreeSet, Iter, RandomState } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+type Suit = "Clubs" | "Hearts";
+export function fmt(self: Suit, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Clubs") {
+		matched = true;
+		v = "Clubs";
+	}
+	if (!matched && self === "Hearts") {
+		matched = true;
+		v = "Hearts";
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export const impl0 = { fmt: (arg0: Suit, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Suit): Suit {
+	return self;
+}
+export const impl2 = { clone: (arg0: Suit) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Suit): Suit => {
+	return value;
+} };
+export function eq(self: Suit, other: Suit): boolean {
+	const enum_: Suit = self;
+	const s: number = enum_ === "Clubs" ? 0 : 1;
+	const enum_2: Suit = other;
+	return Isize.PartialEq.eq(s, enum_2 === "Clubs" ? 0 : 1);
+}
+export const impl5 = { eq: (arg0: Suit, arg1: Suit) => {
+	return eq(arg0, arg1);
+} };
+export function hash<__H>(self: Suit, state: Hasher, drop0?: (value: __H) => void): undefined {
+	const enum_: Suit = self;
+	return Isize.Hash.hash(enum_ === "Clubs" ? 0 : 1, state);
+}
+export const impl7 = { hash: <__H>(arg0: Suit, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export function partialCmp(self: Suit, other: Suit): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export const impl8 = { partialCmp: (arg0: Suit, arg1: Suit) => {
+	return partialCmp(arg0, arg1);
+} };
+export function cmp(self: Suit, other: Suit): OrderingType {
+	const enum_: Suit = self;
+	const s: number = enum_ === "Clubs" ? 0 : 1;
+	const enum_2: Suit = other;
+	return Isize.Ord.cmp(s, enum_2 === "Clubs" ? 0 : 1);
+}
+export const impl9 = { cmp: (arg0: Suit, arg1: Suit) => {
+	return cmp(arg0, arg1);
+} };
+type Card = {
+	suit: Suit;
+	rank: number;
+};
+export function fmt2(self: Card, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Card", ["suit", "rank"], [self.suit, self.rank], [impl0, U8.Debug]);
+}
+export const impl10 = { fmt: (arg0: Card, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function clone2(self: Card): Card {
+	return {
+		suit: impl2.clone(self.suit),
+		rank: U8.Clone.clone(self.rank)
+	} satisfies Card;
+}
+export const impl11 = { clone: (arg0: Card) => {
+	return clone2(arg0);
+} };
+export function eq2(self: Card, other: Card): boolean {
+	return U8.PartialEq.eq(self.rank, other.rank) && eq(self.suit, other.suit);
+}
+export const impl13 = { eq: (arg0: Card, arg1: Card) => {
+	return eq2(arg0, arg1);
+} };
+export function assertFieldsAreEq(self: Card): undefined {
+	return;
+}
+export function hash2<__H>(self: Card, state: Hasher, drop0?: (value: __H) => void): undefined {
+	impl7.hash(self.suit, state);
+	return U8.Hash.hash(self.rank, state);
+}
+export const impl15 = { hash: <__H>(arg0: Card, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+	return hash2(arg0, arg1, drop0);
+} };
+export function partialCmp2(self: Card, other: Card): Option<OrderingType> {
+	return some(cmp2(self, other));
+}
+export const impl16 = { partialCmp: (arg0: Card, arg1: Card) => {
+	return partialCmp2(arg0, arg1);
+} };
+export function cmp2(self: Card, other: Card): OrderingType {
+	let patternValue: OrderingType = cmp(self.suit, other.suit);
+	let matched: boolean = false;
+	if (!matched && true && patternValue === Ordering.Equal) {
+		matched = true;
+		return U8.Ord.cmp(self.rank, other.rank);
+	}
+	let cmp3!: OrderingType;
+	if (!matched && (cmp3 = patternValue, true)) {
+		matched = true;
+		return cmp3;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl17 = { cmp: (arg0: Card, arg1: Card) => {
+	return cmp2(arg0, arg1);
+} };
+export function main(): undefined {
+	let grid: HashMap<[number, number], string, RandomState> = HashMap.new(Tuple.Hash<[number, number]>([I32.Hash, I32.Hash]), Tuple.PartialEq<[number, number]>([I32.PartialEq, I32.PartialEq]), {
+		size: 12,
+		copy: true,
+		freeze: true,
+		name: "((i32, i32), char)"
+	}, HashMap.WIDE) satisfies HashMap<[number, number], string, RandomState>;
+	HashMap.insert(grid, [0, 0] satisfies [number, number], "a");
+	HashMap.insert(grid, [0, 1] satisfies [number, number], "b");
+	HashMap.insert(grid, [0, 0] satisfies [number, number], "c");
+	let v!: Arguments;
+	const args: [number, Option<string>, Option<string>] = [
+		HashMap.len(grid),
+		HashMap.get(grid, [0, 0] satisfies [number, number]),
+		HashMap.get(grid, [1, 0] satisfies [number, number])
+	] satisfies [number, Option<string>, Option<string>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Option.Debug(Char.Debug).fmt),
+		Fmt.arg(args[2], Option.Debug(Char.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let ordered: BTreeMap<[number, string], number> = BTreeMap.new(Tuple.Ord<[number, string]>([U8.Ord, Str.Ord])) satisfies BTreeMap<[number, string], number>;
+	BTreeMap.insert(ordered, [2, Fmt.display("b", Str.Display.fmt)] satisfies [number, string], 1);
+	BTreeMap.insert(ordered, [1, Fmt.display("z", Str.Display.fmt)] satisfies [number, string], 2);
+	BTreeMap.insert(ordered, [2, Fmt.display("a", Str.Display.fmt)] satisfies [number, string], 3);
+	let v2!: Arguments;
+	const args3: [BTreeMap<[number, string], number>] = [ordered] satisfies [BTreeMap<[number, string], number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], BTreeMap.Debug(Tuple.Debug<[number, string]>([U8.Debug, Str.Debug]), U32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const letters: BTreeSet<string> = Iter.collectBTreeSet(Iter.filter(Str.chars("hello world"), (letter: string): boolean => {
+		return !Char.PartialEq.eq(letter, " ");
+	}), Char.Ord, Char.PartialOrd, Char.PartialEq, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "char"
+	});
+	let v3!: Arguments;
+	const args5: [BTreeSet<string>] = [letters] satisfies [BTreeSet<string>];
+	const args6: Argument[] = [Fmt.arg(args5[0], BTreeSet.Debug(Char.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let hand: BTreeSet<Card> = BTreeSet.new(impl17) satisfies BTreeSet<Card>;
+	BTreeSet.insert(hand, {
+		suit: ("Hearts" satisfies Suit) as Suit,
+		rank: 2
+	} satisfies Card);
+	BTreeSet.insert(hand, {
+		suit: ("Clubs" satisfies Suit) as Suit,
+		rank: 9
+	} satisfies Card);
+	BTreeSet.insert(hand, {
+		suit: ("Clubs" satisfies Suit) as Suit,
+		rank: 3
+	} satisfies Card);
+	let v4!: Arguments;
+	const args7: [BTreeSet<Card>] = [hand] satisfies [BTreeSet<Card>];
+	const args8: Argument[] = [Fmt.arg(args7[0], BTreeSet.Debug(impl10).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const seen: HashSet<Card, RandomState> = Iter.collectHashSet(Iter.cloned(BTreeSet.iter(hand), impl11), impl15, impl13, RandomState.Default, RandomState.BuildHasher, {
+		size: 2,
+		copy: false,
+		freeze: true,
+		name: "fixtures::collection_keys::Card"
+	}, HashMap.WIDE);
+	let v5!: Arguments;
+	const args9: [boolean, boolean] = [HashSet.contains(seen, {
+		suit: ("Clubs" satisfies Suit) as Suit,
+		rank: 3
+	} satisfies Card), HashSet.contains(seen, {
+		suit: ("Hearts" satisfies Suit) as Suit,
+		rank: 3
+	} satisfies Card)] satisfies [boolean, boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let bySuit: BTreeMap<Suit, number[]> = BTreeMap.new(impl9) satisfies BTreeMap<Suit, number[]>;
+	loop: for (const item of hand) {
+		const card: Card = item;
+		Vec.push(BTreeMap.orDefaultValue(BTreeMap.entry(bySuit, card.suit), Vec.Default<number>()), card.rank);
+	}
+	let v6!: Arguments;
+	const args11: [BTreeMap<Suit, number[]>] = [bySuit] satisfies [BTreeMap<Suit, number[]>];
+	const args12: Argument[] = [Fmt.arg(args11[0], BTreeMap.Debug(impl0, Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let words: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+		size: 32,
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, usize)"
+	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
+	loop2: for (const item2 of Str.split("a b a c b a", " ")) {
+		const word: string = item2;
+		const place: Ref<number> = HashMap.orInsert(HashMap.entry(words, Fmt.display(word, Str.Display.fmt)), 0);
+		place.v = Usize.add(place.v, 1);
+	}
+	let counted: [string, number][] = Iter.collectVec(HashMap.iter(words));
+	Vec.sort(counted, Tuple.PartialOrd<[string, number]>([Str.PartialOrd, Usize.PartialOrd]), {
+		size: 16,
+		copy: true,
+		freeze: true,
+		name: "(&alloc::string::String, &usize)"
+	});
+	let v7!: Arguments;
+	const args13: [[string, number][]] = [counted] satisfies [[string, number][]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, Usize.Debug])).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [Option<[[number, string], number]>] = [Iter.next(BTreeMap.range(ordered, RangeFrom.bounds([1, Fmt.display("zz", Str.Display.fmt)] satisfies [number, string]), Tuple.PartialOrd<[number, string]>([U8.PartialOrd, Str.PartialOrd]), Tuple.PartialEq<[number, string]>([U8.PartialEq, Str.PartialEq])))] satisfies [Option<[[number, string], number]>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(Tuple.Debug<[[number, string], number]>([Tuple.Debug<[number, string]>([U8.Debug, Str.Debug]), U32.Debug])).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}

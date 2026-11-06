@@ -1,0 +1,280 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Str, Fmt, format, print, panic, unwinding } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function make(name: string): Noisy {
+	let v!: Arguments;
+	const args: [string] = [name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["make ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return { 0: name } satisfies Noisy;
+}
+function boom(): number {
+	print(Fmt.compose(["boom\n"], [], []));
+	panic(format(Fmt.compose(["boom"], [], [])));
+}
+function chosen(value: number): boolean {
+	let v!: Arguments;
+	const args: [number] = [value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["choose ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(value, 1);
+	return false || ordering === "Greater";
+}
+function take(value: Noisy, count: number): undefined {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [string, number] = [value[0], count] satisfies [string, number];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"take ",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(value);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(value);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	take(make("first"), 1);
+	const held: Noisy = make("second");
+	let s!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const c: boolean = chosen(2);
+			let v3!: number;
+			if (c) {
+				v3 = 2;
+			} else {
+				v3 = 3;
+			}
+			s = v3;
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	take(held, s);
+	const held2: Noisy = make("third");
+	let s2!: number;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const c2: boolean = chosen(0);
+			let v6!: number;
+			if (c2) {
+				v6 = 4;
+			} else {
+				v6 = 5;
+			}
+			s2 = v6;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	take(held2, s2);
+	return;
+}
+export function panicCaseCall(): undefined {
+	const _held: Noisy = { 0: "held" } satisfies Noisy;
+	{
+		let unwound2 = false;
+		try {
+			const held: Noisy = make("made");
+			let s!: number;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = boom();
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			take(held, s);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(_held);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(_held);
+			}
+		}
+	}
+}
+export function panicCaseComputed(): undefined {
+	const _held: Noisy = { 0: "held" } satisfies Noisy;
+	{
+		let unwound2 = false;
+		try {
+			const held: Noisy = make("made");
+			let s!: number;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					const c: boolean = chosen(2);
+					let v3!: number;
+					if (c) {
+						v3 = boom();
+					} else {
+						v3 = 1;
+					}
+					s = v3;
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			take(held, s);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(_held);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(_held);
+			}
+		}
+	}
+}

@@ -1,0 +1,610 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Bool, Str, Fmt, print, Vec, Mem, Option, Tuple, ref, HashMap, Iter, RandomState } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
+type Counter = {
+	value: number;
+};
+export function clone(self: Counter): Counter {
+	const copy: Counter = self;
+	return { value: copy.value } satisfies Counter;
+}
+export const impl1 = { clone: (arg0: Counter) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Counter): Counter => {
+	const copy2: Counter = value;
+	return { value: copy2.value } satisfies Counter;
+} };
+export function fmt(self: Counter, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Counter", ["value"], [self.value], [I32.Debug]);
+}
+export const impl3 = { fmt: (arg0: Counter, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function eq(self: Counter, other: Counter): boolean {
+	return I32.PartialEq.eq(self.value, other.value);
+}
+export const impl5 = { eq: (arg0: Counter, arg1: Counter) => {
+	return eq(arg0, arg1);
+} };
+type Pair = {
+	left: Counter;
+	right: Counter;
+};
+export function clone2(self: Pair): Pair {
+	const copy: Pair = self;
+	const copy2: Counter = copy.left;
+	const copy3: Counter = copy.right;
+	return {
+		left: { value: copy2.value } satisfies Counter,
+		right: { value: copy3.value } satisfies Counter
+	} satisfies Pair;
+}
+export const impl7 = { clone: (arg0: Pair) => {
+	return clone2(arg0);
+} };
+export const impl8 = { clone: (value: Pair): Pair => {
+	const copy4: Pair = value;
+	const copy5: Counter = copy4.left;
+	const copy6: Counter = copy4.right;
+	return {
+		left: { value: copy5.value } satisfies Counter,
+		right: { value: copy6.value } satisfies Counter
+	} satisfies Pair;
+} };
+export function fmt2(self: Pair, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Pair", ["left", "right"], [self.left, self.right], [impl3, impl3]);
+}
+export const impl9 = { fmt: (arg0: Pair, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function eq2(self: Pair, other: Pair): boolean {
+	return eq(self.left, other.left) && eq(self.right, other.right);
+}
+export const impl11 = { eq: (arg0: Pair, arg1: Pair) => {
+	return eq2(arg0, arg1);
+} };
+function increment(value: Ref<number>): undefined {
+	value.v = I32.add(value.v, 1);
+	return;
+}
+function copiedThenMutated(counter: Counter): Counter {
+	counter.value = 99;
+	const copy: Counter = counter;
+	return { value: copy.value } satisfies Counter;
+}
+function mutateCopyArgument(counter: Counter): undefined {
+	counter.value = 77;
+	let v!: Arguments;
+	const args: [Counter] = [counter] satisfies [Counter];
+	const args2: Argument[] = [Fmt.arg(args[0], impl3.fmt)] satisfies Argument[];
+	v = Fmt.compose(["inside copy argument = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	let scalar: number = 1;
+	increment(ref(() => {
+		return scalar;
+	}, (value: number) => {
+		scalar = value;
+	}));
+	let v!: Arguments;
+	const args: [number] = [scalar] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["mut scalar = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const scalarRef: number = scalar;
+	let v2!: Arguments;
+	const args3: [number] = [I32.Add.add(scalarRef, 1)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["read scalar ref = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const original: Counter = { value: 1 } satisfies Counter;
+	const copy: Counter = original;
+	const changed: Counter = copiedThenMutated({ value: copy.value } satisfies Counter);
+	let v3!: Arguments;
+	const args5: [Counter, Counter] = [original, changed] satisfies [Counter, Counter];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl3.fmt), Fmt.arg(args5[1], impl3.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"copy struct = ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const copy2: Counter = original;
+	mutateCopyArgument({ value: copy2.value } satisfies Counter);
+	let v4!: Arguments;
+	const args7: [Counter] = [original] satisfies [Counter];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl3.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["after copy argument = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let array: Counter[] = [{ value: 1 } satisfies Counter, { value: 2 } satisfies Counter] satisfies Counter[];
+	const copy3: Counter = Vec.index(array, 0);
+	const first: Counter = { value: copy3.value } satisfies Counter;
+	Vec.indexMut(array, 0).v.value = 9;
+	let v5!: Arguments;
+	const args9: [Counter, Counter[]] = [first, array] satisfies [Counter, Counter[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], impl3.fmt), Fmt.arg(args9[1], Vec.Debug(impl3).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"copy array = ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [boolean] = [eq(original, { value: 1 } satisfies Counter)] satisfies [boolean];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["struct equality = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [boolean] = [Tuple.PartialEq<[number, string]>([I32.PartialEq, Str.PartialEq]).eq([1, "x"] satisfies [number, string], [1, "x"] satisfies [number, string])] satisfies [boolean];
+	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["tuple equality = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const pair: Pair = {
+		left: { value: 2 } satisfies Counter,
+		right: { value: 3 } satisfies Counter
+	} satisfies Pair;
+	const field: Counter = { value: 8 } satisfies Counter;
+	const copy4: Pair = pair;
+	const copy5: Counter = copy4.left;
+	const copy6: Counter = copy4.right;
+	const base: Pair = {
+		left: { value: copy5.value } satisfies Counter,
+		right: { value: copy6.value } satisfies Counter
+	} satisfies Pair;
+	const copy7: Counter = base.right;
+	const updated: Pair = {
+		left: field,
+		right: { value: copy7.value } satisfies Counter
+	} satisfies Pair;
+	const field2: Counter = { value: 10 } satisfies Counter;
+	const copy8: Pair = updated;
+	const copy9: Counter = copy8.left;
+	const copy10: Counter = copy8.right;
+	const base2: Pair = {
+		left: { value: copy9.value } satisfies Counter,
+		right: { value: copy10.value } satisfies Counter
+	} satisfies Pair;
+	const copy11: Counter = base2.left;
+	const nested: Pair = {
+		right: field2,
+		left: { value: copy11.value } satisfies Counter
+	} satisfies Pair;
+	let v8!: Arguments;
+	const args15: [Pair, Pair, Pair] = [
+		pair,
+		updated,
+		nested
+	] satisfies [Pair, Pair, Pair];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], impl9.fmt),
+		Fmt.arg(args15[1], impl9.fmt),
+		Fmt.arg(args15[2], impl9.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"functional update = ",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	let left: Counter = { value: 4 } satisfies Counter;
+	const old: Counter = Mem.replaceObject(left, { value: 5 } satisfies Counter);
+	let v9!: Arguments;
+	const args17: [Counter, Counter] = [old, left] satisfies [Counter, Counter];
+	const args18: Argument[] = [Fmt.arg(args17[0], impl3.fmt), Fmt.arg(args17[1], impl3.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"replace struct = ",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let firstNumber: number = 1;
+	let secondNumber: number = 2;
+	Mem.swap(ref(() => {
+		return firstNumber;
+	}, (value2: number) => {
+		firstNumber = value2;
+	}), ref(() => {
+		return secondNumber;
+	}, (value3: number) => {
+		secondNumber = value3;
+	}));
+	let v10!: Arguments;
+	const args19: [[number, number]] = [[firstNumber, secondNumber] satisfies [number, number]] satisfies [[number, number]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["swap scalar = ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const taken: number = Mem.replace(ref(() => {
+		return firstNumber;
+	}, (value4: number) => {
+		firstNumber = value4;
+	}), 0);
+	let v11!: Arguments;
+	const args21: [[number, number]] = [[taken, firstNumber] satisfies [number, number]] satisfies [[number, number]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["take scalar = ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let counters: Counter[] = [{ value: 1 } satisfies Counter, { value: 2 } satisfies Counter] satisfies Counter[];
+	loop: for (const item of counters) {
+		const counter: Counter = item;
+		counter.value = I32.add(counter.value, 10);
+	}
+	let v12!: Arguments;
+	const args23: [Counter[]] = [counters] satisfies [Counter[]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(impl3).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["iter mut structs = ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let text: string = "";
+	const string_: Ref<string> = ref(() => {
+		return text;
+	}, (value5: string) => {
+		text = value5;
+	});
+	string_.v = Str.push(string_.v, "a");
+	const string_2: Ref<string> = ref(() => {
+		return text;
+	}, (value6: string) => {
+		text = value6;
+	});
+	string_2.v = Str.pushStr(string_2.v, "bc");
+	const string_3: Ref<string> = ref(() => {
+		return text;
+	}, (value7: string) => {
+		text = value7;
+	});
+	string_3.v = Str.insert(string_3.v, 1, "-");
+	let v13!: Arguments;
+	const args25: [string] = [text] satisfies [string];
+	const args26: Argument[] = [Fmt.arg(args25[0], Str.Debug.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["string insert = ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	const string_4: Ref<string> = ref(() => {
+		return text;
+	}, (value8: string) => {
+		text = value8;
+	});
+	string_4.v = Str.truncate(string_4.v, 3);
+	let v14!: Arguments;
+	const args27: [string] = [text] satisfies [string];
+	const args28: Argument[] = [Fmt.arg(args27[0], Str.Debug.fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["string truncate = ", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	const target: Ref<string> = ref(() => {
+		return text;
+	}, (value9: string) => {
+		text = value9;
+	});
+	target.v = Str.pushStr(target.v, "!");
+	let v15!: Arguments;
+	const args29: [string] = [text] satisfies [string];
+	const args30: Argument[] = [Fmt.arg(args29[0], Str.Debug.fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["string add assign = ", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	const string_5: Ref<string> = ref(() => {
+		return text;
+	}, (value10: string) => {
+		text = value10;
+	});
+	string_5.v = Str.clear(string_5.v);
+	let v16!: Arguments;
+	const args31: [string] = [text] satisfies [string];
+	const args32: Argument[] = [Fmt.arg(args31[0], Str.Debug.fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["string clear = ", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	const nestedOriginal: number[][] = [[1, 2] satisfies number[], [3] satisfies number[]] satisfies number[][];
+	let nestedClone: number[][] = Vec.Clone(Vec.Clone(I32.Clone)).clone(nestedOriginal);
+	Vec.indexMut(Vec.index(nestedClone, 0), 1).v = 9;
+	Vec.push(Vec.index(nestedClone, 1), 4);
+	let v17!: Arguments;
+	const args33: [number[][], number[][]] = [nestedOriginal, nestedClone] satisfies [number[][], number[][]];
+	const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args33[1], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v17 = Fmt.compose([
+		"nested vec clone = ",
+		" ",
+		"\n"
+	], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	const originalMap: HashMap<string, number[], RandomState> = HashMap.from([[Fmt.display("a", Str.Display.fmt), [1, 2] satisfies number[]] satisfies [string, number[]], [Fmt.display("b", Str.Display.fmt), [3] satisfies number[]] satisfies [string, number[]]] satisfies [string, number[]][], Str.Hash, Str.PartialEq, {
+		size: 48,
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, alloc::vec::Vec<i32>)"
+	}, HashMap.WIDE);
+	let clonedMap: HashMap<string, number[], RandomState> = HashMap.Clone(Str.Clone, Vec.Clone(I32.Clone), RandomState.Clone).clone(originalMap);
+	Vec.push(Option.unwrap(HashMap.get(clonedMap, "a")), 9);
+	HashMap.insert(clonedMap, Fmt.display("c", Str.Display.fmt), [4] satisfies number[]);
+	let originalPairs: [string, number[]][] = Iter.collectVec(HashMap.iter(originalMap));
+	Vec.sort(originalPairs, Tuple.PartialOrd<[string, number[]]>([Str.PartialOrd, Vec.PartialOrd(I32.PartialOrd)]), {
+		size: 48,
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, alloc::vec::Vec<i32>)"
+	});
+	let clonedPairs: [string, number[]][] = Iter.collectVec(HashMap.iter(clonedMap));
+	Vec.sort(clonedPairs, Tuple.PartialOrd<[string, number[]]>([Str.PartialOrd, Vec.PartialOrd(I32.PartialOrd)]), {
+		size: 48,
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, alloc::vec::Vec<i32>)"
+	});
+	let v18!: Arguments;
+	const args35: [[string, number[]][]] = [originalPairs] satisfies [[string, number[]][]];
+	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(Tuple.Debug<[string, number[]]>([Str.Debug, Vec.Debug(I32.Debug)])).fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["map clone original = ", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let v19!: Arguments;
+	const args37: [[string, number[]][]] = [clonedPairs] satisfies [[string, number[]][]];
+	const args38: Argument[] = [Fmt.arg(args37[0], Vec.Debug(Tuple.Debug<[string, number[]]>([Str.Debug, Vec.Debug(I32.Debug)])).fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["map clone changed = ", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	return;
+}

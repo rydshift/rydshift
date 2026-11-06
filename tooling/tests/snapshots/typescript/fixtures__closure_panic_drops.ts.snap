@@ -1,0 +1,1170 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, Usize, Bool, Fmt, format, print, Vec, some, panic, unwinding, Option, Range, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, OrderingType, Hasher, ArrayIter } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: Key): void {
+	drop_2(value);
+}
+function dropGlue2(value: Option<Noisy>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue3(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue4(value: Tagged): void {
+	drop_3(value);
+}
+function dropGlue5(value: BTreeSet<Tagged>): void {
+	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
+		dropGlue4(element);
+	});
+}
+function dropGlue6(value: HashSet<Tagged, RandomState>): void {
+	for (const entry of value) {
+		dropGlue4(entry);
+	}
+}
+function dropGlue7(value: VecDeque<Noisy>): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue8(value: BTreeMap<number, Noisy>): void {
+	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
+		dropGlue0(entry[1]);
+	});
+}
+function dropGlue9(value: HashMap<number, Noisy, RandomState>): void {
+	for (const entry of value) {
+		dropGlue0(entry[1]);
+	}
+}
+type Noisy = {
+	0: number;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function noisy(range: Range<number>): Noisy[] {
+	return Iter.collectVec(Iter.map(range, (argument0) => {
+		return { 0: argument0 };
+	}), dropGlue0);
+}
+type Key = {
+	0: number;
+};
+export function eq(self: Key, other: Key): boolean {
+	return U8.PartialEq.eq(self[0], other[0]);
+}
+export const impl2 = { eq: (arg0: Key, arg1: Key) => {
+	return eq(arg0, arg1);
+} };
+export function assertFieldsAreEq(self: Key): undefined {
+	return;
+}
+export function partialCmp(self: Key, other: Key): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export const impl4 = { partialCmp: (arg0: Key, arg1: Key) => {
+	return partialCmp(arg0, arg1);
+} };
+export function cmp(self: Key, other: Key): OrderingType {
+	return U8.Ord.cmp(self[0], other[0]);
+}
+export const impl5 = { cmp: (arg0: Key, arg1: Key) => {
+	return cmp(arg0, arg1);
+} };
+export function drop_2(self: Key): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop key ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Tagged = {
+	0: number;
+	1: number;
+};
+export function eq2(self: Tagged, other: Tagged): boolean {
+	return U8.PartialEq.eq(self[0], other[0]);
+}
+export const impl7 = { eq: (arg0: Tagged, arg1: Tagged) => {
+	return eq2(arg0, arg1);
+} };
+export function partialCmp2(self: Tagged, other: Tagged): Option<OrderingType> {
+	return some(cmp2(self, other));
+}
+export const impl9 = { partialCmp: (arg0: Tagged, arg1: Tagged) => {
+	return partialCmp2(arg0, arg1);
+} };
+export function cmp2(self: Tagged, other: Tagged): OrderingType {
+	return U8.Ord.cmp(self[0], other[0]);
+}
+export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged) => {
+	return cmp2(arg0, arg1);
+} };
+export function hash<H>(self: Tagged, state: Hasher, drop0?: (value: H) => void): undefined {
+	U8.Hash.hash(self[0], state);
+	return;
+}
+export const impl11 = { hash: <H>(arg0: Tagged, arg1: Hasher, drop0?: (value: H) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export function drop_3(self: Tagged): undefined {
+	let v!: Arguments;
+	const args: [number, number] = [self[0], self[1]] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"drop tagged ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function keys(): undefined {
+	const held: ArrayIter<Noisy> = Vec.intoIter(noisy(Range.new(10, 14)), dropGlue0);
+	let s!: (arg0: Noisy) => Key;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = (noisy2: Noisy): Key => {
+				return { 0: U8.rem(noisy2[0], 3) } satisfies Key;
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const largest: Option<Noisy> = Iter.maxByKey(held, s, impl5, impl4, dropGlue0, dropGlue1);
+	let live2 = true;
+	{
+		let unwound5 = false;
+		try {
+			let v!: Arguments;
+			const args: [Option<number>] = [Option.map(Option.asRef(largest), (noisy3: Noisy): number => {
+				return noisy3[0];
+			})] satisfies [Option<number>];
+			const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose(["largest ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live2 = false;
+			dropGlue2(largest);
+			const held2: ArrayIter<Noisy> = Vec.intoIter(noisy(Range.new(20, 24)), dropGlue0);
+			let s2!: (arg0: Noisy) => Key;
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					s2 = (noisy4: Noisy): Key => {
+						return { 0: U8.rem(noisy4[0], 3) } satisfies Key;
+					};
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							Iter.drop(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							Iter.drop(held2);
+						}
+					}
+				}
+			}
+			const smallest: Option<Noisy> = Iter.minByKey(held2, s2, impl5, impl4, dropGlue0, dropGlue1);
+			let live4 = true;
+			{
+				let unwound4 = false;
+				try {
+					let v2!: Arguments;
+					const args3: [Option<number>] = [Option.map(Option.asRef(smallest), (noisy5: Noisy): number => {
+						return noisy5[0];
+					})] satisfies [Option<number>];
+					const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["smallest ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					live4 = false;
+					dropGlue2(smallest);
+					let values: Noisy[] = noisy(Range.new(30, 34));
+					let live5 = true;
+					{
+						let unwound3 = false;
+						try {
+							Vec.dedupByKeyObjects(values, (noisy6: Noisy): Key => {
+								return { 0: U8.div(noisy6[0], 2) } satisfies Key;
+							}, impl2, dropGlue0, dropGlue1);
+							let v3!: Arguments;
+							const args5: [number] = [Vec.len(values)] satisfies [number];
+							const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["deduplicated ", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							live5 = false;
+							dropGlue3(values);
+							return;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live5) {
+									dropGlue3(values);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live5) {
+									dropGlue3(values);
+								}
+							}
+						}
+					}
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live4) {
+							dropGlue2(smallest);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live4) {
+							dropGlue2(smallest);
+						}
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live2) {
+					dropGlue2(largest);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live2) {
+					dropGlue2(largest);
+				}
+			}
+		}
+	}
+}
+function sets(): undefined {
+	const ordered: BTreeSet<Tagged> = Iter.collectBTreeSet(Iter.map(Vec.intoIter([
+		[1, 50] satisfies [number, number],
+		[2, 51] satisfies [number, number],
+		[1, 52] satisfies [number, number]
+	] satisfies [number, number][], void 0, "positional"), (parameter: [number, number]): Tagged => {
+		let value!: number;
+		let tag!: number;
+		const patternValue = parameter;
+		true && (value = patternValue[0], true) && (tag = patternValue[1], true);
+		return {
+			0: value,
+			1: tag
+		} satisfies Tagged;
+	}), impl10, impl9, impl7, {
+		size: 2,
+		copy: false,
+		freeze: true,
+		name: "fixtures::closure_panic_drops::Tagged"
+	}, dropGlue4);
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			let v!: Arguments;
+			const args: [number] = [BTreeSet.len(ordered)] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["ordered ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live = false;
+			dropGlue5(ordered);
+			const hashed: HashSet<Tagged, RandomState> = Iter.collectHashSet(Iter.map(Vec.intoIter([[1, 60] satisfies [number, number], [1, 61] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), (parameter2: [number, number]): Tagged => {
+				let value2!: number;
+				let tag2!: number;
+				const patternValue2 = parameter2;
+				true && (value2 = patternValue2[0], true) && (tag2 = patternValue2[1], true);
+				return {
+					0: value2,
+					1: tag2
+				} satisfies Tagged;
+			}), impl11, impl7, RandomState.Default, RandomState.BuildHasher, {
+				size: 2,
+				copy: false,
+				freeze: true,
+				name: "fixtures::closure_panic_drops::Tagged"
+			}, HashMap.WIDE, dropGlue4);
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					let v2!: Arguments;
+					const args3: [number] = [HashSet.len(hashed)] satisfies [number];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["hashed ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					live2 = false;
+					dropGlue6(hashed);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							dropGlue6(hashed);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							dropGlue6(hashed);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue5(ordered);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue5(ordered);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	print(Fmt.compose(["keys\n"], [], []));
+	keys();
+	print(Fmt.compose(["sets\n"], [], []));
+	sets();
+	print(Fmt.compose(["end\n"], [], []));
+	return;
+}
+export function panicCaseVecRetainPanics(): undefined {
+	let values: Noisy[] = noisy(Range.new(0, 5));
+	{
+		let unwound = false;
+		try {
+			Vec.retain(values, (noisy2: Noisy): boolean => {
+				if (U8.PartialEq.eq(noisy2[0], 3)) {
+					let v!: Arguments;
+					const args: [number] = [noisy2[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["retained ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panic(format(v));
+				}
+				return U8.PartialEq.eq(U8.rem(noisy2[0], 2), 0);
+			}, dropGlue0);
+			let v2!: Arguments;
+			const args3: [number] = [Vec.len(values)] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue3(values);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue3(values);
+			}
+		}
+	}
+}
+export function panicCaseVecRetainMutPanics(): undefined {
+	let values: Noisy[] = noisy(Range.new(10, 15));
+	{
+		let unwound = false;
+		try {
+			Vec.retainMutObjects(values, (noisy2: Noisy): boolean => {
+				if (U8.PartialEq.eq(noisy2[0], 13)) {
+					let v!: Arguments;
+					const args: [number] = [noisy2[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["retained ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panic(format(v));
+				}
+				return U8.PartialEq.eq(U8.rem(noisy2[0], 2), 0);
+			}, dropGlue0);
+			let v2!: Arguments;
+			const args3: [number] = [Vec.len(values)] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue3(values);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue3(values);
+			}
+		}
+	}
+}
+export function panicCaseVecDedupByPanics(): undefined {
+	const held4: Noisy = { 0: 20 } satisfies Noisy;
+	let s7!: Noisy;
+	let s8!: Noisy;
+	let s9!: Noisy;
+	let s10!: Noisy;
+	let live4 = true;
+	{
+		let unwound4 = false;
+		try {
+			const held3: Noisy = { 0: 20 } satisfies Noisy;
+			let s4!: Noisy;
+			let s5!: Noisy;
+			let s6!: Noisy;
+			let live3 = true;
+			{
+				let unwound3 = false;
+				try {
+					const held2: Noisy = { 0: 21 } satisfies Noisy;
+					let s2!: Noisy;
+					let s3!: Noisy;
+					let live2 = true;
+					{
+						let unwound2 = false;
+						try {
+							const held: Noisy = { 0: 21 } satisfies Noisy;
+							let s!: Noisy;
+							let live = true;
+							{
+								let unwound = false;
+								try {
+									s = { 0: 22 } satisfies Noisy;
+									live = false;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live) {
+											dropGlue0(held);
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live) {
+											dropGlue0(held);
+										}
+									}
+								}
+							}
+							s2 = held;
+							s3 = s;
+							live2 = false;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live2) {
+									dropGlue0(held2);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live2) {
+									dropGlue0(held2);
+								}
+							}
+						}
+					}
+					s4 = held2;
+					s5 = s2;
+					s6 = s3;
+					live3 = false;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live3) {
+							dropGlue0(held3);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live3) {
+							dropGlue0(held3);
+						}
+					}
+				}
+			}
+			s7 = held3;
+			s8 = s4;
+			s9 = s5;
+			s10 = s6;
+			live4 = false;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live4) {
+					dropGlue0(held4);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live4) {
+					dropGlue0(held4);
+				}
+			}
+		}
+	}
+	let values: Noisy[] = Vec.from([
+		held4,
+		s7,
+		s8,
+		s9,
+		s10
+	] satisfies Noisy[]);
+	{
+		let unwound5 = false;
+		try {
+			Vec.dedupByObjects(values, (later: Noisy, earlier: Noisy): boolean => {
+				if (U8.PartialEq.eq(later[0], 21) && U8.PartialEq.eq(earlier[0], 21)) {
+					let v!: Arguments;
+					const args: [number, number] = [later[0], earlier[0]] satisfies [number, number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose([
+						"compared ",
+						" ",
+						""
+					], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panic(format(v));
+				}
+				return U8.PartialEq.eq(later[0], earlier[0]);
+			}, dropGlue0);
+			let v2!: Arguments;
+			const args3: [number] = [Vec.len(values)] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue3(values);
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				dropGlue3(values);
+			}
+		}
+	}
+}
+export function panicCaseDequeRetainPanics(): undefined {
+	let values: VecDeque<Noisy> = Iter.collectVecDeque(Vec.intoIter(noisy(Range.new(30, 35)), dropGlue0), dropGlue0);
+	{
+		let unwound = false;
+		try {
+			VecDeque.retain(values, (noisy2: Noisy): boolean => {
+				if (U8.PartialEq.eq(noisy2[0], 33)) {
+					let v!: Arguments;
+					const args: [number] = [noisy2[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["retained ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panic(format(v));
+				}
+				return U8.PartialEq.eq(U8.rem(noisy2[0], 2), 0);
+			}, dropGlue0);
+			let v2!: Arguments;
+			const args3: [number] = [VecDeque.len(values)] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue7(values);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue7(values);
+			}
+		}
+	}
+}
+export function panicCaseBtreeMapRetainPanics(): undefined {
+	let values: BTreeMap<number, Noisy> = Iter.collectBTreeMap(Iter.map(Range.new(40, 45), (key: number): [number, Noisy] => {
+		return [key, { 0: key } satisfies Noisy] satisfies [number, Noisy];
+	}), U8.Ord, U8.PartialEq, {
+		size: 2,
+		copy: false,
+		freeze: true,
+		name: "(u8, fixtures::closure_panic_drops::Noisy)"
+	}, { value: dropGlue0 });
+	{
+		let unwound = false;
+		try {
+			BTreeMap.retainValue(values, (key2: number, _: Noisy): boolean => {
+				if (U8.PartialEq.eq(key2, 43)) {
+					let v!: Arguments;
+					const args: [number] = [key2] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["retained ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panic(format(v));
+				}
+				return U8.PartialEq.eq(U8.rem(key2, 2), 0);
+			}, { value: dropGlue0 });
+			let v2!: Arguments;
+			const args3: [number] = [BTreeMap.len(values)] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue8(values);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue8(values);
+			}
+		}
+	}
+}
+export function panicCaseHashMapRetainPanics(): undefined {
+	let values: HashMap<number, Noisy, RandomState> = HashMap.from([[50, { 0: 50 } satisfies Noisy] satisfies [number, Noisy]] satisfies [number, Noisy][], U8.Hash, U8.PartialEq, {
+		size: 2,
+		copy: false,
+		freeze: true,
+		name: "(u8, fixtures::closure_panic_drops::Noisy)"
+	}, HashMap.WIDE, { value: dropGlue0 });
+	{
+		let unwound = false;
+		try {
+			HashMap.retainValue(values, (key: number, _: Noisy): boolean => {
+				let b: boolean = !U8.PartialEq.eq(key, 50);
+				let v!: Arguments;
+				if (!b) {
+					const args: [number] = [key] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["retained ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panic(format(v));
+				}
+				return b;
+			}, { value: dropGlue0 });
+			let v2!: Arguments;
+			const args3: [number] = [HashMap.len(values)] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue9(values);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue9(values);
+			}
+		}
+	}
+}
+export function panicCaseBtreeSetRetainPanics(): undefined {
+	let values: BTreeSet<Tagged> = Iter.collectBTreeSet(Iter.map(Range.new(60, 65), (value: number): Tagged => {
+		return {
+			0: value,
+			1: value
+		} satisfies Tagged;
+	}), impl10, impl9, impl7, {
+		size: 2,
+		copy: false,
+		freeze: true,
+		name: "fixtures::closure_panic_drops::Tagged"
+	}, dropGlue4);
+	{
+		let unwound = false;
+		try {
+			BTreeSet.retain(values, (tagged: Tagged): boolean => {
+				if (U8.PartialEq.eq(tagged[0], 63)) {
+					let v!: Arguments;
+					const args: [number] = [tagged[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["retained ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panic(format(v));
+				}
+				return U8.PartialEq.eq(U8.rem(tagged[0], 2), 0);
+			}, dropGlue4);
+			let v2!: Arguments;
+			const args3: [number] = [BTreeSet.len(values)] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue5(values);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue5(values);
+			}
+		}
+	}
+}
+export function panicCaseMinByPanics(): undefined {
+	const held: ArrayIter<Noisy> = Vec.intoIter(noisy(Range.new(70, 74)), dropGlue0);
+	let s!: (arg0: Noisy, arg1: Noisy) => OrderingType;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = (left: Noisy, right: Noisy): OrderingType => {
+				if (U8.PartialEq.eq(right[0], 72)) {
+					let v!: Arguments;
+					const args: [number, number] = [left[0], right[0]] satisfies [number, number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose([
+						"compared ",
+						" ",
+						""
+					], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panic(format(v));
+				}
+				return U8.Ord.cmp(left[0], right[0]);
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const smallest: Option<Noisy> = Iter.minBy(held, s, dropGlue0);
+	{
+		let unwound2 = false;
+		try {
+			let v2!: Arguments;
+			const args3: [boolean] = [Option.isSome(smallest)] satisfies [boolean];
+			const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue2(smallest);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue2(smallest);
+			}
+		}
+	}
+}
+export function panicCaseMinByKeyPanics(): undefined {
+	const held: ArrayIter<Noisy> = Vec.intoIter(noisy(Range.new(80, 84)), dropGlue0);
+	let s!: (arg0: Noisy) => Key;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = (noisy2: Noisy): Key => {
+				if (U8.PartialEq.eq(noisy2[0], 82)) {
+					let v!: Arguments;
+					const args: [number] = [noisy2[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["keyed ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panic(format(v));
+				}
+				return { 0: noisy2[0] } satisfies Key;
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const smallest: Option<Noisy> = Iter.minByKey(held, s, impl5, impl4, dropGlue0, dropGlue1);
+	{
+		let unwound2 = false;
+		try {
+			let v2!: Arguments;
+			const args3: [boolean] = [Option.isSome(smallest)] satisfies [boolean];
+			const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["unreachable ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue2(smallest);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue2(smallest);
+			}
+		}
+	}
+}

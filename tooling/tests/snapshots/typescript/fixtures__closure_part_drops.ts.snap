@@ -1,0 +1,651 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Usize, Str, Fmt, Closure, format, print, panic, unwinding, continued, continueUnwinding } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: Pair): void {
+	let failure!: unknown;
+	try {
+		dropGlue0(value.first);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue0(value.second);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Pair = {
+	first: Noisy;
+	second: Noisy;
+};
+function pair(first: string, second: string): Pair {
+	const held: Noisy = { 0: first } satisfies Noisy;
+	let s!: Noisy;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = { 0: second } satisfies Noisy;
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	return {
+		first: held,
+		second: s
+	} satisfies Pair;
+}
+function handedBack(pair2: Pair): number {
+	let moved = false;
+	{
+		let unwound4 = false;
+		try {
+			moved = true;
+			const pair3: Noisy = pair2.first;
+			let owned = true;
+			const first: () => Noisy = Closure.owning((): Noisy => {
+				owned = false;
+				return pair3;
+			}, (): void => {
+				if (owned) {
+					dropGlue0(pair3);
+				}
+			});
+			let live = true;
+			{
+				let unwound3 = false;
+				try {
+					let tmp!: Noisy | undefined;
+					{
+						let unwound2 = false;
+						try {
+							live = false;
+							const once: () => Noisy = first;
+							let v!: Noisy;
+							{
+								let unwound = false;
+								try {
+									v = once();
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										Closure.drop(once);
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										Closure.drop(once);
+									}
+								}
+							}
+							const t: Noisy = v;
+							tmp = t;
+							return Usize.Add.add(Str.len(t[0]), Str.len(pair2.second[0]));
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (tmp !== void 0) {
+									dropGlue0(tmp);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (tmp !== void 0) {
+									dropGlue0(tmp);
+								}
+							}
+						}
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live) {
+							Closure.drop(first);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live) {
+							Closure.drop(first);
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				{
+					if (!moved) {
+						dropGlue0(pair2.first);
+					}
+					dropGlue0(pair2.second);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				{
+					if (!moved) {
+						dropGlue0(pair2.first);
+					}
+					dropGlue0(pair2.second);
+				}
+			}
+		}
+	}
+}
+function kept(): undefined {
+	const pair2: Pair = pair("kept first", "kept second");
+	let moved = false;
+	{
+		let unwound2 = false;
+		try {
+			moved = true;
+			const pair3: Noisy = pair2.first;
+			let owned = true;
+			const keep: () => number = Closure.owning((): number => {
+				const first: Noisy = pair3;
+				return Str.len(first[0]);
+			}, (): void => {
+				if (owned) {
+					dropGlue0(pair3);
+				}
+			});
+			{
+				let unwound = false;
+				try {
+					let v!: Arguments;
+					const args: [number, number] = [keep(), keep()] satisfies [number, number];
+					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose([
+						"kept ",
+						" ",
+						"\n"
+					], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					let v2!: Arguments;
+					const args3: [string] = [pair2.second[0]] satisfies [string];
+					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["still ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Closure.drop(keep);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Closure.drop(keep);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				{
+					if (!moved) {
+						dropGlue0(pair2.first);
+					}
+					dropGlue0(pair2.second);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				{
+					if (!moved) {
+						dropGlue0(pair2.first);
+					}
+					dropGlue0(pair2.second);
+				}
+			}
+		}
+	}
+}
+function consumed(): undefined {
+	const pair2: Pair = pair("consumed first", "consumed second");
+	let moved = false;
+	{
+		let unwound3 = false;
+		try {
+			moved = true;
+			const pair3: Noisy = pair2.first;
+			let owned = true;
+			const consume: () => undefined = Closure.owning((): undefined => {
+				owned = false;
+				dropGlue0(pair3);
+				return;
+			}, (): void => {
+				if (owned) {
+					dropGlue0(pair3);
+				}
+			});
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					print(Fmt.compose(["before\n"], [], []));
+					live = false;
+					const once: () => undefined = consume;
+					{
+						let unwound = false;
+						try {
+							once();
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(once);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(once);
+							}
+						}
+					}
+					let v!: Arguments;
+					const args: [string] = [pair2.second[0]] satisfies [string];
+					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["after ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							Closure.drop(consume);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							Closure.drop(consume);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				{
+					if (!moved) {
+						dropGlue0(pair2.first);
+					}
+					dropGlue0(pair2.second);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				{
+					if (!moved) {
+						dropGlue0(pair2.first);
+					}
+					dropGlue0(pair2.second);
+				}
+			}
+		}
+	}
+}
+function droppedEarly(): undefined {
+	const pair2: Pair = pair("early first", "early second");
+	let moved = false;
+	{
+		let unwound2 = false;
+		try {
+			moved = true;
+			const pair3: Noisy = pair2.second;
+			let owned = true;
+			const holder: () => number = Closure.owning((): number => {
+				const second: Noisy = pair3;
+				return Str.len(second[0]);
+			}, (): void => {
+				if (owned) {
+					dropGlue0(pair3);
+				}
+			});
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					live = false;
+					Closure.drop(holder);
+					let v!: Arguments;
+					const args: [string] = [pair2.first[0]] satisfies [string];
+					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["closure gone, first ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							Closure.drop(holder);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							Closure.drop(holder);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				{
+					dropGlue0(pair2.first);
+					if (!moved) {
+						dropGlue0(pair2.second);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				{
+					dropGlue0(pair2.first);
+					if (!moved) {
+						dropGlue0(pair2.second);
+					}
+				}
+			}
+		}
+	}
+}
+function bothParts(): undefined {
+	const pair2: Pair = pair("left", "right");
+	let moved = false;
+	let moved2 = false;
+	{
+		let unwound3 = false;
+		try {
+			moved = true;
+			const pair3: Noisy = pair2.first;
+			let owned = true;
+			const left: () => string = Closure.owning((): string => {
+				const first: Noisy = pair3;
+				return first[0];
+			}, (): void => {
+				if (owned) {
+					dropGlue0(pair3);
+				}
+			});
+			{
+				let unwound2 = false;
+				try {
+					moved2 = true;
+					const pair4: Noisy = pair2.second;
+					let owned2 = true;
+					const right: () => string = Closure.owning((): string => {
+						const second: Noisy = pair4;
+						return second[0];
+					}, (): void => {
+						if (owned2) {
+							dropGlue0(pair4);
+						}
+					});
+					{
+						let unwound = false;
+						try {
+							let v!: Arguments;
+							const args: [string, string] = [right(), left()] satisfies [string, string];
+							const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v);
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(right);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(right);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						Closure.drop(left);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						Closure.drop(left);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				{
+					if (!moved) {
+						dropGlue0(pair2.first);
+					}
+					if (!moved2) {
+						dropGlue0(pair2.second);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				{
+					if (!moved) {
+						dropGlue0(pair2.first);
+					}
+					if (!moved2) {
+						dropGlue0(pair2.second);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [handedBack(pair("one", "three"))] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["handed back ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	kept();
+	consumed();
+	droppedEarly();
+	bothParts();
+	return;
+}
+export function panicCaseClosurePanics(): undefined {
+	const pair2: Pair = pair("unwound first", "unwound second");
+	let moved = false;
+	{
+		let unwound2 = false;
+		try {
+			moved = true;
+			const pair3: Noisy = pair2.first;
+			let owned = true;
+			const fail: () => undefined = Closure.owning((): undefined => {
+				const first: Noisy = pair3;
+				if (!Str.isEmpty(first[0])) {
+					panic(format(Fmt.compose(["closure panics"], [], [])));
+				}
+			}, (): void => {
+				if (owned) {
+					dropGlue0(pair3);
+				}
+			});
+			{
+				let unwound = false;
+				try {
+					fail();
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Closure.drop(fail);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Closure.drop(fail);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				{
+					if (!moved) {
+						dropGlue0(pair2.first);
+					}
+					dropGlue0(pair2.second);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				{
+					if (!moved) {
+						dropGlue0(pair2.first);
+					}
+					dropGlue0(pair2.second);
+				}
+			}
+		}
+	}
+}

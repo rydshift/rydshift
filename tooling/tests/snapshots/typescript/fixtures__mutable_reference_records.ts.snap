@@ -1,0 +1,121 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Usize, Str, Fmt, print, ref, RefRecord, BTreeMap } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+function bump(value: Ref<number>): Ref<number> {
+	let v!: Ref<number>;
+	value.v = I32.add(value.v, 1);
+	v = value;
+	return v;
+}
+export function main(): undefined {
+	let number_: number = 4;
+	const reference: Ref<number> = ref(() => {
+		return number_;
+	}, (value: number) => {
+		number_ = value;
+	});
+	let v!: Arguments;
+	const args: [Ref<number>, Ref<number>] = [reference, reference] satisfies [Ref<number>, Ref<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], RefRecord.fmt(I32.Display).fmt), Fmt.arg(args[1], RefRecord.fmt(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Ref<number>] = [bump(ref(() => {
+		return number_;
+	}, (value2: number) => {
+		number_ = value2;
+	}))] satisfies [Ref<number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], RefRecord.fmt(I32.Display).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let ordered: BTreeMap<string, number> = BTreeMap.new(Str.Ord) satisfies BTreeMap<string, number>;
+	let v3!: Arguments;
+	const args5: [Ref<number>] = [BTreeMap.orInsert(BTreeMap.entry(ordered, "b"), 7)] satisfies [Ref<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], RefRecord.fmt(I32.Display).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let text: string = "a";
+	const borrowed: Ref<string> = ref(() => {
+		return text;
+	}, (value3: string) => {
+		text = value3;
+	});
+	const string_: Ref<string> = borrowed;
+	string_.v = Str.push(string_.v, "b");
+	let v4!: Arguments;
+	const args7: [number, Ref<string>] = [Str.len(borrowed.v), borrowed] satisfies [number, Ref<string>];
+	const args8: Argument[] = [Fmt.arg(args7[1], RefRecord.fmt(Str.Display).fmt), Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}

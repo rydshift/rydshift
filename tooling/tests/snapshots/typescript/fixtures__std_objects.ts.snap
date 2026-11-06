@@ -1,0 +1,1681 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, U16, U32, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, some, ok, err, panic, unwinding, Option, Range, deref, TypeId, Iter } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function dropGlue1(value: Dyn<{
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+function dropGlue2(value: Dyn<{
+	"name"(arg0: unknown): string;
+	"asAny"(arg0: unknown): Dyn<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>;
+} & {
+	readonly Component: {
+		"name"(arg0: unknown): string;
+		"asAny"(arg0: unknown): Dyn<{
+			readonly typeId: string;
+		} & {
+			readonly Any: {
+				readonly typeId: string;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: never): void;
+		}>;
+	};
+	readonly Any: {
+		readonly typeId: string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+function dropGlue3(value: Dyn<{
+	readonly typeId: string;
+} & {
+	readonly Any: {
+		readonly typeId: string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+type Countdown = {
+	0: number;
+};
+export function next(self: Countdown): Option<number> {
+	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self[0], 0);
+	return Option.boolThen(false || ordering === "Greater", (): number => {
+		self[0] = U32.sub(self[0], 1);
+		return U32.Add.add(self[0], 1);
+	});
+}
+export const impl0 = { next: (arg0: Countdown | Ref<Countdown>) => {
+	return next(deref(arg0));
+} };
+type Bounds = {
+	low: number;
+	high: number;
+};
+export function next2(self: Bounds): Option<number> {
+	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self.low, self.high);
+	return Option.boolThen(false || ordering === "Less", (): number => {
+		self.low = U32.add(self.low, 1);
+		return U32.sub(self.low, 1);
+	});
+}
+export const impl1 = { next: (arg0: Bounds | Ref<Bounds>) => {
+	return next2(deref(arg0));
+} };
+export function nextBack(self: Bounds): Option<number> {
+	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self.low, self.high);
+	return Option.boolThen(false || ordering === "Less", (): number => {
+		self.high = U32.sub(self.high, 1);
+		return self.high;
+	});
+}
+export const impl2 = { nextBack: (arg0: Bounds | Ref<Bounds>) => {
+	return nextBack(deref(arg0));
+} };
+type Loud = {
+	0: string;
+};
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function kept(loud: boolean): Dyn<{
+	[Dyn.DROP_GLUE]?(value: never): void;
+}> {
+	let v!: Dyn<{
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>;
+	const c: boolean = loud;
+	let v4!: Dyn<{
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>;
+	if (c) {
+		let v5!: Dyn<{
+			[Dyn.DROP_GLUE]?(value: never): void;
+		}>;
+		v5 = {
+			data: { 0: "kept" } satisfies Loud,
+			vtable: { [Dyn.DROP_GLUE]: dropGlue0 }
+		};
+		v4 = {
+			data: v5,
+			vtable: { [Dyn.DROP_GLUE]: (value: Dyn<{
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}>): void => {
+				Dyn.drop(value);
+			} }
+		};
+	} else {
+		v4 = {
+			data: 7,
+			vtable: {}
+		};
+	}
+	v = {
+		data: v4,
+		vtable: { [Dyn.DROP_GLUE]: (value: Dyn<{
+			[Dyn.DROP_GLUE]?(value: never): void;
+		}>): void => {
+			Dyn.drop(value);
+		} }
+	};
+	return {
+		data: v,
+		vtable: { [Dyn.DROP_GLUE]: (value: Dyn<{
+			[Dyn.DROP_GLUE]?(value: never): void;
+		}>): void => {
+			Dyn.drop(value);
+		} }
+	};
+}
+function described(value: Dyn<{
+	readonly typeId: string;
+} & {
+	readonly Any: {
+		readonly typeId: string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>): string {
+	let number_!: number;
+	const object_: Dyn<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}> = value;
+	const identity = "79f19461b401588885a89e43144b08f1";
+	let patternValue: Option<number> = Dyn.holds<number>(object_.data, object_.vtable, identity) ? some(object_.data) : null;
+	if (true && patternValue !== null && (number_ = patternValue, true)) {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number] = [number_] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["u32 ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	} else {
+		let text!: string;
+		const object_2: Dyn<{
+			readonly typeId: string;
+		} & {
+			readonly Any: {
+				readonly typeId: string;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: never): void;
+		}> = value;
+		const identity2 = "90c70f3e06d18d6052b04a255d7175ff";
+		let patternValue2: Option<string> = Dyn.holds<string>(object_2.data, object_2.vtable, identity2) ? some(object_2.data) : null;
+		if (true && patternValue2 !== null && (text = patternValue2, true)) {
+			let v3!: string;
+			let v4!: Arguments;
+			const args3: [string] = [text] satisfies [string];
+			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["text ", ""], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v3 = format(v4);
+			return v3;
+		} else {
+			const object_3: Dyn<{
+				readonly typeId: string;
+			} & {
+				readonly Any: {
+					readonly typeId: string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}> = value;
+			const identity3 = "f1f794fbdf88eb735d009cda67bd043f";
+			if (Dyn.holds<Countdown>(object_3.data, object_3.vtable, identity3)) {
+				return "a countdown";
+			} else {
+				return "something else";
+			}
+		}
+	}
+}
+function same<
+	T,
+	U
+>(dictionary2: {
+	readonly typeId: string;
+}, dictionary3: {
+	readonly typeId: string;
+}, drop0?: (value: T) => void, drop1?: (value: U) => void): boolean {
+	return TypeId.PartialEq.eq(dictionary2.typeId, dictionary3.typeId);
+}
+function ownIdentity<T>(value: T, dictionary1: {
+	readonly typeId: string;
+}, drop0?: (value: T) => void): boolean {
+	return TypeId.PartialEq.eq(dictionary1.typeId, dictionary1.typeId);
+}
+type Health = {
+	0: number;
+};
+export function name(self: Health): string {
+	return "health";
+}
+export function asAny(self: Health): Dyn<{
+	readonly typeId: string;
+} & {
+	readonly Any: {
+		readonly typeId: string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}> {
+	let v!: Dyn<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>;
+	const vt = { typeId: "f9203512991764b9c8302aa0bad08d0e" };
+	v = {
+		data: self,
+		vtable: {
+			...vt,
+			Any: vt
+		}
+	};
+	return v;
+}
+export function impl4(supertrait0: {
+	readonly typeId: string;
+}): {
+	"name"(arg0: Health): string;
+	"asAny"(arg0: Health): Dyn<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>;
+	readonly Any: {
+		readonly typeId: string;
+	};
+} {
+	const record = {
+		name: (arg0: Health) => {
+			return name(arg0);
+		},
+		asAny: (arg0: Health) => {
+			return asAny(arg0);
+		},
+		Any: supertrait0
+	};
+	return record;
+}
+function chosen(even: boolean): Iter<number> {
+	let v!: Iter<number>;
+	const c: boolean = even;
+	let v4!: Iter<number>;
+	if (c) {
+		let v5!: Iter<number>;
+		v5 = Iter.filter(Range.new(0, 6), (value2: number): boolean => {
+			return U32.PartialEq.eq(U32.rem(value2, 2), 0);
+		});
+		v4 = v5;
+	} else {
+		v4 = Iter.fromRecord({ 0: 3 } satisfies Countdown, { next: (iterator: Countdown) => {
+			return next(iterator);
+		} });
+	}
+	v = v4;
+	return v;
+}
+function total(items: Iter<number>): number {
+	return Iter.sum(items, U32);
+}
+export function main(): undefined {
+	loop: for (const item of [true, false] satisfies boolean[]) {
+		const even: boolean = item;
+		const items: number[] = Iter.collectVec(chosen(even));
+		let v!: Arguments;
+		const args: [number[]] = [items] satisfies [number[]];
+		const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+		v = Fmt.compose(["", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	let stepped: Iter<number> = Iter.fromRecord({ 0: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
+		return next(iterator);
+	} });
+	{
+		let unwound19 = false;
+		try {
+			let v2!: Arguments;
+			const args3: [Option<number>, Option<number>] = [Iter.next(stepped), Iter.next(stepped)] satisfies [Option<number>, Option<number>];
+			const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args3[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			let v3!: Arguments;
+			const args5: [number] = [total(stepped)] satisfies [number];
+			const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			let counted: Countdown = { 0: 2 } satisfies Countdown;
+			let v4!: Arguments;
+			const args7: [number, Option<number>] = [total(Iter.fromRecord(counted, { next: (iterator: Countdown) => {
+				return next(iterator);
+			} })), next(counted)] satisfies [number, Option<number>];
+			const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt), Fmt.arg(args7[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v4 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			const s4: Loud[] = Vec.new() satisfies Loud[];
+			const held2: Loud = { 0: "first" } satisfies Loud;
+			let s2!: Loud;
+			let s3!: Loud;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					const held: Loud = { 0: "second" } satisfies Loud;
+					let s!: Loud;
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							s = { 0: "third" } satisfies Loud;
+							live = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									dropGlue0(held);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									dropGlue0(held);
+								}
+							}
+						}
+					}
+					s2 = held;
+					s3 = s;
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					}
+				}
+			}
+			let owning: Iter<Loud> = Vec.intoIter([
+				held2,
+				s2,
+				s3
+			] satisfies Loud[], dropGlue0);
+			let live3 = true;
+			{
+				let unwound18 = false;
+				try {
+					let first!: Loud;
+					let patternValue: Option<Loud> = Iter.next(owning);
+					if (true && patternValue !== null && (first = patternValue, true)) {
+						{
+							let unwound3 = false;
+							try {
+								let v5!: Arguments;
+								const args9: [string] = [first[0]] satisfies [string];
+								const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+								v5 = Fmt.compose(["took ", "\n"], args10, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v5);
+							} catch (thrown3) {
+								unwound3 = true;
+								unwinding(thrown3, () => {
+									dropGlue0(first);
+								});
+								throw thrown3;
+							} finally {
+								if (!unwound3) {
+									dropGlue0(first);
+								}
+							}
+						}
+					}
+					live3 = false;
+					Iter.drop(owning);
+					print(Fmt.compose(["dropped\n"], [], []));
+					const back: Iter<number> = Vec.intoIter([
+						1,
+						2,
+						3
+					] satisfies number[], void 0, "positional");
+					let live4 = true;
+					{
+						let unwound17 = false;
+						try {
+							let v6!: Arguments;
+							live4 = false;
+							const args11: [number[]] = [Iter.collectVec(Iter.rev(back))] satisfies [number[]];
+							const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+							v6 = Fmt.compose(["", "\n"], args12, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v6);
+							const spanned: Iter<number> = Iter.fromRecord({
+								low: 0,
+								high: 4
+							} satisfies Bounds, {
+								...{ next: (iterator: Bounds) => {
+									return next2(iterator);
+								} },
+								...impl2
+							});
+							let live5 = true;
+							{
+								let unwound16 = false;
+								try {
+									let v7!: Arguments;
+									live5 = false;
+									const args13: [number[]] = [Iter.collectVec(Iter.rev(spanned))] satisfies [number[]];
+									const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+									v7 = Fmt.compose(["", "\n"], args14, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v7);
+									const s6: Dyn<{
+										[Dyn.DROP_GLUE]?(value: never): void;
+									}>[] = Vec.new() satisfies Dyn<{
+										[Dyn.DROP_GLUE]?(value: never): void;
+									}>[];
+									const held3: Dyn<{
+										[Dyn.DROP_GLUE]?(value: never): void;
+									}> = {
+										data: kept(true),
+										vtable: { [Dyn.DROP_GLUE]: (value: Dyn<{
+											[Dyn.DROP_GLUE]?(value: never): void;
+										}>): void => {
+											Dyn.drop(value);
+										} }
+									};
+									let s5!: Dyn<{
+										[Dyn.DROP_GLUE]?(value: never): void;
+									}>;
+									let live6 = true;
+									{
+										let unwound4 = false;
+										try {
+											s5 = {
+												data: kept(false),
+												vtable: { [Dyn.DROP_GLUE]: (value: Dyn<{
+													[Dyn.DROP_GLUE]?(value: never): void;
+												}>): void => {
+													Dyn.drop(value);
+												} }
+											};
+											live6 = false;
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												if (live6) {
+													Dyn.drop(held3);
+												}
+											});
+											throw thrown4;
+										} finally {
+											if (!unwound4) {
+												if (live6) {
+													Dyn.drop(held3);
+												}
+											}
+										}
+									}
+									const held4: Dyn<{
+										[Dyn.DROP_GLUE]?(value: never): void;
+									}>[] = [held3, s5] satisfies Dyn<{
+										[Dyn.DROP_GLUE]?(value: never): void;
+									}>[];
+									let live7 = true;
+									{
+										let unwound15 = false;
+										try {
+											let v8!: Arguments;
+											const args15: [number] = [Vec.len(held4)] satisfies [number];
+											const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
+											v8 = Fmt.compose(["holding ", "\n"], args16, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v8);
+											live7 = false;
+											dropGlue1(held4);
+											const quiet: Dyn<{
+												[Dyn.DROP_GLUE]?(value: never): void;
+											}> = {
+												data: "quiet",
+												vtable: {}
+											};
+											let live8 = true;
+											{
+												let unwound14 = false;
+												try {
+													live8 = false;
+													Dyn.drop(quiet);
+													print(Fmt.compose(["released\n"], [], []));
+													const s13: Dyn<{
+														readonly typeId: string;
+													} & {
+														readonly Any: {
+															readonly typeId: string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}>[] = Vec.new() satisfies Dyn<{
+														readonly typeId: string;
+													} & {
+														readonly Any: {
+															readonly typeId: string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}>[];
+													const vt = { typeId: "79f19461b401588885a89e43144b08f1" };
+													const held7: Dyn<{
+														readonly typeId: string;
+													} & {
+														readonly Any: {
+															readonly typeId: string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}> = {
+														data: 7,
+														vtable: {
+															...vt,
+															Any: vt
+														}
+													};
+													let s10!: Dyn<{
+														readonly typeId: string;
+													} & {
+														readonly Any: {
+															readonly typeId: string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}>;
+													let s11!: Dyn<{
+														readonly typeId: string;
+													} & {
+														readonly Any: {
+															readonly typeId: string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}>;
+													let s12!: Dyn<{
+														readonly typeId: string;
+													} & {
+														readonly Any: {
+															readonly typeId: string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}>;
+													let live11 = true;
+													{
+														let unwound7 = false;
+														try {
+															const vt2 = { typeId: "90c70f3e06d18d6052b04a255d7175ff" };
+															const held6: Dyn<{
+																readonly typeId: string;
+															} & {
+																readonly Any: {
+																	readonly typeId: string;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: never): void;
+															}> = {
+																data: "seven",
+																vtable: {
+																	...vt2,
+																	Any: vt2
+																}
+															};
+															let s8!: Dyn<{
+																readonly typeId: string;
+															} & {
+																readonly Any: {
+																	readonly typeId: string;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: never): void;
+															}>;
+															let s9!: Dyn<{
+																readonly typeId: string;
+															} & {
+																readonly Any: {
+																	readonly typeId: string;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: never): void;
+															}>;
+															let live10 = true;
+															{
+																let unwound6 = false;
+																try {
+																	const vt3 = { typeId: "f1f794fbdf88eb735d009cda67bd043f" };
+																	const held5: Dyn<{
+																		readonly typeId: string;
+																	} & {
+																		readonly Any: {
+																			readonly typeId: string;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: never): void;
+																	}> = {
+																		data: { 0: 1 } satisfies Countdown,
+																		vtable: {
+																			...vt3,
+																			Any: vt3
+																		}
+																	};
+																	let s7!: Dyn<{
+																		readonly typeId: string;
+																	} & {
+																		readonly Any: {
+																			readonly typeId: string;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: never): void;
+																	}>;
+																	let live9 = true;
+																	{
+																		let unwound5 = false;
+																		try {
+																			const vt4 = { typeId: "ac4203ffdec97ce4180c889da671fbaf" };
+																			s7 = {
+																				data: 1.5,
+																				vtable: {
+																					...vt4,
+																					Any: vt4
+																				}
+																			};
+																			live9 = false;
+																		} catch (thrown5) {
+																			unwound5 = true;
+																			unwinding(thrown5, () => {
+																				if (live9) {
+																					Dyn.drop(held5);
+																				}
+																			});
+																			throw thrown5;
+																		} finally {
+																			if (!unwound5) {
+																				if (live9) {
+																					Dyn.drop(held5);
+																				}
+																			}
+																		}
+																	}
+																	s8 = held5;
+																	s9 = s7;
+																	live10 = false;
+																} catch (thrown6) {
+																	unwound6 = true;
+																	unwinding(thrown6, () => {
+																		if (live10) {
+																			Dyn.drop(held6);
+																		}
+																	});
+																	throw thrown6;
+																} finally {
+																	if (!unwound6) {
+																		if (live10) {
+																			Dyn.drop(held6);
+																		}
+																	}
+																}
+															}
+															s10 = held6;
+															s11 = s8;
+															s12 = s9;
+															live11 = false;
+														} catch (thrown7) {
+															unwound7 = true;
+															unwinding(thrown7, () => {
+																if (live11) {
+																	Dyn.drop(held7);
+																}
+															});
+															throw thrown7;
+														} finally {
+															if (!unwound7) {
+																if (live11) {
+																	Dyn.drop(held7);
+																}
+															}
+														}
+													}
+													const values: Dyn<{
+														readonly typeId: string;
+													} & {
+														readonly Any: {
+															readonly typeId: string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}>[] = [
+														held7,
+														s10,
+														s11,
+														s12
+													] satisfies Dyn<{
+														readonly typeId: string;
+													} & {
+														readonly Any: {
+															readonly typeId: string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}>[];
+													{
+														let unwound13 = false;
+														try {
+															loop2: for (const item2 of values) {
+																const value: Dyn<{
+																	readonly typeId: string;
+																} & {
+																	readonly Any: {
+																		readonly typeId: string;
+																	};
+																} & {
+																	[Dyn.DROP_GLUE]?(value: never): void;
+																}> = item2;
+																let v9!: Arguments;
+																const args17: [string] = [described(value)] satisfies [string];
+																const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
+																v9 = Fmt.compose(["", "\n"], args18, [{
+																	arg: 0,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																}]);
+																print(v9);
+															}
+															const vt5 = { typeId: "79f19461b401588885a89e43144b08f1" };
+															let counter: Dyn<{
+																readonly typeId: string;
+															} & {
+																readonly Any: {
+																	readonly typeId: string;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: never): void;
+															}> = {
+																data: 41,
+																vtable: {
+																	...vt5,
+																	Any: vt5
+																}
+															};
+															let live12 = true;
+															{
+																let unwound12 = false;
+																try {
+																	let number_!: Ref<number>;
+																	const object_: Dyn<{
+																		readonly typeId: string;
+																	} & {
+																		readonly Any: {
+																			readonly typeId: string;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: never): void;
+																	}> = counter;
+																	const identity = "79f19461b401588885a89e43144b08f1";
+																	let patternValue2: Option<Ref<number>> = Dyn.downcastMut<number>(object_, identity);
+																	if (true && patternValue2 !== null && (number_ = patternValue2, true)) {
+																		number_.v = U32.add(number_.v, 1);
+																	}
+																	let v10!: Arguments;
+																	const args19: [string] = [described(counter)] satisfies [string];
+																	const args20: Argument[] = [Fmt.arg(args19[0], Str.Display.fmt)] satisfies Argument[];
+																	v10 = Fmt.compose(["", "\n"], args20, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v10);
+																	live12 = false;
+																	const object_2: Dyn<{
+																		readonly typeId: string;
+																	} & {
+																		readonly Any: {
+																			readonly typeId: string;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: never): void;
+																	}> = counter;
+																	const identity2 = "90c70f3e06d18d6052b04a255d7175ff";
+																	let patternValue3: Result<string, Dyn<{
+																		readonly typeId: string;
+																	} & {
+																		readonly Any: {
+																			readonly typeId: string;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: never): void;
+																	}>> = Dyn.holds<string>(object_2.data, object_2.vtable, identity2) ? ok(object_2.data) : err(object_2);
+																	let matched: boolean = false;
+																	let text!: string;
+																	if (!matched && true && patternValue3.ok && (text = patternValue3.value, true)) {
+																		matched = true;
+																		let v11!: Arguments;
+																		const args21: [string] = [text] satisfies [string];
+																		const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt)] satisfies Argument[];
+																		v11 = Fmt.compose(["text ", "\n"], args22, [{
+																			arg: 0,
+																			fill: " ",
+																			align: null,
+																			sign: null,
+																			alternate: false,
+																			zeroPad: false,
+																			width: null,
+																			precision: null,
+																			debugHex: null
+																		}]);
+																		print(v11);
+																	}
+																	let other!: Dyn<{
+																		readonly typeId: string;
+																	} & {
+																		readonly Any: {
+																			readonly typeId: string;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: never): void;
+																	}>;
+																	if (!matched && true && !patternValue3.ok && (other = patternValue3.error, true)) {
+																		{
+																			let unwound8 = false;
+																			try {
+																				matched = true;
+																				let v12!: Arguments;
+																				const args23: [string] = [described(other)] satisfies [string];
+																				const args24: Argument[] = [Fmt.arg(args23[0], Str.Display.fmt)] satisfies Argument[];
+																				v12 = Fmt.compose(["not text: ", "\n"], args24, [{
+																					arg: 0,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				}]);
+																				print(v12);
+																			} catch (thrown8) {
+																				unwound8 = true;
+																				unwinding(thrown8, () => {
+																					Dyn.drop(other);
+																				});
+																				throw thrown8;
+																			} finally {
+																				if (!unwound8) {
+																					Dyn.drop(other);
+																				}
+																			}
+																		}
+																	}
+																	if (!matched) {
+																		panic("internal error: entered unreachable code: no match arm matched");
+																	}
+																	const vt6 = { typeId: "90c70f3e06d18d6052b04a255d7175ff" };
+																	const text2: Dyn<{
+																		readonly typeId: string;
+																	} & {
+																		readonly Any: {
+																			readonly typeId: string;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: never): void;
+																	}> = {
+																		data: "kept",
+																		vtable: {
+																			...vt6,
+																			Any: vt6
+																		}
+																	};
+																	let live13 = true;
+																	{
+																		let unwound11 = false;
+																		try {
+																			let kept2!: string;
+																			live13 = false;
+																			const object_3: Dyn<{
+																				readonly typeId: string;
+																			} & {
+																				readonly Any: {
+																					readonly typeId: string;
+																				};
+																			} & {
+																				[Dyn.DROP_GLUE]?(value: never): void;
+																			}> = text2;
+																			const identity3 = "90c70f3e06d18d6052b04a255d7175ff";
+																			let patternValue4: Result<string, Dyn<{
+																				readonly typeId: string;
+																			} & {
+																				readonly Any: {
+																					readonly typeId: string;
+																				};
+																			} & {
+																				[Dyn.DROP_GLUE]?(value: never): void;
+																			}>> = Dyn.holds<string>(object_3.data, object_3.vtable, identity3) ? ok(object_3.data) : err(object_3);
+																			if (true && patternValue4.ok && (kept2 = patternValue4.value, true)) {
+																				let v13!: Arguments;
+																				const args25: [string] = [kept2] satisfies [string];
+																				const args26: Argument[] = [Fmt.arg(args25[0], Str.Display.fmt)] satisfies Argument[];
+																				v13 = Fmt.compose(["got ", "\n"], args26, [{
+																					arg: 0,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				}]);
+																				print(v13);
+																			}
+																			let v14!: Arguments;
+																			const args27: [boolean, boolean, boolean] = [
+																				same<number, number>({ typeId: "79f19461b401588885a89e43144b08f1" }, { typeId: "79f19461b401588885a89e43144b08f1" }),
+																				same<number, number>({ typeId: "79f19461b401588885a89e43144b08f1" }, { typeId: "a77070c6165673104bf2e9da707ee6e0" }),
+																				ownIdentity<Health>({ 0: 3 } satisfies Health, { typeId: "f9203512991764b9c8302aa0bad08d0e" })
+																			] satisfies [boolean, boolean, boolean];
+																			const args28: Argument[] = [
+																				Fmt.arg(args27[0], Bool.Display.fmt),
+																				Fmt.arg(args27[1], Bool.Display.fmt),
+																				Fmt.arg(args27[2], Bool.Display.fmt)
+																			] satisfies Argument[];
+																			v14 = Fmt.compose([
+																				"",
+																				" ",
+																				" ",
+																				"\n"
+																			], args28, [
+																				{
+																					arg: 0,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				},
+																				{
+																					arg: 1,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				},
+																				{
+																					arg: 2,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				}
+																			]);
+																			print(v14);
+																			const s14: Dyn<{
+																				"name"(arg0: unknown): string;
+																				"asAny"(arg0: unknown): Dyn<{
+																					readonly typeId: string;
+																				} & {
+																					readonly Any: {
+																						readonly typeId: string;
+																					};
+																				} & {
+																					[Dyn.DROP_GLUE]?(value: never): void;
+																				}>;
+																			} & {
+																				readonly Component: {
+																					"name"(arg0: unknown): string;
+																					"asAny"(arg0: unknown): Dyn<{
+																						readonly typeId: string;
+																					} & {
+																						readonly Any: {
+																							readonly typeId: string;
+																						};
+																					} & {
+																						[Dyn.DROP_GLUE]?(value: never): void;
+																					}>;
+																				};
+																				readonly Any: {
+																					readonly typeId: string;
+																				};
+																			} & {
+																				[Dyn.DROP_GLUE]?(value: never): void;
+																			}>[] = Vec.new() satisfies Dyn<{
+																				"name"(arg0: unknown): string;
+																				"asAny"(arg0: unknown): Dyn<{
+																					readonly typeId: string;
+																				} & {
+																					readonly Any: {
+																						readonly typeId: string;
+																					};
+																				} & {
+																					[Dyn.DROP_GLUE]?(value: never): void;
+																				}>;
+																			} & {
+																				readonly Component: {
+																					"name"(arg0: unknown): string;
+																					"asAny"(arg0: unknown): Dyn<{
+																						readonly typeId: string;
+																					} & {
+																						readonly Any: {
+																							readonly typeId: string;
+																						};
+																					} & {
+																						[Dyn.DROP_GLUE]?(value: never): void;
+																					}>;
+																				};
+																				readonly Any: {
+																					readonly typeId: string;
+																				};
+																			} & {
+																				[Dyn.DROP_GLUE]?(value: never): void;
+																			}>[];
+																			const vt7 = impl4({ typeId: "f9203512991764b9c8302aa0bad08d0e" });
+																			const components: Dyn<{
+																				"name"(arg0: unknown): string;
+																				"asAny"(arg0: unknown): Dyn<{
+																					readonly typeId: string;
+																				} & {
+																					readonly Any: {
+																						readonly typeId: string;
+																					};
+																				} & {
+																					[Dyn.DROP_GLUE]?(value: never): void;
+																				}>;
+																			} & {
+																				readonly Component: {
+																					"name"(arg0: unknown): string;
+																					"asAny"(arg0: unknown): Dyn<{
+																						readonly typeId: string;
+																					} & {
+																						readonly Any: {
+																							readonly typeId: string;
+																						};
+																					} & {
+																						[Dyn.DROP_GLUE]?(value: never): void;
+																					}>;
+																				};
+																				readonly Any: {
+																					readonly typeId: string;
+																				};
+																			} & {
+																				[Dyn.DROP_GLUE]?(value: never): void;
+																			}>[] = [{
+																				data: { 0: 10 } satisfies Health,
+																				vtable: {
+																					...vt7,
+																					Component: vt7,
+																					Any: { typeId: "f9203512991764b9c8302aa0bad08d0e" }
+																				}
+																			}] satisfies Dyn<{
+																				"name"(arg0: unknown): string;
+																				"asAny"(arg0: unknown): Dyn<{
+																					readonly typeId: string;
+																				} & {
+																					readonly Any: {
+																						readonly typeId: string;
+																					};
+																				} & {
+																					[Dyn.DROP_GLUE]?(value: never): void;
+																				}>;
+																			} & {
+																				readonly Component: {
+																					"name"(arg0: unknown): string;
+																					"asAny"(arg0: unknown): Dyn<{
+																						readonly typeId: string;
+																					} & {
+																						readonly Any: {
+																							readonly typeId: string;
+																						};
+																					} & {
+																						[Dyn.DROP_GLUE]?(value: never): void;
+																					}>;
+																				};
+																				readonly Any: {
+																					readonly typeId: string;
+																				};
+																			} & {
+																				[Dyn.DROP_GLUE]?(value: never): void;
+																			}>[];
+																			{
+																				let unwound10 = false;
+																				try {
+																					loop3: for (const item3 of components) {
+																						const component: Dyn<{
+																							"name"(arg0: unknown): string;
+																							"asAny"(arg0: unknown): Dyn<{
+																								readonly typeId: string;
+																							} & {
+																								readonly Any: {
+																									readonly typeId: string;
+																								};
+																							} & {
+																								[Dyn.DROP_GLUE]?(value: never): void;
+																							}>;
+																						} & {
+																							readonly Component: {
+																								"name"(arg0: unknown): string;
+																								"asAny"(arg0: unknown): Dyn<{
+																									readonly typeId: string;
+																								} & {
+																									readonly Any: {
+																										readonly typeId: string;
+																									};
+																								} & {
+																									[Dyn.DROP_GLUE]?(value: never): void;
+																								}>;
+																							};
+																							readonly Any: {
+																								readonly typeId: string;
+																							};
+																						} & {
+																							[Dyn.DROP_GLUE]?(value: never): void;
+																						}> = item3;
+																						let health!: Health;
+																						const dyn: Dyn<{
+																							"name"(arg0: unknown): string;
+																							"asAny"(arg0: unknown): Dyn<{
+																								readonly typeId: string;
+																							} & {
+																								readonly Any: {
+																									readonly typeId: string;
+																								};
+																							} & {
+																								[Dyn.DROP_GLUE]?(value: never): void;
+																							}>;
+																						} & {
+																							readonly Component: {
+																								"name"(arg0: unknown): string;
+																								"asAny"(arg0: unknown): Dyn<{
+																									readonly typeId: string;
+																								} & {
+																									readonly Any: {
+																										readonly typeId: string;
+																									};
+																								} & {
+																									[Dyn.DROP_GLUE]?(value: never): void;
+																								}>;
+																							};
+																							readonly Any: {
+																								readonly typeId: string;
+																							};
+																						} & {
+																							[Dyn.DROP_GLUE]?(value: never): void;
+																						}> = component;
+																						const object_4: Dyn<{
+																							readonly typeId: string;
+																						} & {
+																							readonly Any: {
+																								readonly typeId: string;
+																							};
+																						} & {
+																							[Dyn.DROP_GLUE]?(value: never): void;
+																						}> = dyn.vtable.asAny(dyn.data);
+																						const identity4 = "f9203512991764b9c8302aa0bad08d0e";
+																						let patternValue5: Option<Health> = Dyn.holds<Health>(object_4.data, object_4.vtable, identity4) ? some(object_4.data) : null;
+																						if (true && patternValue5 !== null && (health = patternValue5, true)) {
+																							let v15!: Arguments;
+																							const dyn2: Dyn<{
+																								"name"(arg0: unknown): string;
+																								"asAny"(arg0: unknown): Dyn<{
+																									readonly typeId: string;
+																								} & {
+																									readonly Any: {
+																										readonly typeId: string;
+																									};
+																								} & {
+																									[Dyn.DROP_GLUE]?(value: never): void;
+																								}>;
+																							} & {
+																								readonly Component: {
+																									"name"(arg0: unknown): string;
+																									"asAny"(arg0: unknown): Dyn<{
+																										readonly typeId: string;
+																									} & {
+																										readonly Any: {
+																											readonly typeId: string;
+																										};
+																									} & {
+																										[Dyn.DROP_GLUE]?(value: never): void;
+																									}>;
+																								};
+																								readonly Any: {
+																									readonly typeId: string;
+																								};
+																							} & {
+																								[Dyn.DROP_GLUE]?(value: never): void;
+																							}> = component;
+																							const args29: [string, number] = [dyn2.vtable.name(dyn2.data), health[0]] satisfies [string, number];
+																							const args30: Argument[] = [Fmt.arg(args29[0], Str.Display.fmt), Fmt.arg(args29[1], U32.Display.fmt)] satisfies Argument[];
+																							v15 = Fmt.compose([
+																								"",
+																								" ",
+																								"\n"
+																							], args30, [{
+																								arg: 0,
+																								fill: " ",
+																								align: null,
+																								sign: null,
+																								alternate: false,
+																								zeroPad: false,
+																								width: null,
+																								precision: null,
+																								debugHex: null
+																							}, {
+																								arg: 1,
+																								fill: " ",
+																								align: null,
+																								sign: null,
+																								alternate: false,
+																								zeroPad: false,
+																								width: null,
+																								precision: null,
+																								debugHex: null
+																							}]);
+																							print(v15);
+																						}
+																					}
+																					const vt8 = { typeId: "cfb1622e7734f8af272d8d182905dc25" };
+																					const sendable: Dyn<{
+																						readonly typeId: string;
+																					} & {
+																						readonly Any: {
+																							readonly typeId: string;
+																						};
+																					} & {
+																						[Dyn.DROP_GLUE]?(value: never): void;
+																					}> = {
+																						data: 5,
+																						vtable: {
+																							...vt8,
+																							Any: vt8
+																						}
+																					};
+																					{
+																						let unwound9 = false;
+																						try {
+																							let v16!: Arguments;
+																							const object_5: Dyn<{
+																								readonly typeId: string;
+																							} & {
+																								readonly Any: {
+																									readonly typeId: string;
+																								};
+																							} & {
+																								[Dyn.DROP_GLUE]?(value: never): void;
+																							}> = sendable;
+																							const identity5 = "cfb1622e7734f8af272d8d182905dc25";
+																							const s15: Option<number> = Dyn.holds<number>(object_5.data, object_5.vtable, identity5) ? some(object_5.data) : null;
+																							const object_6: Dyn<{
+																								readonly typeId: string;
+																							} & {
+																								readonly Any: {
+																									readonly typeId: string;
+																								};
+																							} & {
+																								[Dyn.DROP_GLUE]?(value: never): void;
+																							}> = sendable;
+																							const identity6 = "20eff0baf1c4a6b94cfebd6565ec4c14";
+																							const args31: [Option<number>, Option<number>] = [s15, Dyn.holds<number>(object_6.data, object_6.vtable, identity6) ? some(object_6.data) : null] satisfies [Option<number>, Option<number>];
+																							const args32: Argument[] = [Fmt.arg(args31[0], Option.Debug(U8.Debug).fmt), Fmt.arg(args31[1], Option.Debug(U16.Debug).fmt)] satisfies Argument[];
+																							v16 = Fmt.compose([
+																								"",
+																								" ",
+																								"\n"
+																							], args32, [{
+																								arg: 0,
+																								fill: " ",
+																								align: null,
+																								sign: null,
+																								alternate: false,
+																								zeroPad: false,
+																								width: null,
+																								precision: null,
+																								debugHex: null
+																							}, {
+																								arg: 1,
+																								fill: " ",
+																								align: null,
+																								sign: null,
+																								alternate: false,
+																								zeroPad: false,
+																								width: null,
+																								precision: null,
+																								debugHex: null
+																							}]);
+																							print(v16);
+																							return;
+																						} catch (thrown9) {
+																							unwound9 = true;
+																							unwinding(thrown9, () => {
+																								Dyn.drop(sendable);
+																							});
+																							throw thrown9;
+																						} finally {
+																							if (!unwound9) {
+																								Dyn.drop(sendable);
+																							}
+																						}
+																					}
+																				} catch (thrown10) {
+																					unwound10 = true;
+																					unwinding(thrown10, () => {
+																						dropGlue2(components);
+																					});
+																					throw thrown10;
+																				} finally {
+																					if (!unwound10) {
+																						dropGlue2(components);
+																					}
+																				}
+																			}
+																		} catch (thrown11) {
+																			unwound11 = true;
+																			unwinding(thrown11, () => {
+																				if (live13) {
+																					Dyn.drop(text2);
+																				}
+																			});
+																			throw thrown11;
+																		} finally {
+																			if (!unwound11) {
+																				if (live13) {
+																					Dyn.drop(text2);
+																				}
+																			}
+																		}
+																	}
+																} catch (thrown12) {
+																	unwound12 = true;
+																	unwinding(thrown12, () => {
+																		if (live12) {
+																			Dyn.drop(counter);
+																		}
+																	});
+																	throw thrown12;
+																} finally {
+																	if (!unwound12) {
+																		if (live12) {
+																			Dyn.drop(counter);
+																		}
+																	}
+																}
+															}
+														} catch (thrown13) {
+															unwound13 = true;
+															unwinding(thrown13, () => {
+																dropGlue3(values);
+															});
+															throw thrown13;
+														} finally {
+															if (!unwound13) {
+																dropGlue3(values);
+															}
+														}
+													}
+												} catch (thrown14) {
+													unwound14 = true;
+													unwinding(thrown14, () => {
+														if (live8) {
+															Dyn.drop(quiet);
+														}
+													});
+													throw thrown14;
+												} finally {
+													if (!unwound14) {
+														if (live8) {
+															Dyn.drop(quiet);
+														}
+													}
+												}
+											}
+										} catch (thrown15) {
+											unwound15 = true;
+											unwinding(thrown15, () => {
+												if (live7) {
+													dropGlue1(held4);
+												}
+											});
+											throw thrown15;
+										} finally {
+											if (!unwound15) {
+												if (live7) {
+													dropGlue1(held4);
+												}
+											}
+										}
+									}
+								} catch (thrown16) {
+									unwound16 = true;
+									unwinding(thrown16, () => {
+										if (live5) {
+											Iter.drop(spanned);
+										}
+									});
+									throw thrown16;
+								} finally {
+									if (!unwound16) {
+										if (live5) {
+											Iter.drop(spanned);
+										}
+									}
+								}
+							}
+						} catch (thrown17) {
+							unwound17 = true;
+							unwinding(thrown17, () => {
+								if (live4) {
+									Iter.drop(back);
+								}
+							});
+							throw thrown17;
+						} finally {
+							if (!unwound17) {
+								if (live4) {
+									Iter.drop(back);
+								}
+							}
+						}
+					}
+				} catch (thrown18) {
+					unwound18 = true;
+					unwinding(thrown18, () => {
+						if (live3) {
+							Iter.drop(owning);
+						}
+					});
+					throw thrown18;
+				} finally {
+					if (!unwound18) {
+						if (live3) {
+							Iter.drop(owning);
+						}
+					}
+				}
+			}
+		} catch (thrown19) {
+			unwound19 = true;
+			unwinding(thrown19, () => {
+				Iter.drop(stepped);
+			});
+			throw thrown19;
+		} finally {
+			if (!unwound19) {
+				Iter.drop(stepped);
+			}
+		}
+	}
+}

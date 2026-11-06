@@ -1,0 +1,1665 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I64, Isize, U64, Usize, F64, Bool, Str, Fmt, Formatter, Dyn, Closure, format, print, Vec, ok, err, panic, unwinding, Option, Result, Tuple, Unit, deref, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
+function dropGlue0(value: AccountRule): void {
+	Closure.drop(value.check);
+}
+function dropGlue1(value: AccountRule[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue2(value: Dyn<{
+	"ledger"(arg0: unknown): Ledger;
+	"ledgerMut"(arg0: unknown): Ledger;
+	"accountType"(arg0: unknown): string;
+	"owner"(arg0: unknown): string;
+	"balanceCents"(arg0: unknown): bigint;
+	"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"transactionTotal"(arg0: unknown): bigint;
+	"summary"(arg0: unknown): string;
+} & {
+	readonly Account: {
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"accountType"(arg0: unknown): string;
+		"owner"(arg0: unknown): string;
+		"balanceCents"(arg0: unknown): bigint;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"transactionTotal"(arg0: unknown): bigint;
+		"summary"(arg0: unknown): string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+type Transaction = {
+	readonly tag: "Deposit";
+	cents: bigint;
+	note: string;
+} | {
+	readonly tag: "Withdrawal";
+	cents: bigint;
+	note: string;
+} | {
+	readonly tag: "Interest";
+	cents: bigint;
+	rate: number;
+} | {
+	readonly tag: "Fee";
+	cents: bigint;
+	reason: string;
+};
+const Transaction = {
+	signedCents: function(self: Transaction): bigint {
+		let matched: boolean = false;
+		let cents!: bigint;
+		if (!matched && (false || true && self.tag === "Deposit" && (cents = self.cents, true) || true && self.tag === "Interest" && (cents = self.cents, true))) {
+			matched = true;
+			return cents;
+		}
+		let cents2!: bigint;
+		if (!matched && (false || true && self.tag === "Withdrawal" && (cents2 = self.cents, true) || true && self.tag === "Fee" && (cents2 = self.cents, true))) {
+			matched = true;
+			return I64.neg(cents2);
+		}
+		return panic("internal error: entered unreachable code: no match arm matched");
+	},
+	label: function(self: Transaction): string {
+		let v!: string;
+		let matched: boolean = false;
+		let note!: string;
+		if (!matched && (false || true && self.tag === "Deposit" && (note = self.note, true) || true && self.tag === "Withdrawal" && (note = self.note, true))) {
+			matched = true;
+			v = note;
+		}
+		if (!matched && true && self.tag === "Interest") {
+			matched = true;
+			v = "interest";
+		}
+		let reason!: string;
+		if (!matched && true && self.tag === "Fee" && (reason = self.reason, true)) {
+			matched = true;
+			v = reason;
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		return v;
+	}
+};
+export function fmt(self: Transaction, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: bigint;
+	let __self1!: string;
+	if (!matched && true && self.tag === "Deposit" && (__self0 = self.cents, true) && (__self1 = self.note, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Deposit", ["cents", "note"], [__self0, __self1], [I64.Debug, Str.Debug]);
+	}
+	let __self0_2!: bigint;
+	let __self1_2!: string;
+	if (!matched && true && self.tag === "Withdrawal" && (__self0_2 = self.cents, true) && (__self1_2 = self.note, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Withdrawal", ["cents", "note"], [__self0_2, __self1_2], [I64.Debug, Str.Debug]);
+	}
+	let __self0_3!: bigint;
+	let __self1_3!: number;
+	if (!matched && true && self.tag === "Interest" && (__self0_3 = self.cents, true) && (__self1_3 = self.rate, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Interest", ["cents", "rate"], [__self0_3, __self1_3], [I64.Debug, F64.Debug]);
+	}
+	let __self0_4!: bigint;
+	let __self1_4!: string;
+	if (!matched && true && self.tag === "Fee" && (__self0_4 = self.cents, true) && (__self1_4 = self.reason, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Fee", ["cents", "reason"], [__self0_4, __self1_4], [I64.Debug, Str.Debug]);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl0 = { fmt: (arg0: Transaction, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Transaction): Transaction {
+	let matched: boolean = false;
+	let __self0!: bigint;
+	let __self1!: string;
+	if (!matched && true && self.tag === "Deposit" && (__self0 = self.cents, true) && (__self1 = self.note, true)) {
+		matched = true;
+		return ({
+			tag: "Deposit",
+			cents: I64.Clone.clone(__self0),
+			note: Str.Clone.clone(__self1)
+		} satisfies Transaction) as Transaction;
+	}
+	let __self0_2!: bigint;
+	let __self1_2!: string;
+	if (!matched && true && self.tag === "Withdrawal" && (__self0_2 = self.cents, true) && (__self1_2 = self.note, true)) {
+		matched = true;
+		return ({
+			tag: "Withdrawal",
+			cents: I64.Clone.clone(__self0_2),
+			note: Str.Clone.clone(__self1_2)
+		} satisfies Transaction) as Transaction;
+	}
+	let __self0_3!: bigint;
+	let __self1_3!: number;
+	if (!matched && true && self.tag === "Interest" && (__self0_3 = self.cents, true) && (__self1_3 = self.rate, true)) {
+		matched = true;
+		return ({
+			tag: "Interest",
+			cents: I64.Clone.clone(__self0_3),
+			rate: F64.Clone.clone(__self1_3)
+		} satisfies Transaction) as Transaction;
+	}
+	let __self0_4!: bigint;
+	let __self1_4!: string;
+	if (!matched && true && self.tag === "Fee" && (__self0_4 = self.cents, true) && (__self1_4 = self.reason, true)) {
+		matched = true;
+		return ({
+			tag: "Fee",
+			cents: I64.Clone.clone(__self0_4),
+			reason: Str.Clone.clone(__self1_4)
+		} satisfies Transaction) as Transaction;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl1 = { clone: (arg0: Transaction) => {
+	return clone(arg0);
+} };
+type BankError = {
+	readonly tag: "InvalidAmount";
+	0: bigint;
+} | {
+	readonly tag: "InsufficientFunds";
+	available: bigint;
+	requested: bigint;
+} | {
+	readonly tag: "BalanceOverflow";
+};
+export function fmt2(self: BankError, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: bigint;
+	if (!matched && true && self.tag === "InvalidAmount" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "InvalidAmount", [__self0], [I64.Debug]);
+	}
+	let __self0_2!: bigint;
+	let __self1!: bigint;
+	if (!matched && true && self.tag === "InsufficientFunds" && (__self0_2 = self.available, true) && (__self1 = self.requested, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "InsufficientFunds", ["available", "requested"], [__self0_2, __self1], [I64.Debug, I64.Debug]);
+	}
+	if (!matched && true && self.tag === "BalanceOverflow") {
+		matched = true;
+		return Formatter.writeStr(f, "BalanceOverflow");
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl3 = { fmt: (arg0: BankError, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function clone2(self: BankError): BankError {
+	let matched: boolean = false;
+	let __self0!: bigint;
+	if (!matched && true && self.tag === "InvalidAmount" && (__self0 = self[0], true)) {
+		matched = true;
+		return ({
+			tag: "InvalidAmount",
+			0: I64.Clone.clone(__self0)
+		} satisfies BankError) as BankError;
+	}
+	let __self0_2!: bigint;
+	let __self1!: bigint;
+	if (!matched && true && self.tag === "InsufficientFunds" && (__self0_2 = self.available, true) && (__self1 = self.requested, true)) {
+		matched = true;
+		return ({
+			tag: "InsufficientFunds",
+			available: I64.Clone.clone(__self0_2),
+			requested: I64.Clone.clone(__self1)
+		} satisfies BankError) as BankError;
+	}
+	if (!matched && true && self.tag === "BalanceOverflow") {
+		matched = true;
+		return ({ tag: "BalanceOverflow" } satisfies BankError) as BankError;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl4 = { clone: (arg0: BankError) => {
+	return clone2(arg0);
+} };
+export function eq(self: BankError, other: BankError): boolean {
+	const enum_: BankError = self;
+	const s: number = enum_.tag === "InvalidAmount" ? 0 : enum_.tag === "InsufficientFunds" ? 1 : 2;
+	const enum_2: BankError = other;
+	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "InvalidAmount" ? 0 : enum_2.tag === "InsufficientFunds" ? 1 : 2);
+	let v!: boolean;
+	let __self0!: bigint;
+	let __arg10!: bigint;
+	let __self0_2!: bigint;
+	let __self1!: bigint;
+	let __arg10_2!: bigint;
+	let __arg11!: bigint;
+	if (b) {
+		let patternValue: [BankError, BankError] = [self, other] satisfies [BankError, BankError];
+		let matched: boolean = false;
+		if (!matched && true && true && patternValue[0].tag === "InvalidAmount" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "InvalidAmount" && (__arg10 = patternValue[1][0], true)) {
+			matched = true;
+			v = I64.PartialEq.eq(__self0, __arg10);
+		}
+		if (!matched && true && true && patternValue[0].tag === "InsufficientFunds" && (__self0_2 = patternValue[0].available, true) && (__self1 = patternValue[0].requested, true) && true && patternValue[1].tag === "InsufficientFunds" && (__arg10_2 = patternValue[1].available, true) && (__arg11 = patternValue[1].requested, true)) {
+			matched = true;
+			v = I64.PartialEq.eq(__self0_2, __arg10_2) && I64.PartialEq.eq(__self1, __arg11);
+		}
+		if (!matched && true) {
+			matched = true;
+			v = true;
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		b = v;
+	}
+	return b;
+}
+export const impl6 = { eq: (arg0: BankError, arg1: BankError) => {
+	return eq(arg0, arg1);
+} };
+export function assertFieldsAreEq(self: BankError): undefined {
+	return;
+}
+export function fmt3(self: BankError, formatter: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let cents!: bigint;
+	if (!matched && true && self.tag === "InvalidAmount" && (cents = self[0], true)) {
+		matched = true;
+		const s: Formatter = formatter;
+		let v!: Arguments;
+		const args: [bigint] = [cents] satisfies [bigint];
+		const args2: Argument[] = [Fmt.arg(args[0], I64.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["invalid amount: ", " cents"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s, v);
+	}
+	let available!: bigint;
+	let requested!: bigint;
+	if (!matched && true && self.tag === "InsufficientFunds" && (available = self.available, true) && (requested = self.requested, true)) {
+		matched = true;
+		const s2: Formatter = formatter;
+		let v2!: Arguments;
+		const args3: [bigint, bigint] = [available, requested] satisfies [bigint, bigint];
+		const args4: Argument[] = [Fmt.arg(args3[0], I64.Display.fmt), Fmt.arg(args3[1], I64.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"insufficient funds: ",
+			" available, ",
+			" requested"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s2, v2);
+	}
+	if (!matched && true && self.tag === "BalanceOverflow") {
+		matched = true;
+		return Formatter.writeFmt(formatter, Fmt.compose(["balance arithmetic overflow"], [], []));
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl8 = { fmt: (arg0: BankError, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl9 = { source: (value: BankError) => {
+	return null;
+} };
+type Ledger = {
+	owner: string;
+	balanceCents: bigint;
+	transactions: Transaction[];
+};
+const Ledger = {
+	make: function(owner2: string, openingCents: bigint): Result<Ledger, BankError> {
+		const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(openingCents, 0n);
+		if (false || ordering === "Less") {
+			return err(({
+				tag: "InvalidAmount",
+				0: openingCents
+			} satisfies BankError) as BankError);
+		}
+		return ok({
+			owner: owner2,
+			balanceCents: openingCents,
+			transactions: [({
+				tag: "Deposit",
+				cents: openingCents,
+				note: "opening balance"
+			} satisfies Transaction) as Transaction] satisfies Transaction[]
+		} satisfies Ledger);
+	},
+	credit: function(self: Ledger, cents: bigint, transaction: Transaction): Result<undefined, BankError> {
+		const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(cents, 0n);
+		if (false || ordering === "Less" || ordering === "Equal") {
+			return err(({
+				tag: "InvalidAmount",
+				0: cents
+			} satisfies BankError) as BankError);
+		}
+		const try_: Result<bigint, BankError> = Option.okOr(I64.checkedAdd(self.balanceCents, cents), ({ tag: "BalanceOverflow" } satisfies BankError) as BankError);
+		if (!try_.ok) {
+			return err(try_.error);
+		}
+		self.balanceCents = try_.value;
+		Vec.push(self.transactions, transaction);
+		return ok(void 0);
+	},
+	debit: function(self: Ledger, cents: bigint, transaction: Transaction): Result<undefined, BankError> {
+		const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(cents, 0n);
+		if (false || ordering === "Less" || ordering === "Equal") {
+			return err(({
+				tag: "InvalidAmount",
+				0: cents
+			} satisfies BankError) as BankError);
+		}
+		const try_: Result<bigint, BankError> = Option.okOr(I64.checkedSub(self.balanceCents, cents), ({ tag: "BalanceOverflow" } satisfies BankError) as BankError);
+		if (!try_.ok) {
+			return err(try_.error);
+		}
+		const newBalance: bigint = try_.value;
+		const ordering2: Option<OrderingType> = I64.PartialOrd.partialCmp(newBalance, 0n);
+		if (false || ordering2 === "Less") {
+			return err(({
+				tag: "InsufficientFunds",
+				available: self.balanceCents,
+				requested: cents
+			} satisfies BankError) as BankError);
+		}
+		self.balanceCents = newBalance;
+		Vec.push(self.transactions, transaction);
+		return ok(void 0);
+	}
+};
+export function fmt4(self: Ledger, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Ledger", [
+		"owner",
+		"balance_cents",
+		"transactions"
+	], [
+		self.owner,
+		self.balanceCents,
+		self.transactions
+	], [
+		Str.Debug,
+		I64.Debug,
+		Vec.Debug(impl0)
+	]);
+}
+export const impl10 = { fmt: (arg0: Ledger, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export function owner<Self>(self: Self, dictionary1: {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"accountType"(arg0: Self): string;
+	"owner"(arg0: Self): string;
+	"balanceCents"(arg0: Self): bigint;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"transactionTotal"(arg0: Self): bigint;
+	"summary"(arg0: Self): string;
+}, drop0?: (value: Self) => void): string {
+	return dictionary1.ledger(self).owner;
+}
+export function balanceCents<Self>(self: Self, dictionary1: {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"accountType"(arg0: Self): string;
+	"owner"(arg0: Self): string;
+	"balanceCents"(arg0: Self): bigint;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"transactionTotal"(arg0: Self): bigint;
+	"summary"(arg0: Self): string;
+}, drop0?: (value: Self) => void): bigint {
+	return dictionary1.ledger(self).balanceCents;
+}
+export function deposit<Self>(self: Self | Ref<Self>, cents: bigint, note: string, dictionary1: {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"accountType"(arg0: Self): string;
+	"owner"(arg0: Self): string;
+	"balanceCents"(arg0: Self): bigint;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"transactionTotal"(arg0: Self): bigint;
+	"summary"(arg0: Self): string;
+}, drop0?: (value: Self) => void): Result<undefined, BankError> {
+	return Ledger.credit(dictionary1.ledgerMut(self), cents, ({
+		tag: "Deposit",
+		cents,
+		note
+	} satisfies Transaction) as Transaction);
+}
+export function withdraw<Self>(self: Self | Ref<Self>, cents: bigint, note: string, dictionary1: {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"accountType"(arg0: Self): string;
+	"owner"(arg0: Self): string;
+	"balanceCents"(arg0: Self): bigint;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"transactionTotal"(arg0: Self): bigint;
+	"summary"(arg0: Self): string;
+}, drop0?: (value: Self) => void): Result<undefined, BankError> {
+	return Ledger.debit(dictionary1.ledgerMut(self), cents, ({
+		tag: "Withdrawal",
+		cents,
+		note
+	} satisfies Transaction) as Transaction);
+}
+export function transactionTotal<Self>(self: Self, dictionary1: {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"accountType"(arg0: Self): string;
+	"owner"(arg0: Self): string;
+	"balanceCents"(arg0: Self): bigint;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"transactionTotal"(arg0: Self): bigint;
+	"summary"(arg0: Self): string;
+}, drop0?: (value: Self) => void): bigint {
+	return Iter.sum(Iter.map(Iter.filter(Vec.iter(dictionary1.ledger(self).transactions), (transaction: Transaction): boolean => {
+		return !I64.PartialEq.eq(Transaction.signedCents(transaction), 0n);
+	}), Transaction.signedCents), I64);
+}
+export function summary<Self>(self: Self, dictionary1: {
+	"ledger"(arg0: Self): Ledger;
+	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
+	"accountType"(arg0: Self): string;
+	"owner"(arg0: Self): string;
+	"balanceCents"(arg0: Self): bigint;
+	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"transactionTotal"(arg0: Self): bigint;
+	"summary"(arg0: Self): string;
+}, drop0?: (value: Self) => void): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, string, string] = [
+		dictionary1.accountType(self),
+		dictionary1.owner(self),
+		money(dictionary1.balanceCents(self))
+	] satisfies [string, string, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], Str.Display.fmt),
+		Fmt.arg(args[2], Str.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		": ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = format(v2);
+	return v;
+}
+type CheckingAccount = {
+	ledger: Ledger;
+	freeWithdrawals: number;
+	withdrawals: number;
+};
+const CheckingAccount = {
+	make: function(owner2: string, openingCents: bigint, freeWithdrawals: number): Result<CheckingAccount, BankError> {
+		const try_: Result<Ledger, BankError> = Ledger.make(owner2, openingCents);
+		if (!try_.ok) {
+			return err(try_.error);
+		}
+		return ok({
+			ledger: try_.value,
+			freeWithdrawals,
+			withdrawals: 0
+		} satisfies CheckingAccount);
+	},
+	purchase: function(self: CheckingAccount, cents: bigint, merchant: string): Result<undefined, BankError> {
+		const try_: Result<undefined, BankError> = withdraw<CheckingAccount>(self, cents, merchant, impl14);
+		if (!try_.ok) {
+			return err(try_.error);
+		}
+		try_.value;
+		self.withdrawals = Usize.add(self.withdrawals, 1);
+		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(self.withdrawals, self.freeWithdrawals);
+		if (false || ordering === "Greater") {
+			const try_2: Result<undefined, BankError> = Ledger.debit(self.ledger, 75n, ({
+				tag: "Fee",
+				cents: 75n,
+				reason: "transaction fee"
+			} satisfies Transaction) as Transaction);
+			if (!try_2.ok) {
+				return err(try_2.error);
+			}
+			try_2.value;
+		}
+		return ok(void 0);
+	}
+};
+export function fmt5(self: CheckingAccount, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "CheckingAccount", [
+		"ledger",
+		"free_withdrawals",
+		"withdrawals"
+	], [
+		self.ledger,
+		self.freeWithdrawals,
+		self.withdrawals
+	], [
+		impl10,
+		Usize.Debug,
+		Usize.Debug
+	]);
+}
+export const impl12 = { fmt: (arg0: CheckingAccount, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+export function ledger(self: CheckingAccount): Ledger {
+	return self.ledger;
+}
+export function ledgerMut(self: CheckingAccount): Ledger {
+	let v!: Ledger;
+	v = self.ledger;
+	return v;
+}
+export function accountType(self: CheckingAccount): string {
+	return "checking";
+}
+export const impl14 = {
+	ledger: (arg0: CheckingAccount) => {
+		return ledger(arg0);
+	},
+	ledgerMut: (arg0: CheckingAccount | Ref<CheckingAccount>) => {
+		return ledgerMut(deref(arg0));
+	},
+	accountType: (arg0: CheckingAccount) => {
+		return accountType(arg0);
+	},
+	owner: (arg0: CheckingAccount) => {
+		return owner<CheckingAccount>(arg0, impl14);
+	},
+	balanceCents: (arg0: CheckingAccount) => {
+		return balanceCents<CheckingAccount>(arg0, impl14);
+	},
+	deposit: (arg0: CheckingAccount, arg1: bigint, arg2: string) => {
+		return deposit<CheckingAccount>(arg0, arg1, arg2, impl14);
+	},
+	withdraw: (arg0: CheckingAccount, arg1: bigint, arg2: string) => {
+		return withdraw<CheckingAccount>(arg0, arg1, arg2, impl14);
+	},
+	transactionTotal: (arg0: CheckingAccount) => {
+		return transactionTotal<CheckingAccount>(arg0, impl14);
+	},
+	summary: (arg0: CheckingAccount) => {
+		return summary<CheckingAccount>(arg0, impl14);
+	}
+};
+type SavingsAccount = {
+	ledger: Ledger;
+	annualRate: number;
+};
+const SavingsAccount = {
+	make: function(owner2: string, openingCents: bigint, annualRate: number): Result<SavingsAccount, BankError> {
+		const try_: Result<Ledger, BankError> = Ledger.make(owner2, openingCents);
+		if (!try_.ok) {
+			return err(try_.error);
+		}
+		return ok({
+			ledger: try_.value,
+			annualRate
+		} satisfies SavingsAccount);
+	},
+	applyMonthlyInterest: function(self: SavingsAccount): Result<bigint, BankError> {
+		const interest: bigint = I64.cast(F64.round(F64.Mul.mul(F64.fromBigInt(self.ledger.balanceCents), self.annualRate) / 12), "f64");
+		const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(interest, 0n);
+		if (false || ordering === "Greater") {
+			const try_: Result<undefined, BankError> = Ledger.credit(self.ledger, interest, ({
+				tag: "Interest",
+				cents: interest,
+				rate: self.annualRate
+			} satisfies Transaction) as Transaction);
+			if (!try_.ok) {
+				return err(try_.error);
+			}
+			try_.value;
+		}
+		return ok(interest);
+	}
+};
+export function fmt6(self: SavingsAccount, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "SavingsAccount", ["ledger", "annual_rate"], [self.ledger, self.annualRate], [impl10, F64.Debug]);
+}
+export const impl15 = { fmt: (arg0: SavingsAccount, arg1: Formatter) => {
+	return fmt6(arg0, arg1);
+} };
+export function ledger2(self: SavingsAccount): Ledger {
+	return self.ledger;
+}
+export function ledgerMut2(self: SavingsAccount): Ledger {
+	let v!: Ledger;
+	v = self.ledger;
+	return v;
+}
+export function accountType2(self: SavingsAccount): string {
+	return "savings";
+}
+export const impl17 = {
+	ledger: (arg0: SavingsAccount) => {
+		return ledger2(arg0);
+	},
+	ledgerMut: (arg0: SavingsAccount | Ref<SavingsAccount>) => {
+		return ledgerMut2(deref(arg0));
+	},
+	accountType: (arg0: SavingsAccount) => {
+		return accountType2(arg0);
+	},
+	owner: (arg0: SavingsAccount) => {
+		return owner<SavingsAccount>(arg0, impl17);
+	},
+	balanceCents: (arg0: SavingsAccount) => {
+		return balanceCents<SavingsAccount>(arg0, impl17);
+	},
+	deposit: (arg0: SavingsAccount, arg1: bigint, arg2: string) => {
+		return deposit<SavingsAccount>(arg0, arg1, arg2, impl17);
+	},
+	withdraw: (arg0: SavingsAccount, arg1: bigint, arg2: string) => {
+		return withdraw<SavingsAccount>(arg0, arg1, arg2, impl17);
+	},
+	transactionTotal: (arg0: SavingsAccount) => {
+		return transactionTotal<SavingsAccount>(arg0, impl17);
+	},
+	summary: (arg0: SavingsAccount) => {
+		return summary<SavingsAccount>(arg0, impl17);
+	}
+};
+type AccountPredicate = (arg0: Dyn<{
+	"ledger"(arg0: unknown): Ledger;
+	"ledgerMut"(arg0: unknown): Ledger;
+	"accountType"(arg0: unknown): string;
+	"owner"(arg0: unknown): string;
+	"balanceCents"(arg0: unknown): bigint;
+	"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"transactionTotal"(arg0: unknown): bigint;
+	"summary"(arg0: unknown): string;
+} & {
+	readonly Account: {
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"accountType"(arg0: unknown): string;
+		"owner"(arg0: unknown): string;
+		"balanceCents"(arg0: unknown): bigint;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"transactionTotal"(arg0: unknown): bigint;
+		"summary"(arg0: unknown): string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>) => boolean;
+type AccountRule = {
+	name: string;
+	check: (arg0: Dyn<{
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"accountType"(arg0: unknown): string;
+		"owner"(arg0: unknown): string;
+		"balanceCents"(arg0: unknown): bigint;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"transactionTotal"(arg0: unknown): bigint;
+		"summary"(arg0: unknown): string;
+	} & {
+		readonly Account: {
+			"ledger"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger;
+			"accountType"(arg0: unknown): string;
+			"owner"(arg0: unknown): string;
+			"balanceCents"(arg0: unknown): bigint;
+			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"transactionTotal"(arg0: unknown): bigint;
+			"summary"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>) => boolean;
+};
+const AccountRule = { evaluate: function(self: AccountRule, account: Dyn<{
+	"ledger"(arg0: unknown): Ledger;
+	"ledgerMut"(arg0: unknown): Ledger;
+	"accountType"(arg0: unknown): string;
+	"owner"(arg0: unknown): string;
+	"balanceCents"(arg0: unknown): bigint;
+	"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+	"transactionTotal"(arg0: unknown): bigint;
+	"summary"(arg0: unknown): string;
+} & {
+	readonly Account: {
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"accountType"(arg0: unknown): string;
+		"owner"(arg0: unknown): string;
+		"balanceCents"(arg0: unknown): bigint;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"transactionTotal"(arg0: unknown): bigint;
+		"summary"(arg0: unknown): string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>): boolean {
+	return self.check(account);
+} };
+function money(cents: bigint): string {
+	const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(cents, 0n);
+	const c: boolean = false || ordering === "Less";
+	let v3!: string;
+	if (c) {
+		v3 = "-";
+	} else {
+		let v4!: string;
+		v4 = "";
+		v3 = v4;
+	}
+	const sign: string = v3;
+	const absolute: bigint = I64.unsignedAbs(cents);
+	let v5!: string;
+	let v6!: Arguments;
+	const args: [bigint, bigint, string] = [
+		U64.div(absolute, 100n),
+		U64.rem(absolute, 100n),
+		sign
+	] satisfies [bigint, bigint, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], Str.Display.fmt),
+		Fmt.arg(args[0], U64.Display.fmt),
+		Fmt.arg(args[1], U64.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		"$",
+		".",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: true,
+			width: 2,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v5 = format(v6);
+	return v5;
+}
+export function main(): undefined {
+	let checking: CheckingAccount = Result.unwrap(CheckingAccount.make("Avery", 25000n, 1), impl3);
+	Result.unwrap(deposit<CheckingAccount>(checking, 2500n, "paycheck", impl14), impl3);
+	Result.unwrap(CheckingAccount.purchase(checking, 3499n, "grocer"), impl3);
+	Result.unwrap(CheckingAccount.purchase(checking, 850n, "bookshop"), impl3);
+	let v!: Arguments;
+	const args: [Result<undefined, BankError>] = [CheckingAccount.purchase(checking, 99999n, "spaceship")] satisfies [Result<undefined, BankError>];
+	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(Unit.Debug, impl3).fmt)] satisfies Argument[];
+	v = Fmt.compose(["declined ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let savings: SavingsAccount = Result.unwrap(SavingsAccount.make("Blair", 100000n, .048), impl3);
+	Result.unwrap(deposit<SavingsAccount>(savings, 10000n, "transfer", impl17), impl3);
+	const interest: bigint = Result.unwrap(SavingsAccount.applyMonthlyInterest(savings), impl3);
+	let v2!: Arguments;
+	const args3: [string] = [money(interest)] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["interest ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const s2: Dyn<{
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"accountType"(arg0: unknown): string;
+		"owner"(arg0: unknown): string;
+		"balanceCents"(arg0: unknown): bigint;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"transactionTotal"(arg0: unknown): bigint;
+		"summary"(arg0: unknown): string;
+	} & {
+		readonly Account: {
+			"ledger"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger;
+			"accountType"(arg0: unknown): string;
+			"owner"(arg0: unknown): string;
+			"balanceCents"(arg0: unknown): bigint;
+			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"transactionTotal"(arg0: unknown): bigint;
+			"summary"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>[] = Vec.new() satisfies Dyn<{
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"accountType"(arg0: unknown): string;
+		"owner"(arg0: unknown): string;
+		"balanceCents"(arg0: unknown): bigint;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"transactionTotal"(arg0: unknown): bigint;
+		"summary"(arg0: unknown): string;
+	} & {
+		readonly Account: {
+			"ledger"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger;
+			"accountType"(arg0: unknown): string;
+			"owner"(arg0: unknown): string;
+			"balanceCents"(arg0: unknown): bigint;
+			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"transactionTotal"(arg0: unknown): bigint;
+			"summary"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>[];
+	const vt = impl14;
+	const held: Dyn<{
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"accountType"(arg0: unknown): string;
+		"owner"(arg0: unknown): string;
+		"balanceCents"(arg0: unknown): bigint;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"transactionTotal"(arg0: unknown): bigint;
+		"summary"(arg0: unknown): string;
+	} & {
+		readonly Account: {
+			"ledger"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger;
+			"accountType"(arg0: unknown): string;
+			"owner"(arg0: unknown): string;
+			"balanceCents"(arg0: unknown): bigint;
+			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"transactionTotal"(arg0: unknown): bigint;
+			"summary"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}> = {
+		data: checking,
+		vtable: {
+			...vt,
+			Account: vt
+		}
+	};
+	let s!: Dyn<{
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"accountType"(arg0: unknown): string;
+		"owner"(arg0: unknown): string;
+		"balanceCents"(arg0: unknown): bigint;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"transactionTotal"(arg0: unknown): bigint;
+		"summary"(arg0: unknown): string;
+	} & {
+		readonly Account: {
+			"ledger"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger;
+			"accountType"(arg0: unknown): string;
+			"owner"(arg0: unknown): string;
+			"balanceCents"(arg0: unknown): bigint;
+			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"transactionTotal"(arg0: unknown): bigint;
+			"summary"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const vt2 = impl17;
+			s = {
+				data: savings,
+				vtable: {
+					...vt2,
+					Account: vt2
+				}
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Dyn.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Dyn.drop(held);
+				}
+			}
+		}
+	}
+	const accounts: Dyn<{
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"accountType"(arg0: unknown): string;
+		"owner"(arg0: unknown): string;
+		"balanceCents"(arg0: unknown): bigint;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"transactionTotal"(arg0: unknown): bigint;
+		"summary"(arg0: unknown): string;
+	} & {
+		readonly Account: {
+			"ledger"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger;
+			"accountType"(arg0: unknown): string;
+			"owner"(arg0: unknown): string;
+			"balanceCents"(arg0: unknown): bigint;
+			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"transactionTotal"(arg0: unknown): bigint;
+			"summary"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>[] = [held, s] satisfies Dyn<{
+		"ledger"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger;
+		"accountType"(arg0: unknown): string;
+		"owner"(arg0: unknown): string;
+		"balanceCents"(arg0: unknown): bigint;
+		"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+		"transactionTotal"(arg0: unknown): bigint;
+		"summary"(arg0: unknown): string;
+	} & {
+		readonly Account: {
+			"ledger"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger;
+			"accountType"(arg0: unknown): string;
+			"owner"(arg0: unknown): string;
+			"balanceCents"(arg0: unknown): bigint;
+			"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+			"transactionTotal"(arg0: unknown): bigint;
+			"summary"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>[];
+	{
+		let unwound4 = false;
+		try {
+			const held2: AccountRule = {
+				name: "positive",
+				check: (account: Dyn<{
+					"ledger"(arg0: unknown): Ledger;
+					"ledgerMut"(arg0: unknown): Ledger;
+					"accountType"(arg0: unknown): string;
+					"owner"(arg0: unknown): string;
+					"balanceCents"(arg0: unknown): bigint;
+					"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+					"transactionTotal"(arg0: unknown): bigint;
+					"summary"(arg0: unknown): string;
+				} & {
+					readonly Account: {
+						"ledger"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger;
+						"accountType"(arg0: unknown): string;
+						"owner"(arg0: unknown): string;
+						"balanceCents"(arg0: unknown): bigint;
+						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"transactionTotal"(arg0: unknown): bigint;
+						"summary"(arg0: unknown): string;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: never): void;
+				}>): boolean => {
+					const dyn: Dyn<{
+						"ledger"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger;
+						"accountType"(arg0: unknown): string;
+						"owner"(arg0: unknown): string;
+						"balanceCents"(arg0: unknown): bigint;
+						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"transactionTotal"(arg0: unknown): bigint;
+						"summary"(arg0: unknown): string;
+					} & {
+						readonly Account: {
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"accountType"(arg0: unknown): string;
+							"owner"(arg0: unknown): string;
+							"balanceCents"(arg0: unknown): bigint;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"transactionTotal"(arg0: unknown): bigint;
+							"summary"(arg0: unknown): string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+					}> = account;
+					const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(dyn.vtable.balanceCents(dyn.data), 0n);
+					return false || ordering === "Greater";
+				}
+			} satisfies AccountRule;
+			let s3!: AccountRule;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s3 = {
+						name: "six-month cushion",
+						check: (account2: Dyn<{
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"accountType"(arg0: unknown): string;
+							"owner"(arg0: unknown): string;
+							"balanceCents"(arg0: unknown): bigint;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"transactionTotal"(arg0: unknown): bigint;
+							"summary"(arg0: unknown): string;
+						} & {
+							readonly Account: {
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"accountType"(arg0: unknown): string;
+								"owner"(arg0: unknown): string;
+								"balanceCents"(arg0: unknown): bigint;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"transactionTotal"(arg0: unknown): bigint;
+								"summary"(arg0: unknown): string;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: never): void;
+						}>): boolean => {
+							const dyn2: Dyn<{
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"accountType"(arg0: unknown): string;
+								"owner"(arg0: unknown): string;
+								"balanceCents"(arg0: unknown): bigint;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"transactionTotal"(arg0: unknown): bigint;
+								"summary"(arg0: unknown): string;
+							} & {
+								readonly Account: {
+									"ledger"(arg0: unknown): Ledger;
+									"ledgerMut"(arg0: unknown): Ledger;
+									"accountType"(arg0: unknown): string;
+									"owner"(arg0: unknown): string;
+									"balanceCents"(arg0: unknown): bigint;
+									"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+									"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+									"transactionTotal"(arg0: unknown): bigint;
+									"summary"(arg0: unknown): string;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+							}> = account2;
+							const ordering2: Option<OrderingType> = I64.PartialOrd.partialCmp(dyn2.vtable.balanceCents(dyn2.data), 50000n);
+							return false || ordering2 === "Greater" || ordering2 === "Equal";
+						}
+					} satisfies AccountRule;
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					}
+				}
+			}
+			const rules: AccountRule[] = [held2, s3] satisfies AccountRule[];
+			{
+				let unwound3 = false;
+				try {
+					loop: for (const item of accounts) {
+						const account3: Dyn<{
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"accountType"(arg0: unknown): string;
+							"owner"(arg0: unknown): string;
+							"balanceCents"(arg0: unknown): bigint;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"transactionTotal"(arg0: unknown): bigint;
+							"summary"(arg0: unknown): string;
+						} & {
+							readonly Account: {
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"accountType"(arg0: unknown): string;
+								"owner"(arg0: unknown): string;
+								"balanceCents"(arg0: unknown): bigint;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"transactionTotal"(arg0: unknown): bigint;
+								"summary"(arg0: unknown): string;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: never): void;
+						}> = item;
+						let v3!: Arguments;
+						const dyn3: Dyn<{
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"accountType"(arg0: unknown): string;
+							"owner"(arg0: unknown): string;
+							"balanceCents"(arg0: unknown): bigint;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"transactionTotal"(arg0: unknown): bigint;
+							"summary"(arg0: unknown): string;
+						} & {
+							readonly Account: {
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"accountType"(arg0: unknown): string;
+								"owner"(arg0: unknown): string;
+								"balanceCents"(arg0: unknown): bigint;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"transactionTotal"(arg0: unknown): bigint;
+								"summary"(arg0: unknown): string;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: never): void;
+						}> = account3;
+						const args5: [string] = [dyn3.vtable.summary(dyn3.data)] satisfies [string];
+						const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+						v3 = Fmt.compose(["", "\n"], args6, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v3);
+						let v4!: Arguments;
+						const dyn4: Dyn<{
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"accountType"(arg0: unknown): string;
+							"owner"(arg0: unknown): string;
+							"balanceCents"(arg0: unknown): bigint;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"transactionTotal"(arg0: unknown): bigint;
+							"summary"(arg0: unknown): string;
+						} & {
+							readonly Account: {
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"accountType"(arg0: unknown): string;
+								"owner"(arg0: unknown): string;
+								"balanceCents"(arg0: unknown): bigint;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"transactionTotal"(arg0: unknown): bigint;
+								"summary"(arg0: unknown): string;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: never): void;
+						}> = account3;
+						const args7: [string] = [money(dyn4.vtable.transactionTotal(dyn4.data))] satisfies [string];
+						const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+						v4 = Fmt.compose(["transaction total ", "\n"], args8, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v4);
+						const results: [string, boolean][] = Iter.collectVec(Iter.map(Vec.iter(rules), (rule: AccountRule): [string, boolean] => {
+							return [rule.name, AccountRule.evaluate(rule, account3)] satisfies [string, boolean];
+						}));
+						let v5!: Arguments;
+						const args9: [[string, boolean][]] = [results] satisfies [[string, boolean][]];
+						const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[string, boolean]>([Str.Debug, Bool.Debug])).fmt)] satisfies Argument[];
+						v5 = Fmt.compose(["rules ", "\n"], args10, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v5);
+						const dyn5: Dyn<{
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"accountType"(arg0: unknown): string;
+							"owner"(arg0: unknown): string;
+							"balanceCents"(arg0: unknown): bigint;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"transactionTotal"(arg0: unknown): bigint;
+							"summary"(arg0: unknown): string;
+						} & {
+							readonly Account: {
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"accountType"(arg0: unknown): string;
+								"owner"(arg0: unknown): string;
+								"balanceCents"(arg0: unknown): bigint;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"transactionTotal"(arg0: unknown): bigint;
+								"summary"(arg0: unknown): string;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: never): void;
+						}> = account3;
+						loop2: for (const item2 of dyn5.vtable.ledger(dyn5.data).transactions) {
+							const transaction: Transaction = item2;
+							let matched: boolean = false;
+							let rate!: number;
+							if (!matched && true && transaction.tag === "Interest" && (rate = transaction.rate, true)) {
+								matched = true;
+								let v6!: Arguments;
+								const args11: [string, string, number] = [
+									Transaction.label(transaction),
+									money(Transaction.signedCents(transaction)),
+									rate
+								] satisfies [string, string, number];
+								const args12: Argument[] = [
+									Fmt.arg(args11[0], Str.Display.fmt),
+									Fmt.arg(args11[1], Str.Display.fmt),
+									Fmt.arg(args11[2], F64.Display.fmt)
+								] satisfies Argument[];
+								v6 = Fmt.compose([
+									"  ",
+									" ",
+									" rate=",
+									"\n"
+								], args12, [
+									{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									},
+									{
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									},
+									{
+										arg: 2,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: 3,
+										debugHex: null
+									}
+								]);
+								print(v6);
+							}
+							if (!matched && true) {
+								matched = true;
+								let v7!: Arguments;
+								const args13: [string, string] = [Transaction.label(transaction), money(Transaction.signedCents(transaction))] satisfies [string, string];
+								const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt), Fmt.arg(args13[1], Str.Display.fmt)] satisfies Argument[];
+								v7 = Fmt.compose([
+									"  ",
+									" ",
+									"\n"
+								], args14, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}, {
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v7);
+							}
+							if (!matched) {
+								panic("internal error: entered unreachable code: no match arm matched");
+							}
+						}
+					}
+					const bankTotal: bigint = Iter.sum(Iter.map(Iter.filter(Vec.iter(accounts), (account4: Dyn<{
+						"ledger"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger;
+						"accountType"(arg0: unknown): string;
+						"owner"(arg0: unknown): string;
+						"balanceCents"(arg0: unknown): bigint;
+						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"transactionTotal"(arg0: unknown): bigint;
+						"summary"(arg0: unknown): string;
+					} & {
+						readonly Account: {
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"accountType"(arg0: unknown): string;
+							"owner"(arg0: unknown): string;
+							"balanceCents"(arg0: unknown): bigint;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"transactionTotal"(arg0: unknown): bigint;
+							"summary"(arg0: unknown): string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+					}>): boolean => {
+						const dyn6: Dyn<{
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"accountType"(arg0: unknown): string;
+							"owner"(arg0: unknown): string;
+							"balanceCents"(arg0: unknown): bigint;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"transactionTotal"(arg0: unknown): bigint;
+							"summary"(arg0: unknown): string;
+						} & {
+							readonly Account: {
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"accountType"(arg0: unknown): string;
+								"owner"(arg0: unknown): string;
+								"balanceCents"(arg0: unknown): bigint;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"transactionTotal"(arg0: unknown): bigint;
+								"summary"(arg0: unknown): string;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: never): void;
+						}> = account4;
+						const ordering3: Option<OrderingType> = I64.PartialOrd.partialCmp(dyn6.vtable.balanceCents(dyn6.data), 0n);
+						return false || ordering3 === "Greater";
+					}), (account5: Dyn<{
+						"ledger"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger;
+						"accountType"(arg0: unknown): string;
+						"owner"(arg0: unknown): string;
+						"balanceCents"(arg0: unknown): bigint;
+						"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+						"transactionTotal"(arg0: unknown): bigint;
+						"summary"(arg0: unknown): string;
+					} & {
+						readonly Account: {
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"accountType"(arg0: unknown): string;
+							"owner"(arg0: unknown): string;
+							"balanceCents"(arg0: unknown): bigint;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"transactionTotal"(arg0: unknown): bigint;
+							"summary"(arg0: unknown): string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+					}>): bigint => {
+						const dyn7: Dyn<{
+							"ledger"(arg0: unknown): Ledger;
+							"ledgerMut"(arg0: unknown): Ledger;
+							"accountType"(arg0: unknown): string;
+							"owner"(arg0: unknown): string;
+							"balanceCents"(arg0: unknown): bigint;
+							"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+							"transactionTotal"(arg0: unknown): bigint;
+							"summary"(arg0: unknown): string;
+						} & {
+							readonly Account: {
+								"ledger"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger;
+								"accountType"(arg0: unknown): string;
+								"owner"(arg0: unknown): string;
+								"balanceCents"(arg0: unknown): bigint;
+								"deposit"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): Result<undefined, BankError>;
+								"transactionTotal"(arg0: unknown): bigint;
+								"summary"(arg0: unknown): string;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: never): void;
+						}> = account5;
+						return dyn7.vtable.balanceCents(dyn7.data);
+					}), I64);
+					let v8!: Arguments;
+					const args15: [string] = [money(bankTotal)] satisfies [string];
+					const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+					v8 = Fmt.compose(["bank total ", "\n"], args16, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v8);
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue1(rules);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue1(rules);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue2(accounts);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue2(accounts);
+			}
+		}
+	}
+}
+export function panicCaseOverdraw(): undefined {
+	let account: CheckingAccount = Result.unwrap(CheckingAccount.make("Casey", 500n, 2), impl3);
+	const error: BankError = Result.unwrapErr(withdraw<CheckingAccount>(account, 700n, "rent", impl14), Unit.Debug);
+	let v!: Arguments;
+	const args: [BankError] = [error] satisfies [BankError];
+	const args2: Argument[] = [Fmt.arg(args[0], impl8.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	panic(format(v));
+}

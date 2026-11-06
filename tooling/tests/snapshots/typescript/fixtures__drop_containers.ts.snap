@@ -1,0 +1,1171 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Usize, Bool, Str, Fmt, print, Vec, Mem, some, err, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Weak, RefCell, BorrowRef, BorrowRefMut } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function dropGlue1(value: Noisy): void {
+	drop(value);
+}
+function dropGlue0(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element);
+	});
+}
+function dropGlue2(value: RefCell<Noisy>): void {
+	dropGlue1(RefCell.intoInner(value));
+}
+function dropGlue3(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element);
+	});
+}
+function dropGlue4(value: Result<Noisy, Noisy>): void {
+	if (value.ok) {
+		dropGlue1(value.value);
+	} else {
+		dropGlue1(value.error);
+	}
+}
+function dropGlue5(value: Option<Noisy>): void {
+	if (value !== null) {
+		dropGlue1(value);
+	}
+}
+function dropGlue6(value: [Noisy, number, Noisy]): void {
+	let failure!: unknown;
+	try {
+		dropGlue1(value[0]);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue1(value[2]);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue7(value: Rc<Noisy>): void {
+	if (Rc.drop(value)) {
+		dropGlue1(value.value);
+	}
+}
+function dropGlue8(value: Option<Rc<Noisy>>): void {
+	if (value !== null) {
+		dropGlue7(value);
+	}
+}
+function dropGlue9(value: RefCell<Weak<Node>>): void {
+	Weak.drop(RefCell.intoInner(value));
+}
+function dropGlue14(value: Rc<Node>[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue11(element);
+	});
+}
+function dropGlue13(value: RefCell<Rc<Node>[]>): void {
+	dropGlue14(RefCell.intoInner(value));
+}
+function dropGlue12(value: Node): void {
+	let failure!: unknown;
+	try {
+		drop_2(value);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue9(value.parent);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	try {
+		dropGlue13(value.children);
+	} catch (error3) {
+		failure = continued(failure, error3);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue11(value: Rc<Node>): void {
+	if (Rc.drop(value)) {
+		dropGlue12(value.value);
+	}
+}
+function dropGlue10(value: Option<Rc<Node>>): void {
+	if (value !== null) {
+		dropGlue11(value);
+	}
+}
+type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Node = {
+	name: string;
+	parent: RefCell<Weak<Node>>;
+	children: RefCell<Rc<Node>[]>;
+};
+export function drop_2(self: Node): undefined {
+	let v!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop node ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function make(name: string): Noisy {
+	let v!: Arguments;
+	const args: [string] = [name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["make ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return { 0: name } satisfies Noisy;
+}
+function several(count: number): Noisy[] {
+	let items: Noisy[] = Vec.new() satisfies Noisy[];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			loop: for (const item of Range.new(0, count)) {
+				const _: number = item;
+				Vec.push(items, make("element"));
+			}
+			live = false;
+			return items;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(items);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(items);
+				}
+			}
+		}
+	}
+}
+function shapes(): undefined {
+	const held: Noisy = make("left");
+	let s!: Noisy;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = make("right");
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(held);
+				}
+			}
+		}
+	}
+	const pair: [Noisy, number, Noisy] = [
+		held,
+		7,
+		s
+	] satisfies [Noisy, number, Noisy];
+	{
+		let unwound11 = false;
+		try {
+			let v!: Arguments;
+			const args: [string, number, string] = [
+				pair[0][0],
+				pair[1],
+				pair[2][0]
+			] satisfies [string, number, string];
+			const args2: Argument[] = [
+				Fmt.arg(args[0], Str.Display.fmt),
+				Fmt.arg(args[1], I32.Display.fmt),
+				Fmt.arg(args[2], Str.Display.fmt)
+			] satisfies Argument[];
+			v = Fmt.compose([
+				"pair ",
+				" ",
+				" ",
+				"\n"
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v);
+			const maybe: Option<Noisy> = some(make("some"));
+			{
+				let unwound10 = false;
+				try {
+					const nothing: Option<Noisy> = null;
+					{
+						let unwound9 = false;
+						try {
+							let v2!: Arguments;
+							const args3: [boolean, boolean] = [Option.isSome(maybe), Option.isNone(nothing)] satisfies [boolean, boolean];
+							const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+							const outcome: Result<Noisy, Noisy> = err(make("error"));
+							{
+								let unwound8 = false;
+								try {
+									let v3!: Arguments;
+									const args5: [boolean] = [Result.isErr(outcome)] satisfies [boolean];
+									const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+									v3 = Fmt.compose(["", "\n"], args6, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v3);
+									const boxed: Noisy = make("boxed");
+									{
+										let unwound7 = false;
+										try {
+											let v4!: Arguments;
+											const args7: [string] = [boxed[0]] satisfies [string];
+											const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+											v4 = Fmt.compose(["boxed ", "\n"], args8, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v4);
+											const items: Noisy[] = several(2);
+											{
+												let unwound6 = false;
+												try {
+													let v5!: Arguments;
+													const args9: [number] = [Vec.len(items)] satisfies [number];
+													const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+													v5 = Fmt.compose(["items ", "\n"], args10, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v5);
+													const held2: Noisy = make("x");
+													let s2!: Noisy;
+													let live2 = true;
+													{
+														let unwound2 = false;
+														try {
+															s2 = make("y");
+															live2 = false;
+														} catch (thrown2) {
+															unwound2 = true;
+															unwinding(thrown2, () => {
+																if (live2) {
+																	dropGlue1(held2);
+																}
+															});
+															throw thrown2;
+														} finally {
+															if (!unwound2) {
+																if (live2) {
+																	dropGlue1(held2);
+																}
+															}
+														}
+													}
+													const array: Noisy[] = [held2, s2] satisfies Noisy[];
+													{
+														let unwound5 = false;
+														try {
+															let v6!: Arguments;
+															const args11: [number] = [Vec.len(array)] satisfies [number];
+															const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
+															v6 = Fmt.compose(["array ", "\n"], args12, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v6);
+															const cell: RefCell<Noisy> = RefCell.new(make("in cell"));
+															{
+																let unwound4 = false;
+																try {
+																	let tmp!: BorrowRef<Noisy> | undefined;
+																	{
+																		let unwound3 = false;
+																		try {
+																			let v7!: Arguments;
+																			const t: BorrowRef<Noisy> = RefCell.borrow(cell);
+																			tmp = t;
+																			const args13: [string] = [t.v[0]] satisfies [string];
+																			const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+																			v7 = Fmt.compose(["cell ", "\n"], args14, [{
+																				arg: 0,
+																				fill: " ",
+																				align: null,
+																				sign: null,
+																				alternate: false,
+																				zeroPad: false,
+																				width: null,
+																				precision: null,
+																				debugHex: null
+																			}]);
+																			print(v7);
+																		} catch (thrown3) {
+																			unwound3 = true;
+																			unwinding(thrown3, () => {
+																				if (tmp !== void 0) {
+																					BorrowRef.drop(tmp);
+																				}
+																			});
+																			throw thrown3;
+																		} finally {
+																			if (!unwound3) {
+																				if (tmp !== void 0) {
+																					BorrowRef.drop(tmp);
+																				}
+																			}
+																		}
+																	}
+																	return;
+																} catch (thrown4) {
+																	unwound4 = true;
+																	unwinding(thrown4, () => {
+																		dropGlue2(cell);
+																	});
+																	throw thrown4;
+																} finally {
+																	if (!unwound4) {
+																		dropGlue2(cell);
+																	}
+																}
+															}
+														} catch (thrown5) {
+															unwound5 = true;
+															unwinding(thrown5, () => {
+																dropGlue3(array);
+															});
+															throw thrown5;
+														} finally {
+															if (!unwound5) {
+																dropGlue3(array);
+															}
+														}
+													}
+												} catch (thrown6) {
+													unwound6 = true;
+													unwinding(thrown6, () => {
+														dropGlue0(items);
+													});
+													throw thrown6;
+												} finally {
+													if (!unwound6) {
+														dropGlue0(items);
+													}
+												}
+											}
+										} catch (thrown7) {
+											unwound7 = true;
+											unwinding(thrown7, () => {
+												dropGlue1(boxed);
+											});
+											throw thrown7;
+										} finally {
+											if (!unwound7) {
+												dropGlue1(boxed);
+											}
+										}
+									}
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										dropGlue4(outcome);
+									});
+									throw thrown8;
+								} finally {
+									if (!unwound8) {
+										dropGlue4(outcome);
+									}
+								}
+							}
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
+								dropGlue5(nothing);
+							});
+							throw thrown9;
+						} finally {
+							if (!unwound9) {
+								dropGlue5(nothing);
+							}
+						}
+					}
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
+						dropGlue5(maybe);
+					});
+					throw thrown10;
+				} finally {
+					if (!unwound10) {
+						dropGlue5(maybe);
+					}
+				}
+			}
+		} catch (thrown11) {
+			unwound11 = true;
+			unwinding(thrown11, () => {
+				dropGlue6(pair);
+			});
+			throw thrown11;
+		} finally {
+			if (!unwound11) {
+				dropGlue6(pair);
+			}
+		}
+	}
+}
+function counts(): undefined {
+	const shared: Rc<Noisy> = Rc.new(make("shared"));
+	let live = true;
+	{
+		let unwound5 = false;
+		try {
+			let v!: Arguments;
+			const args: [number] = [Rc.strongCount(shared)] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["strong ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const second: Rc<Noisy> = Rc.Clone<Noisy>().clone(shared);
+			{
+				let unwound = false;
+				try {
+					let v2!: Arguments;
+					const args3: [number, string] = [Rc.strongCount(second), second.value[0]] satisfies [number, string];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose([
+						"strong ",
+						" ",
+						"\n"
+					], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue7(second);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue7(second);
+					}
+				}
+			}
+			let v3!: Arguments;
+			const args5: [number] = [Rc.strongCount(shared)] satisfies [number];
+			const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["strong ", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			const weak: Weak<Noisy> = Rc.downgrade(shared);
+			{
+				let unwound4 = false;
+				try {
+					let tmp!: Option<Rc<Noisy>> | undefined;
+					{
+						let unwound2 = false;
+						try {
+							let v4!: Arguments;
+							const s: number = Rc.weakCount(shared);
+							const t: Option<Rc<Noisy>> = Weak.upgrade(weak);
+							tmp = t;
+							const args7: [number, boolean] = [s, Option.isSome(t)] satisfies [number, boolean];
+							const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
+							v4 = Fmt.compose([
+								"weak ",
+								" ",
+								"\n"
+							], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (tmp !== void 0) {
+									dropGlue8(tmp);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (tmp !== void 0) {
+									dropGlue8(tmp);
+								}
+							}
+						}
+					}
+					live = false;
+					dropGlue7(shared);
+					let tmp2!: Option<Rc<Noisy>> | undefined;
+					{
+						let unwound3 = false;
+						try {
+							let v5!: Arguments;
+							const t2: Option<Rc<Noisy>> = Weak.upgrade(weak);
+							tmp2 = t2;
+							const args9: [boolean] = [Option.isNone(t2)] satisfies [boolean];
+							const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+							v5 = Fmt.compose(["after drop ", "\n"], args10, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v5);
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (tmp2 !== void 0) {
+									dropGlue8(tmp2);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (tmp2 !== void 0) {
+									dropGlue8(tmp2);
+								}
+							}
+						}
+					}
+					return;
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						Weak.drop(weak);
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						Weak.drop(weak);
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live) {
+					dropGlue7(shared);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live) {
+					dropGlue7(shared);
+				}
+			}
+		}
+	}
+}
+function tree(): undefined {
+	const held: RefCell<Weak<Node>> = RefCell.new(Weak.new() satisfies Weak<Node>);
+	let s!: RefCell<Rc<Node>[]>;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = RefCell.new(Vec.new() satisfies Rc<Node>[]);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue9(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue9(held);
+				}
+			}
+		}
+	}
+	const leaf: Rc<Node> = Rc.new({
+		name: "leaf",
+		parent: held,
+		children: s
+	} satisfies Node);
+	{
+		let unwound12 = false;
+		try {
+			let tmp!: BorrowRef<Weak<Node>> | undefined;
+			let tmp2!: Option<Rc<Node>> | undefined;
+			{
+				let unwound2 = false;
+				try {
+					let v!: Arguments;
+					const t: BorrowRef<Weak<Node>> = RefCell.borrow(leaf.value.parent);
+					tmp = t;
+					const t2: Option<Rc<Node>> = Weak.upgrade(t.v);
+					tmp2 = t2;
+					const args: [boolean] = [Option.isNone(t2)] satisfies [boolean];
+					const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["leaf parent ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						let failure2!: unknown;
+						try {
+							if (tmp2 !== void 0) {
+								dropGlue10(tmp2);
+							}
+						} catch (error4) {
+							failure2 = continued(failure2, error4);
+						}
+						try {
+							if (tmp !== void 0) {
+								BorrowRef.drop(tmp);
+							}
+						} catch (error5) {
+							failure2 = continued(failure2, error5);
+						}
+						if (failure2 !== void 0) {
+							throw continueUnwinding(failure2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						let failure2!: unknown;
+						try {
+							if (tmp2 !== void 0) {
+								dropGlue10(tmp2);
+							}
+						} catch (error4) {
+							failure2 = continued(failure2, error4);
+						}
+						try {
+							if (tmp !== void 0) {
+								BorrowRef.drop(tmp);
+							}
+						} catch (error5) {
+							failure2 = continued(failure2, error5);
+						}
+						if (failure2 !== void 0) {
+							throw continueUnwinding(failure2);
+						}
+					}
+				}
+			}
+			const held2: RefCell<Weak<Node>> = RefCell.new(Weak.new() satisfies Weak<Node>);
+			let s2!: RefCell<Rc<Node>[]>;
+			let live2 = true;
+			{
+				let unwound3 = false;
+				try {
+					s2 = RefCell.new([Rc.Clone<Node>().clone(leaf)] satisfies Rc<Node>[]);
+					live2 = false;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live2) {
+							dropGlue9(held2);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live2) {
+							dropGlue9(held2);
+						}
+					}
+				}
+			}
+			const branch: Rc<Node> = Rc.new({
+				name: "branch",
+				parent: held2,
+				children: s2
+			} satisfies Node);
+			{
+				let unwound11 = false;
+				try {
+					let tmp3!: BorrowRefMut<Weak<Node>> | undefined;
+					{
+						let unwound6 = false;
+						try {
+							const value: Weak<Node> = Rc.downgrade(branch);
+							let live3 = true;
+							{
+								let unwound5 = false;
+								try {
+									const t3: BorrowRefMut<Weak<Node>> = RefCell.borrowMut(leaf.value.parent);
+									tmp3 = t3;
+									const place: Weak<Node> = t3.v;
+									live3 = false;
+									{
+										let unwound4 = false;
+										try {
+											Weak.drop(place);
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												Mem.replaceObject(place, value);
+											});
+											throw thrown4;
+										} finally {
+											if (!unwound4) {
+												Mem.replaceObject(place, value);
+											}
+										}
+									}
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										if (live3) {
+											Weak.drop(value);
+										}
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										if (live3) {
+											Weak.drop(value);
+										}
+									}
+								}
+							}
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (tmp3 !== void 0) {
+									BorrowRefMut.drop(tmp3);
+								}
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								if (tmp3 !== void 0) {
+									BorrowRefMut.drop(tmp3);
+								}
+							}
+						}
+					}
+					let tmp4!: BorrowRef<Weak<Node>> | undefined;
+					{
+						let unwound9 = false;
+						try {
+							let v2!: Arguments;
+							const t4: BorrowRef<Weak<Node>> = RefCell.borrow(leaf.value.parent);
+							tmp4 = t4;
+							const held3: Option<Rc<Node>> = Weak.upgrade(t4.v);
+							let s3!: (arg0: Rc<Node>) => string;
+							let live4 = true;
+							{
+								let unwound8 = false;
+								try {
+									s3 = (parent: Rc<Node>): string => {
+										{
+											let unwound7 = false;
+											try {
+												return parent.value.name;
+											} catch (thrown7) {
+												unwound7 = true;
+												unwinding(thrown7, () => {
+													dropGlue11(parent);
+												});
+												throw thrown7;
+											} finally {
+												if (!unwound7) {
+													dropGlue11(parent);
+												}
+											}
+										}
+									};
+									live4 = false;
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										if (live4) {
+											dropGlue10(held3);
+										}
+									});
+									throw thrown8;
+								} finally {
+									if (!unwound8) {
+										if (live4) {
+											dropGlue10(held3);
+										}
+									}
+								}
+							}
+							const args3: [Option<string>] = [Option.map(held3, s3)] satisfies [Option<string>];
+							const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+							v2 = Fmt.compose(["leaf parent ", "\n"], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
+								if (tmp4 !== void 0) {
+									BorrowRef.drop(tmp4);
+								}
+							});
+							throw thrown9;
+						} finally {
+							if (!unwound9) {
+								if (tmp4 !== void 0) {
+									BorrowRef.drop(tmp4);
+								}
+							}
+						}
+					}
+					let v3!: Arguments;
+					const args5: [number, number, number, number] = [
+						Rc.strongCount(branch),
+						Rc.weakCount(branch),
+						Rc.strongCount(leaf),
+						Rc.weakCount(leaf)
+					] satisfies [number, number, number, number];
+					const args6: Argument[] = [
+						Fmt.arg(args5[0], Usize.Display.fmt),
+						Fmt.arg(args5[1], Usize.Display.fmt),
+						Fmt.arg(args5[2], Usize.Display.fmt),
+						Fmt.arg(args5[3], Usize.Display.fmt)
+					] satisfies Argument[];
+					v3 = Fmt.compose([
+						"counts ",
+						" ",
+						" ",
+						" ",
+						"\n"
+					], args6, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 3,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v3);
+					let tmp5!: BorrowRef<Rc<Node>[]> | undefined;
+					{
+						let unwound10 = false;
+						try {
+							let v4!: Arguments;
+							const t5: BorrowRef<Rc<Node>[]> = RefCell.borrow(branch.value.children);
+							tmp5 = t5;
+							const args7: [number] = [Vec.len(t5.v)] satisfies [number];
+							const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+							v4 = Fmt.compose(["children ", "\n"], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+						} catch (thrown10) {
+							unwound10 = true;
+							unwinding(thrown10, () => {
+								if (tmp5 !== void 0) {
+									BorrowRef.drop(tmp5);
+								}
+							});
+							throw thrown10;
+						} finally {
+							if (!unwound10) {
+								if (tmp5 !== void 0) {
+									BorrowRef.drop(tmp5);
+								}
+							}
+						}
+					}
+					return;
+				} catch (thrown11) {
+					unwound11 = true;
+					unwinding(thrown11, () => {
+						dropGlue11(branch);
+					});
+					throw thrown11;
+				} finally {
+					if (!unwound11) {
+						dropGlue11(branch);
+					}
+				}
+			}
+		} catch (thrown12) {
+			unwound12 = true;
+			unwinding(thrown12, () => {
+				dropGlue11(leaf);
+			});
+			throw thrown12;
+		} finally {
+			if (!unwound12) {
+				dropGlue11(leaf);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	shapes();
+	print(Fmt.compose(["---\n"], [], []));
+	counts();
+	print(Fmt.compose(["---\n"], [], []));
+	tree();
+	print(Fmt.compose(["end\n"], [], []));
+	return;
+}

@@ -1,0 +1,327 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Isize, U8, U32, Bool, Str, Fmt, Formatter, format, print, Vec, panic, Tuple, Iter } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+export type Mode = {
+	readonly tag: "Fast";
+} | {
+	readonly tag: "Careful";
+	0: number;
+};
+export function eq(self: Mode, other: Mode): boolean {
+	const enum_: Mode = self;
+	const s: number = enum_.tag === "Fast" ? 0 : 1;
+	const enum_2: Mode = other;
+	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Fast" ? 0 : 1);
+	let v!: boolean;
+	let __self0!: number;
+	let __arg10!: number;
+	if (b) {
+		let patternValue: [Mode, Mode] = [self, other] satisfies [Mode, Mode];
+		let matched: boolean = false;
+		if (!matched && true && true && patternValue[0].tag === "Careful" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Careful" && (__arg10 = patternValue[1][0], true)) {
+			matched = true;
+			v = U8.PartialEq.eq(__self0, __arg10);
+		}
+		if (!matched && true) {
+			matched = true;
+			v = true;
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		b = v;
+	}
+	return b;
+}
+export const impl1 = { eq: (arg0: Mode, arg1: Mode) => {
+	return eq(arg0, arg1);
+} };
+export function assertFieldsAreEq(self: Mode): undefined {
+	return;
+}
+export function fmt(self: Mode, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Fast") {
+		matched = true;
+		return Formatter.writeStr(f, "Fast");
+	}
+	let __self0!: number;
+	if (!matched && true && self.tag === "Careful" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Careful", [__self0], [U8.Debug]);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl4 = { fmt: (arg0: Mode, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Mode): Mode {
+	const copyEnum: Mode = self;
+	return copyEnum.tag === "Fast" ? { tag: "Fast" } satisfies Mode : {
+		tag: "Careful",
+		0: (copyEnum as {
+			readonly 0: number;
+		})[0]
+	} satisfies Mode;
+}
+export const impl6 = { clone: (arg0: Mode) => {
+	return clone(arg0);
+} };
+export const impl7 = { clone: (value: Mode): Mode => {
+	const copyEnum2: Mode = value;
+	return copyEnum2.tag === "Fast" ? { tag: "Fast" } satisfies Mode : {
+		tag: "Careful",
+		0: (copyEnum2 as {
+			readonly 0: number;
+		})[0]
+	} satisfies Mode;
+} };
+export type Limits = {
+	low: number;
+	high: number;
+};
+export function eq2(self: Limits, other: Limits): boolean {
+	return I32.PartialEq.eq(self.low, other.low) && I32.PartialEq.eq(self.high, other.high);
+}
+export const impl9 = { eq: (arg0: Limits, arg1: Limits) => {
+	return eq2(arg0, arg1);
+} };
+export function assertFieldsAreEq2(self: Limits): undefined {
+	return;
+}
+export function fmt2(self: Limits, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Limits", ["low", "high"], [self.low, self.high], [I32.Debug, I32.Debug]);
+}
+export const impl12 = { fmt: (arg0: Limits, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function clone2(self: Limits): Limits {
+	const copy: Limits = self;
+	return {
+		low: copy.low,
+		high: copy.high
+	} satisfies Limits;
+}
+export const impl14 = { clone: (arg0: Limits) => {
+	return clone2(arg0);
+} };
+export const impl15 = { clone: (value: Limits): Limits => {
+	const copy2: Limits = value;
+	return {
+		low: copy2.low,
+		high: copy2.high
+	} satisfies Limits;
+} };
+function moded(MODE: Mode): string {
+	let patternValue: Mode = MODE;
+	let matched: boolean = false;
+	if (!matched && true && patternValue.tag === "Fast") {
+		matched = true;
+		return "fast";
+	}
+	let level!: number;
+	if (!matched && true && patternValue.tag === "Careful" && (level = patternValue[0], true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number] = [level] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["careful ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+function clamped(value: number, LIMITS: Limits): number {
+	return I32.clamp(value, LIMITS.low, LIMITS.high);
+}
+function paired(PAIR: [number, boolean]): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [[number, boolean]] = [PAIR] satisfies [[number, boolean]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, boolean]>([U8.Debug, Bool.Debug]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+function listed(LIST: number[]): number {
+	return Iter.sum(Iter.map(Vec.iter(LIST), (value: number): number => {
+		return U32.cast(value, "u8");
+	}), U32);
+}
+function shown(MODE: Mode): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, Mode] = [moded(MODE), MODE] satisfies [string, Mode];
+	const args2: Argument[] = [Fmt.arg(args[1], impl4.fmt), Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [string, string] = [moded(({ tag: "Fast" } satisfies Mode) as Mode), moded(({
+		tag: "Careful",
+		0: 3
+	} satisfies Mode) as Mode)] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number, number] = [clamped(42, {
+		low: 0,
+		high: 10
+	} satisfies Limits), clamped(-9, {
+		low: -5,
+		high: 5
+	} satisfies Limits)] satisfies [number, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string, number] = [paired([7, true] satisfies [number, boolean]), listed([
+		1,
+		2,
+		3
+	] satisfies number[])] satisfies [string, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [string] = [shown(({
+		tag: "Careful",
+		0: 9
+	} satisfies Mode) as Mode)] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}

@@ -1,0 +1,23 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32 } from "@rydshift/mirror";
+export function area(): string {
+	return "naming area";
+}
+export type Counter = {
+	value: number;
+	step: number;
+};
+export const Counter = {
+	make: function(step: number): Counter {
+		return {
+			value: 0,
+			step
+		} satisfies Counter;
+	},
+	tick: function(self: Counter): undefined {
+		self.value = U32.add(self.value, self.step);
+		return;
+	}
+};

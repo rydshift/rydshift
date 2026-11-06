@@ -213,13 +213,13 @@ function lineSummary(text: string): [number, string, number][] {
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (line = patternValue[1], true);
 		const trimmed: string = Str.trim(line);
-		return !Str.isEmpty(trimmed) ? some(((): [number, string, number] => {
+		return Option.boolThen(!Str.isEmpty(trimmed), (): [number, string, number] => {
 			return [
 				Usize.Add.add(index, 1),
 				trimmed,
 				Iter.count(Str.splitWhitespace(trimmed))
 			] satisfies [number, string, number];
-		})()) : null;
+		});
 	}));
 }
 function renderReport(stats: TextStats): string {

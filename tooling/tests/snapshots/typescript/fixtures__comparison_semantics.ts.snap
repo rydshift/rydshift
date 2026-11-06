@@ -1,0 +1,1453 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I8, I32, Isize, U8, U32, Usize, F64, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, panic, Option, Tuple, Ordering, Iter } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
+var BELOWCell: {
+	v: string;
+} | undefined;
+function BELOW(): string {
+	if (BELOWCell === void 0) {
+		BELOWCell = { v: "￿" };
+	}
+	return BELOWCell.v;
+}
+var ABOVECell: {
+	v: string;
+} | undefined;
+function ABOVE(): string {
+	if (ABOVECell === void 0) {
+		ABOVECell = { v: "𐀀" };
+	}
+	return ABOVECell.v;
+}
+type Tag = {
+	0: string;
+};
+export function fmt(self: Tag, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Tag", [self[0]], [Char.Debug]);
+}
+export const impl0 = { fmt: (arg0: Tag, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Tag): Tag {
+	const copy: Tag = self;
+	return { 0: copy[0] } satisfies Tag;
+}
+export const impl2 = { clone: (arg0: Tag) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Tag): Tag => {
+	const copy2: Tag = value;
+	return { 0: copy2[0] } satisfies Tag;
+} };
+export function eq(self: Tag, other: Tag): boolean {
+	return Char.eqIgnoreAsciiCase(self[0], other[0]);
+}
+export const impl4 = { eq: (arg0: Tag, arg1: Tag) => {
+	return eq(arg0, arg1);
+} };
+type Label = {
+	tag: Tag;
+	weight: number;
+};
+export function fmt2(self: Label, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Label", ["tag", "weight"], [self.tag, self.weight], [impl0, U8.Debug]);
+}
+export const impl5 = { fmt: (arg0: Label, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function eq2(self: Label, other: Label): boolean {
+	return U8.PartialEq.eq(self.weight, other.weight) && eq(self.tag, other.tag);
+}
+export const impl7 = { eq: (arg0: Label, arg1: Label) => {
+	return eq2(arg0, arg1);
+} };
+type Version = {
+	major: number;
+	name: string;
+};
+export function fmt3(self: Version, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Version", ["major", "name"], [self.major, self.name], [U32.Debug, Str.Debug]);
+}
+export const impl8 = { fmt: (arg0: Version, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export function eq3(self: Version, other: Version): boolean {
+	return U32.PartialEq.eq(self.major, other.major) && Str.PartialEq.eq(self.name, other.name);
+}
+export const impl10 = { eq: (arg0: Version, arg1: Version) => {
+	return eq3(arg0, arg1);
+} };
+export function partialCmp(self: Version, other: Version): Option<OrderingType> {
+	let patternValue: Option<OrderingType> = U32.PartialOrd.partialCmp(self.major, other.major);
+	let matched: boolean = false;
+	if (!matched && true && patternValue !== null && true && patternValue === Ordering.Equal) {
+		matched = true;
+		return Str.PartialOrd.partialCmp(self.name, other.name);
+	}
+	let cmp2!: Option<OrderingType>;
+	if (!matched && (cmp2 = patternValue, true)) {
+		matched = true;
+		return cmp2;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl11 = { partialCmp: (arg0: Version, arg1: Version) => {
+	return partialCmp(arg0, arg1);
+} };
+type Level = {
+	readonly tag: "Low";
+} | {
+	readonly tag: "Mid";
+	0: number;
+} | {
+	readonly tag: "High";
+	boost: number;
+};
+export function fmt4(self: Level, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Low") {
+		matched = true;
+		return Formatter.writeStr(f, "Low");
+	}
+	let __self0!: number;
+	if (!matched && true && self.tag === "Mid" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Mid", [__self0], [U8.Debug]);
+	}
+	let __self0_2!: number;
+	if (!matched && true && self.tag === "High" && (__self0_2 = self.boost, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "High", ["boost"], [__self0_2], [I8.Debug]);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl12 = { fmt: (arg0: Level, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export function eq4(self: Level, other: Level): boolean {
+	const enum_: Level = self;
+	const s: number = enum_.tag === "Low" ? 0 : enum_.tag === "Mid" ? 1 : 2;
+	const enum_2: Level = other;
+	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Low" ? 0 : enum_2.tag === "Mid" ? 1 : 2);
+	let v!: boolean;
+	let __self0!: number;
+	let __arg10!: number;
+	let __self0_2!: number;
+	let __arg10_2!: number;
+	if (b) {
+		let patternValue: [Level, Level] = [self, other] satisfies [Level, Level];
+		let matched: boolean = false;
+		if (!matched && true && true && patternValue[0].tag === "Mid" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Mid" && (__arg10 = patternValue[1][0], true)) {
+			matched = true;
+			v = U8.PartialEq.eq(__self0, __arg10);
+		}
+		if (!matched && true && true && patternValue[0].tag === "High" && (__self0_2 = patternValue[0].boost, true) && true && patternValue[1].tag === "High" && (__arg10_2 = patternValue[1].boost, true)) {
+			matched = true;
+			v = I8.PartialEq.eq(__self0_2, __arg10_2);
+		}
+		if (!matched && true) {
+			matched = true;
+			v = true;
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		b = v;
+	}
+	return b;
+}
+export const impl14 = { eq: (arg0: Level, arg1: Level) => {
+	return eq4(arg0, arg1);
+} };
+export function assertFieldsAreEq(self: Level): undefined {
+	return;
+}
+export function partialCmp2(self: Level, other: Level): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export const impl16 = { partialCmp: (arg0: Level, arg1: Level) => {
+	return partialCmp2(arg0, arg1);
+} };
+export function cmp(self: Level, other: Level): OrderingType {
+	let patternValue: [Level, Level] = [self, other] satisfies [Level, Level];
+	let matched: boolean = false;
+	let __self0!: number;
+	let __arg10!: number;
+	if (!matched && true && true && patternValue[0].tag === "Mid" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Mid" && (__arg10 = patternValue[1][0], true)) {
+		matched = true;
+		return U8.Ord.cmp(__self0, __arg10);
+	}
+	let __self0_2!: number;
+	let __arg10_2!: number;
+	if (!matched && true && true && patternValue[0].tag === "High" && (__self0_2 = patternValue[0].boost, true) && true && patternValue[1].tag === "High" && (__arg10_2 = patternValue[1].boost, true)) {
+		matched = true;
+		return I8.Ord.cmp(__self0_2, __arg10_2);
+	}
+	if (!matched && true) {
+		matched = true;
+		const enum_: Level = self;
+		const s: number = enum_.tag === "Low" ? 0 : enum_.tag === "Mid" ? 1 : 2;
+		const enum_2: Level = other;
+		return Isize.Ord.cmp(s, enum_2.tag === "Low" ? 0 : enum_2.tag === "Mid" ? 1 : 2);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl17 = { cmp: (arg0: Level, arg1: Level) => {
+	return cmp(arg0, arg1);
+} };
+export function clone2(self: Level): Level {
+	const copyEnum: Level = self;
+	return copyEnum.tag === "Low" ? { tag: "Low" } satisfies Level : copyEnum.tag === "Mid" ? {
+		tag: "Mid",
+		0: (copyEnum as {
+			readonly 0: number;
+		})[0]
+	} satisfies Level : {
+		tag: "High",
+		boost: (copyEnum as {
+			readonly boost: number;
+		}).boost
+	} satisfies Level;
+}
+export const impl19 = { clone: (arg0: Level) => {
+	return clone2(arg0);
+} };
+export const impl20 = { clone: (value: Level): Level => {
+	const copyEnum2: Level = value;
+	return copyEnum2.tag === "Low" ? { tag: "Low" } satisfies Level : copyEnum2.tag === "Mid" ? {
+		tag: "Mid",
+		0: (copyEnum2 as {
+			readonly 0: number;
+		})[0]
+	} satisfies Level : {
+		tag: "High",
+		boost: (copyEnum2 as {
+			readonly boost: number;
+		}).boost
+	} satisfies Level;
+} };
+function textOrder(): undefined {
+	let v!: Arguments;
+	const args: [boolean, boolean] = [Cmp.lt(Str.PartialOrd, BELOW(), ABOVE()), Cmp.lt(Str.PartialOrd, ABOVE(), BELOW())] satisfies [boolean, boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"text lt = ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number, number] = [Str.len(Cmp.max(BELOW(), ABOVE(), Str.Ord, Str.PartialOrd)), Str.len(Cmp.max(BELOW(), ABOVE(), Str.Ord, Str.PartialOrd))] satisfies [number, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"text max = ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number, number] = [Str.len(Cmp.min(BELOW(), ABOVE(), Str.Ord, Str.PartialOrd)), Str.len(Cmp.min(ABOVE(), BELOW(), Str.Ord, Str.PartialOrd))] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"text min = ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [OrderingType, OrderingType] = [Str.Ord.cmp(BELOW(), ABOVE()), Str.Ord.cmp(ABOVE(), BELOW())] satisfies [OrderingType, OrderingType];
+	const args8: Argument[] = [Fmt.arg(args7[0], Ordering.Debug.fmt), Fmt.arg(args7[1], Ordering.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"text cmp = ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const ownedBelow: string = BELOW();
+	const ownedAbove: string = ABOVE();
+	let v5!: Arguments;
+	const args9: [boolean, OrderingType] = [Cmp.lt(Str.PartialOrd, ownedBelow, ownedAbove), Str.Ord.cmp(ownedBelow, ownedAbove)] satisfies [boolean, OrderingType];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt), Fmt.arg(args9[1], Ordering.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"string = ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [Str.len(Cmp.max(ownedBelow, ownedAbove, Str.Ord, Str.PartialOrd))] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["string max = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let words: string[] = [
+		ABOVE(),
+		"b",
+		BELOW(),
+		"a"
+	] satisfies string[];
+	const slice: string[] = words;
+	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), Str.PartialOrd, {
+		size: 16,
+		copy: true,
+		freeze: true,
+		name: "&str"
+	});
+	const lengths: number[] = Iter.collectVec(Iter.map(Vec.iter(words), (word: string): number => {
+		return Str.len(word);
+	}));
+	let v7!: Arguments;
+	const args13: [number[]] = [lengths] satisfies [number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["sorted = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}
+function optionOrder(): undefined {
+	const none: Option<string> = null;
+	const otherNone: Option<string> = null;
+	const below: Option<string> = some(BELOW());
+	const above: Option<string> = some(ABOVE());
+	let v!: Arguments;
+	const args: [boolean, boolean, boolean] = [
+		Cmp.lt(Option.PartialOrd(Str.PartialOrd), below, above),
+		Cmp.lt(Option.PartialOrd(Str.PartialOrd), none, below),
+		Cmp.lt(Option.PartialOrd(Str.PartialOrd), below, none)
+	] satisfies [boolean, boolean, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"option lt = ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [boolean, boolean, boolean] = [
+		Cmp.le(Option.PartialOrd(Str.PartialOrd), below, above),
+		Cmp.le(Option.PartialOrd(Str.PartialOrd), none, otherNone),
+		Cmp.le(Option.PartialOrd(Str.PartialOrd), below, none)
+	] satisfies [boolean, boolean, boolean];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Bool.Display.fmt),
+		Fmt.arg(args3[1], Bool.Display.fmt),
+		Fmt.arg(args3[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"option le = ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean, boolean, boolean] = [
+		Cmp.gt(Option.PartialOrd(Str.PartialOrd), below, above),
+		Cmp.gt(Option.PartialOrd(Str.PartialOrd), none, below),
+		Cmp.gt(Option.PartialOrd(Str.PartialOrd), below, none)
+	] satisfies [boolean, boolean, boolean];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Bool.Display.fmt),
+		Fmt.arg(args5[1], Bool.Display.fmt),
+		Fmt.arg(args5[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"option gt = ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [boolean, boolean, boolean] = [
+		Cmp.ge(Option.PartialOrd(Str.PartialOrd), below, above),
+		Cmp.ge(Option.PartialOrd(Str.PartialOrd), none, otherNone),
+		Cmp.ge(Option.PartialOrd(Str.PartialOrd), none, below)
+	] satisfies [boolean, boolean, boolean];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Bool.Display.fmt),
+		Fmt.arg(args7[1], Bool.Display.fmt),
+		Fmt.arg(args7[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"option ge = ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [OrderingType, OrderingType] = [Option.Ord(Str.Ord).cmp(below, above), Option.Ord(Str.Ord).cmp(none, below)] satisfies [OrderingType, OrderingType];
+	const args10: Argument[] = [Fmt.arg(args9[0], Ordering.Debug.fmt), Fmt.arg(args9[1], Ordering.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"option cmp = ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Option<number>] = [Option.map(Cmp.max(below, above, Option.Ord(Str.Ord), Option.PartialOrd(Str.PartialOrd)), (argument0_: string): number => {
+		return Str.len(argument0_);
+	})] satisfies [Option<number>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["option max = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const nested: Option<Option<number>>[] = [
+		null,
+		some(null),
+		some(some(-1))
+	] satisfies Option<Option<number>>[];
+	loop: for (const item of nested.slice()) {
+		const left: Option<Option<number>> = item;
+		loop2: for (const item2 of nested.slice()) {
+			const right: Option<Option<number>> = item2;
+			let v7!: Arguments;
+			const args13: [number, number] = [U8.cast(Cmp.lt(Option.PartialOrd(Option.PartialOrd(I32.PartialOrd)), left, right), "bool"), U8.cast(Cmp.ge(Option.PartialOrd(Option.PartialOrd(I32.PartialOrd)), left, right), "bool")] satisfies [number, number];
+			const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt), Fmt.arg(args13[1], U8.Display.fmt)] satisfies Argument[];
+			v7 = Fmt.compose([
+				"",
+				"",
+				""
+			], args14, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v7);
+		}
+	}
+	print(Fmt.compose(["\n"], [], []));
+	const first: Option<[number, string]> = some([1, "b"] satisfies [number, string]);
+	const second: Option<[number, string]> = some([1, "a"] satisfies [number, string]);
+	const missing: Option<[number, string]> = null;
+	let v8!: Arguments;
+	const args15: [boolean, boolean, boolean] = [
+		Cmp.gt(Option.PartialOrd(Tuple.PartialOrd<[number, string]>([I32.PartialOrd, Str.PartialOrd])), first, second),
+		Cmp.lt(Option.PartialOrd(Tuple.PartialOrd<[number, string]>([I32.PartialOrd, Str.PartialOrd])), missing, second),
+		Option.PartialEq(Tuple.PartialEq<[number, string]>([I32.PartialEq, Str.PartialEq])).eq(Cmp.max(first, second, Option.Ord(Tuple.Ord<[number, string]>([I32.Ord, Str.Ord])), Option.PartialOrd(Tuple.PartialOrd<[number, string]>([I32.PartialOrd, Str.PartialOrd]))), first)
+	] satisfies [boolean, boolean, boolean];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], Bool.Display.fmt),
+		Fmt.arg(args15[1], Bool.Display.fmt),
+		Fmt.arg(args15[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"pairs = ",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	const zero: Option<number> = some(0);
+	const noNumber: Option<number> = null;
+	let v9!: Arguments;
+	const args17: [boolean, boolean, boolean] = [
+		Cmp.gt(Option.PartialOrd(I32.PartialOrd), zero, noNumber),
+		Cmp.ge(Option.PartialOrd(I32.PartialOrd), zero, noNumber),
+		Cmp.le(Option.PartialOrd(I32.PartialOrd), noNumber, zero)
+	] satisfies [boolean, boolean, boolean];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], Bool.Display.fmt),
+		Fmt.arg(args17[1], Bool.Display.fmt),
+		Fmt.arg(args17[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"zero = ",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	return;
+}
+function floatOrder(): undefined {
+	const nan: number = Number.NaN;
+	const otherNan: number = Number.NaN;
+	let v!: Arguments;
+	const args: [Option<OrderingType>, Option<OrderingType>, Option<OrderingType>] = [
+		F64.PartialOrd.partialCmp(1, 2),
+		F64.PartialOrd.partialCmp(nan, 1),
+		F64.PartialOrd.partialCmp(0, -0)
+	] satisfies [Option<OrderingType>, Option<OrderingType>, Option<OrderingType>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Option.Debug(Ordering.Debug).fmt),
+		Fmt.arg(args[1], Option.Debug(Ordering.Debug).fmt),
+		Fmt.arg(args[2], Option.Debug(Ordering.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"float cmp = ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number, number] = [F64.max(nan, 1), F64.max(1, nan)] satisfies [number, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], F64.Display.fmt), Fmt.arg(args3[1], F64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"float max = ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const ordering: Option<OrderingType> = F64.PartialOrd.partialCmp(nan, 1);
+	const s: boolean = false || ordering === "Less";
+	const ordering2: Option<OrderingType> = F64.PartialOrd.partialCmp(nan, 1);
+	const args5: [boolean, boolean, boolean] = [
+		s,
+		false || ordering2 === "Greater" || ordering2 === "Equal",
+		!F64.PartialEq.eq(nan, otherNan)
+	] satisfies [boolean, boolean, boolean];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Bool.Display.fmt),
+		Fmt.arg(args5[1], Bool.Display.fmt),
+		Fmt.arg(args5[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"float lt = ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	const someNan: Option<number> = some(nan);
+	const noFloat: Option<number> = null;
+	let v4!: Arguments;
+	const args7: [boolean, boolean, boolean, boolean] = [
+		Cmp.lt(Option.PartialOrd(F64.PartialOrd), someNan, some(1)),
+		Cmp.ge(Option.PartialOrd(F64.PartialOrd), someNan, some(1)),
+		Cmp.lt(Option.PartialOrd(F64.PartialOrd), noFloat, someNan),
+		Option.PartialEq(F64.PartialEq).eq(someNan, some(otherNan))
+	] satisfies [boolean, boolean, boolean, boolean];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Bool.Display.fmt),
+		Fmt.arg(args7[1], Bool.Display.fmt),
+		Fmt.arg(args7[2], Bool.Display.fmt),
+		Fmt.arg(args7[3], Bool.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"option float = ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	return;
+}
+function userEquality(): undefined {
+	const upper: Tag = { 0: "A" } satisfies Tag;
+	const lower: Tag = { 0: "a" } satisfies Tag;
+	const noTag: Option<Tag> = null;
+	let v!: Arguments;
+	const args: [boolean, boolean] = [eq(upper, lower), Cmp.ne(impl4, upper, { 0: "b" } satisfies Tag)] satisfies [boolean, boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"tag = ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const copy: Tag = upper;
+	const s: Option<Tag> = some({ 0: copy[0] } satisfies Tag);
+	const copy2: Tag = lower;
+	const s2: boolean = Option.PartialEq(impl4).eq(s, some({ 0: copy2[0] } satisfies Tag));
+	const copy3: Tag = upper;
+	const args3: [boolean, boolean] = [s2, Cmp.ne(Option.PartialEq(impl4), some({ 0: copy3[0] } satisfies Tag), noTag)] satisfies [boolean, boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"option tag = ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const copy4: Tag = upper;
+	const left: Label = {
+		tag: { 0: copy4[0] } satisfies Tag,
+		weight: 1
+	} satisfies Label;
+	const copy5: Tag = lower;
+	const right: Label = {
+		tag: { 0: copy5[0] } satisfies Tag,
+		weight: 1
+	} satisfies Label;
+	const copy6: Tag = lower;
+	const heavier: Label = {
+		tag: { 0: copy6[0] } satisfies Tag,
+		weight: 2
+	} satisfies Label;
+	let v3!: Arguments;
+	const args5: [boolean, boolean] = [eq2(left, right), eq2(left, heavier)] satisfies [boolean, boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"label = ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const copy7: Tag = upper;
+	const s3: [Tag, number] = [{ 0: copy7[0] } satisfies Tag, 1] satisfies [Tag, number];
+	const copy8: Tag = lower;
+	const args7: [boolean] = [Tuple.PartialEq<[Tag, number]>([impl4, I32.PartialEq]).eq(s3, [{ 0: copy8[0] } satisfies Tag, 1] satisfies [Tag, number])] satisfies [boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["tuple = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const s5: Tag[] = Vec.new() satisfies Tag[];
+	const copy9: Tag = upper;
+	const s4: Tag = { 0: copy9[0] } satisfies Tag;
+	const copy10: Tag = lower;
+	const s8: Tag[] = [s4, { 0: copy10[0] } satisfies Tag] satisfies Tag[];
+	const s7: Tag[] = Vec.new() satisfies Tag[];
+	const copy11: Tag = lower;
+	const s6: Tag = { 0: copy11[0] } satisfies Tag;
+	const copy12: Tag = upper;
+	const args9: [boolean] = [Vec.PartialEq(impl4).eq(s8, [s6, { 0: copy12[0] } satisfies Tag] satisfies Tag[])] satisfies [boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["vec = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const copy13: Tag = upper;
+	const s9: Tag[] = [{ 0: copy13[0] } satisfies Tag] satisfies Tag[];
+	const copy14: Tag = lower;
+	const args11: [boolean] = [Vec.PartialEq(impl4).eq(s9, [{ 0: copy14[0] } satisfies Tag] satisfies Tag[])] satisfies [boolean];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["array = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [boolean] = [Vec.contains([{ 0: "x" } satisfies Tag, { 0: "Y" } satisfies Tag] satisfies Tag[], { 0: "y" } satisfies Tag, impl4)] satisfies [boolean];
+	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["contains = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}
+function derivedOrder(): undefined {
+	const old: Version = {
+		major: 1,
+		name: ABOVE()
+	} satisfies Version;
+	const new_: Version = {
+		major: 1,
+		name: BELOW()
+	} satisfies Version;
+	let v!: Arguments;
+	const args: [boolean, Option<OrderingType>] = [Cmp.gt(impl11, old, new_), partialCmp(old, new_)] satisfies [boolean, Option<OrderingType>];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Option.Debug(Ordering.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"version = ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const levels: Level[] = [
+		({
+			tag: "High",
+			boost: -1
+		} satisfies Level) as Level,
+		({
+			tag: "Mid",
+			0: 200
+		} satisfies Level) as Level,
+		({ tag: "Low" } satisfies Level) as Level,
+		({
+			tag: "Mid",
+			0: 3
+		} satisfies Level) as Level
+	] satisfies Level[];
+	let sorted: Level[] = levels.map((element: Level): Level => {
+		const copyEnum: Level = element;
+		return copyEnum.tag === "Low" ? { tag: "Low" } satisfies Level : copyEnum.tag === "Mid" ? {
+			tag: "Mid",
+			0: (copyEnum as {
+				readonly 0: number;
+			})[0]
+		} satisfies Level : {
+			tag: "High",
+			boost: (copyEnum as {
+				readonly boost: number;
+			}).boost
+		} satisfies Level;
+	});
+	const slice: Level[] = sorted;
+	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), impl16, {
+		size: 2,
+		copy: true,
+		freeze: true,
+		name: "fixtures::comparison_semantics::Level"
+	});
+	let v2!: Arguments;
+	const args3: [Level[]] = [sorted] satisfies [Level[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(impl12).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["levels = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean, boolean, OrderingType] = [
+		Cmp.lt(impl16, ({ tag: "Low" } satisfies Level) as Level, ({
+			tag: "Mid",
+			0: 0
+		} satisfies Level) as Level),
+		Cmp.lt(impl16, ({
+			tag: "Mid",
+			0: 9
+		} satisfies Level) as Level, ({
+			tag: "Mid",
+			0: 10
+		} satisfies Level) as Level),
+		cmp(({
+			tag: "High",
+			boost: 1
+		} satisfies Level) as Level, ({
+			tag: "High",
+			boost: -1
+		} satisfies Level) as Level)
+	] satisfies [boolean, boolean, OrderingType];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Bool.Display.fmt),
+		Fmt.arg(args5[1], Bool.Display.fmt),
+		Fmt.arg(args5[2], Ordering.Debug.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"level = ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Option<Level>, Level] = [Iter.max(Vec.iter(levels), impl17, impl16), Cmp.max(({
+		tag: "Mid",
+		0: 1
+	} satisfies Level) as Level, ({ tag: "Low" } satisfies Level) as Level, impl17, impl16)] satisfies [Option<Level>, Level];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(impl12).fmt), Fmt.arg(args7[1], impl12.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"level max = ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Level] = [Cmp.clamp(({
+		tag: "High",
+		boost: 0
+	} satisfies Level) as Level, ({ tag: "Low" } satisfies Level) as Level, ({
+		tag: "Mid",
+		0: 5
+	} satisfies Level) as Level, impl17, impl16)] satisfies [Level];
+	const args10: Argument[] = [Fmt.arg(args9[0], impl12.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["clamp = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+export function main(): undefined {
+	textOrder();
+	optionOrder();
+	floatOrder();
+	userEquality();
+	derivedOrder();
+	return;
+}

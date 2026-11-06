@@ -1,0 +1,1172 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Usize, Bool, Str, Fmt, format, print, Vec, some, unwrapSome, panic, unwinding, Option, Range, RefCell, BorrowRef, BorrowRefMut, HashMap, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, OrderingType, RandomState } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+type Noisy = {
+	0: string;
+};
+const Noisy = { value: function(self: Noisy): number {
+	return I32.cast(Str.len(self[0]), "usize");
+} };
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function conditionThenMutate(items: RefCell<number[]>): undefined {
+	let v!: boolean;
+	let tmp!: BorrowRef<number[]> | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: BorrowRef<number[]> = RefCell.borrow(items);
+			tmp = t;
+			v = Vec.isEmpty(t.v);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					BorrowRef.drop(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					BorrowRef.drop(tmp);
+				}
+			}
+		}
+	}
+	if (v) {
+		let tmp2!: BorrowRefMut<number[]> | undefined;
+		{
+			let unwound2 = false;
+			try {
+				const t2: BorrowRefMut<number[]> = RefCell.borrowMut(items);
+				tmp2 = t2;
+				Vec.push(t2.v, 1);
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (tmp2 !== void 0) {
+						BorrowRefMut.drop(tmp2);
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (tmp2 !== void 0) {
+						BorrowRefMut.drop(tmp2);
+					}
+				}
+			}
+		}
+	}
+	loop: while (true) {
+		let v2!: boolean;
+		let tmp3!: BorrowRef<number[]> | undefined;
+		{
+			let unwound3 = false;
+			try {
+				const t3: BorrowRef<number[]> = RefCell.borrow(items);
+				tmp3 = t3;
+				const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Vec.len(t3.v), 3);
+				v2 = false || ordering === "Less";
+			} catch (thrown3) {
+				unwound3 = true;
+				unwinding(thrown3, () => {
+					if (tmp3 !== void 0) {
+						BorrowRef.drop(tmp3);
+					}
+				});
+				throw thrown3;
+			} finally {
+				if (!unwound3) {
+					if (tmp3 !== void 0) {
+						BorrowRef.drop(tmp3);
+					}
+				}
+			}
+		}
+		if (v2) {
+			let v3!: number;
+			let tmp4!: BorrowRef<number[]> | undefined;
+			{
+				let unwound4 = false;
+				try {
+					const t4: BorrowRef<number[]> = RefCell.borrow(items);
+					tmp4 = t4;
+					v3 = I32.Add.add(I32.cast(Vec.len(t4.v), "usize"), 1);
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (tmp4 !== void 0) {
+							BorrowRef.drop(tmp4);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (tmp4 !== void 0) {
+							BorrowRef.drop(tmp4);
+						}
+					}
+				}
+			}
+			const next: number = v3;
+			let tmp5!: BorrowRefMut<number[]> | undefined;
+			{
+				let unwound5 = false;
+				try {
+					const t5: BorrowRefMut<number[]> = RefCell.borrowMut(items);
+					tmp5 = t5;
+					Vec.push(t5.v, next);
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (tmp5 !== void 0) {
+							BorrowRefMut.drop(tmp5);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (tmp5 !== void 0) {
+							BorrowRefMut.drop(tmp5);
+						}
+					}
+				}
+			}
+		} else {
+			break loop;
+		}
+	}
+	let tmp6!: BorrowRef<number[]> | undefined;
+	{
+		let unwound6 = false;
+		try {
+			let v4!: Arguments;
+			const t6: BorrowRef<number[]> = RefCell.borrow(items);
+			tmp6 = t6;
+			const args: [BorrowRef<number[]>] = [t6] satisfies [BorrowRef<number[]>];
+			const args2: Argument[] = [Fmt.arg(args[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["condition = ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				if (tmp6 !== void 0) {
+					BorrowRef.drop(tmp6);
+				}
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				if (tmp6 !== void 0) {
+					BorrowRef.drop(tmp6);
+				}
+			}
+		}
+	}
+	return;
+}
+function earlyReturn(cache: RefCell<HashMap<string, number, RandomState>>, key: string): Option<number> {
+	let v!: number;
+	let tmp!: BorrowRef<HashMap<string, number, RandomState>> | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: BorrowRef<HashMap<string, number, RandomState>> = RefCell.borrow(cache);
+			tmp = t;
+			const try_: Option<number> = Option.copied(HashMap.get(t.v, key));
+			if (try_ === null) {
+				return null;
+			}
+			v = unwrapSome<number>(try_);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					BorrowRef.drop(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					BorrowRef.drop(tmp);
+				}
+			}
+		}
+	}
+	const found: number = v;
+	let tmp2!: BorrowRefMut<HashMap<string, number, RandomState>> | undefined;
+	{
+		let unwound2 = false;
+		try {
+			const t2: BorrowRefMut<HashMap<string, number, RandomState>> = RefCell.borrowMut(cache);
+			tmp2 = t2;
+			const s: HashMap<string, number, RandomState> = t2.v;
+			let v2!: string;
+			let v3!: Arguments;
+			const args: [string] = [key] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["", "!"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v2 = format(v3);
+			HashMap.insert(s, v2, I32.Add.add(found, 1));
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp2 !== void 0) {
+					BorrowRefMut.drop(tmp2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp2 !== void 0) {
+					BorrowRefMut.drop(tmp2);
+				}
+			}
+		}
+	}
+	return some(found);
+}
+function returnInsideStatement(items: RefCell<number[]>, wanted: number): boolean {
+	loop: for (const item of Range.new(0, 3)) {
+		const index: number = item;
+		let v!: boolean;
+		let tmp!: BorrowRef<number[]> | undefined;
+		{
+			let unwound = false;
+			try {
+				const t: BorrowRef<number[]> = RefCell.borrow(items);
+				tmp = t;
+				v = Option.PartialEq(I32.PartialEq).eq(Option.copied(Vec.get(t.v, index)), some(wanted));
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				}
+			}
+		}
+		if (v) {
+			return true;
+		}
+	}
+	let tmp2!: BorrowRefMut<number[]> | undefined;
+	{
+		let unwound2 = false;
+		try {
+			const t2: BorrowRefMut<number[]> = RefCell.borrowMut(items);
+			tmp2 = t2;
+			Vec.push(t2.v, wanted);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp2 !== void 0) {
+					BorrowRefMut.drop(tmp2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp2 !== void 0) {
+					BorrowRefMut.drop(tmp2);
+				}
+			}
+		}
+	}
+	return false;
+}
+function closureTail(items: RefCell<number[]>): undefined {
+	const push: (arg0: number) => undefined = (value: number): undefined => {
+		let tmp!: BorrowRefMut<number[]> | undefined;
+		{
+			let unwound = false;
+			try {
+				const t: BorrowRefMut<number[]> = RefCell.borrowMut(items);
+				tmp = t;
+				return Vec.push(t.v, value);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						BorrowRefMut.drop(tmp);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (tmp !== void 0) {
+						BorrowRefMut.drop(tmp);
+					}
+				}
+			}
+		}
+	};
+	push(7);
+	push(8);
+	const length: () => number = (): number => {
+		let tmp2!: BorrowRef<number[]> | undefined;
+		{
+			let unwound2 = false;
+			try {
+				const t2: BorrowRef<number[]> = RefCell.borrow(items);
+				tmp2 = t2;
+				return Vec.len(t2.v);
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (tmp2 !== void 0) {
+						BorrowRef.drop(tmp2);
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (tmp2 !== void 0) {
+						BorrowRef.drop(tmp2);
+					}
+				}
+			}
+		}
+	};
+	let tmp3!: BorrowRef<number[]> | undefined;
+	{
+		let unwound3 = false;
+		try {
+			let v!: Arguments;
+			const s: number = length();
+			const t3: BorrowRef<number[]> = RefCell.borrow(items);
+			tmp3 = t3;
+			const args: [number, BorrowRef<number[]>] = [s, t3] satisfies [number, BorrowRef<number[]>];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"closure = ",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (tmp3 !== void 0) {
+					BorrowRef.drop(tmp3);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (tmp3 !== void 0) {
+					BorrowRef.drop(tmp3);
+				}
+			}
+		}
+	}
+	return;
+}
+function matchArms(items: RefCell<number[]>, pick2: number): number {
+	let matched: boolean = false;
+	if (!matched && pick2 === 0) {
+		matched = true;
+		let tmp!: BorrowRef<number[]> | undefined;
+		{
+			let unwound = false;
+			try {
+				const t: BorrowRef<number[]> = RefCell.borrow(items);
+				tmp = t;
+				return I32.cast(Vec.len(t.v), "usize");
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				}
+			}
+		}
+	}
+	if (!matched && pick2 === 1) {
+		matched = true;
+		let tmp2!: BorrowRef<number[]> | undefined;
+		{
+			let unwound2 = false;
+			try {
+				const t2: BorrowRef<number[]> = RefCell.borrow(items);
+				tmp2 = t2;
+				return Iter.sum(Vec.iter(t2.v), I32);
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (tmp2 !== void 0) {
+						BorrowRef.drop(tmp2);
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (tmp2 !== void 0) {
+						BorrowRef.drop(tmp2);
+					}
+				}
+			}
+		}
+	}
+	if (!matched && true) {
+		matched = true;
+		let tmp3!: BorrowRefMut<number[]> | undefined;
+		{
+			let unwound3 = false;
+			try {
+				const t3: BorrowRefMut<number[]> = RefCell.borrowMut(items);
+				tmp3 = t3;
+				Vec.clear(t3.v);
+			} catch (thrown3) {
+				unwound3 = true;
+				unwinding(thrown3, () => {
+					if (tmp3 !== void 0) {
+						BorrowRefMut.drop(tmp3);
+					}
+				});
+				throw thrown3;
+			} finally {
+				if (!unwound3) {
+					if (tmp3 !== void 0) {
+						BorrowRefMut.drop(tmp3);
+					}
+				}
+			}
+		}
+		return -1;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+function dropOrder(): number {
+	const kept: Noisy = { 0: "kept" } satisfies Noisy;
+	{
+		let unwound5 = false;
+		try {
+			let v!: number;
+			let tmp!: Noisy | undefined;
+			{
+				let unwound = false;
+				try {
+					const t: Noisy = { 0: "temporary" } satisfies Noisy;
+					tmp = t;
+					v = I32.Add.add(Noisy.value(t), Noisy.value(kept));
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							dropGlue0(tmp);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							dropGlue0(tmp);
+						}
+					}
+				}
+			}
+			const total: number = v;
+			print(Fmt.compose(["after statement\n"], [], []));
+			let v2!: boolean;
+			let tmp2!: Noisy | undefined;
+			{
+				let unwound2 = false;
+				try {
+					const t2: Noisy = { 0: "condition" } satisfies Noisy;
+					tmp2 = t2;
+					const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(Noisy.value(t2), 3);
+					v2 = false || ordering === "Greater";
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp2 !== void 0) {
+							dropGlue0(tmp2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp2 !== void 0) {
+							dropGlue0(tmp2);
+						}
+					}
+				}
+			}
+			if (v2) {
+				print(Fmt.compose(["in branch\n"], [], []));
+			}
+			let v3!: number;
+			let tmp3!: Noisy | undefined;
+			{
+				let unwound3 = false;
+				try {
+					const t3: Noisy = { 0: "tail" } satisfies Noisy;
+					tmp3 = t3;
+					v3 = Noisy.value(t3);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (tmp3 !== void 0) {
+							dropGlue0(tmp3);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (tmp3 !== void 0) {
+							dropGlue0(tmp3);
+						}
+					}
+				}
+			}
+			const tail: number = v3;
+			print(Fmt.compose(["before return\n"], [], []));
+			let tmp4!: Noisy | undefined;
+			{
+				let unwound4 = false;
+				try {
+					const s: number = I32.Add.add(total, tail);
+					const t4: Noisy = { 0: "returned" } satisfies Noisy;
+					tmp4 = t4;
+					return I32.Add.add(s, Noisy.value(t4));
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (tmp4 !== void 0) {
+							dropGlue0(tmp4);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (tmp4 !== void 0) {
+							dropGlue0(tmp4);
+						}
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue0(kept);
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				dropGlue0(kept);
+			}
+		}
+	}
+}
+function breakWithTemporary(items: RefCell<number[]>): number {
+	let rounds: number = 0;
+	loop: while (true) {
+		rounds = Usize.add(rounds, 1);
+		let v!: boolean;
+		let tmp!: BorrowRef<number[]> | undefined;
+		{
+			let unwound = false;
+			try {
+				const t: BorrowRef<number[]> = RefCell.borrow(items);
+				tmp = t;
+				const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Vec.len(t.v), 4);
+				v = false || ordering === "Greater";
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				}
+			}
+		}
+		let b: boolean = v;
+		if (!b) {
+			const ordering2: Option<OrderingType> = Usize.PartialOrd.partialCmp(rounds, 10);
+			b = false || ordering2 === "Greater";
+		}
+		if (b) {
+			break loop;
+		}
+		let tmp2!: BorrowRefMut<number[]> | undefined;
+		{
+			let unwound2 = false;
+			try {
+				const t2: BorrowRefMut<number[]> = RefCell.borrowMut(items);
+				tmp2 = t2;
+				Vec.push(t2.v, I32.cast(rounds, "usize"));
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (tmp2 !== void 0) {
+						BorrowRefMut.drop(tmp2);
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (tmp2 !== void 0) {
+						BorrowRefMut.drop(tmp2);
+					}
+				}
+			}
+		}
+	}
+	return rounds;
+}
+function make(name: string): Noisy {
+	let v!: Arguments;
+	const args: [string] = [name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["make ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return { 0: name } satisfies Noisy;
+}
+function pick(flag: boolean): string {
+	let tmp!: Noisy | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: Noisy = make("scrutinee");
+			tmp = t;
+			let patternValue: Noisy = t;
+			let matched: boolean = false;
+			let name!: string;
+			if (!matched && true && (name = patternValue[0], true)) {
+				if (flag) {
+					matched = true;
+					return name;
+				}
+			}
+			if (!matched && true) {
+				matched = true;
+				return "other";
+			}
+			return panic("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
+}
+function readInPlace(): undefined {
+	let v!: string;
+	let tmp!: Noisy | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: Noisy = make("field");
+			tmp = t;
+			v = t[0];
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
+	const name: string = v;
+	let v2!: Arguments;
+	const args: [string] = [name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["read ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args3: [string] = [pick(true)] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["picked ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args5: [string] = [pick(false)] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["picked ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let tmp2!: Noisy | undefined;
+	{
+		let unwound2 = false;
+		try {
+			const t2: Noisy = make("ignored");
+			tmp2 = t2;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			}
+		}
+	}
+	print(Fmt.compose(["after ignored\n"], [], []));
+	return;
+}
+export function main(): undefined {
+	const items: RefCell<number[]> = RefCell.new(Vec.new() satisfies number[]);
+	conditionThenMutate(items);
+	const cache: RefCell<HashMap<string, number, RandomState>> = RefCell.new(HashMap.new(Str.Hash, Str.PartialEq, {
+		size: 32,
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, i32)"
+	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>);
+	let tmp!: BorrowRefMut<HashMap<string, number, RandomState>> | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: BorrowRefMut<HashMap<string, number, RandomState>> = RefCell.borrowMut(cache);
+			tmp = t;
+			HashMap.insert(t.v, Fmt.display("a", Str.Display.fmt), 1);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					BorrowRefMut.drop(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					BorrowRefMut.drop(tmp);
+				}
+			}
+		}
+	}
+	let v!: Arguments;
+	const args: [Option<number>, Option<number>] = [earlyReturn(cache, "a"), earlyReturn(cache, "zz")] satisfies [Option<number>, Option<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"early = ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let tmp2!: BorrowRef<HashMap<string, number, RandomState>> | undefined;
+	{
+		let unwound2 = false;
+		try {
+			let v2!: Arguments;
+			const s: Option<number> = earlyReturn(cache, "a!");
+			const t2: BorrowRef<HashMap<string, number, RandomState>> = RefCell.borrow(cache);
+			tmp2 = t2;
+			const args3: [Option<number>, number] = [s, HashMap.len(t2.v)] satisfies [Option<number>, number];
+			const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"early again = ",
+				" ",
+				"\n"
+			], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp2 !== void 0) {
+					BorrowRef.drop(tmp2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp2 !== void 0) {
+					BorrowRef.drop(tmp2);
+				}
+			}
+		}
+	}
+	let v3!: Arguments;
+	const args5: [boolean, boolean] = [returnInsideStatement(items, 2), returnInsideStatement(items, 9)] satisfies [boolean, boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"return = ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let tmp3!: BorrowRef<number[]> | undefined;
+	{
+		let unwound3 = false;
+		try {
+			let v4!: Arguments;
+			const t3: BorrowRef<number[]> = RefCell.borrow(items);
+			tmp3 = t3;
+			const args7: [BorrowRef<number[]>] = [t3] satisfies [BorrowRef<number[]>];
+			const args8: Argument[] = [Fmt.arg(args7[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["items = ", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (tmp3 !== void 0) {
+					BorrowRef.drop(tmp3);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (tmp3 !== void 0) {
+					BorrowRef.drop(tmp3);
+				}
+			}
+		}
+	}
+	closureTail(items);
+	let v5!: Arguments;
+	const args9: [number, number, number] = [
+		matchArms(items, 0),
+		matchArms(items, 1),
+		matchArms(items, 2)
+	] satisfies [number, number, number];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], I32.Display.fmt),
+		Fmt.arg(args9[1], I32.Display.fmt),
+		Fmt.arg(args9[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"arms = ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [matchArms(items, 0)] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["arms after = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number] = [dropOrder()] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["order = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let tmp4!: BorrowRef<number[]> | undefined;
+	{
+		let unwound4 = false;
+		try {
+			let v8!: Arguments;
+			const s2: number = breakWithTemporary(items);
+			const t4: BorrowRef<number[]> = RefCell.borrow(items);
+			tmp4 = t4;
+			const args15: [number, BorrowRef<number[]>] = [s2, t4] satisfies [number, BorrowRef<number[]>];
+			const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt), Fmt.arg(args15[1], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+			v8 = Fmt.compose([
+				"break = ",
+				" ",
+				"\n"
+			], args16, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (tmp4 !== void 0) {
+					BorrowRef.drop(tmp4);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (tmp4 !== void 0) {
+					BorrowRef.drop(tmp4);
+				}
+			}
+		}
+	}
+	readInPlace();
+	return;
+}

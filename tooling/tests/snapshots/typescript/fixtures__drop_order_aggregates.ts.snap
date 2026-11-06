@@ -1,0 +1,584 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Str, Fmt, format, print, Vec, panic, unwinding, continued, continueUnwinding } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: Holder): void {
+	let failure2!: unknown;
+	try {
+		if (value.tag === "Two") {
+			let failure!: unknown;
+			try {
+				dropGlue0(value[0]);
+			} catch (error) {
+				failure = continued(failure, error);
+			}
+			try {
+				dropGlue0(value[1]);
+			} catch (error2) {
+				failure = continued(failure, error2);
+			}
+			if (failure !== void 0) {
+				throw continueUnwinding(failure);
+			}
+		}
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		if (value.tag === "Named") {
+			dropGlue0(value.only);
+		}
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue2(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue3(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue4(value: [Noisy, Noisy]): void {
+	let failure3!: unknown;
+	try {
+		dropGlue0(value[0]);
+	} catch (error5) {
+		failure3 = continued(failure3, error5);
+	}
+	try {
+		dropGlue0(value[1]);
+	} catch (error6) {
+		failure3 = continued(failure3, error6);
+	}
+	if (failure3 !== void 0) {
+		throw continueUnwinding(failure3);
+	}
+}
+function dropGlue5(value: Pair): void {
+	let failure4!: unknown;
+	try {
+		dropGlue0(value.left);
+	} catch (error7) {
+		failure4 = continued(failure4, error7);
+	}
+	try {
+		dropGlue0(value.right);
+	} catch (error8) {
+		failure4 = continued(failure4, error8);
+	}
+	if (failure4 !== void 0) {
+		throw continueUnwinding(failure4);
+	}
+}
+type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Pair = {
+	left: Noisy;
+	right: Noisy;
+};
+type Holder = {
+	readonly tag: "Two";
+	0: Noisy;
+	1: Noisy;
+} | {
+	readonly tag: "Named";
+	only: Noisy;
+};
+const Holder = { names: function(self: Holder): string {
+	let matched: boolean = false;
+	let first!: Noisy;
+	let second!: Noisy;
+	if (!matched && true && self.tag === "Two" && (first = self[0], true) && (second = self[1], true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string, string] = [first[0], second[0]] satisfies [string, string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" and ",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let only!: Noisy;
+	if (!matched && true && self.tag === "Named" && (only = self.only, true)) {
+		matched = true;
+		return only[0];
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+} };
+export function main(): undefined {
+	const _first: Noisy = { 0: "local first" } satisfies Noisy;
+	{
+		let unwound12 = false;
+		try {
+			const _second: Noisy = { 0: "local second" } satisfies Noisy;
+			{
+				let unwound11 = false;
+				try {
+					const held: Noisy = { 0: "pair left" } satisfies Noisy;
+					let s!: Noisy;
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							s = { 0: "pair right" } satisfies Noisy;
+							live = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									dropGlue0(held);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									dropGlue0(held);
+								}
+							}
+						}
+					}
+					const pair: Pair = {
+						left: held,
+						right: s
+					} satisfies Pair;
+					{
+						let unwound10 = false;
+						try {
+							let v!: Arguments;
+							const args: [string, string] = [pair.left[0], pair.right[0]] satisfies [string, string];
+							const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose([
+								"pair of ",
+								" and ",
+								"\n"
+							], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v);
+							const held2: Noisy = { 0: "tuple 0" } satisfies Noisy;
+							let s2!: Noisy;
+							let live2 = true;
+							{
+								let unwound2 = false;
+								try {
+									s2 = { 0: "tuple 1" } satisfies Noisy;
+									live2 = false;
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (live2) {
+											dropGlue0(held2);
+										}
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										if (live2) {
+											dropGlue0(held2);
+										}
+									}
+								}
+							}
+							const _tuple: [Noisy, Noisy] = [held2, s2] satisfies [Noisy, Noisy];
+							{
+								let unwound9 = false;
+								try {
+									const held3: Noisy = { 0: "array 0" } satisfies Noisy;
+									let s3!: Noisy;
+									let live3 = true;
+									{
+										let unwound3 = false;
+										try {
+											s3 = { 0: "array 1" } satisfies Noisy;
+											live3 = false;
+										} catch (thrown3) {
+											unwound3 = true;
+											unwinding(thrown3, () => {
+												if (live3) {
+													dropGlue0(held3);
+												}
+											});
+											throw thrown3;
+										} finally {
+											if (!unwound3) {
+												if (live3) {
+													dropGlue0(held3);
+												}
+											}
+										}
+									}
+									const _array: Noisy[] = [held3, s3] satisfies Noisy[];
+									{
+										let unwound8 = false;
+										try {
+											let vector: Noisy[] = [{ 0: "vec 0" } satisfies Noisy] satisfies Noisy[];
+											{
+												let unwound7 = false;
+												try {
+													Vec.push(vector, { 0: "vec 1" } satisfies Noisy);
+													const held4: Noisy = { 0: "variant 0" } satisfies Noisy;
+													let s4!: Noisy;
+													let live4 = true;
+													{
+														let unwound4 = false;
+														try {
+															s4 = { 0: "variant 1" } satisfies Noisy;
+															live4 = false;
+														} catch (thrown4) {
+															unwound4 = true;
+															unwinding(thrown4, () => {
+																if (live4) {
+																	dropGlue0(held4);
+																}
+															});
+															throw thrown4;
+														} finally {
+															if (!unwound4) {
+																if (live4) {
+																	dropGlue0(held4);
+																}
+															}
+														}
+													}
+													const two: Holder = ({
+														tag: "Two",
+														0: held4,
+														1: s4
+													} satisfies Holder) as Holder;
+													{
+														let unwound6 = false;
+														try {
+															const named: Holder = ({
+																tag: "Named",
+																only: { 0: "variant named" } satisfies Noisy
+															} satisfies Holder) as Holder;
+															{
+																let unwound5 = false;
+																try {
+																	let v2!: Arguments;
+																	const args3: [string, string] = [Holder.names(two), Holder.names(named)] satisfies [string, string];
+																	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+																	v2 = Fmt.compose([
+																		"holding ",
+																		" and ",
+																		"\n"
+																	], args4, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}, {
+																		arg: 1,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v2);
+																	print(Fmt.compose(["leaving the block\n"], [], []));
+																} catch (thrown5) {
+																	unwound5 = true;
+																	unwinding(thrown5, () => {
+																		dropGlue1(named);
+																	});
+																	throw thrown5;
+																} finally {
+																	if (!unwound5) {
+																		dropGlue1(named);
+																	}
+																}
+															}
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
+																dropGlue1(two);
+															});
+															throw thrown6;
+														} finally {
+															if (!unwound6) {
+																dropGlue1(two);
+															}
+														}
+													}
+												} catch (thrown7) {
+													unwound7 = true;
+													unwinding(thrown7, () => {
+														dropGlue2(vector);
+													});
+													throw thrown7;
+												} finally {
+													if (!unwound7) {
+														dropGlue2(vector);
+													}
+												}
+											}
+										} catch (thrown8) {
+											unwound8 = true;
+											unwinding(thrown8, () => {
+												dropGlue3(_array);
+											});
+											throw thrown8;
+										} finally {
+											if (!unwound8) {
+												dropGlue3(_array);
+											}
+										}
+									}
+								} catch (thrown9) {
+									unwound9 = true;
+									unwinding(thrown9, () => {
+										dropGlue4(_tuple);
+									});
+									throw thrown9;
+								} finally {
+									if (!unwound9) {
+										dropGlue4(_tuple);
+									}
+								}
+							}
+						} catch (thrown10) {
+							unwound10 = true;
+							unwinding(thrown10, () => {
+								dropGlue5(pair);
+							});
+							throw thrown10;
+						} finally {
+							if (!unwound10) {
+								dropGlue5(pair);
+							}
+						}
+					}
+				} catch (thrown11) {
+					unwound11 = true;
+					unwinding(thrown11, () => {
+						dropGlue0(_second);
+					});
+					throw thrown11;
+				} finally {
+					if (!unwound11) {
+						dropGlue0(_second);
+					}
+				}
+			}
+		} catch (thrown12) {
+			unwound12 = true;
+			unwinding(thrown12, () => {
+				dropGlue0(_first);
+			});
+			throw thrown12;
+		} finally {
+			if (!unwound12) {
+				dropGlue0(_first);
+			}
+		}
+	}
+	let slot: Noisy = { 0: "old slot" } satisfies Noisy;
+	{
+		let unwound15 = false;
+		try {
+			let v3!: Arguments;
+			const args5: [string] = [slot[0]] satisfies [string];
+			const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["replacing ", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			const old: Noisy = slot;
+			slot = { 0: "new slot" } satisfies Noisy;
+			dropGlue0(old);
+			let v4!: Arguments;
+			const args7: [string] = [slot[0]] satisfies [string];
+			const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["replaced ", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			const held5: Noisy = { 0: "old left" } satisfies Noisy;
+			let s5!: Noisy;
+			let live5 = true;
+			{
+				let unwound13 = false;
+				try {
+					s5 = { 0: "kept right" } satisfies Noisy;
+					live5 = false;
+				} catch (thrown13) {
+					unwound13 = true;
+					unwinding(thrown13, () => {
+						if (live5) {
+							dropGlue0(held5);
+						}
+					});
+					throw thrown13;
+				} finally {
+					if (!unwound13) {
+						if (live5) {
+							dropGlue0(held5);
+						}
+					}
+				}
+			}
+			let pair2: Pair = {
+				left: held5,
+				right: s5
+			} satisfies Pair;
+			{
+				let unwound14 = false;
+				try {
+					const value: Noisy = { 0: "new left" } satisfies Noisy;
+					const old2: Noisy = pair2.left;
+					pair2.left = value;
+					dropGlue0(old2);
+					let v5!: Arguments;
+					const args9: [string, string] = [pair2.left[0], pair2.right[0]] satisfies [string, string];
+					const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt), Fmt.arg(args9[1], Str.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose([
+						"now ",
+						" and ",
+						"\n"
+					], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					print(Fmt.compose(["end of main\n"], [], []));
+					return;
+				} catch (thrown14) {
+					unwound14 = true;
+					unwinding(thrown14, () => {
+						dropGlue5(pair2);
+					});
+					throw thrown14;
+				} finally {
+					if (!unwound14) {
+						dropGlue5(pair2);
+					}
+				}
+			}
+		} catch (thrown15) {
+			unwound15 = true;
+			unwinding(thrown15, () => {
+				dropGlue0(slot);
+			});
+			throw thrown15;
+		} finally {
+			if (!unwound15) {
+				dropGlue0(slot);
+			}
+		}
+	}
+}

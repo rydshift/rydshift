@@ -1,0 +1,257 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, F64, Str, Fmt, format, print, Vec, some, ok, Result, Tuple } from "@rydshift/mirror";
+import type { Option, Arguments, Argument } from "@rydshift/mirror";
+export function calculateTotalPrice(basePrice: number, taxRate: number): number {
+	return F64.Add.add(basePrice, F64.Mul.mul(basePrice, taxRate));
+}
+export type UserProfile = {
+	firstName: string;
+	lastName: string;
+	emailAddress: Option<string>;
+	phoneNumber: Option<string>;
+	isActive: boolean;
+	accountBalance: number;
+};
+export const UserProfile = {
+	make: function(firstName: string, lastName: string): UserProfile {
+		return {
+			firstName,
+			lastName,
+			emailAddress: null,
+			phoneNumber: null,
+			isActive: true,
+			accountBalance: 0
+		} satisfies UserProfile;
+	},
+	updateEmailAddress: function(self: UserProfile, newEmail: string): undefined {
+		const value: Option<string> = some(newEmail);
+		self.emailAddress = value;
+		return;
+	},
+	addAccountBalance: function(self: UserProfile, amountToAdd: number): undefined {
+		self.accountBalance = self.accountBalance + amountToAdd;
+		return;
+	},
+	getFullName: function(self: UserProfile): string {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string, string] = [self.firstName, self.lastName] satisfies [string, string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" ",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	},
+	calculateLoyaltyPoints: function(self: UserProfile, purchaseAmount: number): number {
+		const basePoints: number = U32.cast(purchaseAmount / 10, "f64");
+		if (self.isActive) {
+			return U32.Mul.mul(basePoints, 2);
+		} else {
+			return basePoints;
+		}
+	}
+};
+export type DatabaseConnection = {
+	connectionString: string;
+	maxPoolSize: number;
+	connectionTimeout: number;
+};
+export const DatabaseConnection = {
+	establishConnection: function(connectionString: string): Result<DatabaseConnection, string> {
+		const defaultPoolSize: number = 10;
+		const defaultTimeout: number = 30;
+		return ok({
+			connectionString,
+			maxPoolSize: defaultPoolSize,
+			connectionTimeout: defaultTimeout
+		} satisfies DatabaseConnection);
+	},
+	updatePoolSettings: function(self: DatabaseConnection, newPoolSize: number, newTimeout: number): undefined {
+		self.maxPoolSize = newPoolSize;
+		self.connectionTimeout = newTimeout;
+		return;
+	}
+};
+export function processUserData(userList: UserProfile[]): string[] {
+	let processedNames: string[] = Vec.new() satisfies string[];
+	loop: for (const item of userList) {
+		const currentUser: UserProfile = item;
+		const fullName: string = UserProfile.getFullName(currentUser);
+		const loyaltyPoints: number = UserProfile.calculateLoyaltyPoints(currentUser, 100);
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string, number] = [fullName, loyaltyPoints] satisfies [string, number];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" - Points: ",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		const userSummary: string = v;
+		Vec.push(processedNames, userSummary);
+	}
+	return processedNames;
+}
+export function main(): undefined {
+	let testUser: UserProfile = UserProfile.make(Fmt.display("john_doe", Str.Display.fmt), Fmt.display("smith_jones", Str.Display.fmt));
+	UserProfile.updateEmailAddress(testUser, Fmt.display("john.doe@example.com", Str.Display.fmt));
+	UserProfile.addAccountBalance(testUser, 250.75);
+	const calculatedTotal: number = calculateTotalPrice(100, .08);
+	const userPoints: number = UserProfile.calculateLoyaltyPoints(testUser, calculatedTotal);
+	let v!: Arguments;
+	const args: [string] = [UserProfile.getFullName(testUser)] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["User: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [testUser.accountBalance] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], F64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["Balance: $", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [userPoints] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["Loyalty Points: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let connection: DatabaseConnection = Result.unwrap(DatabaseConnection.establishConnection(Fmt.display("database://local", Str.Display.fmt)), Str.Debug);
+	let v4!: Arguments;
+	const args7: [number] = [connection.maxPoolSize] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U32.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["connection.max_pool_size = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	DatabaseConnection.updatePoolSettings(connection, 20, 60);
+	let v5!: Arguments;
+	const args9: [[number, number]] = [[connection.maxPoolSize, connection.connectionTimeout] satisfies [number, number]] satisfies [[number, number]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[number, number]>([U32.Debug, U32.Debug]).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["connection settings = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let inactiveUser: UserProfile = UserProfile.make(Fmt.display("grace", Str.Display.fmt), Fmt.display("hopper", Str.Display.fmt));
+	inactiveUser.isActive = false;
+	let v6!: Arguments;
+	const args11: [string[]] = [processUserData([testUser, inactiveUser] satisfies UserProfile[])] satisfies [string[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["process_user_data(users) = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [string[]] = [processUserData(Vec.new() satisfies UserProfile[])] satisfies [string[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["process_user_data(empty) = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}

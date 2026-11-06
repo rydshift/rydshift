@@ -1,0 +1,1424 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U8, U32, Usize, F64, Bool, Str, Fmt, Formatter, print, Vec, some, unwrapSome, Option, Tuple, ref, Iter } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+type Point = {
+	x: number;
+	y: number;
+};
+export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
+}
+export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Point): Point {
+	const copy: Point = self;
+	return {
+		x: copy.x,
+		y: copy.y
+	} satisfies Point;
+}
+export const impl2 = { clone: (arg0: Point) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Point): Point => {
+	const copy2: Point = value;
+	return {
+		x: copy2.x,
+		y: copy2.y
+	} satisfies Point;
+} };
+export function eq(self: Point, other: Point): boolean {
+	return I32.PartialEq.eq(self.x, other.x) && I32.PartialEq.eq(self.y, other.y);
+}
+export const impl5 = { eq: (arg0: Point, arg1: Point) => {
+	return eq(arg0, arg1);
+} };
+type Frame = {
+	origin: Point;
+	size: [number, number];
+	cells: number[];
+	scale: number;
+};
+export function fmt2(self: Frame, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Frame", [
+		"origin",
+		"size",
+		"cells",
+		"scale"
+	], [
+		self.origin,
+		self.size,
+		self.cells,
+		self.scale
+	], [
+		impl0,
+		Tuple.Debug<[number, number]>([U32.Debug, U32.Debug]),
+		Vec.Debug(U8.Debug),
+		F64.Debug
+	]);
+}
+export const impl6 = { fmt: (arg0: Frame, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function clone2(self: Frame): Frame {
+	const copy: Frame = self;
+	const copy2: Point = copy.origin;
+	return {
+		origin: {
+			x: copy2.x,
+			y: copy2.y
+		} satisfies Point,
+		size: Tuple.copy(copy.size),
+		cells: copy.cells.slice(),
+		scale: copy.scale
+	} satisfies Frame;
+}
+export const impl8 = { clone: (arg0: Frame) => {
+	return clone2(arg0);
+} };
+export const impl9 = { clone: (value: Frame): Frame => {
+	const copy3: Frame = value;
+	const copy4: Point = copy3.origin;
+	return {
+		origin: {
+			x: copy4.x,
+			y: copy4.y
+		} satisfies Point,
+		size: Tuple.copy(copy3.size),
+		cells: copy3.cells.slice(),
+		scale: copy3.scale
+	} satisfies Frame;
+} };
+type Profile = {
+	name: string;
+	tags: string[];
+	frame: Frame;
+	level: number;
+};
+export function fmt3(self: Profile, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Profile", [
+		"name",
+		"tags",
+		"frame",
+		"level"
+	], [
+		self.name,
+		self.tags,
+		self.frame,
+		self.level
+	], [
+		Str.Debug,
+		Vec.Debug(Str.Debug),
+		impl6,
+		U8.Debug
+	]);
+}
+export const impl10 = { fmt: (arg0: Profile, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export function clone3(self: Profile): Profile {
+	return {
+		name: Str.Clone.clone(self.name),
+		tags: Vec.Clone(Str.Clone).clone(self.tags),
+		frame: impl8.clone(self.frame),
+		level: U8.Clone.clone(self.level)
+	} satisfies Profile;
+}
+export const impl11 = { clone: (arg0: Profile) => {
+	return clone3(arg0);
+} };
+var ORIGINCell: {
+	v: Point;
+} | undefined;
+function ORIGIN(): Point {
+	if (ORIGINCell === void 0) {
+		ORIGINCell = { v: {
+			x: 0,
+			y: 0
+		} satisfies Point };
+	}
+	return ORIGINCell.v;
+}
+var UNITCell: {
+	v: Frame;
+} | undefined;
+function UNIT(): Frame {
+	if (UNITCell === void 0) {
+		const copy: Point = ORIGIN();
+		UNITCell = { v: {
+			origin: {
+				x: copy.x,
+				y: copy.y
+			} satisfies Point,
+			size: [1, 1] satisfies [number, number],
+			cells: [
+				1,
+				2,
+				3
+			] satisfies number[],
+			scale: 1
+		} satisfies Frame };
+	}
+	return UNITCell.v;
+}
+var PRIMESCell: {
+	v: number[];
+} | undefined;
+function PRIMES(): number[] {
+	if (PRIMESCell === void 0) {
+		PRIMESCell = { v: [
+			2,
+			3,
+			5,
+			7
+		] satisfies number[] };
+	}
+	return PRIMESCell.v;
+}
+var PAIRCell: {
+	v: [number, string];
+} | undefined;
+function PAIR(): [number, string] {
+	if (PAIRCell === void 0) {
+		PAIRCell = { v: [7, "seven"] satisfies [number, string] };
+	}
+	return PAIRCell.v;
+}
+function EMPTY(): number[] {
+	return Vec.new() satisfies number[];
+}
+var TABLECell: {
+	v: number[];
+} | undefined;
+function TABLE(): number[] {
+	if (TABLECell === void 0) {
+		TABLECell = { v: [
+			10,
+			20,
+			30,
+			40
+		] satisfies number[] };
+	}
+	return TABLECell.v;
+}
+var GREETINGCell: {
+	v: string;
+} | undefined;
+function GREETING(): string {
+	if (GREETINGCell === void 0) {
+		GREETINGCell = { v: "hello" };
+	}
+	return GREETINGCell.v;
+}
+type Meters = {
+	0: number;
+};
+const Meters = { doubled: function(self: Meters): number {
+	return I32.Mul.mul(self[0], 2);
+} };
+export function fmt4(self: Meters, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [I32.Debug]);
+}
+export const impl12 = { fmt: (arg0: Meters, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+type Seconds = {
+	0: number;
+};
+const Seconds = { doubled: function(self: Seconds): number {
+	return I32.Mul.mul(self[0], 2);
+} };
+export function fmt5(self: Seconds, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Seconds", [self[0]], [I32.Debug]);
+}
+export const impl13 = { fmt: (arg0: Seconds, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+export function fmt6(self: Meters, formatter: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = formatter;
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["m<", ">"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export const impl14 = { fmt: (arg0: Meters, arg1: Formatter) => {
+	return fmt6(arg0, arg1);
+} };
+export function eq2(self: Meters, other: Meters): boolean {
+	return I32.PartialEq.eq(I32.rem(self[0], 10), I32.rem(other[0], 10));
+}
+export const impl15 = { eq: (arg0: Meters, arg1: Meters) => {
+	return eq2(arg0, arg1);
+} };
+export function fmt7(self: Seconds, formatter: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = formatter;
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["s<", ">"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export const impl17 = { fmt: (arg0: Seconds, arg1: Formatter) => {
+	return fmt7(arg0, arg1);
+} };
+export function eq3(self: Seconds, other: Seconds): boolean {
+	return I32.PartialEq.eq(I32.rem(self[0], 10), I32.rem(other[0], 10));
+}
+export const impl18 = { eq: (arg0: Seconds, arg1: Seconds) => {
+	return eq3(arg0, arg1);
+} };
+type Palette = {};
+var BASECell: {
+	v: number[];
+} | undefined;
+export function BASE(): number[] {
+	if (BASECell === void 0) {
+		BASECell = { v: [
+			10,
+			20,
+			30
+		] satisfies number[] };
+	}
+	return BASECell.v;
+}
+var CORNERCell: {
+	v: Point;
+} | undefined;
+export function CORNER(): Point {
+	if (CORNERCell === void 0) {
+		CORNERCell = { v: {
+			x: 1,
+			y: 1
+		} satisfies Point };
+	}
+	return CORNERCell.v;
+}
+type Square = {};
+var BOUNDSCell: {
+	v: [number, number];
+} | undefined;
+export function BOUNDS(): [number, number] {
+	if (BOUNDSCell === void 0) {
+		BOUNDSCell = { v: [4, 4] satisfies [number, number] };
+	}
+	return BOUNDSCell.v;
+}
+var STARTCell: {
+	v: Point;
+} | undefined;
+export function START(): Point {
+	if (STARTCell === void 0) {
+		STARTCell = { v: {
+			x: 2,
+			y: 2
+		} satisfies Point };
+	}
+	return STARTCell.v;
+}
+export const impl21 = {
+	BOUNDS,
+	START
+};
+function boundsOf<S>(dictionary1: {
+	readonly BOUNDS: () => [number, number];
+	readonly START: () => Point;
+}, drop0?: (value: S) => void): [number, number] {
+	let bounds: [number, number] = dictionary1.BOUNDS().slice() as [number, number];
+	bounds[0] = U32.add(bounds[0], 1);
+	return bounds;
+}
+function structUpdate(): undefined {
+	const copy: Frame = UNIT();
+	const copy2: Point = copy.origin;
+	const base: Frame = {
+		origin: {
+			x: copy2.x,
+			y: copy2.y
+		} satisfies Point,
+		size: Tuple.copy(copy.size),
+		cells: copy.cells.slice(),
+		scale: copy.scale
+	} satisfies Frame;
+	const field: number = 2.5;
+	const copy3: Frame = base;
+	const copy4: Point = copy3.origin;
+	const base2: Frame = {
+		origin: {
+			x: copy4.x,
+			y: copy4.y
+		} satisfies Point,
+		size: Tuple.copy(copy3.size),
+		cells: copy3.cells.slice(),
+		scale: copy3.scale
+	} satisfies Frame;
+	const copy5: Point = base2.origin;
+	let moved: Frame = {
+		scale: field,
+		origin: {
+			x: copy5.x,
+			y: copy5.y
+		} satisfies Point,
+		size: Tuple.copy(base2.size),
+		cells: base2.cells.slice()
+	} satisfies Frame;
+	moved.origin.x = 9;
+	moved.size[0] = 4;
+	Vec.indexMut(moved.cells, 1).v = 200;
+	let v!: Arguments;
+	const args: [Frame] = [base] satisfies [Frame];
+	const args2: Argument[] = [Fmt.arg(args[0], impl6.fmt)] satisfies Argument[];
+	v = Fmt.compose(["base = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Frame] = [moved] satisfies [Frame];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl6.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["moved = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number, number] = [base.scale, moved.scale] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], F64.Display.fmt), Fmt.arg(args5[1], F64.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"scale = ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const field2: number = 3;
+	const copy6: Point = moved.origin;
+	const base3: Point = {
+		x: copy6.x,
+		y: copy6.y
+	} satisfies Point;
+	const field3: Point = {
+		y: field2,
+		x: base3.x
+	} satisfies Point;
+	const copy7: Frame = moved;
+	const copy8: Point = copy7.origin;
+	const base4: Frame = {
+		origin: {
+			x: copy8.x,
+			y: copy8.y
+		} satisfies Point,
+		size: Tuple.copy(copy7.size),
+		cells: copy7.cells.slice(),
+		scale: copy7.scale
+	} satisfies Frame;
+	let again: Frame = {
+		origin: field3,
+		size: Tuple.copy(base4.size),
+		cells: base4.cells.slice(),
+		scale: base4.scale
+	} satisfies Frame;
+	Vec.indexMut(again.cells, 0).v = 0;
+	let v4!: Arguments;
+	const args7: [number[], Frame] = [moved.cells, again] satisfies [number[], Frame];
+	const args8: Argument[] = [Fmt.arg(args7[1], impl6.fmt), Fmt.arg(args7[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"again = ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const s: string[] = ["a"] satisfies string[];
+	const copy9: Frame = UNIT();
+	const copy10: Point = copy9.origin;
+	const first: Profile = {
+		name: "ann",
+		tags: s,
+		frame: {
+			origin: {
+				x: copy10.x,
+				y: copy10.y
+			} satisfies Point,
+			size: Tuple.copy(copy9.size),
+			cells: copy9.cells.slice(),
+			scale: copy9.scale
+		} satisfies Frame,
+		level: 1
+	} satisfies Profile;
+	const field4: string = "bob";
+	const field5: number = 2;
+	const base5: Profile = impl11.clone(first);
+	const copy11: Frame = base5.frame;
+	const copy12: Point = copy11.origin;
+	let second: Profile = {
+		name: field4,
+		level: field5,
+		tags: base5.tags,
+		frame: {
+			origin: {
+				x: copy12.x,
+				y: copy12.y
+			} satisfies Point,
+			size: Tuple.copy(copy11.size),
+			cells: copy11.cells.slice(),
+			scale: copy11.scale
+		} satisfies Frame
+	} satisfies Profile;
+	Vec.push(second.tags, "b");
+	Vec.indexMut(second.frame.cells, 2).v = 9;
+	let v5!: Arguments;
+	const args9: [Profile] = [first] satisfies [Profile];
+	const args10: Argument[] = [Fmt.arg(args9[0], impl10.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["first = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Profile] = [second] satisfies [Profile];
+	const args12: Argument[] = [Fmt.arg(args11[0], impl10.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["second = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const field6: number = 3;
+	const base6: Profile = first;
+	const copy13: Frame = base6.frame;
+	const copy14: Point = copy13.origin;
+	const third: Profile = {
+		level: field6,
+		name: base6.name,
+		tags: base6.tags,
+		frame: {
+			origin: {
+				x: copy14.x,
+				y: copy14.y
+			} satisfies Point,
+			size: Tuple.copy(copy13.size),
+			cells: copy13.cells.slice(),
+			scale: copy13.scale
+		} satisfies Frame
+	} satisfies Profile;
+	let v7!: Arguments;
+	const args13: [Profile] = [third] satisfies [Profile];
+	const args14: Argument[] = [Fmt.arg(args13[0], impl10.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["third = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [string, string, number] = [
+		second.name,
+		third.name,
+		U8.Add.add(second.level, third.level)
+	] satisfies [string, string, number];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], Str.Display.fmt),
+		Fmt.arg(args15[1], Str.Display.fmt),
+		Fmt.arg(args15[2], U8.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"levels = ",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	return;
+}
+function constants(): undefined {
+	const copy: Point = ORIGIN();
+	let local: Point = {
+		x: copy.x,
+		y: copy.y
+	} satisfies Point;
+	local.x = 5;
+	let v!: Arguments;
+	const copy2: Point = ORIGIN();
+	const args: [Point, Point] = [{
+		x: copy2.x,
+		y: copy2.y
+	} satisfies Point, local] satisfies [Point, Point];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt), Fmt.arg(args[1], impl0.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"origin = ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let primes: number[] = PRIMES().slice();
+	Vec.indexMut(primes, 0).v = 11;
+	const slice: number[] = primes;
+	Vec.reverse(Vec.sliceMut(slice, 0, Vec.len(slice)));
+	let v2!: Arguments;
+	const args3: [number[], number[]] = [PRIMES().slice(), primes] satisfies [number[], number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args3[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"primes = ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const copy3: Frame = UNIT();
+	const copy4: Point = copy3.origin;
+	let unit: Frame = {
+		origin: {
+			x: copy4.x,
+			y: copy4.y
+		} satisfies Point,
+		size: Tuple.copy(copy3.size),
+		cells: copy3.cells.slice(),
+		scale: copy3.scale
+	} satisfies Frame;
+	Vec.indexMut(unit.cells, 0).v = 99;
+	unit.size[1] = 8;
+	let v3!: Arguments;
+	const copy5: Frame = UNIT();
+	const copy6: Point = copy5.origin;
+	const args5: [Frame, Frame] = [{
+		origin: {
+			x: copy6.x,
+			y: copy6.y
+		} satisfies Point,
+		size: Tuple.copy(copy5.size),
+		cells: copy5.cells.slice(),
+		scale: copy5.scale
+	} satisfies Frame, unit] satisfies [Frame, Frame];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl6.fmt), Fmt.arg(args5[1], impl6.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"unit = ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let pair: [number, string] = PAIR().slice() as [number, string];
+	pair[0] = I32.add(pair[0], 1);
+	let v4!: Arguments;
+	const args7: [[number, string], [number, string]] = [PAIR().slice() as [number, string], pair] satisfies [[number, string], [number, string]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number, string]>([I32.Debug, Str.Debug]).fmt), Fmt.arg(args7[1], Tuple.Debug<[number, string]>([I32.Debug, Str.Debug]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"pair = ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let grown: number[] = EMPTY();
+	Vec.push(grown, 1);
+	const fresh: number[] = EMPTY();
+	let v5!: Arguments;
+	const args9: [number, number[], number[]] = [
+		Vec.len(EMPTY()),
+		grown,
+		fresh
+	] satisfies [number, number[], number[]];
+	const args10: Argument[] = [
+		Fmt.arg(args9[1], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args9[2], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args9[0], Usize.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"empty = ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let rows: number[][] = Array.from({ length: 3 }, () => {
+		return EMPTY();
+	});
+	Vec.push(Vec.index(rows, 0), 4);
+	Vec.push(Vec.index(rows, 2), 5);
+	let v6!: Arguments;
+	const args11: [number, number[][]] = [Vec.len(EMPTY()), rows] satisfies [number, number[][]];
+	const args12: Argument[] = [Fmt.arg(args11[1], Vec.Debug(Vec.Debug(U32.Debug)).fmt), Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"rows = ",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let names: Option<string>[] = Array.from({ length: 2 }, () => {
+		return NO_NAME();
+	});
+	const value: Option<string> = some("set");
+	Vec.indexMut(names, 1).v = value;
+	let v7!: Arguments;
+	const args13: [Option<string>[]] = [names] satisfies [Option<string>[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Option.Debug(Str.Debug)).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["names = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let table: number[] = TABLE().slice();
+	Vec.indexMut(table, 3).v = 0;
+	let v8!: Arguments;
+	const args15: [number, number[], number[], string] = [
+		Iter.sum(Vec.iter(TABLE()), U32),
+		TABLE(),
+		table,
+		GREETING()
+	] satisfies [number, number[], number[], string];
+	const args16: Argument[] = [
+		Fmt.arg(args15[1], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args15[2], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args15[3], Str.Display.fmt),
+		Fmt.arg(args15[0], U32.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"static = ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	return;
+}
+function NO_NAME(): Option<string> {
+	return null;
+}
+function macroImpls(): undefined {
+	const near: Meters = { 0: 12 } satisfies Meters;
+	const far: Meters = { 0: 42 } satisfies Meters;
+	let v!: Arguments;
+	const args: [Seconds, Meters, Meters] = [
+		{ 0: 7 } satisfies Seconds,
+		near,
+		far
+	] satisfies [Seconds, Meters, Meters];
+	const args2: Argument[] = [
+		Fmt.arg(args[1], impl14.fmt),
+		Fmt.arg(args[2], impl14.fmt),
+		Fmt.arg(args[0], impl17.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"display = ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [boolean, boolean] = [eq2(near, far), eq3({ 0: 1 } satisfies Seconds, { 0: 2 } satisfies Seconds)] satisfies [boolean, boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"equal = ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number, Meters] = [I32.Add.add(Meters.doubled(far), Seconds.doubled({ 0: 3 } satisfies Seconds)), near] satisfies [number, Meters];
+	const args6: Argument[] = [Fmt.arg(args5[1], impl12.fmt), Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"debug = ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+function associated(): undefined {
+	let base: number[] = BASE().slice();
+	Vec.indexMut(base, 0).v = 0;
+	const copy: Point = CORNER();
+	let corner: Point = {
+		x: copy.x,
+		y: copy.y
+	} satisfies Point;
+	corner.y = 7;
+	let v!: Arguments;
+	const s: number[] = BASE().slice();
+	const copy2: Point = CORNER();
+	const args: [number[], Point, number[], Point] = [
+		s,
+		{
+			x: copy2.x,
+			y: copy2.y
+		} satisfies Point,
+		base,
+		corner
+	] satisfies [number[], Point, number[], Point];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args[2], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args[1], impl0.fmt),
+		Fmt.arg(args[3], impl0.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"palette = ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const copy3: Point = impl21.START();
+	let start: Point = {
+		x: copy3.x,
+		y: copy3.y
+	} satisfies Point;
+	start.x = -1;
+	let bounds: [number, number] = impl21.BOUNDS().slice() as [number, number];
+	bounds[1] = 0;
+	let v2!: Arguments;
+	const copy4: Point = impl21.START();
+	const args3: [Point, [number, number], Point, [number, number]] = [
+		{
+			x: copy4.x,
+			y: copy4.y
+		} satisfies Point,
+		impl21.BOUNDS().slice() as [number, number],
+		start,
+		bounds
+	] satisfies [Point, [number, number], Point, [number, number]];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], impl0.fmt),
+		Fmt.arg(args3[2], impl0.fmt),
+		Fmt.arg(args3[1], Tuple.Debug<[number, number]>([U32.Debug, U32.Debug]).fmt),
+		Fmt.arg(args3[3], Tuple.Debug<[number, number]>([U32.Debug, U32.Debug]).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"square = ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [[number, number], [number, number], [number, number]] = [
+		boundsOf<Square>(impl21),
+		boundsOf<Square>(impl21),
+		impl21.BOUNDS().slice() as [number, number]
+	] satisfies [[number, number], [number, number], [number, number]];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Tuple.Debug<[number, number]>([U32.Debug, U32.Debug]).fmt),
+		Fmt.arg(args5[1], Tuple.Debug<[number, number]>([U32.Debug, U32.Debug]).fmt),
+		Fmt.arg(args5[2], Tuple.Debug<[number, number]>([U32.Debug, U32.Debug]).fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"generic = ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	return;
+}
+function nestedOptions(): undefined {
+	const outer: Option<Option<number>> = some(some(1));
+	let copy: Option<Option<number>> = outer;
+	let inner!: Ref<Option<number>>;
+	let patternValue: Ref<Option<Option<number>>> = ref(() => {
+		return copy;
+	}, (value: Option<Option<number>>) => {
+		copy = value;
+	});
+	if (true && patternValue.v !== null && (inner = ref(() => {
+		return unwrapSome<Option<number>>(patternValue.v);
+	}, (value2: Option<number>) => {
+		return patternValue.v = some(value2);
+	}), true)) {
+		inner.v = null;
+	}
+	let v!: Arguments;
+	const args: [Option<Option<number>>, Option<Option<number>>] = [outer, copy] satisfies [Option<Option<number>>, Option<Option<number>>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Option.Debug(I32.Debug)).fmt), Fmt.arg(args[1], Option.Debug(Option.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"nested = ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let other: Option<Option<number>> = outer;
+	let number_!: Ref<number>;
+	let patternValue2: Ref<Option<Option<number>>> = ref(() => {
+		return other;
+	}, (value3: Option<Option<number>>) => {
+		other = value3;
+	});
+	if (true && patternValue2.v !== null && true && unwrapSome<Option<number>>(patternValue2.v) !== null && (number_ = ref(() => {
+		return unwrapSome<number>(unwrapSome<Option<number>>(patternValue2.v));
+	}, (value4: number) => {
+		return patternValue2.v = some(some(value4));
+	}), true)) {
+		number_.v = I32.add(number_.v, 1);
+	}
+	let v2!: Arguments;
+	const args3: [Option<Option<number>>, Option<Option<number>>] = [outer, other] satisfies [Option<Option<number>>, Option<Option<number>>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Option.Debug(I32.Debug)).fmt), Fmt.arg(args3[1], Option.Debug(Option.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"nested = ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export function main(): undefined {
+	structUpdate();
+	constants();
+	macroImpls();
+	associated();
+	nestedOptions();
+	return;
+}

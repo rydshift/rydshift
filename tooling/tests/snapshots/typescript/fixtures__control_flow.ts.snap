@@ -1,0 +1,937 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Bool, Str, Fmt, print, Vec, some, panic, Option, Tuple, Range, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, OrderingType } from "@rydshift/mirror";
+export function findFor(values: number[], target: number): number {
+	loop: for (const item of values) {
+		const value: number = item;
+		if (I32.PartialEq.eq(value, target)) {
+			return value;
+		}
+	}
+	return -1;
+}
+export function findWhile(limit: number): number {
+	let current: number = 0;
+	loop: while (true) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(current, limit);
+		if (false || ordering === "Less") {
+			const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(I32.Mul.mul(current, current), 20);
+			if (false || ordering2 === "Greater") {
+				return current;
+			}
+			current = I32.add(current, 1);
+		} else {
+			break loop;
+		}
+	}
+	return -1;
+}
+export function returnFromLoop(value: number): number {
+	loop: while (true) {
+		if (false) {
+			continue loop;
+		}
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value, 0);
+		if (false || ordering === "Greater" || ordering === "Equal") {
+			return I32.Add.add(value, 1);
+		}
+		return -1;
+	}
+}
+export function classifyReturn(value: number): string {
+	let matched: boolean = false;
+	if (!matched && value === 0) {
+		matched = true;
+		if (true) {
+			return "zero";
+		}
+		return "unreachable";
+	}
+	if (!matched && true && 1 <= value && value <= 9) {
+		matched = true;
+		return "small";
+	}
+	if (!matched && true) {
+		matched = true;
+		return "other";
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function nestedReturn(enabled: boolean): number {
+	if (enabled) {
+		return 7;
+	}
+	return 9;
+}
+export function whileControls(limit: number): number[] {
+	let values: number[] = Vec.new() satisfies number[];
+	let current: number = 0;
+	loop: while (true) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(current, limit);
+		if (false || ordering === "Less") {
+			current = I32.add(current, 1);
+			if (I32.PartialEq.eq(I32.rem(current, 2), 0)) {
+				continue loop;
+			}
+			const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(current, 7);
+			if (false || ordering2 === "Greater") {
+				break loop;
+			}
+			Vec.push(values, current);
+		} else {
+			break loop;
+		}
+	}
+	return values;
+}
+export function forControls(limit: number): number[] {
+	let values: number[] = Vec.new() satisfies number[];
+	loop: for (const item of Range.new(0, limit)) {
+		const current: number = item;
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(current, 2);
+		if (false || ordering === "Less") {
+			continue loop;
+		}
+		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(current, 5);
+		if (false || ordering2 === "Greater") {
+			break loop;
+		}
+		Vec.push(values, current);
+	}
+	return values;
+}
+export function loopControls(limit: number): [number[], number] {
+	let values: number[] = Vec.new() satisfies number[];
+	let current: number = 0;
+	let v!: number;
+	loop: while (true) {
+		current = I32.add(current, 1);
+		if (I32.PartialEq.eq(I32.rem(current, 3), 0)) {
+			continue loop;
+		}
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(current, limit);
+		if (false || ordering === "Greater" || ordering === "Equal") {
+			v = current;
+			break loop;
+		}
+		Vec.push(values, current);
+	}
+	const stopped: number = v;
+	return [values, stopped] satisfies [number[], number];
+}
+export function labeledGrid(stop: number): [number, number][] {
+	let seen: [number, number][] = Vec.new() satisfies [number, number][];
+	loop: for (const item of Range.new(0, 4)) {
+		const row: number = item;
+		loop2: for (const item2 of Range.new(0, 4)) {
+			const column: number = item2;
+			if (I32.PartialEq.eq(column, 1)) {
+				continue loop2;
+			}
+			const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(I32.Add.add(row, column), stop);
+			if (false || ordering === "Greater" || ordering === "Equal") {
+				break loop;
+			}
+			Vec.push(seen, [row, column] satisfies [number, number]);
+		}
+	}
+	return seen;
+}
+export function labeledContinue(limit: number): [number, number][] {
+	let seen: [number, number][] = Vec.new() satisfies [number, number][];
+	loop: for (const item of Range.new(0, limit)) {
+		const row: number = item;
+		loop2: for (const item2 of Range.new(0, 3)) {
+			const column: number = item2;
+			if (I32.PartialEq.eq(column, 1)) {
+				continue loop;
+			}
+			Vec.push(seen, [row, column] satisfies [number, number]);
+		}
+	}
+	return seen;
+}
+export function labeledValue(limit: number): number {
+	loop: while (true) {
+		loop2: for (const item of Range.new(0, 10)) {
+			const value: number = item;
+			const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value, limit);
+			if (false || ordering === "Greater" || ordering === "Equal") {
+				return I32.Mul.mul(value, 2);
+				break loop;
+			}
+		}
+	}
+}
+export function expressionValues(condition: boolean, value: number): [number, number, number] {
+	const c: boolean = condition;
+	let v3!: number;
+	if (c) {
+		v3 = 1;
+	} else {
+		v3 = 2;
+	}
+	const conditional: number = I32.Add.add(v3, 1);
+	let v4!: number;
+	const factor: number = 2;
+	v4 = I32.Mul.mul(factor, 3);
+	const block: number = v4;
+	let v5!: number;
+	let matched: boolean = false;
+	if (!matched && value === 0) {
+		matched = true;
+		v5 = 10;
+	}
+	if (!matched && true) {
+		matched = true;
+		v5 = 20;
+	}
+	if (!matched) {
+		v5 = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const matched2: number = consume(v5);
+	return [
+		conditional,
+		block,
+		matched2
+	] satisfies [number, number, number];
+}
+export function consume(value: number): number {
+	return I32.Add.add(value, 3);
+}
+export function closureReturn(values: number[]): number[] {
+	return Iter.collectVec(Iter.map(Vec.iter(values), (value: number): number => {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value, 0);
+		if (false || ordering === "Less") {
+			return 0;
+		}
+		return I32.Mul.mul(value, 2);
+	}));
+}
+export function complexWhile(left: number, right: number): number[] {
+	let values: number[] = Vec.new() satisfies number[];
+	loop: while (true) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(left, 8);
+		let b: boolean = false || ordering === "Less";
+		if (b) {
+			const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(right, 0);
+			b = false || ordering2 === "Greater";
+		}
+		let b3: boolean = b;
+		let v!: boolean;
+		if (b3) {
+			left = I32.add(left, 1);
+			let b2: boolean = I32.PartialEq.eq(I32.rem(left, 2), 0);
+			if (!b2) {
+				const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(right, 2);
+				b2 = false || ordering3 === "Greater";
+			}
+			v = b2;
+			b3 = v;
+		}
+		if (b3) {
+			Vec.push(values, I32.Add.add(left, right));
+			right = I32.sub(right, 1);
+		} else {
+			break loop;
+		}
+	}
+	return values;
+}
+export function pushAndGet(log: number[], value: number): number {
+	Vec.push(log, value);
+	return value;
+}
+export function operandOrder(): [number, number[]] {
+	let log: number[] = Vec.new() satisfies number[];
+	const s: number = pushAndGet(log, 1);
+	let v!: number;
+	Vec.push(log, 2);
+	v = 2;
+	const total: number = I32.Add.add(s, v);
+	return [total, log] satisfies [number, number[]];
+}
+export function letElse(value: Option<number>): number {
+	let number_!: number;
+	if (!(true && value !== null && (number_ = value, true))) {
+		return -1;
+	}
+	return I32.Mul.mul(number_, 2);
+}
+export function shadowing(value: number): [number, number] {
+	const original: number = value;
+	const value2: number = I32.Add.add(value, 1);
+	let v!: number;
+	const value3: number = I32.Mul.mul(value2, 2);
+	v = I32.Add.add(value3, 1);
+	const inner: number = v;
+	return [I32.Add.add(original, value2), inner] satisfies [number, number];
+}
+export function main(): undefined {
+	const values: number[] = [
+		1,
+		3,
+		5
+	] satisfies number[];
+	loop: for (const item of [
+		1,
+		5,
+		9
+	] satisfies number[]) {
+		const target: number = item;
+		let v!: Arguments;
+		const args: [number, number] = [findFor(values, target), target] satisfies [number, number];
+		const args2: Argument[] = [Fmt.arg(args[1], I32.Display.fmt), Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"find_for(",
+			") = ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	loop2: for (const item2 of [
+		0,
+		5,
+		10
+	] satisfies number[]) {
+		const limit: number = item2;
+		let v2!: Arguments;
+		const args3: [number, number] = [findWhile(limit), limit] satisfies [number, number];
+		const args4: Argument[] = [Fmt.arg(args3[1], I32.Display.fmt), Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"find_while(",
+			") = ",
+			"\n"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	loop3: for (const item3 of [
+		-2,
+		0,
+		8
+	] satisfies number[]) {
+		const value: number = item3;
+		let v3!: Arguments;
+		const args5: [number, number] = [returnFromLoop(value), value] satisfies [number, number];
+		const args6: Argument[] = [Fmt.arg(args5[1], I32.Display.fmt), Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
+		v3 = Fmt.compose([
+			"return_from_loop(",
+			") = ",
+			"\n"
+		], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+	}
+	loop4: for (const item4 of [
+		0,
+		4,
+		12
+	] satisfies number[]) {
+		const value2: number = item4;
+		let v4!: Arguments;
+		const args7: [string, number] = [classifyReturn(value2), value2] satisfies [string, number];
+		const args8: Argument[] = [Fmt.arg(args7[1], I32.Display.fmt), Fmt.arg(args7[0], Str.Debug.fmt)] satisfies Argument[];
+		v4 = Fmt.compose([
+			"classify_return(",
+			") = ",
+			"\n"
+		], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+	}
+	loop5: for (const item5 of [false, true] satisfies boolean[]) {
+		const enabled: boolean = item5;
+		let v5!: Arguments;
+		const args9: [number, boolean] = [nestedReturn(enabled), enabled] satisfies [number, boolean];
+		const args10: Argument[] = [Fmt.arg(args9[1], Bool.Display.fmt), Fmt.arg(args9[0], I32.Debug.fmt)] satisfies Argument[];
+		v5 = Fmt.compose([
+			"nested_return(",
+			") = ",
+			"\n"
+		], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+	}
+	loop6: for (const item6 of [
+		0,
+		5,
+		12
+	] satisfies number[]) {
+		const limit2: number = item6;
+		let v6!: Arguments;
+		const args11: [number[], number] = [whileControls(limit2), limit2] satisfies [number[], number];
+		const args12: Argument[] = [Fmt.arg(args11[1], I32.Display.fmt), Fmt.arg(args11[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"while_controls(",
+			") = ",
+			"\n"
+		], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+	}
+	loop7: for (const item7 of [
+		1,
+		5,
+		9
+	] satisfies number[]) {
+		const limit3: number = item7;
+		let v7!: Arguments;
+		const args13: [number[], number] = [forControls(limit3), limit3] satisfies [number[], number];
+		const args14: Argument[] = [Fmt.arg(args13[1], I32.Display.fmt), Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+		v7 = Fmt.compose([
+			"for_controls(",
+			") = ",
+			"\n"
+		], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v7);
+	}
+	loop8: for (const item8 of [
+		1,
+		5,
+		8
+	] satisfies number[]) {
+		const limit4: number = item8;
+		let v8!: Arguments;
+		const args15: [[number[], number], number] = [loopControls(limit4), limit4] satisfies [[number[], number], number];
+		const args16: Argument[] = [Fmt.arg(args15[1], I32.Display.fmt), Fmt.arg(args15[0], Tuple.Debug<[number[], number]>([Vec.Debug(I32.Debug), I32.Debug]).fmt)] satisfies Argument[];
+		v8 = Fmt.compose([
+			"loop_controls(",
+			") = ",
+			"\n"
+		], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v8);
+	}
+	loop9: for (const item9 of [
+		1,
+		4,
+		7
+	] satisfies number[]) {
+		const stop: number = item9;
+		let v9!: Arguments;
+		const args17: [[number, number][], number] = [labeledGrid(stop), stop] satisfies [[number, number][], number];
+		const args18: Argument[] = [Fmt.arg(args17[1], I32.Display.fmt), Fmt.arg(args17[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
+		v9 = Fmt.compose([
+			"labeled_grid(",
+			") = ",
+			"\n"
+		], args18, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v9);
+	}
+	loop10: for (const item10 of [
+		0,
+		2,
+		4
+	] satisfies number[]) {
+		const limit5: number = item10;
+		let v10!: Arguments;
+		const args19: [[number, number][], number] = [labeledContinue(limit5), limit5] satisfies [[number, number][], number];
+		const args20: Argument[] = [Fmt.arg(args19[1], I32.Display.fmt), Fmt.arg(args19[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
+		v10 = Fmt.compose([
+			"labeled_continue(",
+			") = ",
+			"\n"
+		], args20, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v10);
+	}
+	loop11: for (const item11 of [
+		0,
+		3,
+		8
+	] satisfies number[]) {
+		const limit6: number = item11;
+		let v11!: Arguments;
+		const args21: [number, number] = [labeledValue(limit6), limit6] satisfies [number, number];
+		const args22: Argument[] = [Fmt.arg(args21[1], I32.Display.fmt), Fmt.arg(args21[0], I32.Debug.fmt)] satisfies Argument[];
+		v11 = Fmt.compose([
+			"labeled_value(",
+			") = ",
+			"\n"
+		], args22, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v11);
+	}
+	loop12: for (const item12 of [false, true] satisfies boolean[]) {
+		const condition: boolean = item12;
+		let v12!: Arguments;
+		const args23: [[number, number, number], boolean] = [expressionValues(condition, 0), condition] satisfies [[number, number, number], boolean];
+		const args24: Argument[] = [Fmt.arg(args23[1], Bool.Display.fmt), Fmt.arg(args23[0], Tuple.Debug<[number, number, number]>([
+			I32.Debug,
+			I32.Debug,
+			I32.Debug
+		]).fmt)] satisfies Argument[];
+		v12 = Fmt.compose([
+			"expression_values(",
+			") = ",
+			"\n"
+		], args24, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v12);
+	}
+	let v13!: Arguments;
+	const args25: [[number, number, number]] = [expressionValues(true, 4)] satisfies [[number, number, number]];
+	const args26: Argument[] = [Fmt.arg(args25[0], Tuple.Debug<[number, number, number]>([
+		I32.Debug,
+		I32.Debug,
+		I32.Debug
+	]).fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["expression_values(other) = ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [number[]] = [closureReturn([
+		-2,
+		0,
+		3
+	] satisfies number[])] satisfies [number[]];
+	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["closure_return = ", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	loop13: for (const item13 of [
+		[0, 4] satisfies [number, number],
+		[3, 2] satisfies [number, number],
+		[8, 2] satisfies [number, number]
+	] satisfies [number, number][]) {
+		const pair: [number, number] = item13;
+		let v15!: Arguments;
+		const args29: [number[], [number, number]] = [complexWhile(pair[0], pair[1]), pair] satisfies [number[], [number, number]];
+		const args30: Argument[] = [Fmt.arg(args29[1], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt), Fmt.arg(args29[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+		v15 = Fmt.compose([
+			"complex_while(",
+			") = ",
+			"\n"
+		], args30, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v15);
+	}
+	let v16!: Arguments;
+	const args31: [[number, number[]]] = [operandOrder()] satisfies [[number, number[]]];
+	const args32: Argument[] = [Fmt.arg(args31[0], Tuple.Debug<[number, number[]]>([I32.Debug, Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["operand_order = ", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	loop14: for (const item14 of [
+		null,
+		some(0),
+		some(6)
+	] satisfies Option<number>[]) {
+		const value3: Option<number> = item14;
+		let v17!: Arguments;
+		const args33: [number, Option<number>] = [letElse(value3), value3] satisfies [number, Option<number>];
+		const args34: Argument[] = [Fmt.arg(args33[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args33[0], I32.Debug.fmt)] satisfies Argument[];
+		v17 = Fmt.compose([
+			"let_else(",
+			") = ",
+			"\n"
+		], args34, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v17);
+	}
+	loop15: for (const item15 of [
+		-1,
+		0,
+		4
+	] satisfies number[]) {
+		const value4: number = item15;
+		let v18!: Arguments;
+		const args35: [[number, number], number] = [shadowing(value4), value4] satisfies [[number, number], number];
+		const args36: Argument[] = [Fmt.arg(args35[1], I32.Display.fmt), Fmt.arg(args35[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
+		v18 = Fmt.compose([
+			"shadowing(",
+			") = ",
+			"\n"
+		], args36, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v18);
+	}
+	let v19!: Arguments;
+	let v20!: number;
+	const increment: number = 3;
+	v20 = I32.Add.add(increment, 1);
+	const args37: [number] = [I32.Mul.mul(5, v20)] satisfies [number];
+	const args38: Argument[] = [Fmt.arg(args37[0], I32.Debug.fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["block operand = ", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	let v21!: Arguments;
+	let v22!: number;
+	let patternValue: number = 2;
+	let matched: boolean = false;
+	if (!matched && patternValue === 1) {
+		matched = true;
+		v22 = 10;
+	}
+	if (!matched && true) {
+		matched = true;
+		v22 = 20;
+	}
+	if (!matched) {
+		v22 = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const args39: [number] = [I32.Add.add(2, v22)] satisfies [number];
+	const args40: Argument[] = [Fmt.arg(args39[0], I32.Debug.fmt)] satisfies Argument[];
+	v21 = Fmt.compose(["match operand = ", "\n"], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v21);
+	let v23!: Arguments;
+	const c: boolean = true;
+	let v26!: number;
+	if (c) {
+		v26 = 4;
+	} else {
+		v26 = 5;
+	}
+	const args41: [number] = [I32.Mul.mul(2, v26)] satisfies [number];
+	const args42: Argument[] = [Fmt.arg(args41[0], I32.Debug.fmt)] satisfies Argument[];
+	v23 = Fmt.compose(["if operand = ", "\n"], args42, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v23);
+	return;
+}

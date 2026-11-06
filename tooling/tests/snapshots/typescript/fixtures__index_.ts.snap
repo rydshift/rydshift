@@ -1,0 +1,24 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Fmt, print } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { value } from "./index_/inner.ts";
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [U32.Add.add(value(), 1)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["index ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

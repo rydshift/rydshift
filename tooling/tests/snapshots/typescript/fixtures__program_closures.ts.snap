@@ -1,0 +1,1170 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U64, Usize, F64, Str, Fmt, Closure, format, print, Vec, unwinding, Option, Tuple, Rc, Cell, RefCell, BorrowRef, BorrowRefMut, Ordering, HashMap } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Entry, RandomState, Remade } from "@rydshift/mirror";
+function dropGlue0(value: Option<(arg0: number, arg1: number) => number>): void {
+	if (value !== null) {
+		Closure.drop(value);
+	}
+}
+function dropGlue1(value: Rc<RefCell<string[]>>): void {
+	Rc.drop(value);
+}
+function dropGlue2(value: Rc<Cell<number>>): void {
+	Rc.drop(value);
+}
+function dropGlue4(value: ((arg0: Event) => undefined)[]): void {
+	Vec.dropEach(value, (element) => {
+		Closure.drop(element);
+	});
+}
+function dropGlue3(value: EventBus): void {
+	dropGlue4(value.listeners);
+}
+function dropGlue5(value: ((arg0: string, arg1: string) => OrderingType)[]): void {
+	Vec.dropEach(value, (element) => {
+		Closure.drop(element);
+	});
+}
+function dropGlue6(value: HashMap<string, (arg0: number, arg1: number) => number, RandomState>): void {
+	for (const entry of value) {
+		Closure.drop(entry[1]);
+	}
+}
+function addOffset(offset: number): (arg0: number) => number {
+	const offset2: number = offset;
+	return (value: number): number => {
+		return I32.Add.add(value, offset2);
+	};
+}
+function counter(start: number, step: number): Remade<() => number> {
+	let value: number = start;
+	const make = (value2: number, step2: number): Remade<() => number> => {
+		return Closure.remade((): number => {
+			const result: number = value2;
+			value2 = I32.add(value2, step2);
+			return result;
+		}, (): Remade<() => number> => {
+			const made: [number, number] = Tuple.Clone<[number, number]>([I32.Clone, I32.Clone], [void 0, void 0]).clone([value2, step2]);
+			return make(made[0], made[1]);
+		});
+	};
+	return make(value, step);
+}
+function boxedScale(scale: number): (arg0: number) => number {
+	let v!: (arg0: number) => number;
+	const scale2: number = scale;
+	v = (value: number): number => {
+		return I32.Mul.mul(value, scale2);
+	};
+	return v;
+}
+function compose<
+	A,
+	B,
+	C,
+	F extends (arg0: B) => C,
+	G extends (arg0: A) => B
+>(outer: F, inner: G, drop0?: (value: A) => void, drop1?: (value: B) => void, drop2?: (value: C) => void, drop3?: (value: F) => void, drop4?: (value: G) => void): (arg0: A) => C {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					live = false;
+					live2 = false;
+					const outer2: F = outer;
+					const inner2: G = inner;
+					let owned = true;
+					let owned2 = true;
+					return Closure.owning((value: A): C => {
+						let live3 = true;
+						{
+							let unwound = false;
+							try {
+								live3 = false;
+								return outer2(inner2(value));
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (live3) {
+										if (drop0 !== void 0) {
+											drop0(value);
+										}
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (live3) {
+										if (drop0 !== void 0) {
+											drop0(value);
+										}
+									}
+								}
+							}
+						}
+					}, (): void => {
+						if (owned) {
+							if (drop3 !== void 0) {
+								drop3(outer2);
+							}
+						}
+						if (owned2) {
+							if (drop4 !== void 0) {
+								drop4(inner2);
+							}
+						}
+					});
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop4 !== void 0) {
+								drop4(inner);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop4 !== void 0) {
+								drop4(inner);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop3 !== void 0) {
+						drop3(outer);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop3 !== void 0) {
+						drop3(outer);
+					}
+				}
+			}
+		}
+	}
+}
+function curryAdd(left: number): (arg0: number) => number {
+	const left2: number = left;
+	return (right: number): number => {
+		return I32.Add.add(left2, right);
+	};
+}
+function consumeOnce(prefix: string): Remade<(arg0: string) => string> {
+	const make = (prefix2: string): Remade<(arg0: string) => string> => {
+		return Closure.remade((suffix: string): string => {
+			return Str.pushStr(prefix2, suffix);
+		}, (): Remade<(arg0: string) => string> => {
+			const made: [string] = Tuple.Clone<[string]>([Str.Clone], [void 0]).clone([prefix2]);
+			return make(made[0]);
+		});
+	};
+	return make(prefix);
+}
+type Memoizer<F> = {
+	calculation: F;
+	cache: HashMap<bigint, bigint, RandomState>;
+};
+const Memoizer = {
+	make: function<F extends (arg0: bigint) => bigint>(calculation: F, drop0?: (value: F) => void): Memoizer<F> {
+		let live = true;
+		{
+			let unwound2 = false;
+			try {
+				live = false;
+				const held: F = calculation;
+				let s!: HashMap<bigint, bigint, RandomState>;
+				let live2 = true;
+				{
+					let unwound = false;
+					try {
+						s = HashMap.new(U64.Hash, U64.PartialEq, {
+							size: 16,
+							copy: true,
+							freeze: true,
+							name: "(u64, u64)"
+						}, HashMap.WIDE) satisfies HashMap<bigint, bigint, RandomState>;
+						live2 = false;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (live2) {
+								if (drop0 !== void 0) {
+									drop0(held);
+								}
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (live2) {
+								if (drop0 !== void 0) {
+									drop0(held);
+								}
+							}
+						}
+					}
+				}
+				return {
+					calculation: held,
+					cache: s
+				} satisfies Memoizer<F>;
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(calculation);
+						}
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(calculation);
+						}
+					}
+				}
+			}
+		}
+	},
+	value: function<F extends (arg0: bigint) => bigint>(self: Memoizer<F>, argument: bigint, drop0?: (value: F) => void): bigint {
+		const s: Entry<bigint, bigint> = HashMap.entry(self.cache, argument);
+		const make = (): Remade<() => bigint> => {
+			return Closure.remade((): bigint => {
+				return self.calculation(argument);
+			}, (): Remade<() => bigint> => {
+				const made: [] = Tuple.Clone<[]>([], []).clone([]);
+				return make();
+			});
+		};
+		return HashMap.orInsertWith(s, make()).v;
+	}
+};
+function factorial(number_: bigint): bigint {
+	const ordering: Option<OrderingType> = U64.PartialOrd.partialCmp(number_, 2n);
+	if (false || ordering === "Less") {
+		return 1n;
+	} else {
+		return U64.Mul.mul(number_, factorial(U64.sub(number_, 1n)));
+	}
+}
+function callRecursive(function_: (arg0: bigint) => bigint, number_: bigint): bigint {
+	return function_(number_);
+}
+function foldDown(number_: bigint, combine: (arg0: bigint, arg1: bigint) => bigint): bigint {
+	if (U64.PartialEq.eq(number_, 0n)) {
+		return 0n;
+	} else {
+		return combine(number_, foldDown(U64.sub(number_, 1n), combine));
+	}
+}
+type Event = {
+	name: string;
+	amount: number;
+};
+export function fmt(self: Event, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Event", ["name", "amount"], [self.name, self.amount], [Str.Debug, I32.Debug]);
+}
+export const impl1 = { fmt: (arg0: Event, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+type Listener = (arg0: Event) => undefined;
+type Comparator = (arg0: string, arg1: string) => OrderingType;
+type EventBus = {
+	listeners: ((arg0: Event) => undefined)[];
+};
+const EventBus = {
+	subscribe: function<Parameter0 extends (arg0: Event) => undefined>(self: EventBus, listener: Parameter0, drop0?: (value: Parameter0) => void): undefined {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				const s: ((arg0: Event) => undefined)[] = self.listeners;
+				live = false;
+				Vec.push(s, listener);
+				return;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(listener);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(listener);
+						}
+					}
+				}
+			}
+		}
+	},
+	emit: function(self: EventBus, event: Event): undefined {
+		loop: for (const item of self.listeners) {
+			const listener: (arg0: Event) => undefined = item;
+			listener(event);
+		}
+		return;
+	}
+};
+export function default_(): EventBus {
+	return { listeners: Vec.Default<(arg0: Event) => undefined>().default() satisfies ((arg0: Event) => undefined)[] } satisfies EventBus;
+}
+export const impl2 = { default: () => {
+	return default_();
+} };
+export function main(): undefined {
+	const plusThree: (arg0: number) => number = addOffset(3);
+	const timesFour: (arg0: number) => number = boxedScale(4);
+	let live = true;
+	{
+		let unwound16 = false;
+		try {
+			const s: (arg0: number) => string = (value: number): string => {
+				let v!: string;
+				let v2!: Arguments;
+				const args: [number] = [value] satisfies [number];
+				const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+				v2 = Fmt.compose(["value=", ""], args2, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				v = format(v2);
+				return v;
+			};
+			live = false;
+			const timesFour2: (arg0: number) => number = timesFour;
+			const plusThree2: (arg0: number) => number = plusThree;
+			let owned = true;
+			const pipeline: (arg0: number) => string = compose<number, number, string, (arg0: number) => string, (arg0: number) => number>(s, Closure.owning((value2: number): number => {
+				return timesFour2(plusThree2(value2));
+			}, (): void => {
+				if (owned) {
+					Closure.drop(timesFour2);
+				}
+			}), void 0, void 0, void 0, void 0, (value: (arg0: number) => number): void => {
+				Closure.drop(value);
+			});
+			{
+				let unwound15 = false;
+				try {
+					let v3!: Arguments;
+					const args3: [string] = [pipeline(5)] satisfies [string];
+					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["compose ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					let v4!: Arguments;
+					const args5: [number] = [curryAdd(12)(30)] satisfies [number];
+					const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["curry ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					let next: Remade<() => number> = counter(10, 3);
+					let v5!: Arguments;
+					const args7: [number, number, number] = [
+						next(),
+						next(),
+						next()
+					] satisfies [number, number, number];
+					const args8: Argument[] = [
+						Fmt.arg(args7[0], I32.Display.fmt),
+						Fmt.arg(args7[1], I32.Display.fmt),
+						Fmt.arg(args7[2], I32.Display.fmt)
+					] satisfies Argument[];
+					v5 = Fmt.compose([
+						"counter ",
+						" ",
+						" ",
+						"\n"
+					], args8, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v5);
+					const owned2: Remade<(arg0: string) => string> = consumeOnce("hello ");
+					let v6!: Arguments;
+					const args9: [string] = [owned2("world")] satisfies [string];
+					const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+					v6 = Fmt.compose(["once ", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v6);
+					let calculator: HashMap<string, (arg0: number, arg1: number) => number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+						size: 40,
+						copy: false,
+						freeze: true,
+						name: "(alloc::string::String, alloc::boxed::Box<dyn core::ops::function::Fn(f64, f64) -> f64>)"
+					}, HashMap.WIDE) satisfies HashMap<string, (arg0: number, arg1: number) => number, RandomState>;
+					{
+						let unwound14 = false;
+						try {
+							let tmp!: Option<(arg0: number, arg1: number) => number> | undefined;
+							{
+								let unwound = false;
+								try {
+									const t: Option<(arg0: number, arg1: number) => number> = HashMap.insert(calculator, "add", (left: number, right: number): number => {
+										return F64.Add.add(left, right);
+									}, { value: (value: (arg0: number, arg1: number) => number): void => {
+										Closure.drop(value);
+									} });
+									tmp = t;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (tmp !== void 0) {
+											dropGlue0(tmp);
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (tmp !== void 0) {
+											dropGlue0(tmp);
+										}
+									}
+								}
+							}
+							let tmp2!: Option<(arg0: number, arg1: number) => number> | undefined;
+							{
+								let unwound2 = false;
+								try {
+									const t2: Option<(arg0: number, arg1: number) => number> = HashMap.insert(calculator, "sub", (left2: number, right2: number): number => {
+										return left2 - right2;
+									}, { value: (value: (arg0: number, arg1: number) => number): void => {
+										Closure.drop(value);
+									} });
+									tmp2 = t2;
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (tmp2 !== void 0) {
+											dropGlue0(tmp2);
+										}
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										if (tmp2 !== void 0) {
+											dropGlue0(tmp2);
+										}
+									}
+								}
+							}
+							let tmp3!: Option<(arg0: number, arg1: number) => number> | undefined;
+							{
+								let unwound3 = false;
+								try {
+									const t3: Option<(arg0: number, arg1: number) => number> = HashMap.insert(calculator, "mul", (left3: number, right3: number): number => {
+										return F64.Mul.mul(left3, right3);
+									}, { value: (value: (arg0: number, arg1: number) => number): void => {
+										Closure.drop(value);
+									} });
+									tmp3 = t3;
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (tmp3 !== void 0) {
+											dropGlue0(tmp3);
+										}
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (tmp3 !== void 0) {
+											dropGlue0(tmp3);
+										}
+									}
+								}
+							}
+							let tmp4!: Option<(arg0: number, arg1: number) => number> | undefined;
+							{
+								let unwound4 = false;
+								try {
+									const t4: Option<(arg0: number, arg1: number) => number> = HashMap.insert(calculator, "div", (left4: number, right4: number): number => {
+										return left4 / right4;
+									}, { value: (value: (arg0: number, arg1: number) => number): void => {
+										Closure.drop(value);
+									} });
+									tmp4 = t4;
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (tmp4 !== void 0) {
+											dropGlue0(tmp4);
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (tmp4 !== void 0) {
+											dropGlue0(tmp4);
+										}
+									}
+								}
+							}
+							loop: for (const item of [
+								"add",
+								"sub",
+								"mul",
+								"div"
+							] satisfies string[]) {
+								const name: string = item;
+								let operation!: (arg0: number, arg1: number) => number;
+								let patternValue: Option<(arg0: number, arg1: number) => number> = HashMap.get(calculator, name);
+								if (true && patternValue !== null && (operation = patternValue, true)) {
+									let v7!: Arguments;
+									const args11: [number, string] = [operation(9, 4), name] satisfies [number, string];
+									const args12: Argument[] = [Fmt.arg(args11[1], Str.Display.fmt), Fmt.arg(args11[0], F64.Display.fmt)] satisfies Argument[];
+									v7 = Fmt.compose([
+										"calc ",
+										" ",
+										"\n"
+									], args12, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: 2,
+										debugHex: null
+									}]);
+									print(v7);
+								}
+							}
+							let values: number[] = [
+								1,
+								2,
+								3,
+								4
+							] satisfies number[];
+							let running: number = 0;
+							loop2: for (const item2 of Vec.iterMut(values)) {
+								const value3: Ref<number> = item2;
+								let update: () => undefined = (): undefined => {
+									running = I32.add(running, value3.v);
+									value3.v = I32.add(value3.v, running);
+									return;
+								};
+								update();
+							}
+							let v8!: Arguments;
+							const args13: [number[], number] = [values, running] satisfies [number[], number];
+							const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args13[1], I32.Display.fmt)] satisfies Argument[];
+							v8 = Fmt.compose([
+								"captured ",
+								" ",
+								"\n"
+							], args14, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v8);
+							const calls: Cell<number> = Cell.new(0);
+							let squares: Memoizer<(arg0: bigint) => bigint> = Memoizer.make<(arg0: bigint) => bigint>((number_: bigint): bigint => {
+								Cell.set(calls, I32.Add.add(Cell.get(calls), 1));
+								return U64.Mul.mul(number_, number_);
+							});
+							let v9!: Arguments;
+							const args15: [bigint, bigint, bigint] = [
+								Memoizer.value<(arg0: bigint) => bigint>(squares, 9n),
+								Memoizer.value<(arg0: bigint) => bigint>(squares, 9n),
+								Memoizer.value<(arg0: bigint) => bigint>(squares, 4n)
+							] satisfies [bigint, bigint, bigint];
+							const args16: Argument[] = [
+								Fmt.arg(args15[0], U64.Display.fmt),
+								Fmt.arg(args15[1], U64.Display.fmt),
+								Fmt.arg(args15[2], U64.Display.fmt)
+							] satisfies Argument[];
+							v9 = Fmt.compose([
+								"memo ",
+								" ",
+								" ",
+								"\n"
+							], args16, [
+								{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 2,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}
+							]);
+							print(v9);
+							let v10!: Arguments;
+							const args17: [number] = [Cell.get(calls)] satisfies [number];
+							const args18: Argument[] = [Fmt.arg(args17[0], I32.Display.fmt)] satisfies Argument[];
+							v10 = Fmt.compose(["memo calls ", "\n"], args18, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v10);
+							let v11!: Arguments;
+							const args19: [bigint, bigint] = [callRecursive(factorial, 6n), foldDown(5n, (value4: bigint, rest: bigint): bigint => {
+								return U64.Add.add(value4, rest);
+							})] satisfies [bigint, bigint];
+							const args20: Argument[] = [Fmt.arg(args19[0], U64.Display.fmt), Fmt.arg(args19[1], U64.Display.fmt)] satisfies Argument[];
+							v11 = Fmt.compose([
+								"recursive ",
+								" ",
+								"\n"
+							], args20, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v11);
+							let words: string[] = [
+								"pear",
+								"fig",
+								"banana",
+								"kiwi",
+								"plum"
+							] satisfies string[];
+							const s3: ((arg0: string, arg1: string) => OrderingType)[] = Vec.new() satisfies ((arg0: string, arg1: string) => OrderingType)[];
+							const held: (arg0: string, arg1: string) => OrderingType = (left5: string, right5: string): OrderingType => {
+								return Ordering.then_(Usize.Ord.cmp(Str.len(left5), Str.len(right5)), Str.Ord.cmp(left5, right5));
+							};
+							let s2!: (arg0: string, arg1: string) => OrderingType;
+							let live2 = true;
+							{
+								let unwound5 = false;
+								try {
+									s2 = (left6: string, right6: string): OrderingType => {
+										return Str.Ord.cmp(right6, left6);
+									};
+									live2 = false;
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										if (live2) {
+											Closure.drop(held);
+										}
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										if (live2) {
+											Closure.drop(held);
+										}
+									}
+								}
+							}
+							const comparators: ((arg0: string, arg1: string) => OrderingType)[] = [held, s2] satisfies ((arg0: string, arg1: string) => OrderingType)[];
+							{
+								let unwound13 = false;
+								try {
+									Vec.sortBy(words, (left7: string, right7: string): OrderingType => {
+										return Vec.index(comparators, 0)(left7, right7);
+									}, {
+										size: 16,
+										copy: true,
+										freeze: true,
+										name: "&str"
+									});
+									let v12!: Arguments;
+									const args21: [string[]] = [words] satisfies [string[]];
+									const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+									v12 = Fmt.compose(["sort length ", "\n"], args22, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v12);
+									Vec.sortBy(words, (left8: string, right8: string): OrderingType => {
+										return Vec.index(comparators, 1)(left8, right8);
+									}, {
+										size: 16,
+										copy: true,
+										freeze: true,
+										name: "&str"
+									});
+									let v13!: Arguments;
+									const args23: [string[]] = [words] satisfies [string[]];
+									const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+									v13 = Fmt.compose(["sort reverse ", "\n"], args24, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v13);
+									const log: Rc<RefCell<string[]>> = Rc.new(RefCell.new(Vec.new() satisfies string[]));
+									{
+										let unwound12 = false;
+										try {
+											const total: Rc<Cell<number>> = Rc.new(Cell.new(0));
+											{
+												let unwound11 = false;
+												try {
+													let bus: EventBus = impl2.default();
+													{
+														let unwound10 = false;
+														try {
+															const listenerLog: Rc<RefCell<string[]>> = Rc.Clone<RefCell<string[]>>().clone(log);
+															let live3 = true;
+															{
+																let unwound9 = false;
+																try {
+																	const s4: EventBus = bus;
+																	live3 = false;
+																	const make = (listenerLog2: Rc<RefCell<string[]>>): Remade<(arg0: Event) => undefined> => {
+																		let owned3 = true;
+																		return Closure.remade(Closure.owning((event: Event): undefined => {
+																			let tmp5!: BorrowRefMut<string[]> | undefined;
+																			{
+																				let unwound6 = false;
+																				try {
+																					const t5: BorrowRefMut<string[]> = RefCell.borrowMut(listenerLog2.value);
+																					tmp5 = t5;
+																					return Vec.push(t5.v, Str.Clone.clone(event.name));
+																				} catch (thrown6) {
+																					unwound6 = true;
+																					unwinding(thrown6, () => {
+																						if (tmp5 !== void 0) {
+																							BorrowRefMut.drop(tmp5);
+																						}
+																					});
+																					throw thrown6;
+																				} finally {
+																					if (!unwound6) {
+																						if (tmp5 !== void 0) {
+																							BorrowRefMut.drop(tmp5);
+																						}
+																					}
+																				}
+																			}
+																		}, (): void => {
+																			if (owned3) {
+																				dropGlue1(listenerLog2);
+																			}
+																		}), (): Remade<(arg0: Event) => undefined> => {
+																			const made: [Rc<RefCell<string[]>>] = Tuple.Clone<[Rc<RefCell<string[]>>]>([Rc.Clone<RefCell<string[]>>()], [dropGlue1]).clone([listenerLog2]);
+																			return make(made[0]);
+																		});
+																	};
+																	EventBus.subscribe<Remade<(arg0: Event) => undefined>>(s4, make(listenerLog), (value: Remade<(arg0: Event) => undefined>): void => {
+																		Closure.drop(value);
+																	});
+																	const listenerTotal: Rc<Cell<number>> = Rc.Clone<Cell<number>>().clone(total);
+																	let live4 = true;
+																	{
+																		let unwound8 = false;
+																		try {
+																			const s5: EventBus = bus;
+																			live4 = false;
+																			const make2 = (listenerTotal2: Rc<Cell<number>>): Remade<(arg0: Event) => undefined> => {
+																				let owned4 = true;
+																				return Closure.remade(Closure.owning((event2: Event): undefined => {
+																					return Cell.set(listenerTotal2.value, I32.Add.add(Cell.get(listenerTotal2.value), event2.amount));
+																				}, (): void => {
+																					if (owned4) {
+																						dropGlue2(listenerTotal2);
+																					}
+																				}), (): Remade<(arg0: Event) => undefined> => {
+																					const made2: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue2]).clone([listenerTotal2]);
+																					return make2(made2[0]);
+																				});
+																			};
+																			EventBus.subscribe<Remade<(arg0: Event) => undefined>>(s5, make2(listenerTotal), (value: Remade<(arg0: Event) => undefined>): void => {
+																				Closure.drop(value);
+																			});
+																			EventBus.emit(bus, {
+																				name: "open",
+																				amount: 2
+																			} satisfies Event);
+																			EventBus.emit(bus, {
+																				name: "close",
+																				amount: 5
+																			} satisfies Event);
+																			let tmp6!: BorrowRef<string[]> | undefined;
+																			{
+																				let unwound7 = false;
+																				try {
+																					let v14!: Arguments;
+																					const t6: BorrowRef<string[]> = RefCell.borrow(log.value);
+																					tmp6 = t6;
+																					const args25: [BorrowRef<string[]>, number] = [t6, Cell.get(total.value)] satisfies [BorrowRef<string[]>, number];
+																					const args26: Argument[] = [Fmt.arg(args25[0], BorrowRef.Debug(Vec.Debug(Str.Debug)).fmt), Fmt.arg(args25[1], I32.Display.fmt)] satisfies Argument[];
+																					v14 = Fmt.compose([
+																						"events ",
+																						" ",
+																						"\n"
+																					], args26, [{
+																						arg: 0,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					}, {
+																						arg: 1,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					}]);
+																					print(v14);
+																				} catch (thrown7) {
+																					unwound7 = true;
+																					unwinding(thrown7, () => {
+																						if (tmp6 !== void 0) {
+																							BorrowRef.drop(tmp6);
+																						}
+																					});
+																					throw thrown7;
+																				} finally {
+																					if (!unwound7) {
+																						if (tmp6 !== void 0) {
+																							BorrowRef.drop(tmp6);
+																						}
+																					}
+																				}
+																			}
+																			return;
+																		} catch (thrown8) {
+																			unwound8 = true;
+																			unwinding(thrown8, () => {
+																				if (live4) {
+																					dropGlue2(listenerTotal);
+																				}
+																			});
+																			throw thrown8;
+																		} finally {
+																			if (!unwound8) {
+																				if (live4) {
+																					dropGlue2(listenerTotal);
+																				}
+																			}
+																		}
+																	}
+																} catch (thrown9) {
+																	unwound9 = true;
+																	unwinding(thrown9, () => {
+																		if (live3) {
+																			dropGlue1(listenerLog);
+																		}
+																	});
+																	throw thrown9;
+																} finally {
+																	if (!unwound9) {
+																		if (live3) {
+																			dropGlue1(listenerLog);
+																		}
+																	}
+																}
+															}
+														} catch (thrown10) {
+															unwound10 = true;
+															unwinding(thrown10, () => {
+																dropGlue3(bus);
+															});
+															throw thrown10;
+														} finally {
+															if (!unwound10) {
+																dropGlue3(bus);
+															}
+														}
+													}
+												} catch (thrown11) {
+													unwound11 = true;
+													unwinding(thrown11, () => {
+														dropGlue2(total);
+													});
+													throw thrown11;
+												} finally {
+													if (!unwound11) {
+														dropGlue2(total);
+													}
+												}
+											}
+										} catch (thrown12) {
+											unwound12 = true;
+											unwinding(thrown12, () => {
+												dropGlue1(log);
+											});
+											throw thrown12;
+										} finally {
+											if (!unwound12) {
+												dropGlue1(log);
+											}
+										}
+									}
+								} catch (thrown13) {
+									unwound13 = true;
+									unwinding(thrown13, () => {
+										dropGlue5(comparators);
+									});
+									throw thrown13;
+								} finally {
+									if (!unwound13) {
+										dropGlue5(comparators);
+									}
+								}
+							}
+						} catch (thrown14) {
+							unwound14 = true;
+							unwinding(thrown14, () => {
+								dropGlue6(calculator);
+							});
+							throw thrown14;
+						} finally {
+							if (!unwound14) {
+								dropGlue6(calculator);
+							}
+						}
+					}
+				} catch (thrown15) {
+					unwound15 = true;
+					unwinding(thrown15, () => {
+						Closure.drop(pipeline);
+					});
+					throw thrown15;
+				} finally {
+					if (!unwound15) {
+						Closure.drop(pipeline);
+					}
+				}
+			}
+		} catch (thrown16) {
+			unwound16 = true;
+			unwinding(thrown16, () => {
+				if (live) {
+					Closure.drop(timesFour);
+				}
+			});
+			throw thrown16;
+		} finally {
+			if (!unwound16) {
+				if (live) {
+					Closure.drop(timesFour);
+				}
+			}
+		}
+	}
+}
+export function panicCaseMissingOperation(): undefined {
+	const calculator: HashMap<string, (arg0: number, arg1: number) => number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+		size: 40,
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, alloc::boxed::Box<dyn core::ops::function::Fn(f64, f64) -> f64>)"
+	}, HashMap.WIDE) satisfies HashMap<string, (arg0: number, arg1: number) => number, RandomState>;
+	{
+		let unwound = false;
+		try {
+			const operation: (arg0: number, arg1: number) => number = Option.expect(HashMap.get(calculator, "power"), "operation must exist");
+			let v!: Arguments;
+			const args: [number] = [operation(2, 8)] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], F64.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue6(calculator);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue6(calculator);
+			}
+		}
+	}
+}

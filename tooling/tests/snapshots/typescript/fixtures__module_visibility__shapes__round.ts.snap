@@ -1,0 +1,42 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Fmt, format } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { area as area2 } from "../shapes.ts";
+export function area(radius: number): number {
+	return U32.Mul.mul(U32.Mul.mul(3, radius), radius);
+}
+export function describe(): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number, number] = [area(2), area2(2, 3)] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"round ",
+		" ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}

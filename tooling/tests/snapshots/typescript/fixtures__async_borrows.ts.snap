@@ -1,0 +1,785 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, Usize, Bool, Str, Fmt, format, print, panic, unwinding, RangeInclusive, ref, RefRecord, deref, Future, Waker, Context } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+type Yield = {
+	0: boolean;
+};
+export function poll(self: Yield, context: Context): Poll<undefined> {
+	if (self[0]) {
+		return {
+			tag: "Ready",
+			0: void 0
+		};
+	}
+	self[0] = true;
+	Waker.wake(deref(deref(context).waker));
+	return { tag: "Pending" };
+}
+export const impl0 = { poll: (arg0: Yield, arg1: Context) => {
+	return poll(arg0, arg1);
+} };
+type Record = {
+	value: number;
+	other: number;
+};
+type Borrowed = {
+	value: Ref<number>;
+};
+type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function blockOn<
+	F,
+	Associated0
+>(future: F, dictionary1: {
+	readonly poll: (value: F | (F | Ref<F>), right: Context) => Poll<Associated0>;
+} & {
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: F) => void): Associated0 {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			let pinned!: F;
+			let live2 = false;
+			{
+				let unwound2 = false;
+				try {
+					let v!: F | Ref<F>;
+					live = false;
+					pinned = future;
+					live2 = true;
+					v = ref(() => {
+						return pinned;
+					}, (value: F) => {
+						pinned = value;
+					});
+					let future2: F | Ref<F> = v;
+					let context: Context = Context.fromWaker(Waker.noop());
+					loop: while (true) {
+						let value2!: Associated0;
+						let live3 = false;
+						let patternValue: Poll<Associated0> = dictionary1.poll(future2, context);
+						if (true && patternValue.tag === "Ready" && (value2 = patternValue[0], live3 = true, true)) {
+							{
+								let unwound = false;
+								try {
+									live3 = false;
+									return value2;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live3) {
+											if (dictionary1.Output_drop !== void 0) {
+												dictionary1.Output_drop(value2);
+											}
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live3) {
+											if (dictionary1.Output_drop !== void 0) {
+												dictionary1.Output_drop(value2);
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(pinned);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(pinned);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(future);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(future);
+					}
+				}
+			}
+		}
+	}
+}
+function mutableLocal(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		let value: number = 3;
+		const borrowed: Ref<number> = ref(() => {
+			return value;
+		}, (value2: number) => {
+			value = value2;
+		});
+		let patternValue: Yield = { 0: false } satisfies Yield;
+		let matched: boolean = false;
+		let __awaitee!: Yield;
+		if (!matched && (__awaitee = patternValue, true)) {
+			matched = true;
+			let polled!: Poll<undefined>;
+			while (true) {
+				polled = poll(__awaitee, _taskContext);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			polled[0];
+		}
+		if (!matched) {
+			panic("internal error: entered unreachable code: no match arm matched");
+		}
+		borrowed.v = I32.add(borrowed.v, 4);
+		let v!: Arguments;
+		const args: [number] = [value] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["mutable local ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	});
+}
+function mutableField(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		let record: Record = {
+			value: 5,
+			other: 9
+		} satisfies Record;
+		const place: Record = record;
+		const borrowed: Ref<number> = ref(() => {
+			return place.value;
+		}, (value: number) => {
+			place.value = value;
+		});
+		let patternValue: Yield = { 0: false } satisfies Yield;
+		let matched: boolean = false;
+		let __awaitee!: Yield;
+		if (!matched && (__awaitee = patternValue, true)) {
+			matched = true;
+			let polled!: Poll<undefined>;
+			while (true) {
+				polled = poll(__awaitee, _taskContext);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			polled[0];
+		}
+		if (!matched) {
+			panic("internal error: entered unreachable code: no match arm matched");
+		}
+		borrowed.v = U32.mul(borrowed.v, 2);
+		let v!: Arguments;
+		const args: [number, number] = [record.value, record.other] satisfies [number, number];
+		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"mutable field ",
+			" ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	});
+}
+function sharedLocal(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		const value: string = "shared";
+		const borrowed: string = value;
+		const lengthBefore: number = Str.len(borrowed);
+		let patternValue: Yield = { 0: false } satisfies Yield;
+		let matched: boolean = false;
+		let __awaitee!: Yield;
+		if (!matched && (__awaitee = patternValue, true)) {
+			matched = true;
+			let polled!: Poll<undefined>;
+			while (true) {
+				polled = poll(__awaitee, _taskContext);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			polled[0];
+		}
+		if (!matched) {
+			panic("internal error: entered unreachable code: no match arm matched");
+		}
+		let v!: Arguments;
+		const args: [number, number, string, number] = [
+			Str.len(borrowed),
+			Str.len(value),
+			borrowed,
+			lengthBefore
+		] satisfies [number, number, string, number];
+		const args2: Argument[] = [
+			Fmt.arg(args[2], Str.Display.fmt),
+			Fmt.arg(args[3], Usize.Display.fmt),
+			Fmt.arg(args[0], Usize.Display.fmt),
+			Fmt.arg(args[1], Usize.Display.fmt)
+		] satisfies Argument[];
+		v = Fmt.compose([
+			"shared local ",
+			" ",
+			" ",
+			" ",
+			"\n"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v);
+		return;
+	});
+}
+function borrowInStruct(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		let value: number = 11;
+		const held: Borrowed = { value: ref(() => {
+			return value;
+		}, (value2: number) => {
+			value = value2;
+		}) } satisfies Borrowed;
+		let patternValue: Yield = { 0: false } satisfies Yield;
+		let matched: boolean = false;
+		let __awaitee!: Yield;
+		if (!matched && (__awaitee = patternValue, true)) {
+			matched = true;
+			let polled!: Poll<undefined>;
+			while (true) {
+				polled = poll(__awaitee, _taskContext);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			polled[0];
+		}
+		if (!matched) {
+			panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const place: Ref<number> = held.value;
+		place.v = U32.add(place.v, 6);
+		let v!: Arguments;
+		const args: [number] = [value] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["borrow in struct ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	});
+}
+function borrowedLoop(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		let total: number = 0;
+		loop: for (const item of RangeInclusive.new(1, 3, I32)) {
+			const amount: number = item;
+			const borrowed: Ref<number> = ref(() => {
+				return total;
+			}, (value: number) => {
+				total = value;
+			});
+			let patternValue: Yield = { 0: false } satisfies Yield;
+			let matched: boolean = false;
+			let __awaitee!: Yield;
+			if (!matched && (__awaitee = patternValue, true)) {
+				matched = true;
+				let polled!: Poll<undefined>;
+				while (true) {
+					polled = poll(__awaitee, _taskContext);
+					if (polled.tag !== "Pending") {
+						break;
+					}
+					_taskContext = yield void 0;
+				}
+				polled[0];
+			}
+			if (!matched) {
+				panic("internal error: entered unreachable code: no match arm matched");
+			}
+			borrowed.v = I32.add(borrowed.v, amount);
+			let v!: Arguments;
+			const args: [number, Ref<number>] = [amount, borrowed] satisfies [number, Ref<number>];
+			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], RefRecord.fmt(I32.Display).fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"loop ",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		}
+		let v2!: Arguments;
+		const args3: [number] = [total] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["loop total ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+		return;
+	});
+}
+function droppedSuspended(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		const outer: Noisy = { 0: "suspended outer" } satisfies Noisy;
+		{
+			let unwound2 = false;
+			try {
+				let value: number = 17;
+				const borrowed: Ref<number> = ref(() => {
+					return value;
+				}, (value2: number) => {
+					value = value2;
+				});
+				const inner: Noisy = { 0: "suspended inner" } satisfies Noisy;
+				{
+					let unwound = false;
+					try {
+						let v!: Arguments;
+						const args: [string, Ref<number>] = [outer[0], borrowed] satisfies [string, Ref<number>];
+						const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], RefRecord.fmt(I32.Display).fmt)] satisfies Argument[];
+						v = Fmt.compose([
+							"before suspended ",
+							" ",
+							"\n"
+						], args2, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}, {
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v);
+						let patternValue: Yield = { 0: false } satisfies Yield;
+						let matched: boolean = false;
+						let __awaitee!: Yield;
+						if (!matched && (__awaitee = patternValue, true)) {
+							matched = true;
+							let polled!: Poll<undefined>;
+							while (true) {
+								polled = poll(__awaitee, _taskContext);
+								if (polled.tag !== "Pending") {
+									break;
+								}
+								_taskContext = yield void 0;
+							}
+							polled[0];
+						}
+						if (!matched) {
+							panic("internal error: entered unreachable code: no match arm matched");
+						}
+						borrowed.v = I32.add(borrowed.v, 1);
+						let v2!: Arguments;
+						const args3: [string, Ref<number>] = [inner[0], borrowed] satisfies [string, Ref<number>];
+						const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], RefRecord.fmt(I32.Display).fmt)] satisfies Argument[];
+						v2 = Fmt.compose([
+							"after suspended ",
+							" ",
+							"\n"
+						], args4, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}, {
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v2);
+						return;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue0(inner);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue0(inner);
+						}
+					}
+				}
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					dropGlue0(outer);
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					dropGlue0(outer);
+				}
+			}
+		}
+	});
+}
+function panicsWithBorrow(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		const outer: Noisy = { 0: "panic outer" } satisfies Noisy;
+		{
+			let unwound2 = false;
+			try {
+				let value: number = 23;
+				const borrowed: Ref<number> = ref(() => {
+					return value;
+				}, (value2: number) => {
+					value = value2;
+				});
+				const inner: Noisy = { 0: "panic inner" } satisfies Noisy;
+				{
+					let unwound = false;
+					try {
+						let v!: Arguments;
+						const args: [string, Ref<number>] = [outer[0], borrowed] satisfies [string, Ref<number>];
+						const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], RefRecord.fmt(I32.Display).fmt)] satisfies Argument[];
+						v = Fmt.compose([
+							"before panic ",
+							" ",
+							"\n"
+						], args2, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}, {
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v);
+						let patternValue: Yield = { 0: false } satisfies Yield;
+						let matched: boolean = false;
+						let __awaitee!: Yield;
+						if (!matched && (__awaitee = patternValue, true)) {
+							matched = true;
+							let polled!: Poll<undefined>;
+							while (true) {
+								polled = poll(__awaitee, _taskContext);
+								if (polled.tag !== "Pending") {
+									break;
+								}
+								_taskContext = yield void 0;
+							}
+							polled[0];
+						}
+						if (!matched) {
+							panic("internal error: entered unreachable code: no match arm matched");
+						}
+						borrowed.v = I32.add(borrowed.v, 2);
+						let v2!: Arguments;
+						const args3: [string, Ref<number>] = [inner[0], borrowed] satisfies [string, Ref<number>];
+						const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], RefRecord.fmt(I32.Display).fmt)] satisfies Argument[];
+						v2 = Fmt.compose([
+							"panicking ",
+							" ",
+							"\n"
+						], args4, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}, {
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v2);
+						panic(format(Fmt.compose(["panic with async borrow"], [], [])));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue0(inner);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue0(inner);
+						}
+					}
+				}
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					dropGlue0(outer);
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					dropGlue0(outer);
+				}
+			}
+		}
+	});
+}
+export function main(): undefined {
+	blockOn(mutableLocal(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
+		return Future.Future.poll(value, deref(right));
+	} });
+	blockOn(mutableField(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
+		return Future.Future.poll(value, deref(right));
+	} });
+	blockOn(sharedLocal(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
+		return Future.Future.poll(value, deref(right));
+	} });
+	blockOn(borrowInStruct(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
+		return Future.Future.poll(value, deref(right));
+	} });
+	blockOn(borrowedLoop(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
+		return Future.Future.poll(value, deref(right));
+	} });
+	let future: Future<undefined> = droppedSuspended();
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			let context: Context = Context.fromWaker(Waker.noop());
+			let v!: Arguments;
+			const args: [boolean] = [deref({ poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
+				return Future.Future.poll(value, deref(right));
+			} }.poll(future, context)).tag === "Pending"] satisfies [boolean];
+			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["suspended pending ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live = false;
+			Future.drop(future);
+			print(Fmt.compose(["dropped suspended\n"], [], []));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Future.drop(future);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Future.drop(future);
+				}
+			}
+		}
+	}
+}
+export function panicCaseBorrowLiveAfterSuspension(): undefined {
+	blockOn(panicsWithBorrow(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
+		return Future.Future.poll(value, deref(right));
+	} }, (value: Future<undefined>): void => {
+		Future.drop(value);
+	});
+	return;
+}

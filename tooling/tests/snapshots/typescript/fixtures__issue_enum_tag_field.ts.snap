@@ -1,0 +1,250 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Isize, U32, Bool, Str, Fmt, Formatter, format, print, Vec, panic, fieldRef } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+type Event = {
+	readonly tag: "Click";
+	tag2: number;
+	x: number;
+} | {
+	readonly tag: "Key";
+	tag2: string;
+} | {
+	readonly tag: "Plain";
+};
+export function fmt(self: Event, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: number;
+	let __self1!: number;
+	if (!matched && true && self.tag === "Click" && (__self0 = self.tag2, true) && (__self1 = self.x, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Click", ["tag", "x"], [__self0, __self1], [U32.Debug, I32.Debug]);
+	}
+	let __self0_2!: string;
+	if (!matched && true && self.tag === "Key" && (__self0_2 = self.tag2, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Key", ["tag"], [__self0_2], [Str.Debug]);
+	}
+	if (!matched && true && self.tag === "Plain") {
+		matched = true;
+		return Formatter.writeStr(f, "Plain");
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl0 = { fmt: (arg0: Event, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Event): Event {
+	let matched: boolean = false;
+	let __self0!: number;
+	let __self1!: number;
+	if (!matched && true && self.tag === "Click" && (__self0 = self.tag2, true) && (__self1 = self.x, true)) {
+		matched = true;
+		return ({
+			tag: "Click",
+			tag2: U32.Clone.clone(__self0),
+			x: I32.Clone.clone(__self1)
+		} satisfies Event) as Event;
+	}
+	let __self0_2!: string;
+	if (!matched && true && self.tag === "Key" && (__self0_2 = self.tag2, true)) {
+		matched = true;
+		return ({
+			tag: "Key",
+			tag2: Str.Clone.clone(__self0_2)
+		} satisfies Event) as Event;
+	}
+	if (!matched && true && self.tag === "Plain") {
+		matched = true;
+		return ({ tag: "Plain" } satisfies Event) as Event;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl1 = { clone: (arg0: Event) => {
+	return clone(arg0);
+} };
+export function eq(self: Event, other: Event): boolean {
+	const enum_: Event = self;
+	const s: number = enum_.tag === "Click" ? 0 : enum_.tag === "Key" ? 1 : 2;
+	const enum_2: Event = other;
+	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Click" ? 0 : enum_2.tag === "Key" ? 1 : 2);
+	let v!: boolean;
+	let __self0!: number;
+	let __self1!: number;
+	let __arg10!: number;
+	let __arg11!: number;
+	let __self0_2!: string;
+	let __arg10_2!: string;
+	if (b) {
+		let patternValue: [Event, Event] = [self, other] satisfies [Event, Event];
+		let matched: boolean = false;
+		if (!matched && true && true && patternValue[0].tag === "Click" && (__self0 = patternValue[0].tag2, true) && (__self1 = patternValue[0].x, true) && true && patternValue[1].tag === "Click" && (__arg10 = patternValue[1].tag2, true) && (__arg11 = patternValue[1].x, true)) {
+			matched = true;
+			v = U32.PartialEq.eq(__self0, __arg10) && I32.PartialEq.eq(__self1, __arg11);
+		}
+		if (!matched && true && true && patternValue[0].tag === "Key" && (__self0_2 = patternValue[0].tag2, true) && true && patternValue[1].tag === "Key" && (__arg10_2 = patternValue[1].tag2, true)) {
+			matched = true;
+			v = Str.PartialEq.eq(__self0_2, __arg10_2);
+		}
+		if (!matched && true) {
+			matched = true;
+			v = true;
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		b = v;
+	}
+	return b;
+}
+export const impl3 = { eq: (arg0: Event, arg1: Event) => {
+	return eq(arg0, arg1);
+} };
+function tagged(event: Event): string {
+	let matched: boolean = false;
+	let tag!: number;
+	let x!: number;
+	if (!matched && true && event.tag === "Click" && (tag = event.tag2, true) && (x = event.x, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number, number] = [tag, x] satisfies [number, number];
+		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"click ",
+			" at ",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let tag2!: string;
+	if (!matched && true && event.tag === "Key" && (tag2 = event.tag2, true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [string] = [tag2] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["key ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	if (!matched && true && event.tag === "Plain") {
+		matched = true;
+		return "plain";
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function main(): undefined {
+	const events: Event[] = [
+		({
+			tag: "Click",
+			tag2: 7,
+			x: -3
+		} satisfies Event) as Event,
+		({
+			tag: "Key",
+			tag2: "Enter"
+		} satisfies Event) as Event,
+		({ tag: "Plain" } satisfies Event) as Event
+	] satisfies Event[];
+	loop: for (const item of events) {
+		const event: Event = item;
+		let v!: Arguments;
+		const args: [string, Event] = [tagged(event), event] satisfies [string, Event];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], impl0.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	let changed: Event = impl1.clone(Vec.index(events, 0));
+	let tag!: Ref<number>;
+	let patternValue: Event = changed;
+	if (true && patternValue.tag === "Click" && (tag = fieldRef(patternValue, "tag2"), true)) {
+		tag.v = U32.add(tag.v, 1);
+	}
+	let v2!: Arguments;
+	const args3: [Event, boolean] = [changed, eq(changed, Vec.index(events, 0))] satisfies [Event, boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}

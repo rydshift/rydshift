@@ -1,0 +1,876 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Bool, Str, Fmt, format, print, Vec, Cmp, some, ok, err, Option, Result, Tuple, Unit, ref, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
+export function optionPipeline(value: Option<number>): Option<number> {
+	return Option.orElse(Option.andThen(Option.map(value, (number_: number): number => {
+		return I32.Add.add(number_, 1);
+	}), (number_2: number): Option<number> => {
+		if (I32.PartialEq.eq(I32.rem(number_2, 2), 0)) {
+			return some(I32.Mul.mul(number_2, 2));
+		} else {
+			return null;
+		}
+	}), (): Option<number> => {
+		return some(99);
+	});
+}
+export function resultPipeline(value: Result<number, string>): Result<number, string> {
+	return Result.andThen(Result.mapErr(Result.map(value, (number_: number): number => {
+		return I32.Add.add(number_, 1);
+	}), (error: string): string => {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string] = [error] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["error:", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}), (number_2: number): Result<number, string> => {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(number_2, 0);
+		if (false || ordering === "Greater") {
+			return ok(I32.Mul.mul(number_2, 2));
+		} else {
+			return err(Fmt.display("nonpositive", Str.Display.fmt));
+		}
+	});
+}
+export function panicCaseUnwrapNone(): undefined {
+	const value: Option<number> = null;
+	let v!: Arguments;
+	const args: [number] = [Option.unwrap(value)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseUnwrapErr(): undefined {
+	const value: Result<number, string> = err("boom");
+	let v!: Arguments;
+	const args: [number] = [Result.unwrap(value, Str.Debug)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	loop: for (const item of [
+		null,
+		some(1),
+		some(2)
+	] satisfies Option<number>[]) {
+		const value: Option<number> = item;
+		let v!: Arguments;
+		const args: [Option<number>, Option<number>] = [optionPipeline(value), value] satisfies [Option<number>, Option<number>];
+		const args2: Argument[] = [Fmt.arg(args[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"option_pipeline(",
+			") = ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	let v2!: Arguments;
+	const args3: [Option<number>] = [Option.filter(some(4), (number_: number): boolean => {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(number_, 2);
+		return false || ordering === "Greater";
+	})] satisfies [Option<number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["filter true = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Option<number>] = [Option.filter(some(1), (number_2: number): boolean => {
+		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(number_2, 2);
+		return false || ordering2 === "Greater";
+	})] satisfies [Option<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["filter false = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [Option.unwrapOr(null, 7)] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], I32.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["unwrap_or = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number] = [Option.unwrapOrElse(null, (): number => {
+		return 8;
+	})] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], I32.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["unwrap_or_else = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [Option.unwrapOr(null, 0)] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], I32.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["default i32 = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [string] = [Option.unwrapOr(null, "")] satisfies [string];
+	const args14: Argument[] = [Fmt.arg(args13[0], Str.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["default string = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number[]] = [Option.unwrapOr(null, [])] satisfies [number[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["default vec = ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [Result<number, string>] = [Option.okOr(some(2), "missing")] satisfies [Result<number, string>];
+	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["ok_or some = ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [Result<number, string>] = [Option.okOrElse(null, (): string => {
+		return Fmt.display("missing", Str.Display.fmt);
+	})] satisfies [Result<number, string>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["ok_or none = ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let slot: Option<number> = some(3);
+	let v11!: Arguments;
+	const args21: [Option<number>] = [Option.take(ref(() => {
+		return slot;
+	}, (value2: Option<number>) => {
+		slot = value2;
+	}))] satisfies [Option<number>];
+	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["take = ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [Option<number>] = [slot] satisfies [Option<number>];
+	const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["after take = ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [Option<number>] = [Option.replace(ref(() => {
+		return slot;
+	}, (value3: Option<number>) => {
+		slot = value3;
+	}), 5)] satisfies [Option<number>];
+	const args26: Argument[] = [Fmt.arg(args25[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["replace = ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [Option<number>] = [slot] satisfies [Option<number>];
+	const args28: Argument[] = [Fmt.arg(args27[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["after replace = ", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v15!: Arguments;
+	const args29: [Option<number>] = [Option.map(Option.asRef(slot), (number_3: number): number => {
+		return I32.Add.add(number_3, 1);
+	})] satisfies [Option<number>];
+	const args30: Argument[] = [Fmt.arg(args29[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["as_ref = ", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	let number_4!: Ref<number>;
+	let patternValue: Option<Ref<number>> = Option.asMut(ref(() => {
+		return slot;
+	}, (value4: Option<number>) => {
+		slot = value4;
+	}), true);
+	if (true && patternValue !== null && (number_4 = patternValue, true)) {
+		number_4.v = I32.add(number_4.v, 2);
+	}
+	let v16!: Arguments;
+	const args31: [Option<number>] = [slot] satisfies [Option<number>];
+	const args32: Argument[] = [Fmt.arg(args31[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["as_mut = ", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	const inserted: Ref<number> = Option.getOrInsertWith(ref(() => {
+		return slot;
+	}, (value5: Option<number>) => {
+		slot = value5;
+	}), (): number => {
+		return 10;
+	}, true);
+	inserted.v = I32.add(inserted.v, 1);
+	let v17!: Arguments;
+	const args33: [Option<number>] = [slot] satisfies [Option<number>];
+	const args34: Argument[] = [Fmt.arg(args33[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v17 = Fmt.compose(["get_or_insert_with = ", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let v18!: Arguments;
+	const args35: [Option<[number, string]>] = [Option.zip(some(1), some("a"))] satisfies [Option<[number, string]>];
+	const args36: Argument[] = [Fmt.arg(args35[0], Option.Debug(Tuple.Debug<[number, string]>([I32.Debug, Str.Debug])).fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["zip = ", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let v19!: Arguments;
+	const args37: [Option<[number, string]>] = [Option.zip(some(1), null)] satisfies [Option<[number, string]>];
+	const args38: Argument[] = [Fmt.arg(args37[0], Option.Debug(Tuple.Debug<[number, string]>([I32.Debug, Str.Debug])).fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["zip none = ", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	let v20!: Arguments;
+	const args39: [Option<number>] = [Option.xor(some(1), null)] satisfies [Option<number>];
+	const args40: Argument[] = [Fmt.arg(args39[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v20 = Fmt.compose(["xor left = ", "\n"], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v20);
+	let v21!: Arguments;
+	const args41: [Option<number>] = [Option.xor(some(1), some(2))] satisfies [Option<number>];
+	const args42: Argument[] = [Fmt.arg(args41[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v21 = Fmt.compose(["xor both = ", "\n"], args42, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v21);
+	let v22!: Arguments;
+	const args43: [Option<number>] = [Option.flatten(some(some(3)))] satisfies [Option<number>];
+	const args44: Argument[] = [Fmt.arg(args43[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v22 = Fmt.compose(["flatten some = ", "\n"], args44, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v22);
+	let v23!: Arguments;
+	const args45: [Option<number>] = [Option.flatten(some(null))] satisfies [Option<number>];
+	const args46: Argument[] = [Fmt.arg(args45[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v23 = Fmt.compose(["flatten inner none = ", "\n"], args46, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v23);
+	let v24!: Arguments;
+	const args47: [Option<number>] = [Option.flatten(null)] satisfies [Option<number>];
+	const args48: Argument[] = [Fmt.arg(args47[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v24 = Fmt.compose(["flatten none = ", "\n"], args48, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v24);
+	let v25!: Arguments;
+	const args49: [boolean] = [Option.isSomeAnd(some(4), (number_5: number): boolean => {
+		const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(number_5, 3);
+		return false || ordering3 === "Greater";
+	})] satisfies [boolean];
+	const args50: Argument[] = [Fmt.arg(args49[0], Bool.Debug.fmt)] satisfies Argument[];
+	v25 = Fmt.compose(["is_some_and = ", "\n"], args50, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v25);
+	let v26!: Arguments;
+	const args51: [number] = [Option.mapOr(some(2), 9, (number_6: number): number => {
+		return I32.Mul.mul(number_6, 2);
+	})] satisfies [number];
+	const args52: Argument[] = [Fmt.arg(args51[0], I32.Debug.fmt)] satisfies Argument[];
+	v26 = Fmt.compose(["map_or = ", "\n"], args52, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v26);
+	let v27!: Arguments;
+	const args53: [number] = [Option.mapOrElse(null, (): number => {
+		return 9;
+	}, (number_7: number): number => {
+		return I32.Mul.mul(number_7, 2);
+	})] satisfies [number];
+	const args54: Argument[] = [Fmt.arg(args53[0], I32.Debug.fmt)] satisfies Argument[];
+	v27 = Fmt.compose(["map_or none = ", "\n"], args54, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v27);
+	let v28!: Arguments;
+	const args55: [Option<Option<number>>] = [some(null)] satisfies [Option<Option<number>>];
+	const args56: Argument[] = [Fmt.arg(args55[0], Option.Debug(Option.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v28 = Fmt.compose(["nested some none = ", "\n"], args56, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v28);
+	let v29!: Arguments;
+	const args57: [Option<Option<number>>] = [null] satisfies [Option<Option<number>>];
+	const args58: Argument[] = [Fmt.arg(args57[0], Option.Debug(Option.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v29 = Fmt.compose(["nested none = ", "\n"], args58, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v29);
+	let v30!: Arguments;
+	const args59: [Option<undefined>] = [some(void 0)] satisfies [Option<undefined>];
+	const args60: Argument[] = [Fmt.arg(args59[0], Option.Debug(Unit.Debug).fmt)] satisfies Argument[];
+	v30 = Fmt.compose(["option unit some = ", "\n"], args60, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v30);
+	let v31!: Arguments;
+	const args61: [Option<undefined>] = [null] satisfies [Option<undefined>];
+	const args62: Argument[] = [Fmt.arg(args61[0], Option.Debug(Unit.Debug).fmt)] satisfies Argument[];
+	v31 = Fmt.compose(["option unit none = ", "\n"], args62, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v31);
+	let v32!: Arguments;
+	const args63: [Option<number>] = [Result.ok(ok(3))] satisfies [Option<number>];
+	const args64: Argument[] = [Fmt.arg(args63[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v32 = Fmt.compose(["result ok() = ", "\n"], args64, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v32);
+	let v33!: Arguments;
+	const args65: [Option<string>] = [Result.err(err("bad"))] satisfies [Option<string>];
+	const args66: Argument[] = [Fmt.arg(args65[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v33 = Fmt.compose(["result err() = ", "\n"], args66, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v33);
+	loop2: for (const item2 of [
+		ok(2),
+		ok(-2),
+		err("bad")
+	] satisfies Result<number, string>[]) {
+		const value6: Result<number, string> = item2;
+		let v34!: Arguments;
+		const args67: [Result<number, string>, Result<number, string>] = [resultPipeline(value6), value6] satisfies [Result<number, string>, Result<number, string>];
+		const args68: Argument[] = [Fmt.arg(args67[1], Result.Debug(I32.Debug, Str.Debug).fmt), Fmt.arg(args67[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+		v34 = Fmt.compose([
+			"result_pipeline(",
+			") = ",
+			"\n"
+		], args68, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v34);
+	}
+	let v35!: Arguments;
+	const args69: [number] = [Result.unwrapOr(ok(4), 8)] satisfies [number];
+	const args70: Argument[] = [Fmt.arg(args69[0], I32.Debug.fmt)] satisfies Argument[];
+	v35 = Fmt.compose(["result unwrap_or ok = ", "\n"], args70, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v35);
+	let v36!: Arguments;
+	const args71: [number] = [Result.unwrapOr(err("bad"), 8)] satisfies [number];
+	const args72: Argument[] = [Fmt.arg(args71[0], I32.Debug.fmt)] satisfies Argument[];
+	v36 = Fmt.compose(["result unwrap_or err = ", "\n"], args72, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v36);
+	let v37!: Arguments;
+	const args73: [Result<number, string>] = [Result.orElse(err("bad"), (error: string): Result<number, string> => {
+		return ok(I32.cast(Str.len(error), "usize"));
+	})] satisfies [Result<number, string>];
+	const args74: Argument[] = [Fmt.arg(args73[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v37 = Fmt.compose(["result or_else = ", "\n"], args74, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v37);
+	loop3: for (const item3 of [
+		"12",
+		"bad",
+		"-3"
+	] satisfies string[]) {
+		const source: string = item3;
+		let v38!: Arguments;
+		const args75: [number, string] = [Result.unwrapOr(I32.fromStr(source), -1), source] satisfies [number, string];
+		const args76: Argument[] = [Fmt.arg(args75[1], Str.Debug.fmt), Fmt.arg(args75[0], I32.Debug.fmt)] satisfies Argument[];
+		v38 = Fmt.compose([
+			"parse fallback ",
+			" = ",
+			"\n"
+		], args76, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v38);
+	}
+	let v39!: Arguments;
+	const args77: [Result<Option<Result<number, string>>, string>] = [ok(some(err("inner")))] satisfies [Result<Option<Result<number, string>>, string>];
+	const args78: Argument[] = [Fmt.arg(args77[0], Result.Debug(Option.Debug(Result.Debug(I32.Debug, Str.Debug)), Str.Debug).fmt)] satisfies Argument[];
+	v39 = Fmt.compose(["nested debug = ", "\n"], args78, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v39);
+	let v40!: Arguments;
+	const args79: [Option<number[]>] = [Iter.collectOptionVec(Vec.intoIter([some(1), some(2)] satisfies Option<number>[], void 0, "positional"))] satisfies [Option<number[]>];
+	const args80: Argument[] = [Fmt.arg(args79[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v40 = Fmt.compose(["collect option ok = ", "\n"], args80, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v40);
+	let v41!: Arguments;
+	const args81: [Option<number[]>] = [Iter.collectOptionVec(Vec.intoIter([some(1), null] satisfies Option<number>[], void 0, "positional"))] satisfies [Option<number[]>];
+	const args82: Argument[] = [Fmt.arg(args81[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v41 = Fmt.compose(["collect option none = ", "\n"], args82, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v41);
+	let v42!: Arguments;
+	const args83: [Result<number[], string>] = [Iter.collectResultVec(Vec.intoIter([ok(1), ok(2)] satisfies Result<number, string>[]))] satisfies [Result<number[], string>];
+	const args84: Argument[] = [Fmt.arg(args83[0], Result.Debug(Vec.Debug(I32.Debug), Str.Debug).fmt)] satisfies Argument[];
+	v42 = Fmt.compose(["collect result ok = ", "\n"], args84, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v42);
+	let v43!: Arguments;
+	const args85: [Result<number[], string>] = [Iter.collectResultVec(Vec.intoIter([ok(1), err("bad")] satisfies Result<number, string>[]))] satisfies [Result<number[], string>];
+	const args86: Argument[] = [Fmt.arg(args85[0], Result.Debug(Vec.Debug(I32.Debug), Str.Debug).fmt)] satisfies Argument[];
+	v43 = Fmt.compose(["collect result err = ", "\n"], args86, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v43);
+	let v44!: Arguments;
+	const args87: [boolean] = [Cmp.lt(Option.PartialOrd(I32.PartialOrd), null, some(0))] satisfies [boolean];
+	const args88: Argument[] = [Fmt.arg(args87[0], Bool.Debug.fmt)] satisfies Argument[];
+	v44 = Fmt.compose(["option ordering = ", "\n"], args88, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v44);
+	let v45!: Arguments;
+	const args89: [boolean] = [Cmp.gt(Option.PartialOrd(I32.PartialOrd), some(2), some(1))] satisfies [boolean];
+	const args90: Argument[] = [Fmt.arg(args89[0], Bool.Debug.fmt)] satisfies Argument[];
+	v45 = Fmt.compose(["option comparison = ", "\n"], args90, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v45);
+	return;
+}

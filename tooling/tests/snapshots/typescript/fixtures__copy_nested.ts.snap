@@ -1,0 +1,669 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Fmt, Formatter, print, Vec, ok, err, panic, unwinding, Result, Tuple, ref, fieldRef, deref, assignThrough } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+function dropGlue0<T>(value: [T, number], drop0?: (value: T) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value[0]);
+	}
+}
+type Count = {
+	0: number;
+};
+export function clone(self: Count): Count {
+	const copy: Count = self;
+	return { 0: copy[0] } satisfies Count;
+}
+export const impl1 = { clone: (arg0: Count) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Count): Count => {
+	const copy2: Count = value;
+	return { 0: copy2[0] } satisfies Count;
+} };
+export function fmt(self: Count, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Count", [self[0]], [I32.Debug]);
+}
+export const impl3 = { fmt: (arg0: Count, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function eq(self: Count, other: Count): boolean {
+	return I32.PartialEq.eq(self[0], other[0]);
+}
+export const impl5 = { eq: (arg0: Count, arg1: Count) => {
+	return eq(arg0, arg1);
+} };
+export function bump(self: Count): Count {
+	return { 0: I32.Add.add(self[0], 1) } satisfies Count;
+}
+export function impl6(supertrait0: {
+	readonly clone: (value: Count) => Count;
+}, supertrait1: {
+	readonly clone: (value: Count) => Count;
+}, supertrait2: {
+	readonly fmt: (value: Count, formatter: Formatter) => unknown;
+}): {
+	"bump"(arg0: Count): Count;
+	readonly Copy: {
+		readonly clone: (value: Count) => Count;
+	};
+	readonly Clone: {
+		readonly clone: (value: Count) => Count;
+	};
+	readonly Debug: {
+		readonly fmt: (value: Count, formatter: Formatter) => unknown;
+	};
+} {
+	const record = {
+		bump: (arg0: Count) => {
+			return bump(arg0);
+		},
+		Copy: supertrait0,
+		Clone: supertrait1,
+		Debug: supertrait2
+	};
+	return record;
+}
+type Wrapper<T> = {
+	0: [T, number];
+	1: T[];
+};
+export function clone2<T>(self: Wrapper<T>, dictionary1: {
+	readonly clone: (value: T) => T;
+}, drop0?: (value: T) => void): Wrapper<T> {
+	const held: [T, number] = Tuple.Clone<[T, number]>([dictionary1, I32.Clone], [drop0, void 0]).clone(self[0]);
+	let s!: T[];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = Vec.Clone(dictionary1, drop0).clone(self[1]);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held, drop0);
+				}
+			}
+		}
+	}
+	return {
+		0: held,
+		1: s
+	} satisfies Wrapper<T>;
+}
+export function impl7<T>(dictionary1: {
+	readonly clone: (value: T) => T;
+}, drop0?: (value: T) => void): {
+	readonly clone: (value: Wrapper<T>) => Wrapper<T>;
+} {
+	const record = { clone: (arg0: Wrapper<T>) => {
+		return clone2<T>(arg0, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl8<T>(dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}): {
+	readonly clone: (value: Wrapper<T>) => Wrapper<T>;
+} {
+	const record2 = { clone: (value: Wrapper<T>): Wrapper<T> => {
+		const copy: Wrapper<T> = value;
+		const copy2: [T, number] = copy[0];
+		return {
+			0: [dictionary1.clone(copy2[0]), copy2[1]] as [T, number],
+			1: copy[1].map((element: T): T => {
+				return dictionary1.clone(element);
+			})
+		} satisfies Wrapper<T>;
+	} };
+	return record2;
+}
+export function fmt2<T>(self: Wrapper<T>, f: Formatter, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Wrapper", [self[0], self[1]], [Tuple.Debug<[T, number]>([dictionary1, I32.Debug]), Vec.Debug(dictionary1)]);
+}
+export function impl9<T>(dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): {
+	readonly fmt: (value: Wrapper<T>, formatter: Formatter) => unknown;
+} {
+	const record = { fmt: (arg0: Wrapper<T>, arg1: Formatter) => {
+		return fmt2<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+type Slot<T> = {
+	readonly tag: "Empty";
+} | {
+	readonly tag: "Held";
+	0: T;
+	1: T[];
+} | {
+	readonly tag: "Paired";
+	pair: [T, T];
+};
+export function clone3<T>(self: Slot<T>, dictionary1: {
+	readonly clone: (value: T) => T;
+}, drop0?: (value: T) => void): Slot<T> {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Empty") {
+		matched = true;
+		return ({ tag: "Empty" } satisfies Slot<T>) as Slot<T>;
+	}
+	let __self0!: T;
+	let __self1!: T[];
+	if (!matched && true && self.tag === "Held" && (__self0 = self[0], true) && (__self1 = self[1], true)) {
+		matched = true;
+		const held: T = dictionary1.clone(__self0);
+		let s!: T[];
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				s = Vec.Clone(dictionary1, drop0).clone(__self1);
+				live = false;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(held);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(held);
+						}
+					}
+				}
+			}
+		}
+		return ({
+			tag: "Held",
+			0: held,
+			1: s
+		} satisfies Slot<T>) as Slot<T>;
+	}
+	let __self0_2!: [T, T];
+	if (!matched && true && self.tag === "Paired" && (__self0_2 = self.pair, true)) {
+		matched = true;
+		return ({
+			tag: "Paired",
+			pair: Tuple.Clone<[T, T]>([dictionary1, dictionary1], [drop0, drop0]).clone(__self0_2)
+		} satisfies Slot<T>) as Slot<T>;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function impl10<T>(dictionary1: {
+	readonly clone: (value: T) => T;
+}, drop0?: (value: T) => void): {
+	readonly clone: (value: Slot<T>) => Slot<T>;
+} {
+	const record = { clone: (arg0: Slot<T>) => {
+		return clone3<T>(arg0, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl11<T>(dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}): {
+	readonly clone: (value: Slot<T>) => Slot<T>;
+} {
+	const record2 = { clone: (value: Slot<T>): Slot<T> => {
+		const copyEnum: Slot<T> = value;
+		return copyEnum.tag === "Empty" ? { tag: "Empty" } satisfies Slot<T> : copyEnum.tag === "Held" ? {
+			tag: "Held",
+			0: dictionary1.clone((copyEnum as {
+				readonly 0: T;
+			})[0]),
+			1: (copyEnum as {
+				readonly 1: T[];
+			})[1].map((element: T): T => {
+				return dictionary1.clone(element);
+			})
+		} satisfies Slot<T> : function(): Slot<T> {
+			const copy: [T, T] = (copyEnum as {
+				readonly pair: [T, T];
+			}).pair;
+			return {
+				tag: "Paired",
+				pair: [dictionary1.clone(copy[0]), dictionary1.clone(copy[1])] as [T, T]
+			} satisfies Slot<T>;
+		}();
+	} };
+	return record2;
+}
+export function fmt3<T>(self: Slot<T>, f: Formatter, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Empty") {
+		matched = true;
+		return Formatter.writeStr(f, "Empty");
+	}
+	let __self0!: T;
+	let __self1!: T[];
+	if (!matched && true && self.tag === "Held" && (__self0 = self[0], true) && (__self1 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Held", [__self0, __self1], [dictionary1, Vec.Debug(dictionary1)]);
+	}
+	let __self0_2!: [T, T];
+	if (!matched && true && self.tag === "Paired" && (__self0_2 = self.pair, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Paired", ["pair"], [__self0_2], [Tuple.Debug<[T, T]>([dictionary1, dictionary1])]);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function impl12<T>(dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): {
+	readonly fmt: (value: Slot<T>, formatter: Formatter) => unknown;
+} {
+	const record = { fmt: (arg0: Slot<T>, arg1: Formatter) => {
+		return fmt3<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+function wrapperTwice<T>(wrapper: Wrapper<T>, dictionary1: {
+	"bump"(arg0: T): T;
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): Wrapper<T>[] {
+	const copy: Wrapper<T> = wrapper;
+	const copy2: [T, number] = copy[0];
+	let changed: Wrapper<T> = {
+		0: [dictionary1.Copy.clone(copy2[0]), copy2[1]] as [T, number],
+		1: copy[1].map((element: T): T => {
+			return dictionary1.Copy.clone(element);
+		})
+	} satisfies Wrapper<T>;
+	const value: T = dictionary1.bump(dictionary1.Copy.clone(changed[0][0]));
+	changed[0][0] = value;
+	const value2: T = dictionary1.bump(dictionary1.Copy.clone(Vec.index(changed[1], 1)));
+	Vec.indexMut(changed[1], 1).v = value2;
+	const copy3: Wrapper<T> = wrapper;
+	const copy4: [T, number] = copy3[0];
+	const s: Wrapper<T> = {
+		0: [dictionary1.Copy.clone(copy4[0]), copy4[1]] as [T, number],
+		1: copy3[1].map((element2: T): T => {
+			return dictionary1.Copy.clone(element2);
+		})
+	} satisfies Wrapper<T>;
+	const copy5: Wrapper<T> = changed;
+	const copy6: [T, number] = copy5[0];
+	return [s, {
+		0: [dictionary1.Copy.clone(copy6[0]), copy6[1]] as [T, number],
+		1: copy5[1].map((element3: T): T => {
+			return dictionary1.Copy.clone(element3);
+		})
+	} satisfies Wrapper<T>] satisfies Wrapper<T>[];
+}
+function slotTwice<T>(slot: Slot<T>, dictionary1: {
+	"bump"(arg0: T): T;
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): Slot<T>[] {
+	const copyEnum: Slot<T> = slot;
+	let changed: Slot<T> = copyEnum.tag === "Empty" ? { tag: "Empty" } satisfies Slot<T> : copyEnum.tag === "Held" ? {
+		tag: "Held",
+		0: dictionary1.Copy.clone((copyEnum as {
+			readonly 0: T;
+		})[0]),
+		1: (copyEnum as {
+			readonly 1: T[];
+		})[1].map((element: T): T => {
+			return dictionary1.Copy.clone(element);
+		})
+	} satisfies Slot<T> : function(): Slot<T> {
+		const copy: [T, T] = (copyEnum as {
+			readonly pair: [T, T];
+		}).pair;
+		return {
+			tag: "Paired",
+			pair: [dictionary1.Copy.clone(copy[0]), dictionary1.Copy.clone(copy[1])] as [T, T]
+		} satisfies Slot<T>;
+	}();
+	let patternValue: Slot<T> = changed;
+	let matched: boolean = false;
+	if (!matched && true && patternValue.tag === "Empty") {
+		matched = true;
+	}
+	let first!: T | Ref<T>;
+	let rest!: T[];
+	if (!matched && true && patternValue.tag === "Held" && (first = fieldRef(patternValue, 0), true) && (rest = patternValue[1], true)) {
+		matched = true;
+		const value: T = dictionary1.bump(dictionary1.Copy.clone(deref(first)));
+		assignThrough(first, value);
+		const value2: T = dictionary1.bump(dictionary1.Copy.clone(Vec.index(rest, 0)));
+		Vec.indexMut(rest, 0).v = value2;
+	}
+	let pair!: Ref<[T, T]>;
+	if (!matched && true && patternValue.tag === "Paired" && (pair = fieldRef(patternValue, "pair"), true)) {
+		matched = true;
+		const value3: T = dictionary1.bump(dictionary1.Copy.clone(pair.v[1]));
+		pair.v[1] = value3;
+	}
+	if (!matched) {
+		panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const copyEnum2: Slot<T> = slot;
+	const s: Slot<T> = copyEnum2.tag === "Empty" ? { tag: "Empty" } satisfies Slot<T> : copyEnum2.tag === "Held" ? {
+		tag: "Held",
+		0: dictionary1.Copy.clone((copyEnum2 as {
+			readonly 0: T;
+		})[0]),
+		1: (copyEnum2 as {
+			readonly 1: T[];
+		})[1].map((element2: T): T => {
+			return dictionary1.Copy.clone(element2);
+		})
+	} satisfies Slot<T> : function(): Slot<T> {
+		const copy2: [T, T] = (copyEnum2 as {
+			readonly pair: [T, T];
+		}).pair;
+		return {
+			tag: "Paired",
+			pair: [dictionary1.Copy.clone(copy2[0]), dictionary1.Copy.clone(copy2[1])] as [T, T]
+		} satisfies Slot<T>;
+	}();
+	const copyEnum3: Slot<T> = changed;
+	return [s, copyEnum3.tag === "Empty" ? { tag: "Empty" } satisfies Slot<T> : copyEnum3.tag === "Held" ? {
+		tag: "Held",
+		0: dictionary1.Copy.clone((copyEnum3 as {
+			readonly 0: T;
+		})[0]),
+		1: (copyEnum3 as {
+			readonly 1: T[];
+		})[1].map((element3: T): T => {
+			return dictionary1.Copy.clone(element3);
+		})
+	} satisfies Slot<T> : function(): Slot<T> {
+		const copy3: [T, T] = (copyEnum3 as {
+			readonly pair: [T, T];
+		}).pair;
+		return {
+			tag: "Paired",
+			pair: [dictionary1.Copy.clone(copy3[0]), dictionary1.Copy.clone(copy3[1])] as [T, T]
+		} satisfies Slot<T>;
+	}()] satisfies Slot<T>[];
+}
+function gridTwice<T>(grid: T[][], dictionary1: {
+	"bump"(arg0: T): T;
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): T[][][] {
+	let changed: T[][] = grid.map((element: T[]): T[] => {
+		return element.map((element2: T): T => {
+			return dictionary1.Copy.clone(element2);
+		});
+	});
+	const value: T = dictionary1.bump(dictionary1.Copy.clone(Vec.index(Vec.index(changed, 1), 0)));
+	Vec.indexMut(Vec.indexMut(changed, 1).v, 0).v = value;
+	return [grid.map((element3: T[]): T[] => {
+		return element3.map((element4: T): T => {
+			return dictionary1.Copy.clone(element4);
+		});
+	}), changed.map((element5: T[]): T[] => {
+		return element5.map((element6: T): T => {
+			return dictionary1.Copy.clone(element6);
+		});
+	})] satisfies T[][][];
+}
+function outcomeTwice<T>(outcome: Result<T, [T, T]>, dictionary1: {
+	"bump"(arg0: T): T;
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): Result<T, [T, T]>[] {
+	const result: Result<T, [T, T]> = outcome;
+	let changed: Result<T, [T, T]> = result.ok ? ok(dictionary1.Copy.clone((result as {
+		readonly value: T;
+	}).value)) : function(): Result<T, [T, T]> {
+		const copy: [T, T] = (result as {
+			readonly error: [T, T];
+		}).error;
+		return err([dictionary1.Copy.clone(copy[0]), dictionary1.Copy.clone(copy[1])] as [T, T]);
+	}();
+	let patternValue: Ref<Result<T, [T, T]>> = ref(() => {
+		return changed;
+	}, (value: Result<T, [T, T]>) => {
+		changed = value;
+	});
+	let matched: boolean = false;
+	let value2!: T | Ref<T>;
+	if (!matched && true && patternValue.v.ok && (value2 = fieldRef(patternValue.v, "value"), true)) {
+		matched = true;
+		const value3: T = dictionary1.bump(dictionary1.Copy.clone(deref(value2)));
+		assignThrough(value2, value3);
+	}
+	let pair!: Ref<[T, T]>;
+	if (!matched && true && !patternValue.v.ok && (pair = fieldRef(patternValue.v, "error"), true)) {
+		matched = true;
+		const value4: T = dictionary1.bump(dictionary1.Copy.clone(pair.v[0]));
+		pair.v[0] = value4;
+	}
+	if (!matched) {
+		panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const result2: Result<T, [T, T]> = outcome;
+	const s: Result<T, [T, T]> = result2.ok ? ok(dictionary1.Copy.clone((result2 as {
+		readonly value: T;
+	}).value)) : function(): Result<T, [T, T]> {
+		const copy2: [T, T] = (result2 as {
+			readonly error: [T, T];
+		}).error;
+		return err([dictionary1.Copy.clone(copy2[0]), dictionary1.Copy.clone(copy2[1])] as [T, T]);
+	}();
+	const result3: Result<T, [T, T]> = changed;
+	return [s, result3.ok ? ok(dictionary1.Copy.clone((result3 as {
+		readonly value: T;
+	}).value)) : function(): Result<T, [T, T]> {
+		const copy3: [T, T] = (result3 as {
+			readonly error: [T, T];
+		}).error;
+		return err([dictionary1.Copy.clone(copy3[0]), dictionary1.Copy.clone(copy3[1])] as [T, T]);
+	}()] satisfies Result<T, [T, T]>[];
+}
+function duplicate<V>(value: V, dictionary1: {
+	readonly clone: (value: V) => V;
+}, drop0?: (value: V) => void): V {
+	return dictionary1.clone(value);
+}
+function clonedPair<T>(pair: [T, T], dictionary1: {
+	"bump"(arg0: T): T;
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): [[T, T], [T, T]] {
+	let changed: [T, T] = duplicate<[T, T]>(pair, Tuple.Clone<[T, T]>([dictionary1.Clone, dictionary1.Clone]));
+	const value: T = dictionary1.bump(dictionary1.Copy.clone(changed[1]));
+	changed[1] = value;
+	const s: [T, T] = duplicate<[T, T]>(pair, Tuple.Clone<[T, T]>([dictionary1.Clone, dictionary1.Clone]));
+	const copy: [T, T] = changed;
+	return [s, [dictionary1.Copy.clone(copy[0]), dictionary1.Copy.clone(copy[1])] as [T, T]] satisfies [[T, T], [T, T]];
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [Wrapper<Count>[]] = [wrapperTwice<Count>({
+		0: [{ 0: 1 } satisfies Count, 2] satisfies [Count, number],
+		1: [{ 0: 3 } satisfies Count, { 0: 4 } satisfies Count] satisfies Count[]
+	} satisfies Wrapper<Count>, impl6(impl2, impl1, impl3))] satisfies [Wrapper<Count>[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(impl9<Count>(impl3)).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Slot<Count>[]] = [slotTwice<Count>(({
+		tag: "Held",
+		0: { 0: 1 } satisfies Count,
+		1: [{ 0: 2 } satisfies Count, { 0: 3 } satisfies Count] satisfies Count[]
+	} satisfies Slot<Count>) as Slot<Count>, impl6(impl2, impl1, impl3))] satisfies [Slot<Count>[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(impl12<Count>(impl3)).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Slot<Count>[]] = [slotTwice<Count>(({
+		tag: "Paired",
+		pair: [{ 0: 5 } satisfies Count, { 0: 6 } satisfies Count] satisfies [Count, Count]
+	} satisfies Slot<Count>) as Slot<Count>, impl6(impl2, impl1, impl3))] satisfies [Slot<Count>[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(impl12<Count>(impl3)).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Slot<Count>[]] = [slotTwice<Count>(({ tag: "Empty" } satisfies Slot<Count>) as Slot<Count>, impl6(impl2, impl1, impl3))] satisfies [Slot<Count>[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(impl12<Count>(impl3)).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Count[][][]] = [gridTwice<Count>([[{ 0: 1 } satisfies Count, { 0: 2 } satisfies Count] satisfies Count[], [{ 0: 3 } satisfies Count, { 0: 4 } satisfies Count] satisfies Count[]] satisfies Count[][], impl6(impl2, impl1, impl3))] satisfies [Count[][][]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Vec.Debug(Vec.Debug(impl3))).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Result<Count, [Count, Count]>[]] = [outcomeTwice<Count>(ok({ 0: 7 } satisfies Count), impl6(impl2, impl1, impl3))] satisfies [Result<Count, [Count, Count]>[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Result.Debug(impl3, Tuple.Debug<[Count, Count]>([impl3, impl3]))).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Result<Count, [Count, Count]>[]] = [outcomeTwice<Count>(err([{ 0: 8 } satisfies Count, { 0: 9 } satisfies Count] satisfies [Count, Count]), impl6(impl2, impl1, impl3))] satisfies [Result<Count, [Count, Count]>[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Result.Debug(impl3, Tuple.Debug<[Count, Count]>([impl3, impl3]))).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [[[Count, Count], [Count, Count]]] = [clonedPair<Count>([{ 0: 11 } satisfies Count, { 0: 12 } satisfies Count] satisfies [Count, Count], impl6(impl2, impl1, impl3))] satisfies [[[Count, Count], [Count, Count]]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[[Count, Count], [Count, Count]]>([Tuple.Debug<[Count, Count]>([impl3, impl3]), Tuple.Debug<[Count, Count]>([impl3, impl3])]).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}

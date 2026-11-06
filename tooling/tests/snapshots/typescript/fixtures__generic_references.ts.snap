@@ -1,0 +1,1016 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Bool, Str, Fmt, print, Vec, Mem, unwrapSome, panic, unwinding, Tuple, ref, deref, asRef } from "@rydshift/mirror";
+import type { Option, Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
+export function bumpTwice<Self>(self: Self | Ref<Self>, dictionary1: {
+	"bump"(arg0: Self | Ref<Self>): undefined;
+	"level"(arg0: Self): number;
+	"bumpTwice"(arg0: Self | Ref<Self>): undefined;
+}, drop0?: (value: Self) => void): undefined {
+	dictionary1.bump(self);
+	dictionary1.bump(self);
+	return;
+}
+type Counter = {
+	count: number;
+	label: string;
+};
+export function clone(self: Counter): Counter {
+	return {
+		count: I32.Clone.clone(self.count),
+		label: Str.Clone.clone(self.label)
+	} satisfies Counter;
+}
+export const impl0 = { clone: (arg0: Counter) => {
+	return clone(arg0);
+} };
+export function fmt(self: Counter, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Counter", ["count", "label"], [self.count, self.label], [I32.Debug, Str.Debug]);
+}
+export const impl1 = { fmt: (arg0: Counter, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function default_(): Counter {
+	return {
+		count: I32.Default.default(),
+		label: Str.Default.default()
+	} satisfies Counter;
+}
+export const impl2 = { default: () => {
+	return default_();
+} };
+export function eq(self: Counter, other: Counter): boolean {
+	return I32.PartialEq.eq(self.count, other.count) && Str.PartialEq.eq(self.label, other.label);
+}
+export const impl4 = { eq: (arg0: Counter, arg1: Counter) => {
+	return eq(arg0, arg1);
+} };
+export function bump(self: Counter): undefined {
+	self.count = I32.add(self.count, 1);
+	return;
+}
+export function level(self: Counter): number {
+	return self.count;
+}
+export const impl5 = {
+	bump: (arg0: Counter | Ref<Counter>) => {
+		return bump(deref(arg0));
+	},
+	level: (arg0: Counter) => {
+		return level(arg0);
+	},
+	bumpTwice: (arg0: Counter) => {
+		return bumpTwice<Counter>(arg0, impl5);
+	}
+};
+export function bump2(self: Ref<number>): undefined {
+	self.v = I32.add(self.v, 10);
+	return;
+}
+export function level2(self: number): number {
+	return self;
+}
+export const impl6 = {
+	bump: (arg0: Ref<number>) => {
+		return bump2(arg0);
+	},
+	level: (arg0: number) => {
+		return level2(arg0);
+	},
+	bumpTwice: (arg0: Ref<number>) => {
+		return bumpTwice<number>(arg0, impl6);
+	}
+};
+function replaceWith<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const old: T = Mem.replaceThrough(slot, value);
+			if (drop0 !== void 0) {
+				drop0(old);
+			}
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function bumpThrough<T>(value: T | Ref<T>, dictionary1: {
+	"bump"(arg0: T | Ref<T>): undefined;
+	"level"(arg0: T): number;
+	"bumpTwice"(arg0: T | Ref<T>): undefined;
+}, drop0?: (value: T) => void): number {
+	dictionary1.bump(value);
+	dictionary1.bumpTwice(value);
+	return dictionary1.level(deref(value));
+}
+function makeAndBump<T>(dictionary1: {
+	"bump"(arg0: T | Ref<T>): undefined;
+	"level"(arg0: T): number;
+	"bumpTwice"(arg0: T | Ref<T>): undefined;
+}, dictionary2: {
+	readonly default: () => T;
+}, drop0?: (value: T) => void): T {
+	let made: T = dictionary2.default();
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			dictionary1.bump(ref(() => {
+				return made;
+			}, (value: T) => {
+				made = value;
+			}));
+			bumpThrough<T>(ref(() => {
+				return made;
+			}, (value2: T) => {
+				made = value2;
+			}), dictionary1, drop0);
+			live = false;
+			return made;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(made);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(made);
+					}
+				}
+			}
+		}
+	}
+}
+function firstOf<T>(pair: Ref<[T, T]>, drop0?: (value: T) => void): T | Ref<T> {
+	let v!: T | Ref<T>;
+	const place: [T, T] = pair.v;
+	v = ref(() => {
+		return place[0];
+	}, (value: T) => {
+		place[0] = value;
+	});
+	return v;
+}
+function pick<T>(left: T | Ref<T>, right: T | Ref<T>, first: boolean, drop0?: (value: T) => void): T | Ref<T> {
+	let v!: T | Ref<T>;
+	const c: boolean = first;
+	let v4!: T | Ref<T>;
+	if (c) {
+		let v5!: T | Ref<T>;
+		v5 = left;
+		v4 = v5;
+	} else {
+		v4 = right;
+	}
+	v = v4;
+	return v;
+}
+function swapThem<T>(left: T | Ref<T>, right: T | Ref<T>, drop0?: (value: T) => void): undefined {
+	Mem.swapThrough(left, right);
+	return;
+}
+function replaceIt<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: T | Ref<T> = slot;
+			live = false;
+			return Mem.replaceThrough(s, value);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function takeIt<T>(slot: T | Ref<T>, dictionary1: {
+	readonly default: () => T;
+}, drop0?: (value: T) => void): T {
+	return Mem.replaceThrough(slot, dictionary1.default());
+}
+function fill<T>(items: T[] | SliceMut<T>, value: T, dictionary1: {
+	readonly clone: (value: T) => T;
+}, drop0?: (value: T) => void): undefined {
+	loop: for (const item of Vec.iterMut(items)) {
+		const item2: T | Ref<T> = item;
+		const value2: T = dictionary1.clone(value);
+		const old: T = Mem.replaceThrough(item2, value2);
+		if (drop0 !== void 0) {
+			drop0(old);
+		}
+	}
+	return;
+}
+function setFirst<T>(items: T[] | SliceMut<T>, value: T, drop0?: (value: T) => void): boolean {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			let patternValue: Option<T | Ref<T>> = Vec.firstMut(items);
+			let matched: boolean = false;
+			let first!: T | Ref<T>;
+			if (!matched && true && patternValue !== null && (first = unwrapSome<T | Ref<T>>(patternValue), true)) {
+				matched = true;
+				live = false;
+				const old: T = Mem.replaceThrough(first, value);
+				if (drop0 !== void 0) {
+					drop0(old);
+				}
+				return true;
+			}
+			if (!matched && true && patternValue === null) {
+				matched = true;
+				return false;
+			}
+			return panic("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function twice<
+	T,
+	Parameter1 extends {
+		"call"(arg0: T | Ref<T>): undefined;
+	}["call"]
+>(value: T | Ref<T>, change: Parameter1, drop0?: (value: T) => void, drop1?: (value: Parameter1) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			change(value);
+			change(value);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop1 !== void 0) {
+					drop1(change);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop1 !== void 0) {
+					drop1(change);
+				}
+			}
+		}
+	}
+}
+function counter(count: number, label: string): Counter {
+	return {
+		count,
+		label
+	} satisfies Counter;
+}
+export function main(): undefined {
+	let number_: number = 1;
+	replaceWith<number>(ref(() => {
+		return number_;
+	}, (value: number) => {
+		number_ = value;
+	}), 2);
+	let v!: Arguments;
+	const args: [number] = [number_] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["number ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let held: Counter = counter(1, "held");
+	replaceWith<Counter>(held, counter(2, "replaced"));
+	let v2!: Arguments;
+	const args3: [Counter] = [held] satisfies [Counter];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["held ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let text: string = "before";
+	replaceWith<string>(ref(() => {
+		return text;
+	}, (value2: string) => {
+		text = value2;
+	}), "after");
+	let v3!: Arguments;
+	const args5: [string] = [text] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["text ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let list: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	replaceWith<number[]>(list, [9] satisfies number[]);
+	let v4!: Arguments;
+	const args7: [number[]] = [list] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["list ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let level3: number = 5;
+	let v5!: Arguments;
+	const args9: [number] = [bumpThrough<number>(ref(() => {
+		return level3;
+	}, (value3: number) => {
+		level3 = value3;
+	}), impl6)] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["bumped number to ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [level3] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["level ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let bumped: Counter = counter(0, "bumped");
+	let v7!: Arguments;
+	const args13: [number] = [bumpThrough<Counter>(bumped, impl5)] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["bumped counter to ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [Counter] = [bumped] satisfies [Counter];
+	const args16: Argument[] = [Fmt.arg(args15[0], impl1.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["bumped ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const made: Counter = makeAndBump<Counter>(impl5, impl2);
+	let v9!: Arguments;
+	const args17: [Counter] = [made] satisfies [Counter];
+	const args18: Argument[] = [Fmt.arg(args17[0], impl1.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["made ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const made2: number = makeAndBump<number>(impl6, I32.Default);
+	let v10!: Arguments;
+	const args19: [number] = [made2] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], I32.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["made ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let numbers: [number, number] = [1, 2] satisfies [number, number];
+	asRef(firstOf<number>(ref(() => {
+		return numbers;
+	}, (value4: [number, number]) => {
+		numbers = value4;
+	}))).v = 7;
+	const place: Ref<number> = asRef(firstOf<number>(ref(() => {
+		return numbers;
+	}, (value5: [number, number]) => {
+		numbers = value5;
+	})));
+	place.v = I32.add(place.v, 1);
+	let v11!: Arguments;
+	const args21: [[number, number]] = [numbers] satisfies [[number, number]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["numbers ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let counters: [Counter, Counter] = [counter(1, "first"), counter(2, "second")] satisfies [Counter, Counter];
+	deref(firstOf<Counter>(ref(() => {
+		return counters;
+	}, (value6: [Counter, Counter]) => {
+		counters = value6;
+	}))).count = 70;
+	const value7: Counter = counter(71, "swapped in");
+	Mem.replaceObject(deref(firstOf<Counter>(ref(() => {
+		return counters;
+	}, (value8: [Counter, Counter]) => {
+		counters = value8;
+	}))), value7);
+	bump(deref(firstOf<Counter>(ref(() => {
+		return counters;
+	}, (value9: [Counter, Counter]) => {
+		counters = value9;
+	}))));
+	let v12!: Arguments;
+	const args23: [[Counter, Counter]] = [counters] satisfies [[Counter, Counter]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Tuple.Debug<[Counter, Counter]>([impl1, impl1]).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["counters ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let left!: number;
+	let right!: number;
+	let patternValue: [number, number] = [1, 2] satisfies [number, number];
+	true && (left = patternValue[0], true) && (right = patternValue[1], true);
+	asRef(pick<number>(ref(() => {
+		return left;
+	}, (value10: number) => {
+		left = value10;
+	}), ref(() => {
+		return right;
+	}, (value11: number) => {
+		right = value11;
+	}), false)).v = 20;
+	let v13!: Arguments;
+	const args25: [number, number] = [left, right] satisfies [number, number];
+	const args26: Argument[] = [Fmt.arg(args25[0], I32.Display.fmt), Fmt.arg(args25[1], I32.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose([
+		"picked ",
+		" ",
+		"\n"
+	], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let left2!: Counter;
+	let right2!: Counter;
+	const patternValue2 = [counter(1, "left"), counter(2, "right")] satisfies [Counter, Counter];
+	true && (left2 = patternValue2[0], true) && (right2 = patternValue2[1], true);
+	const place2: Counter = deref(pick<Counter>(left2, right2, true));
+	const string_: Ref<string> = ref(() => {
+		return place2.label;
+	}, (value12: string) => {
+		place2.label = value12;
+	});
+	string_.v = Str.pushStr(string_.v, " picked");
+	let v14!: Arguments;
+	const args27: [Counter, Counter] = [left2, right2] satisfies [Counter, Counter];
+	const args28: Argument[] = [Fmt.arg(args27[0], impl1.fmt), Fmt.arg(args27[1], impl1.fmt)] satisfies Argument[];
+	v14 = Fmt.compose([
+		"picked ",
+		" ",
+		"\n"
+	], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let one!: number;
+	let two!: number;
+	let patternValue3: [number, number] = [1, 2] satisfies [number, number];
+	true && (one = patternValue3[0], true) && (two = patternValue3[1], true);
+	swapThem<number>(ref(() => {
+		return one;
+	}, (value13: number) => {
+		one = value13;
+	}), ref(() => {
+		return two;
+	}, (value14: number) => {
+		two = value14;
+	}));
+	let v15!: Arguments;
+	const args29: [number, number] = [one, two] satisfies [number, number];
+	const args30: Argument[] = [Fmt.arg(args29[0], I32.Display.fmt), Fmt.arg(args29[1], I32.Display.fmt)] satisfies Argument[];
+	v15 = Fmt.compose([
+		"swapped ",
+		" ",
+		"\n"
+	], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	let one2!: Counter;
+	let two2!: Counter;
+	const patternValue4 = [counter(1, "one"), counter(2, "two")] satisfies [Counter, Counter];
+	true && (one2 = patternValue4[0], true) && (two2 = patternValue4[1], true);
+	swapThem<Counter>(one2, two2);
+	let v16!: Arguments;
+	const args31: [Counter, Counter] = [one2, two2] satisfies [Counter, Counter];
+	const args32: Argument[] = [Fmt.arg(args31[0], impl1.fmt), Fmt.arg(args31[1], impl1.fmt)] satisfies Argument[];
+	v16 = Fmt.compose([
+		"swapped ",
+		" ",
+		"\n"
+	], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let slot: number = 3;
+	let v17!: Arguments;
+	const args33: [number, number] = [replaceIt<number>(ref(() => {
+		return slot;
+	}, (value15: number) => {
+		slot = value15;
+	}), 4), slot] satisfies [number, number];
+	const args34: Argument[] = [Fmt.arg(args33[0], I32.Display.fmt), Fmt.arg(args33[1], I32.Display.fmt)] satisfies Argument[];
+	v17 = Fmt.compose([
+		"replaced ",
+		" with ",
+		"\n"
+	], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let slot2: Counter = counter(3, "old");
+	const old: Counter = replaceIt<Counter>(slot2, counter(4, "new"));
+	let v18!: Arguments;
+	const args35: [Counter, Counter] = [old, slot2] satisfies [Counter, Counter];
+	const args36: Argument[] = [Fmt.arg(args35[0], impl1.fmt), Fmt.arg(args35[1], impl1.fmt)] satisfies Argument[];
+	v18 = Fmt.compose([
+		"replaced ",
+		" with ",
+		"\n"
+	], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let slot3: number = 8;
+	let v19!: Arguments;
+	const args37: [number, number] = [takeIt<number>(ref(() => {
+		return slot3;
+	}, (value16: number) => {
+		slot3 = value16;
+	}), I32.Default), slot3] satisfies [number, number];
+	const args38: Argument[] = [Fmt.arg(args37[0], I32.Display.fmt), Fmt.arg(args37[1], I32.Display.fmt)] satisfies Argument[];
+	v19 = Fmt.compose([
+		"took ",
+		" and left ",
+		"\n"
+	], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	let slot4: Counter = counter(8, "taken");
+	const taken: Counter = takeIt<Counter>(slot4, impl2);
+	let v20!: Arguments;
+	const args39: [Counter, Counter] = [taken, slot4] satisfies [Counter, Counter];
+	const args40: Argument[] = [Fmt.arg(args39[0], impl1.fmt), Fmt.arg(args39[1], impl1.fmt)] satisfies Argument[];
+	v20 = Fmt.compose([
+		"took ",
+		" and left ",
+		"\n"
+	], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v20);
+	let numbers2: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	const slice: number[] = numbers2;
+	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
+	fill<number>(Vec.sliceMut(slice2, 0, Vec.len(slice2)), 0, I32.Clone);
+	let v21!: Arguments;
+	const args41: [number[]] = [numbers2] satisfies [number[]];
+	const args42: Argument[] = [Fmt.arg(args41[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v21 = Fmt.compose(["filled ", "\n"], args42, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v21);
+	let counters2: Counter[] = [counter(1, "a"), counter(2, "b")] satisfies Counter[];
+	fill<Counter>(counters2, counter(9, "same"), impl0);
+	bump(Vec.index(counters2, 0));
+	let v22!: Arguments;
+	const args43: [Counter[]] = [counters2] satisfies [Counter[]];
+	const args44: Argument[] = [Fmt.arg(args43[0], Vec.Debug(impl1).fmt)] satisfies Argument[];
+	v22 = Fmt.compose(["filled ", "\n"], args44, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v22);
+	let v23!: Arguments;
+	const slice3: number[] = numbers2;
+	const slice4: number[] | SliceMut<number> = Vec.sliceMut(slice3, 0, Vec.len(slice3));
+	const args45: [boolean] = [setFirst<number>(Vec.sliceMut(slice4, 0, Vec.len(slice4)), 5)] satisfies [boolean];
+	const args46: Argument[] = [Fmt.arg(args45[0], Bool.Display.fmt)] satisfies Argument[];
+	v23 = Fmt.compose(["set first: ", "\n"], args46, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v23);
+	let v24!: Arguments;
+	const args47: [boolean] = [setFirst<Counter>(counters2, counter(5, "first"))] satisfies [boolean];
+	const args48: Argument[] = [Fmt.arg(args47[0], Bool.Display.fmt)] satisfies Argument[];
+	v24 = Fmt.compose(["set first: ", "\n"], args48, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v24);
+	let none: number[] = Vec.new() satisfies number[];
+	let v25!: Arguments;
+	const args49: [boolean] = [setFirst<number>(none, 5)] satisfies [boolean];
+	const args50: Argument[] = [Fmt.arg(args49[0], Bool.Display.fmt)] satisfies Argument[];
+	v25 = Fmt.compose(["set first: ", "\n"], args50, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v25);
+	let v26!: Arguments;
+	const args51: [number[], Counter[]] = [numbers2, counters2] satisfies [number[], Counter[]];
+	const args52: Argument[] = [Fmt.arg(args51[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args51[1], Vec.Debug(impl1).fmt)] satisfies Argument[];
+	v26 = Fmt.compose([
+		"after set_first ",
+		" ",
+		"\n"
+	], args52, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v26);
+	let number_2: number = 1;
+	twice<number, (arg0: Ref<number>) => undefined>(ref(() => {
+		return number_2;
+	}, (value17: number) => {
+		number_2 = value17;
+	}), (value18: Ref<number>): undefined => {
+		value18.v = I32.mul(value18.v, 3);
+		return;
+	});
+	let v27!: Arguments;
+	const args53: [number] = [number_2] satisfies [number];
+	const args54: Argument[] = [Fmt.arg(args53[0], I32.Display.fmt)] satisfies Argument[];
+	v27 = Fmt.compose(["twice ", "\n"], args54, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v27);
+	let held2: Counter = counter(1, "twice");
+	twice<Counter, (arg0: Counter) => undefined>(held2, (value19: Counter): undefined => {
+		value19.count = I32.mul(value19.count, 3);
+		return;
+	});
+	twice<Counter, (arg0: Counter) => undefined>(held2, (argument0: Counter): undefined => {
+		return impl5.bump(argument0);
+	});
+	let v28!: Arguments;
+	const args55: [Counter] = [held2] satisfies [Counter];
+	const args56: Argument[] = [Fmt.arg(args55[0], impl1.fmt)] satisfies Argument[];
+	v28 = Fmt.compose(["twice ", "\n"], args56, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v28);
+	return;
+}

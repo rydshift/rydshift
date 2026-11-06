@@ -1,0 +1,1154 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, U64, Str, Fmt, Formatter, Dyn, format, print, Vec, some, ok, err, panic, unwinding, Option, Result, Tuple, Unit, ParseIntError, Ordering, HashMap, BTreeMap, Reverse, Iter } from "@rydshift/mirror";
+import type { ErrorVtable, Arguments, Argument, Ref, OrderingType, FmtError, RandomState } from "@rydshift/mirror";
+function dropGlue0(value: Result<bigint, Dyn<ErrorVtable>>): void {
+	if (value.ok) {} else {
+		Dyn.drop(value.error);
+	}
+}
+function dropGlue1(value: Result<OrderLine[], Dyn<ErrorVtable>>): void {
+	if (value.ok) {} else {
+		Dyn.drop(value.error);
+	}
+}
+function dropGlue2(value: Result<undefined, Dyn<ErrorVtable>>): void {
+	if (value.ok) {} else {
+		Dyn.drop(value.error);
+	}
+}
+type Product = {
+	sku: string;
+	name: string;
+	priceCents: bigint;
+	quantity: number;
+};
+export function fmt(self: Product, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Product", [
+		"sku",
+		"name",
+		"price_cents",
+		"quantity"
+	], [
+		self.sku,
+		self.name,
+		self.priceCents,
+		self.quantity
+	], [
+		Str.Debug,
+		Str.Debug,
+		U64.Debug,
+		U32.Debug
+	]);
+}
+export const impl0 = { fmt: (arg0: Product, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Product): Product {
+	return {
+		sku: Str.Clone.clone(self.sku),
+		name: Str.Clone.clone(self.name),
+		priceCents: U64.Clone.clone(self.priceCents),
+		quantity: U32.Clone.clone(self.quantity)
+	} satisfies Product;
+}
+export const impl1 = { clone: (arg0: Product) => {
+	return clone(arg0);
+} };
+type OrderLine = {
+	sku: string;
+	quantity: number;
+};
+export function fmt2(self: OrderLine, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "OrderLine", ["sku", "quantity"], [self.sku, self.quantity], [Str.Debug, U32.Debug]);
+}
+export const impl2 = { fmt: (arg0: OrderLine, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function clone2(self: OrderLine): OrderLine {
+	return {
+		sku: Str.Clone.clone(self.sku),
+		quantity: U32.Clone.clone(self.quantity)
+	} satisfies OrderLine;
+}
+export const impl3 = { clone: (arg0: OrderLine) => {
+	return clone2(arg0);
+} };
+type ReceiptLine = {
+	name: string;
+	quantity: number;
+	subtotalCents: bigint;
+};
+export function fmt3(self: ReceiptLine, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "ReceiptLine", [
+		"name",
+		"quantity",
+		"subtotal_cents"
+	], [
+		self.name,
+		self.quantity,
+		self.subtotalCents
+	], [
+		Str.Debug,
+		U32.Debug,
+		U64.Debug
+	]);
+}
+export const impl4 = { fmt: (arg0: ReceiptLine, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+type Receipt = {
+	number_: number;
+	lines: ReceiptLine[];
+	totalCents: bigint;
+};
+export function fmt4(self: Receipt, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Receipt", [
+		"number",
+		"lines",
+		"total_cents"
+	], [
+		self.number_,
+		self.lines,
+		self.totalCents
+	], [
+		U32.Debug,
+		Vec.Debug(impl4),
+		U64.Debug
+	]);
+}
+export const impl5 = { fmt: (arg0: Receipt, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+type InventoryError = {
+	readonly tag: "DuplicateSku";
+	0: string;
+} | {
+	readonly tag: "UnknownSku";
+	0: string;
+} | {
+	readonly tag: "InsufficientStock";
+	sku: string;
+	requested: number;
+	available: number;
+} | {
+	readonly tag: "EmptyOrder";
+};
+export function fmt5(self: InventoryError, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: string;
+	if (!matched && true && self.tag === "DuplicateSku" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "DuplicateSku", [__self0], [Str.Debug]);
+	}
+	let __self0_2!: string;
+	if (!matched && true && self.tag === "UnknownSku" && (__self0_2 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "UnknownSku", [__self0_2], [Str.Debug]);
+	}
+	let __self0_3!: string;
+	let __self1!: number;
+	let __self2!: number;
+	if (!matched && true && self.tag === "InsufficientStock" && (__self0_3 = self.sku, true) && (__self1 = self.requested, true) && (__self2 = self.available, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "InsufficientStock", [
+			"sku",
+			"requested",
+			"available"
+		], [
+			__self0_3,
+			__self1,
+			__self2
+		], [
+			Str.Debug,
+			U32.Debug,
+			U32.Debug
+		]);
+	}
+	if (!matched && true && self.tag === "EmptyOrder") {
+		matched = true;
+		return Formatter.writeStr(f, "EmptyOrder");
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl6 = { fmt: (arg0: InventoryError, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+export function clone3(self: InventoryError): InventoryError {
+	let matched: boolean = false;
+	let __self0!: string;
+	if (!matched && true && self.tag === "DuplicateSku" && (__self0 = self[0], true)) {
+		matched = true;
+		return ({
+			tag: "DuplicateSku",
+			0: Str.Clone.clone(__self0)
+		} satisfies InventoryError) as InventoryError;
+	}
+	let __self0_2!: string;
+	if (!matched && true && self.tag === "UnknownSku" && (__self0_2 = self[0], true)) {
+		matched = true;
+		return ({
+			tag: "UnknownSku",
+			0: Str.Clone.clone(__self0_2)
+		} satisfies InventoryError) as InventoryError;
+	}
+	let __self0_3!: string;
+	let __self1!: number;
+	let __self2!: number;
+	if (!matched && true && self.tag === "InsufficientStock" && (__self0_3 = self.sku, true) && (__self1 = self.requested, true) && (__self2 = self.available, true)) {
+		matched = true;
+		return ({
+			tag: "InsufficientStock",
+			sku: Str.Clone.clone(__self0_3),
+			requested: U32.Clone.clone(__self1),
+			available: U32.Clone.clone(__self2)
+		} satisfies InventoryError) as InventoryError;
+	}
+	if (!matched && true && self.tag === "EmptyOrder") {
+		matched = true;
+		return ({ tag: "EmptyOrder" } satisfies InventoryError) as InventoryError;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl7 = { clone: (arg0: InventoryError) => {
+	return clone3(arg0);
+} };
+export function fmt6(self: InventoryError, formatter: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let sku!: string;
+	if (!matched && true && self.tag === "DuplicateSku" && (sku = self[0], true)) {
+		matched = true;
+		const s: Formatter = formatter;
+		let v!: Arguments;
+		const args: [string] = [sku] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["duplicate SKU ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s, v);
+	}
+	let sku2!: string;
+	if (!matched && true && self.tag === "UnknownSku" && (sku2 = self[0], true)) {
+		matched = true;
+		const s2: Formatter = formatter;
+		let v2!: Arguments;
+		const args3: [string] = [sku2] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["unknown SKU ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s2, v2);
+	}
+	let sku3!: string;
+	let requested!: number;
+	let available!: number;
+	if (!matched && true && self.tag === "InsufficientStock" && (sku3 = self.sku, true) && (requested = self.requested, true) && (available = self.available, true)) {
+		matched = true;
+		const s3: Formatter = formatter;
+		let v3!: Arguments;
+		const args5: [string, number, number] = [
+			sku3,
+			requested,
+			available
+		] satisfies [string, number, number];
+		const args6: Argument[] = [
+			Fmt.arg(args5[0], Str.Display.fmt),
+			Fmt.arg(args5[1], U32.Display.fmt),
+			Fmt.arg(args5[2], U32.Display.fmt)
+		] satisfies Argument[];
+		v3 = Fmt.compose([
+			"insufficient stock for ",
+			": requested ",
+			", available ",
+			""
+		], args6, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		return Formatter.writeFmt(s3, v3);
+	}
+	if (!matched && true && self.tag === "EmptyOrder") {
+		matched = true;
+		return Formatter.writeFmt(formatter, Fmt.compose(["order contains no items"], [], []));
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl8 = { fmt: (arg0: InventoryError, arg1: Formatter) => {
+	return fmt6(arg0, arg1);
+} };
+export const impl9 = { source: (value: InventoryError) => {
+	return null;
+} };
+type AppError = {
+	readonly tag: "Inventory";
+	0: InventoryError;
+} | {
+	readonly tag: "InvalidInput";
+	0: string;
+};
+export function fmt7(self: AppError, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: InventoryError;
+	if (!matched && true && self.tag === "Inventory" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Inventory", [__self0], [impl6]);
+	}
+	let __self0_2!: string;
+	if (!matched && true && self.tag === "InvalidInput" && (__self0_2 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "InvalidInput", [__self0_2], [Str.Debug]);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl10 = { fmt: (arg0: AppError, arg1: Formatter) => {
+	return fmt7(arg0, arg1);
+} };
+export function fmt8(self: AppError, formatter: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let error!: InventoryError;
+	if (!matched && true && self.tag === "Inventory" && (error = self[0], true)) {
+		matched = true;
+		const s: Formatter = formatter;
+		let v!: Arguments;
+		const args: [InventoryError] = [error] satisfies [InventoryError];
+		const args2: Argument[] = [Fmt.arg(args[0], impl8.fmt)] satisfies Argument[];
+		v = Fmt.compose(["inventory error: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s, v);
+	}
+	let message!: string;
+	if (!matched && true && self.tag === "InvalidInput" && (message = self[0], true)) {
+		matched = true;
+		const s2: Formatter = formatter;
+		let v2!: Arguments;
+		const args3: [string] = [message] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["invalid input: ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s2, v2);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl11 = { fmt: (arg0: AppError, arg1: Formatter) => {
+	return fmt8(arg0, arg1);
+} };
+export function source(self: AppError): Option<Dyn<ErrorVtable>> {
+	let matched: boolean = false;
+	let error!: InventoryError;
+	if (!matched && true && self.tag === "Inventory" && (error = self[0], true)) {
+		matched = true;
+		const vt = impl9;
+		return some({
+			data: error,
+			vtable: {
+				...vt,
+				Error: vt,
+				Debug: impl6,
+				Display: impl8
+			}
+		});
+	}
+	if (!matched && true && self.tag === "InvalidInput" && true) {
+		matched = true;
+		return null;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl12 = { source: (arg0: AppError) => {
+	return source(arg0);
+} };
+export function from(error: InventoryError): AppError {
+	return ({
+		tag: "Inventory",
+		0: error
+	} satisfies AppError) as AppError;
+}
+export const impl13 = { from: (arg0: InventoryError) => {
+	return from(arg0);
+} };
+type Inventory = {
+	products: HashMap<string, Product, RandomState>;
+	orders: Receipt[];
+	unitsSold: BTreeMap<string, number>;
+	nextOrder: number;
+};
+const Inventory = {
+	make: function(): Inventory {
+		return {
+			products: HashMap.new(Str.Hash, Str.PartialEq, {
+				size: 88,
+				copy: false,
+				freeze: true,
+				name: "(alloc::string::String, fixtures::program_inventory::Product)"
+			}, HashMap.WIDE) satisfies HashMap<string, Product, RandomState>,
+			orders: Vec.new() satisfies Receipt[],
+			unitsSold: BTreeMap.new(Str.Ord) satisfies BTreeMap<string, number>,
+			nextOrder: 1001
+		} satisfies Inventory;
+	},
+	addProduct: function(self: Inventory, product: Product): Result<undefined, InventoryError> {
+		if (HashMap.containsKey(self.products, product.sku)) {
+			return err(({
+				tag: "DuplicateSku",
+				0: product.sku
+			} satisfies InventoryError) as InventoryError);
+		}
+		HashMap.insert(self.products, Str.Clone.clone(product.sku), product);
+		return ok(void 0);
+	},
+	placeOrder: function(self: Inventory, lines: OrderLine[]): Result<Receipt, InventoryError> {
+		if (Vec.isEmpty(lines)) {
+			return err(({ tag: "EmptyOrder" } satisfies InventoryError) as InventoryError);
+		}
+		loop: for (const item of lines) {
+			const line: OrderLine = item;
+			const try_: Result<Product, InventoryError> = Option.okOrElse(HashMap.get(self.products, line.sku), (): InventoryError => {
+				return ({
+					tag: "UnknownSku",
+					0: Str.Clone.clone(line.sku)
+				} satisfies InventoryError) as InventoryError;
+			});
+			if (!try_.ok) {
+				return err(try_.error);
+			}
+			const product: Product = try_.value;
+			const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(product.quantity, line.quantity);
+			if (false || ordering === "Less") {
+				return err(({
+					tag: "InsufficientStock",
+					sku: Str.Clone.clone(line.sku),
+					requested: line.quantity,
+					available: product.quantity
+				} satisfies InventoryError) as InventoryError);
+			}
+		}
+		let receiptLines: ReceiptLine[] = Vec.new() satisfies ReceiptLine[];
+		let totalCents: bigint = 0n;
+		loop2: for (const item2 of lines) {
+			const line2: OrderLine = item2;
+			const try_2: Result<Product, InventoryError> = Option.okOrElse(HashMap.get(self.products, line2.sku), (): InventoryError => {
+				return ({
+					tag: "UnknownSku",
+					0: Str.Clone.clone(line2.sku)
+				} satisfies InventoryError) as InventoryError;
+			});
+			if (!try_2.ok) {
+				return err(try_2.error);
+			}
+			const product2: Product = try_2.value;
+			product2.quantity = U32.sub(product2.quantity, line2.quantity);
+			const subtotalCents: bigint = U64.Mul.mul(product2.priceCents, U64.cast(line2.quantity, "u32"));
+			totalCents = U64.add(totalCents, subtotalCents);
+			const place: Ref<number> = BTreeMap.orDefault(BTreeMap.entry(self.unitsSold, line2.sku), U32.Default);
+			place.v = U32.add(place.v, line2.quantity);
+			Vec.push(receiptLines, {
+				name: Str.Clone.clone(product2.name),
+				quantity: line2.quantity,
+				subtotalCents
+			} satisfies ReceiptLine);
+		}
+		Vec.sortBy(receiptLines, (left: ReceiptLine, right: ReceiptLine): OrderingType => {
+			return Ordering.thenWith(Str.Ord.cmp(left.name, right.name), (): OrderingType => {
+				return U32.Ord.cmp(left.quantity, right.quantity);
+			});
+		}, {
+			size: 40,
+			copy: false,
+			freeze: true,
+			name: "fixtures::program_inventory::ReceiptLine"
+		});
+		const receipt: Receipt = {
+			number_: self.nextOrder,
+			lines: receiptLines,
+			totalCents
+		} satisfies Receipt;
+		self.nextOrder = U32.add(self.nextOrder, 1);
+		Vec.push(self.orders, receipt);
+		return ok(Option.expect(Vec.last(self.orders), "the receipt was just appended"));
+	},
+	restockReport: function(self: Inventory): Product[] {
+		let products: Product[] = Iter.collectVec(HashMap.values(self.products));
+		Vec.sortByKey(products, (product: Product): [number, string] => {
+			return [product.quantity, product.sku] satisfies [number, string];
+		}, Tuple.PartialOrd<[number, string]>([U32.PartialOrd, Str.PartialOrd]), {
+			size: 8,
+			copy: true,
+			freeze: true,
+			name: "&fixtures::program_inventory::Product"
+		});
+		return products;
+	},
+	bestSellers: function(self: Inventory): [string, number][] {
+		let sold: [string, number][] = Iter.collectVec(Iter.map(BTreeMap.iter(self.unitsSold), (parameter: [string, number]): [string, number] => {
+			let sku!: string;
+			let quantity!: number;
+			const patternValue = parameter;
+			true && (sku = patternValue[0], true) && (quantity = patternValue[1], true);
+			return [sku, quantity] satisfies [string, number];
+		}));
+		Vec.sortByKey(sold, (parameter2: [string, number]): [Reverse<number>, string] => {
+			let sku2!: string;
+			let quantity2!: number;
+			const patternValue2 = parameter2;
+			true && (sku2 = patternValue2[0], true) && (quantity2 = patternValue2[1], true);
+			return [Reverse.new(quantity2), sku2] satisfies [Reverse<number>, string];
+		}, Tuple.PartialOrd<[Reverse<number>, string]>([Reverse.PartialOrd(U32.PartialOrd), Str.PartialOrd]), {
+			size: 24,
+			copy: true,
+			freeze: true,
+			name: "(&str, u32)"
+		});
+		return sold;
+	}
+};
+export function fmt9(self: Inventory, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Inventory", [
+		"products",
+		"orders",
+		"units_sold",
+		"next_order"
+	], [
+		self.products,
+		self.orders,
+		self.unitsSold,
+		self.nextOrder
+	], [
+		HashMap.Debug(Str.Debug, impl0),
+		Vec.Debug(impl5),
+		BTreeMap.Debug(Str.Debug, U32.Debug),
+		U32.Debug
+	]);
+}
+export const impl14 = { fmt: (arg0: Inventory, arg1: Formatter) => {
+	return fmt9(arg0, arg1);
+} };
+function parseOrder(source2: string): Result<OrderLine[], Dyn<ErrorVtable>> {
+	let lines: OrderLine[] = Vec.new() satisfies OrderLine[];
+	loop: for (const item of Str.split(source2, ",")) {
+		const field: string = item;
+		let sku!: string;
+		let quantity!: string;
+		const try_: Result<[string, string], AppError> = Option.okOrElse(Str.splitOnce(Str.trim(field), ":"), (): AppError => {
+			return ({
+				tag: "InvalidInput",
+				0: Str.trim(field)
+			} satisfies AppError) as AppError;
+		});
+		const vt = impl12;
+		if (!try_.ok) {
+			return err({ from: (value: AppError) => {
+				return {
+					data: value,
+					vtable: {
+						...vt,
+						Error: vt,
+						Debug: impl10,
+						Display: impl11
+					}
+				};
+			} }.from(try_.error));
+		}
+		let patternValue: [string, string] = try_.value;
+		true && (sku = patternValue[0], true) && (quantity = patternValue[1], true);
+		const s2: OrderLine[] = lines;
+		const s: string = Str.trim(sku);
+		const try_2: Result<number, ParseIntError> = U32.fromStr(Str.trim(quantity));
+		const vt2 = { source: (value: ParseIntError) => {
+			return null;
+		} };
+		if (!try_2.ok) {
+			return err({ from: (value: ParseIntError) => {
+				return {
+					data: value,
+					vtable: {
+						...vt2,
+						Error: vt2,
+						Debug: ParseIntError.Debug,
+						Display: ParseIntError.Display
+					}
+				};
+			} }.from(try_2.error));
+		}
+		Vec.push(s2, {
+			sku: s,
+			quantity: try_2.value
+		} satisfies OrderLine);
+	}
+	return ok(lines);
+}
+function importAndPlace(inventory: Inventory, source2: string): Result<bigint, Dyn<ErrorVtable>> {
+	const try_: Result<OrderLine[], Dyn<ErrorVtable>> = parseOrder(source2);
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	const lines: OrderLine[] = try_.value;
+	const try_2: Result<Receipt, AppError> = Result.mapErr(Inventory.placeOrder(inventory, lines), (argument0_: InventoryError): AppError => {
+		return from(argument0_);
+	});
+	const vt = impl12;
+	if (!try_2.ok) {
+		return err({ from: (value: AppError) => {
+			return {
+				data: value,
+				vtable: {
+					...vt,
+					Error: vt,
+					Debug: impl10,
+					Display: impl11
+				}
+			};
+		} }.from(try_2.error));
+	}
+	const receipt: Receipt = try_2.value;
+	return ok(receipt.totalCents);
+}
+function dollars(cents: bigint): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [bigint, bigint] = [U64.div(cents, 100n), U64.rem(cents, 100n)] satisfies [bigint, bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt), Fmt.arg(args[1], U64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"$",
+		".",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: true,
+		width: 2,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function main(): undefined {
+	let inventory: Inventory = Inventory.make();
+	loop: for (const item of [
+		{
+			sku: "PEN",
+			name: "Blue pen",
+			priceCents: 125n,
+			quantity: 20
+		} satisfies Product,
+		{
+			sku: "BOOK",
+			name: "Notebook",
+			priceCents: 450n,
+			quantity: 8
+		} satisfies Product,
+		{
+			sku: "BAG",
+			name: "Canvas bag",
+			priceCents: 1299n,
+			quantity: 3
+		} satisfies Product
+	] satisfies Product[]) {
+		const product: Product = item;
+		let v!: Arguments;
+		const args: [Result<undefined, InventoryError>] = [Inventory.addProduct(inventory, product)] satisfies [Result<undefined, InventoryError>];
+		const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(Unit.Debug, impl6).fmt)] satisfies Argument[];
+		v = Fmt.compose(["add ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	let tmp!: Result<bigint, Dyn<ErrorVtable>> | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const t: Result<bigint, Dyn<ErrorVtable>> = importAndPlace(inventory, "PEN:3, BOOK:2");
+			tmp = t;
+			const args3: [Result<bigint, Dyn<ErrorVtable>>] = [t] satisfies [Result<bigint, Dyn<ErrorVtable>>];
+			const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(U64.Debug, Dyn.Debug as {
+				readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+			}).fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["first total ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
+	let tmp2!: Result<bigint, Dyn<ErrorVtable>> | undefined;
+	{
+		let unwound2 = false;
+		try {
+			let v3!: Arguments;
+			const t2: Result<bigint, Dyn<ErrorVtable>> = importAndPlace(inventory, "BAG:1,PEN:2");
+			tmp2 = t2;
+			const args5: [Result<bigint, Dyn<ErrorVtable>>] = [t2] satisfies [Result<bigint, Dyn<ErrorVtable>>];
+			const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(U64.Debug, Dyn.Debug as {
+				readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+			}).fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["second total ", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			}
+		}
+	}
+	let tmp3!: Result<undefined, Dyn<ErrorVtable>> | undefined;
+	{
+		let unwound4 = false;
+		try {
+			let v4!: Arguments;
+			const held: Result<OrderLine[], Dyn<ErrorVtable>> = parseOrder("PEN:many");
+			let s!: (arg0: OrderLine[]) => undefined;
+			let live = true;
+			{
+				let unwound3 = false;
+				try {
+					s = (_: OrderLine[]): undefined => {
+						return;
+					};
+					live = false;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live) {
+							dropGlue1(held);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live) {
+							dropGlue1(held);
+						}
+					}
+				}
+			}
+			const t3: Result<undefined, Dyn<ErrorVtable>> = Result.map(held, s);
+			tmp3 = t3;
+			const args7: [Result<undefined, Dyn<ErrorVtable>>] = [t3] satisfies [Result<undefined, Dyn<ErrorVtable>>];
+			const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(Unit.Debug, Dyn.Debug as {
+				readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+			}).fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["bad quantity ", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (tmp3 !== void 0) {
+					dropGlue2(tmp3);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (tmp3 !== void 0) {
+					dropGlue2(tmp3);
+				}
+			}
+		}
+	}
+	let tmp4!: Result<bigint, Dyn<ErrorVtable>> | undefined;
+	{
+		let unwound5 = false;
+		try {
+			let v5!: Arguments;
+			const t4: Result<bigint, Dyn<ErrorVtable>> = importAndPlace(inventory, "TAPE:1");
+			tmp4 = t4;
+			const args9: [Result<bigint, Dyn<ErrorVtable>>] = [t4] satisfies [Result<bigint, Dyn<ErrorVtable>>];
+			const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(U64.Debug, Dyn.Debug as {
+				readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+			}).fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["missing ", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (tmp4 !== void 0) {
+					dropGlue0(tmp4);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (tmp4 !== void 0) {
+					dropGlue0(tmp4);
+				}
+			}
+		}
+	}
+	let tmp5!: Result<bigint, Dyn<ErrorVtable>> | undefined;
+	{
+		let unwound6 = false;
+		try {
+			let v6!: Arguments;
+			const t5: Result<bigint, Dyn<ErrorVtable>> = importAndPlace(inventory, "BAG:9");
+			tmp5 = t5;
+			const args11: [Result<bigint, Dyn<ErrorVtable>>] = [t5] satisfies [Result<bigint, Dyn<ErrorVtable>>];
+			const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(U64.Debug, Dyn.Debug as {
+				readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+			}).fmt)] satisfies Argument[];
+			v6 = Fmt.compose(["too many ", "\n"], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				if (tmp5 !== void 0) {
+					dropGlue0(tmp5);
+				}
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				if (tmp5 !== void 0) {
+					dropGlue0(tmp5);
+				}
+			}
+		}
+	}
+	loop2: for (const item2 of inventory.orders) {
+		const receipt: Receipt = item2;
+		let v7!: Arguments;
+		const args13: [number, string] = [receipt.number_, dollars(receipt.totalCents)] satisfies [number, string];
+		const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt), Fmt.arg(args13[1], Str.Display.fmt)] satisfies Argument[];
+		v7 = Fmt.compose([
+			"order ",
+			" total ",
+			"\n"
+		], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v7);
+		loop3: for (const item3 of receipt.lines) {
+			const line: ReceiptLine = item3;
+			let v8!: Arguments;
+			const args15: [string, number, string] = [
+				line.name,
+				line.quantity,
+				dollars(line.subtotalCents)
+			] satisfies [string, number, string];
+			const args16: Argument[] = [
+				Fmt.arg(args15[0], Str.Display.fmt),
+				Fmt.arg(args15[1], U32.Display.fmt),
+				Fmt.arg(args15[2], Str.Display.fmt)
+			] satisfies Argument[];
+			v8 = Fmt.compose([
+				"  ",
+				" x",
+				" ",
+				"\n"
+			], args16, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v8);
+		}
+	}
+	loop4: for (const item4 of Inventory.restockReport(inventory)) {
+		const product2: Product = item4;
+		let v9!: Arguments;
+		const args17: [string, number] = [product2.sku, product2.quantity] satisfies [string, number];
+		const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt), Fmt.arg(args17[1], U32.Display.fmt)] satisfies Argument[];
+		v9 = Fmt.compose([
+			"stock ",
+			" ",
+			"\n"
+		], args18, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v9);
+	}
+	let v10!: Arguments;
+	const args19: [[string, number][]] = [Inventory.bestSellers(inventory)] satisfies [[string, number][]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, U32.Debug])).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["best sellers ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const byPrice: (arg0: Product, arg1: Product) => OrderingType = (left: Product, right: Product): OrderingType => {
+		return Ordering.thenWith(U64.Ord.cmp(left.priceCents, right.priceCents), (): OrderingType => {
+			return Str.Ord.cmp(left.sku, right.sku);
+		});
+	};
+	let catalog: Product[] = Iter.collectVec(HashMap.values(inventory.products));
+	Vec.sortBy(catalog, byPrice, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "&fixtures::program_inventory::Product"
+	});
+	let v11!: Arguments;
+	const args21: [[string, bigint][]] = [Iter.collectVec(Iter.map(Vec.iter(catalog), (product3: Product): [string, bigint] => {
+		return [product3.sku, product3.priceCents] satisfies [string, bigint];
+	}))] satisfies [[string, bigint][]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(Tuple.Debug<[string, bigint]>([Str.Debug, U64.Debug])).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["prices ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	return;
+}
+export function panicCaseDuplicateSku(): undefined {
+	let inventory: Inventory = Inventory.make();
+	const product: Product = {
+		sku: "ONE",
+		name: "First",
+		priceCents: 100n,
+		quantity: 1
+	} satisfies Product;
+	Result.unwrap(Inventory.addProduct(inventory, impl1.clone(product)), impl6);
+	const error: InventoryError = Result.unwrapErr(Inventory.addProduct(inventory, product), Unit.Debug);
+	let v!: Arguments;
+	const args: [InventoryError] = [error] satisfies [InventoryError];
+	const args2: Argument[] = [Fmt.arg(args[0], impl8.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	panic(format(v));
+}

@@ -1,0 +1,219 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Str, Fmt, Closure, print, Vec, unwinding, Tuple } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, Remade } from "@rydshift/mirror";
+export function addThree<
+	Self,
+	T
+>(a: T, b: T, c: T, dictionary2: {
+	readonly add: (left: T, right: T) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, dictionary3: {
+	readonly clone: (value: T) => T;
+}, dictionary4: {
+	readonly clone: (value: T) => T;
+}, dictionary5: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, dictionary6: {
+	"addThree"(arg0: T, arg1: T, arg2: T): T;
+}, drop0?: (value: Self) => void): T {
+	return dictionary2.add(dictionary2.add(dictionary3.clone(a), dictionary3.clone(b)), dictionary3.clone(c));
+}
+export function impl0<T>(dictionary0: {
+	readonly add: (left: T, right: T) => T;
+} & {
+	readonly Output_drop?: ((value: T) => void) | undefined;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}, dictionary3: {
+	readonly clone: (value: T) => T;
+}, dictionary4: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}): {
+	"addThree"(arg0: T, arg1: T, arg2: T): T;
+} {
+	const record = { addThree: (arg0: T, arg1: T, arg2: T) => {
+		return addThree<undefined, T>(arg0, arg1, arg2, dictionary0, dictionary2, dictionary3, dictionary4, record);
+	} };
+	return record;
+}
+function apply<F extends (arg0: number) => number>(function_: F, value: number, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return function_(value);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			}
+		}
+	}
+}
+function twice<F extends () => number>(next: F, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return I32.Add.add(next(), next());
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(next);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(next);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [addThree(1, 2, 3, I32.Add, I32.Clone, I32.Clone, I32.Debug, impl0(I32.Add, I32.Clone, I32.Clone, I32.Debug))] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [apply<(arg0: number) => number>((value: number): number => {
+		return I32.Mul.mul(value, 2);
+	}, 21)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let count: number = 0;
+	let v3!: Arguments;
+	const args5: [number] = [twice<() => number>((): number => {
+		count = I32.add(count, 1);
+		return count;
+	})] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let numbers: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	loop: for (const item of Vec.iterMut(numbers)) {
+		const number_: Ref<number> = item;
+		number_.v = I32.mul(number_.v, 10);
+	}
+	let v4!: Arguments;
+	const args7: [number[], string] = [numbers, Str.pushStr("a", "b")] satisfies [number[], string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args7[1], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Remade<() => number>;
+	let total: number = 0;
+	const make = (total2: number): Remade<() => number> => {
+		return Closure.remade((): number => {
+			total2 = I32.add(total2, 5);
+			return total2;
+		}, (): Remade<() => number> => {
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([total2]);
+			return make(made[0]);
+		});
+	};
+	v5 = make(total);
+	let step: Remade<() => number> = v5;
+	let v6!: Arguments;
+	const args9: [number, number] = [step(), step()] satisfies [number, number];
+	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt), Fmt.arg(args9[1], I32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}

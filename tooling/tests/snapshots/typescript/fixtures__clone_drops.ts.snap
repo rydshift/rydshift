@@ -1,0 +1,464 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Usize, Fmt, format, print, Vec, panic, unwinding, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, StepByIter } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue2(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+type Noisy = {
+	0: number;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function clone(self: Noisy): Noisy {
+	if (U32.PartialEq.eq(self[0], 0)) {
+		panic(format(Fmt.compose(["no clone of 0"], [], [])));
+	}
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["clone ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return { 0: U32.Add.add(self[0], 100) } satisfies Noisy;
+}
+export const impl1 = { clone: (arg0: Noisy) => {
+	return clone(arg0);
+} };
+export function main(): undefined {
+	const s2: Noisy[] = Vec.new() satisfies Noisy[];
+	const held: Noisy = { 0: 1 } satisfies Noisy;
+	let s!: Noisy;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = { 0: 2 } satisfies Noisy;
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const original: Noisy[] = [held, s] satisfies Noisy[];
+	let live2 = true;
+	{
+		let unwound7 = false;
+		try {
+			const copied: Noisy[] = Vec.Clone(impl1, dropGlue0).clone(original);
+			let live3 = true;
+			{
+				let unwound6 = false;
+				try {
+					let v!: Arguments;
+					const args: [number] = [Vec.len(copied)] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["cloned ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					live3 = false;
+					dropGlue1(copied);
+					live2 = false;
+					dropGlue1(original);
+					const repeated: Noisy[] = Vec.fromElem({ 0: 3 } satisfies Noisy, 3, impl1, dropGlue0);
+					let live4 = true;
+					{
+						let unwound5 = false;
+						try {
+							let v2!: Arguments;
+							const args3: [number] = [Vec.len(repeated)] satisfies [number];
+							const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose(["repeated ", "\n"], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+							live4 = false;
+							dropGlue1(repeated);
+							const none: Noisy[] = Vec.fromElem({ 0: 4 } satisfies Noisy, 0, impl1, dropGlue0);
+							{
+								let unwound4 = false;
+								try {
+									let v3!: Arguments;
+									const args5: [number] = [Vec.len(none)] satisfies [number];
+									const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+									v3 = Fmt.compose(["none ", "\n"], args6, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v3);
+									let v4!: Noisy[];
+									let tmp!: Noisy[] | undefined;
+									{
+										let unwound2 = false;
+										try {
+											const t: Noisy[] = [{ 0: 5 } satisfies Noisy] satisfies Noisy[];
+											tmp = t;
+											v4 = Vec.toVec(t, impl1, dropGlue0);
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												if (tmp !== void 0) {
+													dropGlue2(tmp);
+												}
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												if (tmp !== void 0) {
+													dropGlue2(tmp);
+												}
+											}
+										}
+									}
+									const sliced: Noisy[] = v4;
+									let live5 = true;
+									{
+										let unwound3 = false;
+										try {
+											let v5!: Arguments;
+											const args7: [number] = [Vec.len(sliced)] satisfies [number];
+											const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+											v5 = Fmt.compose(["sliced ", "\n"], args8, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v5);
+											live5 = false;
+											dropGlue1(sliced);
+											print(Fmt.compose(["end\n"], [], []));
+											return;
+										} catch (thrown3) {
+											unwound3 = true;
+											unwinding(thrown3, () => {
+												if (live5) {
+													dropGlue1(sliced);
+												}
+											});
+											throw thrown3;
+										} finally {
+											if (!unwound3) {
+												if (live5) {
+													dropGlue1(sliced);
+												}
+											}
+										}
+									}
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										dropGlue1(none);
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										dropGlue1(none);
+									}
+								}
+							}
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								if (live4) {
+									dropGlue1(repeated);
+								}
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								if (live4) {
+									dropGlue1(repeated);
+								}
+							}
+						}
+					}
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						if (live3) {
+							dropGlue1(copied);
+						}
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						if (live3) {
+							dropGlue1(copied);
+						}
+					}
+				}
+			}
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				if (live2) {
+					dropGlue1(original);
+				}
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				if (live2) {
+					dropGlue1(original);
+				}
+			}
+		}
+	}
+}
+export function panicCaseVecClone(): undefined {
+	const s4: Noisy[] = Vec.new() satisfies Noisy[];
+	const held2: Noisy = { 0: 1 } satisfies Noisy;
+	let s2!: Noisy;
+	let s3!: Noisy;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Noisy = { 0: 0 } satisfies Noisy;
+			let s!: Noisy;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = { 0: 2 } satisfies Noisy;
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	const original: Noisy[] = [
+		held2,
+		s2,
+		s3
+	] satisfies Noisy[];
+	{
+		let unwound4 = false;
+		try {
+			const copied: Noisy[] = Vec.Clone(impl1, dropGlue0).clone(original);
+			{
+				let unwound3 = false;
+				try {
+					let v!: Arguments;
+					const args: [number] = [Vec.len(copied)] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["cloned ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue1(copied);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue1(copied);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue1(original);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue1(original);
+			}
+		}
+	}
+}
+export function panicCaseRepeat(): undefined {
+	const repeated: Noisy[] = Vec.fromElem({ 0: 0 } satisfies Noisy, 2, impl1, dropGlue0);
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [number] = [Vec.len(repeated)] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["repeated ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(repeated);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(repeated);
+			}
+		}
+	}
+}
+export function panicCaseStepByZero(): undefined {
+	const step: number = 0;
+	const stepped: StepByIter<Noisy> = Iter.stepBy(Vec.intoIter([{ 0: 1 } satisfies Noisy] satisfies Noisy[], dropGlue0), step, dropGlue0);
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			live = false;
+			const args: [number] = [Iter.count(stepped, dropGlue0)] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["stepped ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Iter.drop(stepped);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Iter.drop(stepped);
+				}
+			}
+		}
+	}
+}

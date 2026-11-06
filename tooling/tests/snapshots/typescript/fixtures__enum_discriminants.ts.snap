@@ -1,0 +1,639 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I8, I32, I64, Isize, U8, U16, U64, Usize, F64, Bool, Fmt, Formatter, print, Vec, Cmp, some, panic, Ordering, Discriminant, HashMap, HashSet, Iter, RandomState } from "@rydshift/mirror";
+import type { Option, Result, Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
+type Shape = {
+	readonly tag: "Circle";
+	0: number;
+} | {
+	readonly tag: "Square";
+	side: number;
+} | {
+	readonly tag: "Point";
+};
+function size(shape: Shape): number {
+	let matched: boolean = false;
+	let radius!: number;
+	if (!matched && true && shape.tag === "Circle" && (radius = shape[0], true)) {
+		matched = true;
+		return radius;
+	}
+	let side!: number;
+	if (!matched && true && shape.tag === "Square" && (side = shape.side, true)) {
+		matched = true;
+		return side;
+	}
+	if (!matched && true && shape.tag === "Point") {
+		matched = true;
+		return 0;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+type Level = "Low" | "Middle" | "High";
+export function clone(self: Level): Level {
+	return self;
+}
+export const impl1 = { clone: (arg0: Level) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Level): Level => {
+	return value;
+} };
+export function fmt(self: Level, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Low") {
+		matched = true;
+		v = "Low";
+	}
+	if (!matched && self === "Middle") {
+		matched = true;
+		v = "Middle";
+	}
+	if (!matched && self === "High") {
+		matched = true;
+		v = "High";
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export const impl3 = { fmt: (arg0: Level, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function eq(self: Level, other: Level): boolean {
+	const enum_: Level = self;
+	const s: number = enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3;
+	const enum_2: Level = other;
+	return Isize.PartialEq.eq(s, enum_2 === "Low" ? 10 : enum_2 === "Middle" ? 2 : 3);
+}
+export const impl5 = { eq: (arg0: Level, arg1: Level) => {
+	return eq(arg0, arg1);
+} };
+export function partialCmp(self: Level, other: Level): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export const impl7 = { partialCmp: (arg0: Level, arg1: Level) => {
+	return partialCmp(arg0, arg1);
+} };
+export function cmp(self: Level, other: Level): OrderingType {
+	const enum_: Level = self;
+	const s: number = enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3;
+	const enum_2: Level = other;
+	return Isize.Ord.cmp(s, enum_2 === "Low" ? 10 : enum_2 === "Middle" ? 2 : 3);
+}
+export const impl8 = { cmp: (arg0: Level, arg1: Level) => {
+	return cmp(arg0, arg1);
+} };
+type Signed = "Negative" | "Next" | "Big";
+export function clone2(self: Signed): Signed {
+	return self;
+}
+export const impl10 = { clone: (arg0: Signed) => {
+	return clone2(arg0);
+} };
+export const impl11 = { clone: (value: Signed): Signed => {
+	return value;
+} };
+export function fmt2(self: Signed, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Negative") {
+		matched = true;
+		v = "Negative";
+	}
+	if (!matched && self === "Next") {
+		matched = true;
+		v = "Next";
+	}
+	if (!matched && self === "Big") {
+		matched = true;
+		v = "Big";
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export const impl12 = { fmt: (arg0: Signed, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+type Wide = "Small" | "Huge";
+export function clone3(self: Wide): Wide {
+	return self;
+}
+export const impl14 = { clone: (arg0: Wide) => {
+	return clone3(arg0);
+} };
+export const impl15 = { clone: (value: Wide): Wide => {
+	return value;
+} };
+export function fmt3(self: Wide, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Small") {
+		matched = true;
+		v = "Small";
+	}
+	if (!matched && self === "Huge") {
+		matched = true;
+		v = "Huge";
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export const impl16 = { fmt: (arg0: Wide, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+type Byte = "Top";
+export function clone4(self: Byte): Byte {
+	return self;
+}
+export const impl18 = { clone: (arg0: Byte) => {
+	return clone4(arg0);
+} };
+export const impl19 = { clone: (value: Byte): Byte => {
+	return value;
+} };
+function number_(level: Level): number {
+	const enum_: Level = level;
+	return I32.cast(enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3, "isize");
+}
+export function main(): undefined {
+	const levels: Level[] = [
+		("Low" satisfies Level) as Level,
+		("Middle" satisfies Level) as Level,
+		("High" satisfies Level) as Level
+	] satisfies Level[];
+	loop: for (const item of levels.slice()) {
+		const level: Level = item;
+		let v!: Arguments;
+		const enum_: Level = level;
+		const s: number = I32.cast(enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3, "isize");
+		const enum_2: Level = level;
+		const args: [number, number, number, Level] = [
+			s,
+			U8.cast(enum_2 === "Low" ? 10 : enum_2 === "Middle" ? 2 : 3, "isize"),
+			number_(level),
+			level
+		] satisfies [number, number, number, Level];
+		const args2: Argument[] = [
+			Fmt.arg(args[3], impl3.fmt),
+			Fmt.arg(args[0], I32.Display.fmt),
+			Fmt.arg(args[1], U8.Display.fmt),
+			Fmt.arg(args[2], I32.Display.fmt)
+		] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" ",
+			" ",
+			" ",
+			"\n"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v);
+	}
+	let sorted: Level[] = levels.slice();
+	const slice: Level[] = sorted;
+	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), impl7, {
+		size: 1,
+		copy: true,
+		freeze: true,
+		name: "fixtures::enum_discriminants::Level"
+	});
+	let v2!: Arguments;
+	const args3: [Level[]] = [sorted] satisfies [Level[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(impl3).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean, OrderingType] = [Cmp.gt(impl7, ("Low" satisfies Level) as Level, ("High" satisfies Level) as Level), cmp(("Middle" satisfies Level) as Level, ("High" satisfies Level) as Level)] satisfies [boolean, OrderingType];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Ordering.Debug.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	loop2: for (const item2 of [
+		("Negative" satisfies Signed) as Signed,
+		("Next" satisfies Signed) as Signed,
+		("Big" satisfies Signed) as Signed
+	] satisfies Signed[]) {
+		const signed: Signed = item2;
+		let v4!: Arguments;
+		const enum_3: Signed = signed;
+		const s2: number = enum_3 === "Negative" ? -2 : enum_3 === "Next" ? -1 : 127;
+		const enum_4: Signed = signed;
+		const s3: number = s2;
+		const s4: number = U8.cast(enum_4 === "Negative" ? -2 : enum_4 === "Next" ? -1 : 127, "i8");
+		const enum_5: Signed = signed;
+		const args7: [number, number, bigint, Signed] = [
+			s3,
+			s4,
+			I64.cast(enum_5 === "Negative" ? -2 : enum_5 === "Next" ? -1 : 127, "i8"),
+			signed
+		] satisfies [number, number, bigint, Signed];
+		const args8: Argument[] = [
+			Fmt.arg(args7[3], impl12.fmt),
+			Fmt.arg(args7[0], I8.Display.fmt),
+			Fmt.arg(args7[1], U8.Display.fmt),
+			Fmt.arg(args7[2], I64.Display.fmt)
+		] satisfies Argument[];
+		v4 = Fmt.compose([
+			"",
+			" ",
+			" ",
+			" ",
+			"\n"
+		], args8, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v4);
+	}
+	loop3: for (const item3 of [("Small" satisfies Wide) as Wide, ("Huge" satisfies Wide) as Wide] satisfies Wide[]) {
+		const wide: Wide = item3;
+		let v5!: Arguments;
+		const enum_6: Wide = wide;
+		const s5: bigint = enum_6 === "Small" ? 1n : 18446744073709551615n;
+		const enum_7: Wide = wide;
+		const s6: bigint = s5;
+		const s7: bigint = I64.cast(enum_7 === "Small" ? 1n : 18446744073709551615n, "u64");
+		const enum_8: Wide = wide;
+		const args9: [bigint, bigint, number, Wide] = [
+			s6,
+			s7,
+			U8.cast(enum_8 === "Small" ? 1n : 18446744073709551615n, "u64"),
+			wide
+		] satisfies [bigint, bigint, number, Wide];
+		const args10: Argument[] = [
+			Fmt.arg(args9[3], impl16.fmt),
+			Fmt.arg(args9[0], U64.Display.fmt),
+			Fmt.arg(args9[1], I64.Display.fmt),
+			Fmt.arg(args9[2], U8.Display.fmt)
+		] satisfies Argument[];
+		v5 = Fmt.compose([
+			"",
+			" ",
+			" ",
+			" ",
+			"\n"
+		], args10, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v5);
+	}
+	const byte: Byte = "Top" satisfies Byte;
+	let v6!: Arguments;
+	const enum_9: Byte = byte;
+	const s8: number = I8.cast(255, "u8");
+	const enum_10: Byte = byte;
+	const args11: [number, number] = [s8, U16.cast(255, "u8")] satisfies [number, number];
+	const args12: Argument[] = [Fmt.arg(args11[0], I8.Display.fmt), Fmt.arg(args11[1], U16.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const reference: Level = ("High" satisfies Level) as Level;
+	let v7!: Arguments;
+	const enum_11: Level = reference;
+	const args13: [number] = [Usize.cast(enum_11 === "Low" ? 10 : enum_11 === "Middle" ? 2 : 3, "isize")] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const enum_12: Level = ("Low" satisfies Level) as Level;
+	const s9: number = enum_12 === "Low" ? 10 : enum_12 === "Middle" ? 2 : 3;
+	const enum_13: Level = ("Low" satisfies Level) as Level;
+	const s11: boolean = Isize.PartialEq.eq(s9, enum_13 === "Low" ? 10 : enum_13 === "Middle" ? 2 : 3);
+	const enum_14: Level = ("Low" satisfies Level) as Level;
+	const s10: number = enum_14 === "Low" ? 10 : enum_14 === "Middle" ? 2 : 3;
+	const enum_15: Level = ("High" satisfies Level) as Level;
+	const args15: [boolean, boolean] = [s11, Isize.PartialEq.eq(s10, enum_15 === "Low" ? 10 : enum_15 === "Middle" ? 2 : 3)] satisfies [boolean, boolean];
+	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt), Fmt.arg(args15[1], Bool.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const shapes: Shape[] = [
+		({
+			tag: "Circle",
+			0: 1
+		} satisfies Shape) as Shape,
+		({
+			tag: "Circle",
+			0: 2.5
+		} satisfies Shape) as Shape,
+		({
+			tag: "Square",
+			side: 3
+		} satisfies Shape) as Shape,
+		({ tag: "Point" } satisfies Shape) as Shape
+	] satisfies Shape[];
+	const kinds: HashSet<number, RandomState> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), (argument0_: Shape): number => {
+		const enum_16: Shape = argument0_;
+		return enum_16.tag === "Circle" ? 0 : enum_16.tag === "Square" ? 1 : 2;
+	}), Isize.Hash, Isize.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "core::mem::Discriminant<fixtures::enum_discriminants::Shape>"
+	}, HashMap.WIDE);
+	let v9!: Arguments;
+	const s13: number = HashSet.len(kinds);
+	const s14: number = Iter.sum(Iter.map(Vec.iter(shapes), size), F64);
+	const enum_17: Shape = Vec.index(shapes, 0);
+	const s12: number = enum_17.tag === "Circle" ? 0 : enum_17.tag === "Square" ? 1 : 2;
+	const enum_18: Shape = Vec.index(shapes, 1);
+	const s15: number = s13;
+	const s16: number = s14;
+	const s17: boolean = Isize.PartialEq.eq(s12, enum_18.tag === "Circle" ? 0 : enum_18.tag === "Square" ? 1 : 2);
+	const enum_19: Level = ("Middle" satisfies Level) as Level;
+	const args17: [number, number, boolean, number] = [
+		s15,
+		s16,
+		s17,
+		enum_19 === "Low" ? 10 : enum_19 === "Middle" ? 2 : 3
+	] satisfies [number, number, boolean, number];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], Usize.Display.fmt),
+		Fmt.arg(args17[1], F64.Display.fmt),
+		Fmt.arg(args17[2], Bool.Display.fmt),
+		Fmt.arg(args17[3], Discriminant.debugOf(Isize.Debug).fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	return;
+}

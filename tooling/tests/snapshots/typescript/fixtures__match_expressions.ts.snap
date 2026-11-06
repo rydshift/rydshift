@@ -1,0 +1,965 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U8, Char, Str, Fmt, format, print, some, ok, err, panic, Option, Tuple } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+export type Color = {
+	readonly tag: "Red";
+} | {
+	readonly tag: "Green";
+} | {
+	readonly tag: "Blue";
+} | {
+	readonly tag: "Rgb";
+	0: number;
+	1: number;
+	2: number;
+} | {
+	readonly tag: "Named";
+	name: string;
+};
+export type Point = {
+	x: number;
+	y: number;
+};
+export function testBasicMatch(value: number): string {
+	let matched: boolean = false;
+	if (!matched && value === 0) {
+		matched = true;
+		return Fmt.display("zero", Str.Display.fmt);
+	}
+	if (!matched && value === 1) {
+		matched = true;
+		return Fmt.display("one", Str.Display.fmt);
+	}
+	if (!matched && value === 2) {
+		matched = true;
+		return Fmt.display("two", Str.Display.fmt);
+	}
+	if (!matched && true) {
+		matched = true;
+		return Fmt.display("other", Str.Display.fmt);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testEnumMatch(color: Color): string {
+	let matched: boolean = false;
+	if (!matched && true && color.tag === "Red") {
+		matched = true;
+		return Fmt.display("red", Str.Display.fmt);
+	}
+	if (!matched && true && color.tag === "Green") {
+		matched = true;
+		return Fmt.display("green", Str.Display.fmt);
+	}
+	if (!matched && true && color.tag === "Blue") {
+		matched = true;
+		return Fmt.display("blue", Str.Display.fmt);
+	}
+	let r!: number;
+	let g!: number;
+	let b!: number;
+	if (!matched && true && color.tag === "Rgb" && (r = color[0], true) && (g = color[1], true) && (b = color[2], true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number, number, number] = [
+			r,
+			g,
+			b
+		] satisfies [number, number, number];
+		const args2: Argument[] = [
+			Fmt.arg(args[0], U8.Display.fmt),
+			Fmt.arg(args[1], U8.Display.fmt),
+			Fmt.arg(args[2], U8.Display.fmt)
+		] satisfies Argument[];
+		v2 = Fmt.compose([
+			"rgb(",
+			", ",
+			", ",
+			")"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		v = format(v2);
+		return v;
+	}
+	let name!: string;
+	if (!matched && true && color.tag === "Named" && (name = color.name, true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [string] = [name] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["named: ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testTupleMatch(point: [number, number]): string {
+	let matched: boolean = false;
+	if (!matched && true && point[0] === 0 && point[1] === 0) {
+		matched = true;
+		return Fmt.display("origin", Str.Display.fmt);
+	}
+	let y!: number;
+	if (!matched && true && point[0] === 0 && (y = point[1], true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number] = [y] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["on y-axis at ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let x!: number;
+	if (!matched && true && (x = point[0], true) && point[1] === 0) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [number] = [x] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["on x-axis at ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	let x2!: number;
+	let y2!: number;
+	if (!matched && true && (x2 = point[0], true) && (y2 = point[1], true)) {
+		matched = true;
+		let v5!: string;
+		let v6!: Arguments;
+		const args5: [number, number] = [x2, y2] satisfies [number, number];
+		const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"point at (",
+			", ",
+			")"
+		], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v5 = format(v6);
+		return v5;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testStructMatch(point: Point): string {
+	let matched: boolean = false;
+	if (!matched && true && point.x === 0 && point.y === 0) {
+		matched = true;
+		return Fmt.display("origin", Str.Display.fmt);
+	}
+	let y!: number;
+	if (!matched && true && point.x === 0 && (y = point.y, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number] = [y] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["on y-axis at ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let x!: number;
+	if (!matched && true && (x = point.x, true) && point.y === 0) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [number] = [x] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["on x-axis at ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	let x2!: number;
+	let y2!: number;
+	if (!matched && true && (x2 = point.x, true) && (y2 = point.y, true)) {
+		matched = true;
+		let v5!: string;
+		let v6!: Arguments;
+		const args5: [number, number] = [x2, y2] satisfies [number, number];
+		const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"point at (",
+			", ",
+			")"
+		], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v5 = format(v6);
+		return v5;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testGuardClauses(value: number): string {
+	let matched: boolean = false;
+	let x!: number;
+	if (!matched && (x = value, true)) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(x, 0);
+		if (false || ordering === "Less") {
+			matched = true;
+			return Fmt.display("negative", Str.Display.fmt);
+		}
+	}
+	let x2!: number;
+	if (!matched && (x2 = value, true)) {
+		if (I32.PartialEq.eq(x2, 0)) {
+			matched = true;
+			return Fmt.display("zero", Str.Display.fmt);
+		}
+	}
+	let x3!: number;
+	if (!matched && (x3 = value, true)) {
+		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(x3, 0);
+		let b: boolean = false || ordering2 === "Greater";
+		if (b) {
+			const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(x3, 10);
+			b = false || ordering3 === "Less";
+		}
+		if (b) {
+			matched = true;
+			return Fmt.display("small positive", Str.Display.fmt);
+		}
+	}
+	let x4!: number;
+	if (!matched && (x4 = value, true)) {
+		const ordering4: Option<OrderingType> = I32.PartialOrd.partialCmp(x4, 10);
+		if (false || ordering4 === "Greater" || ordering4 === "Equal") {
+			matched = true;
+			return Fmt.display("large positive", Str.Display.fmt);
+		}
+	}
+	if (!matched && true) {
+		matched = true;
+		return Fmt.display("unknown", Str.Display.fmt);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testRangeMatch(value: number): string {
+	let matched: boolean = false;
+	if (!matched && true && 1 <= value && value <= 5) {
+		matched = true;
+		return Fmt.display("small", Str.Display.fmt);
+	}
+	if (!matched && true && 6 <= value && value <= 10) {
+		matched = true;
+		return Fmt.display("medium", Str.Display.fmt);
+	}
+	if (!matched && true && 11 <= value && value <= 20) {
+		matched = true;
+		return Fmt.display("large", Str.Display.fmt);
+	}
+	if (!matched && true) {
+		matched = true;
+		return Fmt.display("out of range", Str.Display.fmt);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testOrPatterns(value: string): string {
+	let matched: boolean = false;
+	if (!matched && (false || value === "a" || value === "e" || value === "i" || value === "o" || value === "u")) {
+		matched = true;
+		return Fmt.display("vowel", Str.Display.fmt);
+	}
+	if (!matched && true && Char.toU32("0") <= Char.toU32(value) && Char.toU32(value) <= Char.toU32("9")) {
+		matched = true;
+		return Fmt.display("digit", Str.Display.fmt);
+	}
+	if (!matched && (false || true && Char.toU32("A") <= Char.toU32(value) && Char.toU32(value) <= Char.toU32("Z") || true && Char.toU32("a") <= Char.toU32(value) && Char.toU32(value) <= Char.toU32("z"))) {
+		matched = true;
+		return Fmt.display("letter", Str.Display.fmt);
+	}
+	if (!matched && true) {
+		matched = true;
+		return Fmt.display("other", Str.Display.fmt);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testNestedMatch(optionTuple: Option<[number, number]>): string {
+	let matched: boolean = false;
+	if (!matched && true && optionTuple === null) {
+		matched = true;
+		return Fmt.display("no value", Str.Display.fmt);
+	}
+	if (!matched && true && optionTuple !== null && true && optionTuple[0] === 0 && optionTuple[1] === 0) {
+		matched = true;
+		return Fmt.display("origin", Str.Display.fmt);
+	}
+	let x!: number;
+	let y!: number;
+	if (!matched && true && optionTuple !== null && true && (x = optionTuple[0], true) && (y = optionTuple[1], true)) {
+		if (I32.PartialEq.eq(x, y)) {
+			matched = true;
+			let v!: string;
+			let v2!: Arguments;
+			const args: [number] = [x] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["diagonal at ", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = format(v2);
+			return v;
+		}
+	}
+	let x2!: number;
+	let y2!: number;
+	if (!matched && true && optionTuple !== null && true && (x2 = optionTuple[0], true) && (y2 = optionTuple[1], true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [number, number] = [x2, y2] satisfies [number, number];
+		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], I32.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose([
+			"point at (",
+			", ",
+			")"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testComplexEnumMatch(result: Result<Point, string>): string {
+	let matched: boolean = false;
+	if (!matched && true && result.ok && true && result.value.x === 0 && result.value.y === 0) {
+		matched = true;
+		return Fmt.display("successful origin", Str.Display.fmt);
+	}
+	let x!: number;
+	let y!: number;
+	if (!matched && true && result.ok && true && (x = result.value.x, true) && (y = result.value.y, true)) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(x, 0);
+		let b: boolean = false || ordering === "Greater";
+		if (b) {
+			const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(y, 0);
+			b = false || ordering2 === "Greater";
+		}
+		if (b) {
+			matched = true;
+			return Fmt.display("successful positive quadrant", Str.Display.fmt);
+		}
+	}
+	let point!: Point;
+	if (!matched && true && result.ok && (point = result.value, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number, number] = [point.x, point.y] satisfies [number, number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"successful point at (",
+			", ",
+			")"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let msg!: string;
+	if (!matched && true && !result.ok && (msg = result.error, true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [string] = [msg] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["error: ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testWildcardWithBinding(values: [number, number, number]): number {
+	let matched: boolean = false;
+	let x!: number;
+	if (!matched && true && (x = values[0], true) && true && true) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(x, 10);
+		if (false || ordering === "Greater") {
+			matched = true;
+			return x;
+		}
+	}
+	let y!: number;
+	if (!matched && true && true && (y = values[1], true) && true) {
+		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(y, 10);
+		if (false || ordering2 === "Greater") {
+			matched = true;
+			return y;
+		}
+	}
+	let z!: number;
+	if (!matched && true && true && true && (z = values[2], true)) {
+		const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(z, 10);
+		if (false || ordering3 === "Greater") {
+			matched = true;
+			return z;
+		}
+	}
+	let x2!: number;
+	let y2!: number;
+	let z2!: number;
+	if (!matched && true && (x2 = values[0], true) && (y2 = values[1], true) && (z2 = values[2], true)) {
+		matched = true;
+		return I32.Add.add(I32.Add.add(x2, y2), z2);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function main(): undefined {
+	loop: for (const item of [
+		0,
+		1,
+		2,
+		99
+	] satisfies number[]) {
+		const value: number = item;
+		let v!: Arguments;
+		const args: [string, number] = [testBasicMatch(value), value] satisfies [string, number];
+		const args2: Argument[] = [Fmt.arg(args[1], I32.Display.fmt), Fmt.arg(args[0], Str.Debug.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"test_basic_match(",
+			") = ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	loop2: for (const item2 of [
+		({ tag: "Red" } satisfies Color) as Color,
+		({ tag: "Green" } satisfies Color) as Color,
+		({ tag: "Blue" } satisfies Color) as Color,
+		({
+			tag: "Rgb",
+			0: 255,
+			1: 128,
+			2: 64
+		} satisfies Color) as Color,
+		({
+			tag: "Named",
+			name: Fmt.display("crimson", Str.Display.fmt)
+		} satisfies Color) as Color
+	] satisfies Color[]) {
+		const color: Color = item2;
+		let v2!: Arguments;
+		const args3: [string] = [testEnumMatch(color)] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Debug.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["test_enum_match(color) = ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	loop3: for (const item3 of [
+		[0, 0] satisfies [number, number],
+		[0, 4] satisfies [number, number],
+		[3, 0] satisfies [number, number],
+		[3, 4] satisfies [number, number]
+	] satisfies [number, number][]) {
+		const point: [number, number] = item3;
+		let v3!: Arguments;
+		const args5: [string, [number, number]] = [testTupleMatch(point), point] satisfies [string, [number, number]];
+		const args6: Argument[] = [Fmt.arg(args5[1], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt), Fmt.arg(args5[0], Str.Debug.fmt)] satisfies Argument[];
+		v3 = Fmt.compose([
+			"test_tuple_match(",
+			") = ",
+			"\n"
+		], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+	}
+	loop4: for (const item4 of [
+		{
+			x: 0,
+			y: 0
+		} satisfies Point,
+		{
+			x: 0,
+			y: 4
+		} satisfies Point,
+		{
+			x: 3,
+			y: 0
+		} satisfies Point,
+		{
+			x: 3,
+			y: 4
+		} satisfies Point
+	] satisfies Point[]) {
+		const point2: Point = item4;
+		let v4!: Arguments;
+		const args7: [string] = [testStructMatch(point2)] satisfies [string];
+		const args8: Argument[] = [Fmt.arg(args7[0], Str.Debug.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["test_struct_match(point) = ", "\n"], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+	}
+	loop5: for (const item5 of [
+		-1,
+		0,
+		5,
+		10
+	] satisfies number[]) {
+		const value2: number = item5;
+		let v5!: Arguments;
+		const args9: [string, number] = [testGuardClauses(value2), value2] satisfies [string, number];
+		const args10: Argument[] = [Fmt.arg(args9[1], I32.Display.fmt), Fmt.arg(args9[0], Str.Debug.fmt)] satisfies Argument[];
+		v5 = Fmt.compose([
+			"test_guard_clauses(",
+			") = ",
+			"\n"
+		], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+	}
+	loop6: for (const item6 of [
+		0,
+		3,
+		8,
+		15,
+		50
+	] satisfies number[]) {
+		const value3: number = item6;
+		let v6!: Arguments;
+		const args11: [string, number] = [testRangeMatch(value3), value3] satisfies [string, number];
+		const args12: Argument[] = [Fmt.arg(args11[1], I32.Display.fmt), Fmt.arg(args11[0], Str.Debug.fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"test_range_match(",
+			") = ",
+			"\n"
+		], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+	}
+	loop7: for (const item7 of [
+		"a",
+		"e",
+		"5",
+		"x",
+		"!"
+	] satisfies string[]) {
+		const value4: string = item7;
+		let v7!: Arguments;
+		const args13: [string, string] = [testOrPatterns(value4), value4] satisfies [string, string];
+		const args14: Argument[] = [Fmt.arg(args13[1], Char.Debug.fmt), Fmt.arg(args13[0], Str.Debug.fmt)] satisfies Argument[];
+		v7 = Fmt.compose([
+			"test_or_patterns(",
+			") = ",
+			"\n"
+		], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v7);
+	}
+	loop8: for (const item8 of [
+		null,
+		some([0, 0] satisfies [number, number]),
+		some([4, 4] satisfies [number, number]),
+		some([2, 3] satisfies [number, number])
+	] satisfies Option<[number, number]>[]) {
+		const value5: Option<[number, number]> = item8;
+		let v8!: Arguments;
+		const args15: [string, Option<[number, number]>] = [testNestedMatch(value5), value5] satisfies [string, Option<[number, number]>];
+		const args16: Argument[] = [Fmt.arg(args15[1], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt), Fmt.arg(args15[0], Str.Debug.fmt)] satisfies Argument[];
+		v8 = Fmt.compose([
+			"test_nested_match(",
+			") = ",
+			"\n"
+		], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v8);
+	}
+	loop9: for (const item9 of [
+		ok({
+			x: 0,
+			y: 0
+		} satisfies Point),
+		ok({
+			x: 2,
+			y: 3
+		} satisfies Point),
+		ok({
+			x: -1,
+			y: 2
+		} satisfies Point),
+		err(Fmt.display("bad", Str.Display.fmt))
+	] satisfies Result<Point, string>[]) {
+		const result: Result<Point, string> = item9;
+		let v9!: Arguments;
+		const args17: [string] = [testComplexEnumMatch(result)] satisfies [string];
+		const args18: Argument[] = [Fmt.arg(args17[0], Str.Debug.fmt)] satisfies Argument[];
+		v9 = Fmt.compose(["test_complex_enum_match(result) = ", "\n"], args18, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v9);
+	}
+	loop10: for (const item10 of [
+		[
+			11,
+			1,
+			1
+		] satisfies [number, number, number],
+		[
+			1,
+			12,
+			1
+		] satisfies [number, number, number],
+		[
+			1,
+			1,
+			13
+		] satisfies [number, number, number],
+		[
+			1,
+			2,
+			3
+		] satisfies [number, number, number]
+	] satisfies [number, number, number][]) {
+		const values: [number, number, number] = item10;
+		let v10!: Arguments;
+		const args19: [number, [number, number, number]] = [testWildcardWithBinding(values), values] satisfies [number, [number, number, number]];
+		const args20: Argument[] = [Fmt.arg(args19[1], Tuple.Debug<[number, number, number]>([
+			I32.Debug,
+			I32.Debug,
+			I32.Debug
+		]).fmt), Fmt.arg(args19[0], I32.Debug.fmt)] satisfies Argument[];
+		v10 = Fmt.compose([
+			"test_wildcard_with_binding(",
+			") = ",
+			"\n"
+		], args20, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v10);
+	}
+	return;
+}

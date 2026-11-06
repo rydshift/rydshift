@@ -1,0 +1,284 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Bool, Str, Fmt, print, Vec, some, unwrapSome, panic, Tuple, ref } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+function bumpFirst(pairs: [number, number][] | SliceMut<[number, number]>): undefined {
+	let left!: Ref<number>;
+	let right!: Ref<number>;
+	let patternValue: Option<Ref<[number, number]>> = Vec.firstMut(pairs);
+	if (true && patternValue !== null && true && (left = ref(() => {
+		return unwrapSome<Ref<[number, number]>>(patternValue).v[0];
+	}, (value: number) => {
+		return unwrapSome<Ref<[number, number]>>(patternValue).v[0] = value;
+	}), true) && (right = ref(() => {
+		return unwrapSome<Ref<[number, number]>>(patternValue).v[1];
+	}, (value2: number) => {
+		return unwrapSome<Ref<[number, number]>>(patternValue).v[1] = value2;
+	}), true)) {
+		left.v = I32.add(left.v, 7);
+		right.v = I32.add(right.v, 8);
+		return;
+	}
+}
+function readFirst(pairs: [number, number][]): number {
+	let patternValue: Option<[number, number]> = Vec.first(pairs);
+	let matched: boolean = false;
+	let left!: number;
+	let right!: number;
+	if (!matched && true && patternValue !== null && true && (left = patternValue[0], true) && (right = patternValue[1], true)) {
+		matched = true;
+		return I32.add(left, right);
+	}
+	if (!matched && true && patternValue === null) {
+		matched = true;
+		return 0;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+function drainStack(stack: [number, number][]): number {
+	let total: number = 0;
+	loop: while (true) {
+		let remaining!: Ref<number>;
+		let weight!: Ref<number>;
+		let patternValue: Option<Ref<[number, number]>> = Vec.lastMut(stack);
+		if (true && patternValue !== null && true && (remaining = ref(() => {
+			return unwrapSome<Ref<[number, number]>>(patternValue).v[0];
+		}, (value: number) => {
+			return unwrapSome<Ref<[number, number]>>(patternValue).v[0] = value;
+		}), true) && (weight = ref(() => {
+			return unwrapSome<Ref<[number, number]>>(patternValue).v[1];
+		}, (value2: number) => {
+			return unwrapSome<Ref<[number, number]>>(patternValue).v[1] = value2;
+		}), true)) {
+			if (I32.PartialEq.eq(remaining.v, 0)) {
+				Vec.pop(stack);
+				continue loop;
+			}
+			remaining.v = I32.sub(remaining.v, 1);
+			total = I32.add(total, weight.v);
+		} else {
+			break loop;
+		}
+	}
+	return total;
+}
+function bumpPair(held: Ref<Option<[number, number]>>): boolean {
+	let left!: Ref<number>;
+	let right!: Ref<number>;
+	if (true && held.v !== null && true && (left = ref(() => {
+		return unwrapSome<[number, number]>(held.v)[0];
+	}, (value: number) => {
+		return unwrapSome<[number, number]>(held.v)[0] = value;
+	}), true) && (right = ref(() => {
+		return unwrapSome<[number, number]>(held.v)[1];
+	}, (value2: number) => {
+		return unwrapSome<[number, number]>(held.v)[1] = value2;
+	}), true)) {
+		left.v = I32.add(left.v, 1);
+		right.v = I32.mul(right.v, 2);
+		return true;
+	}
+	return false;
+}
+function bumpInner(held: Ref<Option<Option<number>>>): string {
+	let matched: boolean = false;
+	let inner!: Ref<number>;
+	if (!matched && true && held.v !== null && true && unwrapSome<Option<number>>(held.v) !== null && (inner = ref(() => {
+		return unwrapSome<number>(unwrapSome<Option<number>>(held.v));
+	}, (value: number) => {
+		return held.v = some(some(value));
+	}), true)) {
+		matched = true;
+		inner.v = I32.add(inner.v, 1);
+		return "inner";
+	}
+	if (!matched && true && held.v !== null && true && unwrapSome<Option<number>>(held.v) === null) {
+		matched = true;
+		return "empty";
+	}
+	if (!matched && true && held.v === null) {
+		matched = true;
+		return "none";
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function main(): undefined {
+	let pairs: [number, number][] = [[1, 2] satisfies [number, number], [3, 4] satisfies [number, number]] satisfies [number, number][];
+	bumpFirst(pairs);
+	let v!: Arguments;
+	const args: [number, number, [number, number][]] = [
+		readFirst(pairs),
+		readFirst([] satisfies [number, number][]),
+		pairs
+	] satisfies [number, number, [number, number][]];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt),
+		Fmt.arg(args[0], I32.Display.fmt),
+		Fmt.arg(args[1], I32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let stack: [number, number][] = [[2, 10] satisfies [number, number], [1, 100] satisfies [number, number]] satisfies [number, number][];
+	let v2!: Arguments;
+	const args3: [number, [number, number][]] = [drainStack(stack), stack] satisfies [number, [number, number][]];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	let borrow: Option<[number, number]> = some([1, 2] satisfies [number, number]);
+	const s: boolean = bumpPair(ref(() => {
+		return borrow;
+	}, (value: Option<[number, number]>) => {
+		borrow = value;
+	}));
+	let borrow2: Option<[number, number]> = null;
+	const s2: boolean = s;
+	const s3: boolean = bumpPair(ref(() => {
+		return borrow2;
+	}, (value2: Option<[number, number]>) => {
+		borrow2 = value2;
+	}));
+	let borrow3: Option<Option<number>> = some(null);
+	const s4: boolean = s2;
+	const s5: boolean = s3;
+	const s6: string = bumpInner(ref(() => {
+		return borrow3;
+	}, (value3: Option<Option<number>>) => {
+		borrow3 = value3;
+	}));
+	let borrow4: Option<Option<number>> = null;
+	const args5: [boolean, boolean, string, string] = [
+		s4,
+		s5,
+		s6,
+		bumpInner(ref(() => {
+			return borrow4;
+		}, (value4: Option<Option<number>>) => {
+			borrow4 = value4;
+		}))
+	] satisfies [boolean, boolean, string, string];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Bool.Display.fmt),
+		Fmt.arg(args5[1], Bool.Display.fmt),
+		Fmt.arg(args5[2], Str.Display.fmt),
+		Fmt.arg(args5[3], Str.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	return;
+}

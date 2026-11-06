@@ -1,0 +1,731 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Fmt, print, Vec, some, unwrapSome, unwinding, Option, Tuple } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+type Tally<T> = {
+	0: T;
+	1: number;
+};
+export function fmt<T>(self: Tally<T>, f: Formatter, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Tally", [self[0], self[1]], [dictionary1, I32.Debug]);
+}
+export function impl0<T>(dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): {
+	readonly fmt: (value: Tally<T>, formatter: Formatter) => unknown;
+} {
+	const record = { fmt: (arg0: Tally<T>, arg1: Formatter) => {
+		return fmt<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+export function clone<T>(self: Tally<T>, dictionary1: {
+	readonly clone: (value: T) => T;
+}, drop0?: (value: T) => void): Tally<T> {
+	const held: T = dictionary1.clone(self[0]);
+	let s!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = I32.Add.add(self[1], 100);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			}
+		}
+	}
+	return {
+		0: held,
+		1: s
+	} satisfies Tally<T>;
+}
+export function impl1<T>(dictionary1: {
+	readonly clone: (value: T) => T;
+}, drop0?: (value: T) => void): {
+	readonly clone: (value: Tally<T>) => Tally<T>;
+} {
+	const record = { clone: (arg0: Tally<T>) => {
+		return clone<T>(arg0, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl2<T>(dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}): {
+	readonly clone: (value: Tally<T>) => Tally<T>;
+} {
+	const record2 = { clone: (value: Tally<T>): Tally<T> => {
+		const copy: Tally<T> = value;
+		return {
+			0: dictionary1.clone(copy[0]),
+			1: copy[1]
+		} satisfies Tally<T>;
+	} };
+	return record2;
+}
+export function bump(self: Tally<number>): Tally<number> {
+	return {
+		0: I32.Add.add(self[0], 1),
+		1: self[1]
+	} satisfies Tally<number>;
+}
+export function impl3(supertrait0: {
+	readonly clone: (value: Tally<number>) => Tally<number>;
+}, supertrait1: {
+	readonly clone: (value: Tally<number>) => Tally<number>;
+}, supertrait2: {
+	readonly fmt: (value: Tally<number>, formatter: Formatter) => unknown;
+}): {
+	"bump"(arg0: Tally<number>): Tally<number>;
+	readonly Copy: {
+		readonly clone: (value: Tally<number>) => Tally<number>;
+	};
+	readonly Clone: {
+		readonly clone: (value: Tally<number>) => Tally<number>;
+	};
+	readonly Debug: {
+		readonly fmt: (value: Tally<number>, formatter: Formatter) => unknown;
+	};
+} {
+	const record = {
+		bump: (arg0: Tally<number>) => {
+			return bump(arg0);
+		},
+		Copy: supertrait0,
+		Clone: supertrait1,
+		Debug: supertrait2
+	};
+	return record;
+}
+type Wrapper<T> = {
+	0: T;
+	1: T[];
+};
+export function clone2<T>(self: Wrapper<T>, dictionary1: {
+	readonly clone: (value: T) => T;
+}, drop0?: (value: T) => void): Wrapper<T> {
+	const held: T = dictionary1.clone(self[0]);
+	let s!: T[];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = Vec.Clone(dictionary1, drop0).clone(self[1]);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			}
+		}
+	}
+	return {
+		0: held,
+		1: s
+	} satisfies Wrapper<T>;
+}
+export function impl4<T>(dictionary1: {
+	readonly clone: (value: T) => T;
+}, drop0?: (value: T) => void): {
+	readonly clone: (value: Wrapper<T>) => Wrapper<T>;
+} {
+	const record = { clone: (arg0: Wrapper<T>) => {
+		return clone2<T>(arg0, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl5<T>(dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}): {
+	readonly clone: (value: Wrapper<T>) => Wrapper<T>;
+} {
+	const record2 = { clone: (value: Wrapper<T>): Wrapper<T> => {
+		const copy: Wrapper<T> = value;
+		return {
+			0: dictionary1.clone(copy[0]),
+			1: copy[1].map((element: T): T => {
+				return dictionary1.clone(element);
+			})
+		} satisfies Wrapper<T>;
+	} };
+	return record2;
+}
+export function fmt2<T>(self: Wrapper<T>, f: Formatter, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Wrapper", [self[0], self[1]], [dictionary1, Vec.Debug(dictionary1)]);
+}
+export function impl6<T>(dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): {
+	readonly fmt: (value: Wrapper<T>, formatter: Formatter) => unknown;
+} {
+	const record = { fmt: (arg0: Wrapper<T>, arg1: Formatter) => {
+		return fmt2<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+type Holder<T> = {
+	0: T;
+	1: [T, number];
+};
+export function fmt3<T>(self: Holder<T>, f: Formatter, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Holder", [self[0], self[1]], [dictionary1, Tuple.Debug<[T, number]>([dictionary1, I32.Debug])]);
+}
+export function impl7<T>(dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): {
+	readonly fmt: (value: Holder<T>, formatter: Formatter) => unknown;
+} {
+	const record = { fmt: (arg0: Holder<T>, arg1: Formatter) => {
+		return fmt3<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+export function clone3<T>(self: Holder<T>, dictionary1: {
+	"bump"(arg0: T): T;
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): Holder<T> {
+	const copy: Holder<T> = self;
+	const copy2: [T, number] = copy[1];
+	return {
+		0: dictionary1.Copy.clone(copy[0]),
+		1: [dictionary1.Copy.clone(copy2[0]), copy2[1]] as [T, number]
+	} satisfies Holder<T>;
+}
+export function impl8<T>(dictionary1: {
+	"bump"(arg0: T): T;
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): {
+	readonly clone: (value: Holder<T>) => Holder<T>;
+} {
+	const record = { clone: (arg0: Holder<T>) => {
+		return clone3<T>(arg0, dictionary1);
+	} };
+	return record;
+}
+export function impl9<T>(dictionary1: {
+	"bump"(arg0: T): T;
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): {
+	readonly clone: (value: Holder<T>) => Holder<T>;
+} {
+	const record2 = { clone: (value: Holder<T>): Holder<T> => {
+		const copy3: Holder<T> = value;
+		const copy4: [T, number] = copy3[1];
+		return {
+			0: dictionary1.Copy.clone(copy3[0]),
+			1: [dictionary1.Copy.clone(copy4[0]), copy4[1]] as [T, number]
+		} satisfies Holder<T>;
+	} };
+	return record2;
+}
+function duplicate<V>(value: V, dictionary1: {
+	readonly clone: (value: V) => V;
+}, drop0?: (value: V) => void): V {
+	return dictionary1.clone(value);
+}
+function copied<T>(value: T, dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}): [T, T] {
+	return [dictionary1.clone(value), dictionary1.clone(value)] satisfies [T, T];
+}
+function cloned<T>(value: T, dictionary1: {
+	readonly clone: (value: T) => T;
+}, drop0?: (value: T) => void): [T, T] {
+	const held: T = dictionary1.clone(value);
+	let s!: T;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = dictionary1.clone(value);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			}
+		}
+	}
+	return [held, s] satisfies [T, T];
+}
+function throughCopy<T>(value: T, dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}): [T, T] {
+	return [dictionary1.clone(value), duplicate<T>(value, dictionary2)] satisfies [T, T];
+}
+function throughCell<T>(value: T, dictionary1: {
+	"bump"(arg0: T): T;
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): [T, T, [T, T]] {
+	const pair: [T, T] = [dictionary1.Copy.clone(value), dictionary1.bump(dictionary1.Copy.clone(value))] satisfies [T, T];
+	return [
+		dictionary1.Copy.clone(value),
+		duplicate<T>(value, dictionary1.Clone),
+		duplicate<[T, T]>(pair, Tuple.Clone<[T, T]>([dictionary1.Clone, dictionary1.Clone]))
+	] satisfies [T, T, [T, T]];
+}
+function throughWrapper<T>(wrapper: Wrapper<T>, dictionary1: {
+	"bump"(arg0: T): T;
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): [Wrapper<T>, Wrapper<T>] {
+	const copy: Wrapper<T> = wrapper;
+	return [{
+		0: dictionary1.Copy.clone(copy[0]),
+		1: copy[1].map((element: T): T => {
+			return dictionary1.Copy.clone(element);
+		})
+	} satisfies Wrapper<T>, duplicate<Wrapper<T>>(wrapper, impl4<T>(dictionary1.Clone))] satisfies [Wrapper<T>, Wrapper<T>];
+}
+function throughOption<T>(value: Option<T>, dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}): [Option<T>, Option<T>] {
+	const copy: Option<T> = value;
+	return [copy === null ? null : some(dictionary1.clone(unwrapSome(copy) as T)), duplicate<Option<T>>(value, Option.Clone(dictionary2))] satisfies [Option<T>, Option<T>];
+}
+function pairCopied<T>(pair: [T, T], dictionary1: {
+	"bump"(arg0: T): T;
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): [T, T] {
+	const copy: [T, T] = pair;
+	return [dictionary1.Copy.clone(copy[0]), dictionary1.Copy.clone(copy[1])] as [T, T];
+}
+function holderTwice<T>(holder: Holder<T>, dictionary1: {
+	"bump"(arg0: T): T;
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): Holder<T>[] {
+	const copy: Holder<T> = holder;
+	const copy2: [T, number] = copy[1];
+	let changed: Holder<T> = {
+		0: dictionary1.Copy.clone(copy[0]),
+		1: [dictionary1.Copy.clone(copy2[0]), copy2[1]] as [T, number]
+	} satisfies Holder<T>;
+	const value: T = dictionary1.bump(dictionary1.Copy.clone(changed[0]));
+	changed[0] = value;
+	const place: [T, number] = changed[1];
+	place[1] = I32.add(place[1], 1);
+	const copy3: Holder<T> = holder;
+	const copy4: [T, number] = copy3[1];
+	const s: Holder<T> = {
+		0: dictionary1.Copy.clone(copy3[0]),
+		1: [dictionary1.Copy.clone(copy4[0]), copy4[1]] as [T, number]
+	} satisfies Holder<T>;
+	const copy5: Holder<T> = changed;
+	const copy6: [T, number] = copy5[1];
+	return [s, {
+		0: dictionary1.Copy.clone(copy5[0]),
+		1: [dictionary1.Copy.clone(copy6[0]), copy6[1]] as [T, number]
+	} satisfies Holder<T>] satisfies Holder<T>[];
+}
+export function main(): undefined {
+	const tally: Tally<number> = {
+		0: 1,
+		1: 1
+	} satisfies Tally<number>;
+	const copy: Tally<number> = tally;
+	const direct: Tally<number> = {
+		0: copy[0],
+		1: copy[1]
+	} satisfies Tally<number>;
+	let v!: Arguments;
+	const args: [Tally<number>, Tally<number>, Tally<number>] = [
+		tally,
+		direct,
+		duplicate<Tally<number>>(tally, impl1<number>(I32.Clone))
+	] satisfies [Tally<number>, Tally<number>, Tally<number>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], impl0<number>(I32.Debug).fmt),
+		Fmt.arg(args[1], impl0<number>(I32.Debug).fmt),
+		Fmt.arg(args[2], impl0<number>(I32.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[Tally<number>, Tally<number>], [Tally<number>, Tally<number>]] = [copied<Tally<number>>(tally, impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone)), cloned<Tally<number>>(tally, impl1<number>(I32.Clone))] satisfies [[Tally<number>, Tally<number>], [Tally<number>, Tally<number>]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[Tally<number>, Tally<number>]>([impl0<number>(I32.Debug), impl0<number>(I32.Debug)]).fmt), Fmt.arg(args3[1], Tuple.Debug<[Tally<number>, Tally<number>]>([impl0<number>(I32.Debug), impl0<number>(I32.Debug)]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [[Tally<number>, Tally<number>]] = [throughCopy<Tally<number>>(tally, impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone))] satisfies [[Tally<number>, Tally<number>]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[Tally<number>, Tally<number>]>([impl0<number>(I32.Debug), impl0<number>(I32.Debug)]).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [[Tally<number>, Tally<number>, [Tally<number>, Tally<number>]]] = [throughCell<Tally<number>>(tally, impl3(impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone), impl0<number>(I32.Debug)))] satisfies [[Tally<number>, Tally<number>, [Tally<number>, Tally<number>]]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[Tally<number>, Tally<number>, [Tally<number>, Tally<number>]]>([
+		impl0<number>(I32.Debug),
+		impl0<number>(I32.Debug),
+		Tuple.Debug<[Tally<number>, Tally<number>]>([impl0<number>(I32.Debug), impl0<number>(I32.Debug)])
+	]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [[Wrapper<Tally<number>>, Wrapper<Tally<number>>]] = [throughWrapper<Tally<number>>({
+		0: {
+			0: 2,
+			1: 2
+		} satisfies Tally<number>,
+		1: [{
+			0: 3,
+			1: 3
+		} satisfies Tally<number>, {
+			0: 4,
+			1: 4
+		} satisfies Tally<number>] satisfies Tally<number>[]
+	} satisfies Wrapper<Tally<number>>, impl3(impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone), impl0<number>(I32.Debug)))] satisfies [[Wrapper<Tally<number>>, Wrapper<Tally<number>>]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[Wrapper<Tally<number>>, Wrapper<Tally<number>>]>([impl6<Tally<number>>(impl0<number>(I32.Debug)), impl6<Tally<number>>(impl0<number>(I32.Debug))]).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [[Option<Tally<number>>, Option<Tally<number>>]] = [throughOption<Tally<number>>(some({
+		0: 5,
+		1: 5
+	} satisfies Tally<number>), impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone))] satisfies [[Option<Tally<number>>, Option<Tally<number>>]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[Option<Tally<number>>, Option<Tally<number>>]>([Option.Debug(impl0<number>(I32.Debug)), Option.Debug(impl0<number>(I32.Debug))]).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [[[Tally<number>, number], [Tally<number>, number]]] = [throughCopy<[Tally<number>, number]>([{
+		0: 6,
+		1: 6
+	} satisfies Tally<number>, 7] satisfies [Tally<number>, number], Tuple.Clone<[Tally<number>, number]>([impl2<number>(I32.Clone, I32.Clone), I32.Clone]), Tuple.Clone<[Tally<number>, number]>([impl1<number>(I32.Clone), I32.Clone]))] satisfies [[[Tally<number>, number], [Tally<number>, number]]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[[Tally<number>, number], [Tally<number>, number]]>([Tuple.Debug<[Tally<number>, number]>([impl0<number>(I32.Debug), I32.Debug]), Tuple.Debug<[Tally<number>, number]>([impl0<number>(I32.Debug), I32.Debug])]).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [[Tally<number>[], Tally<number>[]]] = [throughCopy<Tally<number>[]>([{
+		0: 8,
+		1: 8
+	} satisfies Tally<number>, {
+		0: 9,
+		1: 9
+	} satisfies Tally<number>] satisfies Tally<number>[], Vec.Clone(impl2<number>(I32.Clone, I32.Clone)), Vec.Clone(impl1<number>(I32.Clone)))] satisfies [[Tally<number>[], Tally<number>[]]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[Tally<number>[], Tally<number>[]]>([Vec.Debug(impl0<number>(I32.Debug)), Vec.Debug(impl0<number>(I32.Debug))]).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [[Tally<number>, Tally<number>]] = [pairCopied<Tally<number>>([{
+		0: 10,
+		1: 10
+	} satisfies Tally<number>, {
+		0: 11,
+		1: 11
+	} satisfies Tally<number>] satisfies [Tally<number>, Tally<number>], impl3(impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone), impl0<number>(I32.Debug)))] satisfies [[Tally<number>, Tally<number>]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Tuple.Debug<[Tally<number>, Tally<number>]>([impl0<number>(I32.Debug), impl0<number>(I32.Debug)]).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [Holder<Tally<number>>[]] = [holderTwice<Tally<number>>({
+		0: {
+			0: 12,
+			1: 12
+		} satisfies Tally<number>,
+		1: [{
+			0: 13,
+			1: 13
+		} satisfies Tally<number>, 14] satisfies [Tally<number>, number]
+	} satisfies Holder<Tally<number>>, impl3(impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone), impl0<number>(I32.Debug)))] satisfies [Holder<Tally<number>>[]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(impl7<Tally<number>>(impl0<number>(I32.Debug))).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [[Tally<Tally<number>>, Tally<Tally<number>>]] = [copied<Tally<Tally<number>>>({
+		0: {
+			0: 15,
+			1: 15
+		} satisfies Tally<number>,
+		1: 16
+	} satisfies Tally<Tally<number>>, impl2<Tally<number>>(impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone)), impl1<Tally<number>>(impl1<number>(I32.Clone)))] satisfies [[Tally<Tally<number>>, Tally<Tally<number>>]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Tuple.Debug<[Tally<Tally<number>>, Tally<Tally<number>>]>([impl0<Tally<number>>(impl0<number>(I32.Debug)), impl0<Tally<number>>(impl0<number>(I32.Debug))]).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [[Tally<Tally<number>>, Tally<Tally<number>>]] = [cloned<Tally<Tally<number>>>({
+		0: {
+			0: 17,
+			1: 17
+		} satisfies Tally<number>,
+		1: 18
+	} satisfies Tally<Tally<number>>, impl1<Tally<number>>(impl1<number>(I32.Clone)))] satisfies [[Tally<Tally<number>>, Tally<Tally<number>>]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Tuple.Debug<[Tally<Tally<number>>, Tally<Tally<number>>]>([impl0<Tally<number>>(impl0<number>(I32.Debug)), impl0<Tally<number>>(impl0<number>(I32.Debug))]).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	return;
+}

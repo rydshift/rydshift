@@ -1,0 +1,679 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U64, Usize, Bool, Fmt, print, Vec, Mem, some, Option, Tuple, Range, ref, VecDeque, BinaryHeap, Reverse, Iter } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
+type Graph = {
+	adjacency: [number, bigint][][];
+};
+const Graph = {
+	fromEdges: function(nodeCount: number, edges: [number, number, bigint][]): Graph {
+		let adjacency: [number, bigint][][] = Vec.fromElem(Vec.new() satisfies [number, bigint][], nodeCount, Vec.Clone(Tuple.Clone<[number, bigint]>([Usize.Clone, U64.Clone])));
+		loop: for (const item of edges) {
+			const item2: [number, number, bigint] = item;
+			let from!: number;
+			let to!: number;
+			let weight!: bigint;
+			const patternValue = item2;
+			true && (from = patternValue[0], true) && (to = patternValue[1], true) && (weight = patternValue[2], true);
+			Vec.push(Vec.index(adjacency, from), [to, weight] satisfies [number, bigint]);
+		}
+		loop2: for (const item3 of adjacency) {
+			const neighbors: [number, bigint][] = item3;
+			Vec.sortByKey(neighbors, (parameter: [number, bigint]): [number, bigint] => {
+				let node!: number;
+				let weight2!: bigint;
+				const patternValue2 = parameter;
+				true && (node = patternValue2[0], true) && (weight2 = patternValue2[1], true);
+				return [node, weight2] satisfies [number, bigint];
+			}, Tuple.PartialOrd<[number, bigint]>([Usize.PartialOrd, U64.PartialOrd]), {
+				size: 16,
+				copy: true,
+				freeze: true,
+				name: "(usize, u64)"
+			});
+		}
+		return { adjacency } satisfies Graph;
+	},
+	undirected: function(nodeCount: number, edges: [number, number, bigint][]): Graph {
+		let doubled: [number, number, bigint][] = Vec.new() satisfies [number, number, bigint][];
+		loop: for (const item of edges) {
+			const item2: [number, number, bigint] = item;
+			let left!: number;
+			let right!: number;
+			let weight!: bigint;
+			const patternValue = item2;
+			true && (left = patternValue[0], true) && (right = patternValue[1], true) && (weight = patternValue[2], true);
+			Vec.push(doubled, [
+				left,
+				right,
+				weight
+			] satisfies [number, number, bigint]);
+			Vec.push(doubled, [
+				right,
+				left,
+				weight
+			] satisfies [number, number, bigint]);
+		}
+		return Graph.fromEdges(nodeCount, doubled);
+	},
+	bfs: function(self: Graph, start: number): number[] {
+		let visited: boolean[] = Vec.fromElem(false, Vec.len(self.adjacency), Bool.Clone);
+		let queue: VecDeque<number> = VecDeque.from([start] satisfies number[]);
+		let order: number[] = Vec.new() satisfies number[];
+		Vec.indexMut(visited, start).v = true;
+		loop: while (true) {
+			let node!: number;
+			let patternValue: Option<number> = VecDeque.popFront(queue);
+			if (true && patternValue !== null && (node = patternValue, true)) {
+				Vec.push(order, node);
+				loop2: for (const item of Vec.index(self.adjacency, node)) {
+					const item2: [number, bigint] = item;
+					let neighbor!: number;
+					const patternValue2 = item2;
+					true && (neighbor = patternValue2[0], true) && true;
+					if (!Vec.index(visited, neighbor)) {
+						Vec.indexMut(visited, neighbor).v = true;
+						VecDeque.pushBack(queue, neighbor);
+					}
+				}
+			} else {
+				break loop;
+			}
+		}
+		return order;
+	},
+	dfs: function(self: Graph, start: number): number[] {
+		let visited: boolean[] = Vec.fromElem(false, Vec.len(self.adjacency), Bool.Clone);
+		let order: number[] = Vec.new() satisfies number[];
+		visit(self, start, visited, order);
+		return order;
+	},
+	topologicalSort: function(self: Graph): Option<number[]> {
+		let incoming: number[] = Vec.fromElem(0, Vec.len(self.adjacency), I32.Clone);
+		loop: for (const item of self.adjacency) {
+			const neighbors: [number, bigint][] = item;
+			loop2: for (const item2 of neighbors) {
+				const item3: [number, bigint] = item2;
+				let neighbor!: number;
+				const patternValue = item3;
+				true && (neighbor = patternValue[0], true) && true;
+				const place: Ref<number> = Vec.indexMut(incoming, neighbor);
+				place.v = I32.add(place.v, 1);
+			}
+		}
+		let ready: BinaryHeap<Reverse<number>> = BinaryHeap.new(Reverse.PartialOrd(Usize.PartialOrd)) satisfies BinaryHeap<Reverse<number>>;
+		loop3: for (const item4 of Iter.enumerate(Vec.iter(incoming))) {
+			const item5: [number, number] = item4;
+			let node!: number;
+			let degree!: number;
+			const patternValue2 = item5;
+			true && (node = patternValue2[0], true) && (degree = patternValue2[1], true);
+			if (I32.PartialEq.eq(degree, 0)) {
+				BinaryHeap.push(ready, Reverse.new(node));
+			}
+		}
+		let order: number[] = Vec.new() satisfies number[];
+		loop4: while (true) {
+			let node2!: number;
+			let patternValue3: Option<Reverse<number>> = BinaryHeap.pop(ready);
+			if (true && patternValue3 !== null && true && true && (node2 = patternValue3[0], true)) {
+				Vec.push(order, node2);
+				loop5: for (const item6 of Vec.index(self.adjacency, node2)) {
+					const item7: [number, bigint] = item6;
+					let neighbor2!: number;
+					const patternValue4 = item7;
+					true && (neighbor2 = patternValue4[0], true) && true;
+					const place2: Ref<number> = Vec.indexMut(incoming, neighbor2);
+					place2.v = I32.sub(place2.v, 1);
+					if (I32.PartialEq.eq(Vec.index(incoming, neighbor2), 0)) {
+						BinaryHeap.push(ready, Reverse.new(neighbor2));
+					}
+				}
+			} else {
+				break loop4;
+			}
+		}
+		return Usize.PartialEq.eq(Vec.len(order), Vec.len(self.adjacency)) ? some(order) : null;
+	},
+	dijkstra: function(self: Graph, start: number): Option<bigint>[] {
+		let distances: Option<bigint>[] = Vec.fromElem(null, Vec.len(self.adjacency), Option.Clone(U64.Clone));
+		let queue: BinaryHeap<Reverse<[bigint, number]>> = BinaryHeap.new(Reverse.PartialOrd(Tuple.PartialOrd<[bigint, number]>([U64.PartialOrd, Usize.PartialOrd]))) satisfies BinaryHeap<Reverse<[bigint, number]>>;
+		const value: Option<bigint> = some(0n);
+		Vec.indexMut(distances, start).v = value;
+		BinaryHeap.push(queue, Reverse.new([0n, start] satisfies [bigint, number]));
+		loop: while (true) {
+			let distance!: bigint;
+			let node!: number;
+			let patternValue: Option<Reverse<[bigint, number]>> = BinaryHeap.pop(queue);
+			if (true && patternValue !== null && true && true && true && (distance = patternValue[0][0], true) && (node = patternValue[0][1], true)) {
+				if (Option.isSomeAnd(Vec.index(distances, node), (known: bigint): boolean => {
+					const ordering: Option<OrderingType> = U64.PartialOrd.partialCmp(distance, known);
+					return false || ordering === "Greater";
+				})) {
+					continue loop;
+				}
+				loop2: for (const item of Vec.index(self.adjacency, node)) {
+					const item2: [number, bigint] = item;
+					let neighbor!: number;
+					let weight!: bigint;
+					const patternValue2 = item2;
+					true && (neighbor = patternValue2[0], true) && (weight = patternValue2[1], true);
+					const candidate: bigint = U64.Add.add(distance, weight);
+					if (Option.isNoneOr(Vec.index(distances, neighbor), (known2: bigint): boolean => {
+						const ordering2: Option<OrderingType> = U64.PartialOrd.partialCmp(candidate, known2);
+						return false || ordering2 === "Less";
+					})) {
+						const value2: Option<bigint> = some(candidate);
+						Vec.indexMut(distances, neighbor).v = value2;
+						BinaryHeap.push(queue, Reverse.new([candidate, neighbor] satisfies [bigint, number]));
+					}
+				}
+			} else {
+				break loop;
+			}
+		}
+		return distances;
+	}
+};
+export function fmt(self: Graph, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Graph", ["adjacency"], [self.adjacency], [Vec.Debug(Vec.Debug(Tuple.Debug<[number, bigint]>([Usize.Debug, U64.Debug])))]);
+}
+export const impl0 = { fmt: (arg0: Graph, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Graph): Graph {
+	return { adjacency: Vec.Clone(Vec.Clone(Tuple.Clone<[number, bigint]>([Usize.Clone, U64.Clone]))).clone(self.adjacency) } satisfies Graph;
+}
+export const impl1 = { clone: (arg0: Graph) => {
+	return clone(arg0);
+} };
+function visit(graph: Graph, node: number, visited: boolean[] | SliceMut<boolean>, order: number[]): undefined {
+	if (Vec.index(visited, node)) {
+		return;
+	}
+	Vec.indexMut(visited, node).v = true;
+	Vec.push(order, node);
+	loop: for (const item of Vec.index(graph.adjacency, node)) {
+		const item2: [number, bigint] = item;
+		let neighbor!: number;
+		const patternValue = item2;
+		true && (neighbor = patternValue[0], true) && true;
+		visit(graph, neighbor, visited, order);
+	}
+	return;
+}
+type UnionFind = {
+	parent: number[];
+	size: number[];
+	components: number;
+};
+const UnionFind = {
+	make: function(count: number): UnionFind {
+		return {
+			parent: Iter.collectVec(Range.new(0, count)),
+			size: Vec.fromElem(1, count, Usize.Clone),
+			components: count
+		} satisfies UnionFind;
+	},
+	find: function(self: UnionFind, node: number): number {
+		if (!Usize.PartialEq.eq(Vec.index(self.parent, node), node)) {
+			const value: number = UnionFind.find(self, Vec.index(self.parent, node));
+			Vec.indexMut(self.parent, node).v = value;
+		}
+		return Vec.index(self.parent, node);
+	},
+	union: function(self: UnionFind, left: number, right: number): boolean {
+		let leftRoot: number = UnionFind.find(self, left);
+		let rightRoot: number = UnionFind.find(self, right);
+		if (Usize.PartialEq.eq(leftRoot, rightRoot)) {
+			return false;
+		}
+		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Vec.index(self.size, leftRoot), Vec.index(self.size, rightRoot));
+		if (false || ordering === "Less") {
+			Mem.swap(ref(() => {
+				return leftRoot;
+			}, (value: number) => {
+				leftRoot = value;
+			}), ref(() => {
+				return rightRoot;
+			}, (value2: number) => {
+				rightRoot = value2;
+			}));
+		}
+		Vec.indexMut(self.parent, rightRoot).v = leftRoot;
+		const value3: number = Vec.index(self.size, rightRoot);
+		const place: Ref<number> = Vec.indexMut(self.size, leftRoot);
+		place.v = Usize.add(place.v, value3);
+		self.components = Usize.sub(self.components, 1);
+		return true;
+	},
+	groups: function(self: UnionFind): number[][] {
+		let groups: number[][] = Vec.fromElem(Vec.new() satisfies number[], Vec.len(self.parent), Vec.Clone(Usize.Clone));
+		loop: for (const item of Range.new(0, Vec.len(self.parent))) {
+			const node: number = item;
+			const root: number = UnionFind.find(self, node);
+			Vec.push(Vec.index(groups, root), node);
+		}
+		Vec.retain(groups, (group: number[]): boolean => {
+			return !Vec.isEmpty(group);
+		});
+		Vec.sortByKey(groups, (group2: number[]): number => {
+			return Vec.index(group2, 0);
+		}, Usize.PartialOrd, {
+			size: 24,
+			copy: false,
+			freeze: true,
+			name: "alloc::vec::Vec<usize>"
+		});
+		return groups;
+	}
+};
+export function fmt2(self: UnionFind, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "UnionFind", [
+		"parent",
+		"size",
+		"components"
+	], [
+		self.parent,
+		self.size,
+		self.components
+	], [
+		Vec.Debug(Usize.Debug),
+		Vec.Debug(Usize.Debug),
+		Usize.Debug
+	]);
+}
+export const impl3 = { fmt: (arg0: UnionFind, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+function minimumSpanningForest(nodeCount: number, edges: [number, number, bigint][]): [bigint, [number, number, bigint][]] {
+	let sorted: [number, number, bigint][] = Vec.toVec(edges, Tuple.Clone<[number, number, bigint]>([
+		Usize.Clone,
+		Usize.Clone,
+		U64.Clone
+	]));
+	Vec.sortByKey(sorted, (parameter: [number, number, bigint]): [bigint, number, number] => {
+		let left!: number;
+		let right!: number;
+		let weight!: bigint;
+		const patternValue = parameter;
+		true && (left = patternValue[0], true) && (right = patternValue[1], true) && (weight = patternValue[2], true);
+		return [
+			weight,
+			left,
+			right
+		] satisfies [bigint, number, number];
+	}, Tuple.PartialOrd<[bigint, number, number]>([
+		U64.PartialOrd,
+		Usize.PartialOrd,
+		Usize.PartialOrd
+	]), {
+		size: 24,
+		copy: true,
+		freeze: true,
+		name: "(usize, usize, u64)"
+	});
+	let sets: UnionFind = UnionFind.make(nodeCount);
+	let chosen: [number, number, bigint][] = Vec.new() satisfies [number, number, bigint][];
+	let total: bigint = 0n;
+	loop: for (const item of sorted) {
+		const item2: [number, number, bigint] = item;
+		let left2!: number;
+		let right2!: number;
+		let weight2!: bigint;
+		const patternValue2 = item2;
+		true && (left2 = patternValue2[0], true) && (right2 = patternValue2[1], true) && (weight2 = patternValue2[2], true);
+		if (UnionFind.union(sets, left2, right2)) {
+			total = U64.add(total, weight2);
+			Vec.push(chosen, [
+				left2,
+				right2,
+				weight2
+			] satisfies [number, number, bigint]);
+		}
+	}
+	return [total, chosen] satisfies [bigint, [number, number, bigint][]];
+}
+export function main(): undefined {
+	const edges: [number, number, bigint][] = [
+		[
+			0,
+			1,
+			4n
+		] satisfies [number, number, bigint],
+		[
+			0,
+			2,
+			1n
+		] satisfies [number, number, bigint],
+		[
+			2,
+			1,
+			2n
+		] satisfies [number, number, bigint],
+		[
+			1,
+			3,
+			1n
+		] satisfies [number, number, bigint],
+		[
+			2,
+			3,
+			5n
+		] satisfies [number, number, bigint],
+		[
+			3,
+			4,
+			3n
+		] satisfies [number, number, bigint],
+		[
+			1,
+			4,
+			7n
+		] satisfies [number, number, bigint],
+		[
+			4,
+			5,
+			2n
+		] satisfies [number, number, bigint]
+	] satisfies [number, number, bigint][];
+	const graph: Graph = Graph.fromEdges(7, edges);
+	let v!: Arguments;
+	const args: [number[]] = [Graph.bfs(graph, 0)] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["bfs ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number[]] = [Graph.dfs(graph, 0)] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["dfs ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Option<bigint>[]] = [Graph.dijkstra(graph, 0)] satisfies [Option<bigint>[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Option.Debug(U64.Debug)).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["distances ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Option<number[]>] = [Graph.topologicalSort(graph)] satisfies [Option<number[]>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Vec.Debug(Usize.Debug)).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["topological ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const cyclic: Graph = Graph.fromEdges(3, [
+		[
+			0,
+			1,
+			1n
+		] satisfies [number, number, bigint],
+		[
+			1,
+			2,
+			1n
+		] satisfies [number, number, bigint],
+		[
+			2,
+			0,
+			1n
+		] satisfies [number, number, bigint]
+	] satisfies [number, number, bigint][]);
+	let v5!: Arguments;
+	const args9: [Option<number[]>] = [Graph.topologicalSort(cyclic)] satisfies [Option<number[]>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Vec.Debug(Usize.Debug)).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["cycle topological ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const undirectedEdges: [number, number, bigint][] = [
+		[
+			0,
+			1,
+			7n
+		] satisfies [number, number, bigint],
+		[
+			0,
+			3,
+			5n
+		] satisfies [number, number, bigint],
+		[
+			1,
+			2,
+			8n
+		] satisfies [number, number, bigint],
+		[
+			1,
+			3,
+			9n
+		] satisfies [number, number, bigint],
+		[
+			1,
+			4,
+			7n
+		] satisfies [number, number, bigint],
+		[
+			2,
+			4,
+			5n
+		] satisfies [number, number, bigint],
+		[
+			3,
+			4,
+			15n
+		] satisfies [number, number, bigint],
+		[
+			3,
+			5,
+			6n
+		] satisfies [number, number, bigint],
+		[
+			4,
+			5,
+			8n
+		] satisfies [number, number, bigint],
+		[
+			4,
+			6,
+			9n
+		] satisfies [number, number, bigint],
+		[
+			5,
+			6,
+			11n
+		] satisfies [number, number, bigint]
+	] satisfies [number, number, bigint][];
+	const undirected: Graph = Graph.undirected(7, undirectedEdges);
+	let v6!: Arguments;
+	const args11: [number[]] = [Graph.bfs(undirected, 0)] satisfies [number[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["undirected bfs ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [[bigint, [number, number, bigint][]]] = [minimumSpanningForest(7, undirectedEdges)] satisfies [[bigint, [number, number, bigint][]]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[bigint, [number, number, bigint][]]>([U64.Debug, Vec.Debug(Tuple.Debug<[number, number, bigint]>([
+		Usize.Debug,
+		Usize.Debug,
+		U64.Debug
+	]))]).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["mst ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let sets: UnionFind = UnionFind.make(8);
+	loop: for (const item of [
+		[0, 1] satisfies [number, number],
+		[1, 2] satisfies [number, number],
+		[3, 4] satisfies [number, number],
+		[6, 7] satisfies [number, number],
+		[4, 5] satisfies [number, number]
+	] satisfies [number, number][]) {
+		const item2: [number, number] = item;
+		let left!: number;
+		let right!: number;
+		const patternValue = item2;
+		true && (left = patternValue[0], true) && (right = patternValue[1], true);
+		let v8!: Arguments;
+		const args15: [boolean, number, number] = [
+			UnionFind.union(sets, left, right),
+			left,
+			right
+		] satisfies [boolean, number, number];
+		const args16: Argument[] = [
+			Fmt.arg(args15[1], Usize.Display.fmt),
+			Fmt.arg(args15[2], Usize.Display.fmt),
+			Fmt.arg(args15[0], Bool.Display.fmt)
+		] satisfies Argument[];
+		v8 = Fmt.compose([
+			"union ",
+			"-",
+			" ",
+			"\n"
+		], args16, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v8);
+	}
+	let v9!: Arguments;
+	const args17: [boolean] = [UnionFind.union(sets, 0, 2)] satisfies [boolean];
+	const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["duplicate union ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const componentCount: number = sets.components;
+	const groups: number[][] = UnionFind.groups(sets);
+	let v10!: Arguments;
+	const args19: [number, number[][]] = [componentCount, groups] satisfies [number, number[][]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Usize.Display.fmt), Fmt.arg(args19[1], Vec.Debug(Vec.Debug(Usize.Debug)).fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"components ",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	return;
+}

@@ -1,0 +1,1407 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U8, U32, U64, U128, Usize, Bool, Char, Ascii, Str, Fmt, format, print, Vec, Mem, Cmp, some, unwrapSome, panic, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, Ordering, BTreeMap, RangeTo, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, SliceMut, ToLowercase, SortLayout, RepeatNIter } from "@rydshift/mirror";
+function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function runLengthEncode(text: string): [string, number][] {
+	let encoded: [string, number][] = Vec.new() satisfies [string, number][];
+	loop: for (const item of Str.chars(text)) {
+		const character: string = item;
+		let last!: Ref<string>;
+		let count!: Ref<number>;
+		let patternValue: Option<Ref<[string, number]>> = Vec.lastMut(encoded);
+		if (true && patternValue !== null && true && (last = ref(() => {
+			return unwrapSome<Ref<[string, number]>>(patternValue).v[0];
+		}, (value2: string) => {
+			return unwrapSome<Ref<[string, number]>>(patternValue).v[0] = value2;
+		}), true) && (count = ref(() => {
+			return unwrapSome<Ref<[string, number]>>(patternValue).v[1];
+		}, (value3: number) => {
+			return unwrapSome<Ref<[string, number]>>(patternValue).v[1] = value3;
+		}), true) && Char.PartialEq.eq(last.v, character)) {
+			count.v = Usize.add(count.v, 1);
+			continue loop;
+		}
+		Vec.push(encoded, [character, 1] satisfies [string, number]);
+	}
+	return encoded;
+}
+function runLengthDecode(encoded: [string, number][]): string {
+	return Iter.collectString(Iter.flatMap<[string, number], RepeatNIter<string>, string>(Vec.iter(encoded), (parameter: [string, number]): RepeatNIter<string> => {
+		let character!: string;
+		let count!: number;
+		const patternValue = parameter;
+		true && (character = patternValue[0], true) && (count = patternValue[1], true);
+		return Iter.repeatN(character, count, Char.Clone);
+	}, "keeps"));
+}
+function shiftAscii(character: string, amount: number): string {
+	const byte: number = U8.cast(character, "char");
+	const c2: boolean = Char.isAsciiLowercase(character);
+	let v4!: number;
+	if (c2) {
+		v4 = 97;
+	} else if (Char.isAsciiUppercase(character)) {
+		v4 = 65;
+	} else {
+		return character;
+	}
+	const base: number = v4;
+	return Char.fromU8(U8.Add.add(base, U8.rem(U8.Add.add(U8.sub(byte, base), amount), 26)));
+}
+function caesar(text: string, amount: number): string {
+	return Iter.collectString(Iter.map(Str.chars(text), (character: string): string => {
+		return shiftAscii(character, U8.rem(amount, 26));
+	}));
+}
+function vigenere(text: string, key: string): string {
+	const shifts: number[] = Iter.collectVec(Iter.map(Iter.filter(Str.bytes(key), (byte: number): boolean => {
+		return Ascii.isAsciiAlphabetic(byte);
+	}), (byte2: number): number => {
+		return U8.sub(Ascii.toAsciiLowercase(byte2), 97);
+	}));
+	let keyIndex: number = 0;
+	return Iter.collectString(Iter.map(Str.chars(text), (character: string): string => {
+		if (Char.isAsciiAlphabetic(character)) {
+			const shifted: string = shiftAscii(character, Vec.index(shifts, Usize.rem(keyIndex, Vec.len(shifts))));
+			keyIndex = Usize.add(keyIndex, 1);
+			return shifted;
+		} else {
+			return character;
+		}
+	}));
+}
+function normalizedCharacters(text: string): string[] {
+	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercase, string>(Str.chars(text), (argument0_: string): ToLowercase => {
+		return Char.toLowercase(argument0_);
+	}, "keeps"), (character: string): boolean => {
+		return Char.isAlphanumeric(character);
+	}));
+}
+function palindrome(text: string): boolean {
+	const characters: string[] = normalizedCharacters(text);
+	return Iter.eq(Vec.iter(characters), Iter.rev(Vec.iter(characters)), Char.PartialEq);
+}
+function anagram(left: string, right: string): boolean {
+	let left2: string[] = normalizedCharacters(left);
+	let right2: string[] = normalizedCharacters(right);
+	Vec.sortUnstable(left2, Char.PartialOrd, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "char"
+	});
+	Vec.sortUnstable(right2, Char.PartialOrd, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "char"
+	});
+	return Vec.PartialEq(Char.PartialEq).eq(left2, right2);
+}
+function wordWrap(text: string, width: number): string[] {
+	let lines: string[] = Vec.new() satisfies string[];
+	let current: string = "";
+	loop: for (const item of Str.splitWhitespace(text)) {
+		const word: string = item;
+		let b: boolean = !Str.isEmpty(current);
+		if (b) {
+			const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Usize.Add.add(Usize.Add.add(Str.len(current), Str.len(word)), 1), width);
+			b = false || ordering === "Greater";
+		}
+		if (b) {
+			Vec.push(lines, Mem.replace(ref(() => {
+				return current;
+			}, (value2: string) => {
+				current = value2;
+			}), ""));
+		}
+		if (!Str.isEmpty(current)) {
+			const string_: Ref<string> = ref(() => {
+				return current;
+			}, (value3: string) => {
+				current = value3;
+			});
+			string_.v = Str.push(string_.v, " ");
+		}
+		const string_2: Ref<string> = ref(() => {
+			return current;
+		}, (value4: string) => {
+			current = value4;
+		});
+		string_2.v = Str.pushStr(string_2.v, word);
+	}
+	if (!Str.isEmpty(current)) {
+		Vec.push(lines, current);
+	}
+	return lines;
+}
+function toRoman(value2: number): string {
+	const symbols: [number, string][] = [
+		[1e3, "M"] satisfies [number, string],
+		[900, "CM"] satisfies [number, string],
+		[500, "D"] satisfies [number, string],
+		[400, "CD"] satisfies [number, string],
+		[100, "C"] satisfies [number, string],
+		[90, "XC"] satisfies [number, string],
+		[50, "L"] satisfies [number, string],
+		[40, "XL"] satisfies [number, string],
+		[10, "X"] satisfies [number, string],
+		[9, "IX"] satisfies [number, string],
+		[5, "V"] satisfies [number, string],
+		[4, "IV"] satisfies [number, string],
+		[1, "I"] satisfies [number, string]
+	] satisfies [number, string][];
+	let result: string = "";
+	loop: for (const item of symbols.slice()) {
+		const item2: [number, string] = item;
+		let number_!: number;
+		let symbol_!: string;
+		const patternValue = item2;
+		true && (number_ = patternValue[0], true) && (symbol_ = patternValue[1], true);
+		loop2: while (true) {
+			const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(value2, number_);
+			if (false || ordering === "Greater" || ordering === "Equal") {
+				const string_: Ref<string> = ref(() => {
+					return result;
+				}, (value3: string) => {
+					result = value3;
+				});
+				string_.v = Str.pushStr(string_.v, symbol_);
+				value2 = U32.sub(value2, number_);
+			} else {
+				break loop2;
+			}
+		}
+	}
+	return result;
+}
+function fromRoman(text: string): Option<number> {
+	const try_: Option<number[]> = Iter.collectOptionVec(Iter.map(Str.chars(text), value));
+	if (try_ === null) {
+		return null;
+	}
+	const values: number[] = unwrapSome<number[]>(try_);
+	let total: number = 0;
+	loop: for (const item of Range.new(0, Vec.len(values))) {
+		const index: number = item;
+		if (Option.isSomeAnd(Vec.get(values, Usize.Add.add(index, 1)), (next: number): boolean => {
+			const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(Vec.index(values, index), next);
+			return false || ordering === "Less";
+		})) {
+			total = I32.sub(total, I32.cast(Vec.index(values, index), "u32"));
+		} else {
+			total = I32.add(total, I32.cast(Vec.index(values, index), "u32"));
+		}
+	}
+	const try_2: Option<number> = Result.ok(U32.tryCast(total, "i32"));
+	if (try_2 === null) {
+		return null;
+	}
+	const total2: number = unwrapSome<number>(try_2);
+	return Str.PartialEq.eq(toRoman(total2), text) ? some(total2) : null;
+}
+function value(character: string): Option<number> {
+	let matched: boolean = false;
+	if (!matched && character === "I") {
+		matched = true;
+		return some(1);
+	}
+	if (!matched && character === "V") {
+		matched = true;
+		return some(5);
+	}
+	if (!matched && character === "X") {
+		matched = true;
+		return some(10);
+	}
+	if (!matched && character === "L") {
+		matched = true;
+		return some(50);
+	}
+	if (!matched && character === "C") {
+		matched = true;
+		return some(100);
+	}
+	if (!matched && character === "D") {
+		matched = true;
+		return some(500);
+	}
+	if (!matched && character === "M") {
+		matched = true;
+		return some(1e3);
+	}
+	if (!matched && true) {
+		matched = true;
+		return null;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+function convertBaseU64(value2: bigint, base: number): string {
+	if (U64.PartialEq.eq(value2, 0n)) {
+		return "0";
+	}
+	let output: string[] = Vec.new() satisfies string[];
+	loop: while (true) {
+		const ordering: Option<OrderingType> = U64.PartialOrd.partialCmp(value2, 0n);
+		if (false || ordering === "Greater") {
+			Vec.push(output, Char.fromU8(Vec.index(DIGITS(), Usize.cast(U64.rem(value2, U64.cast(base, "u32")), "u64"))));
+			value2 = U64.div(value2, U64.cast(base, "u32"));
+		} else {
+			break loop;
+		}
+	}
+	return Iter.collectString(Iter.rev(Vec.intoIter(output, void 0, "positional")));
+}
+var DIGITSCell: {
+	v: number[];
+} | undefined;
+function DIGITS(): number[] {
+	if (DIGITSCell === void 0) {
+		DIGITSCell = { v: [
+			48,
+			49,
+			50,
+			51,
+			52,
+			53,
+			54,
+			55,
+			56,
+			57,
+			97,
+			98,
+			99,
+			100,
+			101,
+			102,
+			103,
+			104,
+			105,
+			106,
+			107,
+			108,
+			109,
+			110,
+			111,
+			112,
+			113,
+			114,
+			115,
+			116,
+			117,
+			118,
+			119,
+			120,
+			121,
+			122
+		] };
+	}
+	return DIGITSCell.v;
+}
+function convertBaseU128(value2: bigint, base: number): string {
+	if (U128.PartialEq.eq(value2, 0n)) {
+		return "0";
+	}
+	let output: string[] = Vec.new() satisfies string[];
+	loop: while (true) {
+		const ordering: Option<OrderingType> = U128.PartialOrd.partialCmp(value2, 0n);
+		if (false || ordering === "Greater") {
+			Vec.push(output, Char.fromU8(Vec.index(DIGITS2(), Usize.cast(U128.rem(value2, U128.cast(base, "u32")), "u128"))));
+			value2 = U128.div(value2, U128.cast(base, "u32"));
+		} else {
+			break loop;
+		}
+	}
+	return Iter.collectString(Iter.rev(Vec.intoIter(output, void 0, "positional")));
+}
+var DIGITS2Cell: {
+	v: number[];
+} | undefined;
+function DIGITS2(): number[] {
+	if (DIGITS2Cell === void 0) {
+		DIGITS2Cell = { v: [
+			48,
+			49,
+			50,
+			51,
+			52,
+			53,
+			54,
+			55,
+			56,
+			57,
+			97,
+			98,
+			99,
+			100,
+			101,
+			102,
+			103,
+			104,
+			105,
+			106,
+			107,
+			108,
+			109,
+			110,
+			111,
+			112,
+			113,
+			114,
+			115,
+			116,
+			117,
+			118,
+			119,
+			120,
+			121,
+			122
+		] };
+	}
+	return DIGITS2Cell.v;
+}
+function sieve(limit: number): number[] {
+	let prime: boolean[] = Vec.fromElem(true, Usize.Add.add(limit, 1), Bool.Clone);
+	let value2!: Ref<boolean>;
+	let patternValue: Option<Ref<boolean>> = Vec.getMut(prime, 0);
+	if (true && patternValue !== null && (value2 = patternValue, true)) {
+		value2.v = false;
+	}
+	let value3!: Ref<boolean>;
+	let patternValue2: Option<Ref<boolean>> = Vec.getMut(prime, 1);
+	if (true && patternValue2 !== null && (value3 = patternValue2, true)) {
+		value3.v = false;
+	}
+	let candidate: number = 2;
+	loop: while (true) {
+		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Usize.Mul.mul(candidate, candidate), limit);
+		if (false || ordering === "Less" || ordering === "Equal") {
+			if (Vec.index(prime, candidate)) {
+				loop2: for (const item of Iter.stepBy(RangeInclusive.new(Usize.Mul.mul(candidate, candidate), limit, Usize), candidate)) {
+					const multiple: number = item;
+					Vec.indexMut(prime, multiple).v = false;
+				}
+			}
+			candidate = Usize.add(candidate, 1);
+		} else {
+			break loop;
+		}
+	}
+	return Iter.collectVec(Iter.filterMap(Iter.enumerate(Vec.intoIter(prime, void 0, "positional")), (parameter: [number, boolean]): Option<number> => {
+		let number_!: number;
+		let isPrime!: boolean;
+		const patternValue3 = parameter;
+		true && (number_ = patternValue3[0], true) && (isPrime = patternValue3[1], true);
+		return isPrime ? some(number_) : null;
+	}));
+}
+function gcd(left: bigint, right: bigint): bigint {
+	loop: while (true) {
+		if (!U64.PartialEq.eq(right, 0n)) {
+			let lhs!: bigint;
+			let lhs2!: bigint;
+			let patternValue: [bigint, bigint] = [right, U64.rem(left, right)] satisfies [bigint, bigint];
+			true && (lhs = patternValue[0], true) && (lhs2 = patternValue[1], true);
+			left = lhs;
+			right = lhs2;
+		} else {
+			break loop;
+		}
+	}
+	return left;
+}
+function lcm(left: bigint, right: bigint): bigint {
+	return U64.Mul.mul(U64.div(left, gcd(left, right)), right);
+}
+function wrappingPower(base: bigint, exponent: number): bigint {
+	let result: bigint = 1n;
+	loop: while (true) {
+		const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(exponent, 0);
+		if (false || ordering === "Greater") {
+			if (U32.PartialEq.eq(U32.rem(exponent, 2), 1)) {
+				result = U64.wrappingMul(result, base);
+			}
+			base = U64.wrappingMul(base, base);
+			exponent = U32.div(exponent, 2);
+		} else {
+			break loop;
+		}
+	}
+	return result;
+}
+function checkedPower(base: bigint, exponent: number): Option<bigint> {
+	let result: bigint = 1n;
+	loop: while (true) {
+		const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(exponent, 0);
+		if (false || ordering === "Greater") {
+			if (U32.PartialEq.eq(U32.rem(exponent, 2), 1)) {
+				const try_: Option<bigint> = U64.checkedMul(result, base);
+				if (try_ === null) {
+					return null;
+				}
+				result = unwrapSome<bigint>(try_);
+			}
+			exponent = U32.div(exponent, 2);
+			const ordering2: Option<OrderingType> = U32.PartialOrd.partialCmp(exponent, 0);
+			if (false || ordering2 === "Greater") {
+				const try_2: Option<bigint> = U64.checkedMul(base, base);
+				if (try_2 === null) {
+					return null;
+				}
+				base = unwrapSome<bigint>(try_2);
+			}
+		} else {
+			break loop;
+		}
+	}
+	return some(result);
+}
+function modularPower(base: bigint, exponent: bigint, modulus: bigint): bigint {
+	let result: bigint = U64.rem(1n, modulus);
+	base = U64.rem(base, modulus);
+	loop: while (true) {
+		const ordering: Option<OrderingType> = U64.PartialOrd.partialCmp(exponent, 0n);
+		if (false || ordering === "Greater") {
+			if (U64.PartialEq.eq(U64.rem(exponent, 2n), 1n)) {
+				result = U64.cast(U128.rem(U128.Mul.mul(U128.cast(result, "u64"), U128.cast(base, "u64")), U128.cast(modulus, "u64")), "u128");
+			}
+			base = U64.cast(U128.rem(U128.Mul.mul(U128.cast(base, "u64"), U128.cast(base, "u64")), U128.cast(modulus, "u64")), "u128");
+			exponent = U64.div(exponent, 2n);
+		} else {
+			break loop;
+		}
+	}
+	return result;
+}
+function factorial(number_: number): Option<bigint> {
+	return Iter.tryFoldOption(RangeInclusive.new(1, number_, U32), 1n, (total: bigint, value2: number): Option<bigint> => {
+		return U128.checkedMul(total, U128.cast(value2, "u32"));
+	});
+}
+function bubbleSort<T>(values: T[] | SliceMut<T>, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T) => boolean;
+}, drop0?: (value: T) => void): undefined {
+	loop: for (const item of Iter.rev(Range.new(1, Vec.len(values)))) {
+		const end: number = item;
+		let changed: boolean = false;
+		loop2: for (const item2 of Range.new(0, end)) {
+			const index: number = item2;
+			if (Cmp.gt(dictionary2, Vec.index(values, index), Vec.index(values, Usize.Add.add(index, 1)))) {
+				Vec.swap(values, index, Usize.Add.add(index, 1));
+				changed = true;
+			}
+		}
+		if (!changed) {
+			break loop;
+		}
+	}
+	return;
+}
+function insertionSort(values: number[] | SliceMut<number>): undefined {
+	loop: for (const item of Range.new(1, Vec.len(values))) {
+		const index: number = item;
+		const value2: number = Vec.index(values, index);
+		let position: number = index;
+		loop2: while (true) {
+			const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(position, 0);
+			let b: boolean = false || ordering === "Greater";
+			if (b) {
+				const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(Vec.index(values, Usize.sub(position, 1)), value2);
+				b = false || ordering2 === "Greater";
+			}
+			if (b) {
+				const value3: number = Vec.index(values, Usize.sub(position, 1));
+				Vec.indexMut(values, position).v = value3;
+				position = Usize.sub(position, 1);
+			} else {
+				break loop2;
+			}
+		}
+		Vec.indexMut(values, position).v = value2;
+	}
+	return;
+}
+function mergeSort<T>(values: T[], dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T) => boolean;
+}, dictionary4: {
+	readonly clone: (value: T) => T;
+}, layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
+	const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Vec.len(values), 2);
+	if (false || ordering === "Less") {
+		return Vec.toVec(values, dictionary4, drop0);
+	}
+	const middle: number = Usize.div(Vec.len(values), 2);
+	const left: T[] = mergeSort<T>(Vec.indexRange(values, RangeTo.new(middle)), dictionary1, dictionary2, dictionary3, dictionary4, layout0, drop0);
+	{
+		let unwound3 = false;
+		try {
+			const right: T[] = mergeSort<T>(Vec.indexRange(values, RangeFrom.new(middle, Usize.MAX)), dictionary1, dictionary2, dictionary3, dictionary4, layout0, drop0);
+			{
+				let unwound2 = false;
+				try {
+					let leftIndex!: number;
+					let rightIndex!: number;
+					let patternValue: [number, number] = [0, 0] satisfies [number, number];
+					true && (leftIndex = patternValue[0], true) && (rightIndex = patternValue[1], true);
+					let merged: T[] = Vec.new();
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							loop: while (true) {
+								const ordering2: Option<OrderingType> = Usize.PartialOrd.partialCmp(leftIndex, Vec.len(left));
+								let b: boolean = false || ordering2 === "Less";
+								if (b) {
+									const ordering3: Option<OrderingType> = Usize.PartialOrd.partialCmp(rightIndex, Vec.len(right));
+									b = false || ordering3 === "Less";
+								}
+								if (b) {
+									if (Cmp.le(dictionary2, Vec.index(left, leftIndex), Vec.index(right, rightIndex))) {
+										Vec.push(merged, dictionary4.clone(Vec.index(left, leftIndex)));
+										leftIndex = Usize.add(leftIndex, 1);
+									} else {
+										Vec.push(merged, dictionary4.clone(Vec.index(right, rightIndex)));
+										rightIndex = Usize.add(rightIndex, 1);
+									}
+								} else {
+									break loop;
+								}
+							}
+							Vec.extendFromSlice(merged, Vec.indexRange(left, RangeFrom.new(leftIndex, Usize.MAX)), dictionary4);
+							Vec.extendFromSlice(merged, Vec.indexRange(right, RangeFrom.new(rightIndex, Usize.MAX)), dictionary4);
+							live = false;
+							return merged;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									dropGlue0(merged, drop0);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									dropGlue0(merged, drop0);
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue0(right, drop0);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue0(right, drop0);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue0(left, drop0);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue0(left, drop0);
+			}
+		}
+	}
+}
+function quickSort<T>(values: T[] | SliceMut<T>, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T) => boolean;
+}, drop0?: (value: T) => void): undefined {
+	const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Vec.len(values), 2);
+	if (false || ordering === "Less") {
+		return;
+	}
+	const pivot: number = Usize.sub(Vec.len(values), 1);
+	let boundary: number = 0;
+	loop: for (const item of Range.new(0, pivot)) {
+		const index: number = item;
+		if (Cmp.le(dictionary2, Vec.index(values, index), Vec.index(values, pivot))) {
+			Vec.swap(values, index, boundary);
+			boundary = Usize.add(boundary, 1);
+		}
+	}
+	Vec.swap(values, boundary, pivot);
+	let left!: T[] | SliceMut<T>;
+	let right!: T[] | SliceMut<T>;
+	const patternValue = Vec.splitAtMut(values, boundary);
+	true && (left = patternValue[0], true) && (right = patternValue[1], true);
+	quickSort<T>(left, dictionary1, dictionary2, dictionary3, drop0);
+	quickSort<T>(Vec.indexMutRange(right, RangeFrom.new(1, Usize.MAX)), dictionary1, dictionary2, dictionary3, drop0);
+	return;
+}
+function binarySearch<T>(values: T[], target: T, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T) => boolean;
+}, drop0?: (value: T) => void): Option<number> {
+	let low!: number;
+	let high!: number;
+	let patternValue: [number, number] = [0, Vec.len(values)] satisfies [number, number];
+	true && (low = patternValue[0], true) && (high = patternValue[1], true);
+	loop: while (true) {
+		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(low, high);
+		if (false || ordering === "Less") {
+			const middle: number = Usize.Add.add(low, Usize.div(Usize.sub(high, low), 2));
+			let patternValue2: OrderingType = dictionary1.cmp(Vec.index(values, middle), target);
+			let matched: boolean = false;
+			if (!matched && true && patternValue2 === Ordering.Less) {
+				matched = true;
+				low = Usize.Add.add(middle, 1);
+			}
+			if (!matched && true && patternValue2 === Ordering.Greater) {
+				matched = true;
+				high = middle;
+			}
+			if (!matched && true && patternValue2 === Ordering.Equal) {
+				matched = true;
+				return some(middle);
+			}
+			if (!matched) {
+				panic("internal error: entered unreachable code: no match arm matched");
+			}
+		} else {
+			break loop;
+		}
+	}
+	return null;
+}
+function matrixMultiply(left: number[][], right: number[][]): number[][] {
+	const repeat: number = 0;
+	const repeat2: number[] = Array.from({ length: 2 }, () => {
+		return repeat;
+	});
+	let result: number[][] = Array.from({ length: 2 }, () => {
+		return repeat2.slice();
+	});
+	loop: for (const item of Range.new(0, 2)) {
+		const row: number = item;
+		loop2: for (const item2 of Range.new(0, 2)) {
+			const column: number = item2;
+			const value2: number = Iter.sum(Iter.map(Range.new(0, 3), (index: number): number => {
+				return I32.Mul.mul(Vec.index(Vec.index(left, row), index), Vec.index(Vec.index(right, index), column));
+			}), I32);
+			Vec.indexMut(Vec.indexMut(result, row).v, column).v = value2;
+		}
+	}
+	return result.map((element: number[]): number[] => {
+		return element.slice();
+	});
+}
+function longestCommonSubsequence(left: string, right: string): string {
+	const left2: string[] = Iter.collectVec(Str.chars(left));
+	const right2: string[] = Iter.collectVec(Str.chars(right));
+	let lengths: number[][] = Vec.fromElem(Vec.fromElem(0, Usize.Add.add(Vec.len(right2), 1), I32.Clone), Usize.Add.add(Vec.len(left2), 1), Vec.Clone(I32.Clone));
+	loop: for (const item of Iter.enumerate(Vec.iter(left2))) {
+		const item2: [number, string] = item;
+		let leftIndex!: number;
+		let leftCharacter!: string;
+		const patternValue = item2;
+		true && (leftIndex = patternValue[0], true) && (leftCharacter = patternValue[1], true);
+		loop2: for (const item3 of Iter.enumerate(Vec.iter(right2))) {
+			const item4: [number, string] = item3;
+			let rightIndex!: number;
+			let rightCharacter!: string;
+			const patternValue2 = item4;
+			true && (rightIndex = patternValue2[0], true) && (rightCharacter = patternValue2[1], true);
+			const c: boolean = Char.PartialEq.eq(leftCharacter, rightCharacter);
+			let v3!: number;
+			if (c) {
+				v3 = I32.Add.add(Vec.index(Vec.index(lengths, leftIndex), rightIndex), 1);
+			} else {
+				v3 = I32.max(Vec.index(Vec.index(lengths, leftIndex), Usize.Add.add(rightIndex, 1)), Vec.index(Vec.index(lengths, Usize.Add.add(leftIndex, 1)), rightIndex));
+			}
+			Vec.indexMut(Vec.index(lengths, Usize.Add.add(leftIndex, 1)), Usize.Add.add(rightIndex, 1)).v = v3;
+		}
+	}
+	let row!: number;
+	let column!: number;
+	let patternValue3: [number, number] = [Vec.len(left2), Vec.len(right2)] satisfies [number, number];
+	true && (row = patternValue3[0], true) && (column = patternValue3[1], true);
+	let result: string[] = Vec.new() satisfies string[];
+	loop3: while (true) {
+		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(row, 0);
+		let b: boolean = false || ordering === "Greater";
+		if (b) {
+			const ordering2: Option<OrderingType> = Usize.PartialOrd.partialCmp(column, 0);
+			b = false || ordering2 === "Greater";
+		}
+		if (b) {
+			if (Char.PartialEq.eq(Vec.index(left2, Usize.sub(row, 1)), Vec.index(right2, Usize.sub(column, 1)))) {
+				Vec.push(result, Vec.index(left2, Usize.sub(row, 1)));
+				row = Usize.sub(row, 1);
+				column = Usize.sub(column, 1);
+			} else {
+				const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(Vec.index(Vec.index(lengths, Usize.sub(row, 1)), column), Vec.index(Vec.index(lengths, row), Usize.sub(column, 1)));
+				if (false || ordering3 === "Greater" || ordering3 === "Equal") {
+					row = Usize.sub(row, 1);
+				} else {
+					column = Usize.sub(column, 1);
+				}
+			}
+		} else {
+			break loop3;
+		}
+	}
+	return Iter.collectString(Iter.rev(Vec.intoIter(result, void 0, "positional")));
+}
+function nQueens(size: number): number {
+	return place(0, size, Vec.fromElem(false, size, Bool.Clone), Vec.fromElem(false, Usize.sub(Usize.Mul.mul(size, 2), 1), Bool.Clone), Vec.fromElem(false, Usize.sub(Usize.Mul.mul(size, 2), 1), Bool.Clone));
+}
+function place(row: number, size: number, columns: boolean[] | SliceMut<boolean>, down: boolean[] | SliceMut<boolean>, up: boolean[] | SliceMut<boolean>): number {
+	if (Usize.PartialEq.eq(row, size)) {
+		return 1;
+	}
+	let total: number = 0;
+	loop: for (const item of Range.new(0, size)) {
+		const column: number = item;
+		const downIndex: number = Usize.Add.add(row, column);
+		const upIndex: number = Usize.sub(Usize.sub(Usize.Add.add(row, size), 1), column);
+		if (!Vec.index(columns, column) && !Vec.index(down, downIndex) && !Vec.index(up, upIndex)) {
+			Vec.indexMut(columns, column).v = true;
+			Vec.indexMut(down, downIndex).v = true;
+			Vec.indexMut(up, upIndex).v = true;
+			total = Usize.add(total, place(Usize.Add.add(row, 1), size, columns, down, up));
+			Vec.indexMut(columns, column).v = false;
+			Vec.indexMut(down, downIndex).v = false;
+			Vec.indexMut(up, upIndex).v = false;
+		}
+	}
+	return total;
+}
+export function main(): undefined {
+	const encoded: [string, number][] = runLengthEncode("aaabbccccddéé");
+	let v!: Arguments;
+	const args: [[string, number][], string] = [encoded, runLengthDecode(encoded)] satisfies [[string, number][], string];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[string, number]>([Char.Debug, Usize.Debug])).fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"rle ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string, string] = [caesar("Attack, Zed!", 3), vigenere("Attack at dawn!", "LEMON")] satisfies [string, string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"ciphers ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean, boolean] = [palindrome("été"), anagram("déjà vu", "vu déjà")] satisfies [boolean, boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"language ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [string[]] = [wordWrap("Rust programs should state their behavior clearly", 14)] satisfies [string[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["wrap ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	loop: for (const item of [
+		4,
+		9,
+		42,
+		944,
+		2024
+	] satisfies number[]) {
+		const number_: number = item;
+		const roman: string = toRoman(number_);
+		let v5!: Arguments;
+		const args9: [Option<number>, number, string] = [
+			fromRoman(roman),
+			number_,
+			roman
+		] satisfies [Option<number>, number, string];
+		const args10: Argument[] = [
+			Fmt.arg(args9[1], U32.Display.fmt),
+			Fmt.arg(args9[2], Str.Display.fmt),
+			Fmt.arg(args9[0], Option.Debug(U32.Debug).fmt)
+		] satisfies Argument[];
+		v5 = Fmt.compose([
+			"roman ",
+			" ",
+			" ",
+			"\n"
+		], args10, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v5);
+	}
+	let v6!: Arguments;
+	const args11: [Option<number>] = [fromRoman("IIV")] satisfies [Option<number>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["invalid roman ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [string, string, string] = [
+		convertBaseU64(65535n, 16),
+		convertBaseU64(123456789n, 36),
+		convertBaseU128(340282366920938463463374607431768211455n, 16)
+	] satisfies [string, string, string];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], Str.Display.fmt),
+		Fmt.arg(args13[1], Str.Display.fmt),
+		Fmt.arg(args13[2], Str.Display.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"bases ",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number[]] = [sieve(50)] satisfies [number[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["primes ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [bigint, bigint] = [gcd(1071n, 462n), lcm(21n, 6n)] satisfies [bigint, bigint];
+	const args18: Argument[] = [Fmt.arg(args17[0], U64.Display.fmt), Fmt.arg(args17[1], U64.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"gcd ",
+		" lcm ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [bigint, Option<bigint>, Option<bigint>, bigint] = [
+		wrappingPower(18446744073709551615n, 3),
+		checkedPower(10n, 19),
+		checkedPower(10n, 20),
+		modularPower(7n, 560n, 561n)
+	] satisfies [bigint, Option<bigint>, Option<bigint>, bigint];
+	const args20: Argument[] = [
+		Fmt.arg(args19[0], U64.Display.fmt),
+		Fmt.arg(args19[1], Option.Debug(U64.Debug).fmt),
+		Fmt.arg(args19[2], Option.Debug(U64.Debug).fmt),
+		Fmt.arg(args19[3], U64.Display.fmt)
+	] satisfies Argument[];
+	v10 = Fmt.compose([
+		"powers ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args20, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [Option<bigint>, Option<bigint>] = [factorial(34), factorial(35)] satisfies [Option<bigint>, Option<bigint>];
+	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(U128.Debug).fmt), Fmt.arg(args21[1], Option.Debug(U128.Debug).fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"factorials ",
+		" ",
+		"\n"
+	], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	const input: number[] = [
+		9,
+		1,
+		5,
+		3,
+		7,
+		3,
+		-2,
+		8
+	] satisfies number[];
+	let bubble: number[] = input.slice();
+	const slice: number[] = bubble;
+	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
+	bubbleSort<number>(Vec.sliceMut(slice2, 0, Vec.len(slice2)), I32.Ord, I32.PartialOrd, I32.PartialEq);
+	let insertion: number[] = input.slice();
+	const slice3: number[] = insertion;
+	const slice4: number[] | SliceMut<number> = Vec.sliceMut(slice3, 0, Vec.len(slice3));
+	insertionSort(Vec.sliceMut(slice4, 0, Vec.len(slice4)));
+	const merged: number[] = mergeSort<number>(input, I32.Ord, I32.PartialOrd, I32.PartialEq, I32.Clone, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	});
+	let quick: number[] = input.slice();
+	const slice5: number[] = quick;
+	const slice6: number[] | SliceMut<number> = Vec.sliceMut(slice5, 0, Vec.len(slice5));
+	quickSort<number>(Vec.sliceMut(slice6, 0, Vec.len(slice6)), I32.Ord, I32.PartialOrd, I32.PartialEq);
+	let v12!: Arguments;
+	const args23: [number[], number[], number[], number[]] = [
+		bubble,
+		insertion,
+		merged,
+		quick
+	] satisfies [number[], number[], number[], number[]];
+	const args24: Argument[] = [
+		Fmt.arg(args23[0], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args23[1], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args23[2], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args23[3], Vec.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v12 = Fmt.compose([
+		"sorts ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args24, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v12);
+	let words: string[] = [
+		"pear",
+		"apple",
+		"fig",
+		"banana"
+	] satisfies string[];
+	const slice7: string[] = words;
+	const slice8: string[] | SliceMut<string> = Vec.sliceMut(slice7, 0, Vec.len(slice7));
+	bubbleSort<string>(Vec.sliceMut(slice8, 0, Vec.len(slice8)), Str.Ord, Str.PartialOrd, Str.PartialEq);
+	let v13!: Arguments;
+	const args25: [string[], Option<number>, Option<number>] = [
+		words,
+		binarySearch<number>(bubble, 7, I32.Ord, I32.PartialOrd, I32.PartialEq),
+		binarySearch<number>(bubble, 6, I32.Ord, I32.PartialOrd, I32.PartialEq)
+	] satisfies [string[], Option<number>, Option<number>];
+	const args26: Argument[] = [
+		Fmt.arg(args25[0], Vec.Debug(Str.Debug).fmt),
+		Fmt.arg(args25[1], Option.Debug(Usize.Debug).fmt),
+		Fmt.arg(args25[2], Option.Debug(Usize.Debug).fmt)
+	] satisfies Argument[];
+	v13 = Fmt.compose([
+		"generic ",
+		" search ",
+		" ",
+		"\n"
+	], args26, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [number[][]] = [matrixMultiply([[
+		1,
+		2,
+		3
+	] satisfies number[], [
+		4,
+		5,
+		6
+	] satisfies number[]] satisfies number[][], [
+		[7, 8] satisfies number[],
+		[9, 10] satisfies number[],
+		[11, 12] satisfies number[]
+	] satisfies number[][])] satisfies [number[][]];
+	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["matrix ", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v15!: Arguments;
+	const args29: [string] = [longestCommonSubsequence("XMJYAUZ", "MZJAWXU")] satisfies [string];
+	const args30: Argument[] = [Fmt.arg(args29[0], Str.Display.fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["lcs ", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	const counts: BTreeMap<number, number> = Iter.collectBTreeMap(Iter.map(Vec.intoIter([
+		1,
+		4,
+		5,
+		6,
+		7,
+		8
+	] satisfies number[], void 0, "positional"), (size: number): [number, number] => {
+		return [size, nQueens(size)] satisfies [number, number];
+	}), Usize.Ord, Usize.PartialEq, {
+		size: 16,
+		copy: true,
+		freeze: true,
+		name: "(usize, usize)"
+	});
+	let v16!: Arguments;
+	const args31: [BTreeMap<number, number>] = [counts] satisfies [BTreeMap<number, number>];
+	const args32: Argument[] = [Fmt.arg(args31[0], BTreeMap.Debug(Usize.Debug, Usize.Debug).fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["queens ", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	return;
+}
+export function panicCaseInvalidBase(): undefined {
+	if (!RangeInclusive.containsWith(RangeInclusive.new(2, 36, I32), 1, I32.PartialOrd)) {
+		panic(format(Fmt.compose(["base must be between 2 and 36"], [], [])));
+	}
+	return;
+}

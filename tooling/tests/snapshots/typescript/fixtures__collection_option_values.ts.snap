@@ -1,0 +1,282 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I8, U8, U32, Usize, Str, Fmt, print, Vec, some, unwrapSome, panic, Option, Unit, HashMap, BTreeMap, VecDeque, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, RandomState } from "@rydshift/mirror";
+export function main(): undefined {
+	let scores: HashMap<string, Option<number>, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+		size: 24,
+		copy: true,
+		freeze: true,
+		name: "(&str, core::option::Option<u32>)"
+	}, HashMap.WIDE) satisfies HashMap<string, Option<number>, RandomState>;
+	HashMap.insert(scores, "ada", some(3));
+	HashMap.insert(scores, "bob", null);
+	let v!: Arguments;
+	const args: [Option<Option<number>>, Option<Option<number>>, Option<Option<number>>] = [
+		HashMap.get(scores, "ada"),
+		HashMap.get(scores, "bob"),
+		HashMap.get(scores, "cy")
+	] satisfies [Option<Option<number>>, Option<Option<number>>, Option<Option<number>>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Option.Debug(Option.Debug(U32.Debug)).fmt),
+		Fmt.arg(args[1], Option.Debug(Option.Debug(U32.Debug)).fmt),
+		Fmt.arg(args[2], Option.Debug(Option.Debug(U32.Debug)).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let slot!: Ref<Option<number>>;
+	let patternValue: Option<Ref<Option<number>>> = HashMap.getMut(scores, "bob");
+	if (true && patternValue !== null && (slot = unwrapSome<Ref<Option<number>>>(patternValue), true)) {
+		const value: Option<number> = some(7);
+		slot.v = value;
+	}
+	let v2!: Arguments;
+	const args3: [Option<number>] = [Option.flatten(Option.copied(HashMap.get(scores, "bob")))] satisfies [Option<number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const nested: Option<Option<number>>[] = [
+		null,
+		some(null),
+		some(some(4))
+	] satisfies Option<Option<number>>[];
+	loop: for (const item of nested) {
+		const value2: Option<Option<number>> = item;
+		let matched: boolean = false;
+		if (!matched && true && value2 === null) {
+			matched = true;
+			print(Fmt.compose(["none\n"], [], []));
+		}
+		if (!matched && true && value2 !== null && true && unwrapSome<Option<number>>(value2) === null) {
+			matched = true;
+			print(Fmt.compose(["some none\n"], [], []));
+		}
+		let inner!: number;
+		if (!matched && true && value2 !== null && true && unwrapSome<Option<number>>(value2) !== null && (inner = unwrapSome<number>(unwrapSome<Option<number>>(value2)), true)) {
+			matched = true;
+			let v3!: Arguments;
+			const args5: [number] = [inner] satisfies [number];
+			const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["some some ", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+		}
+		if (!matched) {
+			panic("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	let v4!: Arguments;
+	const args7: [number, Option<Option<number>>[]] = [Iter.count(Iter.flattenInto<Option<number>, number>(Iter.flattenInto<Option<Option<number>>, Option<number>>(Vec.iter(nested), "keeps", Option.iter, { kind: "atMostOne" }), "keeps", Option.iter, { kind: "atMostOne" })), nested] satisfies [number, Option<Option<number>>[]];
+	const args8: Argument[] = [Fmt.arg(args7[1], Vec.Debug(Option.Debug(Option.Debug(U8.Debug))).fmt), Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const units: Option<undefined>[] = [
+		some(void 0),
+		null,
+		some(void 0)
+	] satisfies Option<undefined>[];
+	let v5!: Arguments;
+	const args9: [number, Option<undefined>[]] = [Iter.count(Iter.filter(Vec.iter(units), (unit: Option<undefined>): boolean => {
+		return Option.isSome(unit);
+	})), units] satisfies [number, Option<undefined>[]];
+	const args10: Argument[] = [Fmt.arg(args9[1], Vec.Debug(Option.Debug(Unit.Debug)).fmt), Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let ordered: BTreeMap<number, Option<Option<string>>> = BTreeMap.new(U8.Ord) satisfies BTreeMap<number, Option<Option<string>>>;
+	BTreeMap.insert(ordered, 2, some(null));
+	BTreeMap.insert(ordered, 1, some(some("one")));
+	BTreeMap.insert(ordered, 3, null);
+	let v6!: Arguments;
+	const args11: [BTreeMap<number, Option<Option<string>>>] = [ordered] satisfies [BTreeMap<number, Option<Option<string>>>];
+	const args12: Argument[] = [Fmt.arg(args11[0], BTreeMap.Debug(U8.Debug, Option.Debug(Option.Debug(Str.Debug))).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Option<Option<Option<string>>>] = [BTreeMap.remove(ordered, 2)] satisfies [Option<Option<Option<string>>>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Option.Debug(Option.Debug(Str.Debug))).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let queue: VecDeque<Option<number>> = VecDeque.new() satisfies VecDeque<Option<number>>;
+	VecDeque.pushBack(queue, null);
+	VecDeque.pushFront(queue, some(-1));
+	let v8!: Arguments;
+	const args15: [Option<Option<number>>, Option<Option<number>>, Option<Option<number>>] = [
+		VecDeque.popBack(queue),
+		VecDeque.popBack(queue),
+		VecDeque.popBack(queue)
+	] satisfies [Option<Option<number>>, Option<Option<number>>, Option<Option<number>>];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], Option.Debug(Option.Debug(I8.Debug)).fmt),
+		Fmt.arg(args15[1], Option.Debug(Option.Debug(I8.Debug)).fmt),
+		Fmt.arg(args15[2], Option.Debug(Option.Debug(I8.Debug)).fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	return;
+}

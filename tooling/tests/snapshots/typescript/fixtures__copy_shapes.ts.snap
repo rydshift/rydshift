@@ -1,0 +1,329 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Bool, Fmt, print, Vec, some, unwrapSome, Option, Tuple, ref, deref, assignThrough } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
+type Count = {
+	0: number;
+};
+export function clone(self: Count): Count {
+	const copy: Count = self;
+	return { 0: copy[0] } satisfies Count;
+}
+export const impl1 = { clone: (arg0: Count) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Count): Count => {
+	const copy2: Count = value;
+	return { 0: copy2[0] } satisfies Count;
+} };
+export function fmt(self: Count, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Count", [self[0]], [I32.Debug]);
+}
+export const impl3 = { fmt: (arg0: Count, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function eq(self: Count, other: Count): boolean {
+	return I32.PartialEq.eq(self[0], other[0]);
+}
+export const impl5 = { eq: (arg0: Count, arg1: Count) => {
+	return eq(arg0, arg1);
+} };
+export function assertFieldsAreEq(self: Count): undefined {
+	return;
+}
+export function bump(self: Count): Count {
+	return { 0: I32.Add.add(self[0], 1) } satisfies Count;
+}
+export function impl7(supertrait0: {
+	readonly clone: (value: Count) => Count;
+}, supertrait1: {
+	readonly clone: (value: Count) => Count;
+}, supertrait2: {
+	readonly fmt: (value: Count, formatter: Formatter) => unknown;
+}): {
+	"bump"(arg0: Count): Count;
+	readonly Copy: {
+		readonly clone: (value: Count) => Count;
+	};
+	readonly Clone: {
+		readonly clone: (value: Count) => Count;
+	};
+	readonly Debug: {
+		readonly fmt: (value: Count, formatter: Formatter) => unknown;
+	};
+} {
+	const record = {
+		bump: (arg0: Count) => {
+			return bump(arg0);
+		},
+		Copy: supertrait0,
+		Clone: supertrait1,
+		Debug: supertrait2
+	};
+	return record;
+}
+export function code(self: Count): number {
+	return self[0];
+}
+export function impl8(supertrait0: {
+	readonly eq: (left: Count, right: Count) => boolean;
+}, supertrait1: {
+	readonly fmt: (value: Count, formatter: Formatter) => unknown;
+}): {
+	"code"(arg0: Count): number;
+	readonly PartialEq: {
+		readonly eq: (left: Count, right: Count) => boolean;
+	};
+	readonly Debug: {
+		readonly fmt: (value: Count, formatter: Formatter) => unknown;
+	};
+} {
+	const record = {
+		code: (arg0: Count) => {
+			return code(arg0);
+		},
+		PartialEq: supertrait0,
+		Debug: supertrait1
+	};
+	return record;
+}
+function pairTwice<T>(pair: [T, T], dictionary1: {
+	"bump"(arg0: T): T;
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): [[T, T], [T, T]] {
+	const copy: [T, T] = pair;
+	let changed: [T, T] = [dictionary1.Copy.clone(copy[0]), dictionary1.Copy.clone(copy[1])] as [T, T];
+	const value: T = dictionary1.bump(dictionary1.Copy.clone(changed[0]));
+	changed[0] = value;
+	const copy2: [T, T] = pair;
+	const s: [T, T] = [dictionary1.Copy.clone(copy2[0]), dictionary1.Copy.clone(copy2[1])] as [T, T];
+	const copy3: [T, T] = changed;
+	return [s, [dictionary1.Copy.clone(copy3[0]), dictionary1.Copy.clone(copy3[1])] as [T, T]] satisfies [[T, T], [T, T]];
+}
+function rowTwice<T>(row: T[], dictionary1: {
+	"bump"(arg0: T): T;
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): [T[], T[]] {
+	let changed: T[] = row.map((element: T): T => {
+		return dictionary1.Copy.clone(element);
+	});
+	const value: T = dictionary1.bump(dictionary1.Copy.clone(Vec.index(changed, 1)));
+	Vec.indexMut(changed, 1).v = value;
+	return [row.map((element2: T): T => {
+		return dictionary1.Copy.clone(element2);
+	}), changed.map((element3: T): T => {
+		return dictionary1.Copy.clone(element3);
+	})] satisfies [T[], T[]];
+}
+function maybeTwice<T>(held: Option<[T, number]>, dictionary1: {
+	"bump"(arg0: T): T;
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): Option<[T, number]>[] {
+	const copy: Option<[T, number]> = held;
+	let changed: Option<[T, number]> = copy === null ? null : function(): Option<[T, number]> {
+		const copy2: [T, number] = unwrapSome(copy) as [T, number];
+		return some([dictionary1.Copy.clone(copy2[0]), copy2[1]] as [T, number]);
+	}();
+	let cell!: T | Ref<T>;
+	let count!: Ref<number>;
+	let patternValue: Ref<Option<[T, number]>> = ref(() => {
+		return changed;
+	}, (value: Option<[T, number]>) => {
+		changed = value;
+	});
+	if (true && patternValue.v !== null && true && (cell = ref(() => {
+		return unwrapSome<[T, number]>(patternValue.v)[0];
+	}, (value2: T) => {
+		return unwrapSome<[T, number]>(patternValue.v)[0] = value2;
+	}), true) && (count = ref(() => {
+		return unwrapSome<[T, number]>(patternValue.v)[1];
+	}, (value3: number) => {
+		return unwrapSome<[T, number]>(patternValue.v)[1] = value3;
+	}), true)) {
+		const value4: T = dictionary1.bump(dictionary1.Copy.clone(deref(cell)));
+		assignThrough(cell, value4);
+		count.v = I32.add(count.v, 1);
+	}
+	const copy3: Option<[T, number]> = held;
+	const s: Option<[T, number]> = copy3 === null ? null : function(): Option<[T, number]> {
+		const copy4: [T, number] = unwrapSome(copy3) as [T, number];
+		return some([dictionary1.Copy.clone(copy4[0]), copy4[1]] as [T, number]);
+	}();
+	const copy5: Option<[T, number]> = changed;
+	return [s, copy5 === null ? null : function(): Option<[T, number]> {
+		const copy6: [T, number] = unwrapSome(copy5) as [T, number];
+		return some([dictionary1.Copy.clone(copy6[0]), copy6[1]] as [T, number]);
+	}()] satisfies Option<[T, number]>[];
+}
+function sameKey<K>(left: K, right: K, dictionary1: {
+	"code"(arg0: K): number;
+	readonly PartialEq: {
+		readonly eq: (left: K, right: K) => boolean;
+	};
+	readonly Debug: {
+		readonly fmt: (value: K, formatter: Formatter) => unknown;
+	};
+}, drop0?: (value: K) => void): boolean {
+	return dictionary1.PartialEq.eq(left, right);
+}
+function keysMatch<K>(left: [K, K], right: [K, K], dictionary1: {
+	"code"(arg0: K): number;
+	readonly PartialEq: {
+		readonly eq: (left: K, right: K) => boolean;
+	};
+	readonly Debug: {
+		readonly fmt: (value: K, formatter: Formatter) => unknown;
+	};
+}, drop0?: (value: K) => void): boolean {
+	return Tuple.PartialEq<[K, K]>([dictionary1.PartialEq, dictionary1.PartialEq]).eq(left, right) && I32.PartialEq.eq(dictionary1.code(left[0]), dictionary1.code(right[0]));
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [[[Count, Count], [Count, Count]]] = [pairTwice<Count>([{ 0: 1 } satisfies Count, { 0: 2 } satisfies Count] satisfies [Count, Count], impl7(impl2, impl1, impl3))] satisfies [[[Count, Count], [Count, Count]]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[[Count, Count], [Count, Count]]>([Tuple.Debug<[Count, Count]>([impl3, impl3]), Tuple.Debug<[Count, Count]>([impl3, impl3])]).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[Count[], Count[]]] = [rowTwice<Count>([
+		{ 0: 1 } satisfies Count,
+		{ 0: 2 } satisfies Count,
+		{ 0: 3 } satisfies Count
+	] satisfies Count[], impl7(impl2, impl1, impl3))] satisfies [[Count[], Count[]]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[Count[], Count[]]>([Vec.Debug(impl3), Vec.Debug(impl3)]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Option<[Count, number]>[]] = [maybeTwice<Count>(some([{ 0: 4 } satisfies Count, 0] satisfies [Count, number]), impl7(impl2, impl1, impl3))] satisfies [Option<[Count, number]>[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Option.Debug(Tuple.Debug<[Count, number]>([impl3, I32.Debug]))).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Option<[Count, number]>[]] = [maybeTwice<Count>(null, impl7(impl2, impl1, impl3))] satisfies [Option<[Count, number]>[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Option.Debug(Tuple.Debug<[Count, number]>([impl3, I32.Debug]))).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [boolean, boolean] = [sameKey<Count>({ 0: 1 } satisfies Count, { 0: 1 } satisfies Count, impl8(impl5, impl3)), sameKey<Count>({ 0: 1 } satisfies Count, { 0: 2 } satisfies Count, impl8(impl5, impl3))] satisfies [boolean, boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [boolean, boolean] = [keysMatch<Count>([{ 0: 1 } satisfies Count, { 0: 2 } satisfies Count] satisfies [Count, Count], [{ 0: 1 } satisfies Count, { 0: 2 } satisfies Count] satisfies [Count, Count], impl8(impl5, impl3)), keysMatch<Count>([{ 0: 1 } satisfies Count, { 0: 2 } satisfies Count] satisfies [Count, Count], [{ 0: 1 } satisfies Count, { 0: 3 } satisfies Count] satisfies [Count, Count], impl8(impl5, impl3))] satisfies [boolean, boolean];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt), Fmt.arg(args11[1], Bool.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}

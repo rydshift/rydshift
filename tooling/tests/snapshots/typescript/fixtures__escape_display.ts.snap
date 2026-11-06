@@ -1,0 +1,392 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Usize, Char, Str, Fmt, print, Option, Tuple, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, ArrayIter, FlatMapIter } from "@rydshift/mirror";
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [ArrayIter<string>] = [Char.escapeDebug("\n")] satisfies [ArrayIter<string>];
+	const args2: Argument[] = [Fmt.arg(args[0], Char.DisplayEscapeDebug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [ArrayIter<string>] = [Char.escapeDebug("é")] satisfies [ArrayIter<string>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Char.DisplayEscapeDebug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [ArrayIter<string>] = [Char.escapeDebug("́")] satisfies [ArrayIter<string>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Char.DisplayEscapeDebug.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [ArrayIter<string>] = [Char.escapeDebug("q")] satisfies [ArrayIter<string>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Char.DisplayEscapeDebug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["[", "]\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 6,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [ArrayIter<string>] = [Char.escapeDebug("	")] satisfies [ArrayIter<string>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Char.DisplayEscapeDebug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["[", "]\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 6,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let literal: ArrayIter<string> = Char.escapeDebug("a");
+	let v6!: Arguments;
+	const args11: [Option<string>, [number, Option<number>], ArrayIter<string>] = [
+		Iter.next(literal),
+		Iter.sizeHint(literal),
+		literal
+	] satisfies [Option<string>, [number, Option<number>], ArrayIter<string>];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Option.Debug(Char.Debug).fmt),
+		Fmt.arg(args11[2], Char.DisplayEscapeDebug.fmt),
+		Fmt.arg(args11[1], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" [",
+		"] ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Option<string>, ArrayIter<string>] = [Iter.next(literal), literal] satisfies [Option<string>, ArrayIter<string>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args13[1], Char.DisplayEscapeDebug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" [",
+		"]\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let escaped: ArrayIter<string> = Char.escapeDebug("\"");
+	let v8!: Arguments;
+	const args15: [Option<string>, [number, Option<number>], ArrayIter<string>] = [
+		Iter.next(escaped),
+		Iter.sizeHint(escaped),
+		escaped
+	] satisfies [Option<string>, [number, Option<number>], ArrayIter<string>];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], Option.Debug(Char.Debug).fmt),
+		Fmt.arg(args15[2], Char.DisplayEscapeDebug.fmt),
+		Fmt.arg(args15[1], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" [",
+		"] ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	const copy: ArrayIter<string> = Iter.cloneArray<string>().clone(escaped);
+	let v9!: Arguments;
+	const args17: [Option<string>, ArrayIter<string>, ArrayIter<string>] = [
+		Iter.next(escaped),
+		escaped,
+		copy
+	] satisfies [Option<string>, ArrayIter<string>, ArrayIter<string>];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], Option.Debug(Char.Debug).fmt),
+		Fmt.arg(args17[1], Char.DisplayEscapeDebug.fmt),
+		Fmt.arg(args17[2], Char.DisplayEscapeDebug.fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" [",
+		"] [",
+		"]\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	let text: FlatMapIter<string, Iterable<string>, string> = Str.escapeDebug("a\"b\n");
+	let v10!: Arguments;
+	const args19: [[number, Option<number>], FlatMapIter<string, Iterable<string>, string>] = [Iter.sizeHint(text), text] satisfies [[number, Option<number>], FlatMapIter<string, Iterable<string>, string>];
+	const args20: Argument[] = [Fmt.arg(args19[1], Str.DisplayEscapeDebug.fmt), Fmt.arg(args19[0], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	Iter.next(text);
+	Iter.next(text);
+	let v11!: Arguments;
+	const args21: [[number, Option<number>], FlatMapIter<string, Iterable<string>, string>] = [Iter.sizeHint(text), text] satisfies [[number, Option<number>], FlatMapIter<string, Iterable<string>, string>];
+	const args22: Argument[] = [Fmt.arg(args21[1], Str.DisplayEscapeDebug.fmt), Fmt.arg(args21[0], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"[",
+		"] ",
+		"\n"
+	], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	const rest: FlatMapIter<string, Iterable<string>, string> = Str.cloneEscapeDebug().clone(text);
+	let v12!: Arguments;
+	const args23: [string] = [Iter.collectString(text)] satisfies [string];
+	const args24: Argument[] = [Fmt.arg(args23[0], Str.Debug.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [[number, Option<number>], FlatMapIter<string, Iterable<string>, string>] = [Iter.sizeHint(rest), rest] satisfies [[number, Option<number>], FlatMapIter<string, Iterable<string>, string>];
+	const args26: Argument[] = [Fmt.arg(args25[1], Str.DisplayEscapeDebug.fmt), Fmt.arg(args25[0], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v13 = Fmt.compose([
+		"[",
+		"] ",
+		"\n"
+	], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [FlatMapIter<string, Iterable<string>, string>] = [Str.escapeDebug("x	y")] satisfies [FlatMapIter<string, Iterable<string>, string>];
+	const args28: Argument[] = [Fmt.arg(args27[0], Str.DisplayEscapeDebug.fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["[", "]\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 9,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	return;
+}

@@ -1,0 +1,1037 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Usize, Str, Fmt, format, print, Vec, some, panic, unwinding, Option, deref, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, ArrayIter, MapIter } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue2(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue1(value: Shelf): void {
+	dropGlue2(value[0]);
+}
+function dropGlue3(value: Countdown): void {
+	drop_2(value);
+}
+type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Ignored = {};
+export function fromIter<
+	I,
+	Associated0
+>(_iter: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Ignored {
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["ignoring\n"], [], []));
+			return {} satisfies Ignored;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(_iter);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(_iter);
+				}
+			}
+		}
+	}
+}
+export const impl1 = { fromIter: <
+	I,
+	Associated1
+>(arg0: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated1;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated1) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated1) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated1) => number) | undefined;
+		readonly last?: ((iterator: Associated1) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated1, index: number) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated1, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated1) => void) | undefined;
+}, drop0?: (value: I) => void): Ignored => {
+	return fromIter(arg0, dictionary1, drop0);
+} };
+export function fromIter2<
+	I,
+	Associated0
+>(_iter: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<Noisy>;
+		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<Noisy>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number) => Option<Noisy>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Noisy) => Folded): Folded;
+		readonly Item_drop?: ((value: Noisy) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: Noisy) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Ignored {
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["ignoring borrows\n"], [], []));
+			return {} satisfies Ignored;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(_iter);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(_iter);
+				}
+			}
+		}
+	}
+}
+export const impl2 = { fromIter: <
+	I,
+	Associated1
+>(arg0: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated1;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated1) => Option<Noisy>;
+		readonly sizeHint?: ((iterator: Associated1) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated1) => number) | undefined;
+		readonly last?: ((iterator: Associated1) => Option<Noisy>) | undefined;
+		readonly nth?: ((iterator: Associated1, index: number) => Option<Noisy>) | undefined;
+		"fold"?<Folded>(iterator: Associated1, initial: Folded, folder: (accumulated: Folded, value: Noisy) => Folded): Folded;
+		readonly Item_drop?: ((value: Noisy) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: Noisy) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated1) => void) | undefined;
+}, drop0?: (value: I) => void): Ignored => {
+	return fromIter2(arg0, dictionary1, drop0);
+} };
+export function fromIter3<
+	I,
+	Associated0
+>(_iter: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<Noisy>;
+		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<Noisy>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number) => Option<Noisy>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Noisy) => Folded): Folded;
+		readonly Item_drop?: ((value: Noisy) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: Noisy) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Ignored {
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["ignoring names\n"], [], []));
+			return {} satisfies Ignored;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(_iter);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(_iter);
+				}
+			}
+		}
+	}
+}
+export const impl3 = { fromIter: <
+	I,
+	Associated1
+>(arg0: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated1;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated1) => Option<Noisy>;
+		readonly sizeHint?: ((iterator: Associated1) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated1) => number) | undefined;
+		readonly last?: ((iterator: Associated1) => Option<Noisy>) | undefined;
+		readonly nth?: ((iterator: Associated1, index: number) => Option<Noisy>) | undefined;
+		"fold"?<Folded>(iterator: Associated1, initial: Folded, folder: (accumulated: Folded, value: Noisy) => Folded): Folded;
+		readonly Item_drop?: ((value: Noisy) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: Noisy) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated1) => void) | undefined;
+}, drop0?: (value: I) => void): Ignored => {
+	return fromIter3(arg0, dictionary1, drop0);
+} };
+type Head = {
+	0: number;
+};
+export function fromIter4<
+	I,
+	Associated0
+>(iter: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Head {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			let made: Associated0 = dictionary1.intoIter(iter);
+			{
+				let unwound = false;
+				try {
+					return { 0: Option.unwrapOr(Iter.next(Iter.fromRecord(made, dictionary1.intoIter_0)), 0) } satisfies Head;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(made);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(made);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iter);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iter);
+					}
+				}
+			}
+		}
+	}
+}
+export const impl4 = { fromIter: <
+	I,
+	Associated1
+>(arg0: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated1;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated1) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated1) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated1) => number) | undefined;
+		readonly last?: ((iterator: Associated1) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated1, index: number) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated1, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated1) => void) | undefined;
+}, drop0?: (value: I) => void): Head => {
+	return fromIter4(arg0, dictionary1, drop0);
+} };
+type Checked = {
+	0: number;
+};
+export function fromIter5<
+	I,
+	Associated0
+>(iter: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Checked {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			let total: number = 0;
+			live = false;
+			const iterator: Associated0 = dictionary1.intoIter(iter);
+			{
+				let unwound = false;
+				try {
+					loop: for (const item of Iter.fromRecord(iterator, dictionary1.intoIter_0)) {
+						const item2: number = item;
+						if (Usize.PartialEq.eq(item2, 0)) {
+							panic(format(Fmt.compose(["a zero"], [], [])));
+						}
+						total = Usize.add(total, item2);
+					}
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(iterator);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(iterator);
+						}
+					}
+				}
+			}
+			return { 0: total } satisfies Checked;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iter);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iter);
+					}
+				}
+			}
+		}
+	}
+}
+export const impl5 = { fromIter: <
+	I,
+	Associated1
+>(arg0: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated1;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated1) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated1) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated1) => number) | undefined;
+		readonly last?: ((iterator: Associated1) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated1, index: number) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated1, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated1) => void) | undefined;
+}, drop0?: (value: I) => void): Checked => {
+	return fromIter5(arg0, dictionary1, drop0);
+} };
+type Deaf = {
+	0: number;
+};
+export function extend<
+	I,
+	Associated0
+>(self: Deaf, _iter: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			self[0] = Usize.add(self[0], 1);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(_iter);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(_iter);
+				}
+			}
+		}
+	}
+}
+export const impl6 = { extend: <
+	I,
+	Associated1
+>(arg0: Deaf | Ref<Deaf>, arg1: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated1;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated1) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated1) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated1) => number) | undefined;
+		readonly last?: ((iterator: Associated1) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated1, index: number) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated1, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated1) => void) | undefined;
+}, drop0?: (value: I) => void): undefined => {
+	return extend(deref(arg0), arg1, dictionary1, drop0);
+} };
+type Shelf = {
+	0: Noisy[];
+};
+export function intoIter(self: Shelf): ArrayIter<Noisy> {
+	let moved = false;
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["shelf into_iter\n"], [], []));
+			moved = true;
+			return Vec.intoIter(self[0], dropGlue0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!moved) {
+					dropGlue2(self[0]);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!moved) {
+					dropGlue2(self[0]);
+				}
+			}
+		}
+	}
+}
+export const impl7 = {
+	intoIter: (arg0: Shelf) => {
+		return intoIter(arg0);
+	},
+	Item_drop: dropGlue0,
+	IntoIter_drop: (value: ArrayIter<Noisy>): void => {
+		Iter.drop(value);
+	},
+	intoIter_0: {
+		next: (iterator: ArrayIter<Noisy>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<Noisy>) => {
+			return Iter.sizeHint(iterator);
+		},
+		Item_drop: dropGlue0
+	}
+};
+type Countdown = {
+	0: number;
+};
+export function next(self: Countdown): Option<number> {
+	if (Usize.PartialEq.eq(self[0], 0)) {
+		return null;
+	} else {
+		self[0] = Usize.sub(self[0], 1);
+		return some(self[0]);
+	}
+}
+export const impl8 = { next: (arg0: Countdown | Ref<Countdown>) => {
+	return next(deref(arg0));
+} };
+export function drop_2(self: Countdown): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop countdown at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Stack = {
+	0: number;
+};
+export function intoIter2(self: Stack): Countdown {
+	print(Fmt.compose(["stack into_iter\n"], [], []));
+	return { 0: self[0] } satisfies Countdown;
+}
+export const impl10 = {
+	intoIter: (arg0: Stack) => {
+		return intoIter2(arg0);
+	},
+	IntoIter_drop: dropGlue3,
+	intoIter_0: impl8
+};
+function extended<E>(target: E | Ref<E>, from: Stack, dictionary1: {
+	"extend"<
+		Taken,
+		Made
+	>(value: E | Ref<E>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<number>;
+			readonly sizeHint?: ((iterator: Made) => [number, Option<number>]) | undefined;
+			readonly Item_drop?: ((value: number) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): undefined;
+}, drop0?: (value: E) => void): undefined {
+	dictionary1.extend(target, from, impl10);
+	return;
+}
+function noisy(names: string[]): Noisy[] {
+	return Iter.collectVec(Iter.map(Vec.iter(names), (name: string): Noisy => {
+		return { 0: name } satisfies Noisy;
+	}), dropGlue0);
+}
+function lengths(names: Noisy[]): MapIter<Noisy, number> {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const held: ArrayIter<Noisy> = Vec.intoIter(names, dropGlue0);
+			let s!: (arg0: Noisy) => number;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s = (noisy2: Noisy): number => {
+						{
+							let unwound = false;
+							try {
+								return Str.len(noisy2[0]);
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									dropGlue0(noisy2);
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									dropGlue0(noisy2);
+								}
+							}
+						}
+					};
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							Iter.drop(held);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							Iter.drop(held);
+						}
+					}
+				}
+			}
+			return Iter.map(held, s);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue2(names);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue2(names);
+				}
+			}
+		}
+	}
+}
+function gathered<C>(names: Noisy[], dictionary1: {
+	"fromIter"<
+		Taken,
+		Made
+	>(iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<number>;
+			readonly sizeHint?: ((iterator: Made) => [number, Option<number>]) | undefined;
+			readonly Item_drop?: ((value: number) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): C;
+}, drop0?: (value: C) => void): C {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary1.fromIter(lengths(names), {
+				intoIter: (value: MapIter<Noisy, number>) => {
+					return value;
+				},
+				intoIter_0: {
+					next: (iterator: MapIter<Noisy, number>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: MapIter<Noisy, number>) => {
+						return Iter.sizeHint(iterator);
+					}
+				},
+				IntoIter_drop: (value: MapIter<Noisy, number>): void => {
+					Iter.drop(value);
+				}
+			}, (value: MapIter<Noisy, number>): void => {
+				Iter.drop(value);
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue2(names);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue2(names);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const _ignored: Ignored = impl1.fromIter(lengths(noisy(["a", "bc"] satisfies string[])), {
+		intoIter: (value: MapIter<Noisy, number>) => {
+			return value;
+		},
+		intoIter_0: {
+			next: (iterator: MapIter<Noisy, number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: MapIter<Noisy, number>) => {
+				return Iter.sizeHint(iterator);
+			}
+		},
+		IntoIter_drop: (value: MapIter<Noisy, number>): void => {
+			Iter.drop(value);
+		}
+	}, (value: MapIter<Noisy, number>): void => {
+		Iter.drop(value);
+	});
+	print(Fmt.compose(["after ignored\n"], [], []));
+	const head: Head = impl4.fromIter(lengths(noisy([
+		"de",
+		"f",
+		"ghi"
+	] satisfies string[])), {
+		intoIter: (value: MapIter<Noisy, number>) => {
+			return value;
+		},
+		intoIter_0: {
+			next: (iterator: MapIter<Noisy, number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: MapIter<Noisy, number>) => {
+				return Iter.sizeHint(iterator);
+			}
+		},
+		IntoIter_drop: (value: MapIter<Noisy, number>): void => {
+			Iter.drop(value);
+		}
+	}, (value: MapIter<Noisy, number>): void => {
+		Iter.drop(value);
+	});
+	let v!: Arguments;
+	const args: [number] = [head[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["head ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const _ignored2: Ignored = gathered<Ignored>(noisy(["j", "kl"] satisfies string[]), impl1);
+	print(Fmt.compose(["after ignored through a bound\n"], [], []));
+	const head2: Head = gathered<Head>(noisy(["mno", "p"] satisfies string[]), impl4);
+	let v2!: Arguments;
+	const args3: [number] = [head2[0]] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["head through a bound ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const total: number[] = gathered<number[]>(noisy(["q", "rs"] satisfies string[]), { fromIter: <
+		Taken,
+		Made
+	>(iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<number>;
+			readonly sizeHint?: ((iterator: Made) => [number, Option<number>]) | undefined;
+			readonly Item_drop?: ((value: number) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): number[] => {
+		return Iter.collectVec(Iter.fromRecord(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+	} });
+	let v3!: Arguments;
+	const args5: [number[]] = [total] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["std through a bound ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const _ignored3: Ignored = fromIter3(noisy(["t", "uv"] satisfies string[]), {
+		intoIter: (value: Noisy[]) => {
+			return Vec.intoIter(value, dropGlue0);
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<Noisy>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<Noisy>) => {
+				return Iter.sizeHint(iterator);
+			},
+			Item_drop: dropGlue0
+		},
+		IntoIter_drop: (value: ArrayIter<Noisy>): void => {
+			Iter.drop(value);
+		},
+		Item_drop: dropGlue0
+	}, dropGlue2);
+	print(Fmt.compose(["after ignored vector\n"], [], []));
+	const _ignored4: Ignored = fromIter3({ 0: noisy(["w", "xy"] satisfies string[]) } satisfies Shelf, impl7, dropGlue1);
+	print(Fmt.compose(["after ignored shelf\n"], [], []));
+	const held: Noisy[] = noisy(["z"] satisfies string[]);
+	{
+		let unwound = false;
+		try {
+			const _ignored5: Ignored = impl2.fromIter(Vec.iter(held), {
+				intoIter: (value: ArrayIter<Noisy>) => {
+					return value;
+				},
+				intoIter_0: {
+					next: (iterator: ArrayIter<Noisy>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: ArrayIter<Noisy>) => {
+						return Iter.sizeHint(iterator);
+					},
+					Item_drop: dropGlue0
+				}
+			});
+			print(Fmt.compose(["after ignored borrows\n"], [], []));
+			let deaf: Deaf = { 0: 0 } satisfies Deaf;
+			extend(deaf, lengths(noisy(["aa", "b"] satisfies string[])), {
+				intoIter: (value: MapIter<Noisy, number>) => {
+					return value;
+				},
+				intoIter_0: {
+					next: (iterator: MapIter<Noisy, number>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: MapIter<Noisy, number>) => {
+						return Iter.sizeHint(iterator);
+					}
+				},
+				IntoIter_drop: (value: MapIter<Noisy, number>): void => {
+					Iter.drop(value);
+				}
+			}, (value: MapIter<Noisy, number>): void => {
+				Iter.drop(value);
+			});
+			let v4!: Arguments;
+			const args7: [number] = [deaf[0]] satisfies [number];
+			const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["deaf ", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			const head3: Head = impl4.fromIter({ 0: 3 } satisfies Countdown, {
+				intoIter: (value: Countdown) => {
+					return value;
+				},
+				intoIter_0: { next: (iterator: Countdown) => {
+					return next(iterator);
+				} },
+				IntoIter_drop: dropGlue3
+			}, dropGlue3);
+			let v5!: Arguments;
+			const args9: [number] = [head3[0]] satisfies [number];
+			const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["head of a countdown ", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			const _ignored6: Ignored = impl1.fromIter({ 0: 2 } satisfies Countdown, {
+				intoIter: (value: Countdown) => {
+					return value;
+				},
+				intoIter_0: { next: (iterator: Countdown) => {
+					return next(iterator);
+				} },
+				IntoIter_drop: dropGlue3
+			}, dropGlue3);
+			print(Fmt.compose(["after ignored countdown\n"], [], []));
+			const head4: Head = fromIter4({ 0: 4 } satisfies Stack, impl10);
+			let v6!: Arguments;
+			const args11: [number] = [head4[0]] satisfies [number];
+			const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
+			v6 = Fmt.compose(["head of a stack ", "\n"], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+			const _ignored7: Ignored = fromIter({ 0: 2 } satisfies Stack, impl10);
+			print(Fmt.compose(["after ignored stack\n"], [], []));
+			extend(deaf, { 0: 2 } satisfies Countdown, {
+				intoIter: (value: Countdown) => {
+					return value;
+				},
+				intoIter_0: { next: (iterator: Countdown) => {
+					return next(iterator);
+				} },
+				IntoIter_drop: dropGlue3
+			}, dropGlue3);
+			extended<Deaf>(deaf, { 0: 1 } satisfies Stack, impl6);
+			let v7!: Arguments;
+			const args13: [number] = [deaf[0]] satisfies [number];
+			const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
+			v7 = Fmt.compose(["deaf of countdowns ", "\n"], args14, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v7);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue2(held);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue2(held);
+			}
+		}
+	}
+}
+export function panicCaseFromIterPanicsHoldingACountdown(): undefined {
+	const checked: Checked = impl5.fromIter({ 0: 3 } satisfies Countdown, {
+		intoIter: (value: Countdown) => {
+			return value;
+		},
+		intoIter_0: { next: (iterator: Countdown) => {
+			return next(iterator);
+		} },
+		IntoIter_drop: dropGlue3
+	}, dropGlue3);
+	let v!: Arguments;
+	const args: [number] = [checked[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseFromIterPanicsHoldingTheIterator(): undefined {
+	const checked: Checked = impl5.fromIter(lengths(noisy([
+		"ab",
+		"",
+		"cd"
+	] satisfies string[])), {
+		intoIter: (value: MapIter<Noisy, number>) => {
+			return value;
+		},
+		intoIter_0: {
+			next: (iterator: MapIter<Noisy, number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: MapIter<Noisy, number>) => {
+				return Iter.sizeHint(iterator);
+			}
+		},
+		IntoIter_drop: (value: MapIter<Noisy, number>): void => {
+			Iter.drop(value);
+		}
+	}, (value: MapIter<Noisy, number>): void => {
+		Iter.drop(value);
+	});
+	let v!: Arguments;
+	const args: [number] = [checked[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

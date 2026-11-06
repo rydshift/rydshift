@@ -1,0 +1,225 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, Fmt, Dyn, print, unwinding, Reverse } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: [Reverse<Noisy>, number]): void {
+	dropGlue0(value[0][0]);
+}
+type Noisy = {
+	0: number;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function get(self: Noisy): number {
+	return self[0];
+}
+export const impl1 = { get: (arg0: Noisy) => {
+	return get(arg0);
+} };
+function later(): number {
+	print(Fmt.compose(["later\n"], [], []));
+	return 3;
+}
+export function main(): undefined {
+	let tmp!: Reverse<Noisy> | undefined;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const t: Reverse<Noisy> = Reverse.new({ 0: 1 } satisfies Noisy);
+			tmp = t;
+			const args: [number] = [t[0][0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["temporary ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp[0]);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp[0]);
+				}
+			}
+		}
+	}
+	const _kept: Reverse<Noisy> = Reverse.new({ 0: 2 } satisfies Noisy);
+	{
+		let unwound2 = false;
+		try {
+			print(Fmt.compose(["scope\n"], [], []));
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(_kept[0]);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(_kept[0]);
+			}
+		}
+	}
+	const held: Reverse<Noisy> = Reverse.new({ 0: 4 } satisfies Noisy);
+	let s!: number;
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			s = later();
+			live = false;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue0(held[0]);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue0(held[0]);
+				}
+			}
+		}
+	}
+	const pair: [Reverse<Noisy>, number] = [held, s] satisfies [Reverse<Noisy>, number];
+	let live2 = true;
+	{
+		let unwound5 = false;
+		try {
+			let v2!: Arguments;
+			const args3: [number] = [pair[1]] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["pair ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			live2 = false;
+			dropGlue1(pair);
+			const vt = impl1;
+			const boxed: Dyn<{
+				"get"(arg0: unknown): number;
+			} & {
+				readonly drop_glue: {
+					"get"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}> = {
+				data: { 0: 5 } satisfies Noisy,
+				vtable: {
+					...vt,
+					drop_glue: vt,
+					[Dyn.DROP_GLUE]: dropGlue0
+				}
+			};
+			let live3 = true;
+			{
+				let unwound4 = false;
+				try {
+					let v3!: Arguments;
+					const dyn: Dyn<{
+						"get"(arg0: unknown): number;
+					} & {
+						readonly drop_glue: {
+							"get"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+					}> = boxed;
+					const args5: [number] = [dyn.vtable.get(dyn.data)] satisfies [number];
+					const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["boxed ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					live3 = false;
+					Dyn.drop(boxed);
+					print(Fmt.compose(["end\n"], [], []));
+					return;
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live3) {
+							Dyn.drop(boxed);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live3) {
+							Dyn.drop(boxed);
+						}
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live2) {
+					dropGlue1(pair);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live2) {
+					dropGlue1(pair);
+				}
+			}
+		}
+	}
+}

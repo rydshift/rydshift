@@ -1,0 +1,831 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, Str, Fmt, Closure, print, panic, Tuple, ref, deref, Future } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, FmtError, Context, Poll, Remade } from "@rydshift/mirror";
+type Point = {
+	x: number;
+	y: number;
+};
+export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
+}
+export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Point): Point {
+	const copy: Point = self;
+	return {
+		x: copy.x,
+		y: copy.y
+	} satisfies Point;
+}
+export const impl2 = { clone: (arg0: Point) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Point): Point => {
+	const copy2: Point = value;
+	return {
+		x: copy2.x,
+		y: copy2.y
+	} satisfies Point;
+} };
+type Plain = {
+	0: number;
+};
+export function fmt2(self: Plain, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Plain", [self[0]], [I32.Debug]);
+}
+export const impl4 = { fmt: (arg0: Plain, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+type Holder = {
+	plain: Plain;
+	other: number;
+};
+type Named = {
+	name: string;
+	count: number;
+};
+export function fmt3(self: Named, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Named", ["name", "count"], [self.name, self.count], [Str.Debug, U32.Debug]);
+}
+export const impl5 = { fmt: (arg0: Named, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+function counters(): undefined {
+	let count: number = 0;
+	const make = (count2: number): Remade<() => number> => {
+		return Closure.remade((): number => {
+			count2 = I32.add(count2, 1);
+			return count2;
+		}, (): Remade<() => number> => {
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([count2]);
+			return make(made[0]);
+		});
+	};
+	let first: Remade<() => number> = make(count);
+	const make2 = (count3: number): Remade<() => number> => {
+		return Closure.remade((): number => {
+			count3 = I32.add(count3, 10);
+			return count3;
+		}, (): Remade<() => number> => {
+			const made2: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([count3]);
+			return make2(made2[0]);
+		});
+	};
+	let second: Remade<() => number> = make2(count);
+	let v!: Arguments;
+	const args: [number, number] = [first(), first()] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"first ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number, number] = [second(), second()] satisfies [number, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"second ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [count] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["outer ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	count = I32.add(count, 100);
+	let v4!: Arguments;
+	const args7: [number, number] = [first(), count] satisfies [number, number];
+	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt), Fmt.arg(args7[1], I32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"first ",
+		" outer ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+function snapshots(): undefined {
+	let value: number = 1;
+	const make = (value2: number): Remade<() => number> => {
+		return Closure.remade((): number => {
+			return value2;
+		}, (): Remade<() => number> => {
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([value2]);
+			return make(made[0]);
+		});
+	};
+	const read: Remade<() => number> = make(value);
+	value = I32.add(value, 1);
+	let v!: Arguments;
+	const args: [number, number] = [read(), value] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"read ",
+		" value ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let point: Point = {
+		x: 1,
+		y: 2
+	} satisfies Point;
+	const copy: Point = point;
+	const make2 = (point2: Point): Remade<() => Point> => {
+		return Closure.remade((): Point => {
+			const copy2: Point = point2;
+			return {
+				x: copy2.x,
+				y: copy2.y
+			} satisfies Point;
+		}, (): Remade<() => Point> => {
+			const made2: [Point] = Tuple.Clone<[Point]>([impl2], [void 0]).clone([point2]);
+			return make2(made2[0]);
+		});
+	};
+	const whole: Remade<() => Point> = make2({
+		x: copy.x,
+		y: copy.y
+	} satisfies Point);
+	point.x = 5;
+	let v2!: Arguments;
+	const args3: [Point, Point] = [whole(), point] satisfies [Point, Point];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt), Fmt.arg(args3[1], impl0.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"whole ",
+		" point ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+function parts(): undefined {
+	let point: Point = {
+		x: 1,
+		y: 2
+	} satisfies Point;
+	const make = (point2: number): Remade<() => number> => {
+		return Closure.remade((): number => {
+			point2 = I32.add(point2, 10);
+			return point2;
+		}, (): Remade<() => number> => {
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([point2]);
+			return make(made[0]);
+		});
+	};
+	let shift: Remade<() => number> = make(point.x);
+	let v!: Arguments;
+	const args: [number, number] = [shift(), shift()] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"shift ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	point.y = I32.add(point.y, 1);
+	let v2!: Arguments;
+	const args3: [Point] = [point] satisfies [Point];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["point ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let named: Named = {
+		name: "left",
+		count: 3
+	} satisfies Named;
+	const make2 = (named2: number): Remade<() => number> => {
+		return Closure.remade((): number => {
+			named2 = U32.add(named2, 1);
+			return named2;
+		}, (): Remade<() => number> => {
+			const made2: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0]).clone([named2]);
+			return make2(made2[0]);
+		});
+	};
+	let bump: Remade<() => number> = make2(named.count);
+	let v3!: Arguments;
+	const args5: [number, number] = [bump(), bump()] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"bump ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const place: Named = named;
+	const string_: Ref<string> = ref(() => {
+		return place.name;
+	}, (value: string) => {
+		place.name = value;
+	});
+	string_.v = Str.pushStr(string_.v, " behind");
+	let v4!: Arguments;
+	const args7: [Named] = [named] satisfies [Named];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl5.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["named ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+function nested(): undefined {
+	let point: Point = {
+		x: 0,
+		y: 0
+	} satisfies Point;
+	const make = (point2: number): Remade<() => number> => {
+		return Closure.remade((): number => {
+			let inner: () => undefined = (): undefined => {
+				point2 = I32.add(point2, 1);
+				return;
+			};
+			inner();
+			inner();
+			return point2;
+		}, (): Remade<() => number> => {
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([point2]);
+			return make(made[0]);
+		});
+	};
+	let outer: Remade<() => number> = make(point.x);
+	let v!: Arguments;
+	const args: [number, number] = [outer(), outer()] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"outer ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Point] = [point] satisfies [Point];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["point ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let counter: number = 0;
+	const make3 = (counter2: number): Remade<() => [number, number, number]> => {
+		return Closure.remade((): [number, number, number] => {
+			const make2 = (counter3: number): Remade<() => number> => {
+				return Closure.remade((): number => {
+					counter3 = I32.add(counter3, 1);
+					return counter3;
+				}, (): Remade<() => number> => {
+					const made2: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([counter3]);
+					return make2(made2[0]);
+				});
+			};
+			let deeper: Remade<() => number> = make2(counter2);
+			const seen: number = deeper();
+			counter2 = I32.add(counter2, 5);
+			return [
+				seen,
+				deeper(),
+				counter2
+			] satisfies [number, number, number];
+		}, (): Remade<() => [number, number, number]> => {
+			const made3: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([counter2]);
+			return make3(made3[0]);
+		});
+	};
+	let layered: Remade<() => [number, number, number]> = make3(counter);
+	let v3!: Arguments;
+	const args5: [[number, number, number], [number, number, number], number] = [
+		layered(),
+		layered(),
+		counter
+	] satisfies [[number, number, number], [number, number, number], number];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Tuple.Debug<[number, number, number]>([
+			I32.Debug,
+			I32.Debug,
+			I32.Debug
+		]).fmt),
+		Fmt.arg(args5[1], Tuple.Debug<[number, number, number]>([
+			I32.Debug,
+			I32.Debug,
+			I32.Debug
+		]).fmt),
+		Fmt.arg(args5[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"layered ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	const make5 = (point3: number): Remade<() => [number, number, number]> => {
+		return Closure.remade((): [number, number, number] => {
+			const make4 = (point4: number): Remade<() => number> => {
+				return Closure.remade((): number => {
+					point4 = I32.add(point4, 1);
+					return point4;
+				}, (): Remade<() => number> => {
+					const made4: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([point4]);
+					return make4(made4[0]);
+				});
+			};
+			let again: Remade<() => number> = make4(point3);
+			const first: number = again();
+			point3 = I32.add(point3, 10);
+			return [
+				first,
+				again(),
+				point3
+			] satisfies [number, number, number];
+		}, (): Remade<() => [number, number, number]> => {
+			const made5: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([point3]);
+			return make5(made5[0]);
+		});
+	};
+	let twice: Remade<() => [number, number, number]> = make5(point.y);
+	let v4!: Arguments;
+	const args7: [[number, number, number], [number, number, number], Point] = [
+		twice(),
+		twice(),
+		point
+	] satisfies [[number, number, number], [number, number, number], Point];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Tuple.Debug<[number, number, number]>([
+			I32.Debug,
+			I32.Debug,
+			I32.Debug
+		]).fmt),
+		Fmt.arg(args7[1], Tuple.Debug<[number, number, number]>([
+			I32.Debug,
+			I32.Debug,
+			I32.Debug
+		]).fmt),
+		Fmt.arg(args7[2], impl0.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"twice ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	return;
+}
+function boxed(): undefined {
+	const held: Holder = {
+		plain: { 0: 1 } satisfies Plain,
+		other: 2
+	} satisfies Holder;
+	const take: () => number = (): number => {
+		let value!: number;
+		let patternValue: Holder = held;
+		true && (value = patternValue.plain[0], true);
+		return value;
+	};
+	let v!: Arguments;
+	const args: [number, number] = [take(), held.other] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"boxed ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let point: Point = {
+		x: 1,
+		y: 1
+	} satisfies Point;
+	const make = (point2: Point): Remade<() => number> => {
+		return Closure.remade((): number => {
+			point2.x = I32.add(point2.x, 1);
+			return point2.x;
+		}, (): Remade<() => number> => {
+			const made: [Point] = Tuple.Clone<[Point]>([impl2], [void 0]).clone([point2]);
+			return make(made[0]);
+		});
+	};
+	let grow: Remade<() => number> = make(point);
+	let v2!: Arguments;
+	const args3: [number, number] = [grow(), grow()] satisfies [number, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"grow ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+function later(value: number): Future<number> {
+	const value2: number = value;
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+		const value3: number = value2;
+		return value3;
+	});
+}
+export function mainFuture(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		counters();
+		snapshots();
+		parts();
+		nested();
+		boxed();
+		let total: number = 1;
+		let total2: number = total;
+		const future: Future<number> = Future.fromCoroutine(function* (_taskContext2: Context): Generator<undefined, number, Context> {
+			let v!: number;
+			let patternValue: Future<number> = later(2);
+			let matched: boolean = false;
+			let __awaitee!: Future<number>;
+			if (!matched && (__awaitee = patternValue, true)) {
+				matched = true;
+				let polled!: Poll<number>;
+				while (true) {
+					polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+						return Future.Future.poll(value, deref(right));
+					} }.poll(ref(() => {
+						return __awaitee;
+					}, (value: Future<number>) => {
+						__awaitee = value;
+					}), _taskContext2);
+					if (polled.tag !== "Pending") {
+						break;
+					}
+					_taskContext2 = yield void 0;
+				}
+				v = polled[0];
+			}
+			if (!matched) {
+				v = panic("internal error: entered unreachable code: no match arm matched");
+			}
+			total2 = I32.add(total2, v);
+			return total2;
+		});
+		total = I32.add(total, 100);
+		let v2!: Arguments;
+		let v3!: number;
+		let patternValue2: Future<number> = future;
+		let matched2: boolean = false;
+		let __awaitee2!: Future<number>;
+		if (!matched2 && (__awaitee2 = patternValue2, true)) {
+			matched2 = true;
+			let polled2!: Poll<number>;
+			while (true) {
+				polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+					return Future.Future.poll(value, deref(right));
+				} }.poll(ref(() => {
+					return __awaitee2;
+				}, (value2: Future<number>) => {
+					__awaitee2 = value2;
+				}), _taskContext);
+				if (polled2.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v3 = polled2[0];
+		}
+		if (!matched2) {
+			v3 = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const args: [number, number] = [v3, total] satisfies [number, number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"async ",
+			" total ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+		return;
+	});
+}
+export function main(): Promise<undefined> {
+	return Future.promise(mainFuture());
+}

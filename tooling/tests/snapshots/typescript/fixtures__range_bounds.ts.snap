@@ -1,0 +1,848 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, Usize, Bool, Char, Str, Fmt, format, print, Vec, panic, unwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, BTreeMap, BTreeSet, VecDeque, RangeToInclusive, Iter, Bound } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, RangeBoundsRecord } from "@rydshift/mirror";
+function described(bound: Bound<number>): string {
+	let matched: boolean = false;
+	let value!: number;
+	if (!matched && true && bound.tag === "Included" && (value = bound[0], true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number] = [value] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["from ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let value2!: number;
+	if (!matched && true && bound.tag === "Excluded" && (value2 = bound[0], true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [number] = [value2] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["after ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	if (!matched && true && bound.tag === "Unbounded") {
+		matched = true;
+		return Fmt.display("open", Str.Display.fmt);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+function ends<R>(range: R, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): [string, string] {
+	return [described(dictionary1.startBound(range)), described(dictionary1.endBound(range))] satisfies [string, string];
+}
+function holds<R>(range: R, value: number, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): boolean {
+	{
+		let unwound = false;
+		try {
+			return Bound.contains(range, dictionary1, value, U8.PartialOrd, U8.PartialOrd);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(range);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(range);
+				}
+			}
+		}
+	}
+}
+function drained<R>(values2: number[], range: R, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): [number[], number[]] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: number[] = values2;
+			live = false;
+			const taken: number[] = Iter.collectVec(Vec.drain(s, Bound.range(range, dictionary1)));
+			return [taken, values2] satisfies [number[], number[]];
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(range);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(range);
+					}
+				}
+			}
+		}
+	}
+}
+type UpTo = {
+	0: number;
+};
+export function startBound(self: UpTo): Bound<number> {
+	return { tag: "Unbounded" };
+}
+export function endBound(self: UpTo): Bound<number> {
+	return {
+		tag: "Included",
+		0: self[0]
+	};
+}
+export const impl0 = {
+	startBound: (arg0: UpTo) => {
+		return startBound(arg0);
+	},
+	endBound: (arg0: UpTo) => {
+		return endBound(arg0);
+	}
+};
+function values(): number[] {
+	return [
+		10,
+		20,
+		30,
+		40,
+		50
+	] satisfies number[];
+}
+export function main(): undefined {
+	const start: Bound<number> = {
+		tag: "Excluded",
+		0: 2
+	};
+	const copy: Bound<number> = start;
+	let v!: Arguments;
+	const args: [Bound<number>, Bound<number>, Bound<number>] = [
+		{
+			tag: "Included",
+			0: 3
+		},
+		{ tag: "Unbounded" },
+		start
+	] satisfies [Bound<number>, Bound<number>, Bound<number>];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], Bound.Debug(U8.Debug).fmt),
+		Fmt.arg(args[0], Bound.Debug(U8.Debug).fmt),
+		Fmt.arg(args[1], Bound.Debug(U8.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [boolean, boolean] = [Bound.PartialEq(U8.PartialEq).eq(start, copy), Bound.PartialEq(U8.PartialEq).eq(start, {
+		tag: "Included",
+		0: 2
+	})] satisfies [boolean, boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Bound<number>, Bound<number>] = [Bound.map(start, (value: number): number => {
+		return U8.Mul.mul(value, 10);
+	}), Bound.cloned(Bound.asRef(start), U8.Clone)] satisfies [Bound<number>, Bound<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bound.Debug(U8.Debug).fmt), Fmt.arg(args5[1], Bound.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [[string, string], [string, string]] = [ends<Range<number>>(Range.new(1, 4), Bound.RangeRangeBounds()), ends<RangeToInclusive<number>>(RangeToInclusive.new(7), Bound.RangeRangeBounds())] satisfies [[string, string], [string, string]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt), Fmt.arg(args7[1], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [[string, string], [string, string]] = [ends<[Bound<number>, Bound<number>]>([{
+		tag: "Excluded",
+		0: 1
+	}, { tag: "Unbounded" }] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), ends<RangeFrom<number>>(RangeFrom.new(3, U8.MAX), Bound.RangeRangeBounds())] satisfies [[string, string], [string, string]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt), Fmt.arg(args9[1], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const pair: [Bound<number>, Bound<number>] = [{
+		tag: "Excluded",
+		0: 1
+	}, {
+		tag: "Included",
+		0: 4
+	}] satisfies [Bound<number>, Bound<number>];
+	let v6!: Arguments;
+	const copy2: [Bound<number>, Bound<number>] = pair;
+	const s: boolean = holds<[Bound<number>, Bound<number>]>([copy2[0], copy2[1]] as [Bound<number>, Bound<number>], 1, Bound.PairRangeBounds());
+	const copy3: [Bound<number>, Bound<number>] = pair;
+	const args11: [boolean, boolean, boolean] = [
+		s,
+		holds<[Bound<number>, Bound<number>]>([copy3[0], copy3[1]] as [Bound<number>, Bound<number>], 4, Bound.PairRangeBounds()),
+		holds<RangeInclusive<number>>(RangeInclusive.new(2, 2, U8), 2, Bound.RangeRangeBounds())
+	] satisfies [boolean, boolean, boolean];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Bool.Display.fmt),
+		Fmt.arg(args11[1], Bool.Display.fmt),
+		Fmt.arg(args11[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [boolean, boolean] = [Bound.contains(pair, Bound.PairRangeBounds(), 2, U8.PartialOrd, U8.PartialOrd), Bound.contains([{ tag: "Unbounded" }, {
+		tag: "Excluded",
+		0: 3
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds(), 3, U8.PartialOrd, U8.PartialOrd)] satisfies [boolean, boolean];
+	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Display.fmt), Fmt.arg(args13[1], Bool.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number[]] = [Vec.indexRange(values(), Bound.range([{
+		tag: "Excluded",
+		0: 0
+	}, {
+		tag: "Included",
+		0: 2
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()))] satisfies [number[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [Option<number[]>] = [Vec.getRange(values(), Bound.range([{
+		tag: "Included",
+		0: 4
+	}, { tag: "Unbounded" }] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()))] satisfies [Option<number[]>];
+	const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [Option<number[]>] = [Vec.getRange(values(), Bound.range([{
+		tag: "Excluded",
+		0: 4
+	}, {
+		tag: "Excluded",
+		0: 9
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()))] satisfies [Option<number[]>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [[number[], number[]]] = [drained<[Bound<number>, Bound<number>]>(values(), [{
+		tag: "Included",
+		0: 1
+	}, {
+		tag: "Excluded",
+		0: 3
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds())] satisfies [[number[], number[]]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)]).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [[number[], number[]], [number[], number[]]] = [drained<RangeFrom<number>>(values(), RangeFrom.new(3, Usize.MAX), Bound.RangeRangeBounds()), drained<UpTo>(values(), { 0: 1 } satisfies UpTo, impl0)] satisfies [[number[], number[]], [number[], number[]]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)]).fmt), Fmt.arg(args23[1], Tuple.Debug<[number[], number[]]>([Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)]).fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let spliced: number[] = values();
+	const removed: number[] = Iter.collectVec(Vec.splice(spliced, Bound.range([{
+		tag: "Excluded",
+		0: 0
+	}, {
+		tag: "Excluded",
+		0: 2
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), [
+		7,
+		8,
+		9
+	] satisfies number[]));
+	let v13!: Arguments;
+	const args25: [number[], number[]] = [removed, spliced] satisfies [number[], number[]];
+	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args25[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v13 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let deque: VecDeque<number> = VecDeque.from(values());
+	let v14!: Arguments;
+	const args27: [number[], VecDeque<number>] = [Iter.collectVec(VecDeque.drain(deque, Bound.range([{ tag: "Unbounded" }, {
+		tag: "Included",
+		0: 1
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()))), deque] satisfies [number[], VecDeque<number>];
+	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args27[1], VecDeque.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let text: string = "héllo";
+	const string_: Ref<string> = ref(() => {
+		return text;
+	}, (value2: string) => {
+		text = value2;
+	});
+	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Bound.range([{
+		tag: "Excluded",
+		0: 2
+	}, { tag: "Unbounded" }] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()));
+	string_.v = stringMutation[0];
+	const taken: string = Iter.collectString(stringMutation[1]);
+	let v15!: Arguments;
+	const args29: [string, string, string] = [
+		Str.sliceRange("héllo", Bound.range([{
+			tag: "Included",
+			0: 1
+		}, {
+			tag: "Excluded",
+			0: 3
+		}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds())),
+		taken,
+		text
+	] satisfies [string, string, string];
+	const args30: Argument[] = [
+		Fmt.arg(args29[1], Str.Debug.fmt),
+		Fmt.arg(args29[2], Str.Debug.fmt),
+		Fmt.arg(args29[0], Str.Debug.fmt)
+	] satisfies Argument[];
+	v15 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args30, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v15);
+	const map: BTreeMap<number, string> = Iter.collectBTreeMap(Vec.intoIter([
+		[1, "a"] satisfies [number, string],
+		[2, "b"] satisfies [number, string],
+		[3, "c"] satisfies [number, string],
+		[4, "d"] satisfies [number, string]
+	] satisfies [number, string][], void 0, "positional"), U8.Ord, U8.PartialEq, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "(u8, char)"
+	});
+	let v16!: Arguments;
+	const args31: [[number, string][]] = [Iter.collectVec(BTreeMap.range(map, Bound.range([{
+		tag: "Excluded",
+		0: 1
+	}, {
+		tag: "Included",
+		0: 3
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, U8.PartialEq))] satisfies [[number, string][]];
+	const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(Tuple.Debug<[number, string]>([U8.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v17!: Arguments;
+	const args33: [[number, string][]] = [Iter.collectVec(BTreeMap.range(map, Bound.range([{
+		tag: "Excluded",
+		0: 2
+	}, { tag: "Unbounded" }] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, U8.PartialEq))] satisfies [[number, string][]];
+	const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(Tuple.Debug<[number, string]>([U8.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	v17 = Fmt.compose(["", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	const set: BTreeSet<number> = Iter.collectBTreeSet(RangeInclusive.new(1, 6, U8), U8.Ord, U8.PartialOrd, U8.PartialEq, {
+		size: 1,
+		copy: true,
+		freeze: true,
+		name: "u8"
+	});
+	let v18!: Arguments;
+	const args35: [number[]] = [Iter.collectVec(BTreeSet.range(set, Bound.range([{
+		tag: "Excluded",
+		0: 4
+	}, {
+		tag: "Excluded",
+		0: 6
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, U8.PartialEq))] satisfies [number[]];
+	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let v19!: Arguments;
+	const args37: [[number, string][]] = [Iter.collectVec(BTreeMap.range(map, Bound.range({ 0: 2 } satisfies UpToKey, impl1), U8.PartialOrd, U8.PartialEq))] satisfies [[number, string][]];
+	const args38: Argument[] = [Fmt.arg(args37[0], Vec.Debug(Tuple.Debug<[number, string]>([U8.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	return;
+}
+type UpToKey = {
+	0: number;
+};
+export function startBound2(self: UpToKey): Bound<number> {
+	return { tag: "Unbounded" };
+}
+export function endBound2(self: UpToKey): Bound<number> {
+	return {
+		tag: "Included",
+		0: self[0]
+	};
+}
+export const impl1 = {
+	startBound: (arg0: UpToKey) => {
+		return startBound2(arg0);
+	},
+	endBound: (arg0: UpToKey) => {
+		return endBound2(arg0);
+	}
+};
+export function panicCasePairEndPastLength(): undefined {
+	Vec.indexRange(values(), Bound.range([{
+		tag: "Excluded",
+		0: 1
+	}, {
+		tag: "Excluded",
+		0: 9
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()));
+	return;
+}
+export function panicCasePairStartPastEnd(): undefined {
+	Vec.indexRange(values(), Bound.range([{
+		tag: "Excluded",
+		0: 3
+	}, {
+		tag: "Excluded",
+		0: 3
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()));
+	return;
+}
+export function panicCasePairDrainStartPastLength(): undefined {
+	Vec.drain(values(), Bound.range([{
+		tag: "Included",
+		0: 7
+	}, {
+		tag: "Included",
+		0: 4
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()));
+	return;
+}
+export function panicCaseTreeEqualExcluded(): undefined {
+	const map: BTreeMap<number, number> = Iter.collectBTreeMap(Vec.intoIter([[1, 1] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), U8.Ord, U8.PartialEq, {
+		size: 2,
+		copy: true,
+		freeze: true,
+		name: "(u8, u8)"
+	});
+	BTreeMap.range(map, Bound.range([{
+		tag: "Excluded",
+		0: 1
+	}, {
+		tag: "Excluded",
+		0: 1
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, U8.PartialEq);
+	return;
+}
+export function panicCaseTreeStartPastEnd(): undefined {
+	const set: BTreeSet<number> = Iter.collectBTreeSet(Vec.intoIter([1] satisfies number[], void 0, "positional"), U8.Ord, U8.PartialOrd, U8.PartialEq, {
+		size: 1,
+		copy: true,
+		freeze: true,
+		name: "u8"
+	});
+	BTreeSet.range(set, Bound.range([{
+		tag: "Excluded",
+		0: 3
+	}, {
+		tag: "Included",
+		0: 2
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, U8.PartialEq);
+	return;
+}

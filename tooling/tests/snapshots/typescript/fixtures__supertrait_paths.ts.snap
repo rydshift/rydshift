@@ -1,0 +1,500 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Str, Fmt, format, print, Tuple } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+export function tag<Self>(self: Self, dictionary1: {
+	"name"(arg0: Self): string;
+}, dictionary2: {
+	"tag"(arg0: Self): string;
+	readonly named: {
+		"name"(arg0: Self): string;
+	};
+}, drop0?: (value: Self) => void): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string] = [dictionary1.name(self)] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["#", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function describe<Self>(self: Self, dictionary1: {
+	"name"(arg0: Self): string;
+}, dictionary2: {
+	"size"(arg0: Self): number;
+}, dictionary3: {
+	readonly clone: (value: Self) => Self;
+}, dictionary4: {
+	readonly clone: (value: Self) => Self;
+}, dictionary5: {
+	readonly fmt: (value: Self, formatter: Formatter) => unknown;
+}, dictionary6: {
+	"describe"(arg0: Self): string;
+	readonly named: {
+		"name"(arg0: Self): string;
+	};
+	readonly measured: {
+		"size"(arg0: Self): number;
+	};
+	readonly Copy: {
+		readonly clone: (value: Self) => Self;
+	};
+	readonly Clone: {
+		readonly clone: (value: Self) => Self;
+	};
+	readonly Debug: {
+		readonly fmt: (value: Self, formatter: Formatter) => unknown;
+	};
+}): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, number] = [dictionary1.name(self), dictionary2.size(self)] satisfies [string, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" of ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+type Cube = {
+	0: number;
+};
+export function clone(self: Cube): Cube {
+	const copy: Cube = self;
+	return { 0: copy[0] } satisfies Cube;
+}
+export const impl1 = { clone: (arg0: Cube) => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Cube): Cube => {
+	const copy2: Cube = value;
+	return { 0: copy2[0] } satisfies Cube;
+} };
+export function fmt(self: Cube, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Cube", [self[0]], [I32.Debug]);
+}
+export const impl3 = { fmt: (arg0: Cube, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function eq(self: Cube, other: Cube): boolean {
+	return I32.PartialEq.eq(self[0], other[0]);
+}
+export const impl5 = { eq: (arg0: Cube, arg1: Cube) => {
+	return eq(arg0, arg1);
+} };
+export function name(self: Cube): string {
+	return "cube";
+}
+export const impl6 = { name: (arg0: Cube) => {
+	return name(arg0);
+} };
+export function size(self: Cube): number {
+	return self[0];
+}
+export const impl7 = { size: (arg0: Cube) => {
+	return size(arg0);
+} };
+export function impl8(supertrait0: {
+	"name"(arg0: Cube): string;
+}): {
+	"tag"(arg0: Cube): string;
+	readonly named: {
+		"name"(arg0: Cube): string;
+	};
+} {
+	const record = {
+		tag: (arg0: Cube) => {
+			return tag<Cube>(arg0, supertrait0, record);
+		},
+		named: supertrait0
+	};
+	return record;
+}
+export function impl9(supertrait0: {
+	"name"(arg0: Cube): string;
+}, supertrait1: {
+	"size"(arg0: Cube): number;
+}, supertrait2: {
+	readonly clone: (value: Cube) => Cube;
+}, supertrait3: {
+	readonly clone: (value: Cube) => Cube;
+}, supertrait4: {
+	readonly fmt: (value: Cube, formatter: Formatter) => unknown;
+}): {
+	"describe"(arg0: Cube): string;
+	readonly named: {
+		"name"(arg0: Cube): string;
+	};
+	readonly measured: {
+		"size"(arg0: Cube): number;
+	};
+	readonly Copy: {
+		readonly clone: (value: Cube) => Cube;
+	};
+	readonly Clone: {
+		readonly clone: (value: Cube) => Cube;
+	};
+	readonly Debug: {
+		readonly fmt: (value: Cube, formatter: Formatter) => unknown;
+	};
+} {
+	const record2 = {
+		describe: (arg0: Cube) => {
+			return describe<Cube>(arg0, supertrait0, supertrait1, supertrait2, supertrait3, supertrait4, record2);
+		},
+		named: supertrait0,
+		measured: supertrait1,
+		Copy: supertrait2,
+		Clone: supertrait3,
+		Debug: supertrait4
+	};
+	return record2;
+}
+export function volume(self: Cube): number {
+	return I32.Mul.mul(I32.Mul.mul(self[0], self[0]), self[0]);
+}
+export function impl10(supertrait0: {
+	"describe"(arg0: Cube): string;
+	readonly named: {
+		"name"(arg0: Cube): string;
+	};
+	readonly measured: {
+		"size"(arg0: Cube): number;
+	};
+	readonly Copy: {
+		readonly clone: (value: Cube) => Cube;
+	};
+	readonly Clone: {
+		readonly clone: (value: Cube) => Cube;
+	};
+	readonly Debug: {
+		readonly fmt: (value: Cube, formatter: Formatter) => unknown;
+	};
+}, supertrait1: {
+	"tag"(arg0: Cube): string;
+	readonly named: {
+		"name"(arg0: Cube): string;
+	};
+}): {
+	"volume"(arg0: Cube): number;
+	readonly shape: {
+		"describe"(arg0: Cube): string;
+		readonly named: {
+			"name"(arg0: Cube): string;
+		};
+		readonly measured: {
+			"size"(arg0: Cube): number;
+		};
+		readonly Copy: {
+			readonly clone: (value: Cube) => Cube;
+		};
+		readonly Clone: {
+			readonly clone: (value: Cube) => Cube;
+		};
+		readonly Debug: {
+			readonly fmt: (value: Cube, formatter: Formatter) => unknown;
+		};
+	};
+	readonly tagged: {
+		"tag"(arg0: Cube): string;
+		readonly named: {
+			"name"(arg0: Cube): string;
+		};
+	};
+} {
+	const record = {
+		volume: (arg0: Cube) => {
+			return volume(arg0);
+		},
+		shape: supertrait0,
+		tagged: supertrait1
+	};
+	return record;
+}
+function secondSupertrait<T>(shape: T, dictionary1: {
+	"describe"(arg0: T): string;
+	readonly named: {
+		"name"(arg0: T): string;
+	};
+	readonly measured: {
+		"size"(arg0: T): number;
+	};
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): number {
+	return dictionary1.measured.size(shape);
+}
+function firstSupertrait<T>(shape: T, dictionary1: {
+	"describe"(arg0: T): string;
+	readonly named: {
+		"name"(arg0: T): string;
+	};
+	readonly measured: {
+		"size"(arg0: T): number;
+	};
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): string {
+	return dictionary1.named.name(shape);
+}
+function duplicate<T>(value: T, dictionary1: {
+	readonly clone: (value: T) => T;
+}, drop0?: (value: T) => void): T {
+	return dictionary1.clone(value);
+}
+function copiedThrough<T>(shape: T, dictionary1: {
+	"describe"(arg0: T): string;
+	readonly named: {
+		"name"(arg0: T): string;
+	};
+	readonly measured: {
+		"size"(arg0: T): number;
+	};
+	readonly Copy: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Clone: {
+		readonly clone: (value: T) => T;
+	};
+	readonly Debug: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	};
+}): [T, T] {
+	const kept: T = dictionary1.Copy.clone(shape);
+	return [dictionary1.Copy.clone(kept), duplicate<T>(shape, dictionary1.Clone)] satisfies [T, T];
+}
+function twoSteps<T>(solid: T, dictionary1: {
+	"volume"(arg0: T): number;
+	readonly shape: {
+		"describe"(arg0: T): string;
+		readonly named: {
+			"name"(arg0: T): string;
+		};
+		readonly measured: {
+			"size"(arg0: T): number;
+		};
+		readonly Copy: {
+			readonly clone: (value: T) => T;
+		};
+		readonly Clone: {
+			readonly clone: (value: T) => T;
+		};
+		readonly Debug: {
+			readonly fmt: (value: T, formatter: Formatter) => unknown;
+		};
+	};
+	readonly tagged: {
+		"tag"(arg0: T): string;
+		readonly named: {
+			"name"(arg0: T): string;
+		};
+	};
+}): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, number, string, number, T] = [
+		dictionary1.shape.named.name(solid),
+		dictionary1.shape.measured.size(solid),
+		dictionary1.tagged.tag(solid),
+		dictionary1.volume(solid),
+		solid
+	] satisfies [string, number, string, number, T];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], I32.Display.fmt),
+		Fmt.arg(args[2], Str.Display.fmt),
+		Fmt.arg(args[3], I32.Display.fmt),
+		Fmt.arg(args[4], dictionary1.shape.Debug.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = format(v2);
+	return v;
+}
+export function main(): undefined {
+	const cube: Cube = { 0: 3 } satisfies Cube;
+	let v!: Arguments;
+	const args: [string, number] = [firstSupertrait<Cube>(cube, impl9(impl6, impl7, impl2, impl1, impl3)), secondSupertrait<Cube>(cube, impl9(impl6, impl7, impl2, impl1, impl3))] satisfies [string, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[Cube, Cube]] = [copiedThrough<Cube>(cube, impl9(impl6, impl7, impl2, impl1, impl3))] satisfies [[Cube, Cube]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[Cube, Cube]>([impl3, impl3]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string] = [twoSteps<Cube>(cube, impl10(impl9(impl6, impl7, impl2, impl1, impl3), impl8(impl6)))] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [string] = [describe<Cube>(cube, impl6, impl7, impl2, impl1, impl3, impl9(impl6, impl7, impl2, impl1, impl3))] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}

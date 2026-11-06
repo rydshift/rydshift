@@ -1,0 +1,1042 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, I128, U8, U64, Usize, Bool, Char, Str, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, RangeFrom, RangeFull, HashMap, RangeTo, RangeToInclusive, Iter } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, FmtError, Hasher, RandomState } from "@rydshift/mirror";
+type Span = {
+	range: Range<number>;
+};
+export function fmt(self: Span, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Span", ["range"], [self.range], [Range.Debug(Usize.Debug)]);
+}
+export const impl0 = { fmt: (arg0: Span, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Span): Span {
+	return { range: Range.Clone(Usize.Clone).clone(self.range) } satisfies Span;
+}
+export const impl1 = { clone: (arg0: Span) => {
+	return clone(arg0);
+} };
+export function eq(self: Span, other: Span): boolean {
+	return Range.PartialEq(Usize.PartialEq).eq(self.range, other.range);
+}
+export const impl3 = { eq: (arg0: Span, arg1: Span) => {
+	return eq(arg0, arg1);
+} };
+export function assertFieldsAreEq(self: Span): undefined {
+	return;
+}
+export function hash<__H>(self: Span, state: Hasher, drop0?: (value: __H) => void): undefined {
+	return Range.Hash(Usize.Hash).hash(self.range, state);
+}
+export const impl5 = { hash: <__H>(arg0: Span, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export function default_(): Span {
+	return { range: Range.Default<number>(Usize.Default).default() satisfies Range<number> } satisfies Span;
+}
+export const impl6 = { default: () => {
+	return default_();
+} };
+function fields(): undefined {
+	const span: Range<number> = Range.new(3, 9);
+	let v!: Arguments;
+	const args: [number, number, number] = [
+		span.start,
+		span.end,
+		I32.sub(span.end, span.start)
+	] satisfies [number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], I32.Display.fmt),
+		Fmt.arg(args[1], I32.Display.fmt),
+		Fmt.arg(args[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"fields = ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let cursor: Range<number> = Range.new(0, 4);
+	cursor.start = I32.add(cursor.start, 1);
+	cursor.end = 3;
+	let v2!: Arguments;
+	const args3: [Range<number>, number[]] = [cursor, Iter.collectVec(Range.Clone(I32.Clone).clone(cursor))] satisfies [Range<number>, number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Range.Debug(I32.Debug).fmt), Fmt.arg(args3[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"mutated = ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let from: RangeFrom<number> = RangeFrom.new(5, I32.MAX);
+	from.start = 6;
+	let v3!: Arguments;
+	const args5: [number, number[]] = [from.start, Iter.collectVec(Iter.take(RangeFrom.Clone(I32.Clone).clone(from), 2))] satisfies [number, number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt), Fmt.arg(args5[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"from = ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let to: RangeTo<number> = RangeTo.new(7);
+	to.end = 6;
+	let toInclusive: RangeToInclusive<number> = RangeToInclusive.new(8);
+	toInclusive.end = 7;
+	let v4!: Arguments;
+	const args7: [RangeFrom<number>, RangeTo<number>, RangeToInclusive<number>] = [
+		from,
+		to,
+		toInclusive
+	] satisfies [RangeFrom<number>, RangeTo<number>, RangeToInclusive<number>];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], RangeFrom.Debug(I32.Debug).fmt),
+		Fmt.arg(args7[1], RangeTo.Debug(I32.Debug).fmt),
+		Fmt.arg(args7[2], RangeToInclusive.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"unbounded = ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	return;
+}
+function iterators(): undefined {
+	let forward: Range<number> = Range.new(1, 6);
+	let v!: Arguments;
+	const args: [Option<number>, Range<number>, number] = [
+		Iter.next(forward),
+		forward,
+		Iter.len(forward)
+	] satisfies [Option<number>, Range<number>, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args[1], Range.Debug(I32.Debug).fmt),
+		Fmt.arg(args[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"partial = ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number[]] = [Iter.collectVec(Iter.rev(Range.new(1, 5)))] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["rev = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Option<number>] = [Iter.nth(Range.new(4, 10), 3)] satisfies [Option<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["nth = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number[]] = [Iter.collectVec(Iter.stepBy(Range.new(1, 10), 3))] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["step = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number] = [Iter.sum(RangeInclusive.new(1, 5, I32), I32)] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["sum = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let inclusive: RangeInclusive<number> = RangeInclusive.new(2, 3, I32);
+	let v6!: Arguments;
+	const args11: [Option<number>, RangeInclusive<number>] = [Iter.next(inclusive), inclusive] satisfies [Option<number>, RangeInclusive<number>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args11[1], RangeInclusive.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"inclusive first = ",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Option<number>, number, number, boolean] = [
+		Iter.next(inclusive),
+		RangeInclusive.start(inclusive),
+		RangeInclusive.end(inclusive),
+		RangeInclusive.isEmptyWith(inclusive, I32.PartialOrd)
+	] satisfies [Option<number>, number, number, boolean];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args13[1], I32.Display.fmt),
+		Fmt.arg(args13[2], I32.Display.fmt),
+		Fmt.arg(args13[3], Bool.Display.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"inclusive last = ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number, number, [number, number]] = [
+		RangeInclusive.start(RangeInclusive.new(2, 6, I32)),
+		RangeInclusive.end(RangeInclusive.new(2, 6, I32)),
+		RangeInclusive.intoInner(RangeInclusive.new(2, 6, I32))
+	] satisfies [number, number, [number, number]];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], I32.Display.fmt),
+		Fmt.arg(args15[1], I32.Display.fmt),
+		Fmt.arg(args15[2], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"inclusive bounds = ",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	return;
+}
+function records(): undefined {
+	const original: Range<number> = Range.new(2, 5);
+	let clone2: Range<number> = Range.Clone(I32.Clone).clone(original);
+	clone2.start = 3;
+	let v!: Arguments;
+	const args: [Range<number>, Range<number>] = [original, clone2] satisfies [Range<number>, Range<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Range.Debug(I32.Debug).fmt), Fmt.arg(args[1], Range.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"clone = ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const equalLeft: Range<number> = Range.new(1, 3);
+	const equalRight: Range<number> = Range.new(1, 3);
+	let v2!: Arguments;
+	const args3: [boolean, boolean] = [Range.PartialEq(I32.PartialEq).eq(equalLeft, equalRight), RangeInclusive.PartialEq(I32.PartialEq).eq(RangeInclusive.new(1, 3, I32), RangeInclusive.new(1, 4, I32))] satisfies [boolean, boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"eq = ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let ranges: HashMap<Range<number>, string, RandomState> = HashMap.new(Range.Hash(I32.Hash), Range.PartialEq(I32.PartialEq), {
+		size: 24,
+		copy: false,
+		freeze: true,
+		name: "(core::ops::range::Range<i32>, &str)"
+	}, HashMap.WIDE) satisfies HashMap<Range<number>, string, RandomState>;
+	HashMap.insert(ranges, Range.new(1, 4), "first");
+	HashMap.insert(ranges, Range.new(5, 8), "second");
+	let v3!: Arguments;
+	const args5: [Option<string>, Option<string>] = [HashMap.get(ranges, Range.new(1, 4)), HashMap.get(ranges, Range.new(2, 4))] satisfies [Option<string>, Option<string>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args5[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"hash = ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const value: Span = { range: Range.new(4, 9) } satisfies Span;
+	const copy: Span = impl1.clone(value);
+	let v4!: Arguments;
+	const args7: [Span, boolean, Span] = [
+		value,
+		eq(value, copy),
+		impl6.default()
+	] satisfies [Span, boolean, Span];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], impl0.fmt),
+		Fmt.arg(args7[1], Bool.Display.fmt),
+		Fmt.arg(args7[2], impl0.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"derived = ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Range<number>, RangeInclusive<number>, RangeFrom<number>, RangeTo<number>, RangeToInclusive<number>, RangeFull] = [
+		Range.new(1, 2),
+		RangeInclusive.new(1, 2, I32),
+		RangeFrom.new(1, I32.MAX),
+		RangeTo.new(2),
+		RangeToInclusive.new(2),
+		RangeFull.new()
+	] satisfies [Range<number>, RangeInclusive<number>, RangeFrom<number>, RangeTo<number>, RangeToInclusive<number>, RangeFull];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Range.Debug(I32.Debug).fmt),
+		Fmt.arg(args9[1], RangeInclusive.Debug(I32.Debug).fmt),
+		Fmt.arg(args9[2], RangeFrom.Debug(I32.Debug).fmt),
+		Fmt.arg(args9[3], RangeTo.Debug(I32.Debug).fmt),
+		Fmt.arg(args9[4], RangeToInclusive.Debug(I32.Debug).fmt),
+		Fmt.arg(args9[5], RangeFull.Debug.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"all debug = ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Range<string>, Range<string>] = [Range.bounds("b", "k"), Range.bounds("b", "k")] satisfies [Range<string>, Range<string>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Range.Debug(Str.Debug).fmt), Fmt.arg(args11[1], Range.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"pretty = ",
+		" width = ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 12,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+function elementKinds(): undefined {
+	let v!: Arguments;
+	const args: [bigint[], bigint[]] = [Iter.collectVec(Range.new(2n, 5n)), Iter.collectVec(Iter.rev(RangeInclusive.new(-2n, 1n, I128)))] satisfies [bigint[], bigint[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U64.Debug).fmt), Fmt.arg(args[1], Vec.Debug(I128.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"big = ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string[]] = [Iter.collectVec(RangeInclusive.chars("퟾", ""))] satisfies [string[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["chars = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string[]] = [Iter.collectVec(Iter.rev(Range.chars("a", "e")))] satisfies [string[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["char rev = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const words: Range<string> = Range.bounds("b", "k");
+	const owned: Range<string> = Range.bounds("ant", "yak");
+	let v4!: Arguments;
+	const args7: [string, string, boolean] = [
+		words.start,
+		words.end,
+		Range.containsWith(words, "c", Str.PartialOrd)
+	] satisfies [string, string, boolean];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Str.Display.fmt),
+		Fmt.arg(args7[1], Str.Display.fmt),
+		Fmt.arg(args7[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"words = ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [string, string, boolean] = [
+		owned.start,
+		owned.end,
+		Range.containsWith(owned, "cat", Str.PartialOrd)
+	] satisfies [string, string, boolean];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Str.Display.fmt),
+		Fmt.arg(args9[1], Str.Display.fmt),
+		Fmt.arg(args9[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"owned = ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	return;
+}
+function empties(): undefined {
+	const high: number = 4;
+	const low: number = 2;
+	let v!: Arguments;
+	const args: [boolean, boolean, boolean, boolean] = [
+		Range.isEmptyWith(Range.new(3, 3), I32.PartialOrd),
+		Range.isEmptyWith(Range.new(high, low), I32.PartialOrd),
+		RangeInclusive.isEmptyWith(RangeInclusive.new(high, low, I32), I32.PartialOrd),
+		RangeInclusive.isEmptyWith(RangeInclusive.new(3, 3, I32), I32.PartialOrd)
+	] satisfies [boolean, boolean, boolean, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt),
+		Fmt.arg(args[3], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"empty = ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number[], number[]] = [Iter.collectVec(Range.new(high, low)), Iter.collectVec(RangeInclusive.new(high, low, I32))] satisfies [number[], number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args3[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"empty values = ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export function main(): undefined {
+	fields();
+	iterators();
+	records();
+	elementKinds();
+	empties();
+	return;
+}
+export function panicCaseRangeFromOverflow(): undefined {
+	let range: RangeFrom<number> = RangeFrom.new(U8.sub(255, 1), U8.MAX);
+	Iter.next(range);
+	Iter.next(range);
+	return;
+}

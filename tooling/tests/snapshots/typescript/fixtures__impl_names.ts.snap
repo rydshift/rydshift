@@ -1,0 +1,206 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, U32, Str, Fmt, format, print, Vec, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function impl0(): number {
+	return 10;
+}
+type First = {
+	0: number;
+};
+export function spoken(self: First): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["first ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export const impl0_2 = { spoken: (arg0: First) => {
+	return spoken(arg0);
+} };
+export function spoken2(self: number): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number] = [self] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["byte ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export const impl1 = { spoken: (arg0: number) => {
+	return spoken2(arg0);
+} };
+function impl1_2(): number {
+	return 11;
+}
+function left(): string {
+	return spoken3({} satisfies Held);
+}
+type Held = {};
+export function spoken3(self: Held): string {
+	return "left";
+}
+export const impl2 = { spoken: (arg0: Held) => {
+	return spoken3(arg0);
+} };
+function right(): string {
+	return spoken4({} satisfies Held2);
+}
+type Held2 = {};
+export function spoken4(self: Held2): string {
+	return "right";
+}
+export const impl3 = { spoken: (arg0: Held2) => {
+	return spoken4(arg0);
+} };
+function allSpoken<T>(items: T[], dictionary1: {
+	"spoken"(arg0: T): string;
+}, drop0?: (value: T) => void): string[] {
+	return Iter.collectVec(Iter.map(Vec.iter(items), (argument0: T): string => {
+		return dictionary1.spoken(argument0);
+	}));
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number, number] = [impl0(), impl1_2()] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string] = [spoken({ 0: 1 } satisfies First)] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string] = [spoken2(2)] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [string[]] = [allSpoken<First>([{ 0: 3 } satisfies First, { 0: 4 } satisfies First] satisfies First[], impl0_2)] satisfies [string[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [string[]] = [allSpoken<number>([5] satisfies number[], impl1)] satisfies [string[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [string, string] = [left(), right()] satisfies [string, string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt), Fmt.arg(args11[1], Str.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}

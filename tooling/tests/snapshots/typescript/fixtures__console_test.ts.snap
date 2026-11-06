@@ -1,0 +1,490 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Usize, F64, Bool, Str, Fmt, print, eprint, Vec, some, ok, Option, Result, Tuple, RangeInclusive, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, OrderingType } from "@rydshift/mirror";
+export function testBasicPrintln(): undefined {
+	print(Fmt.compose(["\n"], [], []));
+	print(Fmt.compose(["Hello, world!\n"], [], []));
+	print(Fmt.compose(["This is a simple message\n"], [], []));
+	return;
+}
+export function testPrintlnWithVariables(): undefined {
+	const name: string = "Alice";
+	const age: number = 30;
+	const score: number = 95.5;
+	let v!: Arguments;
+	const args: [string] = [name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["Name: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [age] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["Age: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [score] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], F64.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["Score: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [string, number, number] = [
+		name,
+		age,
+		score
+	] satisfies [string, number, number];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Str.Display.fmt),
+		Fmt.arg(args7[1], I32.Display.fmt),
+		Fmt.arg(args7[2], F64.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"User ",
+		" is ",
+		" years old with score ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	return;
+}
+export function testPrintlnWithExpressions(): undefined {
+	const x: number = 10;
+	const y: number = 20;
+	let v!: Arguments;
+	const args: [number] = [I32.Add.add(x, y)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["x + y = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [I32.Mul.mul(x, y)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["x * y = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(x, y);
+	const c: boolean = false || ordering === "Greater";
+	let v6!: string;
+	if (c) {
+		v6 = "x is greater";
+	} else {
+		let v7!: string;
+		v7 = "y is greater";
+		v6 = v7;
+	}
+	const args5: [string] = [v6] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["Result: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function testPrintWithoutNewline(): undefined {
+	print(Fmt.compose(["This is "], [], []));
+	print(Fmt.compose(["printed "], [], []));
+	print(Fmt.compose(["without newlines"], [], []));
+	return;
+}
+export function testEprintlnErrorOutput(): undefined {
+	eprint(Fmt.compose(["This is an error message\n"], [], []));
+	eprint(Fmt.compose(["Error code: 404\n"], [], []));
+	eprint(Fmt.compose(["Failed to process: user_data.json\n"], [], []));
+	return;
+}
+export function testComplexFormatting(): undefined {
+	const userName: string = "Bob";
+	const userId: number = 12345;
+	const isActive: boolean = true;
+	const balance: number = 1250.75;
+	print(Fmt.compose(["User Profile:\n"], [], []));
+	let v!: Arguments;
+	const args: [number] = [userId] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["  ID: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string] = [userName] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["  Name: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean] = [isActive] satisfies [boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["  Active: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [balance] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], F64.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["  Balance: $", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: 2,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+export type User = {
+	name: string;
+	age: number;
+	email: string;
+};
+export function testPrintlnWithStructs(): undefined {
+	const user: User = {
+		name: Fmt.display("Charlie", Str.Display.fmt),
+		age: 25,
+		email: Fmt.display("charlie@example.com", Str.Display.fmt)
+	} satisfies User;
+	let v!: Arguments;
+	const args: [string, number, string] = [
+		user.name,
+		user.age,
+		user.email
+	] satisfies [string, number, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], I32.Display.fmt),
+		Fmt.arg(args[2], Str.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"User: ",
+		" (",
+		") - ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
+export function testPrintlnWithArraysAndVectors(): undefined {
+	const numbers: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[];
+	const names: string[] = [
+		"Alice",
+		"Bob",
+		"Charlie"
+	] satisfies string[];
+	let v!: Arguments;
+	const args: [number[]] = [numbers] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["Numbers array: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string[]] = [names] satisfies [string[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["Names vector: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	loop: for (const item of Iter.enumerate(Vec.iter(names))) {
+		const item2: [number, string] = item;
+		let i!: number;
+		let name!: string;
+		const patternValue = item2;
+		true && (i = patternValue[0], true) && (name = patternValue[1], true);
+		let v3!: Arguments;
+		const args5: [number, string] = [i, name] satisfies [number, string];
+		const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Str.Display.fmt)] satisfies Argument[];
+		v3 = Fmt.compose([
+			"  ",
+			": ",
+			"\n"
+		], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+	}
+	return;
+}
+export function testDebugOutput(): undefined {
+	const point: [number, number] = [10, 20] satisfies [number, number];
+	const maybeValue: Option<number> = some(42);
+	const result: Result<string, string> = ok(Fmt.display("success", Str.Display.fmt));
+	let v!: Arguments;
+	const args: [[number, number]] = [point] satisfies [[number, number]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
+	v = Fmt.compose(["Point: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Option<number>] = [maybeValue] satisfies [Option<number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["Maybe value: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Result<string, string>] = [result] satisfies [Result<string, string>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Str.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["Result: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function testMixedConsoleMethods(): undefined {
+	print(Fmt.compose(["Starting process...\n"], [], []));
+	print(Fmt.compose(["Loading"], [], []));
+	loop: for (const item of RangeInclusive.new(1, 3, I32)) {
+		const i: number = item;
+		print(Fmt.compose(["."], [], []));
+		let v!: Arguments;
+		const args: [number] = [i] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose([" Step ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	print(Fmt.compose(["Process completed successfully!\n"], [], []));
+	eprint(Fmt.compose(["Warning: Some non-critical errors occurred\n"], [], []));
+	return;
+}
+export function main(): undefined {
+	testBasicPrintln();
+	testPrintlnWithVariables();
+	testPrintlnWithExpressions();
+	testPrintWithoutNewline();
+	testEprintlnErrorOutput();
+	testComplexFormatting();
+	testPrintlnWithStructs();
+	testPrintlnWithArraysAndVectors();
+	testDebugOutput();
+	testMixedConsoleMethods();
+	return;
+}

@@ -1,0 +1,12 @@
+---
+source: tooling/tests/generated.rs
+---
+var ROOTCell: {
+	v: string;
+} | undefined;
+export function ROOT(): string {
+	if (ROOTCell === void 0) {
+		ROOTCell = { v: "root" };
+	}
+	return ROOTCell.v;
+}

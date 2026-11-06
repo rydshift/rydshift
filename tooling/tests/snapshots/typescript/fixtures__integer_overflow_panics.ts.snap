@@ -1,0 +1,248 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I8, I16, I32, I64, I128, U8, U16, U32, U64, Usize, Fmt, print, Vec, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function operands<T>(values: T[], dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}): [T, T] {
+	return [dictionary1.clone(Vec.index(values, 0)), dictionary1.clone(Vec.index(values, 1))] satisfies [T, T];
+}
+export function main(): undefined {
+	let left!: number;
+	let right!: number;
+	let patternValue: [number, number] = operands<number>([127, 0] satisfies number[], I8.Clone, I8.Clone);
+	true && (left = patternValue[0], true) && (right = patternValue[1], true);
+	let v!: Arguments;
+	const args: [number] = [I8.Add.add(left, right)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseI8Add(): undefined {
+	let left!: number;
+	let right!: number;
+	let patternValue: [number, number] = operands<number>([127, 1] satisfies number[], I8.Clone, I8.Clone);
+	true && (left = patternValue[0], true) && (right = patternValue[1], true);
+	let v!: Arguments;
+	const args: [number] = [I8.Add.add(left, right)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseU16Sub(): undefined {
+	let left!: number;
+	let right!: number;
+	let patternValue: [number, number] = operands<number>([0, 1] satisfies number[], U16.Clone, U16.Clone);
+	true && (left = patternValue[0], true) && (right = patternValue[1], true);
+	let v!: Arguments;
+	const args: [number] = [U16.sub(left, right)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U16.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseI32Mul(): undefined {
+	let left!: number;
+	let right!: number;
+	let patternValue: [number, number] = operands<number>([2147483647, 2] satisfies number[], I32.Clone, I32.Clone);
+	true && (left = patternValue[0], true) && (right = patternValue[1], true);
+	let v!: Arguments;
+	const args: [number] = [I32.Mul.mul(left, right)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseI64Neg(): undefined {
+	let value!: bigint;
+	let patternValue: [bigint, bigint] = operands<bigint>([-9223372036854775808n, 0n] satisfies bigint[], I64.Clone, I64.Clone);
+	true && (value = patternValue[0], true) && true;
+	let v!: Arguments;
+	const args: [bigint] = [I64.neg(value)] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], I64.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseU32Shl(): undefined {
+	let value!: number;
+	let amount!: number;
+	let patternValue: [number, number] = operands<number>([1, 32] satisfies number[], U32.Clone, U32.Clone);
+	true && (value = patternValue[0], true) && (amount = patternValue[1], true);
+	let v!: Arguments;
+	const args: [number] = [U32.shl(value, amount)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseI128Pow(): undefined {
+	let value!: bigint;
+	let patternValue: [bigint, bigint] = operands<bigint>([3n, 0n] satisfies bigint[], I128.Clone, I128.Clone);
+	true && (value = patternValue[0], true) && true;
+	let v!: Arguments;
+	const args: [bigint] = [I128.pow(value, 81)] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], I128.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseI16Abs(): undefined {
+	let value!: number;
+	let patternValue: [number, number] = operands<number>([-32768, 0] satisfies number[], I16.Clone, I16.Clone);
+	true && (value = patternValue[0], true) && true;
+	let v!: Arguments;
+	const args: [number] = [I16.abs(value)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I16.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseU64RemByZero(): undefined {
+	let left!: bigint;
+	let right!: bigint;
+	let patternValue: [bigint, bigint] = operands<bigint>([7n, 0n] satisfies bigint[], U64.Clone, U64.Clone);
+	true && (left = patternValue[0], true) && (right = patternValue[1], true);
+	let v!: Arguments;
+	const args: [bigint] = [U64.rem(left, right)] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseUsizeSub(): undefined {
+	let left!: number;
+	let right!: number;
+	let patternValue: [number, number] = operands<number>([0, 1] satisfies number[], Usize.Clone, Usize.Clone);
+	true && (left = patternValue[0], true) && (right = patternValue[1], true);
+	let v!: Arguments;
+	const args: [number] = [Usize.sub(left, right)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseU8Sum(): undefined {
+	const values: number[] = [200, 100] satisfies number[];
+	let v!: Arguments;
+	const args: [number] = [Iter.sum(Vec.iter(values), U8)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

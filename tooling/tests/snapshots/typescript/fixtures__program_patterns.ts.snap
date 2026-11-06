@@ -1,0 +1,1343 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Isize, U32, Bool, Str, Fmt, Formatter, format, print, Vec, some, ok, err, panic, Option, Result, fieldRef, RangeFull, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
+type Payload = {
+	readonly tag: "Text";
+	0: string;
+} | {
+	readonly tag: "Point";
+	x: number;
+	y: number;
+} | {
+	readonly tag: "Empty";
+};
+export function fmt(self: Payload, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: string;
+	if (!matched && true && self.tag === "Text" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Text", [__self0], [Str.Debug]);
+	}
+	let __self0_2!: number;
+	let __self1!: number;
+	if (!matched && true && self.tag === "Point" && (__self0_2 = self.x, true) && (__self1 = self.y, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [__self0_2, __self1], [I32.Debug, I32.Debug]);
+	}
+	if (!matched && true && self.tag === "Empty") {
+		matched = true;
+		return Formatter.writeStr(f, "Empty");
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl0 = { fmt: (arg0: Payload, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Payload): Payload {
+	let matched: boolean = false;
+	let __self0!: string;
+	if (!matched && true && self.tag === "Text" && (__self0 = self[0], true)) {
+		matched = true;
+		return ({
+			tag: "Text",
+			0: Str.Clone.clone(__self0)
+		} satisfies Payload) as Payload;
+	}
+	let __self0_2!: number;
+	let __self1!: number;
+	if (!matched && true && self.tag === "Point" && (__self0_2 = self.x, true) && (__self1 = self.y, true)) {
+		matched = true;
+		return ({
+			tag: "Point",
+			x: I32.Clone.clone(__self0_2),
+			y: I32.Clone.clone(__self1)
+		} satisfies Payload) as Payload;
+	}
+	if (!matched && true && self.tag === "Empty") {
+		matched = true;
+		return ({ tag: "Empty" } satisfies Payload) as Payload;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl1 = { clone: (arg0: Payload) => {
+	return clone(arg0);
+} };
+type Envelope = {
+	id: number;
+	payload: Option<Result<Payload, string>>;
+};
+export function fmt2(self: Envelope, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Envelope", ["id", "payload"], [self.id, self.payload], [U32.Debug, Option.Debug(Result.Debug(impl0, Str.Debug))]);
+}
+export const impl2 = { fmt: (arg0: Envelope, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function clone2(self: Envelope): Envelope {
+	return {
+		id: U32.Clone.clone(self.id),
+		payload: Option.Clone(Result.Clone(impl1, Str.Clone)).clone(self.payload)
+	} satisfies Envelope;
+}
+export const impl3 = { clone: (arg0: Envelope) => {
+	return clone2(arg0);
+} };
+function describe(envelope: Envelope): string {
+	let matched: boolean = false;
+	let id!: number;
+	let x!: number;
+	let y!: number;
+	if (!matched && true && true && (id = envelope.id, true) && true && 1 <= envelope.id && envelope.id <= 9 && true && envelope.payload !== null && true && envelope.payload.ok && true && envelope.payload.value.tag === "Point" && (x = envelope.payload.value.x, true) && (y = envelope.payload.value.y, true)) {
+		if (I32.PartialEq.eq(x, y)) {
+			matched = true;
+			let v!: string;
+			let v2!: Arguments;
+			const args: [number, number] = [id, x] satisfies [number, number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"small square ",
+				" ",
+				""
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = format(v2);
+			return v;
+		}
+	}
+	let id2!: number;
+	let x2!: number;
+	let y2!: number;
+	if (!matched && true && (id2 = envelope.id, true) && true && envelope.payload !== null && true && envelope.payload.ok && true && envelope.payload.value.tag === "Point" && (x2 = envelope.payload.value.x, true) && (y2 = envelope.payload.value.y, true)) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(I32.Add.add(I32.abs(x2), I32.abs(y2)), 10);
+		if (false || ordering === "Greater") {
+			matched = true;
+			let v3!: string;
+			let v4!: Arguments;
+			const args3: [number, number, number] = [
+				id2,
+				x2,
+				y2
+			] satisfies [number, number, number];
+			const args4: Argument[] = [
+				Fmt.arg(args3[0], U32.Display.fmt),
+				Fmt.arg(args3[1], I32.Display.fmt),
+				Fmt.arg(args3[2], I32.Display.fmt)
+			] satisfies Argument[];
+			v4 = Fmt.compose([
+				"far ",
+				" ",
+				",",
+				""
+			], args4, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v3 = format(v4);
+			return v3;
+		}
+	}
+	let id3!: number;
+	let x3!: number;
+	let y3!: number;
+	if (!matched && true && (id3 = envelope.id, true) && true && envelope.payload !== null && true && envelope.payload.ok && true && envelope.payload.value.tag === "Point" && (x3 = envelope.payload.value.x, true) && (y3 = envelope.payload.value.y, true)) {
+		matched = true;
+		let v5!: string;
+		let v6!: Arguments;
+		const args5: [number, number, number] = [
+			id3,
+			x3,
+			y3
+		] satisfies [number, number, number];
+		const args6: Argument[] = [
+			Fmt.arg(args5[0], U32.Display.fmt),
+			Fmt.arg(args5[1], I32.Display.fmt),
+			Fmt.arg(args5[2], I32.Display.fmt)
+		] satisfies Argument[];
+		v6 = Fmt.compose([
+			"point ",
+			" ",
+			",",
+			""
+		], args6, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		v5 = format(v6);
+		return v5;
+	}
+	let id4!: number;
+	let text!: string;
+	if (!matched && true && (id4 = envelope.id, true) && true && envelope.payload !== null && true && envelope.payload.ok && true && envelope.payload.value.tag === "Text" && (text = envelope.payload.value[0], true)) {
+		matched = true;
+		let v7!: string;
+		let v8!: Arguments;
+		const args7: [number, string] = [id4, text] satisfies [number, string];
+		const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt), Fmt.arg(args7[1], Str.Display.fmt)] satisfies Argument[];
+		v8 = Fmt.compose([
+			"text ",
+			" ",
+			""
+		], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v7 = format(v8);
+		return v7;
+	}
+	let id5!: number;
+	if (!matched && true && (id5 = envelope.id, true) && true && envelope.payload !== null && true && envelope.payload.ok && true && envelope.payload.value.tag === "Empty") {
+		matched = true;
+		let v9!: string;
+		let v10!: Arguments;
+		const args9: [number] = [id5] satisfies [number];
+		const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+		v10 = Fmt.compose(["empty ", ""], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v9 = format(v10);
+		return v9;
+	}
+	let id6!: number;
+	let error!: string;
+	if (!matched && true && (id6 = envelope.id, true) && true && envelope.payload !== null && true && !envelope.payload.ok && (error = envelope.payload.error, true)) {
+		matched = true;
+		let v11!: string;
+		let v12!: Arguments;
+		const args11: [number, string] = [id6, error] satisfies [number, string];
+		const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], Str.Display.fmt)] satisfies Argument[];
+		v12 = Fmt.compose([
+			"error ",
+			" ",
+			""
+		], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v11 = format(v12);
+		return v11;
+	}
+	let id7!: number;
+	if (!matched && true && (id7 = envelope.id, true) && true && envelope.payload === null) {
+		matched = true;
+		let v13!: string;
+		let v14!: Arguments;
+		const args13: [number] = [id7] satisfies [number];
+		const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt)] satisfies Argument[];
+		v14 = Fmt.compose(["missing ", ""], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v13 = format(v14);
+		return v13;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+function sliceDescription(values: number[]): string {
+	let matched: boolean = false;
+	if (!matched && true && values.length === 0) {
+		matched = true;
+		return "empty";
+	}
+	let only!: number;
+	if (!matched && true && values.length === 1 && (only = Vec.index(values, 0), true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number] = [only] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["one ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let first!: number;
+	let last!: number;
+	if (!matched && true && values.length >= 2 && (first = Vec.index(values, 0), true) && (last = Vec.index(values, values.length - 1), true)) {
+		if (I32.PartialEq.eq(first, last)) {
+			matched = true;
+			let v3!: string;
+			let v4!: Arguments;
+			const args3: [number] = [first] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["bookends ", ""], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v3 = format(v4);
+			return v3;
+		}
+	}
+	let first2!: number;
+	let second!: number;
+	let rest!: number[];
+	let rest2!: number[];
+	if (!matched && true && values.length >= 2 && (first2 = Vec.index(values, 0), true) && (second = Vec.index(values, 1), true) && (rest2 = Vec.slice(values, 2, values.length - 0), true) && true && (rest = rest2, true) && true) {
+		matched = true;
+		let v5!: string;
+		let v6!: Arguments;
+		const args5: [number, number, number[]] = [
+			first2,
+			second,
+			rest
+		] satisfies [number, number, number[]];
+		const args6: Argument[] = [
+			Fmt.arg(args5[0], I32.Display.fmt),
+			Fmt.arg(args5[1], I32.Display.fmt),
+			Fmt.arg(args5[2], Vec.Debug(I32.Debug).fmt)
+		] satisfies Argument[];
+		v6 = Fmt.compose([
+			"many ",
+			" ",
+			" ",
+			""
+		], args6, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		v5 = format(v6);
+		return v5;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+function firstPositive(values: number[]): Result<number, string> {
+	let value!: number;
+	let patternValue: Option<number> = Iter.find(Iter.copied(Vec.iter(values)), (value3: number): boolean => {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value3, 0);
+		return false || ordering === "Greater";
+	});
+	if (!(true && patternValue !== null && (value = patternValue, true))) {
+		return err("no positive value");
+	}
+	return ok(value);
+}
+function classify(value: Option<Result<number, string>>): string {
+	let number_!: number;
+	if (true && value !== null && true && value.ok && (number_ = value.value, true)) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(number_, 0);
+		if (false || ordering === "Greater") {
+			return "positive";
+		} else {
+			return "non-positive";
+		}
+	} else if (true && value !== null && true && !value.ok && value.error === "retry") {
+		return "retry";
+	} else if (true && value !== null && true && !value.ok && true) {
+		return "failed";
+	} else {
+		return "absent";
+	}
+}
+type Expr = {
+	readonly tag: "Number";
+	0: number;
+} | {
+	readonly tag: "Add";
+	0: Expr;
+	1: Expr;
+} | {
+	readonly tag: "Mul";
+	0: Expr;
+	1: Expr;
+} | {
+	readonly tag: "Neg";
+	0: Expr;
+};
+export function fmt3(self: Expr, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: number;
+	if (!matched && true && self.tag === "Number" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Number", [__self0], [I32.Debug]);
+	}
+	let __self0_2!: Expr;
+	let __self1!: Expr;
+	if (!matched && true && self.tag === "Add" && (__self0_2 = self[0], true) && (__self1 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Add", [__self0_2, __self1], [impl4, impl4]);
+	}
+	let __self0_3!: Expr;
+	let __self1_2!: Expr;
+	if (!matched && true && self.tag === "Mul" && (__self0_3 = self[0], true) && (__self1_2 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Mul", [__self0_3, __self1_2], [impl4, impl4]);
+	}
+	let __self0_4!: Expr;
+	if (!matched && true && self.tag === "Neg" && (__self0_4 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Neg", [__self0_4], [impl4]);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl4 = { fmt: (arg0: Expr, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export function clone3(self: Expr): Expr {
+	let matched: boolean = false;
+	let __self0!: number;
+	if (!matched && true && self.tag === "Number" && (__self0 = self[0], true)) {
+		matched = true;
+		return ({
+			tag: "Number",
+			0: I32.Clone.clone(__self0)
+		} satisfies Expr) as Expr;
+	}
+	let __self0_2!: Expr;
+	let __self1!: Expr;
+	if (!matched && true && self.tag === "Add" && (__self0_2 = self[0], true) && (__self1 = self[1], true)) {
+		matched = true;
+		return ({
+			tag: "Add",
+			0: impl5.clone(__self0_2),
+			1: impl5.clone(__self1)
+		} satisfies Expr) as Expr;
+	}
+	let __self0_3!: Expr;
+	let __self1_2!: Expr;
+	if (!matched && true && self.tag === "Mul" && (__self0_3 = self[0], true) && (__self1_2 = self[1], true)) {
+		matched = true;
+		return ({
+			tag: "Mul",
+			0: impl5.clone(__self0_3),
+			1: impl5.clone(__self1_2)
+		} satisfies Expr) as Expr;
+	}
+	let __self0_4!: Expr;
+	if (!matched && true && self.tag === "Neg" && (__self0_4 = self[0], true)) {
+		matched = true;
+		return ({
+			tag: "Neg",
+			0: impl5.clone(__self0_4)
+		} satisfies Expr) as Expr;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl5 = { clone: (arg0: Expr) => {
+	return clone3(arg0);
+} };
+export function eq(self: Expr, other: Expr): boolean {
+	const enum_: Expr = self;
+	const s: number = enum_.tag === "Number" ? 0 : enum_.tag === "Add" ? 1 : enum_.tag === "Mul" ? 2 : 3;
+	const enum_2: Expr = other;
+	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Number" ? 0 : enum_2.tag === "Add" ? 1 : enum_2.tag === "Mul" ? 2 : 3);
+	let v!: boolean;
+	let __self0!: number;
+	let __arg10!: number;
+	let __self0_2!: Expr;
+	let __self1!: Expr;
+	let __arg10_2!: Expr;
+	let __arg11!: Expr;
+	let __self0_3!: Expr;
+	let __self1_2!: Expr;
+	let __arg10_3!: Expr;
+	let __arg11_2!: Expr;
+	let __self0_4!: Expr;
+	let __arg10_4!: Expr;
+	if (b) {
+		let patternValue: [Expr, Expr] = [self, other] satisfies [Expr, Expr];
+		let matched: boolean = false;
+		if (!matched && true && true && patternValue[0].tag === "Number" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Number" && (__arg10 = patternValue[1][0], true)) {
+			matched = true;
+			v = I32.PartialEq.eq(__self0, __arg10);
+		}
+		if (!matched && true && true && patternValue[0].tag === "Add" && (__self0_2 = patternValue[0][0], true) && (__self1 = patternValue[0][1], true) && true && patternValue[1].tag === "Add" && (__arg10_2 = patternValue[1][0], true) && (__arg11 = patternValue[1][1], true)) {
+			matched = true;
+			v = impl7.eq(__self0_2, __arg10_2) && impl7.eq(__self1, __arg11);
+		}
+		if (!matched && true && true && patternValue[0].tag === "Mul" && (__self0_3 = patternValue[0][0], true) && (__self1_2 = patternValue[0][1], true) && true && patternValue[1].tag === "Mul" && (__arg10_3 = patternValue[1][0], true) && (__arg11_2 = patternValue[1][1], true)) {
+			matched = true;
+			v = impl7.eq(__self0_3, __arg10_3) && impl7.eq(__self1_2, __arg11_2);
+		}
+		if (!matched && true && true && patternValue[0].tag === "Neg" && (__self0_4 = patternValue[0][0], true) && true && patternValue[1].tag === "Neg" && (__arg10_4 = patternValue[1][0], true)) {
+			matched = true;
+			v = impl7.eq(__self0_4, __arg10_4);
+		}
+		if (!matched && true) {
+			matched = true;
+			v = panic("internal error: entered unreachable code");
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		b = v;
+	}
+	return b;
+}
+export const impl7 = { eq: (arg0: Expr, arg1: Expr) => {
+	return eq(arg0, arg1);
+} };
+function simplify(expression: Expr): Expr {
+	let matched: boolean = false;
+	let left!: Expr;
+	let right!: Expr;
+	if (!matched && true && expression.tag === "Add" && (left = expression[0], true) && (right = expression[1], true)) {
+		matched = true;
+		const left2: Expr = simplify(left);
+		const right2: Expr = simplify(right);
+		let patternValue: [Expr, Expr] = [left2, right2] satisfies [Expr, Expr];
+		let matched2: boolean = false;
+		let other!: Expr;
+		if (!matched2 && (false || true && true && patternValue[0].tag === "Number" && patternValue[0][0] === 0 && (other = patternValue[1], true) || true && (other = patternValue[0], true) && true && patternValue[1].tag === "Number" && patternValue[1][0] === 0)) {
+			matched2 = true;
+			return other;
+		}
+		let left3!: number;
+		let right3!: number;
+		if (!matched2 && true && true && patternValue[0].tag === "Number" && (left3 = patternValue[0][0], true) && true && patternValue[1].tag === "Number" && (right3 = patternValue[1][0], true)) {
+			matched2 = true;
+			return ({
+				tag: "Number",
+				0: I32.Add.add(left3, right3)
+			} satisfies Expr) as Expr;
+		}
+		let left4!: Expr;
+		let right4!: Expr;
+		if (!matched2 && true && (left4 = patternValue[0], true) && (right4 = patternValue[1], true)) {
+			matched2 = true;
+			return ({
+				tag: "Add",
+				0: left4,
+				1: right4
+			} satisfies Expr) as Expr;
+		}
+		return panic("internal error: entered unreachable code: no match arm matched");
+	}
+	let left5!: Expr;
+	let right5!: Expr;
+	if (!matched && true && expression.tag === "Mul" && (left5 = expression[0], true) && (right5 = expression[1], true)) {
+		matched = true;
+		const left6: Expr = simplify(left5);
+		const right6: Expr = simplify(right5);
+		let patternValue2: [Expr, Expr] = [left6, right6] satisfies [Expr, Expr];
+		let matched3: boolean = false;
+		if (!matched3 && (false || true && true && patternValue2[0].tag === "Number" && patternValue2[0][0] === 0 && true || true && true && true && patternValue2[1].tag === "Number" && patternValue2[1][0] === 0)) {
+			matched3 = true;
+			return ({
+				tag: "Number",
+				0: 0
+			} satisfies Expr) as Expr;
+		}
+		let other2!: Expr;
+		let alternative: number = -1;
+		if (!matched3 && (false || true && true && patternValue2[0].tag === "Number" && patternValue2[0][0] === 1 && (other2 = patternValue2[1], true) && (alternative = 0, true) || true && (other2 = patternValue2[0], true) && true && patternValue2[1].tag === "Number" && patternValue2[1][0] === 1 && (alternative = 1, true))) {
+			matched3 = true;
+			return other2;
+		}
+		let left7!: number;
+		let right7!: number;
+		if (!matched3 && true && true && patternValue2[0].tag === "Number" && (left7 = patternValue2[0][0], true) && true && patternValue2[1].tag === "Number" && (right7 = patternValue2[1][0], true)) {
+			matched3 = true;
+			return ({
+				tag: "Number",
+				0: I32.Mul.mul(left7, right7)
+			} satisfies Expr) as Expr;
+		}
+		let left8!: Expr;
+		let right8!: Expr;
+		if (!matched3 && true && (left8 = patternValue2[0], true) && (right8 = patternValue2[1], true)) {
+			matched3 = true;
+			return ({
+				tag: "Mul",
+				0: left8,
+				1: right8
+			} satisfies Expr) as Expr;
+		}
+		return panic("internal error: entered unreachable code: no match arm matched");
+	}
+	let inner!: Expr;
+	if (!matched && true && expression.tag === "Neg" && (inner = expression[0], true)) {
+		matched = true;
+		let patternValue3: Expr = simplify(inner);
+		let matched4: boolean = false;
+		let value!: number;
+		if (!matched4 && true && patternValue3.tag === "Number" && (value = patternValue3[0], true)) {
+			matched4 = true;
+			return ({
+				tag: "Number",
+				0: I32.neg(value)
+			} satisfies Expr) as Expr;
+		}
+		let inner2!: Expr;
+		if (!matched4 && true && patternValue3.tag === "Neg" && (inner2 = patternValue3[0], true)) {
+			matched4 = true;
+			return inner2;
+		}
+		let other3!: Expr;
+		if (!matched4 && (other3 = patternValue3, true)) {
+			matched4 = true;
+			return ({
+				tag: "Neg",
+				0: other3
+			} satisfies Expr) as Expr;
+		}
+		return panic("internal error: entered unreachable code: no match arm matched");
+	}
+	let number_!: Expr;
+	if (!matched && (number_ = expression, true)) {
+		matched = true;
+		return number_;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+function boxedValue(value: Expr): number {
+	let matched: boolean = false;
+	let inner!: Expr;
+	if (!matched && true && value.tag === "Neg" && (inner = value[0], true)) {
+		matched = true;
+		let patternValue: Expr = inner;
+		let matched2: boolean = false;
+		let number_!: number;
+		if (!matched2 && true && patternValue.tag === "Number" && (number_ = patternValue[0], true)) {
+			matched2 = true;
+			return I32.neg(number_);
+		}
+		if (!matched2 && true) {
+			matched2 = true;
+			return 0;
+		}
+		return panic("internal error: entered unreachable code: no match arm matched");
+	}
+	let number_2!: number;
+	if (!matched && true && value.tag === "Number" && (number_2 = value[0], true)) {
+		matched = true;
+		return number_2;
+	}
+	if (!matched && true) {
+		matched = true;
+		return 0;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function main(): undefined {
+	const envelopes: Envelope[] = [
+		{
+			id: 3,
+			payload: some(ok(({
+				tag: "Point",
+				x: 4,
+				y: 4
+			} satisfies Payload) as Payload))
+		} satisfies Envelope,
+		{
+			id: 20,
+			payload: some(ok(({
+				tag: "Point",
+				x: -8,
+				y: 6
+			} satisfies Payload) as Payload))
+		} satisfies Envelope,
+		{
+			id: 11,
+			payload: some(ok(({
+				tag: "Text",
+				0: "hello"
+			} satisfies Payload) as Payload))
+		} satisfies Envelope,
+		{
+			id: 12,
+			payload: some(ok(({ tag: "Empty" } satisfies Payload) as Payload))
+		} satisfies Envelope,
+		{
+			id: 13,
+			payload: some(err("bad packet"))
+		} satisfies Envelope,
+		{
+			id: 14,
+			payload: null
+		} satisfies Envelope
+	] satisfies Envelope[];
+	loop: for (const item of envelopes) {
+		const envelope: Envelope = item;
+		let v!: Arguments;
+		const args: [string] = [describe(envelope)] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["describe ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	let payload: Payload = ({
+		tag: "Text",
+		0: "seed"
+	} satisfies Payload) as Payload;
+	let text!: string;
+	if (true && payload.tag === "Text" && (text = payload[0], true)) {
+		let v2!: Arguments;
+		const args3: [string] = [text] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["ref ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	let text2!: Ref<string>;
+	if (true && payload.tag === "Text" && (text2 = fieldRef(payload, 0), true)) {
+		const string_: Ref<string> = text2;
+		string_.v = Str.pushStr(string_.v, "ling");
+	}
+	let v3!: Arguments;
+	const args5: [Payload] = [payload] satisfies [Payload];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl0.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["ref mut ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	loop2: for (const item2 of [
+		Vec.indexRange([] satisfies number[], RangeFull.new()),
+		Vec.indexRange([7] satisfies number[], RangeFull.new()),
+		Vec.indexRange([
+			2,
+			4,
+			2
+		] satisfies number[], RangeFull.new()),
+		Vec.indexRange([
+			1,
+			2,
+			3,
+			4
+		] satisfies number[], RangeFull.new())
+	] satisfies number[][]) {
+		const values: number[] = item2;
+		let v4!: Arguments;
+		const args7: [string] = [sliceDescription(values)] satisfies [string];
+		const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["slice ", "\n"], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+	}
+	const tuple: [number, string, boolean] = [
+		1,
+		"two",
+		true
+	] satisfies [number, string, boolean];
+	let number_!: number;
+	let word!: string;
+	let flag!: boolean;
+	true && (number_ = tuple[0], true) && (word = tuple[1], true) && (flag = tuple[2], true);
+	let first!: number;
+	let last!: number;
+	let middle!: number[];
+	let patternValue: number[] = [
+		10,
+		20,
+		30,
+		40
+	] satisfies number[];
+	let rest!: number[];
+	true && patternValue.length >= 2 && (first = Vec.index(patternValue, 0), true) && (last = Vec.index(patternValue, patternValue.length - 1), true) && (rest = Vec.slice(patternValue, 1, patternValue.length - 1), true) && true && (middle = rest.slice(), true) && true;
+	let v5!: Arguments;
+	const args9: [number, string, boolean, number, number[], number] = [
+		number_,
+		word,
+		flag,
+		first,
+		middle,
+		last
+	] satisfies [number, string, boolean, number, number[], number];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], I32.Display.fmt),
+		Fmt.arg(args9[1], Str.Display.fmt),
+		Fmt.arg(args9[2], Bool.Display.fmt),
+		Fmt.arg(args9[3], I32.Display.fmt),
+		Fmt.arg(args9[4], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args9[5], I32.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"tuple ",
+		" ",
+		" ",
+		" array ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Result<number, string>, Result<number, string>] = [firstPositive([
+		-2,
+		0,
+		8
+	] satisfies number[]), firstPositive([-2, 0] satisfies number[])] satisfies [Result<number, string>, Result<number, string>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(I32.Debug, Str.Debug).fmt), Fmt.arg(args11[1], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"let else ",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	loop3: for (const item3 of [
+		some(ok(2)),
+		some(ok(0)),
+		some(err("retry")),
+		some(err("stop")),
+		null
+	] satisfies Option<Result<number, string>>[]) {
+		const value: Option<Result<number, string>> = item3;
+		let v7!: Arguments;
+		const args13: [string] = [classify(value)] satisfies [string];
+		const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+		v7 = Fmt.compose(["chain ", "\n"], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v7);
+	}
+	let stack: number[] = [
+		4,
+		3,
+		2,
+		1
+	] satisfies number[];
+	let sum: number = 0;
+	loop4: while (true) {
+		let value2!: number;
+		let patternValue2: Option<number> = Vec.pop(stack);
+		if (true && patternValue2 !== null && true && (value2 = patternValue2, true) && true && 1 <= patternValue2 && patternValue2 <= 3) {
+			sum = I32.add(sum, value2);
+		} else {
+			break loop4;
+		}
+	}
+	let v8!: Arguments;
+	const args15: [number, number[]] = [sum, stack] satisfies [number, number[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt), Fmt.arg(args15[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"while let ",
+		" remaining ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const candidates: Option<Result<number, string>>[] = [
+		some(ok(4)),
+		some(ok(-1)),
+		some(err("x")),
+		null
+	] satisfies Option<Result<number, string>>[];
+	loop5: for (const item4 of candidates.slice()) {
+		const candidate: Option<Result<number, string>> = item4;
+		let v9!: Arguments;
+		let v10!: boolean;
+		let matched: boolean = false;
+		let value3!: number;
+		if (!matched && true && candidate !== null && true && candidate.ok && (value3 = candidate.value, true)) {
+			if (I32.PartialEq.eq(I32.rem(value3, 2), 0)) {
+				matched = true;
+				v10 = true;
+			}
+		}
+		if (!matched && true) {
+			matched = true;
+			v10 = false;
+		}
+		if (!matched) {
+			v10 = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const args17: [boolean] = [v10] satisfies [boolean];
+		const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt)] satisfies Argument[];
+		v9 = Fmt.compose(["matches ", "\n"], args18, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v9);
+	}
+	const reference: Payload = ({
+		tag: "Point",
+		x: 2,
+		y: 5
+	} satisfies Payload) as Payload;
+	let matched2: boolean = false;
+	let y!: number;
+	if (!matched2 && true && reference.tag === "Point" && (false || reference.x === 0 || reference.x === 1) && (y = reference.y, true)) {
+		matched2 = true;
+		let v11!: Arguments;
+		const args19: [number] = [y] satisfies [number];
+		const args20: Argument[] = [Fmt.arg(args19[0], I32.Display.fmt)] satisfies Argument[];
+		v11 = Fmt.compose(["near y=", "\n"], args20, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v11);
+	}
+	let x!: number;
+	let y2!: number;
+	if (!matched2 && true && reference.tag === "Point" && true && (x = reference.x, true) && true && 2 <= reference.x && reference.x <= 4 && (y2 = reference.y, true)) {
+		matched2 = true;
+		let v12!: Arguments;
+		const args21: [number, number] = [x, y2] satisfies [number, number];
+		const args22: Argument[] = [Fmt.arg(args21[0], I32.Display.fmt), Fmt.arg(args21[1], I32.Display.fmt)] satisfies Argument[];
+		v12 = Fmt.compose([
+			"range ",
+			",",
+			"\n"
+		], args22, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v12);
+	}
+	if (!matched2 && (false || true && reference.tag === "Text" && true || true && reference.tag === "Empty")) {
+		matched2 = true;
+		print(Fmt.compose(["not a point\n"], [], []));
+	}
+	if (!matched2 && true && reference.tag === "Point") {
+		matched2 = true;
+		print(Fmt.compose(["other point\n"], [], []));
+	}
+	if (!matched2) {
+		panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const boxed: Expr = ({
+		tag: "Neg",
+		0: ({
+			tag: "Number",
+			0: 7
+		} satisfies Expr) as Expr
+	} satisfies Expr) as Expr;
+	let v13!: Arguments;
+	const args23: [number] = [boxedValue(boxed)] satisfies [number];
+	const args24: Argument[] = [Fmt.arg(args23[0], I32.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["boxed ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	const expression: Expr = ({
+		tag: "Add",
+		0: ({
+			tag: "Mul",
+			0: ({
+				tag: "Number",
+				0: 1
+			} satisfies Expr) as Expr,
+			1: ({
+				tag: "Number",
+				0: 9
+			} satisfies Expr) as Expr
+		} satisfies Expr) as Expr,
+		1: ({
+			tag: "Neg",
+			0: ({
+				tag: "Neg",
+				0: ({
+					tag: "Number",
+					0: 0
+				} satisfies Expr) as Expr
+			} satisfies Expr) as Expr
+		} satisfies Expr) as Expr
+	} satisfies Expr) as Expr;
+	let v14!: Arguments;
+	const args25: [Expr, Expr] = [expression, simplify(impl5.clone(expression))] satisfies [Expr, Expr];
+	const args26: Argument[] = [Fmt.arg(args25[0], impl4.fmt), Fmt.arg(args25[1], impl4.fmt)] satisfies Argument[];
+	v14 = Fmt.compose([
+		"simplify ",
+		" -> ",
+		"\n"
+	], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	return;
+}
+export function panicCaseLetElse(): undefined {
+	let value!: number;
+	let patternValue: Result<number, string> = firstPositive([-3, 0] satisfies number[]);
+	if (!(true && patternValue.ok && (value = patternValue.value, true))) {
+		panic(format(Fmt.compose(["positive value required"], [], [])));
+	}
+	let v!: Arguments;
+	const args: [number] = [value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

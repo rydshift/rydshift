@@ -1,0 +1,420 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Usize, F64, Str, Fmt, format, print, Vec, some, panic, Iter } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+export function testAssignmentOperators(counterValue: number, incrementAmount: number): number {
+	let totalScore: number = 0;
+	let bonusPoints: number = 10;
+	let _multiplierRate: number = 1.5;
+	let remainingLives: number = 3;
+	totalScore = I32.add(totalScore, incrementAmount);
+	bonusPoints = I32.sub(bonusPoints, 2);
+	counterValue = I32.mul(counterValue, 3);
+	remainingLives = I32.div(remainingLives, 2);
+	totalScore = I32.rem(totalScore, 100);
+	totalScore = I32.add(totalScore, I32.Add.add(I32.Mul.mul(bonusPoints, 2), incrementAmount));
+	_multiplierRate = _multiplierRate * (counterValue / 10);
+	const _unusedBonus: number = I32.sub(bonusPoints, I32.Mul.mul(I32.Add.add(remainingLives, 1), 2));
+	return totalScore;
+}
+export function calculateComplexMath(baseValue: number, powerFactor: number, adjustmentRate: number): number {
+	const calculationStep: number = F64.Mul.mul(powerFactor, 2);
+	let resultValue: number = F64.Mul.mul(F64.Add.add(baseValue, calculationStep), adjustmentRate);
+	resultValue = resultValue + F64.Mul.mul(F64.sqrt(powerFactor), baseValue) / 3;
+	resultValue = resultValue - F64.Add.add(F64.powi(adjustmentRate, 2), calculationStep) / 2;
+	const integerPart: number = I32.cast(resultValue, "f64");
+	const fractionalPart: number = resultValue - integerPart;
+	const finalAdjustment: number = F64.Add.add(F64.Mul.mul(integerPart, .1), F64.Mul.mul(fractionalPart, 2));
+	resultValue = resultValue + finalAdjustment;
+	return resultValue;
+}
+export type CalculationState = {
+	currentValue: number;
+	operationCount: number;
+	isActive: boolean;
+	lastResult: Option<number>;
+};
+export const CalculationState = {
+	newInstance: function(initialValue: number): CalculationState {
+		return {
+			currentValue: initialValue,
+			operationCount: 0,
+			isActive: true,
+			lastResult: null
+		} satisfies CalculationState;
+	},
+	performCalculation: function(self: CalculationState, inputValue: number, operationType: number): number {
+		self.operationCount = I32.add(self.operationCount, 1);
+		const previousValue: number = self.currentValue;
+		let matched: boolean = false;
+		if (!matched && operationType === 1) {
+			matched = true;
+			self.currentValue = self.currentValue + inputValue;
+			self.currentValue = self.currentValue * 1.1;
+		}
+		if (!matched && operationType === 2) {
+			matched = true;
+			self.currentValue = self.currentValue - inputValue;
+			self.currentValue = self.currentValue / 1.05;
+		}
+		if (!matched && operationType === 3) {
+			matched = true;
+			self.currentValue = self.currentValue * inputValue;
+			const bonusFactor: number = self.operationCount / 10;
+			self.currentValue = self.currentValue + bonusFactor;
+		}
+		if (!matched && operationType === 4) {
+			matched = true;
+			if (!F64.PartialEq.eq(inputValue, 0)) {
+				self.currentValue = self.currentValue / inputValue;
+				self.currentValue = self.currentValue - .1;
+			}
+		}
+		if (!matched && true) {
+			matched = true;
+			const tempResult: number = F64.Add.add(previousValue, inputValue) / 2;
+			const value: number = F64.Add.add(F64.Mul.mul(tempResult, .9), F64.Mul.mul(self.operationCount, .01));
+			self.currentValue = value;
+		}
+		if (!matched) {
+			panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const value2: Option<number> = some(previousValue);
+		self.lastResult = value2;
+		return self.currentValue;
+	},
+	applyPercentageChange: function(self: CalculationState, percentageValue: number): undefined {
+		const changeAmount: number = F64.Mul.mul(self.currentValue, percentageValue / 100);
+		self.currentValue = self.currentValue + changeAmount;
+		const ordering: Option<OrderingType> = F64.PartialOrd.partialCmp(self.currentValue, 1e3);
+		if (false || ordering === "Greater") {
+			self.currentValue = self.currentValue * .95;
+			return;
+		} else {
+			const ordering2: Option<OrderingType> = F64.PartialOrd.partialCmp(self.currentValue, 10);
+			if (false || ordering2 === "Less") {
+				self.currentValue = self.currentValue + 5;
+				return;
+			}
+		}
+	},
+	getWeightedAverage: function(self: CalculationState, otherValues: number[], weightFactors: number[]): number {
+		let totalWeighted: number = 0;
+		let totalWeights: number = 0;
+		loop: for (const item of Iter.enumerate(Vec.iter(otherValues))) {
+			const item2: [number, number] = item;
+			let i!: number;
+			let value!: number;
+			const patternValue = item2;
+			true && (i = patternValue[0], true) && (value = patternValue[1], true);
+			const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(i, Vec.len(weightFactors));
+			if (false || ordering === "Less") {
+				const weight: number = Vec.index(weightFactors, i);
+				totalWeighted = totalWeighted + value * weight;
+				totalWeights = totalWeights + weight;
+			}
+		}
+		totalWeighted = totalWeighted + F64.Mul.mul(self.currentValue, 2);
+		totalWeights = totalWeights + 2;
+		const ordering2: Option<OrderingType> = F64.PartialOrd.partialCmp(totalWeights, 0);
+		if (false || ordering2 === "Greater") {
+			return totalWeighted / totalWeights;
+		} else {
+			return self.currentValue;
+		}
+	}
+};
+export function processArrayOperations(inputNumbers: number[], scaleFactor: number): number[] {
+	let resultList: number[] = Vec.new() satisfies number[];
+	let runningTotal: number = 0;
+	loop: for (const item of inputNumbers) {
+		const currentNumber: number = item;
+		const scaledValue: number = F64.Mul.mul(currentNumber, scaleFactor);
+		runningTotal = runningTotal + scaledValue;
+		const processedValue: number = F64.Add.add(scaledValue, runningTotal) / 2;
+		const finalValue: number = F64.Add.add(F64.Mul.mul(processedValue, 1.1), F64.Mul.mul(currentNumber, .01));
+		Vec.push(resultList, finalValue);
+	}
+	return resultList;
+}
+export function demonstrateTypeCasting(integerValue: number, floatValue: number, stringValue: string): string {
+	const intToFloat: number = integerValue;
+	const floatToInt: number = I32.cast(floatValue, "f64");
+	const calculationResult: number = F64.Mul.mul(F64.Add.add(intToFloat, floatValue), 2);
+	const mixedCalculation: number = I32.Add.add(integerValue, floatToInt) / 3;
+	const percentageValue: number = F64.Mul.mul(mixedCalculation / calculationResult, 100);
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number, number, number, string] = [
+		integerValue,
+		calculationResult,
+		percentageValue,
+		stringValue
+	] satisfies [number, number, number, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], I32.Display.fmt),
+		Fmt.arg(args[1], F64.Display.fmt),
+		Fmt.arg(args[2], F64.Display.fmt),
+		Fmt.arg(args[3], Str.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"Original: ",
+		", Calculated: ",
+		", Percentage: ",
+		"%, String: ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: 2,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: 1,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = format(v2);
+	return v;
+}
+export function main(): undefined {
+	let calcState: CalculationState = CalculationState.newInstance(100);
+	const result1: number = testAssignmentOperators(5, 10);
+	let v!: Arguments;
+	const args: [number] = [result1] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["Assignment test result: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const result2: number = calculateComplexMath(50, 3, 1.2);
+	let v2!: Arguments;
+	const args3: [number] = [result2] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], F64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["Complex math result: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: 2,
+		debugHex: null
+	}]);
+	print(v2);
+	const calcResult: number = CalculationState.performCalculation(calcState, 25, 1);
+	CalculationState.applyPercentageChange(calcState, 15);
+	let v3!: Arguments;
+	const args5: [number] = [calcResult] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], F64.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["Calculation state result: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: 2,
+		debugHex: null
+	}]);
+	print(v3);
+	const numbers: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[];
+	const processed: number[] = processArrayOperations(numbers, 2.5);
+	let v4!: Arguments;
+	const args7: [number[]] = [processed] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(F64.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["Processed array: ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const castResult: string = demonstrateTypeCasting(42, 3.4, Fmt.display("test", Str.Display.fmt));
+	let v5!: Arguments;
+	const args9: [string] = [castResult] satisfies [string];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["Type casting result: ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [testAssignmentOperators(0, 0)] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], I32.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["test_assignment_operators(0, 0) = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number] = [calculateComplexMath(0, 0, 0)] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], F64.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["calculate_complex_math(0.0, 0.0, 0.0) = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	loop: for (const item of [
+		2,
+		3,
+		4,
+		99
+	] satisfies number[]) {
+		const operationType: number = item;
+		let v8!: Arguments;
+		const args15: [number] = [CalculationState.performCalculation(calcState, 2, operationType)] satisfies [number];
+		const args16: Argument[] = [Fmt.arg(args15[0], F64.Debug.fmt)] satisfies Argument[];
+		v8 = Fmt.compose(["calc_state.perform_calculation(operation) = ", "\n"], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v8);
+	}
+	let v9!: Arguments;
+	const args17: [number] = [CalculationState.getWeightedAverage(calcState, [10, 20] satisfies number[], [1, 3] satisfies number[])] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], F64.Debug.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["calc_state.get_weighted_average(...) = ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [number] = [CalculationState.getWeightedAverage(calcState, Vec.new() satisfies number[], Vec.new() satisfies number[])] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], F64.Debug.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["calc_state.get_weighted_average(empty) = ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [number[]] = [processArrayOperations(Vec.new() satisfies number[], 2.5)] satisfies [number[]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(F64.Debug).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["process_array_operations(empty) = ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [string] = [demonstrateTypeCasting(-4, 2.5, "")] satisfies [string];
+	const args24: Argument[] = [Fmt.arg(args23[0], Str.Debug.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["demonstrate_type_casting(...) = ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	return;
+}

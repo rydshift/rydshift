@@ -1,0 +1,10 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32 } from "@rydshift/mirror";
+export function helper(): number {
+	return 7;
+}
+export function scale(value: number): number {
+	return I32.Mul.mul(value, 3);
+}

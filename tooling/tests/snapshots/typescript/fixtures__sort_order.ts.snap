@@ -1,0 +1,1028 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U8, U32, U64, Usize, Bool, Char, Str, Fmt, format, print, Vec, Cmp, some, panic, unwinding, Result, Tuple, Range, RefRecord, Cell, Ordering, RangeTo, Iter } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
+function dropGlue0(value: Key): void {
+	drop(value);
+}
+function dropGlue1(value: Noisy): void {
+	drop_2(value);
+}
+function dropGlue2(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element);
+	});
+}
+type Loud = {
+	0: number;
+};
+export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
+}
+export const impl0 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function eq(self: Loud, other: Loud): boolean {
+	return U32.PartialEq.eq(self[0], other[0]);
+}
+export const impl2 = { eq: (arg0: Loud, arg1: Loud) => {
+	return eq(arg0, arg1);
+} };
+export function assertFieldsAreEq(self: Loud): undefined {
+	return;
+}
+export function partialCmp(self: Loud, other: Loud): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export function lt(self: Loud, other: Loud): boolean {
+	let v!: Arguments;
+	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"lt ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self[0], other[0]);
+	return false || ordering === "Less";
+}
+export function le(self: Loud, other: Loud): boolean {
+	let v!: Arguments;
+	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"le ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self[0], other[0]);
+	return false || ordering === "Less" || ordering === "Equal";
+}
+export const impl4 = {
+	partialCmp: (arg0: Loud, arg1: Loud) => {
+		return partialCmp(arg0, arg1);
+	},
+	lt: (arg0: Loud, arg1: Loud) => {
+		return lt(arg0, arg1);
+	},
+	le: (arg0: Loud, arg1: Loud) => {
+		return le(arg0, arg1);
+	}
+};
+export function cmp(self: Loud, other: Loud): OrderingType {
+	let v!: Arguments;
+	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"cmp ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return U32.Ord.cmp(self[0], other[0]);
+}
+export const impl5 = { cmp: (arg0: Loud, arg1: Loud) => {
+	return cmp(arg0, arg1);
+} };
+type Key = {
+	0: number;
+};
+export function eq2(self: Key, other: Key): boolean {
+	return U32.PartialEq.eq(self[0], other[0]);
+}
+export const impl7 = { eq: (arg0: Key, arg1: Key) => {
+	return eq2(arg0, arg1);
+} };
+export function assertFieldsAreEq2(self: Key): undefined {
+	return;
+}
+export function partialCmp2(self: Key, other: Key): Option<OrderingType> {
+	return some(cmp2(self, other));
+}
+export const impl9 = { partialCmp: (arg0: Key, arg1: Key) => {
+	return partialCmp2(arg0, arg1);
+} };
+export function cmp2(self: Key, other: Key): OrderingType {
+	return U32.Ord.cmp(self[0], other[0]);
+}
+export const impl10 = { cmp: (arg0: Key, arg1: Key) => {
+	return cmp2(arg0, arg1);
+} };
+export function drop(self: Key): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop key ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Noisy = {
+	0: number;
+};
+export function drop_2(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Nothing = {};
+export function eq3(self: Nothing, other: Nothing): boolean {
+	return true;
+}
+export const impl14 = { eq: (arg0: Nothing, arg1: Nothing) => {
+	return eq3(arg0, arg1);
+} };
+export function partialCmp3(self: Nothing, other: Nothing): Option<OrderingType> {
+	return some(cmp3(self, other));
+}
+export const impl16 = { partialCmp: (arg0: Nothing, arg1: Nothing) => {
+	return partialCmp3(arg0, arg1);
+} };
+export function cmp3(self: Nothing, _other: Nothing): OrderingType {
+	print(Fmt.compose(["compared nothing\n"], [], []));
+	return Ordering.Equal;
+}
+export const impl17 = { cmp: (arg0: Nothing, arg1: Nothing) => {
+	return cmp3(arg0, arg1);
+} };
+function scrambled(count: number): number[] {
+	return Iter.collectVec(Iter.map(Range.new(0, count), (index: number): number => {
+		return U32.rem(U32.wrappingMul(index, 2654435761), 97);
+	}));
+}
+function pairs(): [number, string][] {
+	return Iter.collectVec(Iter.map(Range.new(0, 40), (index: number): [number, string] => {
+		return [U32.rem(index, 3), Char.fromU8(U8.Add.add(97, Result.unwrapOr(U8.tryCast(U32.rem(index, 26), "u32"), 0)))] satisfies [number, string];
+	}));
+}
+export function main(): undefined {
+	let louds: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter(scrambled(6), void 0, "positional"), (argument0) => {
+		return { 0: argument0 };
+	}));
+	Vec.sort(louds, impl4, {
+		size: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::sort_order::Loud"
+	});
+	let v!: Arguments;
+	const args: [Loud[]] = [louds] satisfies [Loud[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let louds2: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter(scrambled(24), void 0, "positional"), (argument0) => {
+		return { 0: argument0 };
+	}));
+	Vec.sortUnstable(louds2, impl4, {
+		size: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::sort_order::Loud"
+	});
+	let v2!: Arguments;
+	const args3: [Loud[]] = [louds2] satisfies [Loud[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let byKey: [number, string][] = pairs();
+	Vec.sortUnstableByKey(byKey, (pair: [number, string]): number => {
+		return pair[0];
+	}, U32.PartialOrd, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "(u32, char)"
+	});
+	let v3!: Arguments;
+	const args5: [[number, string][]] = [byKey] satisfies [[number, string][]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[number, string]>([U32.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let by: [number, string][] = pairs();
+	Vec.sortUnstableBy(by, (left: [number, string], right: [number, string]): OrderingType => {
+		return Ordering.then_(U32.Ord.cmp(right[0], left[0]), Char.Ord.cmp(left[1], right[1]));
+	}, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "(u32, char)"
+	});
+	let v4!: Arguments;
+	const args7: [[number, string][]] = [by] satisfies [[number, string][]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[number, string]>([U32.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let stable: [number, string][] = pairs();
+	Vec.sortByKey(stable, (pair2: [number, string]): number => {
+		return pair2[0];
+	}, U32.PartialOrd, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "(u32, char)"
+	});
+	let v5!: Arguments;
+	const args9: [[number, string][]] = [stable] satisfies [[number, string][]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[number, string]>([U32.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let calls: number = 0;
+	let counted: number[] = scrambled(300);
+	Vec.sortBy(counted, (left2: number, right2: number): OrderingType => {
+		calls = I32.add(calls, 1);
+		return U32.Ord.cmp(left2, right2);
+	}, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "u32"
+	});
+	let v6!: Arguments;
+	const args11: [number[], number] = [Vec.indexRange(counted, RangeTo.new(10)), calls] satisfies [number[], number];
+	const args12: Argument[] = [Fmt.arg(args11[1], I32.Display.fmt), Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"stable ",
+		" comparisons, ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	calls = 0;
+	let counted2: number[] = scrambled(300);
+	Vec.sortUnstableBy(counted2, (left3: number, right3: number): OrderingType => {
+		calls = I32.add(calls, 1);
+		return U32.Ord.cmp(left3, right3);
+	}, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "u32"
+	});
+	let v7!: Arguments;
+	const args13: [number[], number] = [Vec.indexRange(counted2, RangeTo.new(10)), calls] satisfies [number[], number];
+	const args14: Argument[] = [Fmt.arg(args13[1], I32.Display.fmt), Fmt.arg(args13[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"unstable ",
+		" comparisons, ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let wide: bigint[][] = Iter.collectVec(Iter.map(Vec.intoIter(scrambled(50), void 0, "positional"), (value: number): bigint[] => {
+		const repeat: bigint = U64.cast(value, "u32");
+		return Array.from({ length: 13 }, () => {
+			return repeat;
+		});
+	}));
+	calls = 0;
+	Vec.sortUnstableBy(wide, (left4: bigint[], right4: bigint[]): OrderingType => {
+		calls = I32.add(calls, 1);
+		return U64.Ord.cmp(Vec.index(left4, 0), Vec.index(right4, 0));
+	}, {
+		size: 104,
+		copy: true,
+		freeze: true,
+		name: "[u64; 13]"
+	});
+	let v8!: Arguments;
+	const args15: [number] = [calls] satisfies [number];
+	const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["wide ", " comparisons\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let cells: Cell<number>[] = Vec.new() satisfies Cell<number>[];
+	loop: for (const item of scrambled(30)) {
+		const value2: number = item;
+		Vec.push(cells, Cell.new(value2));
+	}
+	calls = 0;
+	Vec.sortBy(cells, (left5: Cell<number>, right5: Cell<number>): OrderingType => {
+		calls = I32.add(calls, 1);
+		return U32.Ord.cmp(Cell.get(left5), Cell.get(right5));
+	}, {
+		size: 4,
+		copy: false,
+		freeze: false,
+		name: "core::cell::Cell<u32>"
+	});
+	let v9!: Arguments;
+	const args17: [number, number] = [Cell.get(Vec.index(cells, 0)), calls] satisfies [number, number];
+	const args18: Argument[] = [Fmt.arg(args17[1], I32.Display.fmt), Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"cells ",
+		" comparisons, first ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let nothing: Nothing[] = [
+		{} satisfies Nothing,
+		{} satisfies Nothing,
+		{} satisfies Nothing
+	] satisfies Nothing[];
+	const slice: Nothing[] = nothing;
+	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), impl16, {
+		size: 0,
+		copy: false,
+		freeze: true,
+		name: "fixtures::sort_order::Nothing"
+	});
+	const slice2: Nothing[] = nothing;
+	Vec.sortUnstable(Vec.sliceMut(slice2, 0, Vec.len(slice2)), impl16, {
+		size: 0,
+		copy: false,
+		freeze: true,
+		name: "fixtures::sort_order::Nothing"
+	});
+	print(Fmt.compose(["sorted nothing\n"], [], []));
+	let keyed: number[] = [
+		3,
+		1,
+		2
+	] satisfies number[];
+	Vec.sortByKey(keyed, (value3: number): Key => {
+		return { 0: value3 } satisfies Key;
+	}, impl9, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "u32"
+	}, dropGlue0);
+	let v10!: Arguments;
+	const args19: [number[]] = [keyed] satisfies [number[]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let cached: number[] = [
+		3,
+		1,
+		2,
+		1
+	] satisfies number[];
+	Vec.sortByCachedKey(cached, (value4: number): Key => {
+		return { 0: value4 } satisfies Key;
+	}, impl9, {
+		size: 8,
+		copy: false,
+		freeze: true,
+		name: "(fixtures::sort_order::Key, u32)"
+	}, {
+		size: 16,
+		copy: false,
+		freeze: true,
+		name: "(fixtures::sort_order::Key, usize)"
+	}, dropGlue0);
+	let v11!: Arguments;
+	const args21: [number[]] = [cached] satisfies [number[]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let selected: number[] = scrambled(30);
+	let before!: number[] | SliceMut<number>;
+	let nth!: Ref<number>;
+	let after!: number[] | SliceMut<number>;
+	const patternValue = Vec.selectNthUnstable(selected, 12, U32.PartialOrd, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "u32"
+	});
+	true && (before = patternValue[0], true) && (nth = patternValue[1], true) && (after = patternValue[2], true);
+	let v12!: Arguments;
+	const args23: [number, number, Ref<number>] = [
+		Vec.len(before),
+		Vec.len(after),
+		nth
+	] satisfies [number, number, Ref<number>];
+	const args24: Argument[] = [
+		Fmt.arg(args23[0], Usize.Display.fmt),
+		Fmt.arg(args23[2], RefRecord.fmt(U32.Display).fmt),
+		Fmt.arg(args23[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args24, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v12);
+	let selected2: [number, string][] = pairs();
+	let nth2!: Ref<[number, string]>;
+	const patternValue2 = Vec.selectNthUnstableByKey(selected2, 20, (pair3: [number, string]): number => {
+		return pair3[0];
+	}, U32.PartialOrd, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "(u32, char)"
+	});
+	true && true && (nth2 = patternValue2[1], true) && true;
+	let v13!: Arguments;
+	const args25: [Ref<[number, string]>] = [nth2] satisfies [Ref<[number, string]>];
+	const args26: Argument[] = [Fmt.arg(args25[0], RefRecord.fmt(Tuple.Debug<[number, string]>([U32.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	const value5: [number, string] = [9, "z"] satisfies [number, string];
+	nth2.v = value5;
+	let v14!: Arguments;
+	const args27: [[number, string][]] = [Vec.indexRange(selected2, Range.new(18, 23))] satisfies [[number, string][]];
+	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(Tuple.Debug<[number, string]>([U32.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let louds3: Loud[] = Iter.collectVec(Iter.map(Range.new(0, 4), (argument0) => {
+		return { 0: argument0 };
+	}));
+	Vec.selectNthUnstableByObjects(louds3, 1, (left6: Loud, right6: Loud): OrderingType => {
+		return U32.Ord.cmp(right6[0], left6[0]);
+	}, {
+		size: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::sort_order::Loud"
+	});
+	let v15!: Arguments;
+	const args29: [Loud[]] = [louds3] satisfies [Loud[]];
+	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	const louds4: Loud[] = Iter.collectVec(Iter.map(Range.new(0, 40), (index: number): Loud => {
+		const c: boolean = U32.PartialEq.eq(index, 3);
+		let v18!: number;
+		if (c) {
+			v18 = 0;
+		} else {
+			v18 = index;
+		}
+		return { 0: v18 } satisfies Loud;
+	}));
+	let v19!: Arguments;
+	const args31: [boolean] = [Vec.isSorted(louds4, impl4)] satisfies [boolean];
+	const args32: Argument[] = [Fmt.arg(args31[0], Bool.Display.fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	let v20!: Arguments;
+	const args33: [boolean] = [Iter.isSorted(Vec.iter(louds4), impl4)] satisfies [boolean];
+	const args34: Argument[] = [Fmt.arg(args33[0], Bool.Display.fmt)] satisfies Argument[];
+	v20 = Fmt.compose(["", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v20);
+	let v21!: Arguments;
+	const args35: [boolean] = [Vec.isSortedBy([
+		1,
+		2,
+		2,
+		5
+	] satisfies number[], (left7: number, right7: number): boolean => {
+		return Cmp.lt(I32.PartialOrd, left7, right7);
+	})] satisfies [boolean];
+	const args36: Argument[] = [Fmt.arg(args35[0], Bool.Display.fmt)] satisfies Argument[];
+	v21 = Fmt.compose(["", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v21);
+	let v22!: Arguments;
+	const args37: [boolean] = [Iter.isSortedBy(Vec.iter([
+		4,
+		2,
+		1
+	] satisfies number[]), (left8: number, right8: number): boolean => {
+		return Cmp.ge(I32.PartialOrd, left8, right8);
+	})] satisfies [boolean];
+	const args38: Argument[] = [Fmt.arg(args37[0], Bool.Display.fmt)] satisfies Argument[];
+	v22 = Fmt.compose(["", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v22);
+	let v23!: Arguments;
+	const args39: [boolean] = [Vec.isSortedByKey([
+		"a",
+		"bb",
+		"ccc"
+	] satisfies string[], (text: string): number => {
+		return Str.len(text);
+	}, Usize.PartialOrd)] satisfies [boolean];
+	const args40: Argument[] = [Fmt.arg(args39[0], Bool.Display.fmt)] satisfies Argument[];
+	v23 = Fmt.compose(["", "\n"], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v23);
+	let v24!: Arguments;
+	const args41: [boolean] = [Iter.isSortedByKey(Vec.iter([
+		3,
+		1,
+		2
+	] satisfies number[]), (value6: number): Key => {
+		return { 0: value6 } satisfies Key;
+	}, impl9, dropGlue0)] satisfies [boolean];
+	const args42: Argument[] = [Fmt.arg(args41[0], Bool.Display.fmt)] satisfies Argument[];
+	v24 = Fmt.compose(["", "\n"], args42, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v24);
+	return;
+}
+export function panicCaseComparisonPanics(): undefined {
+	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter(scrambled(40), void 0, "positional"), (argument0) => {
+		return { 0: argument0 };
+	}), dropGlue1);
+	{
+		let unwound = false;
+		try {
+			let calls: number = 0;
+			Vec.sortBy(values, (left: Noisy, right: Noisy): OrderingType => {
+				calls = I32.add(calls, 1);
+				if (I32.PartialEq.eq(calls, 70)) {
+					let v!: Arguments;
+					const args: [number] = [calls] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["comparison ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panic(format(v));
+				}
+				return U32.Ord.cmp(left[0], right[0]);
+			}, {
+				size: 4,
+				copy: false,
+				freeze: true,
+				name: "fixtures::sort_order::Noisy"
+			});
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue2(values);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue2(values);
+			}
+		}
+	}
+}
+export function panicCaseUnstableComparisonPanics(): undefined {
+	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter(scrambled(40), void 0, "positional"), (argument0) => {
+		return { 0: argument0 };
+	}), dropGlue1);
+	{
+		let unwound = false;
+		try {
+			let calls: number = 0;
+			Vec.sortUnstableBy(values, (left: Noisy, right: Noisy): OrderingType => {
+				calls = I32.add(calls, 1);
+				if (I32.PartialEq.eq(calls, 90)) {
+					let v!: Arguments;
+					const args: [number] = [calls] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["comparison ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panic(format(v));
+				}
+				return U32.Ord.cmp(left[0], right[0]);
+			}, {
+				size: 4,
+				copy: false,
+				freeze: true,
+				name: "fixtures::sort_order::Noisy"
+			});
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue2(values);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue2(values);
+			}
+		}
+	}
+}
+export function panicCaseNoTotalOrder(): undefined {
+	let values: number[] = scrambled(40);
+	let flip: boolean = false;
+	Vec.sortBy(values, (_: number, _2: number): OrderingType => {
+		flip = !flip;
+		if (flip) {
+			return Ordering.Less;
+		} else {
+			return Ordering.Greater;
+		}
+	}, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "u32"
+	});
+	let v!: Arguments;
+	const args: [number[]] = [values] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseSelectPastTheEnd(): undefined {
+	let values: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	const slice: number[] = values;
+	Vec.selectNthUnstable(Vec.sliceMut(slice, 0, Vec.len(slice)), 5, I32.PartialOrd, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	});
+	return;
+}
+export function panicCaseCachedKeyPanics(): undefined {
+	let values: number[] = [
+		4,
+		2,
+		9,
+		1
+	] satisfies number[];
+	Vec.sortByCachedKey(values, (value: number): Key => {
+		if (U32.PartialEq.eq(value, 9)) {
+			panic(format(Fmt.compose(["no key for 9"], [], [])));
+		}
+		return { 0: value } satisfies Key;
+	}, impl9, {
+		size: 8,
+		copy: false,
+		freeze: true,
+		name: "(fixtures::sort_order::Key, u32)"
+	}, {
+		size: 16,
+		copy: false,
+		freeze: true,
+		name: "(fixtures::sort_order::Key, usize)"
+	}, dropGlue0);
+	return;
+}

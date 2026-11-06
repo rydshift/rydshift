@@ -1,0 +1,273 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Fmt, Formatter, print, panic, Tuple } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+type Pair = "Left" | "Right";
+export function fmt(self: Pair, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Left") {
+		matched = true;
+		v = "Left";
+	}
+	if (!matched && self === "Right") {
+		matched = true;
+		v = "Right";
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export const impl0 = { fmt: (arg0: Pair, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Pair): Pair {
+	return self;
+}
+export const impl2 = { clone: (arg0: Pair) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Pair): Pair => {
+	return value;
+} };
+type Weekday = "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday";
+export function fmt2(self: Weekday, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: number;
+	let matched: boolean = false;
+	if (!matched && self === "Sunday") {
+		matched = true;
+		v = 0;
+	}
+	if (!matched && self === "Monday") {
+		matched = true;
+		v = 7;
+	}
+	if (!matched && self === "Tuesday") {
+		matched = true;
+		v = 14;
+	}
+	if (!matched && self === "Wednesday") {
+		matched = true;
+		v = 22;
+	}
+	if (!matched && self === "Thursday") {
+		matched = true;
+		v = 32;
+	}
+	if (!matched && self === "Friday") {
+		matched = true;
+		v = 41;
+	}
+	if (!matched && self === "Saturday") {
+		matched = true;
+		v = 48;
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.debugCLikeEnumWriteStr(s, "Sunday Monday Tuesday Wednesday Thursday Friday Saturday", v);
+}
+export const impl4 = { fmt: (arg0: Weekday, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function clone2(self: Weekday): Weekday {
+	return self;
+}
+export const impl6 = { clone: (arg0: Weekday) => {
+	return clone2(arg0);
+} };
+export const impl7 = { clone: (value: Weekday): Weekday => {
+	return value;
+} };
+type Named = "Ä" | "Ünïcode" | "Ascii";
+export function fmt3(self: Named, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Ä") {
+		matched = true;
+		v = "Ä";
+	}
+	if (!matched && self === "Ünïcode") {
+		matched = true;
+		v = "Ünïcode";
+	}
+	if (!matched && self === "Ascii") {
+		matched = true;
+		v = "Ascii";
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export const impl8 = { fmt: (arg0: Named, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export function clone3(self: Named): Named {
+	return self;
+}
+export const impl10 = { clone: (arg0: Named) => {
+	return clone3(arg0);
+} };
+export const impl11 = { clone: (value: Named): Named => {
+	return value;
+} };
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [Pair, Pair] = [("Left" satisfies Pair) as Pair, ("Right" satisfies Pair) as Pair] satisfies [Pair, Pair];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt), Fmt.arg(args[1], impl0.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	loop: for (const item of [
+		("Sunday" satisfies Weekday) as Weekday,
+		("Monday" satisfies Weekday) as Weekday,
+		("Tuesday" satisfies Weekday) as Weekday,
+		("Wednesday" satisfies Weekday) as Weekday,
+		("Thursday" satisfies Weekday) as Weekday,
+		("Friday" satisfies Weekday) as Weekday,
+		("Saturday" satisfies Weekday) as Weekday
+	] satisfies Weekday[]) {
+		const day: Weekday = item;
+		let v2!: Arguments;
+		const args3: [Weekday] = [day] satisfies [Weekday];
+		const args4: Argument[] = [Fmt.arg(args3[0], impl4.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" [",
+			"] [",
+			"]\n"
+		], args4, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 0,
+				fill: " ",
+				align: "right",
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: 12,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 0,
+				fill: " ",
+				align: "left",
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: 12,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v2);
+	}
+	let v3!: Arguments;
+	const args5: [Named, Named, Named] = [
+		("Ä" satisfies Named) as Named,
+		("Ünïcode" satisfies Named) as Named,
+		("Ascii" satisfies Named) as Named
+	] satisfies [Named, Named, Named];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], impl8.fmt),
+		Fmt.arg(args5[1], impl8.fmt),
+		Fmt.arg(args5[2], impl8.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [[Weekday, Pair]] = [[("Friday" satisfies Weekday) as Weekday, ("Left" satisfies Pair) as Pair] satisfies [Weekday, Pair]] satisfies [[Weekday, Pair]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[Weekday, Pair]>([impl4, impl0]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}

@@ -1,0 +1,1286 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, I64, U8, F64, Bool, Str, Fmt, format, print, Vec, panic, unwinding, ref, deref, Future, Waker, Context } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
+import { add, multiply, isEven } from "./advanced_features/math_utils.ts";
+export function testBigintLiterals(): bigint {
+	const bigI64: bigint = 9007199254740993n;
+	const bigU64: bigint = 18446744073709551615n;
+	const bigI128: bigint = 170141183460469231731687303715884105727n;
+	const bigU128: bigint = 340282366920938463463374607431768211455n;
+	const _integerBoundaries: [bigint, bigint, bigint] = [
+		bigU64,
+		bigI128,
+		bigU128
+	] satisfies [bigint, bigint, bigint];
+	return bigI64;
+}
+export function testBigintArithmetic(): bigint {
+	const a: bigint = 1000000000000n;
+	const b: bigint = 2000000000000n;
+	return I64.Add.add(a, b);
+}
+var STATIC_NUMBERCell: {
+	v: number;
+} | undefined;
+export function STATIC_NUMBER(): number {
+	if (STATIC_NUMBERCell === void 0) {
+		STATIC_NUMBERCell = { v: 42 };
+	}
+	return STATIC_NUMBERCell.v;
+}
+var STATIC_STRINGCell: {
+	v: string;
+} | undefined;
+export function STATIC_STRING(): string {
+	if (STATIC_STRINGCell === void 0) {
+		STATIC_STRINGCell = { v: "Hello, World!" };
+	}
+	return STATIC_STRINGCell.v;
+}
+var MUTABLE_STATICCell: {
+	v: number;
+} | undefined;
+export function MUTABLE_STATIC(): {
+	v: number;
+} {
+	if (MUTABLE_STATICCell === void 0) {
+		MUTABLE_STATICCell = { v: 0 };
+	}
+	return MUTABLE_STATICCell;
+}
+export function getStaticNumber(): number {
+	return STATIC_NUMBER();
+}
+export function getStaticString(): string {
+	return STATIC_STRING();
+}
+export type Message = {
+	readonly tag: "Quit";
+} | {
+	readonly tag: "Move";
+	x: number;
+	y: number;
+} | {
+	readonly tag: "Write";
+	0: string;
+} | {
+	readonly tag: "ChangeColor";
+	r: number;
+	g: number;
+	b: number;
+};
+export function processMessage(msg: Message): string {
+	let matched: boolean = false;
+	if (!matched && true && msg.tag === "Quit") {
+		matched = true;
+		return Fmt.display("Quit message", Str.Display.fmt);
+	}
+	let x!: number;
+	let y!: number;
+	if (!matched && true && msg.tag === "Move" && (x = msg.x, true) && (y = msg.y, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number, number] = [x, y] satisfies [number, number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"Move to (",
+			", ",
+			")"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let text!: string;
+	if (!matched && true && msg.tag === "Write" && (text = msg[0], true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [string] = [text] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["Write: ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	let r!: number;
+	let g!: number;
+	let b!: number;
+	if (!matched && true && msg.tag === "ChangeColor" && (r = msg.r, true) && (g = msg.g, true) && (b = msg.b, true)) {
+		matched = true;
+		let v5!: string;
+		let v6!: Arguments;
+		const args5: [number, number, number] = [
+			r,
+			g,
+			b
+		] satisfies [number, number, number];
+		const args6: Argument[] = [
+			Fmt.arg(args5[0], U8.Display.fmt),
+			Fmt.arg(args5[1], U8.Display.fmt),
+			Fmt.arg(args5[2], U8.Display.fmt)
+		] satisfies Argument[];
+		v6 = Fmt.compose([
+			"Color: rgb(",
+			", ",
+			", ",
+			")"
+		], args6, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		v5 = format(v6);
+		return v5;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function createMoveMessage(x: number, y: number): Message {
+	return ({
+		tag: "Move",
+		x,
+		y
+	} satisfies Message) as Message;
+}
+export function createColorMessage(r: number, g: number, b: number): Message {
+	return ({
+		tag: "ChangeColor",
+		r,
+		g,
+		b
+	} satisfies Message) as Message;
+}
+export type Point = {
+	x: number;
+	y: number;
+};
+export const Point = {
+	make: function(x: number, y: number): Point {
+		return {
+			x,
+			y
+		} satisfies Point;
+	},
+	origin: function(): Point {
+		return {
+			x: 0,
+			y: 0
+		} satisfies Point;
+	},
+	distanceFromOrigin: function(self: Point): number {
+		return F64.sqrt(F64.Add.add(F64.Mul.mul(self.x, self.x), F64.Mul.mul(self.y, self.y)));
+	},
+	translate: function(self: Point, dx: number, dy: number): undefined {
+		self.x = self.x + dx;
+		self.y = self.y + dy;
+		return;
+	}
+};
+export function testPointMethods(): number {
+	const p: Point = Point.make(3, 4);
+	return Point.distanceFromOrigin(p);
+}
+export type TrafficLight = "Red" | "Yellow" | "Green";
+export const TrafficLight = {
+	duration: function(self: TrafficLight): number {
+		let matched: boolean = false;
+		if (!matched && self === "Red") {
+			matched = true;
+			return 60;
+		}
+		if (!matched && self === "Yellow") {
+			matched = true;
+			return 5;
+		}
+		if (!matched && self === "Green") {
+			matched = true;
+			return 45;
+		}
+		return panic("internal error: entered unreachable code: no match arm matched");
+	},
+	next: function(self: TrafficLight): TrafficLight {
+		let matched: boolean = false;
+		if (!matched && self === "Red") {
+			matched = true;
+			return ("Green" satisfies TrafficLight) as TrafficLight;
+		}
+		if (!matched && self === "Yellow") {
+			matched = true;
+			return ("Red" satisfies TrafficLight) as TrafficLight;
+		}
+		if (!matched && self === "Green") {
+			matched = true;
+			return ("Yellow" satisfies TrafficLight) as TrafficLight;
+		}
+		return panic("internal error: entered unreachable code: no match arm matched");
+	},
+	isStop: function(self: TrafficLight): boolean {
+		let matched: boolean = false;
+		if (!matched && (false || self === "Red" || self === "Yellow")) {
+			matched = true;
+			return true;
+		}
+		if (!matched && self === "Green") {
+			matched = true;
+			return false;
+		}
+		return panic("internal error: entered unreachable code: no match arm matched");
+	}
+};
+export function testTrafficLight(): number {
+	const light: TrafficLight = ("Red" satisfies TrafficLight) as TrafficLight;
+	return TrafficLight.duration(light);
+}
+export function name<Self>(self: Self, dictionary1: {
+	"draw"(arg0: Self): string;
+	"area"(arg0: Self): number;
+	"name"(arg0: Self): string;
+}, drop0?: (value: Self) => void): string {
+	return Fmt.display("Unnamed", Str.Display.fmt);
+}
+export type Rectangle = {
+	width: number;
+	height: number;
+};
+export function draw(self: Rectangle): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number, number] = [self.width, self.height] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], F64.Display.fmt), Fmt.arg(args[1], F64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"Drawing rectangle ",
+		"x",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function area(self: Rectangle): number {
+	return F64.Mul.mul(self.width, self.height);
+}
+export function name2(self: Rectangle): string {
+	return Fmt.display("Rectangle", Str.Display.fmt);
+}
+export const impl2 = {
+	draw: (arg0: Rectangle) => {
+		return draw(arg0);
+	},
+	area: (arg0: Rectangle) => {
+		return area(arg0);
+	},
+	name: (arg0: Rectangle) => {
+		return name2(arg0);
+	}
+};
+export type Circle = {
+	radius: number;
+};
+export function draw2(self: Circle): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number] = [self.radius] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], F64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["Drawing circle with radius ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function area2(self: Circle): number {
+	return F64.Mul.mul(F64.Mul.mul(3.141592653589793, self.radius), self.radius);
+}
+export const impl3 = {
+	draw: (arg0: Circle) => {
+		return draw2(arg0);
+	},
+	area: (arg0: Circle) => {
+		return area2(arg0);
+	},
+	name: (arg0: Circle) => {
+		return name<Circle>(arg0, impl3);
+	}
+};
+export function testDrawableRectangle(): number {
+	const rect: Rectangle = {
+		width: 10,
+		height: 5
+	} satisfies Rectangle;
+	return area(rect);
+}
+export function testDrawableCircle(): number {
+	const circle: Circle = { radius: 5 } satisfies Circle;
+	return area2(circle);
+}
+export type Kilometers = number;
+export type Miles = number;
+export type Point2D = [number, number];
+export type ResultString = Result<string, string>;
+export function convertKmToMiles(km: number): number {
+	return F64.Mul.mul(km, .621371);
+}
+export function distancePoint2D(p1: [number, number], p2: [number, number]): number {
+	const dx: number = p2[0] - p1[0];
+	const dy: number = p2[1] - p1[1];
+	return F64.sqrt(F64.Add.add(F64.Mul.mul(dx, dx), F64.Mul.mul(dy, dy)));
+}
+export function testModuleFunctions(): number {
+	return add(10, 20);
+}
+export function unsafeFunction(): number {
+	return 42;
+}
+export function functionWithUnsafeBlock(): number {
+	return unsafeFunction();
+}
+export type Event = {
+	readonly tag: "Click";
+	x: number;
+	y: number;
+	button: string;
+} | {
+	readonly tag: "KeyPress";
+	key: string;
+	modifiers: string[];
+} | {
+	readonly tag: "Scroll";
+	deltaX: number;
+	deltaY: number;
+} | {
+	readonly tag: "Custom";
+	name: string;
+	data: string;
+};
+export function describeEvent(event: Event): string {
+	let matched: boolean = false;
+	let x!: number;
+	let y!: number;
+	let button!: string;
+	if (!matched && true && event.tag === "Click" && (x = event.x, true) && (y = event.y, true) && (button = event.button, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number, number, string] = [
+			x,
+			y,
+			button
+		] satisfies [number, number, string];
+		const args2: Argument[] = [
+			Fmt.arg(args[0], I32.Display.fmt),
+			Fmt.arg(args[1], I32.Display.fmt),
+			Fmt.arg(args[2], Str.Display.fmt)
+		] satisfies Argument[];
+		v2 = Fmt.compose([
+			"Click at (",
+			", ",
+			") with ",
+			" button"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		v = format(v2);
+		return v;
+	}
+	let key!: string;
+	let modifiers!: string[];
+	if (!matched && true && event.tag === "KeyPress" && (key = event.key, true) && (modifiers = event.modifiers, true)) {
+		if (Vec.isEmpty(modifiers)) {
+			matched = true;
+			let v3!: string;
+			let v4!: Arguments;
+			const args3: [string] = [key] satisfies [string];
+			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["Key press: ", ""], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v3 = format(v4);
+			return v3;
+		}
+	}
+	let key2!: string;
+	let modifiers2!: string[];
+	if (!matched && true && event.tag === "KeyPress" && (key2 = event.key, true) && (modifiers2 = event.modifiers, true)) {
+		matched = true;
+		let v5!: string;
+		let v6!: Arguments;
+		const args5: [string, string[]] = [key2, modifiers2] satisfies [string, string[]];
+		const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"Key press: ",
+			" with modifiers: ",
+			""
+		], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v5 = format(v6);
+		return v5;
+	}
+	let deltaX!: number;
+	let deltaY!: number;
+	if (!matched && true && event.tag === "Scroll" && (deltaX = event.deltaX, true) && (deltaY = event.deltaY, true)) {
+		matched = true;
+		let v7!: string;
+		let v8!: Arguments;
+		const args7: [number, number] = [deltaX, deltaY] satisfies [number, number];
+		const args8: Argument[] = [Fmt.arg(args7[0], F64.Display.fmt), Fmt.arg(args7[1], F64.Display.fmt)] satisfies Argument[];
+		v8 = Fmt.compose([
+			"Scroll by (",
+			", ",
+			")"
+		], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v7 = format(v8);
+		return v7;
+	}
+	let name3!: string;
+	let data!: string;
+	if (!matched && true && event.tag === "Custom" && (name3 = event.name, true) && (data = event.data, true)) {
+		matched = true;
+		let v9!: string;
+		let v10!: Arguments;
+		const args9: [string, string] = [name3, data] satisfies [string, string];
+		const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt), Fmt.arg(args9[1], Str.Display.fmt)] satisfies Argument[];
+		v10 = Fmt.compose([
+			"Custom event '",
+			"': ",
+			""
+		], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v9 = format(v10);
+		return v9;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function asyncFetchDataFuture(): Future<string> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, string, Context> {
+		return Fmt.display("fetched data", Str.Display.fmt);
+	});
+}
+export function asyncFetchData(): Promise<string> {
+	return Future.promise(asyncFetchDataFuture());
+}
+export function asyncProcessFuture(): Future<number> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+		let v!: string;
+		let patternValue: Future<string> = asyncFetchDataFuture();
+		let matched: boolean = false;
+		let __awaitee!: Future<string>;
+		if (!matched && (__awaitee = patternValue, true)) {
+			matched = true;
+			let polled!: Poll<string>;
+			while (true) {
+				polled = { poll: (value: Future<string> | Ref<Future<string>>, right: Context) => {
+					return Future.Future.poll(value, deref(right));
+				} }.poll(ref(() => {
+					return __awaitee;
+				}, (value: Future<string>) => {
+					__awaitee = value;
+				}), _taskContext);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v = polled[0];
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const data: string = v;
+		return I32.cast(Str.len(data), "usize");
+	});
+}
+export function asyncProcess(): Promise<number> {
+	return Future.promise(asyncProcessFuture());
+}
+export function blockOn<
+	F,
+	Associated0
+>(future: F, dictionary1: {
+	readonly poll: (value: F | (F | Ref<F>), right: Context) => Poll<Associated0>;
+} & {
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: F) => void): Associated0 {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			const waker: Waker = Waker.noop();
+			let context: Context = Context.fromWaker(waker);
+			let pinned!: F;
+			let live2 = false;
+			{
+				let unwound2 = false;
+				try {
+					let v!: F | Ref<F>;
+					live = false;
+					pinned = future;
+					live2 = true;
+					v = ref(() => {
+						return pinned;
+					}, (value: F) => {
+						pinned = value;
+					});
+					let pinnedFuture: F | Ref<F> = v;
+					loop: while (true) {
+						let patternValue: Poll<Associated0> = dictionary1.poll(pinnedFuture, context);
+						let matched: boolean = false;
+						let output!: Associated0;
+						let live3 = false;
+						if (!matched && true && patternValue.tag === "Ready" && (output = patternValue[0], live3 = true, true)) {
+							{
+								let unwound = false;
+								try {
+									matched = true;
+									live3 = false;
+									return output;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live3) {
+											if (dictionary1.Output_drop !== void 0) {
+												dictionary1.Output_drop(output);
+											}
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live3) {
+											if (dictionary1.Output_drop !== void 0) {
+												dictionary1.Output_drop(output);
+											}
+										}
+									}
+								}
+							}
+						}
+						if (!matched && true && patternValue.tag === "Pending") {
+							matched = true;
+						}
+						if (!matched) {
+							panic("internal error: entered unreachable code: no match arm matched");
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(pinned);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(pinned);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(future);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(future);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [bigint] = [testBigintLiterals()] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], I64.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["test_bigint_literals() = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [bigint] = [testBigintArithmetic()] satisfies [bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], I64.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["test_bigint_arithmetic() = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [getStaticNumber()] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["get_static_number() = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [string] = [getStaticString()] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["get_static_string() = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	loop: for (const item of [
+		({ tag: "Quit" } satisfies Message) as Message,
+		createMoveMessage(10, 20),
+		({
+			tag: "Write",
+			0: Fmt.display("Hello World", Str.Display.fmt)
+		} satisfies Message) as Message,
+		createColorMessage(255, 128, 64)
+	] satisfies Message[]) {
+		const message: Message = item;
+		let v5!: Arguments;
+		const args9: [string] = [processMessage(message)] satisfies [string];
+		const args10: Argument[] = [Fmt.arg(args9[0], Str.Debug.fmt)] satisfies Argument[];
+		v5 = Fmt.compose(["process_message(message) = ", "\n"], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+	}
+	let point: Point = Point.origin();
+	Point.translate(point, 3, 4);
+	let v6!: Arguments;
+	const args11: [number] = [Point.distanceFromOrigin(point)] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], F64.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["point.distance_from_origin() = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number] = [testPointMethods()] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], F64.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["test_point_methods() = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	loop2: for (const item2 of [
+		("Red" satisfies TrafficLight) as TrafficLight,
+		("Yellow" satisfies TrafficLight) as TrafficLight,
+		("Green" satisfies TrafficLight) as TrafficLight
+	] satisfies TrafficLight[]) {
+		const light: TrafficLight = item2;
+		let v8!: Arguments;
+		const args15: [number] = [TrafficLight.duration(light)] satisfies [number];
+		const args16: Argument[] = [Fmt.arg(args15[0], I32.Debug.fmt)] satisfies Argument[];
+		v8 = Fmt.compose(["light.duration() = ", "\n"], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v8);
+		let v9!: Arguments;
+		const args17: [boolean] = [TrafficLight.isStop(light)] satisfies [boolean];
+		const args18: Argument[] = [Fmt.arg(args17[0], Bool.Debug.fmt)] satisfies Argument[];
+		v9 = Fmt.compose(["light.is_stop() = ", "\n"], args18, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v9);
+		let v10!: Arguments;
+		const args19: [number] = [TrafficLight.duration(TrafficLight.next(light))] satisfies [number];
+		const args20: Argument[] = [Fmt.arg(args19[0], I32.Debug.fmt)] satisfies Argument[];
+		v10 = Fmt.compose(["light.next().duration() = ", "\n"], args20, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v10);
+	}
+	let v11!: Arguments;
+	const args21: [number] = [testTrafficLight()] satisfies [number];
+	const args22: Argument[] = [Fmt.arg(args21[0], I32.Debug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["test_traffic_light() = ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	const rectangle: Rectangle = {
+		width: 10,
+		height: 5
+	} satisfies Rectangle;
+	const circle: Circle = { radius: 5 } satisfies Circle;
+	let v12!: Arguments;
+	const args23: [string] = [draw(rectangle)] satisfies [string];
+	const args24: Argument[] = [Fmt.arg(args23[0], Str.Debug.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["rectangle.draw() = ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [string] = [name2(rectangle)] satisfies [string];
+	const args26: Argument[] = [Fmt.arg(args25[0], Str.Debug.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["rectangle.name() = ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [string] = [draw2(circle)] satisfies [string];
+	const args28: Argument[] = [Fmt.arg(args27[0], Str.Debug.fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["circle.draw() = ", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v15!: Arguments;
+	const args29: [string] = [name<Circle>(circle, impl3)] satisfies [string];
+	const args30: Argument[] = [Fmt.arg(args29[0], Str.Debug.fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["circle.name() = ", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	let v16!: Arguments;
+	const args31: [number] = [testDrawableRectangle()] satisfies [number];
+	const args32: Argument[] = [Fmt.arg(args31[0], F64.Debug.fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["test_drawable_rectangle() = ", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v17!: Arguments;
+	const args33: [number] = [testDrawableCircle()] satisfies [number];
+	const args34: Argument[] = [Fmt.arg(args33[0], F64.Debug.fmt)] satisfies Argument[];
+	v17 = Fmt.compose(["test_drawable_circle() = ", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let v18!: Arguments;
+	const args35: [number] = [convertKmToMiles(0)] satisfies [number];
+	const args36: Argument[] = [Fmt.arg(args35[0], F64.Debug.fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["convert_km_to_miles(0.0) = ", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let v19!: Arguments;
+	const args37: [number] = [convertKmToMiles(100)] satisfies [number];
+	const args38: Argument[] = [Fmt.arg(args37[0], F64.Debug.fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["convert_km_to_miles(100.0) = ", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	let v20!: Arguments;
+	const args39: [number] = [distancePoint2D([0, 0] satisfies [number, number], [3, 4] satisfies [number, number])] satisfies [number];
+	const args40: Argument[] = [Fmt.arg(args39[0], F64.Debug.fmt)] satisfies Argument[];
+	v20 = Fmt.compose(["distance_point2d((0, 0), (3, 4)) = ", "\n"], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v20);
+	let v21!: Arguments;
+	const args41: [number] = [add(10, 20)] satisfies [number];
+	const args42: Argument[] = [Fmt.arg(args41[0], I32.Debug.fmt)] satisfies Argument[];
+	v21 = Fmt.compose(["math_utils::add(10, 20) = ", "\n"], args42, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v21);
+	let v22!: Arguments;
+	const args43: [number] = [multiply(6, 7)] satisfies [number];
+	const args44: Argument[] = [Fmt.arg(args43[0], I32.Debug.fmt)] satisfies Argument[];
+	v22 = Fmt.compose(["math_utils::multiply(6, 7) = ", "\n"], args44, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v22);
+	let v23!: Arguments;
+	const args45: [boolean] = [isEven(10)] satisfies [boolean];
+	const args46: Argument[] = [Fmt.arg(args45[0], Bool.Debug.fmt)] satisfies Argument[];
+	v23 = Fmt.compose(["math_utils::is_even(10) = ", "\n"], args46, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v23);
+	let v24!: Arguments;
+	const args47: [boolean] = [isEven(7)] satisfies [boolean];
+	const args48: Argument[] = [Fmt.arg(args47[0], Bool.Debug.fmt)] satisfies Argument[];
+	v24 = Fmt.compose(["math_utils::is_even(7) = ", "\n"], args48, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v24);
+	let v25!: Arguments;
+	const args49: [number] = [testModuleFunctions()] satisfies [number];
+	const args50: Argument[] = [Fmt.arg(args49[0], I32.Debug.fmt)] satisfies Argument[];
+	v25 = Fmt.compose(["test_module_functions() = ", "\n"], args50, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v25);
+	let v26!: Arguments;
+	const args51: [number] = [functionWithUnsafeBlock()] satisfies [number];
+	const args52: Argument[] = [Fmt.arg(args51[0], I32.Debug.fmt)] satisfies Argument[];
+	v26 = Fmt.compose(["function_with_unsafe_block() = ", "\n"], args52, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v26);
+	loop3: for (const item3 of [
+		({
+			tag: "Click",
+			x: 2,
+			y: 3,
+			button: Fmt.display("left", Str.Display.fmt)
+		} satisfies Event) as Event,
+		({
+			tag: "KeyPress",
+			key: Fmt.display("a", Str.Display.fmt),
+			modifiers: Vec.new() satisfies string[]
+		} satisfies Event) as Event,
+		({
+			tag: "KeyPress",
+			key: Fmt.display("s", Str.Display.fmt),
+			modifiers: [Fmt.display("ctrl", Str.Display.fmt)] satisfies string[]
+		} satisfies Event) as Event,
+		({
+			tag: "Scroll",
+			deltaX: -1.5,
+			deltaY: 2
+		} satisfies Event) as Event,
+		({
+			tag: "Custom",
+			name: Fmt.display("ready", Str.Display.fmt),
+			data: Fmt.display("yes", Str.Display.fmt)
+		} satisfies Event) as Event
+	] satisfies Event[]) {
+		const event: Event = item3;
+		let v27!: Arguments;
+		const args53: [string] = [describeEvent(event)] satisfies [string];
+		const args54: Argument[] = [Fmt.arg(args53[0], Str.Debug.fmt)] satisfies Argument[];
+		v27 = Fmt.compose(["describe_event(event) = ", "\n"], args54, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v27);
+	}
+	let v28!: Arguments;
+	const args55: [string] = [blockOn(asyncFetchDataFuture(), { poll: (value: Future<string> | Ref<Future<string>>, right: Context) => {
+		return Future.Future.poll(value, deref(right));
+	} })] satisfies [string];
+	const args56: Argument[] = [Fmt.arg(args55[0], Str.Debug.fmt)] satisfies Argument[];
+	v28 = Fmt.compose(["block_on(async_fetch_data()) = ", "\n"], args56, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v28);
+	let v29!: Arguments;
+	const args57: [number] = [blockOn(asyncProcessFuture(), { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+		return Future.Future.poll(value, deref(right));
+	} })] satisfies [number];
+	const args58: Argument[] = [Fmt.arg(args57[0], I32.Debug.fmt)] satisfies Argument[];
+	v29 = Fmt.compose(["block_on(async_process()) = ", "\n"], args58, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v29);
+	return;
+}

@@ -1,0 +1,247 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, Bool, Str, Fmt, print } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { impl0 } from "./program_modules/implementation.ts";
+import { DEFAULT_RATE, APPLICATION, Reading, impl4, ZERO, capped } from "./program_modules/model.ts";
+import { valid } from "./program_modules/model/validation.ts";
+import { report } from "./program_modules/nested/first/second.ts";
+import { VERSION } from "./program_modules/utilities.ts";
+import { map, label } from "./program_modules/utilities/math.ts";
+import { impl1 } from "./program_modules/utilities/math/detail.ts";
+import { headline, scaledLabel } from "./program_modules/utilities/text.ts";
+import type { Level } from "./program_modules/model.ts";
+import type { Label } from "./program_modules/utilities/math/detail.ts";
+function kindOf<T>(dictionary1: {
+	"summary"(arg0: T): string;
+	readonly KIND: () => string;
+}, drop0?: (value: T) => void): string {
+	return dictionary1.KIND();
+}
+export function main(): undefined {
+	const readings: Reading[] = [
+		Reading.make("cold", -4, ("Low" satisfies Level) as Level),
+		Reading.make("usual", 18, ("Medium" satisfies Level) as Level),
+		Reading.make("alert", 140, ("High" satisfies Level) as Level)
+	] satisfies Reading[];
+	let v!: Arguments;
+	const args: [string, string, number] = [
+		APPLICATION(),
+		VERSION(),
+		DEFAULT_RATE()
+	] satisfies [string, string, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], Str.Display.fmt),
+		Fmt.arg(args[2], U32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"app ",
+		" version ",
+		" rate ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	loop: for (const item of readings) {
+		const reading: Reading = item;
+		let v2!: Arguments;
+		const args3: [string, boolean] = [headline<Reading>(reading, impl0), valid(reading)] satisfies [string, boolean];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" valid ",
+			"\n"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	let v3!: Arguments;
+	const args5: [Reading, number] = [Reading.make("zero", ZERO(), ("Low" satisfies Level) as Level), ZERO()] satisfies [Reading, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl4.fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"rename ",
+		" zero ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Label, string] = [label("public"), kindOf<Reading>(impl0)] satisfies [Label, string];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl1.fmt), Fmt.arg(args7[1], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"reexport ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number] = [map<number, number, (arg0: number) => number>(21, (value: number): number => {
+		return I32.Mul.mul(value, 2);
+	})] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["generic ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [string] = [scaledLabel(7)] satisfies [string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["cross ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [string] = [report(3)] satisfies [string];
+	const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["nested ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number, number] = [capped(120), capped(-130)] satisfies [number, number];
+	const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt), Fmt.arg(args15[1], I32.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"capped ",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}

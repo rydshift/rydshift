@@ -1,0 +1,968 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U8, U32, Bool, Char, Str, Fmt, Formatter, print, Vec, some, ok, err, panic, unwinding, Option, Result, Unit, ref, deref, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Future, Waker, Context, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, FmtError, Poll, MapIter, EnumerateIter } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue2(value: BTreeMap<number, Noisy>): void {
+	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
+		dropGlue0(entry[1]);
+	});
+}
+function dropGlue1(value: Option<BTreeMap<number, Noisy>>): void {
+	if (value !== null) {
+		dropGlue2(value);
+	}
+}
+function dropGlue3(value: Option<Noisy>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue4(value: Result<Noisy, string>): void {
+	if (value.ok) {
+		dropGlue0(value.value);
+	} else {}
+}
+function dropGlue5(value: Poll<Noisy>): void {
+	if (value.tag === "Ready") {
+		dropGlue0(value[0]);
+	}
+}
+function dropGlue7(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue6(value: Result<Noisy[], string>): void {
+	if (value.ok) {
+		dropGlue7(value.value);
+	} else {}
+}
+function dropGlue9(value: VecDeque<Noisy>): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue8(value: Option<VecDeque<Noisy>>): void {
+	if (value !== null) {
+		dropGlue9(value);
+	}
+}
+function dropGlue11(value: HashMap<number, Noisy, RandomState>): void {
+	for (const entry of value) {
+		dropGlue0(entry[1]);
+	}
+}
+function dropGlue10(value: Option<HashMap<number, Noisy, RandomState>>): void {
+	if (value !== null) {
+		dropGlue11(value);
+	}
+}
+type Noisy = {
+	0: number;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function fmt(self: Noisy, formatter: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = formatter;
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["Noisy(", ")"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export const impl1 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+type Loud = {
+	0: number;
+};
+export function fmt2(self: Loud, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
+}
+export const impl2 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function eq(self: Loud, other: Loud): boolean {
+	let v!: Arguments;
+	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"eq ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return U32.PartialEq.eq(self[0], other[0]);
+}
+export const impl3 = { eq: (arg0: Loud, arg1: Loud) => {
+	return eq(arg0, arg1);
+} };
+export function partialCmp(self: Loud, other: Loud): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export const impl5 = { partialCmp: (arg0: Loud, arg1: Loud) => {
+	return partialCmp(arg0, arg1);
+} };
+export function cmp(self: Loud, other: Loud): OrderingType {
+	let v!: Arguments;
+	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"cmp ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return U32.Ord.cmp(self[0], other[0]);
+}
+export const impl6 = { cmp: (arg0: Loud, arg1: Loud) => {
+	return cmp(arg0, arg1);
+} };
+function items(stop: number): MapIter<[number, number], Option<[number, Noisy]>> {
+	const s: EnumerateIter<number> = Iter.enumerate(Vec.intoIter([
+		5,
+		2,
+		7,
+		2,
+		9,
+		4
+	] satisfies number[], void 0, "positional"));
+	const stop2: number = stop;
+	return Iter.map(s, (parameter: [number, number]): Option<[number, Noisy]> => {
+		let index!: number;
+		let key!: number;
+		const patternValue = parameter;
+		true && (index = patternValue[0], true) && (key = patternValue[1], true);
+		const value: number = Result.unwrapOr(U32.tryCast(index, "usize"), 0);
+		return Option.boolThen(!U32.PartialEq.eq(value, stop2), (): [number, Noisy] => {
+			return [key, { 0: value } satisfies Noisy] satisfies [number, Noisy];
+		});
+	});
+}
+export function main(): undefined {
+	const found: Option<BTreeMap<number, Noisy>> = Iter.collectOptionBTreeMap(items(9), U32.Ord, U32.PartialEq, {
+		size: 8,
+		copy: false,
+		freeze: true,
+		name: "(u32, fixtures::collect_fallible::Noisy)"
+	}, { value: dropGlue0 });
+	let live = true;
+	{
+		let unwound12 = false;
+		try {
+			let v!: Arguments;
+			const args: [Option<BTreeMap<number, Noisy>>] = [found] satisfies [Option<BTreeMap<number, Noisy>>];
+			const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(BTreeMap.Debug(U32.Debug, impl1)).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live = false;
+			dropGlue1(found);
+			const stopped: Option<BTreeMap<number, Noisy>> = Iter.collectOptionBTreeMap(items(4), U32.Ord, U32.PartialEq, {
+				size: 8,
+				copy: false,
+				freeze: true,
+				name: "(u32, fixtures::collect_fallible::Noisy)"
+			}, { value: dropGlue0 });
+			{
+				let unwound11 = false;
+				try {
+					let v2!: Arguments;
+					const args3: [Option<BTreeMap<number, Noisy>>] = [stopped] satisfies [Option<BTreeMap<number, Noisy>>];
+					const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(BTreeMap.Debug(U32.Debug, impl1)).fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					const stopped2: Option<HashMap<number, Noisy, RandomState>> = Iter.collectOptionHashMap(items(1), U32.Hash, U32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+						size: 8,
+						copy: false,
+						freeze: true,
+						name: "(u32, fixtures::collect_fallible::Noisy)"
+					}, HashMap.WIDE, { value: dropGlue0 });
+					{
+						let unwound10 = false;
+						try {
+							let v3!: Arguments;
+							const args5: [boolean] = [Option.isNone(stopped2)] satisfies [boolean];
+							const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							const set: Option<BTreeSet<number>> = Iter.collectOptionBTreeSet(Vec.intoIter([
+								some(3),
+								some(1),
+								some(3)
+							] satisfies Option<number>[], void 0, "positional"), U32.Ord, U32.PartialOrd, U32.PartialEq, {
+								size: 4,
+								copy: true,
+								freeze: true,
+								name: "u32"
+							});
+							let v4!: Arguments;
+							const args7: [Option<BTreeSet<number>>] = [set] satisfies [Option<BTreeSet<number>>];
+							const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(BTreeSet.Debug(U32.Debug)).fmt)] satisfies Argument[];
+							v4 = Fmt.compose(["", "\n"], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+							const hashed: Option<HashSet<number, RandomState>> = Iter.collectOptionHashSet(Vec.intoIter([some(3), null] satisfies Option<number>[], void 0, "positional"), U32.Hash, U32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+								size: 4,
+								copy: true,
+								freeze: true,
+								name: "u32"
+							}, HashMap.WIDE);
+							let v5!: Arguments;
+							const args9: [Option<HashSet<number, RandomState>>] = [hashed] satisfies [Option<HashSet<number, RandomState>>];
+							const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(HashSet.Debug(U32.Debug)).fmt)] satisfies Argument[];
+							v5 = Fmt.compose(["", "\n"], args10, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v5);
+							const held2: Option<Noisy> = some({ 0: 10 } satisfies Noisy);
+							let s2!: Option<Noisy>;
+							let s3!: Option<Noisy>;
+							let live3 = true;
+							{
+								let unwound2 = false;
+								try {
+									const held: Option<Noisy> = null;
+									let s!: Option<Noisy>;
+									let live2 = true;
+									{
+										let unwound = false;
+										try {
+											s = some({ 0: 11 } satisfies Noisy);
+											live2 = false;
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												if (live2) {
+													dropGlue3(held);
+												}
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												if (live2) {
+													dropGlue3(held);
+												}
+											}
+										}
+									}
+									s2 = held;
+									s3 = s;
+									live3 = false;
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (live3) {
+											dropGlue3(held2);
+										}
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										if (live3) {
+											dropGlue3(held2);
+										}
+									}
+								}
+							}
+							const deque: Option<VecDeque<Noisy>> = Iter.collectOptionVecDeque(Vec.intoIter([
+								held2,
+								s2,
+								s3
+							] satisfies Option<Noisy>[], dropGlue3), dropGlue0);
+							{
+								let unwound9 = false;
+								try {
+									let v6!: Arguments;
+									const args11: [Option<VecDeque<Noisy>>] = [deque] satisfies [Option<VecDeque<Noisy>>];
+									const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(VecDeque.Debug(impl1)).fmt)] satisfies Argument[];
+									v6 = Fmt.compose(["", "\n"], args12, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v6);
+									const heap: Option<BinaryHeap<number>> = Iter.collectOptionBinaryHeap(Vec.intoIter([
+										some(4),
+										some(9),
+										some(1)
+									] satisfies Option<number>[], void 0, "positional"), U32.PartialOrd);
+									let v7!: Arguments;
+									const args13: [Option<BinaryHeap<number>>] = [heap] satisfies [Option<BinaryHeap<number>>];
+									const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(BinaryHeap.Debug(U32.Debug)).fmt)] satisfies Argument[];
+									v7 = Fmt.compose(["", "\n"], args14, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v7);
+									const result: Result<BTreeSet<number>, string> = Iter.collectResultBTreeSet(Vec.intoIter([
+										ok(2),
+										err("two"),
+										ok(1)
+									] satisfies Result<number, string>[]), U32.Ord, U32.PartialOrd, U32.PartialEq, {
+										size: 4,
+										copy: true,
+										freeze: true,
+										name: "u32"
+									});
+									let v8!: Arguments;
+									const args15: [Result<BTreeSet<number>, string>] = [result] satisfies [Result<BTreeSet<number>, string>];
+									const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(BTreeSet.Debug(U32.Debug), Str.Debug).fmt)] satisfies Argument[];
+									v8 = Fmt.compose(["", "\n"], args16, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v8);
+									const held4: Result<Noisy, string> = ok({ 0: 20 } satisfies Noisy);
+									let s5!: Result<Noisy, string>;
+									let s6!: Result<Noisy, string>;
+									let live5 = true;
+									{
+										let unwound4 = false;
+										try {
+											const held3: Result<Noisy, string> = ok({ 0: 21 } satisfies Noisy);
+											let s4!: Result<Noisy, string>;
+											let live4 = true;
+											{
+												let unwound3 = false;
+												try {
+													s4 = err("stop");
+													live4 = false;
+												} catch (thrown3) {
+													unwound3 = true;
+													unwinding(thrown3, () => {
+														if (live4) {
+															dropGlue4(held3);
+														}
+													});
+													throw thrown3;
+												} finally {
+													if (!unwound3) {
+														if (live4) {
+															dropGlue4(held3);
+														}
+													}
+												}
+											}
+											s5 = held3;
+											s6 = s4;
+											live5 = false;
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												if (live5) {
+													dropGlue4(held4);
+												}
+											});
+											throw thrown4;
+										} finally {
+											if (!unwound4) {
+												if (live5) {
+													dropGlue4(held4);
+												}
+											}
+										}
+									}
+									const result2: Result<Noisy[], string> = Iter.collectResultVec(Vec.intoIter([
+										held4,
+										s5,
+										s6
+									] satisfies Result<Noisy, string>[], dropGlue4), dropGlue0);
+									{
+										let unwound8 = false;
+										try {
+											let v9!: Arguments;
+											const args17: [Result<Noisy[], string>] = [result2] satisfies [Result<Noisy[], string>];
+											const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(Vec.Debug(impl1), Str.Debug).fmt)] satisfies Argument[];
+											v9 = Fmt.compose(["", "\n"], args18, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v9);
+											const text: Option<string> = Iter.collectOptionString(Iter.map(Vec.intoIter(["ab", "cd"] satisfies string[], void 0, "positional"), (value: string): Option<string> => {
+												return some(value);
+											}));
+											let v10!: Arguments;
+											const args19: [Option<string>] = [text] satisfies [Option<string>];
+											const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+											v10 = Fmt.compose(["", "\n"], args20, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v10);
+											const text2: Result<string, number> = Iter.collectResultString(Vec.intoIter([
+												ok("x"),
+												err(3),
+												ok("y")
+											] satisfies Result<string, number>[]));
+											let v11!: Arguments;
+											const args21: [Result<string, number>] = [text2] satisfies [Result<string, number>];
+											const args22: Argument[] = [Fmt.arg(args21[0], Result.Debug(Str.Debug, U8.Debug).fmt)] satisfies Argument[];
+											v11 = Fmt.compose(["", "\n"], args22, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v11);
+											const checked: Option<undefined> = Iter.collectOptionUnit(Vec.intoIter([
+												some(void 0),
+												null,
+												some(void 0)
+											] satisfies Option<undefined>[], void 0, "positional"));
+											let v12!: Arguments;
+											const args23: [Option<undefined>] = [checked] satisfies [Option<undefined>];
+											const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(Unit.Debug).fmt)] satisfies Argument[];
+											v12 = Fmt.compose(["", "\n"], args24, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v12);
+											const checked2: Result<undefined, string> = Iter.collectResultUnit(Vec.intoIter([
+												ok(void 0),
+												err("no"),
+												ok(void 0)
+											] satisfies Result<undefined, string>[]));
+											let v13!: Arguments;
+											const args25: [Result<undefined, string>] = [checked2] satisfies [Result<undefined, string>];
+											const args26: Argument[] = [Fmt.arg(args25[0], Result.Debug(Unit.Debug, Str.Debug).fmt)] satisfies Argument[];
+											v13 = Fmt.compose(["", "\n"], args26, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v13);
+											const tree: BTreeMap<Loud, number> = Iter.collectBTreeMap(Vec.intoIter([
+												[{ 0: 3 } satisfies Loud, 0] satisfies [Loud, number],
+												[{ 0: 1 } satisfies Loud, 1] satisfies [Loud, number],
+												[{ 0: 3 } satisfies Loud, 2] satisfies [Loud, number],
+												[{ 0: 2 } satisfies Loud, 3] satisfies [Loud, number]
+											] satisfies [Loud, number][]), impl6, impl3, {
+												size: 8,
+												copy: false,
+												freeze: true,
+												name: "(fixtures::collect_fallible::Loud, u32)"
+											});
+											let v14!: Arguments;
+											const args27: [BTreeMap<Loud, number>] = [tree] satisfies [BTreeMap<Loud, number>];
+											const args28: Argument[] = [Fmt.arg(args27[0], BTreeMap.Debug(impl2, U32.Debug).fmt)] satisfies Argument[];
+											v14 = Fmt.compose(["", "\n"], args28, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v14);
+											const tree2: BTreeMap<Loud, string> = BTreeMap.from([[{ 0: 8 } satisfies Loud, "a"] satisfies [Loud, string], [{ 0: 8 } satisfies Loud, "b"] satisfies [Loud, string]] satisfies [Loud, string][], impl6, impl3, {
+												size: 8,
+												copy: false,
+												freeze: true,
+												name: "(fixtures::collect_fallible::Loud, char)"
+											});
+											let v15!: Arguments;
+											const args29: [BTreeMap<Loud, string>] = [tree2] satisfies [BTreeMap<Loud, string>];
+											const args30: Argument[] = [Fmt.arg(args29[0], BTreeMap.Debug(impl2, Char.Debug).fmt)] satisfies Argument[];
+											v15 = Fmt.compose(["", "\n"], args30, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v15);
+											const set2: BTreeSet<Loud> = Iter.collectBTreeSet(Vec.intoIter([
+												{ 0: 4 } satisfies Loud,
+												{ 0: 1 } satisfies Loud,
+												{ 0: 4 } satisfies Loud
+											] satisfies Loud[]), impl6, impl5, impl3, {
+												size: 4,
+												copy: false,
+												freeze: true,
+												name: "fixtures::collect_fallible::Loud"
+											});
+											let v16!: Arguments;
+											const args31: [BTreeSet<Loud>] = [set2] satisfies [BTreeSet<Loud>];
+											const args32: Argument[] = [Fmt.arg(args31[0], BTreeSet.Debug(impl2).fmt)] satisfies Argument[];
+											v16 = Fmt.compose(["", "\n"], args32, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v16);
+											let pinned!: Future<Noisy>;
+											let live6 = false;
+											{
+												let unwound7 = false;
+												try {
+													let v17!: Ref<Future<Noisy>>;
+													pinned = Future.ready({ 0: 30 } satisfies Noisy, dropGlue0);
+													live6 = true;
+													v17 = ref(() => {
+														return pinned;
+													}, (value2: Future<Noisy>) => {
+														pinned = value2;
+													});
+													let future: Ref<Future<Noisy>> = v17;
+													let context: Context = Context.fromWaker(Waker.noop());
+													const polled: Poll<Noisy> = {
+														...{ poll: (value: Future<Noisy> | Ref<Future<Noisy>>, right: Context) => {
+															return Future.Future.poll(value, deref(right));
+														} },
+														Output_drop: dropGlue0
+													}.poll(future, context);
+													let live7 = true;
+													{
+														let unwound6 = false;
+														try {
+															let v18!: Arguments;
+															const args33: [boolean, boolean] = [deref(polled).tag === "Ready", deref(polled).tag === "Pending"] satisfies [boolean, boolean];
+															const args34: Argument[] = [Fmt.arg(args33[0], Bool.Display.fmt), Fmt.arg(args33[1], Bool.Display.fmt)] satisfies Argument[];
+															v18 = Fmt.compose([
+																"",
+																" ",
+																"\n"
+															], args34, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}, {
+																arg: 1,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v18);
+															live7 = false;
+															dropGlue5(polled);
+															const unpolled: Future<Noisy> = Future.ready({ 0: 31 } satisfies Noisy, dropGlue0);
+															let live8 = true;
+															{
+																let unwound5 = false;
+																try {
+																	live8 = false;
+																	Future.drop(unpolled);
+																	return;
+																} catch (thrown5) {
+																	unwound5 = true;
+																	unwinding(thrown5, () => {
+																		if (live8) {
+																			Future.drop(unpolled);
+																		}
+																	});
+																	throw thrown5;
+																} finally {
+																	if (!unwound5) {
+																		if (live8) {
+																			Future.drop(unpolled);
+																		}
+																	}
+																}
+															}
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
+																if (live7) {
+																	dropGlue5(polled);
+																}
+															});
+															throw thrown6;
+														} finally {
+															if (!unwound6) {
+																if (live7) {
+																	dropGlue5(polled);
+																}
+															}
+														}
+													}
+												} catch (thrown7) {
+													unwound7 = true;
+													unwinding(thrown7, () => {
+														if (live6) {
+															Future.drop(pinned);
+														}
+													});
+													throw thrown7;
+												} finally {
+													if (!unwound7) {
+														if (live6) {
+															Future.drop(pinned);
+														}
+													}
+												}
+											}
+										} catch (thrown8) {
+											unwound8 = true;
+											unwinding(thrown8, () => {
+												dropGlue6(result2);
+											});
+											throw thrown8;
+										} finally {
+											if (!unwound8) {
+												dropGlue6(result2);
+											}
+										}
+									}
+								} catch (thrown9) {
+									unwound9 = true;
+									unwinding(thrown9, () => {
+										dropGlue8(deque);
+									});
+									throw thrown9;
+								} finally {
+									if (!unwound9) {
+										dropGlue8(deque);
+									}
+								}
+							}
+						} catch (thrown10) {
+							unwound10 = true;
+							unwinding(thrown10, () => {
+								dropGlue10(stopped2);
+							});
+							throw thrown10;
+						} finally {
+							if (!unwound10) {
+								dropGlue10(stopped2);
+							}
+						}
+					}
+				} catch (thrown11) {
+					unwound11 = true;
+					unwinding(thrown11, () => {
+						dropGlue1(stopped);
+					});
+					throw thrown11;
+				} finally {
+					if (!unwound11) {
+						dropGlue1(stopped);
+					}
+				}
+			}
+		} catch (thrown12) {
+			unwound12 = true;
+			unwinding(thrown12, () => {
+				if (live) {
+					dropGlue1(found);
+				}
+			});
+			throw thrown12;
+		} finally {
+			if (!unwound12) {
+				if (live) {
+					dropGlue1(found);
+				}
+			}
+		}
+	}
+}
+export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		let v!: Arguments;
+		let v2!: number;
+		let patternValue: Future<number> = Future.ready(4);
+		let matched: boolean = false;
+		let __awaitee!: Future<number>;
+		if (!matched && (__awaitee = patternValue, true)) {
+			matched = true;
+			let polled!: Poll<number>;
+			while (true) {
+				polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+					return Future.Future.poll(value, deref(right));
+				} }.poll(ref(() => {
+					return __awaitee;
+				}, (value: Future<number>) => {
+					__awaitee = value;
+				}), _taskContext);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v2 = polled[0];
+		}
+		if (!matched) {
+			v2 = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const s: number = v2;
+		let v3!: number;
+		let patternValue2: Future<number> = Future.ready(5);
+		let matched2: boolean = false;
+		let __awaitee2!: Future<number>;
+		if (!matched2 && (__awaitee2 = patternValue2, true)) {
+			matched2 = true;
+			let polled2!: Poll<number>;
+			while (true) {
+				polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+					return Future.Future.poll(value, deref(right));
+				} }.poll(ref(() => {
+					return __awaitee2;
+				}, (value2: Future<number>) => {
+					__awaitee2 = value2;
+				}), _taskContext);
+				if (polled2.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v3 = polled2[0];
+		}
+		if (!matched2) {
+			v3 = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const args: [number] = [I32.Add.add(s, v3)] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		let v4!: Ref<Future<number>>;
+		let pinned: Future<number> = Future.ready(1);
+		v4 = ref(() => {
+			return pinned;
+		}, (value3: Future<number>) => {
+			pinned = value3;
+		});
+		let future: Ref<Future<number>> = v4;
+		let context: Context = Context.fromWaker(Waker.noop());
+		const first: Poll<number> = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+			return Future.Future.poll(value, deref(right));
+		} }.poll(future, context);
+		let v5!: Arguments;
+		let v6!: boolean;
+		let matched3: boolean = false;
+		if (!matched3 && true && first.tag === "Ready" && first[0] === 1) {
+			matched3 = true;
+			v6 = true;
+		}
+		if (!matched3 && true) {
+			matched3 = true;
+			v6 = false;
+		}
+		if (!matched3) {
+			v6 = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const args3: [boolean] = [v6] satisfies [boolean];
+		const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+		v5 = Fmt.compose(["", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+		({ poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+			return Future.Future.poll(value, deref(right));
+		} }).poll(future, context);
+		return;
+	});
+}
+export function panicCaseReadyPolledTwice(): Promise<undefined> {
+	return Future.promise(panicCaseReadyPolledTwiceFuture());
+}

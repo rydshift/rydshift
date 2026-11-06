@@ -1,0 +1,19 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I64 } from "@rydshift/mirror";
+var SHAREDCell: {
+	v: bigint;
+} | undefined;
+export function SHARED(): {
+	v: bigint;
+} {
+	if (SHAREDCell === void 0) {
+		SHAREDCell = { v: -1n };
+	}
+	return SHAREDCell;
+}
+export function bump(): bigint {
+	SHARED().v = I64.add(SHARED().v, 10n);
+	return SHARED().v;
+}

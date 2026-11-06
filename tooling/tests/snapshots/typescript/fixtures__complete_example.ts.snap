@@ -1,0 +1,1370 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, Usize, F64, Bool, Str, Fmt, format, print, some, ok, err, panic, Result } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+export function calculateUserScore(basePoints: number, bonusMultiplier: number, timeFactor: number): number {
+	const calculatedBonus: number = I32.cast(F64.Mul.mul(F64.Mul.mul(basePoints, bonusMultiplier), timeFactor), "f64");
+	return I32.Add.add(basePoints, calculatedBonus);
+}
+export function validateEmailAddress(emailInput: string, requireDomain: boolean): boolean {
+	const hasAtSymbol: boolean = Str.contains(emailInput, "@");
+	const hasDotCom: boolean = Str.contains(emailInput, ".com");
+	if (requireDomain) {
+		return hasAtSymbol && hasDotCom;
+	} else {
+		return hasAtSymbol;
+	}
+}
+export function processPaymentRequest(paymentAmount: number, currencyCode: string, userAccountId: number): PaymentResult {
+	const processingFee: number = calculateProcessingFee(paymentAmount);
+	const totalAmount: number = F64.Add.add(paymentAmount, processingFee);
+	return {
+		transactionId: generateTransactionId(),
+		originalAmount: paymentAmount,
+		processingFee,
+		totalAmount,
+		currencyCode,
+		userAccountId,
+		isSuccessful: true,
+		errorMessage: null
+	} satisfies PaymentResult;
+}
+export type UserAccount = {
+	userId: number;
+	userName: string;
+	emailAddress: string;
+	firstName: string;
+	lastName: string;
+	dateOfBirth: Option<string>;
+	phoneNumber: Option<string>;
+	profilePictureUrl: Option<string>;
+	accountType: AccountType;
+	subscriptionStatus: SubscriptionStatus;
+	createdAt: string;
+	lastLoginTime: Option<string>;
+	accountBalance: number;
+	loyaltyPoints: number;
+	isEmailVerified: boolean;
+	isPhoneVerified: boolean;
+	notificationPreferences: NotificationPreferences;
+};
+export const UserAccount = {
+	make: function(userName: string, emailAddress: string, firstName: string, lastName: string): UserAccount {
+		return {
+			userId: generateUserId(),
+			userName,
+			emailAddress,
+			firstName,
+			lastName,
+			dateOfBirth: null,
+			phoneNumber: null,
+			profilePictureUrl: null,
+			accountType: ("BasicUser" satisfies AccountType) as AccountType,
+			subscriptionStatus: ("ActiveSubscription" satisfies SubscriptionStatus) as SubscriptionStatus,
+			createdAt: getCurrentTimestamp(),
+			lastLoginTime: null,
+			accountBalance: 0,
+			loyaltyPoints: 0,
+			isEmailVerified: false,
+			isPhoneVerified: false,
+			notificationPreferences: NotificationPreferences.make()
+		} satisfies UserAccount;
+	},
+	updatePersonalInformation: function(self: UserAccount, newFirstName: Option<string>, newLastName: Option<string>, newPhoneNumber: Option<string>): undefined {
+		let firstName!: string;
+		if (true && newFirstName !== null && (firstName = newFirstName, true)) {
+			self.firstName = firstName;
+		}
+		let lastName!: string;
+		if (true && newLastName !== null && (lastName = newLastName, true)) {
+			self.lastName = lastName;
+		}
+		let phoneNumber!: string;
+		if (true && newPhoneNumber !== null && (phoneNumber = newPhoneNumber, true)) {
+			const value: Option<string> = some(phoneNumber);
+			self.phoneNumber = value;
+			return;
+		}
+	},
+	getFullDisplayName: function(self: UserAccount): string {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string, string, string] = [
+			self.firstName,
+			self.lastName,
+			self.userName
+		] satisfies [string, string, string];
+		const args2: Argument[] = [
+			Fmt.arg(args[0], Str.Display.fmt),
+			Fmt.arg(args[1], Str.Display.fmt),
+			Fmt.arg(args[2], Str.Display.fmt)
+		] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" ",
+			" (@",
+			")"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		v = format(v2);
+		return v;
+	},
+	calculateLoyaltyRewardPoints: function(self: UserAccount, purchaseAmount: number): number {
+		const basePoints: number = I32.cast(purchaseAmount / 10, "f64");
+		let v!: number;
+		let patternValue: UserAccount = self;
+		let matched: boolean = false;
+		if (!matched && patternValue.accountType === "BasicUser") {
+			matched = true;
+			v = 1;
+		}
+		if (!matched && patternValue.accountType === "PremiumUser") {
+			matched = true;
+			v = 1.5;
+		}
+		if (!matched && patternValue.accountType === "BusinessUser") {
+			matched = true;
+			v = 2;
+		}
+		if (!matched && patternValue.accountType === "AdminUser") {
+			matched = true;
+			v = 3;
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const multiplier: number = v;
+		return I32.cast(F64.Mul.mul(basePoints, multiplier), "f64");
+	},
+	processAccountUpgrade: function(self: UserAccount, newAccountType: AccountType): boolean {
+		let v!: boolean;
+		let patternValue: [AccountType, AccountType] = [self.accountType, newAccountType] satisfies [AccountType, AccountType];
+		let matched: boolean = false;
+		if (!matched && true && patternValue[0] === "BasicUser" && patternValue[1] === "PremiumUser") {
+			matched = true;
+			v = true;
+		}
+		if (!matched && true && patternValue[0] === "BasicUser" && patternValue[1] === "BusinessUser") {
+			matched = true;
+			v = true;
+		}
+		if (!matched && true && patternValue[0] === "PremiumUser" && patternValue[1] === "BusinessUser") {
+			matched = true;
+			v = true;
+		}
+		if (!matched && true) {
+			matched = true;
+			v = false;
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const canUpgrade: boolean = v;
+		if (canUpgrade) {
+			self.accountType = newAccountType;
+			return true;
+		} else {
+			return false;
+		}
+	},
+	updateNotificationSettings: function(self: UserAccount, newPreferences: NotificationPreferences): undefined {
+		self.notificationPreferences = newPreferences;
+		return;
+	},
+	recordLoginActivity: function(self: UserAccount, loginTimestamp: string): undefined {
+		const value: Option<string> = some(loginTimestamp);
+		self.lastLoginTime = value;
+		return;
+	},
+	addAccountBalance: function(self: UserAccount, amountToAdd: number): number {
+		self.accountBalance = self.accountBalance + amountToAdd;
+		return self.accountBalance;
+	}
+};
+export type NotificationPreferences = {
+	emailNotifications: boolean;
+	pushNotifications: boolean;
+	smsNotifications: boolean;
+	marketingEmails: boolean;
+	weeklyDigest: boolean;
+	securityAlerts: boolean;
+};
+export const NotificationPreferences = {
+	make: function(): NotificationPreferences {
+		return {
+			emailNotifications: true,
+			pushNotifications: true,
+			smsNotifications: false,
+			marketingEmails: false,
+			weeklyDigest: true,
+			securityAlerts: true
+		} satisfies NotificationPreferences;
+	},
+	enableAllNotifications: function(self: NotificationPreferences): undefined {
+		self.emailNotifications = true;
+		self.pushNotifications = true;
+		self.smsNotifications = true;
+		self.marketingEmails = true;
+		self.weeklyDigest = true;
+		self.securityAlerts = true;
+		return;
+	},
+	disableMarketingCommunications: function(self: NotificationPreferences): undefined {
+		self.marketingEmails = false;
+		self.weeklyDigest = false;
+		return;
+	}
+};
+export type PaymentResult = {
+	transactionId: string;
+	originalAmount: number;
+	processingFee: number;
+	totalAmount: number;
+	currencyCode: string;
+	userAccountId: number;
+	isSuccessful: boolean;
+	errorMessage: Option<string>;
+};
+export type AccountType = "BasicUser" | "PremiumUser" | "BusinessUser" | "AdminUser";
+export type SubscriptionStatus = "ActiveSubscription" | "ExpiredSubscription" | "CancelledSubscription" | "PendingPayment";
+export type PaymentMethod = {
+	readonly tag: "CreditCard";
+	cardNumber: string;
+	expiryDate: string;
+	cardholderName: string;
+} | {
+	readonly tag: "BankTransfer";
+	accountNumber: string;
+	routingNumber: string;
+	bankName: string;
+} | {
+	readonly tag: "DigitalWallet";
+	walletType: string;
+	walletId: string;
+};
+export type NotificationEvent = {
+	readonly tag: "UserRegistration";
+	userId: number;
+	registrationTime: string;
+} | {
+	readonly tag: "PaymentProcessed";
+	transactionId: string;
+	paymentAmount: number;
+} | {
+	readonly tag: "AccountUpgrade";
+	userId: number;
+	newAccountType: AccountType;
+	upgradeTime: string;
+} | {
+	readonly tag: "SecurityAlert";
+	userId: number;
+	alertType: string;
+	alertMessage: string;
+};
+export function default_(): NotificationPreferences {
+	return NotificationPreferences.make();
+}
+export const impl1 = { default: () => {
+	return default_();
+} };
+export function generateUserId(): number {
+	return 424242;
+}
+export function generateTransactionId(): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number] = [generateUserId()] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["TXN_", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function getCurrentTimestamp(): string {
+	return Fmt.display("2024-01-01T00:00:00Z", Str.Display.fmt);
+}
+export function calculateProcessingFee(paymentAmount: number): number {
+	const feePercentage: number = .029;
+	const fixedFee: number = .3;
+	return F64.Add.add(F64.Mul.mul(paymentAmount, feePercentage), fixedFee);
+}
+export function sendNotificationEmail(recipientEmail: string, emailSubject: string, emailBody: string): boolean {
+	const isValidEmail: boolean = validateEmailAddress(Str.Clone.clone(recipientEmail), true);
+	if (isValidEmail) {
+		let v!: Arguments;
+		const args: [string] = [recipientEmail] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["Sending email to: ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		let v2!: Arguments;
+		const args3: [string] = [emailSubject] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["Subject: ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+		let v3!: Arguments;
+		const args5: [string] = [emailBody] satisfies [string];
+		const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+		v3 = Fmt.compose(["Body: ", "\n"], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+		return true;
+	} else {
+		return false;
+	}
+}
+export function processUserRegistrationWorkflow(registrationData: UserRegistrationData): Result<UserAccount, string> {
+	const userName: string = registrationData.preferredUsername;
+	const emailAddress: string = registrationData.emailAddress;
+	const firstName: string = registrationData.firstName;
+	const lastName: string = registrationData.lastName;
+	if (!validateEmailAddress(Str.Clone.clone(emailAddress), true)) {
+		return err(Fmt.display("Invalid email address format", Str.Display.fmt));
+	}
+	const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Str.len(userName), 3);
+	if (false || ordering === "Less") {
+		return err(Fmt.display("Username too short", Str.Display.fmt));
+	}
+	let newAccount: UserAccount = UserAccount.make(userName, Str.Clone.clone(emailAddress), firstName, lastName);
+	let phoneNumber!: string;
+	if (true && registrationData.phoneNumber !== null && (phoneNumber = registrationData.phoneNumber, true)) {
+		const value: Option<string> = some(phoneNumber);
+		newAccount.phoneNumber = value;
+	}
+	let dateOfBirth!: string;
+	if (true && registrationData.dateOfBirth !== null && (dateOfBirth = registrationData.dateOfBirth, true)) {
+		const value2: Option<string> = some(dateOfBirth);
+		newAccount.dateOfBirth = value2;
+	}
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string] = [newAccount.firstName] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["Welcome to our platform, ", "!"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	const welcomeSubject: string = v;
+	let v3!: string;
+	let v4!: Arguments;
+	const args3: [string] = [UserAccount.getFullDisplayName(newAccount)] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["Hello ", ", thank you for joining us! Your account has been created successfully."], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v3 = format(v4);
+	const welcomeMessage: string = v3;
+	const emailSent: boolean = sendNotificationEmail(emailAddress, welcomeSubject, welcomeMessage);
+	if (emailSent) {
+		return ok(newAccount);
+	} else {
+		return err(Fmt.display("Failed to send welcome email", Str.Display.fmt));
+	}
+}
+export type UserRegistrationData = {
+	preferredUsername: string;
+	emailAddress: string;
+	firstName: string;
+	lastName: string;
+	phoneNumber: Option<string>;
+	dateOfBirth: Option<string>;
+	marketingOptIn: boolean;
+};
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [calculateUserScore(100, .5, 2)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["calculate_user_score(100, 0.5, 2.0) = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [calculateUserScore(0, 1, 1)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["calculate_user_score(0, 1.0, 1.0) = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean] = [validateEmailAddress(Fmt.display("a@example.com", Str.Display.fmt), true)] satisfies [boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Debug.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["validate_email_address(valid, true) = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [boolean] = [validateEmailAddress(Fmt.display("a@b", Str.Display.fmt), false)] satisfies [boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["validate_email_address(short, false) = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [boolean] = [validateEmailAddress(Fmt.display("invalid", Str.Display.fmt), true)] satisfies [boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["validate_email_address(invalid, true) = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [generateUserId()] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U32.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["generate_user_id() = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [string] = [generateTransactionId()] satisfies [string];
+	const args14: Argument[] = [Fmt.arg(args13[0], Str.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["generate_transaction_id() = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [string] = [getCurrentTimestamp()] satisfies [string];
+	const args16: Argument[] = [Fmt.arg(args15[0], Str.Debug.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["get_current_timestamp() = ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [number] = [calculateProcessingFee(0)] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], F64.Debug.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["calculate_processing_fee(0.0) = ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [number] = [calculateProcessingFee(100)] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], F64.Debug.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["calculate_processing_fee(100.0) = ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [boolean] = [sendNotificationEmail(Fmt.display("invalid", Str.Display.fmt), Fmt.display("subject", Str.Display.fmt), Fmt.display("body", Str.Display.fmt))] satisfies [boolean];
+	const args22: Argument[] = [Fmt.arg(args21[0], Bool.Debug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["send_notification_email(invalid) = ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	const registrationInfo: UserRegistrationData = {
+		preferredUsername: Fmt.display("john_doe_2024", Str.Display.fmt),
+		emailAddress: Fmt.display("john.doe@example.com", Str.Display.fmt),
+		firstName: Fmt.display("John", Str.Display.fmt),
+		lastName: Fmt.display("Doe", Str.Display.fmt),
+		phoneNumber: some(Fmt.display("+1-555-123-4567", Str.Display.fmt)),
+		dateOfBirth: some(Fmt.display("1990-01-01", Str.Display.fmt)),
+		marketingOptIn: false
+	} satisfies UserRegistrationData;
+	let patternValue: Result<UserAccount, string> = processUserRegistrationWorkflow(registrationInfo);
+	let matched: boolean = false;
+	let userAccount!: UserAccount;
+	if (!matched && true && patternValue.ok && (userAccount = patternValue.value, true)) {
+		matched = true;
+		print(Fmt.compose(["Account created successfully!\n"], [], []));
+		let v12!: Arguments;
+		const args23: [string] = [UserAccount.getFullDisplayName(userAccount)] satisfies [string];
+		const args24: Argument[] = [Fmt.arg(args23[0], Str.Display.fmt)] satisfies Argument[];
+		v12 = Fmt.compose(["User: ", "\n"], args24, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v12);
+		const purchaseAmount: number = 199.99;
+		const loyaltyPoints: number = UserAccount.calculateLoyaltyRewardPoints(userAccount, purchaseAmount);
+		let v13!: Arguments;
+		const args25: [number] = [loyaltyPoints] satisfies [number];
+		const args26: Argument[] = [Fmt.arg(args25[0], I32.Display.fmt)] satisfies Argument[];
+		v13 = Fmt.compose(["Earned ", " loyalty points\n"], args26, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v13);
+		const newBalance: number = UserAccount.addAccountBalance(userAccount, purchaseAmount);
+		let v14!: Arguments;
+		const args27: [number] = [newBalance] satisfies [number];
+		const args28: Argument[] = [Fmt.arg(args27[0], F64.Display.fmt)] satisfies Argument[];
+		v14 = Fmt.compose(["New account balance: $", "\n"], args28, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: 2,
+			debugHex: null
+		}]);
+		print(v14);
+		const paymentResult: PaymentResult = processPaymentRequest(purchaseAmount, Fmt.display("USD", Str.Display.fmt), userAccount.userId);
+		if (paymentResult.isSuccessful) {
+			print(Fmt.compose(["Payment processed successfully!\n"], [], []));
+			let v15!: Arguments;
+			const args29: [string] = [paymentResult.transactionId] satisfies [string];
+			const args30: Argument[] = [Fmt.arg(args29[0], Str.Display.fmt)] satisfies Argument[];
+			v15 = Fmt.compose(["Transaction ID: ", "\n"], args30, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v15);
+			let v16!: Arguments;
+			const args31: [number] = [paymentResult.totalAmount] satisfies [number];
+			const args32: Argument[] = [Fmt.arg(args31[0], F64.Display.fmt)] satisfies Argument[];
+			v16 = Fmt.compose(["Total amount: $", "\n"], args32, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: 2,
+				debugHex: null
+			}]);
+			print(v16);
+		}
+		let newPreferences: NotificationPreferences = NotificationPreferences.make();
+		NotificationPreferences.disableMarketingCommunications(newPreferences);
+		UserAccount.updateNotificationSettings(userAccount, newPreferences);
+		UserAccount.updatePersonalInformation(userAccount, some(Fmt.display("Augusta", Str.Display.fmt)), null, some(Fmt.display("555-0100", Str.Display.fmt)));
+		let v17!: Arguments;
+		const args33: [string] = [UserAccount.getFullDisplayName(userAccount)] satisfies [string];
+		const args34: Argument[] = [Fmt.arg(args33[0], Str.Debug.fmt)] satisfies Argument[];
+		v17 = Fmt.compose(["user_account.get_full_display_name() = ", "\n"], args34, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v17);
+		let v18!: Arguments;
+		const args35: [boolean] = [UserAccount.processAccountUpgrade(userAccount, ("PremiumUser" satisfies AccountType) as AccountType)] satisfies [boolean];
+		const args36: Argument[] = [Fmt.arg(args35[0], Bool.Debug.fmt)] satisfies Argument[];
+		v18 = Fmt.compose(["user_account.process_account_upgrade(premium) = ", "\n"], args36, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v18);
+		let v19!: Arguments;
+		const args37: [boolean] = [UserAccount.processAccountUpgrade(userAccount, ("AdminUser" satisfies AccountType) as AccountType)] satisfies [boolean];
+		const args38: Argument[] = [Fmt.arg(args37[0], Bool.Debug.fmt)] satisfies Argument[];
+		v19 = Fmt.compose(["user_account.process_account_upgrade(admin) = ", "\n"], args38, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v19);
+		let allPreferences: NotificationPreferences = NotificationPreferences.make();
+		NotificationPreferences.enableAllNotifications(allPreferences);
+		NotificationPreferences.disableMarketingCommunications(allPreferences);
+		let v20!: Arguments;
+		const args39: [boolean] = [allPreferences.marketingEmails] satisfies [boolean];
+		const args40: Argument[] = [Fmt.arg(args39[0], Bool.Debug.fmt)] satisfies Argument[];
+		v20 = Fmt.compose(["all_preferences.marketing_emails = ", "\n"], args40, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v20);
+		UserAccount.recordLoginActivity(userAccount, Fmt.display("2024-01-01T12:00:00Z", Str.Display.fmt));
+		print(Fmt.compose(["User setup completed successfully!\n"], [], []));
+		loop: for (const item of [
+			("BasicUser" satisfies AccountType) as AccountType,
+			("PremiumUser" satisfies AccountType) as AccountType,
+			("BusinessUser" satisfies AccountType) as AccountType,
+			("AdminUser" satisfies AccountType) as AccountType
+		] satisfies AccountType[]) {
+			const accountType: AccountType = item;
+			userAccount.accountType = accountType;
+			let v21!: Arguments;
+			const args41: [number] = [UserAccount.calculateLoyaltyRewardPoints(userAccount, 100)] satisfies [number];
+			const args42: Argument[] = [Fmt.arg(args41[0], I32.Debug.fmt)] satisfies Argument[];
+			v21 = Fmt.compose(["calculate_loyalty_reward_points(100.0) = ", "\n"], args42, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v21);
+		}
+	}
+	let errorMessage!: string;
+	if (!matched && true && !patternValue.ok && (errorMessage = patternValue.error, true)) {
+		matched = true;
+		let v22!: Arguments;
+		const args43: [string] = [errorMessage] satisfies [string];
+		const args44: Argument[] = [Fmt.arg(args43[0], Str.Display.fmt)] satisfies Argument[];
+		v22 = Fmt.compose(["Registration failed: ", "\n"], args44, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v22);
+	}
+	if (!matched) {
+		panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const invalidRegistration: UserRegistrationData = {
+		preferredUsername: Fmt.display("ab", Str.Display.fmt),
+		emailAddress: Fmt.display("invalid", Str.Display.fmt),
+		firstName: Fmt.display("A", Str.Display.fmt),
+		lastName: Fmt.display("B", Str.Display.fmt),
+		phoneNumber: null,
+		dateOfBirth: null,
+		marketingOptIn: true
+	} satisfies UserRegistrationData;
+	let v23!: Arguments;
+	const args45: [boolean] = [Result.isErr(processUserRegistrationWorkflow(invalidRegistration))] satisfies [boolean];
+	const args46: Argument[] = [Fmt.arg(args45[0], Bool.Debug.fmt)] satisfies Argument[];
+	v23 = Fmt.compose(["process_user_registration_workflow(invalid).is_err() = ", "\n"], args46, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v23);
+	const paymentMethods: PaymentMethod[] = [
+		({
+			tag: "CreditCard",
+			cardNumber: Fmt.display("1111", Str.Display.fmt),
+			expiryDate: Fmt.display("12/30", Str.Display.fmt),
+			cardholderName: Fmt.display("Ada", Str.Display.fmt)
+		} satisfies PaymentMethod) as PaymentMethod,
+		({
+			tag: "BankTransfer",
+			accountNumber: Fmt.display("2222", Str.Display.fmt),
+			routingNumber: Fmt.display("3333", Str.Display.fmt),
+			bankName: Fmt.display("Bank", Str.Display.fmt)
+		} satisfies PaymentMethod) as PaymentMethod,
+		({
+			tag: "DigitalWallet",
+			walletType: Fmt.display("Example", Str.Display.fmt),
+			walletId: Fmt.display("wallet", Str.Display.fmt)
+		} satisfies PaymentMethod) as PaymentMethod
+	] satisfies PaymentMethod[];
+	loop2: for (const item2 of paymentMethods) {
+		const method: PaymentMethod = item2;
+		let v24!: string;
+		let matched2: boolean = false;
+		let cardNumber!: string;
+		let expiryDate!: string;
+		let cardholderName!: string;
+		if (!matched2 && true && method.tag === "CreditCard" && (cardNumber = method.cardNumber, true) && (expiryDate = method.expiryDate, true) && (cardholderName = method.cardholderName, true)) {
+			matched2 = true;
+			let v25!: string;
+			let v26!: Arguments;
+			const args47: [string, string, string] = [
+				cardNumber,
+				expiryDate,
+				cardholderName
+			] satisfies [string, string, string];
+			const args48: Argument[] = [
+				Fmt.arg(args47[0], Str.Display.fmt),
+				Fmt.arg(args47[1], Str.Display.fmt),
+				Fmt.arg(args47[2], Str.Display.fmt)
+			] satisfies Argument[];
+			v26 = Fmt.compose([
+				"card:",
+				":",
+				":",
+				""
+			], args48, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v25 = format(v26);
+			v24 = v25;
+		}
+		let accountNumber!: string;
+		let routingNumber!: string;
+		let bankName!: string;
+		if (!matched2 && true && method.tag === "BankTransfer" && (accountNumber = method.accountNumber, true) && (routingNumber = method.routingNumber, true) && (bankName = method.bankName, true)) {
+			matched2 = true;
+			let v27!: string;
+			let v28!: Arguments;
+			const args49: [string, string, string] = [
+				accountNumber,
+				routingNumber,
+				bankName
+			] satisfies [string, string, string];
+			const args50: Argument[] = [
+				Fmt.arg(args49[0], Str.Display.fmt),
+				Fmt.arg(args49[1], Str.Display.fmt),
+				Fmt.arg(args49[2], Str.Display.fmt)
+			] satisfies Argument[];
+			v28 = Fmt.compose([
+				"bank:",
+				":",
+				":",
+				""
+			], args50, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v27 = format(v28);
+			v24 = v27;
+		}
+		let walletType!: string;
+		let walletId!: string;
+		if (!matched2 && true && method.tag === "DigitalWallet" && (walletType = method.walletType, true) && (walletId = method.walletId, true)) {
+			matched2 = true;
+			let v29!: string;
+			let v30!: Arguments;
+			const args51: [string, string] = [walletType, walletId] satisfies [string, string];
+			const args52: Argument[] = [Fmt.arg(args51[0], Str.Display.fmt), Fmt.arg(args51[1], Str.Display.fmt)] satisfies Argument[];
+			v30 = Fmt.compose([
+				"wallet:",
+				":",
+				""
+			], args52, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v29 = format(v30);
+			v24 = v29;
+		}
+		if (!matched2) {
+			v24 = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const description: string = v24;
+		let v31!: Arguments;
+		const args53: [string] = [description] satisfies [string];
+		const args54: Argument[] = [Fmt.arg(args53[0], Str.Debug.fmt)] satisfies Argument[];
+		v31 = Fmt.compose(["payment_method = ", "\n"], args54, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v31);
+	}
+	loop3: for (const item3 of [
+		("ActiveSubscription" satisfies SubscriptionStatus) as SubscriptionStatus,
+		("ExpiredSubscription" satisfies SubscriptionStatus) as SubscriptionStatus,
+		("CancelledSubscription" satisfies SubscriptionStatus) as SubscriptionStatus,
+		("PendingPayment" satisfies SubscriptionStatus) as SubscriptionStatus
+	] satisfies SubscriptionStatus[]) {
+		const status: SubscriptionStatus = item3;
+		let v32!: string;
+		let matched3: boolean = false;
+		if (!matched3 && status === "ActiveSubscription") {
+			matched3 = true;
+			v32 = "active";
+		}
+		if (!matched3 && status === "ExpiredSubscription") {
+			matched3 = true;
+			v32 = "expired";
+		}
+		if (!matched3 && status === "CancelledSubscription") {
+			matched3 = true;
+			v32 = "cancelled";
+		}
+		if (!matched3 && status === "PendingPayment") {
+			matched3 = true;
+			v32 = "pending";
+		}
+		if (!matched3) {
+			v32 = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const label: string = v32;
+		let v33!: Arguments;
+		const args55: [string] = [label] satisfies [string];
+		const args56: Argument[] = [Fmt.arg(args55[0], Str.Debug.fmt)] satisfies Argument[];
+		v33 = Fmt.compose(["subscription_status = ", "\n"], args56, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v33);
+	}
+	const events: NotificationEvent[] = [
+		({
+			tag: "UserRegistration",
+			userId: 1,
+			registrationTime: Fmt.display("now", Str.Display.fmt)
+		} satisfies NotificationEvent) as NotificationEvent,
+		({
+			tag: "PaymentProcessed",
+			transactionId: Fmt.display("txn", Str.Display.fmt),
+			paymentAmount: 1
+		} satisfies NotificationEvent) as NotificationEvent,
+		({
+			tag: "AccountUpgrade",
+			userId: 2,
+			newAccountType: ("BusinessUser" satisfies AccountType) as AccountType,
+			upgradeTime: Fmt.display("later", Str.Display.fmt)
+		} satisfies NotificationEvent) as NotificationEvent,
+		({
+			tag: "SecurityAlert",
+			userId: 3,
+			alertType: Fmt.display("login", Str.Display.fmt),
+			alertMessage: Fmt.display("new device", Str.Display.fmt)
+		} satisfies NotificationEvent) as NotificationEvent
+	] satisfies NotificationEvent[];
+	loop4: for (const item4 of events) {
+		const event: NotificationEvent = item4;
+		let v34!: string;
+		let matched4: boolean = false;
+		let userId!: number;
+		let registrationTime!: string;
+		if (!matched4 && true && event.tag === "UserRegistration" && (userId = event.userId, true) && (registrationTime = event.registrationTime, true)) {
+			matched4 = true;
+			let v35!: string;
+			let v36!: Arguments;
+			const args57: [number, string] = [userId, registrationTime] satisfies [number, string];
+			const args58: Argument[] = [Fmt.arg(args57[0], U32.Display.fmt), Fmt.arg(args57[1], Str.Display.fmt)] satisfies Argument[];
+			v36 = Fmt.compose([
+				"registered:",
+				":",
+				""
+			], args58, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v35 = format(v36);
+			v34 = v35;
+		}
+		let transactionId!: string;
+		let paymentAmount!: number;
+		if (!matched4 && true && event.tag === "PaymentProcessed" && (transactionId = event.transactionId, true) && (paymentAmount = event.paymentAmount, true)) {
+			matched4 = true;
+			let v37!: string;
+			let v38!: Arguments;
+			const args59: [string, number] = [transactionId, paymentAmount] satisfies [string, number];
+			const args60: Argument[] = [Fmt.arg(args59[0], Str.Display.fmt), Fmt.arg(args59[1], F64.Display.fmt)] satisfies Argument[];
+			v38 = Fmt.compose([
+				"payment:",
+				":",
+				""
+			], args60, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v37 = format(v38);
+			v34 = v37;
+		}
+		let userId2!: number;
+		let newAccountType!: AccountType;
+		let upgradeTime!: string;
+		if (!matched4 && true && event.tag === "AccountUpgrade" && (userId2 = event.userId, true) && (newAccountType = event.newAccountType, true) && (upgradeTime = event.upgradeTime, true)) {
+			matched4 = true;
+			let v39!: string;
+			let matched5: boolean = false;
+			if (!matched5 && newAccountType === "BasicUser") {
+				matched5 = true;
+				v39 = "basic";
+			}
+			if (!matched5 && newAccountType === "PremiumUser") {
+				matched5 = true;
+				v39 = "premium";
+			}
+			if (!matched5 && newAccountType === "BusinessUser") {
+				matched5 = true;
+				v39 = "business";
+			}
+			if (!matched5 && newAccountType === "AdminUser") {
+				matched5 = true;
+				v39 = "admin";
+			}
+			if (!matched5) {
+				v39 = panic("internal error: entered unreachable code: no match arm matched");
+			}
+			const kind: string = v39;
+			let v40!: string;
+			let v41!: Arguments;
+			const args61: [number, string, string] = [
+				userId2,
+				kind,
+				upgradeTime
+			] satisfies [number, string, string];
+			const args62: Argument[] = [
+				Fmt.arg(args61[0], U32.Display.fmt),
+				Fmt.arg(args61[1], Str.Display.fmt),
+				Fmt.arg(args61[2], Str.Display.fmt)
+			] satisfies Argument[];
+			v41 = Fmt.compose([
+				"upgrade:",
+				":",
+				":",
+				""
+			], args62, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v40 = format(v41);
+			v34 = v40;
+		}
+		let userId3!: number;
+		let alertType!: string;
+		let alertMessage!: string;
+		if (!matched4 && true && event.tag === "SecurityAlert" && (userId3 = event.userId, true) && (alertType = event.alertType, true) && (alertMessage = event.alertMessage, true)) {
+			matched4 = true;
+			let v42!: string;
+			let v43!: Arguments;
+			const args63: [number, string, string] = [
+				userId3,
+				alertType,
+				alertMessage
+			] satisfies [number, string, string];
+			const args64: Argument[] = [
+				Fmt.arg(args63[0], U32.Display.fmt),
+				Fmt.arg(args63[1], Str.Display.fmt),
+				Fmt.arg(args63[2], Str.Display.fmt)
+			] satisfies Argument[];
+			v43 = Fmt.compose([
+				"security:",
+				":",
+				":",
+				""
+			], args64, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v42 = format(v43);
+			v34 = v42;
+		}
+		if (!matched4) {
+			v34 = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const label2: string = v34;
+		let v44!: Arguments;
+		const args65: [string] = [label2] satisfies [string];
+		const args66: Argument[] = [Fmt.arg(args65[0], Str.Debug.fmt)] satisfies Argument[];
+		v44 = Fmt.compose(["notification_event = ", "\n"], args66, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v44);
+	}
+	return;
+}

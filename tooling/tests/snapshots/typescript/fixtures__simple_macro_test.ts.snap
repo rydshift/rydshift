@@ -1,0 +1,78 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Fmt, format, print, eprint, panic, Unit } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+export function panicCasePanicMacro(): undefined {
+	panic(format(Fmt.compose(["This is a panic message"], [], [])));
+}
+export function testAssert(): undefined {
+	if (!true) {
+		panic("assertion failed: std::hint::black_box(true)");
+	}
+	return;
+}
+export function testDbg(): number {
+	const x: number = 5;
+	let patternValue: number = I32.Mul.mul(x, 2);
+	let matched: boolean = false;
+	let tmp!: number;
+	if (!matched && (tmp = patternValue, true)) {
+		matched = true;
+		let v!: Arguments;
+		const args: [number] = [tmp] satisfies [unknown];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+		v = Fmt.compose(["[fixtures/src/simple_macro_test.rs:11:5] x * 2 = ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		eprint(v);
+		return tmp;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function panicCaseUnreachableMacro(): undefined {
+	panic("internal error: entered unreachable code");
+}
+export function main(): undefined {
+	testAssert();
+	const result: number = testDbg();
+	let v!: Arguments;
+	const args: [undefined] = [void 0] satisfies [undefined];
+	const args2: Argument[] = [Fmt.arg(args[0], Unit.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["test_assert() = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [result] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["test_dbg() = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}

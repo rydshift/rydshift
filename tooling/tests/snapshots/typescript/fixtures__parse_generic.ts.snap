@@ -1,0 +1,583 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, I64, U8, F32, F64, Bool, Char, Str, Fmt, format, print, Vec, ok, err, panic, unwinding, Option, Result, ParseIntError, ParseFloatError, ParseBoolError, ParseCharError, Never, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, FmtError, SortLayout } from "@rydshift/mirror";
+function dropGlue0<
+	T,
+	Associated0
+>(value: Result<T, Associated0>, drop0?: (value: T) => void, drop1?: (value: Associated0) => void): void {
+	if (value.ok) {
+		if (drop0 !== void 0) {
+			drop0(value.value);
+		}
+	} else if (drop1 !== void 0) {
+		drop1(value.error);
+	}
+}
+type Point = {
+	x: number;
+	y: number;
+};
+export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
+}
+export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function eq(self: Point, other: Point): boolean {
+	return I32.PartialEq.eq(self.x, other.x) && I32.PartialEq.eq(self.y, other.y);
+}
+export const impl2 = { eq: (arg0: Point, arg1: Point) => {
+	return eq(arg0, arg1);
+} };
+export function fromStr(text: string): Result<Point, string> {
+	let x!: string;
+	let y!: string;
+	const try_: Result<[string, string], string> = Option.okOrElse(Str.splitOnce(text, ","), (): string => {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string] = [text] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Debug.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["no comma in ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	});
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	let patternValue: [string, string] = try_.value;
+	true && (x = patternValue[0], true) && (y = patternValue[1], true);
+	const try_2: Result<number, string> = Result.mapErr(I32.fromStr(Str.trim(x)), (error: ParseIntError): string => {
+		return Fmt.display(error, ParseIntError.Display.fmt);
+	});
+	if (!try_2.ok) {
+		return err(try_2.error);
+	}
+	const x2: number = try_2.value;
+	const try_3: Result<number, string> = Result.mapErr(I32.fromStr(Str.trim(y)), (error2: ParseIntError): string => {
+		return Fmt.display(error2, ParseIntError.Display.fmt);
+	});
+	if (!try_3.ok) {
+		return err(try_3.error);
+	}
+	const y2: number = try_3.value;
+	return ok({
+		x: x2,
+		y: y2
+	} satisfies Point);
+}
+export const impl3 = { fromStr: (arg0: string) => {
+	return fromStr(arg0);
+} };
+function read<
+	T,
+	Associated0
+>(text: string, dictionary1: {
+	readonly fromStr: (value: string) => Result<T, Associated0>;
+} & {
+	readonly Err_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: T) => void): Option<T> {
+	const operand: Result<T, Associated0> = dictionary1.fromStr(text);
+	let v!: Option<T>;
+	{
+		let unwound = false;
+		try {
+			v = Result.ok(operand);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					if (dictionary1.Err_drop !== void 0) {
+						dictionary1.Err_drop(operand.error);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					if (dictionary1.Err_drop !== void 0) {
+						dictionary1.Err_drop(operand.error);
+					}
+				}
+			}
+		}
+	}
+	return v;
+}
+function readAll<
+	T,
+	Associated0
+>(texts: string[], dictionary1: {
+	readonly fromStr: (value: string) => Result<T, Associated0>;
+} & {
+	readonly Err_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: T) => void): Result<T[], Associated0> {
+	return Iter.collectResultVec(Iter.map(Vec.iter(texts), (text: string): Result<T, Associated0> => {
+		return dictionary1.fromStr(text);
+	}), drop0);
+}
+function described<
+	T,
+	Associated0
+>(text: string, dictionary1: {
+	readonly fromStr: (value: string) => Result<T, Associated0>;
+} & {
+	readonly Err_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): string {
+	let temporary!: Result<T, Associated0>;
+	let live = false;
+	let moved = false;
+	{
+		let unwound2 = false;
+		try {
+			temporary = dictionary1.fromStr(text);
+			live = true;
+			let patternValue: Result<T, Associated0> = temporary;
+			let matched: boolean = false;
+			if (!matched && true && patternValue.ok && true) {
+				matched = true;
+				return "parsed";
+			}
+			let error!: Associated0;
+			if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+				{
+					let unwound = false;
+					try {
+						matched = true;
+						moved = true;
+						let v!: string;
+						let v2!: Arguments;
+						const args: [Associated0] = [error] satisfies [Associated0];
+						const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+						v2 = Fmt.compose(["", ""], args2, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						v = format(v2);
+						return v;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (dictionary1.Err_drop !== void 0) {
+								dictionary1.Err_drop(error);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (dictionary1.Err_drop !== void 0) {
+								dictionary1.Err_drop(error);
+							}
+						}
+					}
+				}
+			}
+			return panic("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (!temporary.ok) {
+						if (!moved) {
+							if (dictionary1.Err_drop !== void 0) {
+								dictionary1.Err_drop(temporary.error);
+							}
+						}
+					} else {
+						dropGlue0(temporary, drop0, dictionary1.Err_drop);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (!temporary.ok) {
+						if (!moved) {
+							if (dictionary1.Err_drop !== void 0) {
+								dictionary1.Err_drop(temporary.error);
+							}
+						}
+					} else {
+						dropGlue0(temporary, drop0, dictionary1.Err_drop);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [Option<number>] = [read("42", I32.FromStr)] satisfies [Option<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Option<number>] = [read("300", U8.FromStr)] satisfies [Option<number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Option<number>] = [read("2.5", F64.FromStr)] satisfies [Option<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(F64.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Option<boolean>] = [read("true", Bool.FromStr)] satisfies [Option<boolean>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Bool.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Option<string>] = [read("x", Char.FromStr)] satisfies [Option<string>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Option<string>] = [read("text", Str.FromStr)] satisfies [Option<string>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Option<Point>] = [read("1, 2", impl3)] satisfies [Option<Point>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(impl0).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [Result<bigint[], ParseIntError>] = [readAll([
+		"1",
+		"2",
+		"3"
+	] satisfies string[], I64.FromStr, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "i64"
+	})] satisfies [Result<bigint[], ParseIntError>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(Vec.Debug(I64.Debug), ParseIntError.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [Result<bigint[], ParseIntError>] = [readAll(["1", "two"] satisfies string[], I64.FromStr, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "i64"
+	})] satisfies [Result<bigint[], ParseIntError>];
+	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(Vec.Debug(I64.Debug), ParseIntError.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [Result<Point[], string>] = [readAll(["1,2", "3"] satisfies string[], impl3, {
+		size: 8,
+		copy: false,
+		freeze: true,
+		name: "fixtures::parse_generic::Point"
+	})] satisfies [Result<Point[], string>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(Vec.Debug(impl0), Str.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [string] = [described("yes", Bool.FromStr, ParseBoolError.Debug)] satisfies [string];
+	const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [string] = [described("", Char.FromStr, ParseCharError.Debug)] satisfies [string];
+	const args24: Argument[] = [Fmt.arg(args23[0], Str.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [string] = [described("ab", Char.FromStr, ParseCharError.Debug)] satisfies [string];
+	const args26: Argument[] = [Fmt.arg(args25[0], Str.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [string] = [described("nope", F32.FromStr, ParseFloatError.Debug)] satisfies [string];
+	const args28: Argument[] = [Fmt.arg(args27[0], Str.Display.fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v15!: Arguments;
+	const args29: [Result<boolean, ParseBoolError>] = [Bool.FromStr.fromStr("true")] satisfies [Result<boolean, ParseBoolError>];
+	const args30: Argument[] = [Fmt.arg(args29[0], Result.Debug(Bool.Debug, ParseBoolError.Debug).fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	let v16!: Arguments;
+	const args31: [Result<boolean, ParseBoolError>] = [Bool.FromStr.fromStr("maybe")] satisfies [Result<boolean, ParseBoolError>];
+	const args32: Argument[] = [Fmt.arg(args31[0], Result.Debug(Bool.Debug, ParseBoolError.Debug).fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v17!: Arguments;
+	const args33: [Result<string, ParseCharError>] = [Char.FromStr.fromStr("é")] satisfies [Result<string, ParseCharError>];
+	const args34: Argument[] = [Fmt.arg(args33[0], Result.Debug(Char.Debug, ParseCharError.Debug).fmt)] satisfies Argument[];
+	v17 = Fmt.compose(["", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let v18!: Arguments;
+	const args35: [Result<string, never>] = [Str.FromStr.fromStr("words")] satisfies [Result<string, never>];
+	const args36: Argument[] = [Fmt.arg(args35[0], Result.Debug(Str.Debug, Never.Debug).fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let patternValue: Result<boolean, ParseBoolError> = Bool.FromStr.fromStr("false");
+	let matched: boolean = false;
+	let value!: boolean;
+	if (!matched && true && patternValue.ok && (value = patternValue.value, true)) {
+		matched = true;
+		let v19!: Arguments;
+		const args37: [boolean] = [value] satisfies [boolean];
+		const args38: Argument[] = [Fmt.arg(args37[0], Bool.Display.fmt)] satisfies Argument[];
+		v19 = Fmt.compose(["", "\n"], args38, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v19);
+	}
+	let error!: ParseBoolError;
+	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+		matched = true;
+		let v20!: Arguments;
+		const args39: [ParseBoolError] = [error] satisfies [ParseBoolError];
+		const args40: Argument[] = [Fmt.arg(args39[0], ParseBoolError.Display.fmt)] satisfies Argument[];
+		v20 = Fmt.compose(["", "\n"], args40, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v20);
+	}
+	if (!matched) {
+		panic("internal error: entered unreachable code: no match arm matched");
+	}
+	let error2!: ParseCharError;
+	let patternValue2: Result<string, ParseCharError> = Char.FromStr.fromStr("");
+	if (true && !patternValue2.ok && (error2 = patternValue2.error, true)) {
+		let v21!: Arguments;
+		const args41: [ParseCharError] = [error2] satisfies [ParseCharError];
+		const args42: Argument[] = [Fmt.arg(args41[0], ParseCharError.Display.fmt)] satisfies Argument[];
+		v21 = Fmt.compose(["", "\n"], args42, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v21);
+		return;
+	}
+}

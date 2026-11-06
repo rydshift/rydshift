@@ -1,0 +1,505 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Isize, Bool, Fmt, Formatter, print, Vec, Mem, some, unwrapSome, panic, Option, Tuple, ref } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
+type Direction = "North" | "East" | "South" | "West";
+export function fmt(self: Direction, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "North") {
+		matched = true;
+		v = "North";
+	}
+	if (!matched && self === "East") {
+		matched = true;
+		v = "East";
+	}
+	if (!matched && self === "South") {
+		matched = true;
+		v = "South";
+	}
+	if (!matched && self === "West") {
+		matched = true;
+		v = "West";
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export const impl0 = { fmt: (arg0: Direction, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Direction): Direction {
+	return self;
+}
+export const impl2 = { clone: (arg0: Direction) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Direction): Direction => {
+	return value;
+} };
+export function eq(self: Direction, other: Direction): boolean {
+	const enum_: Direction = self;
+	const s: number = enum_ === "North" ? 0 : enum_ === "East" ? 1 : enum_ === "South" ? 2 : 3;
+	const enum_2: Direction = other;
+	return Isize.PartialEq.eq(s, enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
+}
+export const impl5 = { eq: (arg0: Direction, arg1: Direction) => {
+	return eq(arg0, arg1);
+} };
+type Ship = {
+	heading: Direction;
+	log: Direction[];
+};
+const Ship = {
+	comeAbout: function(self: Ship): undefined {
+		Vec.push(self.log, self.heading);
+		const place: Ship = self;
+		turnTwice(ref(() => {
+			return place.heading;
+		}, (value: Direction) => {
+			place.heading = value;
+		}));
+		return;
+	},
+	headingMut: function(self: Ship): Ref<Direction> {
+		let v!: Ref<Direction>;
+		const place: Ship = self;
+		v = ref(() => {
+			return place.heading;
+		}, (value: Direction) => {
+			place.heading = value;
+		});
+		return v;
+	}
+};
+export function fmt2(self: Ship, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Ship", ["heading", "log"], [self.heading, self.log], [impl0, Vec.Debug(impl0)]);
+}
+export const impl6 = { fmt: (arg0: Ship, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+function turn(direction: Ref<Direction>): undefined {
+	let v!: Direction;
+	let matched: boolean = false;
+	if (!matched && direction.v === "North") {
+		matched = true;
+		v = ("East" satisfies Direction) as Direction;
+	}
+	if (!matched && direction.v === "East") {
+		matched = true;
+		v = ("South" satisfies Direction) as Direction;
+	}
+	if (!matched && direction.v === "South") {
+		matched = true;
+		v = ("West" satisfies Direction) as Direction;
+	}
+	if (!matched && direction.v === "West") {
+		matched = true;
+		v = ("North" satisfies Direction) as Direction;
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	direction.v = v;
+	return;
+}
+function turnTwice(direction: Ref<Direction>): undefined {
+	turn(direction);
+	turn(direction);
+	return;
+}
+function set(direction: Ref<Direction>, to: Direction): Direction {
+	return Mem.replace(direction, to);
+}
+function swap(left: Ref<Direction>, right: Ref<Direction>): undefined {
+	Mem.swap(left, right);
+	return;
+}
+function turnIfNorth(direction: Ref<Direction>): boolean {
+	if (eq(direction.v, ("North" satisfies Direction) as Direction)) {
+		const value: Direction = ("South" satisfies Direction) as Direction;
+		direction.v = value;
+		return true;
+	} else {
+		return false;
+	}
+}
+function turnAll(directions: Direction[] | SliceMut<Direction>): undefined {
+	loop: for (const item of Vec.iterMut(directions)) {
+		const direction: Ref<Direction> = item;
+		turn(direction);
+	}
+	return;
+}
+function turnPresent(direction: Ref<Option<Direction>>): undefined {
+	let direction2!: Ref<Direction>;
+	if (true && direction.v !== null && (direction2 = ref(() => {
+		return unwrapSome<Direction>(direction.v);
+	}, (value: Direction) => {
+		return direction.v = some(value);
+	}), true)) {
+		turn(direction2);
+		return;
+	}
+}
+export function main(): undefined {
+	let direction: Direction = ("North" satisfies Direction) as Direction;
+	turn(ref(() => {
+		return direction;
+	}, (value: Direction) => {
+		direction = value;
+	}));
+	let v!: Arguments;
+	const args: [Direction] = [direction] satisfies [Direction];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
+	v = Fmt.compose(["turn: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	turnTwice(ref(() => {
+		return direction;
+	}, (value2: Direction) => {
+		direction = value2;
+	}));
+	let v2!: Arguments;
+	const args3: [Direction] = [direction] satisfies [Direction];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["turn twice: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const before: Direction = set(ref(() => {
+		return direction;
+	}, (value3: Direction) => {
+		direction = value3;
+	}), ("North" satisfies Direction) as Direction);
+	let v3!: Arguments;
+	const args5: [Direction, Direction] = [before, direction] satisfies [Direction, Direction];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl0.fmt), Fmt.arg(args5[1], impl0.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"set: ",
+		" then ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let other: Direction = ("South" satisfies Direction) as Direction;
+	swap(ref(() => {
+		return direction;
+	}, (value4: Direction) => {
+		direction = value4;
+	}), ref(() => {
+		return other;
+	}, (value5: Direction) => {
+		other = value5;
+	}));
+	let v4!: Arguments;
+	const args7: [Direction, Direction] = [direction, other] satisfies [Direction, Direction];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl0.fmt), Fmt.arg(args7[1], impl0.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"swap: ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const turned: boolean = turnIfNorth(ref(() => {
+		return other;
+	}, (value6: Direction) => {
+		other = value6;
+	}));
+	let v5!: Arguments;
+	const args9: [boolean, Direction] = [turned, other] satisfies [boolean, Direction];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt), Fmt.arg(args9[1], impl0.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"turn if north: ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const turned2: boolean = turnIfNorth(ref(() => {
+		return other;
+	}, (value7: Direction) => {
+		other = value7;
+	}));
+	let v6!: Arguments;
+	const args11: [boolean, Direction] = [turned2, other] satisfies [boolean, Direction];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt), Fmt.arg(args11[1], impl0.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"and again: ",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let directions: Direction[] = [("North" satisfies Direction) as Direction, ("West" satisfies Direction) as Direction] satisfies Direction[];
+	const slice: Direction[] = directions;
+	const slice2: Direction[] | SliceMut<Direction> = Vec.sliceMut(slice, 0, Vec.len(slice));
+	turnAll(Vec.sliceMut(slice2, 0, Vec.len(slice2)));
+	let v7!: Arguments;
+	const args13: [Direction[]] = [directions] satisfies [Direction[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["turn all: ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	turn(Vec.indexMut(directions, 0));
+	let v8!: Arguments;
+	const args15: [Direction[]] = [directions] satisfies [Direction[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["turn one: ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let list: Direction[] = Vec.fromElem(("East" satisfies Direction) as Direction, 2, impl2);
+	turnAll(list);
+	let last!: Ref<Direction>;
+	let patternValue: Option<Ref<Direction>> = Vec.lastMut(list);
+	if (true && patternValue !== null && (last = patternValue, true)) {
+		turn(last);
+	}
+	let v9!: Arguments;
+	const args17: [Direction[]] = [list] satisfies [Direction[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["turn a vector: ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let present: Option<Direction> = some(("East" satisfies Direction) as Direction);
+	turnPresent(ref(() => {
+		return present;
+	}, (value8: Option<Direction>) => {
+		present = value8;
+	}));
+	let absent: Option<Direction> = null;
+	turnPresent(ref(() => {
+		return absent;
+	}, (value9: Option<Direction>) => {
+		absent = value9;
+	}));
+	let v10!: Arguments;
+	const args19: [Option<Direction>, Option<Direction>] = [present, absent] satisfies [Option<Direction>, Option<Direction>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(impl0).fmt), Fmt.arg(args19[1], Option.Debug(impl0).fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"turn present: ",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let ship: Ship = {
+		heading: ("West" satisfies Direction) as Direction,
+		log: Vec.new() satisfies Direction[]
+	} satisfies Ship;
+	Ship.comeAbout(ship);
+	const place: Ship = ship;
+	turn(ref(() => {
+		return place.heading;
+	}, (value10: Direction) => {
+		place.heading = value10;
+	}));
+	const value11: Direction = ("North" satisfies Direction) as Direction;
+	Ship.headingMut(ship).v = value11;
+	turn(Ship.headingMut(ship));
+	let v11!: Arguments;
+	const args21: [Ship] = [ship] satisfies [Ship];
+	const args22: Argument[] = [Fmt.arg(args21[0], impl6.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["ship: ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let pair: [Direction, number] = [("North" satisfies Direction) as Direction, 1] satisfies [Direction, number];
+	const place2: [Direction, number] = pair;
+	turn(ref(() => {
+		return place2[0];
+	}, (value12: Direction) => {
+		place2[0] = value12;
+	}));
+	let v12!: Arguments;
+	const args23: [[Direction, number]] = [pair] satisfies [[Direction, number]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Tuple.Debug<[Direction, number]>([impl0, I32.Debug]).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["in a tuple: ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	const reference: Ref<Direction> = ref(() => {
+		return direction;
+	}, (value13: Direction) => {
+		direction = value13;
+	});
+	const value14: Direction = ("West" satisfies Direction) as Direction;
+	reference.v = value14;
+	turn(reference);
+	let v13!: Arguments;
+	const args25: [Direction] = [direction] satisfies [Direction];
+	const args26: Argument[] = [Fmt.arg(args25[0], impl0.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["through a binding: ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	return;
+}

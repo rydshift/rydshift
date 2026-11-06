@@ -1,0 +1,129 @@
+---
+source: tooling/tests/generated.rs
+---
+import { F64, Str, Fmt, print } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+export function testSingleVariable(): undefined {
+	const userName: string = "Alice";
+	let v!: Arguments;
+	const args: [string] = [userName] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["Name: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function testPrecision(): undefined {
+	const price: number = 99.99;
+	let v!: Arguments;
+	const args: [number] = [price] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], F64.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["Price: $", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: 2,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function testTwoVariables(): undefined {
+	const firstName: string = "John";
+	const lastName: string = "Doe";
+	let v!: Arguments;
+	const args: [string, string] = [firstName, lastName] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"User: ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type SimpleStruct = {
+	fieldName: string;
+};
+export const SimpleStruct = { getName: function(self: SimpleStruct): string {
+	return Str.Clone.clone(self.fieldName);
+} };
+export function testFieldAccess(): undefined {
+	const obj: SimpleStruct = { fieldName: Fmt.display("test", Str.Display.fmt) } satisfies SimpleStruct;
+	let v!: Arguments;
+	const args: [string] = [obj.fieldName] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["Field: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function testMethodCall(): undefined {
+	const obj: SimpleStruct = { fieldName: Fmt.display("test", Str.Display.fmt) } satisfies SimpleStruct;
+	let v!: Arguments;
+	const args: [string] = [SimpleStruct.getName(obj)] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["Method: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	testSingleVariable();
+	testPrecision();
+	testTwoVariables();
+	testFieldAccess();
+	testMethodCall();
+	return;
+}

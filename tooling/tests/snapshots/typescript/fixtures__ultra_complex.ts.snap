@@ -1,0 +1,1955 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Usize, F64, Str, Fmt, Dyn, Closure, format, print, Vec, some, unwrapSome, panic, unwinding, continued, continueUnwinding, Result, Tuple, ref, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Iter, Future, Waker, Context } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Poll, FilterIter, Remade } from "@rydshift/mirror";
+function dropGlue0<U>(value: Expr<U>, drop0?: (value: U) => void): void {
+	let failure3!: unknown;
+	try {
+		if (value.tag === "Number") {
+			if (drop0 !== void 0) {
+				drop0(value[0]);
+			}
+		}
+	} catch (error5) {
+		failure3 = continued(failure3, error5);
+	}
+	try {
+		if (value.tag === "Add") {
+			let failure!: unknown;
+			try {
+				dropGlue0(value[0], drop0);
+			} catch (error) {
+				failure = continued(failure, error);
+			}
+			try {
+				dropGlue0(value[1], drop0);
+			} catch (error2) {
+				failure = continued(failure, error2);
+			}
+			if (failure !== void 0) {
+				throw continueUnwinding(failure);
+			}
+		}
+	} catch (error6) {
+		failure3 = continued(failure3, error6);
+	}
+	try {
+		if (value.tag === "Mul") {
+			let failure2!: unknown;
+			try {
+				dropGlue0(value[0], drop0);
+			} catch (error3) {
+				failure2 = continued(failure2, error3);
+			}
+			try {
+				dropGlue0(value[1], drop0);
+			} catch (error4) {
+				failure2 = continued(failure2, error4);
+			}
+			if (failure2 !== void 0) {
+				throw continueUnwinding(failure2);
+			}
+		}
+	} catch (error7) {
+		failure3 = continued(failure3, error7);
+	}
+	try {
+		if (value.tag === "Neg") {
+			dropGlue0(value[0], drop0);
+		}
+	} catch (error8) {
+		failure3 = continued(failure3, error8);
+	}
+	if (failure3 !== void 0) {
+		throw continueUnwinding(failure3);
+	}
+}
+function dropGlue1<T>(value: Expr<T>, drop0?: (value: T) => void): void {
+	let failure3!: unknown;
+	try {
+		if (value.tag === "Number") {
+			if (drop0 !== void 0) {
+				drop0(value[0]);
+			}
+		}
+	} catch (error5) {
+		failure3 = continued(failure3, error5);
+	}
+	try {
+		if (value.tag === "Add") {
+			let failure!: unknown;
+			try {
+				dropGlue1(value[0], drop0);
+			} catch (error) {
+				failure = continued(failure, error);
+			}
+			try {
+				dropGlue1(value[1], drop0);
+			} catch (error2) {
+				failure = continued(failure, error2);
+			}
+			if (failure !== void 0) {
+				throw continueUnwinding(failure);
+			}
+		}
+	} catch (error6) {
+		failure3 = continued(failure3, error6);
+	}
+	try {
+		if (value.tag === "Mul") {
+			let failure2!: unknown;
+			try {
+				dropGlue1(value[0], drop0);
+			} catch (error3) {
+				failure2 = continued(failure2, error3);
+			}
+			try {
+				dropGlue1(value[1], drop0);
+			} catch (error4) {
+				failure2 = continued(failure2, error4);
+			}
+			if (failure2 !== void 0) {
+				throw continueUnwinding(failure2);
+			}
+		}
+	} catch (error7) {
+		failure3 = continued(failure3, error7);
+	}
+	try {
+		if (value.tag === "Neg") {
+			dropGlue1(value[0], drop0);
+		}
+	} catch (error8) {
+		failure3 = continued(failure3, error8);
+	}
+	if (failure3 !== void 0) {
+		throw continueUnwinding(failure3);
+	}
+}
+function dropGlue3(value: Rc<RefCell<string[]>>): void {
+	Rc.drop(value);
+}
+function dropGlue2(value: Tracker): void {
+	let failure!: unknown;
+	try {
+		drop(value);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue3(value.log);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue5(value: Rc<RefCell<number>>): void {
+	Rc.drop(value);
+}
+function dropGlue4(value: SharedState): void {
+	dropGlue5(value.inner);
+}
+function dropGlue6(value: Dyn<{
+	"area"(arg0: unknown): number;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+	};
+	readonly Debug: {
+		readonly fmt: (value: never, formatter: Formatter) => unknown;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+type Expr<T> = {
+	readonly tag: "Number";
+	0: T;
+} | {
+	readonly tag: "Add";
+	0: Expr<T>;
+	1: Expr<T>;
+} | {
+	readonly tag: "Mul";
+	0: Expr<T>;
+	1: Expr<T>;
+} | {
+	readonly tag: "Neg";
+	0: Expr<T>;
+} | {
+	readonly tag: "Var";
+	0: string;
+};
+const Expr = {
+	map: function<
+		T,
+		U,
+		F extends (arg0: T) => U
+	>(self: Expr<T>, f: F, dictionary1: {
+		readonly clone: (value: T) => T;
+	}, dictionary2: {
+		readonly clone: (value: T) => T;
+	}, dictionary3: {
+		readonly default: () => T;
+	}, drop0?: (value: U) => void, drop1?: (value: F) => void): Expr<U> {
+		{
+			let unwound = false;
+			try {
+				return Expr.mapWith<T, U, F>(self, f, dictionary1, dictionary2, dictionary3, drop0, drop1);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (drop1 !== void 0) {
+						drop1(f);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (drop1 !== void 0) {
+						drop1(f);
+					}
+				}
+			}
+		}
+	},
+	mapWith: function<
+		T,
+		U,
+		F extends (arg0: T) => U
+	>(self: Expr<T>, f: F, dictionary1: {
+		readonly clone: (value: T) => T;
+	}, dictionary2: {
+		readonly clone: (value: T) => T;
+	}, dictionary3: {
+		readonly default: () => T;
+	}, drop0?: (value: U) => void, drop1?: (value: F) => void): Expr<U> {
+		let matched: boolean = false;
+		let n!: T;
+		if (!matched && true && self.tag === "Number" && (n = dictionary1.clone(self[0]), true)) {
+			matched = true;
+			return ({
+				tag: "Number",
+				0: f(dictionary1.clone(n))
+			} satisfies Expr<U>) as Expr<U>;
+		}
+		let left!: Expr<T>;
+		let right!: Expr<T>;
+		if (!matched && true && self.tag === "Add" && (left = self[0], true) && (right = self[1], true)) {
+			matched = true;
+			const held: Expr<U> = Expr.mapWith<T, U, F>(left, f, dictionary1, dictionary2, dictionary3, drop0, drop1);
+			let s!: Expr<U>;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = Expr.mapWith<T, U, F>(right, f, dictionary1, dictionary2, dictionary3, drop0, drop1);
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held, drop0);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held, drop0);
+						}
+					}
+				}
+			}
+			return ({
+				tag: "Add",
+				0: held,
+				1: s
+			} satisfies Expr<U>) as Expr<U>;
+		}
+		let left2!: Expr<T>;
+		let right2!: Expr<T>;
+		if (!matched && true && self.tag === "Mul" && (left2 = self[0], true) && (right2 = self[1], true)) {
+			matched = true;
+			const held2: Expr<U> = Expr.mapWith<T, U, F>(left2, f, dictionary1, dictionary2, dictionary3, drop0, drop1);
+			let s2!: Expr<U>;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s2 = Expr.mapWith<T, U, F>(right2, f, dictionary1, dictionary2, dictionary3, drop0, drop1);
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(held2, drop0);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(held2, drop0);
+						}
+					}
+				}
+			}
+			return ({
+				tag: "Mul",
+				0: held2,
+				1: s2
+			} satisfies Expr<U>) as Expr<U>;
+		}
+		let expression!: Expr<T>;
+		if (!matched && true && self.tag === "Neg" && (expression = self[0], true)) {
+			matched = true;
+			return ({
+				tag: "Neg",
+				0: Expr.mapWith<T, U, F>(expression, f, dictionary1, dictionary2, dictionary3, drop0, drop1)
+			} satisfies Expr<U>) as Expr<U>;
+		}
+		let name!: string;
+		if (!matched && true && self.tag === "Var" && (name = self[0], true)) {
+			matched = true;
+			return ({
+				tag: "Var",
+				0: name
+			} satisfies Expr<U>) as Expr<U>;
+		}
+		return panic("internal error: entered unreachable code: no match arm matched");
+	}
+};
+export function clone<T>(self: Expr<T>, dictionary1: {
+	readonly clone: (value: T) => T;
+}, drop0?: (value: T) => void): Expr<T> {
+	let matched: boolean = false;
+	let __self0!: T;
+	if (!matched && true && self.tag === "Number" && (__self0 = self[0], true)) {
+		matched = true;
+		return ({
+			tag: "Number",
+			0: dictionary1.clone(__self0)
+		} satisfies Expr<T>) as Expr<T>;
+	}
+	let __self0_2!: Expr<T>;
+	let __self1!: Expr<T>;
+	if (!matched && true && self.tag === "Add" && (__self0_2 = self[0], true) && (__self1 = self[1], true)) {
+		matched = true;
+		const held: Expr<T> = impl0<T>(dictionary1, drop0).clone(__self0_2);
+		let s!: Expr<T>;
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				s = impl0<T>(dictionary1, drop0).clone(__self1);
+				live = false;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						dropGlue1(held, drop0);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						dropGlue1(held, drop0);
+					}
+				}
+			}
+		}
+		return ({
+			tag: "Add",
+			0: held,
+			1: s
+		} satisfies Expr<T>) as Expr<T>;
+	}
+	let __self0_3!: Expr<T>;
+	let __self1_2!: Expr<T>;
+	if (!matched && true && self.tag === "Mul" && (__self0_3 = self[0], true) && (__self1_2 = self[1], true)) {
+		matched = true;
+		const held2: Expr<T> = impl0<T>(dictionary1, drop0).clone(__self0_3);
+		let s2!: Expr<T>;
+		let live2 = true;
+		{
+			let unwound2 = false;
+			try {
+				s2 = impl0<T>(dictionary1, drop0).clone(__self1_2);
+				live2 = false;
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (live2) {
+						dropGlue1(held2, drop0);
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (live2) {
+						dropGlue1(held2, drop0);
+					}
+				}
+			}
+		}
+		return ({
+			tag: "Mul",
+			0: held2,
+			1: s2
+		} satisfies Expr<T>) as Expr<T>;
+	}
+	let __self0_4!: Expr<T>;
+	if (!matched && true && self.tag === "Neg" && (__self0_4 = self[0], true)) {
+		matched = true;
+		return ({
+			tag: "Neg",
+			0: impl0<T>(dictionary1, drop0).clone(__self0_4)
+		} satisfies Expr<T>) as Expr<T>;
+	}
+	let __self0_5!: string;
+	if (!matched && true && self.tag === "Var" && (__self0_5 = self[0], true)) {
+		matched = true;
+		return ({
+			tag: "Var",
+			0: Str.Clone.clone(__self0_5)
+		} satisfies Expr<T>) as Expr<T>;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function impl0<T>(dictionary1: {
+	readonly clone: (value: T) => T;
+}, drop0?: (value: T) => void): {
+	readonly clone: (value: Expr<T>) => Expr<T>;
+} {
+	const record = { clone: (arg0: Expr<T>) => {
+		return clone<T>(arg0, dictionary1, drop0);
+	} };
+	return record;
+}
+export function fmt<T>(self: Expr<T>, f: Formatter, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: T;
+	if (!matched && true && self.tag === "Number" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Number", [__self0], [dictionary1]);
+	}
+	let __self0_2!: Expr<T>;
+	let __self1!: Expr<T>;
+	if (!matched && true && self.tag === "Add" && (__self0_2 = self[0], true) && (__self1 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Add", [__self0_2, __self1], [impl1<T>(dictionary1, drop0), impl1<T>(dictionary1, drop0)]);
+	}
+	let __self0_3!: Expr<T>;
+	let __self1_2!: Expr<T>;
+	if (!matched && true && self.tag === "Mul" && (__self0_3 = self[0], true) && (__self1_2 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Mul", [__self0_3, __self1_2], [impl1<T>(dictionary1, drop0), impl1<T>(dictionary1, drop0)]);
+	}
+	let __self0_4!: Expr<T>;
+	if (!matched && true && self.tag === "Neg" && (__self0_4 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Neg", [__self0_4], [impl1<T>(dictionary1, drop0)]);
+	}
+	let __self0_5!: string;
+	if (!matched && true && self.tag === "Var" && (__self0_5 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Var", [__self0_5], [Str.Debug]);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function impl1<T>(dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): {
+	readonly fmt: (value: Expr<T>, formatter: Formatter) => unknown;
+} {
+	const record = { fmt: (arg0: Expr<T>, arg1: Formatter) => {
+		return fmt<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+export function toOutput(self: number): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number] = [self] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["i32: ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export const impl3 = { toOutput: (arg0: number) => {
+	return toOutput(arg0);
+} };
+export function toOutput2<T>(self: T[], dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): string {
+	return Str.join(Iter.collectVec(Iter.map(Iter.enumerate(Vec.iter(self)), (parameter: [number, T]): string => {
+		let i!: number;
+		let v!: T;
+		const patternValue = parameter;
+		true && (i = patternValue[0], true) && (v = patternValue[1], true);
+		let v2!: string;
+		let v3!: Arguments;
+		const args: [number, T] = [i, v] satisfies [number, T];
+		const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], dictionary1.fmt)] satisfies Argument[];
+		v3 = Fmt.compose([
+			"#",
+			" = ",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v2 = format(v3);
+		return v2;
+	})), ", ");
+}
+export function impl4<T>(dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): {
+	"toOutput"(arg0: T[]): string;
+	readonly Output_drop?: ((value: string) => void) | undefined;
+} {
+	const record = { toOutput: (arg0: T[]) => {
+		return toOutput2<T>(arg0, dictionary1, drop0);
+	} };
+	return record;
+}
+export function len<T>(self: T[], drop0?: (value: T) => void): number {
+	return Vec.len(self);
+}
+export function get<T>(self: T[], idx: number, drop0?: (value: T) => void): Option<T> {
+	return Vec.get(self, idx);
+}
+export function impl5<T>(drop0?: (value: T) => void): {
+	"len"(arg0: T[]): number;
+	"get"(arg0: T[], arg1: number): Option<T>;
+	readonly Item_drop?: ((value: T) => void) | undefined;
+} {
+	const record = {
+		len: (arg0: T[]) => {
+			return len<T>(arg0, drop0);
+		},
+		get: (arg0: T[], arg1: number) => {
+			return get<T>(arg0, arg1, drop0);
+		},
+		Item_drop: drop0
+	};
+	return record;
+}
+function describeContainer<
+	C,
+	Associated0
+>(c: C, dictionary1: {
+	"len"(arg0: C): number;
+	"get"(arg0: C, arg1: number): Option<Associated0>;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+}, drop0?: (value: C) => void): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number] = [dictionary1.len(c)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["len = ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	let s: string = v;
+	let first!: Associated0;
+	let patternValue: Option<Associated0> = dictionary1.get(c, 0);
+	if (true && patternValue !== null && (first = unwrapSome<Associated0>(patternValue), true)) {
+		const s2: Ref<string> = ref(() => {
+			return s;
+		}, (value: string) => {
+			s = value;
+		});
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [Associated0] = [first] satisfies [Associated0];
+		const args4: Argument[] = [Fmt.arg(args3[0], dictionary2.fmt)] satisfies Argument[];
+		v4 = Fmt.compose([", first = ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		const string_: Ref<string> = s2;
+		string_.v = Str.pushStr(string_.v, v3);
+	}
+	return s;
+}
+type Circle = {
+	r: number;
+};
+export function fmt2(self: Circle, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Circle", ["r"], [self.r], [F64.Debug]);
+}
+export const impl6 = { fmt: (arg0: Circle, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+type Rect = {
+	w: number;
+	h: number;
+};
+export function fmt3(self: Rect, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Rect", ["w", "h"], [self.w, self.h], [F64.Debug, F64.Debug]);
+}
+export const impl7 = { fmt: (arg0: Rect, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export function area(self: Circle): number {
+	return F64.Mul.mul(F64.Mul.mul(3.141592653589793, self.r), self.r);
+}
+export function impl8(supertrait0: {
+	readonly fmt: (value: Circle, formatter: Formatter) => unknown;
+}): {
+	"area"(arg0: Circle): number;
+	readonly Debug: {
+		readonly fmt: (value: Circle, formatter: Formatter) => unknown;
+	};
+} {
+	const record = {
+		area: (arg0: Circle) => {
+			return area(arg0);
+		},
+		Debug: supertrait0
+	};
+	return record;
+}
+export function area2(self: Rect): number {
+	return F64.Mul.mul(self.w, self.h);
+}
+export function impl9(supertrait0: {
+	readonly fmt: (value: Rect, formatter: Formatter) => unknown;
+}): {
+	"area"(arg0: Rect): number;
+	readonly Debug: {
+		readonly fmt: (value: Rect, formatter: Formatter) => unknown;
+	};
+} {
+	const record = {
+		area: (arg0: Rect) => {
+			return area2(arg0);
+		},
+		Debug: supertrait0
+	};
+	return record;
+}
+function totalArea(shapes: Dyn<{
+	"area"(arg0: unknown): number;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+	};
+	readonly Debug: {
+		readonly fmt: (value: never, formatter: Formatter) => unknown;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>[]): number {
+	return Iter.sum(Iter.map(Vec.iter(shapes), (s: Dyn<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+		readonly Debug: {
+			readonly fmt: (value: never, formatter: Formatter) => unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>): number => {
+		const dyn: Dyn<{
+			"area"(arg0: unknown): number;
+		} & {
+			readonly Shape: {
+				"area"(arg0: unknown): number;
+			};
+			readonly Debug: {
+				readonly fmt: (value: never, formatter: Formatter) => unknown;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: never): void;
+		}> = s;
+		return dyn.vtable.area(dyn.data);
+	}), F64);
+}
+function closureWeirdness(): number {
+	let counter: number = 0;
+	let f: () => number = (): number => {
+		counter = Usize.add(counter, 1);
+		return counter;
+	};
+	const a: number = f();
+	const b: number = f();
+	const captured: string = "move me";
+	const make = (captured2: string, counter2: number): Remade<() => number> => {
+		return Closure.remade((): number => {
+			return Usize.Add.add(Str.len(captured2), counter2);
+		}, (): Remade<() => number> => {
+			const made: [string, number] = Tuple.Clone<[string, number]>([Str.Clone, Usize.Clone], [void 0, void 0]).clone([captured2, counter2]);
+			return make(made[0], made[1]);
+		});
+	};
+	const g: Remade<() => number> = make(captured, counter);
+	return Usize.Add.add(Usize.Add.add(a, b), g());
+}
+type SharedState = {
+	inner: Rc<RefCell<number>>;
+};
+const SharedState = {
+	make: function(): SharedState {
+		return { inner: Rc.new(RefCell.new(0)) } satisfies SharedState;
+	},
+	inc: function(self: SharedState): undefined {
+		let tmp!: BorrowRefMut<number> | undefined;
+		{
+			let unwound = false;
+			try {
+				const t: BorrowRefMut<number> = RefCell.borrowMut(self.inner.value);
+				tmp = t;
+				t.v = I32.add(t.v, 1);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						BorrowRefMut.drop(tmp);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (tmp !== void 0) {
+						BorrowRefMut.drop(tmp);
+					}
+				}
+			}
+		}
+		return;
+	},
+	get: function(self: SharedState): number {
+		let tmp!: BorrowRef<number> | undefined;
+		{
+			let unwound = false;
+			try {
+				const t: BorrowRef<number> = RefCell.borrow(self.inner.value);
+				tmp = t;
+				return t.v;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				}
+			}
+		}
+	}
+};
+export function clone2(self: SharedState): SharedState {
+	return { inner: Rc.Clone<RefCell<number>>().clone(self.inner) } satisfies SharedState;
+}
+export const impl10 = { clone: (arg0: SharedState) => {
+	return clone2(arg0);
+} };
+type Tracker = {
+	label: string;
+	log: Rc<RefCell<string[]>>;
+};
+export function drop(self: Tracker): undefined {
+	let tmp!: BorrowRefMut<string[]> | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: BorrowRefMut<string[]> = RefCell.borrowMut(self.log.value);
+			tmp = t;
+			const s: string[] = t.v;
+			let v!: string;
+			let v2!: Arguments;
+			const args: [string] = [self.label] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["Dropping: ", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = format(v2);
+			Vec.push(s, v);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					BorrowRefMut.drop(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					BorrowRefMut.drop(tmp);
+				}
+			}
+		}
+	}
+	return;
+}
+function scopedDropExample(log: Rc<RefCell<string[]>>): undefined {
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			const _t1: Tracker = {
+				label: "inner-1",
+				log: Rc.Clone<RefCell<string[]>>().clone(log)
+			} satisfies Tracker;
+			{
+				let unwound2 = false;
+				try {
+					const _t2: Tracker = {
+						label: "inner-2",
+						log: Rc.Clone<RefCell<string[]>>().clone(log)
+					} satisfies Tracker;
+					{
+						let unwound = false;
+						try {} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue2(_t2);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue2(_t2);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue2(_t1);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue2(_t1);
+					}
+				}
+			}
+			live = false;
+			const _t3: Tracker = {
+				label: "outer",
+				log
+			} satisfies Tracker;
+			{
+				let unwound3 = false;
+				try {
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue2(_t3);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue2(_t3);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					dropGlue3(log);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					dropGlue3(log);
+				}
+			}
+		}
+	}
+}
+function asyncAdd(x: number, y: number): Future<number> {
+	const x2: number = x;
+	const y2: number = y;
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+		const x3: number = x2;
+		const y3: number = y2;
+		return I32.Add.add(x3, y3);
+	});
+}
+function asyncChain(xs: number[]): Future<number> {
+	const xs2: number[] = xs;
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+		const xs3: number[] = xs2;
+		let v!: number;
+		let patternValue: Future<number> = asyncAdd(Iter.sum(Vec.iter(xs3), I32), 10);
+		let matched: boolean = false;
+		let __awaitee!: Future<number>;
+		if (!matched && (__awaitee = patternValue, true)) {
+			matched = true;
+			let polled!: Poll<number>;
+			while (true) {
+				polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+					return Future.Future.poll(value, deref(right));
+				} }.poll(ref(() => {
+					return __awaitee;
+				}, (value: Future<number>) => {
+					__awaitee = value;
+				}), _taskContext);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v = polled[0];
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const sum1: number = v;
+		let patternValue2: Future<number> = asyncAdd(sum1, I32.cast(Vec.len(xs3), "usize"));
+		let matched2: boolean = false;
+		let __awaitee2!: Future<number>;
+		if (!matched2 && (__awaitee2 = patternValue2, true)) {
+			matched2 = true;
+			let polled2!: Poll<number>;
+			while (true) {
+				polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+					return Future.Future.poll(value, deref(right));
+				} }.poll(ref(() => {
+					return __awaitee2;
+				}, (value2: Future<number>) => {
+					__awaitee2 = value2;
+				}), _taskContext);
+				if (polled2.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			return polled2[0];
+		}
+		return panic("internal error: entered unreachable code: no match arm matched");
+	});
+}
+function evenLenStrings(v: string[]): FilterIter<string> {
+	return Iter.filter(Vec.intoIter(v), (x: string): boolean => {
+		return Usize.PartialEq.eq(Usize.rem(Str.len(Fmt.display(x, Str.Display.fmt)), 2), 0);
+	});
+}
+function evenLenInts(v: number[]): FilterIter<number> {
+	return Iter.filter(Vec.intoIter(v, void 0, "positional"), (x: number): boolean => {
+		return Usize.PartialEq.eq(Usize.rem(Str.len(Fmt.display(x, I32.Display.fmt)), 2), 0);
+	});
+}
+function labelledLoops(xs: number[]): number {
+	loop: for (const item of Iter.enumerate(Vec.iter(xs))) {
+		const item2: [number, number] = item;
+		let i!: number;
+		let x!: number;
+		const patternValue = item2;
+		true && (i = patternValue[0], true) && (x = patternValue[1], true);
+		let y: number = x;
+		loop2: while (true) {
+			if (I32.PartialEq.eq(y, 0)) {
+				continue loop;
+			}
+			if (I32.PartialEq.eq(y, 1)) {
+				break loop2;
+			}
+			y = I32.sub(y, 1);
+		}
+		if (Usize.PartialEq.eq(i, 2)) {
+			break loop;
+		}
+	}
+	return Iter.sum(Vec.iter(xs), I32);
+}
+function parseAndSum(xs: string[]): Result<number, string> {
+	return Result.map(Iter.collectResultVec(Iter.map(Vec.iter(xs), (s: string): Result<number, string> => {
+		return Result.mapErr(I32.fromStr(s), (e: ParseIntError): string => {
+			return Fmt.display(e, ParseIntError.Display.fmt);
+		});
+	})), (nums: number[]): number => {
+		return Iter.sum(Iter.map(Vec.iter(nums), (x: number): number => {
+			return I32.mul(x, 2);
+		}), I32);
+	});
+}
+function inferenceFun(): undefined {
+	const v: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	Iter.collectVec(Iter.map(Vec.iter(v), (x: number): number => {
+		return I32.mul(x, 2);
+	}));
+	const s: string = "42";
+	const _n: number = Result.unwrap(I32.fromStr(s), ParseIntError.Debug);
+	return;
+}
+export function blockOn<
+	F,
+	Associated0
+>(future: F, dictionary1: {
+	readonly poll: (value: F | (F | Ref<F>), right: Context) => Poll<Associated0>;
+} & {
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: F) => void): Associated0 {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			const waker: Waker = Waker.noop();
+			let context: Context = Context.fromWaker(waker);
+			let pinned!: F;
+			let live2 = false;
+			{
+				let unwound2 = false;
+				try {
+					let v!: F | Ref<F>;
+					live = false;
+					pinned = future;
+					live2 = true;
+					v = ref(() => {
+						return pinned;
+					}, (value: F) => {
+						pinned = value;
+					});
+					let pinnedFuture: F | Ref<F> = v;
+					loop: while (true) {
+						let patternValue: Poll<Associated0> = dictionary1.poll(pinnedFuture, context);
+						let matched: boolean = false;
+						let output!: Associated0;
+						let live3 = false;
+						if (!matched && true && patternValue.tag === "Ready" && (output = patternValue[0], live3 = true, true)) {
+							{
+								let unwound = false;
+								try {
+									matched = true;
+									live3 = false;
+									return output;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live3) {
+											if (dictionary1.Output_drop !== void 0) {
+												dictionary1.Output_drop(output);
+											}
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live3) {
+											if (dictionary1.Output_drop !== void 0) {
+												dictionary1.Output_drop(output);
+											}
+										}
+									}
+								}
+							}
+						}
+						if (!matched && true && patternValue.tag === "Pending") {
+							matched = true;
+						}
+						if (!matched) {
+							panic("internal error: entered unreachable code: no match arm matched");
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(pinned);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(pinned);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(future);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(future);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const expr: Expr<number> = ({
+		tag: "Add",
+		0: ({
+			tag: "Number",
+			0: 1
+		} satisfies Expr<number>) as Expr<number>,
+		1: ({
+			tag: "Mul",
+			0: ({
+				tag: "Number",
+				0: 2
+			} satisfies Expr<number>) as Expr<number>,
+			1: ({
+				tag: "Number",
+				0: 3
+			} satisfies Expr<number>) as Expr<number>
+		} satisfies Expr<number>) as Expr<number>
+	} satisfies Expr<number>) as Expr<number>;
+	const exprDoubled: Expr<number> = Expr.map<number, number, (arg0: number) => number>(impl0<number>(I32.Clone).clone(expr), (x: number): number => {
+		return I32.Mul.mul(x, 2);
+	}, I32.Clone, I32.Clone, I32.Default);
+	let v!: Arguments;
+	const args: [Expr<number>, Expr<number>] = [expr, exprDoubled] satisfies [Expr<number>, Expr<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], impl1<number>(I32.Debug).fmt), Fmt.arg(args[1], impl1<number>(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"expr = ",
+		", doubled = ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Expr<number>] = [({
+		tag: "Neg",
+		0: ({
+			tag: "Number",
+			0: 2
+		} satisfies Expr<number>) as Expr<number>
+	} satisfies Expr<number>) as Expr<number>] satisfies [Expr<number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl1<number>(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["expr neg = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Expr<number>] = [({
+		tag: "Var",
+		0: Fmt.display("x", Str.Display.fmt)
+	} satisfies Expr<number>) as Expr<number>] satisfies [Expr<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl1<number>(I32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["expr var = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const nums: number[] = [
+		10,
+		20,
+		30
+	] satisfies number[];
+	let v4!: Arguments;
+	const args7: [string] = [toOutput2<number>(nums, I32.Display)] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["nums to_output: ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [string] = [toOutput(7)] satisfies [string];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["7.to_output() = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [string] = [describeContainer(nums, impl5<number>(), I32.Debug)] satisfies [string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["describe_container(nums): ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const s2: Dyn<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+		readonly Debug: {
+			readonly fmt: (value: never, formatter: Formatter) => unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>[] = Vec.new() satisfies Dyn<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+		readonly Debug: {
+			readonly fmt: (value: never, formatter: Formatter) => unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>[];
+	const vt = impl8(impl6);
+	const held: Dyn<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+		readonly Debug: {
+			readonly fmt: (value: never, formatter: Formatter) => unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}> = {
+		data: { r: 2 } satisfies Circle,
+		vtable: {
+			...vt,
+			Shape: vt,
+			Debug: impl6
+		}
+	};
+	let s!: Dyn<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+		readonly Debug: {
+			readonly fmt: (value: never, formatter: Formatter) => unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const vt2 = impl9(impl7);
+			s = {
+				data: {
+					w: 3,
+					h: 4
+				} satisfies Rect,
+				vtable: {
+					...vt2,
+					Shape: vt2,
+					Debug: impl7
+				}
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Dyn.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Dyn.drop(held);
+				}
+			}
+		}
+	}
+	const shapes: Dyn<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+		readonly Debug: {
+			readonly fmt: (value: never, formatter: Formatter) => unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>[] = [held, s] satisfies Dyn<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+		readonly Debug: {
+			readonly fmt: (value: never, formatter: Formatter) => unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>[];
+	{
+		let unwound6 = false;
+		try {
+			let v7!: Arguments;
+			const args13: [number] = [totalArea(shapes)] satisfies [number];
+			const args14: Argument[] = [Fmt.arg(args13[0], F64.Display.fmt)] satisfies Argument[];
+			v7 = Fmt.compose(["total_area = ", "\n"], args14, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v7);
+			let v8!: Arguments;
+			const args15: [number] = [closureWeirdness()] satisfies [number];
+			const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
+			v8 = Fmt.compose(["closure_weirdness = ", "\n"], args16, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+			const state: SharedState = SharedState.make();
+			{
+				let unwound5 = false;
+				try {
+					const state2: SharedState = impl10.clone(state);
+					{
+						let unwound4 = false;
+						try {
+							SharedState.inc(state);
+							SharedState.inc(state2);
+							let v9!: Arguments;
+							const args17: [number] = [SharedState.get(state)] satisfies [number];
+							const args18: Argument[] = [Fmt.arg(args17[0], I32.Display.fmt)] satisfies Argument[];
+							v9 = Fmt.compose(["shared state = ", "\n"], args18, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v9);
+							const log: Rc<RefCell<string[]>> = Rc.new(RefCell.new(Vec.new() satisfies string[]));
+							{
+								let unwound3 = false;
+								try {
+									scopedDropExample(Rc.Clone<RefCell<string[]>>().clone(log));
+									let tmp!: BorrowRef<string[]> | undefined;
+									{
+										let unwound2 = false;
+										try {
+											let v10!: Arguments;
+											const t: BorrowRef<string[]> = RefCell.borrow(log.value);
+											tmp = t;
+											const args19: [BorrowRef<string[]>] = [t] satisfies [BorrowRef<string[]>];
+											const args20: Argument[] = [Fmt.arg(args19[0], BorrowRef.Debug(Vec.Debug(Str.Debug)).fmt)] satisfies Argument[];
+											v10 = Fmt.compose(["drop log: ", "\n"], args20, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v10);
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												if (tmp !== void 0) {
+													BorrowRef.drop(tmp);
+												}
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												if (tmp !== void 0) {
+													BorrowRef.drop(tmp);
+												}
+											}
+										}
+									}
+									let v11!: Arguments;
+									const args21: [number] = [blockOn(asyncAdd(2, 3), { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+										return Future.Future.poll(value, deref(right));
+									} })] satisfies [number];
+									const args22: Argument[] = [Fmt.arg(args21[0], I32.Debug.fmt)] satisfies Argument[];
+									v11 = Fmt.compose(["block_on(async_add(2, 3)) = ", "\n"], args22, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v11);
+									let v12!: Arguments;
+									const args23: [number] = [blockOn(asyncChain([
+										1,
+										2,
+										3,
+										4
+									] satisfies number[]), { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+										return Future.Future.poll(value, deref(right));
+									} })] satisfies [number];
+									const args24: Argument[] = [Fmt.arg(args23[0], I32.Debug.fmt)] satisfies Argument[];
+									v12 = Fmt.compose(["block_on(async_chain(...)) = ", "\n"], args24, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v12);
+									let v13!: Arguments;
+									let v14!: string;
+									const value: Option<number> = some(5);
+									let matched: boolean = false;
+									let x2!: number;
+									if (!matched && true && value !== null && (x2 = value, true)) {
+										const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(x2, 10);
+										if (false || ordering === "Greater") {
+											matched = true;
+											let v15!: string;
+											let v16!: Arguments;
+											const args25: [number] = [x2] satisfies [number];
+											const args26: Argument[] = [Fmt.arg(args25[0], I32.Display.fmt)] satisfies Argument[];
+											v16 = Fmt.compose(["big: ", ""], args26, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											v15 = format(v16);
+											v14 = v15;
+										}
+									}
+									let x3!: number;
+									if (!matched && true && value !== null && true && (x3 = value, true) && true && 1 <= value && value <= 10) {
+										matched = true;
+										let v17!: string;
+										let v18!: Arguments;
+										const args27: [number] = [x3] satisfies [number];
+										const args28: Argument[] = [Fmt.arg(args27[0], I32.Display.fmt)] satisfies Argument[];
+										v18 = Fmt.compose(["small: ", ""], args28, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										v17 = format(v18);
+										v14 = v17;
+									}
+									if (!matched && true && value !== null && true) {
+										matched = true;
+										v14 = Fmt.display("other", Str.Display.fmt);
+									}
+									if (!matched && true && value === null) {
+										matched = true;
+										v14 = Fmt.display("none", Str.Display.fmt);
+									}
+									if (!matched) {
+										v14 = panic("internal error: entered unreachable code: no match arm matched");
+									}
+									const args29: [string] = [v14] satisfies [string];
+									const args30: Argument[] = [Fmt.arg(args29[0], Str.Display.fmt)] satisfies Argument[];
+									v13 = Fmt.compose(["weird_match(Some(5))  = ", "\n"], args30, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v13);
+									let v19!: Arguments;
+									let v20!: string;
+									const value2: Option<number> = some(20);
+									let matched2: boolean = false;
+									let x4!: number;
+									if (!matched2 && true && value2 !== null && (x4 = value2, true)) {
+										const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(x4, 10);
+										if (false || ordering2 === "Greater") {
+											matched2 = true;
+											let v21!: string;
+											let v22!: Arguments;
+											const args31: [number] = [x4] satisfies [number];
+											const args32: Argument[] = [Fmt.arg(args31[0], I32.Display.fmt)] satisfies Argument[];
+											v22 = Fmt.compose(["big: ", ""], args32, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											v21 = format(v22);
+											v20 = v21;
+										}
+									}
+									let x5!: number;
+									if (!matched2 && true && value2 !== null && true && (x5 = value2, true) && true && 1 <= value2 && value2 <= 10) {
+										matched2 = true;
+										let v23!: string;
+										let v24!: Arguments;
+										const args33: [number] = [x5] satisfies [number];
+										const args34: Argument[] = [Fmt.arg(args33[0], I32.Display.fmt)] satisfies Argument[];
+										v24 = Fmt.compose(["small: ", ""], args34, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										v23 = format(v24);
+										v20 = v23;
+									}
+									if (!matched2 && true && value2 !== null && true) {
+										matched2 = true;
+										v20 = Fmt.display("other", Str.Display.fmt);
+									}
+									if (!matched2 && true && value2 === null) {
+										matched2 = true;
+										v20 = Fmt.display("none", Str.Display.fmt);
+									}
+									if (!matched2) {
+										v20 = panic("internal error: entered unreachable code: no match arm matched");
+									}
+									const args35: [string] = [v20] satisfies [string];
+									const args36: Argument[] = [Fmt.arg(args35[0], Str.Display.fmt)] satisfies Argument[];
+									v19 = Fmt.compose(["weird_match(Some(20)) = ", "\n"], args36, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v19);
+									let v25!: Arguments;
+									let v26!: string;
+									const value3: Option<number> = null;
+									let matched3: boolean = false;
+									let x6!: number;
+									if (!matched3 && true && value3 !== null && (x6 = value3, true)) {
+										const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(x6, 10);
+										if (false || ordering3 === "Greater") {
+											matched3 = true;
+											let v27!: string;
+											let v28!: Arguments;
+											const args37: [number] = [x6] satisfies [number];
+											const args38: Argument[] = [Fmt.arg(args37[0], I32.Display.fmt)] satisfies Argument[];
+											v28 = Fmt.compose(["big: ", ""], args38, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											v27 = format(v28);
+											v26 = v27;
+										}
+									}
+									let x7!: number;
+									if (!matched3 && true && value3 !== null && true && (x7 = value3, true) && true && 1 <= value3 && value3 <= 10) {
+										matched3 = true;
+										let v29!: string;
+										let v30!: Arguments;
+										const args39: [number] = [x7] satisfies [number];
+										const args40: Argument[] = [Fmt.arg(args39[0], I32.Display.fmt)] satisfies Argument[];
+										v30 = Fmt.compose(["small: ", ""], args40, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										v29 = format(v30);
+										v26 = v29;
+									}
+									if (!matched3 && true && value3 !== null && true) {
+										matched3 = true;
+										v26 = Fmt.display("other", Str.Display.fmt);
+									}
+									if (!matched3 && true && value3 === null) {
+										matched3 = true;
+										v26 = Fmt.display("none", Str.Display.fmt);
+									}
+									if (!matched3) {
+										v26 = panic("internal error: entered unreachable code: no match arm matched");
+									}
+									const args41: [string] = [v26] satisfies [string];
+									const args42: Argument[] = [Fmt.arg(args41[0], Str.Display.fmt)] satisfies Argument[];
+									v25 = Fmt.compose(["weird_match(None)     = ", "\n"], args42, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v25);
+									const strs: string[] = [
+										Fmt.display("hi", Str.Display.fmt),
+										Fmt.display("hello", Str.Display.fmt),
+										Fmt.display("rust", Str.Display.fmt)
+									] satisfies string[];
+									const ints: number[] = [
+										1,
+										22,
+										333,
+										4444
+									] satisfies number[];
+									let v31!: Arguments;
+									const args43: [string[]] = [Iter.collectVec(evenLenStrings(strs))] satisfies [string[]];
+									const args44: Argument[] = [Fmt.arg(args43[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+									v31 = Fmt.compose(["even_len_strings: ", "\n"], args44, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v31);
+									let v32!: Arguments;
+									const args45: [number[]] = [Iter.collectVec(evenLenInts(ints))] satisfies [number[]];
+									const args46: Argument[] = [Fmt.arg(args45[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+									v32 = Fmt.compose(["even_len_ints: ", "\n"], args46, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v32);
+									let v33!: Arguments;
+									const args47: [number] = [labelledLoops([
+										1,
+										2,
+										3,
+										4
+									] satisfies number[])] satisfies [number];
+									const args48: Argument[] = [Fmt.arg(args47[0], I32.Display.fmt)] satisfies Argument[];
+									v33 = Fmt.compose(["labelled_loops = ", "\n"], args48, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v33);
+									let patternValue: Result<number, string> = parseAndSum([
+										"1",
+										"2",
+										"3"
+									] satisfies string[]);
+									let matched4: boolean = false;
+									let sum!: number;
+									if (!matched4 && true && patternValue.ok && (sum = patternValue.value, true)) {
+										matched4 = true;
+										let v34!: Arguments;
+										const args49: [number] = [sum] satisfies [number];
+										const args50: Argument[] = [Fmt.arg(args49[0], I32.Display.fmt)] satisfies Argument[];
+										v34 = Fmt.compose(["parse_and_sum ok = ", "\n"], args50, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v34);
+									}
+									let e!: string;
+									if (!matched4 && true && !patternValue.ok && (e = patternValue.error, true)) {
+										matched4 = true;
+										let v35!: Arguments;
+										const args51: [string] = [e] satisfies [string];
+										const args52: Argument[] = [Fmt.arg(args51[0], Str.Display.fmt)] satisfies Argument[];
+										v35 = Fmt.compose(["parse_and_sum err = ", "\n"], args52, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v35);
+									}
+									if (!matched4) {
+										panic("internal error: entered unreachable code: no match arm matched");
+									}
+									let v36!: Arguments;
+									const args53: [Result<number, string>] = [parseAndSum(["1", "bad"] satisfies string[])] satisfies [Result<number, string>];
+									const args54: Argument[] = [Fmt.arg(args53[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+									v36 = Fmt.compose(["parse_and_sum error = ", "\n"], args54, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v36);
+									inferenceFun();
+									return;
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										dropGlue3(log);
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										dropGlue3(log);
+									}
+								}
+							}
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								dropGlue4(state2);
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								dropGlue4(state2);
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						dropGlue4(state);
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						dropGlue4(state);
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				dropGlue6(shapes);
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				dropGlue6(shapes);
+			}
+		}
+	}
+}

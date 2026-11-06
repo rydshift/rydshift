@@ -1,0 +1,12 @@
+---
+source: tooling/tests/generated.rs
+---
+var FIRSTCell: {
+	v: string;
+} | undefined;
+export function FIRST(): string {
+	if (FIRSTCell === void 0) {
+		FIRSTCell = { v: "first" };
+	}
+	return FIRSTCell.v;
+}

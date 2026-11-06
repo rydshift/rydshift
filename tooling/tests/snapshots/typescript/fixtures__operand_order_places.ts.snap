@@ -1,0 +1,528 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, Bool, Str, Fmt, print, Vec, unwinding, Result, Tuple, deref, RefCell, BorrowRef, BorrowRefMut } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Ref, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+type Log = {
+	0: RefCell<string[]>;
+};
+const Log = {
+	note: function<T>(self: Log, label: string, value: T, drop0?: (value: T) => void): T {
+		let live = true;
+		{
+			let unwound2 = false;
+			try {
+				let tmp!: BorrowRefMut<string[]> | undefined;
+				{
+					let unwound = false;
+					try {
+						const t: BorrowRefMut<string[]> = RefCell.borrowMut(self[0]);
+						tmp = t;
+						Vec.push(t.v, label);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (tmp !== void 0) {
+								BorrowRefMut.drop(tmp);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (tmp !== void 0) {
+								BorrowRefMut.drop(tmp);
+							}
+						}
+					}
+				}
+				live = false;
+				return value;
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(value);
+						}
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(value);
+						}
+					}
+				}
+			}
+		}
+	},
+	take: function(self: Log): string {
+		let v!: string;
+		let tmp!: BorrowRef<string[]> | undefined;
+		{
+			let unwound = false;
+			try {
+				const t: BorrowRef<string[]> = RefCell.borrow(self[0]);
+				tmp = t;
+				v = Str.join(t.v, " ");
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				}
+			}
+		}
+		const joined: string = v;
+		let tmp2!: BorrowRefMut<string[]> | undefined;
+		{
+			let unwound2 = false;
+			try {
+				const t2: BorrowRefMut<string[]> = RefCell.borrowMut(self[0]);
+				tmp2 = t2;
+				Vec.clear(t2.v);
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (tmp2 !== void 0) {
+						BorrowRefMut.drop(tmp2);
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (tmp2 !== void 0) {
+						BorrowRefMut.drop(tmp2);
+					}
+				}
+			}
+		}
+		return joined;
+	}
+};
+type Meters = {
+	0: number;
+};
+export function fmt(self: Meters, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [U32.Debug]);
+}
+export const impl1 = { fmt: (arg0: Meters, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Meters): Meters {
+	const copy: Meters = self;
+	return { 0: copy[0] } satisfies Meters;
+}
+export const impl3 = { clone: (arg0: Meters) => {
+	return clone(arg0);
+} };
+export const impl4 = { clone: (value: Meters): Meters => {
+	const copy2: Meters = value;
+	return { 0: copy2[0] } satisfies Meters;
+} };
+export function addAssign(self: Meters, other: Meters): undefined {
+	const value: number = other[0];
+	self[0] = U32.add(self[0], value);
+	return;
+}
+export const impl5 = { addAssign: (arg0: Meters | Ref<Meters>, arg1: Meters) => {
+	return addAssign(deref(arg0), arg1);
+} };
+type Pair = {
+	first: number;
+	second: number;
+};
+function sum3(first: number, second: number, third: number): number {
+	return U32.Add.add(U32.Add.add(first, second), third);
+}
+export function main(): undefined {
+	const log: Log = { 0: RefCell.new(Vec.new() satisfies string[]) } satisfies Log;
+	const repeat: number = 0;
+	let cells: number[] = Array.from({ length: 4 }, () => {
+		return repeat;
+	});
+	const value: number = Log.note<number>(log, "value", 5);
+	const index = Vec.indexMut(cells, Log.note<number>(log, "index", 1));
+	index.v = U32.add(index.v, value);
+	let v!: Arguments;
+	const args: [string, number[]] = [Log.take(log), cells] satisfies [string, number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"primitive compound: ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let lengths: Meters[] = [{ 0: 0 } satisfies Meters, { 0: 0 } satisfies Meters] satisfies Meters[];
+	addAssign(Vec.index(lengths, Log.note<number>(log, "index", 0)), Log.note<Meters>(log, "value", { 0: 3 } satisfies Meters));
+	let v2!: Arguments;
+	const args3: [string, Meters[]] = [Log.take(log), lengths] satisfies [string, Meters[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Vec.Debug(impl1).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"overloaded compound: ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const value2: number = Log.note<number>(log, "value", 7);
+	Vec.indexMut(cells, Log.note<number>(log, "index", 2)).v = value2;
+	let v3!: Arguments;
+	const args5: [string, number[]] = [Log.take(log), cells] satisfies [string, number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"assignment: ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const total: number = I32.Add.add(Log.note<number>(log, "left", 1), I32.Mul.mul(Log.note<number>(log, "right", 2), Log.note<number>(log, "factor", 3)));
+	let v4!: Arguments;
+	const args7: [string, number] = [Log.take(log), total] satisfies [string, number];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt), Fmt.arg(args7[1], I32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"binary: ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const summed: number = sum3(Log.note<number>(log, "a", 1), Log.note<number>(log, "b", 2), Log.note<number>(log, "c", 3));
+	let v5!: Arguments;
+	const args9: [string, number] = [Log.take(log), summed] satisfies [string, number];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt), Fmt.arg(args9[1], U32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"arguments: ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const pair: Pair = {
+		second: Log.note<number>(log, "second", 2),
+		first: Log.note<number>(log, "first", 1)
+	} satisfies Pair;
+	let v6!: Arguments;
+	const args11: [string, number, number] = [
+		Log.take(log),
+		pair.first,
+		pair.second
+	] satisfies [string, number, number];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Str.Display.fmt),
+		Fmt.arg(args11[1], U32.Display.fmt),
+		Fmt.arg(args11[2], U32.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"struct literal: ",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	const tuple: [number, number] = [Log.note<number>(log, "zero", 0), Log.note<number>(log, "one", 1)] satisfies [number, number];
+	let v7!: Arguments;
+	const args13: [string, [number, number]] = [Log.take(log), tuple] satisfies [string, [number, number]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt), Fmt.arg(args13[1], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"tuple: ",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let items: number[] = [1, 2] satisfies number[];
+	Vec.push(items, Result.unwrapOr(U32.tryCast(Log.note<number>(log, "pushed", Vec.len(items)), "usize"), 0));
+	let v8!: Arguments;
+	const args15: [string, number[]] = [Log.take(log), items] satisfies [string, number[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt), Fmt.arg(args15[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"two-phase: ",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(Log.note<number>(log, "lhs", 2), Log.note<number>(log, "rhs", 3));
+	const compared: boolean = (false || ordering === "Less") && Log.note<boolean>(log, "and", true);
+	let v9!: Arguments;
+	const args17: [string, boolean] = [Log.take(log), compared] satisfies [string, boolean];
+	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt), Fmt.arg(args17[1], Bool.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"logical: ",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const repeat2: number = 0;
+	const repeat3: number[] = Array.from({ length: 2 }, () => {
+		return repeat2;
+	});
+	let grid: number[][] = Array.from({ length: 2 }, () => {
+		return repeat3.slice();
+	});
+	const value3: number = Log.note<number>(log, "amount", 4);
+	const index2 = Vec.indexMut(Vec.indexMut(grid, Log.note<number>(log, "row", 1)).v, Log.note<number>(log, "column", 0));
+	index2.v = U32.add(index2.v, value3);
+	let v10!: Arguments;
+	const args19: [string, number[][]] = [Log.take(log), grid] satisfies [string, number[][]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Str.Display.fmt), Fmt.arg(args19[1], Vec.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"nested index: ",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let shift: number = 1;
+	shift = U32.shl(shift, Log.note<number>(log, "shift", 3));
+	shift = U32.sub(shift, Log.note<number>(log, "minus", 2));
+	let v11!: Arguments;
+	const args21: [string, number] = [Log.take(log), shift] satisfies [string, number];
+	const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt), Fmt.arg(args21[1], U32.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"operators: ",
+		" ",
+		"\n"
+	], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	return;
+}

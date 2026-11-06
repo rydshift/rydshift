@@ -1,0 +1,604 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U8, U16, U32, Usize, Bool, Char, Str, Fmt, print, Cmp, some, ok, err, unwrapSome, Option, Result, Tuple, deref, Ordering, Poll } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+type Failure = {
+	0: number;
+};
+const Failure = { code: function(self: Failure): number {
+	return self[0];
+} };
+export function fmt(self: Failure, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Failure", [self[0]], [U8.Debug]);
+}
+export const impl0 = { fmt: (arg0: Failure, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function from(code: number): Failure {
+	return { 0: code } satisfies Failure;
+}
+export const impl2 = { from: (arg0: number) => {
+	return from(arg0);
+} };
+function readyValue(polled: Poll<Result<number, number>>): Poll<Result<number, Failure>> {
+	const try_: Poll<Result<number, number>> = polled;
+	const failure: Option<number> = Poll.resultError(try_);
+	if (failure !== null) {
+		return Poll.readyErr(impl2.from(unwrapSome<number>(failure)));
+	}
+	const value: Poll<number> = Poll.resultOutput(try_);
+	return Poll.map(value, (value2: number): Result<number, Failure> => {
+		return ok(U16.Mul.mul(U16.cast(value2, "u8"), 10));
+	});
+}
+function streamed(polled: Poll<Option<Result<number, string>>>): Poll<Option<Result<number, string>>> {
+	const try_: Poll<Option<Result<number, string>>> = polled;
+	const failure: Option<string> = Poll.optionResultError(try_);
+	if (failure !== null) {
+		return Poll.readySomeErr(unwrapSome<string>(failure));
+	}
+	const value: Poll<Option<number>> = Poll.optionResultOutput(try_);
+	return Poll.map(value, (item: Option<number>): Option<Result<number, string>> => {
+		return Option.map(item, (byte: number): Result<number, string> => {
+			return ok(Usize.Add.add(Usize.cast(byte, "u8"), 1));
+		});
+	});
+}
+function inResult(polled: Poll<Result<number, string>>): Result<boolean, string> {
+	const try_: Poll<Result<number, string>> = polled;
+	const failure: Option<string> = Poll.resultError(try_);
+	if (failure !== null) {
+		return err(unwrapSome<string>(failure));
+	}
+	const value: Poll<number> = Poll.resultOutput(try_);
+	return ok(deref(value).tag === "Ready");
+}
+function resultInPoll(value: Result<number, number>): Poll<Result<number, Failure>> {
+	const try_: Result<number, number> = value;
+	if (!try_.ok) {
+		return Poll.readyErr(impl2.from(try_.error));
+	}
+	const inner: number = try_.value;
+	return {
+		tag: "Ready",
+		0: ok(U8.Add.add(inner, 1))
+	};
+}
+function resultInStream(value: Result<number, string>): Poll<Option<Result<number, string>>> {
+	const try_: Result<number, string> = value;
+	if (!try_.ok) {
+		return Poll.readySomeErr(try_.error);
+	}
+	const inner: number = try_.value;
+	return {
+		tag: "Ready",
+		0: some(ok(U8.Mul.mul(inner, 2)))
+	};
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [Poll<number>, Poll<number>, Poll<[number, string]>] = [
+		Poll.map({
+			tag: "Ready",
+			0: 3
+		}, (value: number): number => {
+			return I32.Mul.mul(value, 2);
+		}),
+		Poll.map({ tag: "Pending" }, (value2: number): number => {
+			return U8.Mul.mul(value2, 2);
+		}),
+		{
+			tag: "Ready",
+			0: [1, "x"] satisfies [number, string]
+		}
+	] satisfies [Poll<number>, Poll<number>, Poll<[number, string]>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Poll.Debug(I32.Debug).fmt),
+		Fmt.arg(args[1], Poll.Debug(U8.Debug).fmt),
+		Fmt.arg(args[2], Poll.Debug(Tuple.Debug<[number, string]>([I32.Debug, Char.Debug])).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [boolean, boolean, OrderingType] = [
+		Cmp.lt(Poll.PartialOrd(I32.PartialOrd), {
+			tag: "Ready",
+			0: 1
+		}, { tag: "Pending" }),
+		Poll.PartialEq(I32.PartialEq).eq({
+			tag: "Ready",
+			0: 2
+		}, {
+			tag: "Ready",
+			0: 2
+		}),
+		Poll.Ord(I32.Ord).cmp({
+			tag: "Ready",
+			0: 3
+		}, {
+			tag: "Ready",
+			0: 1
+		})
+	] satisfies [boolean, boolean, OrderingType];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Bool.Display.fmt),
+		Fmt.arg(args3[1], Bool.Display.fmt),
+		Fmt.arg(args3[2], Ordering.Debug.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const succeeded: Poll<Result<number, string>> = {
+		tag: "Ready",
+		0: ok(4)
+	};
+	let v3!: Arguments;
+	const args5: [Poll<Result<number, string>>, Poll<Result<number, number>>] = [Poll.mapOk(Poll.Clone(Result.Clone(U8.Clone, Str.Clone)).clone(succeeded), (value3: number): number => {
+		return U8.Add.add(value3, 1);
+	}), Poll.mapErr(succeeded, (error: string): number => {
+		return Str.len(error);
+	})] satisfies [Poll<Result<number, string>>, Poll<Result<number, number>>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Poll.Debug(Result.Debug(U8.Debug, Str.Debug)).fmt), Fmt.arg(args5[1], Poll.Debug(Result.Debug(U8.Debug, Usize.Debug)).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const failed: Poll<Result<number, string>> = {
+		tag: "Ready",
+		0: err("bad")
+	};
+	let v4!: Arguments;
+	const args7: [Poll<Result<number, string>>, Poll<Result<number, number>>] = [Poll.mapOk(Poll.Clone(Result.Clone(U8.Clone, Str.Clone)).clone(failed), (value4: number): number => {
+		return U8.Add.add(value4, 1);
+	}), Poll.mapErr(failed, (error2: string): number => {
+		return Str.len(error2);
+	})] satisfies [Poll<Result<number, string>>, Poll<Result<number, number>>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Poll.Debug(Result.Debug(U8.Debug, Str.Debug)).fmt), Fmt.arg(args7[1], Poll.Debug(Result.Debug(U8.Debug, Usize.Debug)).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const item: Poll<Option<Result<number, string>>> = {
+		tag: "Ready",
+		0: some(ok(7))
+	};
+	const ended: Poll<Option<Result<number, string>>> = {
+		tag: "Ready",
+		0: null
+	};
+	let v5!: Arguments;
+	const args9: [Poll<Option<Result<number, string>>>, Poll<Option<Result<number, number>>>] = [Poll.mapOkOption(item, (value5: number): number => {
+		return U32.Mul.mul(U32.cast(value5, "u8"), 3);
+	}), Poll.mapErrOption(ended, (error3: string): number => {
+		return Str.len(error3);
+	})] satisfies [Poll<Option<Result<number, string>>>, Poll<Option<Result<number, number>>>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Poll.Debug(Option.Debug(Result.Debug(U32.Debug, Str.Debug))).fmt), Fmt.arg(args9[1], Poll.Debug(Option.Debug(Result.Debug(U8.Debug, Usize.Debug))).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Poll<Result<number, Failure>>, Poll<Result<number, Failure>>, Poll<Result<number, Failure>>] = [
+		readyValue({
+			tag: "Ready",
+			0: ok(5)
+		}),
+		readyValue({
+			tag: "Ready",
+			0: err(9)
+		}),
+		readyValue({ tag: "Pending" })
+	] satisfies [Poll<Result<number, Failure>>, Poll<Result<number, Failure>>, Poll<Result<number, Failure>>];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Poll.Debug(Result.Debug(U16.Debug, impl0)).fmt),
+		Fmt.arg(args11[1], Poll.Debug(Result.Debug(U16.Debug, impl0)).fmt),
+		Fmt.arg(args11[2], Poll.Debug(Result.Debug(U16.Debug, impl0)).fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Poll<Option<Result<number, string>>>, Poll<Option<Result<number, string>>>, Poll<Option<Result<number, string>>>, Poll<Option<Result<number, string>>>] = [
+		streamed({
+			tag: "Ready",
+			0: some(ok(1))
+		}),
+		streamed({
+			tag: "Ready",
+			0: some(err("no"))
+		}),
+		streamed({
+			tag: "Ready",
+			0: null
+		}),
+		streamed({ tag: "Pending" })
+	] satisfies [Poll<Option<Result<number, string>>>, Poll<Option<Result<number, string>>>, Poll<Option<Result<number, string>>>, Poll<Option<Result<number, string>>>];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], Poll.Debug(Option.Debug(Result.Debug(Usize.Debug, Str.Debug))).fmt),
+		Fmt.arg(args13[1], Poll.Debug(Option.Debug(Result.Debug(Usize.Debug, Str.Debug))).fmt),
+		Fmt.arg(args13[2], Poll.Debug(Option.Debug(Result.Debug(Usize.Debug, Str.Debug))).fmt),
+		Fmt.arg(args13[3], Poll.Debug(Option.Debug(Result.Debug(Usize.Debug, Str.Debug))).fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [Result<boolean, string>, Result<boolean, string>, Result<boolean, string>] = [
+		inResult({
+			tag: "Ready",
+			0: ok(1)
+		}),
+		inResult({
+			tag: "Ready",
+			0: err("x")
+		}),
+		inResult({ tag: "Pending" })
+	] satisfies [Result<boolean, string>, Result<boolean, string>, Result<boolean, string>];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], Result.Debug(Bool.Debug, Str.Debug).fmt),
+		Fmt.arg(args15[1], Result.Debug(Bool.Debug, Str.Debug).fmt),
+		Fmt.arg(args15[2], Result.Debug(Bool.Debug, Str.Debug).fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	let failure!: Failure;
+	let patternValue: Poll<Result<number, Failure>> = readyValue({
+		tag: "Ready",
+		0: err(42)
+	});
+	if (true && patternValue.tag === "Ready" && true && !patternValue[0].ok && (failure = patternValue[0].error, true)) {
+		let v9!: Arguments;
+		const args17: [number] = [Failure.code(failure)] satisfies [number];
+		const args18: Argument[] = [Fmt.arg(args17[0], U8.Display.fmt)] satisfies Argument[];
+		v9 = Fmt.compose(["code ", "\n"], args18, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v9);
+	}
+	let v10!: Arguments;
+	const args19: [Poll<Result<number, Failure>>, Poll<Result<number, Failure>>, Poll<Option<Result<number, string>>>, Poll<Option<Result<number, string>>>] = [
+		resultInPoll(ok(1)),
+		resultInPoll(err(2)),
+		resultInStream(ok(3)),
+		resultInStream(err("stop"))
+	] satisfies [Poll<Result<number, Failure>>, Poll<Result<number, Failure>>, Poll<Option<Result<number, string>>>, Poll<Option<Result<number, string>>>];
+	const args20: Argument[] = [
+		Fmt.arg(args19[0], Poll.Debug(Result.Debug(U8.Debug, impl0)).fmt),
+		Fmt.arg(args19[1], Poll.Debug(Result.Debug(U8.Debug, impl0)).fmt),
+		Fmt.arg(args19[2], Poll.Debug(Option.Debug(Result.Debug(U8.Debug, Str.Debug))).fmt),
+		Fmt.arg(args19[3], Poll.Debug(Option.Debug(Result.Debug(U8.Debug, Str.Debug))).fmt)
+	] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args20, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v10);
+	return;
+}

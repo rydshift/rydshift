@@ -1,0 +1,922 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Usize, Bool, Str, Fmt, Formatter, print, Vec, panic, unwinding, Option, Tuple, RangeInclusive, Range, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Iter } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+function dropGlue0(value: Rc<RefCell<number>>): void {
+	Rc.drop(value);
+}
+function dropGlue2(value: Rc<number>): void {
+	Rc.drop(value);
+}
+function dropGlue1(value: Option<Rc<number>>): void {
+	if (value !== null) {
+		dropGlue2(value);
+	}
+}
+function dropGlue3(value: DropNote): void {
+	drop(value);
+}
+function dropGlue4(value: Rc<number[]>): void {
+	Rc.drop(value);
+}
+export type List = {
+	readonly tag: "Cons";
+	0: number;
+	1: List;
+} | {
+	readonly tag: "Nil";
+};
+export const List = { sum: function(self: List): number {
+	let matched: boolean = false;
+	let value!: number;
+	let rest!: List;
+	if (!matched && true && self.tag === "Cons" && (value = self[0], true) && (rest = self[1], true)) {
+		matched = true;
+		return I32.add(value, List.sum(rest));
+	}
+	if (!matched && true && self.tag === "Nil") {
+		matched = true;
+		return 0;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+} };
+export function fmt(self: List, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: number;
+	let __self1!: List;
+	if (!matched && true && self.tag === "Cons" && (__self0 = self[0], true) && (__self1 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Cons", [__self0, __self1], [I32.Debug, impl0]);
+	}
+	if (!matched && true && self.tag === "Nil") {
+		matched = true;
+		return Formatter.writeStr(f, "Nil");
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl0 = { fmt: (arg0: List, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export type Expression = {
+	readonly tag: "Value";
+	0: number;
+} | {
+	readonly tag: "Add";
+	0: Expression;
+	1: Expression;
+} | {
+	readonly tag: "Multiply";
+	0: Expression;
+	1: Expression;
+};
+export const Expression = { eval_: function(self: Expression): number {
+	let matched: boolean = false;
+	let value!: number;
+	if (!matched && true && self.tag === "Value" && (value = self[0], true)) {
+		matched = true;
+		return value;
+	}
+	let left!: Expression;
+	let right!: Expression;
+	if (!matched && true && self.tag === "Add" && (left = self[0], true) && (right = self[1], true)) {
+		matched = true;
+		return I32.Add.add(Expression.eval_(left), Expression.eval_(right));
+	}
+	let left2!: Expression;
+	let right2!: Expression;
+	if (!matched && true && self.tag === "Multiply" && (left2 = self[0], true) && (right2 = self[1], true)) {
+		matched = true;
+		return I32.Mul.mul(Expression.eval_(left2), Expression.eval_(right2));
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+} };
+export function fmt2(self: Expression, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: number;
+	if (!matched && true && self.tag === "Value" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Value", [__self0], [I32.Debug]);
+	}
+	let __self0_2!: Expression;
+	let __self1!: Expression;
+	if (!matched && true && self.tag === "Add" && (__self0_2 = self[0], true) && (__self1 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Add", [__self0_2, __self1], [impl2, impl2]);
+	}
+	let __self0_3!: Expression;
+	let __self1_2!: Expression;
+	if (!matched && true && self.tag === "Multiply" && (__self0_3 = self[0], true) && (__self1_2 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Multiply", [__self0_3, __self1_2], [impl2, impl2]);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl2 = { fmt: (arg0: Expression, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export type Name = {
+	0: string;
+};
+export function deref(self: Name): string {
+	return self[0];
+}
+export const impl4 = { deref: (arg0: Name) => {
+	return deref(arg0);
+} };
+export type DropNote = {
+	0: string;
+};
+export function drop(self: DropNote): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function sharedMutation(): [number, number] {
+	const shared: Rc<RefCell<number>> = Rc.new(RefCell.new(1));
+	{
+		let unwound4 = false;
+		try {
+			const clone: Rc<RefCell<number>> = Rc.Clone<RefCell<number>>().clone(shared);
+			{
+				let unwound3 = false;
+				try {
+					let tmp!: BorrowRefMut<number> | undefined;
+					{
+						let unwound = false;
+						try {
+							const t: BorrowRefMut<number> = RefCell.borrowMut(clone.value);
+							tmp = t;
+							t.v = I32.add(t.v, 4);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (tmp !== void 0) {
+									BorrowRefMut.drop(tmp);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									BorrowRefMut.drop(tmp);
+								}
+							}
+						}
+					}
+					let v!: number;
+					let tmp2!: BorrowRef<number> | undefined;
+					{
+						let unwound2 = false;
+						try {
+							const t2: BorrowRef<number> = RefCell.borrow(shared.value);
+							tmp2 = t2;
+							v = t2.v;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (tmp2 !== void 0) {
+									BorrowRef.drop(tmp2);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (tmp2 !== void 0) {
+									BorrowRef.drop(tmp2);
+								}
+							}
+						}
+					}
+					const value: number = v;
+					return [value, I32.cast(Rc.strongCount(shared), "usize")] satisfies [number, number];
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue0(clone);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue0(clone);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue0(shared);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue0(shared);
+			}
+		}
+	}
+}
+export function weakLifecycle(): [boolean, boolean] {
+	let weak!: Weak<number>;
+	let live = false;
+	{
+		let unwound4 = false;
+		try {
+			let before!: boolean;
+			const strong: Rc<number> = Rc.new(7);
+			{
+				let unwound2 = false;
+				try {
+					const old: Weak<number> = weak;
+					const was = live;
+					weak = Rc.downgrade(strong);
+					live = true;
+					if (was) {
+						Weak.drop(old);
+					}
+					let tmp!: Option<Rc<number>> | undefined;
+					{
+						let unwound = false;
+						try {
+							const t: Option<Rc<number>> = Weak.upgrade(weak);
+							tmp = t;
+							before = Option.isSome(t);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (tmp !== void 0) {
+									dropGlue1(tmp);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									dropGlue1(tmp);
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue2(strong);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue2(strong);
+					}
+				}
+			}
+			let tmp2!: Option<Rc<number>> | undefined;
+			{
+				let unwound3 = false;
+				try {
+					const s: boolean = before;
+					const t2: Option<Rc<number>> = Weak.upgrade(weak);
+					tmp2 = t2;
+					return [s, Option.isSome(t2)] satisfies [boolean, boolean];
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (tmp2 !== void 0) {
+							dropGlue1(tmp2);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (tmp2 !== void 0) {
+							dropGlue1(tmp2);
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					Weak.drop(weak);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					Weak.drop(weak);
+				}
+			}
+		}
+	}
+}
+export function panicCaseRefcellDoubleBorrow(): undefined {
+	const value: RefCell<number> = RefCell.new(1);
+	const _first: BorrowRefMut<number> = RefCell.borrowMut(value);
+	{
+		let unwound2 = false;
+		try {
+			const _second: BorrowRefMut<number> = RefCell.borrowMut(value);
+			{
+				let unwound = false;
+				try {
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						BorrowRefMut.drop(_second);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						BorrowRefMut.drop(_second);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				BorrowRefMut.drop(_first);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				BorrowRefMut.drop(_first);
+			}
+		}
+	}
+}
+export function scopedDrops(): undefined {
+	const _first: DropNote = { 0: "first" } satisfies DropNote;
+	{
+		let unwound3 = false;
+		try {
+			const _second: DropNote = { 0: "second" } satisfies DropNote;
+			{
+				let unwound2 = false;
+				try {
+					const _inner: DropNote = { 0: "inner" } satisfies DropNote;
+					{
+						let unwound = false;
+						try {
+							print(Fmt.compose(["inside drop scope\n"], [], []));
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue3(_inner);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue3(_inner);
+							}
+						}
+					}
+					print(Fmt.compose(["leaving drop scope\n"], [], []));
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue3(_second);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue3(_second);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue3(_first);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue3(_first);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	loop: for (const item of [
+		0,
+		1,
+		3,
+		5
+	] satisfies number[]) {
+		const length: number = item;
+		let list: List = ({ tag: "Nil" } satisfies List) as List;
+		loop2: for (const item2 of Iter.rev(RangeInclusive.new(1, length, I32))) {
+			const value: number = item2;
+			list = ({
+				tag: "Cons",
+				0: value,
+				1: list
+			} satisfies List) as List;
+		}
+		let v!: Arguments;
+		const args: [number, number] = [List.sum(list), length] satisfies [number, number];
+		const args2: Argument[] = [Fmt.arg(args[1], I32.Display.fmt), Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"list sum ",
+			" = ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	const expressions: Expression[] = [
+		({
+			tag: "Value",
+			0: 4
+		} satisfies Expression) as Expression,
+		({
+			tag: "Add",
+			0: ({
+				tag: "Value",
+				0: 2
+			} satisfies Expression) as Expression,
+			1: ({
+				tag: "Value",
+				0: 3
+			} satisfies Expression) as Expression
+		} satisfies Expression) as Expression,
+		({
+			tag: "Multiply",
+			0: ({
+				tag: "Add",
+				0: ({
+					tag: "Value",
+					0: 1
+				} satisfies Expression) as Expression,
+				1: ({
+					tag: "Value",
+					0: 2
+				} satisfies Expression) as Expression
+			} satisfies Expression) as Expression,
+			1: ({
+				tag: "Value",
+				0: 4
+			} satisfies Expression) as Expression
+		} satisfies Expression) as Expression
+	] satisfies Expression[];
+	loop3: for (const item3 of expressions) {
+		const expression: Expression = item3;
+		let v2!: Arguments;
+		const args3: [number, Expression] = [Expression.eval_(expression), expression] satisfies [number, Expression];
+		const args4: Argument[] = [Fmt.arg(args3[1], impl2.fmt), Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"expression ",
+			" = ",
+			"\n"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	loop4: for (const item4 of Range.new(0, 3)) {
+		const _iteration: number = item4;
+		let v3!: Arguments;
+		const args5: [[number, number]] = [sharedMutation()] satisfies [[number, number]];
+		const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
+		v3 = Fmt.compose(["shared mutation = ", "\n"], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+	}
+	const shared: Rc<number> = Rc.new(10);
+	{
+		let unwound6 = false;
+		try {
+			let v4!: Arguments;
+			const args7: [number] = [Rc.strongCount(shared)] satisfies [number];
+			const args8: Argument[] = [Fmt.arg(args7[0], Usize.Debug.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["strong initial = ", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			const clone: Rc<number> = Rc.Clone<number>().clone(shared);
+			let live = true;
+			{
+				let unwound5 = false;
+				try {
+					let v5!: Arguments;
+					const args9: [number] = [Rc.strongCount(shared)] satisfies [number];
+					const args10: Argument[] = [Fmt.arg(args9[0], Usize.Debug.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["strong cloned = ", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					live = false;
+					dropGlue2(clone);
+					let v6!: Arguments;
+					const args11: [number] = [Rc.strongCount(shared)] satisfies [number];
+					const args12: Argument[] = [Fmt.arg(args11[0], Usize.Debug.fmt)] satisfies Argument[];
+					v6 = Fmt.compose(["strong dropped = ", "\n"], args12, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v6);
+					let v7!: Arguments;
+					const args13: [[boolean, boolean]] = [weakLifecycle()] satisfies [[boolean, boolean]];
+					const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[boolean, boolean]>([Bool.Debug, Bool.Debug]).fmt)] satisfies Argument[];
+					v7 = Fmt.compose(["weak lifecycle = ", "\n"], args14, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v7);
+					const cell: Cell<number> = Cell.new(3);
+					let v8!: Arguments;
+					const args15: [number] = [Cell.get(cell)] satisfies [number];
+					const args16: Argument[] = [Fmt.arg(args15[0], I32.Debug.fmt)] satisfies Argument[];
+					v8 = Fmt.compose(["cell before = ", "\n"], args16, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v8);
+					Cell.set(cell, 8);
+					let v9!: Arguments;
+					const args17: [number] = [Cell.get(cell)] satisfies [number];
+					const args18: Argument[] = [Fmt.arg(args17[0], I32.Debug.fmt)] satisfies Argument[];
+					v9 = Fmt.compose(["cell after = ", "\n"], args18, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v9);
+					const borrowed: RefCell<number[]> = RefCell.new([1, 2] satisfies number[]);
+					let tmp!: BorrowRef<number[]> | undefined;
+					{
+						let unwound = false;
+						try {
+							let v10!: Arguments;
+							const t: BorrowRef<number[]> = RefCell.borrow(borrowed);
+							tmp = t;
+							const args19: [BorrowRef<number[]>] = [t] satisfies [BorrowRef<number[]>];
+							const args20: Argument[] = [Fmt.arg(args19[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+							v10 = Fmt.compose(["refcell borrow = ", "\n"], args20, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v10);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (tmp !== void 0) {
+									BorrowRef.drop(tmp);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									BorrowRef.drop(tmp);
+								}
+							}
+						}
+					}
+					let tmp2!: BorrowRefMut<number[]> | undefined;
+					{
+						let unwound2 = false;
+						try {
+							const t2: BorrowRefMut<number[]> = RefCell.borrowMut(borrowed);
+							tmp2 = t2;
+							Vec.push(t2.v, 3);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (tmp2 !== void 0) {
+									BorrowRefMut.drop(tmp2);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (tmp2 !== void 0) {
+									BorrowRefMut.drop(tmp2);
+								}
+							}
+						}
+					}
+					let tmp3!: BorrowRef<number[]> | undefined;
+					{
+						let unwound3 = false;
+						try {
+							let v11!: Arguments;
+							const t3: BorrowRef<number[]> = RefCell.borrow(borrowed);
+							tmp3 = t3;
+							const args21: [BorrowRef<number[]>] = [t3] satisfies [BorrowRef<number[]>];
+							const args22: Argument[] = [Fmt.arg(args21[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+							v11 = Fmt.compose(["refcell mutate = ", "\n"], args22, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v11);
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (tmp3 !== void 0) {
+									BorrowRef.drop(tmp3);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (tmp3 !== void 0) {
+									BorrowRef.drop(tmp3);
+								}
+							}
+						}
+					}
+					const boxed: string = "hello";
+					let v12!: Arguments;
+					const args23: [number] = [Str.len(boxed)] satisfies [number];
+					const args24: Argument[] = [Fmt.arg(args23[0], Usize.Debug.fmt)] satisfies Argument[];
+					v12 = Fmt.compose(["box string len = ", "\n"], args24, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v12);
+					let v13!: Arguments;
+					const args25: [boolean] = [Str.startsWith(boxed, "h")] satisfies [boolean];
+					const args26: Argument[] = [Fmt.arg(args25[0], Bool.Debug.fmt)] satisfies Argument[];
+					v13 = Fmt.compose(["box string starts = ", "\n"], args26, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v13);
+					const vector: Rc<number[]> = Rc.new([
+						1,
+						2,
+						3
+					] satisfies number[]);
+					{
+						let unwound4 = false;
+						try {
+							let v14!: Arguments;
+							const args27: [number] = [Vec.len(vector.value)] satisfies [number];
+							const args28: Argument[] = [Fmt.arg(args27[0], Usize.Debug.fmt)] satisfies Argument[];
+							v14 = Fmt.compose(["rc vec len = ", "\n"], args28, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v14);
+							let v15!: Arguments;
+							const args29: [boolean] = [Vec.contains(vector.value, 2, I32.PartialEq)] satisfies [boolean];
+							const args30: Argument[] = [Fmt.arg(args29[0], Bool.Debug.fmt)] satisfies Argument[];
+							v15 = Fmt.compose(["rc vec contains = ", "\n"], args30, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v15);
+							const name: Name = { 0: Fmt.display("Rydshift", Str.Display.fmt) } satisfies Name;
+							let v16!: Arguments;
+							const args31: [number] = [Str.len(deref(name))] satisfies [number];
+							const args32: Argument[] = [Fmt.arg(args31[0], Usize.Debug.fmt)] satisfies Argument[];
+							v16 = Fmt.compose(["user deref len = ", "\n"], args32, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v16);
+							let v17!: Arguments;
+							const args33: [string] = [Str.toUppercase(deref(name))] satisfies [string];
+							const args34: Argument[] = [Fmt.arg(args33[0], Str.Debug.fmt)] satisfies Argument[];
+							v17 = Fmt.compose(["user deref uppercase = ", "\n"], args34, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v17);
+							loop5: for (const item5 of Range.new(0, 12)) {
+								const value2: number = item5;
+								const boxedValue: number = value2;
+								let v18!: Arguments;
+								const args35: [number, number] = [boxedValue, value2] satisfies [number, number];
+								const args36: Argument[] = [Fmt.arg(args35[1], I32.Display.fmt), Fmt.arg(args35[0], I32.Debug.fmt)] satisfies Argument[];
+								v18 = Fmt.compose([
+									"boxed value ",
+									" = ",
+									"\n"
+								], args36, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}, {
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v18);
+							}
+							scopedDrops();
+							return;
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								dropGlue4(vector);
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								dropGlue4(vector);
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (live) {
+							dropGlue2(clone);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (live) {
+							dropGlue2(clone);
+						}
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				dropGlue2(shared);
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				dropGlue2(shared);
+			}
+		}
+	}
+}

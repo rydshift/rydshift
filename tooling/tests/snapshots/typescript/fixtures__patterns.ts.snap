@@ -1,0 +1,1114 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Isize, U8, Usize, Bool, Char, Str, Fmt, Formatter, format, print, Vec, some, unwrapSome, panic, Option, Tuple, Unit, ref } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
+var SPECIALCell: {
+	v: number;
+} | undefined;
+export function SPECIAL(): number {
+	if (SPECIALCell === void 0) {
+		SPECIALCell = { v: 42 };
+	}
+	return SPECIALCell.v;
+}
+export type Shape = {
+	readonly tag: "Empty";
+} | {
+	readonly tag: "Circle";
+	0: number;
+} | {
+	readonly tag: "Rectangle";
+	width: number;
+	height: number;
+};
+export function fmt(self: Shape, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Empty") {
+		matched = true;
+		return Formatter.writeStr(f, "Empty");
+	}
+	let __self0!: number;
+	if (!matched && true && self.tag === "Circle" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Circle", [__self0], [I32.Debug]);
+	}
+	let __self0_2!: number;
+	let __self1!: number;
+	if (!matched && true && self.tag === "Rectangle" && (__self0_2 = self.width, true) && (__self1 = self.height, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Rectangle", ["width", "height"], [__self0_2, __self1], [I32.Debug, I32.Debug]);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl0 = { fmt: (arg0: Shape, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function eq(self: Shape, other: Shape): boolean {
+	const enum_: Shape = self;
+	const s: number = enum_.tag === "Empty" ? 0 : enum_.tag === "Circle" ? 1 : 2;
+	const enum_2: Shape = other;
+	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Empty" ? 0 : enum_2.tag === "Circle" ? 1 : 2);
+	let v!: boolean;
+	let __self0!: number;
+	let __arg10!: number;
+	let __self0_2!: number;
+	let __self1!: number;
+	let __arg10_2!: number;
+	let __arg11!: number;
+	if (b) {
+		let patternValue: [Shape, Shape] = [self, other] satisfies [Shape, Shape];
+		let matched: boolean = false;
+		if (!matched && true && true && patternValue[0].tag === "Circle" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Circle" && (__arg10 = patternValue[1][0], true)) {
+			matched = true;
+			v = I32.PartialEq.eq(__self0, __arg10);
+		}
+		if (!matched && true && true && patternValue[0].tag === "Rectangle" && (__self0_2 = patternValue[0].width, true) && (__self1 = patternValue[0].height, true) && true && patternValue[1].tag === "Rectangle" && (__arg10_2 = patternValue[1].width, true) && (__arg11 = patternValue[1].height, true)) {
+			matched = true;
+			v = I32.PartialEq.eq(__self0_2, __arg10_2) && I32.PartialEq.eq(__self1, __arg11);
+		}
+		if (!matched && true) {
+			matched = true;
+			v = true;
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		b = v;
+	}
+	return b;
+}
+export const impl2 = { eq: (arg0: Shape, arg1: Shape) => {
+	return eq(arg0, arg1);
+} };
+export type Token = {
+	readonly tag: "Number";
+	0: number;
+} | {
+	readonly tag: "Pair";
+	0: Option<number>;
+	1: Token;
+} | {
+	readonly tag: "End";
+};
+export function fmt2(self: Token, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: number;
+	if (!matched && true && self.tag === "Number" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Number", [__self0], [I32.Debug]);
+	}
+	let __self0_2!: Option<number>;
+	let __self1!: Token;
+	if (!matched && true && self.tag === "Pair" && (__self0_2 = self[0], true) && (__self1 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Pair", [__self0_2, __self1], [Option.Debug(I32.Debug), impl3]);
+	}
+	if (!matched && true && self.tag === "End") {
+		matched = true;
+		return Formatter.writeStr(f, "End");
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl3 = { fmt: (arg0: Token, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export type Person = {
+	name: string;
+	age: number;
+	active: boolean;
+};
+export function fmt3(self: Person, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Person", [
+		"name",
+		"age",
+		"active"
+	], [
+		self.name,
+		self.age,
+		self.active
+	], [
+		Str.Debug,
+		U8.Debug,
+		Bool.Debug
+	]);
+}
+export const impl4 = { fmt: (arg0: Person, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export function optionValue(value: Option<number>): number {
+	let patternValue: Option<number> = value;
+	let matched: boolean = false;
+	if (!matched && true && patternValue === null) {
+		matched = true;
+		return 0;
+	}
+	let number_!: number;
+	if (!matched && true && patternValue !== null && (number_ = patternValue, true)) {
+		if (I32.PartialEq.eq(number_, 0)) {
+			matched = true;
+			return number_;
+		}
+	}
+	let number_2!: number;
+	if (!matched && true && patternValue !== null && (number_2 = patternValue, true)) {
+		matched = true;
+		return number_2;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function popAll(stack: number[]): number[] {
+	let output: number[] = Vec.new() satisfies number[];
+	loop: while (true) {
+		let value!: number;
+		let patternValue: Option<number> = Vec.pop(stack);
+		if (true && patternValue !== null && (value = patternValue, true)) {
+			Vec.push(output, value);
+		} else {
+			break loop;
+		}
+	}
+	return output;
+}
+export function area(shape: Shape): number {
+	let matched: boolean = false;
+	if (!matched && true && shape.tag === "Empty") {
+		matched = true;
+		return 0;
+	}
+	let radius!: number;
+	if (!matched && true && shape.tag === "Circle" && (radius = shape[0], true)) {
+		matched = true;
+		return I32.Mul.mul(I32.mul(radius, radius), 3);
+	}
+	let width!: number;
+	let height!: number;
+	if (!matched && true && shape.tag === "Rectangle" && (width = shape.width, true) && (height = shape.height, true)) {
+		matched = true;
+		return I32.mul(width, height);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function unitOption(value: Option<undefined>): string {
+	let matched: boolean = false;
+	if (!matched && true && value !== null) {
+		matched = true;
+		return "unit";
+	}
+	if (!matched && true && value === null) {
+		matched = true;
+		return "none";
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function classifyNumber(value: number): string {
+	let matched: boolean = false;
+	if (!matched && (false || value === -10 || value === -1)) {
+		matched = true;
+		return "negative special";
+	}
+	if (!matched && true && 1 <= value && value <= 5) {
+		matched = true;
+		return "small";
+	}
+	let number_!: number;
+	if (!matched && true && (number_ = value, true) && true && 6 <= value && value <= 9) {
+		if (I32.PartialEq.eq(I32.rem(number_, 2), 0)) {
+			matched = true;
+			return "even digit";
+		}
+	}
+	if (!matched && true && 6 <= value && value <= 9) {
+		matched = true;
+		return "odd digit";
+	}
+	if (!matched && value === 42) {
+		matched = true;
+		return "special";
+	}
+	if (!matched && true) {
+		matched = true;
+		return "other";
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function classifyChar(value: string): string {
+	let matched: boolean = false;
+	if (!matched && true && Char.toU32("a") <= Char.toU32(value) && Char.toU32(value) <= Char.toU32("z")) {
+		matched = true;
+		return "lower";
+	}
+	if (!matched && true && Char.toU32("A") <= Char.toU32(value) && Char.toU32(value) <= Char.toU32("Z")) {
+		matched = true;
+		return "upper";
+	}
+	if (!matched && true) {
+		matched = true;
+		return "other";
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function nested(token: Token): number {
+	let matched: boolean = false;
+	let value!: number;
+	let inner!: Token;
+	if (!matched && true && token.tag === "Pair" && true && token[0] !== null && (value = token[0], true) && (inner = token[1], true)) {
+		matched = true;
+		return I32.Add.add(value, nested(inner));
+	}
+	let value2!: number;
+	if (!matched && true && token.tag === "Number" && (value2 = token[0], true)) {
+		matched = true;
+		return value2;
+	}
+	let inner2!: Token;
+	if (!matched && true && token.tag === "Pair" && true && token[0] === null && (inner2 = token[1], true)) {
+		matched = true;
+		return nested(inner2);
+	}
+	if (!matched && true && token.tag === "End") {
+		matched = true;
+		return 0;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function personSummary(person: Person): string {
+	let name!: string;
+	let age!: number;
+	const patternValue = person;
+	true && (name = patternValue.name, true) && (age = patternValue.age, true);
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, number] = [name, age] satisfies [string, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		":",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function sliceEnds(values: number[]): Option<[number, number]> {
+	let matched: boolean = false;
+	let first!: number;
+	let last!: number;
+	if (!matched && true && values.length >= 2 && (first = Vec.index(values, 0), true) && (last = Vec.index(values, values.length - 1), true)) {
+		matched = true;
+		return some([first, last] satisfies [number, number]);
+	}
+	if (!matched && true) {
+		matched = true;
+		return null;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function sliceRest(values: number[]): [number, number[]] {
+	let matched: boolean = false;
+	let first!: number;
+	let rest!: number[];
+	let rest2!: number[];
+	if (!matched && true && values.length >= 1 && (first = Vec.index(values, 0), true) && (rest2 = Vec.slice(values, 1, values.length - 0), true) && true && (rest = rest2, true) && true) {
+		matched = true;
+		return [first, Vec.toVec(rest, I32.Clone)] satisfies [number, number[]];
+	}
+	if (!matched && true && values.length === 0) {
+		matched = true;
+		return [0, Vec.new() satisfies number[]] satisfies [number, number[]];
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function guarded(value: number): string {
+	let matched: boolean = false;
+	let number_!: number;
+	if (!matched && (number_ = value, true)) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(number_, 10);
+		if (false || ordering === "Greater") {
+			matched = true;
+			return "large";
+		}
+	}
+	if (!matched && value === 4) {
+		if (false) {
+			matched = true;
+			return "unreachable guard";
+		}
+	}
+	if (!matched && value === 4) {
+		matched = true;
+		return "four fallback";
+	}
+	let number_2!: number;
+	if (!matched && (number_2 = value, true)) {
+		if (I32.PartialEq.eq(I32.rem(number_2, 2), 0)) {
+			matched = true;
+			return "even";
+		}
+	}
+	if (!matched && true) {
+		matched = true;
+		return "other";
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function nestedTuple(value: [Option<number>, Shape]): number {
+	let matched: boolean = false;
+	let number_!: number;
+	let radius!: number;
+	if (!matched && true && true && value[0] !== null && (number_ = unwrapSome<number>(value[0]), true) && true && value[1].tag === "Circle" && (radius = value[1][0], true)) {
+		matched = true;
+		return I32.Add.add(number_, radius);
+	}
+	if (!matched && true && true && value[0] === null && true && value[1].tag === "Empty") {
+		matched = true;
+		return 0;
+	}
+	let width!: number;
+	let height!: number;
+	if (!matched && true && true && true && value[1].tag === "Rectangle" && (width = value[1].width, true) && (height = value[1].height, true)) {
+		matched = true;
+		return I32.Mul.mul(width, height);
+	}
+	let number_2!: number;
+	if (!matched && true && true && value[0] !== null && (number_2 = unwrapSome<number>(value[0]), true) && true && value[1].tag === "Empty") {
+		matched = true;
+		return number_2;
+	}
+	let radius2!: number;
+	if (!matched && true && true && value[0] === null && true && value[1].tag === "Circle" && (radius2 = value[1][0], true)) {
+		matched = true;
+		return radius2;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function ifLetElse(value: Option<number>): number {
+	let number_!: number;
+	let patternValue: Option<number> = value;
+	if (true && patternValue !== null && (number_ = patternValue, true) && true) {
+		return number_;
+	} else {
+		return -1;
+	}
+}
+export function letChain(value: Option<number>): boolean {
+	let number_!: number;
+	let b: boolean = true && value !== null && (number_ = value, true);
+	if (b) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(number_, 3);
+		b = false || ordering === "Greater";
+	}
+	if (b) {
+		return true;
+	} else {
+		return false;
+	}
+}
+export function referencePair(parameter: [number, number]): number {
+	let left!: number;
+	let right!: number;
+	const patternValue = parameter;
+	true && (left = patternValue[0], true) && (right = patternValue[1], true);
+	return I32.Add.add(left, right);
+}
+export function refBindings(value: Option<string>): [number, string] {
+	let v!: number;
+	let matched: boolean = false;
+	let text!: string;
+	if (!matched && true && value !== null && (text = value, true)) {
+		matched = true;
+		v = Str.len(text);
+	}
+	if (!matched && true && value === null) {
+		matched = true;
+		v = 0;
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const length: number = v;
+	let text2!: Ref<string>;
+	if (true && value !== null && (text2 = ref(() => {
+		return unwrapSome<string>(value);
+	}, (value2: string) => {
+		return value = some(value2);
+	}), true)) {
+		const string_: Ref<string> = text2;
+		string_.v = Str.push(string_.v, "!");
+	}
+	return [length, Option.unwrapOr(value, "")] satisfies [number, string];
+}
+export function main(): undefined {
+	loop: for (const item of [
+		null,
+		some(0),
+		some(7)
+	] satisfies Option<number>[]) {
+		const value: Option<number> = item;
+		let v!: Arguments;
+		const args: [number, Option<number>] = [optionValue(value), value] satisfies [number, Option<number>];
+		const args2: Argument[] = [Fmt.arg(args[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"option_value(",
+			") = ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	loop2: for (const item2 of [
+		Vec.new() satisfies number[],
+		[1] satisfies number[],
+		[
+			1,
+			2,
+			3
+		] satisfies number[]
+	] satisfies number[][]) {
+		const values: number[] = item2;
+		let v2!: Arguments;
+		const args3: [number[], number[]] = [popAll(Vec.Clone(I32.Clone).clone(values)), values] satisfies [number[], number[]];
+		const args4: Argument[] = [Fmt.arg(args3[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"pop_all(",
+			") = ",
+			"\n"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	const shapes: Shape[] = [
+		({ tag: "Empty" } satisfies Shape) as Shape,
+		({
+			tag: "Circle",
+			0: 3
+		} satisfies Shape) as Shape,
+		({
+			tag: "Rectangle",
+			width: 4,
+			height: 5
+		} satisfies Shape) as Shape
+	] satisfies Shape[];
+	loop3: for (const item3 of shapes) {
+		const shape: Shape = item3;
+		let v3!: Arguments;
+		const args5: [number, Shape] = [area(shape), shape] satisfies [number, Shape];
+		const args6: Argument[] = [Fmt.arg(args5[1], impl0.fmt), Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
+		v3 = Fmt.compose([
+			"area(",
+			") = ",
+			"\n"
+		], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+	}
+	let v4!: Arguments;
+	const args7: [boolean] = [eq(({ tag: "Empty" } satisfies Shape) as Shape, ({ tag: "Empty" } satisfies Shape) as Shape)] satisfies [boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["unit variants equal = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [boolean] = [eq(({ tag: "Empty" } satisfies Shape) as Shape, ({
+		tag: "Circle",
+		0: 0
+	} satisfies Shape) as Shape)] satisfies [boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["different variants equal = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	loop4: for (const item4 of [null, some(void 0)] satisfies Option<undefined>[]) {
+		const value2: Option<undefined> = item4;
+		let v6!: Arguments;
+		const args11: [string, Option<undefined>] = [unitOption(value2), value2] satisfies [string, Option<undefined>];
+		const args12: Argument[] = [Fmt.arg(args11[1], Option.Debug(Unit.Debug).fmt), Fmt.arg(args11[0], Str.Debug.fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"unit_option(",
+			") = ",
+			"\n"
+		], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+	}
+	loop5: for (const item5 of [
+		-10,
+		-1,
+		0,
+		1,
+		5,
+		6,
+		7,
+		9,
+		42,
+		50
+	] satisfies number[]) {
+		const value3: number = item5;
+		let v7!: Arguments;
+		const args13: [string, number] = [classifyNumber(value3), value3] satisfies [string, number];
+		const args14: Argument[] = [Fmt.arg(args13[1], I32.Display.fmt), Fmt.arg(args13[0], Str.Debug.fmt)] satisfies Argument[];
+		v7 = Fmt.compose([
+			"classify_number(",
+			") = ",
+			"\n"
+		], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v7);
+	}
+	loop6: for (const item6 of [
+		"a",
+		"z",
+		"Q",
+		"7"
+	] satisfies string[]) {
+		const value4: string = item6;
+		let v8!: Arguments;
+		const args15: [string, string] = [classifyChar(value4), value4] satisfies [string, string];
+		const args16: Argument[] = [Fmt.arg(args15[1], Char.Debug.fmt), Fmt.arg(args15[0], Str.Debug.fmt)] satisfies Argument[];
+		v8 = Fmt.compose([
+			"classify_char(",
+			") = ",
+			"\n"
+		], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v8);
+	}
+	let v9!: Arguments;
+	const args17: [number] = [nested(({
+		tag: "Number",
+		0: 4
+	} satisfies Token) as Token)] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], I32.Debug.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["nested number = ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [number] = [nested(({
+		tag: "Pair",
+		0: some(2),
+		1: ({
+			tag: "Number",
+			0: 4
+		} satisfies Token) as Token
+	} satisfies Token) as Token)] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], I32.Debug.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["nested pair = ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [number] = [nested(({
+		tag: "Pair",
+		0: null,
+		1: ({ tag: "End" } satisfies Token) as Token
+	} satisfies Token) as Token)] satisfies [number];
+	const args22: Argument[] = [Fmt.arg(args21[0], I32.Debug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["nested none = ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [number] = [nestedTuple([some(2), ({
+		tag: "Circle",
+		0: 5
+	} satisfies Shape) as Shape] satisfies [Option<number>, Shape])] satisfies [number];
+	const args24: Argument[] = [Fmt.arg(args23[0], I32.Debug.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["nested tuple = ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [string] = [personSummary({
+		name: Fmt.display("Ada", Str.Display.fmt),
+		age: 37,
+		active: true
+	} satisfies Person)] satisfies [string];
+	const args26: Argument[] = [Fmt.arg(args25[0], Str.Debug.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["person_summary = ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	loop7: for (const item7 of [
+		Vec.new() satisfies number[],
+		[1] satisfies number[],
+		[1, 2] satisfies number[],
+		[
+			1,
+			2,
+			3,
+			4
+		] satisfies number[]
+	] satisfies number[][]) {
+		const values2: number[] = item7;
+		let v14!: Arguments;
+		const args27: [Option<[number, number]>, number[]] = [sliceEnds(values2), values2] satisfies [Option<[number, number]>, number[]];
+		const args28: Argument[] = [Fmt.arg(args27[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args27[0], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
+		v14 = Fmt.compose([
+			"slice_ends(",
+			") = ",
+			"\n"
+		], args28, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v14);
+	}
+	loop8: for (const item8 of [
+		Vec.new() satisfies number[],
+		[1] satisfies number[],
+		[
+			1,
+			2,
+			3
+		] satisfies number[]
+	] satisfies number[][]) {
+		const values3: number[] = item8;
+		let v15!: Arguments;
+		const args29: [[number, number[]], number[]] = [sliceRest(values3), values3] satisfies [[number, number[]], number[]];
+		const args30: Argument[] = [Fmt.arg(args29[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args29[0], Tuple.Debug<[number, number[]]>([I32.Debug, Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
+		v15 = Fmt.compose([
+			"slice_rest(",
+			") = ",
+			"\n"
+		], args30, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v15);
+	}
+	loop9: for (const item9 of [
+		4,
+		6,
+		11,
+		3
+	] satisfies number[]) {
+		const value5: number = item9;
+		let v16!: Arguments;
+		const args31: [string, number] = [guarded(value5), value5] satisfies [string, number];
+		const args32: Argument[] = [Fmt.arg(args31[1], I32.Display.fmt), Fmt.arg(args31[0], Str.Debug.fmt)] satisfies Argument[];
+		v16 = Fmt.compose([
+			"guarded(",
+			") = ",
+			"\n"
+		], args32, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v16);
+	}
+	loop10: for (const item10 of [
+		null,
+		some(2),
+		some(5)
+	] satisfies Option<number>[]) {
+		const value6: Option<number> = item10;
+		let v17!: Arguments;
+		const args33: [number, Option<number>] = [ifLetElse(value6), value6] satisfies [number, Option<number>];
+		const args34: Argument[] = [Fmt.arg(args33[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args33[0], I32.Debug.fmt)] satisfies Argument[];
+		v17 = Fmt.compose([
+			"if_let_else(",
+			") = ",
+			"\n"
+		], args34, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v17);
+		let v18!: Arguments;
+		const args35: [boolean, Option<number>] = [letChain(value6), value6] satisfies [boolean, Option<number>];
+		const args36: Argument[] = [Fmt.arg(args35[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args35[0], Bool.Debug.fmt)] satisfies Argument[];
+		v18 = Fmt.compose([
+			"let_chain(",
+			") = ",
+			"\n"
+		], args36, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v18);
+	}
+	let v19!: Arguments;
+	let v20!: boolean;
+	let patternValue: Option<number> = some(3);
+	let matched: boolean = false;
+	if (!matched && true && patternValue !== null && true && 1 <= patternValue && patternValue <= 5) {
+		matched = true;
+		v20 = true;
+	}
+	if (!matched && true) {
+		matched = true;
+		v20 = false;
+	}
+	if (!matched) {
+		v20 = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const args37: [boolean] = [v20] satisfies [boolean];
+	const args38: Argument[] = [Fmt.arg(args37[0], Bool.Debug.fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["matches small = ", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	let v21!: Arguments;
+	let v22!: boolean;
+	let patternValue2: Option<number> = null;
+	let matched2: boolean = false;
+	let number_!: number;
+	if (!matched2 && true && patternValue2 !== null && (number_ = patternValue2, true)) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(number_, 0);
+		if (false || ordering === "Greater") {
+			matched2 = true;
+			v22 = true;
+		}
+	}
+	if (!matched2 && true) {
+		matched2 = true;
+		v22 = false;
+	}
+	if (!matched2) {
+		v22 = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const args39: [boolean] = [v22] satisfies [boolean];
+	const args40: Argument[] = [Fmt.arg(args39[0], Bool.Debug.fmt)] satisfies Argument[];
+	v21 = Fmt.compose(["matches none = ", "\n"], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v21);
+	let v23!: Arguments;
+	const args41: [number] = [referencePair([2, 5] satisfies [number, number])] satisfies [number];
+	const args42: Argument[] = [Fmt.arg(args41[0], I32.Debug.fmt)] satisfies Argument[];
+	v23 = Fmt.compose(["reference_pair = ", "\n"], args42, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v23);
+	let v24!: Arguments;
+	const args43: [[number, string]] = [refBindings(some(Fmt.display("hi", Str.Display.fmt)))] satisfies [[number, string]];
+	const args44: Argument[] = [Fmt.arg(args43[0], Tuple.Debug<[number, string]>([Usize.Debug, Str.Debug]).fmt)] satisfies Argument[];
+	v24 = Fmt.compose(["ref_bindings some = ", "\n"], args44, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v24);
+	let v25!: Arguments;
+	const args45: [[number, string]] = [refBindings(null)] satisfies [[number, string]];
+	const args46: Argument[] = [Fmt.arg(args45[0], Tuple.Debug<[number, string]>([Usize.Debug, Str.Debug]).fmt)] satisfies Argument[];
+	v25 = Fmt.compose(["ref_bindings none = ", "\n"], args46, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v25);
+	return;
+}

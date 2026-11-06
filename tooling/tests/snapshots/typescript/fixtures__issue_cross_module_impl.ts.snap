@@ -1,0 +1,177 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I64, U32, Str, Fmt, print } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { Level } from "./issue_cross_module_impl/elsewhere.ts";
+import { Meter, impl0 } from "./issue_cross_module_impl/shapes.ts";
+export function main(): undefined {
+	let meter: Meter = Meter.make(7n);
+	let v!: Arguments;
+	const args: [bigint] = [Meter.scaled(meter)] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], I64.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["scaled: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [bigint, bigint] = [Meter.read(meter), Meter.read(meter)] satisfies [bigint, bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], I64.Display.fmt), Fmt.arg(args3[1], I64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"read: ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [Meter.calls(meter)] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["calls: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [bigint] = [Meter.scaled(meter)] satisfies [bigint];
+	const args8: Argument[] = [Fmt.arg(args7[0], I64.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["scaled again: ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [string] = [Meter.summary(meter)] satisfies [string];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["summary: ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [string] = [Level.described(Meter.level(meter))] satisfies [string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["level: ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Meter] = [Meter.zero()] satisfies [Meter];
+	const args14: Argument[] = [Fmt.arg(args13[0], impl0.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["zero: ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const high: Meter = Meter.make(500n);
+	let v8!: Arguments;
+	const args15: [bigint] = [Meter.scaled(high)] satisfies [bigint];
+	const args16: Argument[] = [Fmt.arg(args15[0], I64.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["bounded: ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [string] = [Level.described(Meter.level(high))] satisfies [string];
+	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["level: ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const byPath: (arg0: Meter) => bigint = Meter.scaled;
+	let v10!: Arguments;
+	const args19: [bigint] = [Meter.scaled(high)] satisfies [bigint];
+	const args20: Argument[] = [Fmt.arg(args19[0], I64.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["as a value: ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	return;
+}

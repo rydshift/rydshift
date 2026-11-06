@@ -1,0 +1,1675 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Usize, Bool, Str, Fmt, Closure, format, print, Vec, some, panic, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, Ordering, BTreeMap, BTreeSet, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, OrderingType, FmtError, BTreeEntry, Remade } from "@rydshift/mirror";
+function dropGlue0(value: Key): void {
+	drop(value);
+}
+function dropGlue1(value: Value): void {
+	drop_2(value);
+}
+function dropGlue2(value: Option<Value>): void {
+	if (value !== null) {
+		dropGlue1(value);
+	}
+}
+function dropGlue3(value: BTreeMap<Key, Value>): void {
+	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
+		let failure!: unknown;
+		try {
+			dropGlue0(entry[0]);
+		} catch (error) {
+			failure = continued(failure, error);
+		}
+		try {
+			dropGlue1(entry[1]);
+		} catch (error2) {
+			failure = continued(failure, error2);
+		}
+		if (failure !== void 0) {
+			throw continueUnwinding(failure);
+		}
+	});
+}
+function dropGlue4(value: BTreeEntry<Key, Value>): void {
+	BTreeMap.dropVacant(value, (key: Key): void => {
+		dropGlue0(key);
+	});
+}
+function dropGlue5(value: BTreeSet<Key>): void {
+	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
+		dropGlue0(element);
+	});
+}
+var COMPARISONSCell: {
+	v: number;
+} | undefined;
+function COMPARISONS(): {
+	v: number;
+} {
+	if (COMPARISONSCell === void 0) {
+		COMPARISONSCell = { v: 0 };
+	}
+	return COMPARISONSCell;
+}
+var PANIC_ATCell: {
+	v: number;
+} | undefined;
+function PANIC_AT(): {
+	v: number;
+} {
+	if (PANIC_ATCell === void 0) {
+		PANIC_ATCell = { v: 0 };
+	}
+	return PANIC_ATCell;
+}
+function comparisons(): number {
+	return COMPARISONS().v;
+}
+function setComparisons(count: number): undefined {
+	COMPARISONS().v = count;
+	return;
+}
+function panicAfter(after: number): undefined {
+	const value: number = U32.Add.add(COMPARISONS().v, after);
+	PANIC_AT().v = value;
+	return;
+}
+type Key = {
+	key: number;
+	id: number;
+};
+const Key = { make: function(key: number, id: number): Key {
+	return {
+		key,
+		id
+	} satisfies Key;
+} };
+export function fmt(self: Key, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Key", ["key", "id"], [self.key, self.id], [U32.Debug, U32.Debug]);
+}
+export const impl0 = { fmt: (arg0: Key, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function eq(self: Key, other: Key): boolean {
+	return Ordering.PartialEq.eq(cmp(self, other), Ordering.Equal);
+}
+export const impl2 = { eq: (arg0: Key, arg1: Key) => {
+	return eq(arg0, arg1);
+} };
+export function partialCmp(self: Key, other: Key): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export const impl4 = { partialCmp: (arg0: Key, arg1: Key) => {
+	return partialCmp(arg0, arg1);
+} };
+export function cmp(self: Key, other: Key): OrderingType {
+	const count: number = U32.Add.add(comparisons(), 1);
+	setComparisons(count);
+	const s: number = count;
+	let v!: number;
+	v = PANIC_AT().v;
+	if (U32.PartialEq.eq(s, v)) {
+		let v2!: Arguments;
+		const args: [number] = [count] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["comparison ", " panics"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panic(format(v2));
+	}
+	return U32.Ord.cmp(self.key, other.key);
+}
+export const impl5 = { cmp: (arg0: Key, arg1: Key) => {
+	return cmp(arg0, arg1);
+} };
+export function drop(self: Key): undefined {
+	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self.id, 1e3);
+	if (false || ordering === "Greater" || ordering === "Equal") {
+		let v!: Arguments;
+		const args: [number, number] = [self.key, self.id] satisfies [number, number];
+		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"drop key ",
+			" #",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	}
+}
+type Value = {
+	0: number;
+};
+export function fmt2(self: Value, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Value", [self[0]], [U32.Debug]);
+}
+export const impl7 = { fmt: (arg0: Value, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function drop_2(self: Value): undefined {
+	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self[0], 1e3);
+	if (false || ordering === "Greater" || ordering === "Equal") {
+		let v!: Arguments;
+		const args: [number] = [self[0]] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["drop value ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	}
+}
+function counted<Parameter0 extends () => undefined>(label: string, run: Parameter0, drop0?: (value: Parameter0) => void): undefined {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			setComparisons(0);
+			live = false;
+			const once: Parameter0 = run;
+			{
+				let unwound = false;
+				try {
+					once();
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop0 !== void 0) {
+							drop0(once);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop0 !== void 0) {
+							drop0(once);
+						}
+					}
+				}
+			}
+			let v!: Arguments;
+			const args: [number, string] = [comparisons(), label] satisfies [number, string];
+			const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				": ",
+				" comparisons\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(run);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(run);
+					}
+				}
+			}
+		}
+	}
+}
+function scrambled(count: number): number[] {
+	return Iter.collectVec(Iter.map(Range.new(0, count), (index: number): number => {
+		return U32.rem(U32.wrappingMul(index, 2654435761), 1e3);
+	}));
+}
+function filled(count: number): BTreeMap<Key, Value> {
+	let map: BTreeMap<Key, Value> = BTreeMap.new(impl5) satisfies BTreeMap<Key, Value>;
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			loop: for (const item of Iter.enumerate(Vec.intoIter(scrambled(count), void 0, "positional"))) {
+				const item2: [number, number] = item;
+				let id!: number;
+				let key!: number;
+				const patternValue = item2;
+				true && (id = patternValue[0], true) && (key = patternValue[1], true);
+				const id2: number = Result.unwrapOr(U32.tryCast(id, "usize"), 4294967295);
+				let tmp!: Option<Value> | undefined;
+				{
+					let unwound2 = false;
+					try {
+						const s: BTreeMap<Key, Value> = map;
+						const held: Key = Key.make(key, id2);
+						let s2!: Value;
+						let live2 = true;
+						{
+							let unwound = false;
+							try {
+								s2 = { 0: id2 } satisfies Value;
+								live2 = false;
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (live2) {
+										dropGlue0(held);
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (live2) {
+										dropGlue0(held);
+									}
+								}
+							}
+						}
+						const t: Option<Value> = BTreeMap.insert(s, held, s2, {
+							key: dropGlue0,
+							value: dropGlue1
+						});
+						tmp = t;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (tmp !== void 0) {
+								dropGlue2(tmp);
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (tmp !== void 0) {
+								dropGlue2(tmp);
+							}
+						}
+					}
+				}
+			}
+			live = false;
+			return map;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue3(map);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue3(map);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let map: BTreeMap<Key, Value> = BTreeMap.new(impl5) satisfies BTreeMap<Key, Value>;
+	{
+		let unwound27 = false;
+		try {
+			counted<() => undefined>("inserts", (): undefined => {
+				const old: BTreeMap<Key, Value> = map;
+				map = filled(300);
+				dropGlue3(old);
+				return;
+			});
+			const make2 = (): Remade<() => undefined> => {
+				return Closure.remade((): undefined => {
+					const s2: Range<number> = Range.new(0, 50);
+					const make = (): Remade<(arg0: number) => boolean> => {
+						return Closure.remade((key: number): boolean => {
+							let tmp!: Key | undefined;
+							{
+								let unwound = false;
+								try {
+									const s: BTreeMap<Key, Value> = map;
+									const t: Key = Key.make(U32.mul(key, 20), 0);
+									tmp = t;
+									return BTreeMap.containsKey(s, t);
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (tmp !== void 0) {
+											dropGlue0(tmp);
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (tmp !== void 0) {
+											dropGlue0(tmp);
+										}
+									}
+								}
+							}
+						}, (): Remade<(arg0: number) => boolean> => {
+							const made: [] = Tuple.Clone<[]>([], []).clone([]);
+							return make();
+						});
+					};
+					const found: number = Iter.count(Iter.filter(s2, make()));
+					let v!: Arguments;
+					const args: [number] = [found] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["found ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					return;
+				}, (): Remade<() => undefined> => {
+					const made2: [] = Tuple.Clone<[]>([], []).clone([]);
+					return make2();
+				});
+			};
+			counted<Remade<() => undefined>>("gets", make2());
+			counted<() => undefined>("removals", (): undefined => {
+				loop: for (const item of scrambled(120)) {
+					const key2: number = item;
+					let tmp2!: Key | undefined;
+					let tmp3!: Option<Value> | undefined;
+					{
+						let unwound2 = false;
+						try {
+							const s3: BTreeMap<Key, Value> = map;
+							const t2: Key = Key.make(key2, 0);
+							tmp2 = t2;
+							const t3: Option<Value> = BTreeMap.remove(s3, t2, {
+								key: dropGlue0,
+								value: dropGlue1
+							});
+							tmp3 = t3;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								let failure!: unknown;
+								try {
+									if (tmp3 !== void 0) {
+										dropGlue2(tmp3);
+									}
+								} catch (error) {
+									failure = continued(failure, error);
+								}
+								try {
+									if (tmp2 !== void 0) {
+										dropGlue0(tmp2);
+									}
+								} catch (error2) {
+									failure = continued(failure, error2);
+								}
+								if (failure !== void 0) {
+									throw continueUnwinding(failure);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								let failure!: unknown;
+								try {
+									if (tmp3 !== void 0) {
+										dropGlue2(tmp3);
+									}
+								} catch (error) {
+									failure = continued(failure, error);
+								}
+								try {
+									if (tmp2 !== void 0) {
+										dropGlue0(tmp2);
+									}
+								} catch (error2) {
+									failure = continued(failure, error2);
+								}
+								if (failure !== void 0) {
+									throw continueUnwinding(failure);
+								}
+							}
+						}
+					}
+				}
+				let v2!: Arguments;
+				const args3: [number] = [BTreeMap.len(map)] satisfies [number];
+				const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+				v2 = Fmt.compose(["left ", "\n"], args4, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v2);
+				return;
+			});
+			const make3 = (): Remade<() => undefined> => {
+				return Closure.remade((): undefined => {
+					const s5: BTreeMap<Key, Value> = map;
+					const held: Key = Key.make(100, 0);
+					let s4!: Key;
+					let live = true;
+					{
+						let unwound3 = false;
+						try {
+							s4 = Key.make(400, 0);
+							live = false;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live) {
+									dropGlue0(held);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live) {
+									dropGlue0(held);
+								}
+							}
+						}
+					}
+					const keys: number[] = Iter.collectVec(Iter.map(BTreeMap.range(s5, Range.bounds(held, s4), impl4, impl2), (parameter: [Key, Value]): number => {
+						let key3!: Key;
+						const patternValue = parameter;
+						true && (key3 = patternValue[0], true) && true;
+						return key3.key;
+					}));
+					let v3!: Arguments;
+					const args5: [number, Option<number>] = [Vec.len(keys), Vec.first(keys)] satisfies [number, Option<number>];
+					const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v3 = Fmt.compose([
+						"",
+						" keys in range, first ",
+						"\n"
+					], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					return;
+				}, (): Remade<() => undefined> => {
+					const made3: [] = Tuple.Clone<[]>([], []).clone([]);
+					return make3();
+				});
+			};
+			counted<Remade<() => undefined>>("range", make3());
+			counted<() => undefined>("split", (): undefined => {
+				let v4!: BTreeMap<Key, Value>;
+				let tmp4!: Key | undefined;
+				{
+					let unwound4 = false;
+					try {
+						const s6: BTreeMap<Key, Value> = map;
+						const t4: Key = Key.make(500, 0);
+						tmp4 = t4;
+						v4 = BTreeMap.splitOff(s6, t4);
+					} catch (thrown4) {
+						unwound4 = true;
+						unwinding(thrown4, () => {
+							if (tmp4 !== void 0) {
+								dropGlue0(tmp4);
+							}
+						});
+						throw thrown4;
+					} finally {
+						if (!unwound4) {
+							if (tmp4 !== void 0) {
+								dropGlue0(tmp4);
+							}
+						}
+					}
+				}
+				const upper: BTreeMap<Key, Value> = v4;
+				{
+					let unwound6 = false;
+					try {
+						let v5!: Arguments;
+						const args7: [number, number] = [BTreeMap.len(map), BTreeMap.len(upper)] satisfies [number, number];
+						const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
+						v5 = Fmt.compose([
+							"split ",
+							" and ",
+							"\n"
+						], args8, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}, {
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v5);
+						let tmp5!: BTreeMap<Key, Value> | undefined;
+						{
+							let unwound5 = false;
+							try {
+								const s7: BTreeMap<Key, Value> = map;
+								const t5: BTreeMap<Key, Value> = filled(40);
+								tmp5 = t5;
+								BTreeMap.append(s7, t5, {
+									key: dropGlue0,
+									value: dropGlue1
+								});
+							} catch (thrown5) {
+								unwound5 = true;
+								unwinding(thrown5, () => {
+									if (tmp5 !== void 0) {
+										dropGlue3(tmp5);
+									}
+								});
+								throw thrown5;
+							} finally {
+								if (!unwound5) {
+									if (tmp5 !== void 0) {
+										dropGlue3(tmp5);
+									}
+								}
+							}
+						}
+						let v6!: Arguments;
+						const args9: [number] = [BTreeMap.len(map)] satisfies [number];
+						const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+						v6 = Fmt.compose(["appended to ", "\n"], args10, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v6);
+						return;
+					} catch (thrown6) {
+						unwound6 = true;
+						unwinding(thrown6, () => {
+							dropGlue3(upper);
+						});
+						throw thrown6;
+					} finally {
+						if (!unwound6) {
+							dropGlue3(upper);
+						}
+					}
+				}
+			});
+			counted<() => undefined>("retain", (): undefined => {
+				BTreeMap.retainValue(map, (key4: Key, _: Value): boolean => {
+					return !U32.PartialEq.eq(U32.rem(key4.key, 3), 0);
+				}, {
+					key: dropGlue0,
+					value: dropGlue1
+				});
+				let v7!: Arguments;
+				const args11: [number] = [BTreeMap.len(map)] satisfies [number];
+				const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
+				v7 = Fmt.compose(["kept ", "\n"], args12, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v7);
+				return;
+			});
+			counted<() => undefined>("collected", (): undefined => {
+				const built: BTreeMap<Key, Value> = Iter.collectBTreeMap(Iter.map(Vec.intoIter(scrambled(90), void 0, "positional"), (key5: number): [Key, Value] => {
+					const held2: Key = Key.make(U32.rem(key5, 40), key5);
+					let s8!: Value;
+					let live2 = true;
+					{
+						let unwound7 = false;
+						try {
+							s8 = { 0: key5 } satisfies Value;
+							live2 = false;
+						} catch (thrown7) {
+							unwound7 = true;
+							unwinding(thrown7, () => {
+								if (live2) {
+									dropGlue0(held2);
+								}
+							});
+							throw thrown7;
+						} finally {
+							if (!unwound7) {
+								if (live2) {
+									dropGlue0(held2);
+								}
+							}
+						}
+					}
+					return [held2, s8] satisfies [Key, Value];
+				}), impl5, impl2, {
+					size: 12,
+					copy: false,
+					freeze: true,
+					name: "(fixtures::btree_order::Key, fixtures::btree_order::Value)"
+				}, {
+					key: dropGlue0,
+					value: dropGlue1
+				});
+				{
+					let unwound8 = false;
+					try {
+						let v8!: Arguments;
+						const args13: [number] = [BTreeMap.len(built)] satisfies [number];
+						const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
+						v8 = Fmt.compose(["collected ", "\n"], args14, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v8);
+						return;
+					} catch (thrown8) {
+						unwound8 = true;
+						unwinding(thrown8, () => {
+							dropGlue3(built);
+						});
+						throw thrown8;
+					} finally {
+						if (!unwound8) {
+							dropGlue3(built);
+						}
+					}
+				}
+			});
+			let small: BTreeMap<Key, Value> = BTreeMap.new(impl5) satisfies BTreeMap<Key, Value>;
+			{
+				let unwound26 = false;
+				try {
+					let tmp6!: Option<Value> | undefined;
+					{
+						let unwound10 = false;
+						try {
+							const s9: BTreeMap<Key, Value> = small;
+							const held3: Key = Key.make(1, 1001);
+							let s10!: Value;
+							let live3 = true;
+							{
+								let unwound9 = false;
+								try {
+									s10 = { 0: 1001 } satisfies Value;
+									live3 = false;
+								} catch (thrown9) {
+									unwound9 = true;
+									unwinding(thrown9, () => {
+										if (live3) {
+											dropGlue0(held3);
+										}
+									});
+									throw thrown9;
+								} finally {
+									if (!unwound9) {
+										if (live3) {
+											dropGlue0(held3);
+										}
+									}
+								}
+							}
+							const t6: Option<Value> = BTreeMap.insert(s9, held3, s10, {
+								key: dropGlue0,
+								value: dropGlue1
+							});
+							tmp6 = t6;
+						} catch (thrown10) {
+							unwound10 = true;
+							unwinding(thrown10, () => {
+								if (tmp6 !== void 0) {
+									dropGlue2(tmp6);
+								}
+							});
+							throw thrown10;
+						} finally {
+							if (!unwound10) {
+								if (tmp6 !== void 0) {
+									dropGlue2(tmp6);
+								}
+							}
+						}
+					}
+					let tmp7!: Option<Value> | undefined;
+					{
+						let unwound12 = false;
+						try {
+							const s11: BTreeMap<Key, Value> = small;
+							const held4: Key = Key.make(2, 1002);
+							let s12!: Value;
+							let live4 = true;
+							{
+								let unwound11 = false;
+								try {
+									s12 = { 0: 1002 } satisfies Value;
+									live4 = false;
+								} catch (thrown11) {
+									unwound11 = true;
+									unwinding(thrown11, () => {
+										if (live4) {
+											dropGlue0(held4);
+										}
+									});
+									throw thrown11;
+								} finally {
+									if (!unwound11) {
+										if (live4) {
+											dropGlue0(held4);
+										}
+									}
+								}
+							}
+							const t7: Option<Value> = BTreeMap.insert(s11, held4, s12, {
+								key: dropGlue0,
+								value: dropGlue1
+							});
+							tmp7 = t7;
+						} catch (thrown12) {
+							unwound12 = true;
+							unwinding(thrown12, () => {
+								if (tmp7 !== void 0) {
+									dropGlue2(tmp7);
+								}
+							});
+							throw thrown12;
+						} finally {
+							if (!unwound12) {
+								if (tmp7 !== void 0) {
+									dropGlue2(tmp7);
+								}
+							}
+						}
+					}
+					let v9!: Arguments;
+					const held5: BTreeEntry<Key, Value> = BTreeMap.entry(small, Key.make(1, 1003), dropGlue0);
+					let s13!: Value;
+					let live5 = true;
+					{
+						let unwound13 = false;
+						try {
+							s13 = { 0: 1004 } satisfies Value;
+							live5 = false;
+						} catch (thrown13) {
+							unwound13 = true;
+							unwinding(thrown13, () => {
+								if (live5) {
+									dropGlue4(held5);
+								}
+							});
+							throw thrown13;
+						} finally {
+							if (!unwound13) {
+								if (live5) {
+									dropGlue4(held5);
+								}
+							}
+						}
+					}
+					const args15: [number] = [BTreeMap.orInsertValue(held5, s13, dropGlue1)[0]] satisfies [number];
+					const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
+					v9 = Fmt.compose(["entry ", "\n"], args16, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v9);
+					let v10!: Arguments;
+					const s14: BTreeMap<Key, Value> = small;
+					const held6: Key = Key.make(2, 1005);
+					let s15!: Value;
+					let live6 = true;
+					{
+						let unwound14 = false;
+						try {
+							s15 = { 0: 1006 } satisfies Value;
+							live6 = false;
+						} catch (thrown14) {
+							unwound14 = true;
+							unwinding(thrown14, () => {
+								if (live6) {
+									dropGlue0(held6);
+								}
+							});
+							throw thrown14;
+						} finally {
+							if (!unwound14) {
+								if (live6) {
+									dropGlue0(held6);
+								}
+							}
+						}
+					}
+					const held7: Option<Value> = BTreeMap.insert(s14, held6, s15, {
+						key: dropGlue0,
+						value: dropGlue1
+					});
+					let s16!: (arg0: Value) => number;
+					let live7 = true;
+					{
+						let unwound16 = false;
+						try {
+							s16 = (old2: Value): number => {
+								{
+									let unwound15 = false;
+									try {
+										return old2[0];
+									} catch (thrown15) {
+										unwound15 = true;
+										unwinding(thrown15, () => {
+											dropGlue1(old2);
+										});
+										throw thrown15;
+									} finally {
+										if (!unwound15) {
+											dropGlue1(old2);
+										}
+									}
+								}
+							};
+							live7 = false;
+						} catch (thrown16) {
+							unwound16 = true;
+							unwinding(thrown16, () => {
+								if (live7) {
+									dropGlue2(held7);
+								}
+							});
+							throw thrown16;
+						} finally {
+							if (!unwound16) {
+								if (live7) {
+									dropGlue2(held7);
+								}
+							}
+						}
+					}
+					const args17: [Option<number>] = [Option.map(held7, s16)] satisfies [Option<number>];
+					const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v10 = Fmt.compose(["insert ", "\n"], args18, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v10);
+					let tmp8!: Key | undefined;
+					{
+						let unwound19 = false;
+						try {
+							let v11!: Arguments;
+							const s17: BTreeMap<Key, Value> = small;
+							const t8: Key = Key.make(1, 0);
+							tmp8 = t8;
+							const held8: Option<Value> = BTreeMap.remove(s17, t8, {
+								key: dropGlue0,
+								value: dropGlue1
+							});
+							let s18!: (arg0: Value) => number;
+							let live8 = true;
+							{
+								let unwound18 = false;
+								try {
+									s18 = (value: Value): number => {
+										{
+											let unwound17 = false;
+											try {
+												return value[0];
+											} catch (thrown17) {
+												unwound17 = true;
+												unwinding(thrown17, () => {
+													dropGlue1(value);
+												});
+												throw thrown17;
+											} finally {
+												if (!unwound17) {
+													dropGlue1(value);
+												}
+											}
+										}
+									};
+									live8 = false;
+								} catch (thrown18) {
+									unwound18 = true;
+									unwinding(thrown18, () => {
+										if (live8) {
+											dropGlue2(held8);
+										}
+									});
+									throw thrown18;
+								} finally {
+									if (!unwound18) {
+										if (live8) {
+											dropGlue2(held8);
+										}
+									}
+								}
+							}
+							const args19: [Option<number>] = [Option.map(held8, s18)] satisfies [Option<number>];
+							const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+							v11 = Fmt.compose(["removed ", "\n"], args20, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v11);
+						} catch (thrown19) {
+							unwound19 = true;
+							unwinding(thrown19, () => {
+								if (tmp8 !== void 0) {
+									dropGlue0(tmp8);
+								}
+							});
+							throw thrown19;
+						} finally {
+							if (!unwound19) {
+								if (tmp8 !== void 0) {
+									dropGlue0(tmp8);
+								}
+							}
+						}
+					}
+					let v12!: Arguments;
+					const s19: BTreeMap<Key, Value> = small;
+					const held9: Key = Key.make(3, 1007);
+					let s20!: Value;
+					let live9 = true;
+					{
+						let unwound20 = false;
+						try {
+							s20 = { 0: 1008 } satisfies Value;
+							live9 = false;
+						} catch (thrown20) {
+							unwound20 = true;
+							unwinding(thrown20, () => {
+								if (live9) {
+									dropGlue0(held9);
+								}
+							});
+							throw thrown20;
+						} finally {
+							if (!unwound20) {
+								if (live9) {
+									dropGlue0(held9);
+								}
+							}
+						}
+					}
+					const held10: Option<Value> = BTreeMap.insert(s19, held9, s20, {
+						key: dropGlue0,
+						value: dropGlue1
+					});
+					let s21!: (arg0: Value) => number;
+					let live10 = true;
+					{
+						let unwound22 = false;
+						try {
+							s21 = (old3: Value): number => {
+								{
+									let unwound21 = false;
+									try {
+										return old3[0];
+									} catch (thrown21) {
+										unwound21 = true;
+										unwinding(thrown21, () => {
+											dropGlue1(old3);
+										});
+										throw thrown21;
+									} finally {
+										if (!unwound21) {
+											dropGlue1(old3);
+										}
+									}
+								}
+							};
+							live10 = false;
+						} catch (thrown22) {
+							unwound22 = true;
+							unwinding(thrown22, () => {
+								if (live10) {
+									dropGlue2(held10);
+								}
+							});
+							throw thrown22;
+						} finally {
+							if (!unwound22) {
+								if (live10) {
+									dropGlue2(held10);
+								}
+							}
+						}
+					}
+					const args21: [Option<number>] = [Option.map(held10, s21)] satisfies [Option<number>];
+					const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v12 = Fmt.compose(["inserted ", "\n"], args22, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v12);
+					let set: BTreeSet<Key> = Iter.collectBTreeSet(Iter.map(Vec.intoIter(scrambled(200), void 0, "positional"), (key6: number): Key => {
+						return Key.make(key6, key6);
+					}), impl5, impl4, impl2, {
+						size: 8,
+						copy: false,
+						freeze: true,
+						name: "fixtures::btree_order::Key"
+					}, dropGlue0);
+					{
+						let unwound25 = false;
+						try {
+							const other: BTreeSet<Key> = Iter.collectBTreeSet(Iter.map(Vec.intoIter(scrambled(60), void 0, "positional"), (key7: number): Key => {
+								return Key.make(U32.Add.add(key7, 5), key7);
+							}), impl5, impl4, impl2, {
+								size: 8,
+								copy: false,
+								freeze: true,
+								name: "fixtures::btree_order::Key"
+							}, dropGlue0);
+							{
+								let unwound24 = false;
+								try {
+									const make4 = (): Remade<() => undefined> => {
+										return Closure.remade((): undefined => {
+											let v13!: Arguments;
+											const args23: [number] = [Iter.count(BTreeSet.union(set, other))] satisfies [number];
+											const args24: Argument[] = [Fmt.arg(args23[0], Usize.Display.fmt)] satisfies Argument[];
+											v13 = Fmt.compose(["union ", "\n"], args24, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v13);
+											let v14!: Arguments;
+											const args25: [number] = [Iter.count(BTreeSet.intersection(set, other))] satisfies [number];
+											const args26: Argument[] = [Fmt.arg(args25[0], Usize.Display.fmt)] satisfies Argument[];
+											v14 = Fmt.compose(["intersection ", "\n"], args26, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v14);
+											let v15!: Arguments;
+											const args27: [number] = [Iter.count(BTreeSet.difference(set, other))] satisfies [number];
+											const args28: Argument[] = [Fmt.arg(args27[0], Usize.Display.fmt)] satisfies Argument[];
+											v15 = Fmt.compose(["difference ", "\n"], args28, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v15);
+											let v16!: Arguments;
+											const args29: [number] = [Iter.count(BTreeSet.symmetricDifference(set, other))] satisfies [number];
+											const args30: Argument[] = [Fmt.arg(args29[0], Usize.Display.fmt)] satisfies Argument[];
+											v16 = Fmt.compose(["symmetric ", "\n"], args30, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v16);
+											let v17!: Arguments;
+											const args31: [boolean, boolean] = [BTreeSet.isSubset(other, set), BTreeSet.isDisjoint(set, other)] satisfies [boolean, boolean];
+											const args32: Argument[] = [Fmt.arg(args31[0], Bool.Display.fmt), Fmt.arg(args31[1], Bool.Display.fmt)] satisfies Argument[];
+											v17 = Fmt.compose([
+												"subset ",
+												" disjoint ",
+												"\n"
+											], args32, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}, {
+												arg: 1,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v17);
+											return;
+										}, (): Remade<() => undefined> => {
+											const made4: [] = Tuple.Clone<[]>([], []).clone([]);
+											return make4();
+										});
+									};
+									counted<Remade<() => undefined>>("set operations", make4());
+									counted<() => undefined>("set changes", (): undefined => {
+										BTreeSet.insert(set, Key.make(7, 7), dropGlue0);
+										let tmp9!: Key | undefined;
+										{
+											let unwound23 = false;
+											try {
+												const s22: BTreeSet<Key> = set;
+												const t9: Key = Key.make(0, 0);
+												tmp9 = t9;
+												BTreeSet.remove(s22, t9, dropGlue0);
+											} catch (thrown23) {
+												unwound23 = true;
+												unwinding(thrown23, () => {
+													if (tmp9 !== void 0) {
+														dropGlue0(tmp9);
+													}
+												});
+												throw thrown23;
+											} finally {
+												if (!unwound23) {
+													if (tmp9 !== void 0) {
+														dropGlue0(tmp9);
+													}
+												}
+											}
+										}
+										let v18!: Arguments;
+										const args33: [number, Option<number>] = [BTreeSet.len(set), Option.map(BTreeSet.first(set), (key8: Key): number => {
+											return key8.key;
+										})] satisfies [number, Option<number>];
+										const args34: Argument[] = [Fmt.arg(args33[0], Usize.Display.fmt), Fmt.arg(args33[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+										v18 = Fmt.compose([
+											"set ",
+											" first ",
+											"\n"
+										], args34, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}, {
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v18);
+										return;
+									});
+									return;
+								} catch (thrown24) {
+									unwound24 = true;
+									unwinding(thrown24, () => {
+										dropGlue5(other);
+									});
+									throw thrown24;
+								} finally {
+									if (!unwound24) {
+										dropGlue5(other);
+									}
+								}
+							}
+						} catch (thrown25) {
+							unwound25 = true;
+							unwinding(thrown25, () => {
+								dropGlue5(set);
+							});
+							throw thrown25;
+						} finally {
+							if (!unwound25) {
+								dropGlue5(set);
+							}
+						}
+					}
+				} catch (thrown26) {
+					unwound26 = true;
+					unwinding(thrown26, () => {
+						dropGlue3(small);
+					});
+					throw thrown26;
+				} finally {
+					if (!unwound26) {
+						dropGlue3(small);
+					}
+				}
+			}
+		} catch (thrown27) {
+			unwound27 = true;
+			unwinding(thrown27, () => {
+				dropGlue3(map);
+			});
+			throw thrown27;
+		} finally {
+			if (!unwound27) {
+				dropGlue3(map);
+			}
+		}
+	}
+}
+export function panicCaseInsertComparisonPanics(): undefined {
+	let map: BTreeMap<Key, Value> = filled(40);
+	{
+		let unwound5 = false;
+		try {
+			let tmp!: Option<Value> | undefined;
+			{
+				let unwound2 = false;
+				try {
+					const s: BTreeMap<Key, Value> = map;
+					const held: Key = Key.make(5e3, 1999);
+					let s2!: Value;
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							s2 = { 0: 1999 } satisfies Value;
+							live = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									dropGlue0(held);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									dropGlue0(held);
+								}
+							}
+						}
+					}
+					const t: Option<Value> = BTreeMap.insert(s, held, s2, {
+						key: dropGlue0,
+						value: dropGlue1
+					});
+					tmp = t;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							dropGlue2(tmp);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							dropGlue2(tmp);
+						}
+					}
+				}
+			}
+			panicAfter(3);
+			let tmp2!: Option<Value> | undefined;
+			{
+				let unwound4 = false;
+				try {
+					const s3: BTreeMap<Key, Value> = map;
+					const held2: Key = Key.make(7, 1500);
+					let s4!: Value;
+					let live2 = true;
+					{
+						let unwound3 = false;
+						try {
+							s4 = { 0: 1500 } satisfies Value;
+							live2 = false;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live2) {
+									dropGlue0(held2);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live2) {
+									dropGlue0(held2);
+								}
+							}
+						}
+					}
+					const t2: Option<Value> = BTreeMap.insert(s3, held2, s4, {
+						key: dropGlue0,
+						value: dropGlue1
+					});
+					tmp2 = t2;
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (tmp2 !== void 0) {
+							dropGlue2(tmp2);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (tmp2 !== void 0) {
+							dropGlue2(tmp2);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue3(map);
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				dropGlue3(map);
+			}
+		}
+	}
+}
+export function panicCaseAppendComparisonPanics(): undefined {
+	let map: BTreeMap<Key, Value> = filled(30);
+	{
+		let unwound4 = false;
+		try {
+			let other: BTreeMap<Key, Value> = BTreeMap.new(impl5) satisfies BTreeMap<Key, Value>;
+			{
+				let unwound3 = false;
+				try {
+					loop: for (const item of [
+						3,
+						900,
+						950,
+						999
+					] satisfies number[]) {
+						const key: number = item;
+						let tmp!: Option<Value> | undefined;
+						{
+							let unwound2 = false;
+							try {
+								const s: BTreeMap<Key, Value> = other;
+								const held: Key = Key.make(key, U32.Add.add(1e3, key));
+								let s2!: Value;
+								let live = true;
+								{
+									let unwound = false;
+									try {
+										s2 = { 0: U32.Add.add(1e3, key) } satisfies Value;
+										live = false;
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
+											if (live) {
+												dropGlue0(held);
+											}
+										});
+										throw thrown;
+									} finally {
+										if (!unwound) {
+											if (live) {
+												dropGlue0(held);
+											}
+										}
+									}
+								}
+								const t: Option<Value> = BTreeMap.insert(s, held, s2, {
+									key: dropGlue0,
+									value: dropGlue1
+								});
+								tmp = t;
+							} catch (thrown2) {
+								unwound2 = true;
+								unwinding(thrown2, () => {
+									if (tmp !== void 0) {
+										dropGlue2(tmp);
+									}
+								});
+								throw thrown2;
+							} finally {
+								if (!unwound2) {
+									if (tmp !== void 0) {
+										dropGlue2(tmp);
+									}
+								}
+							}
+						}
+					}
+					panicAfter(4);
+					BTreeMap.append(map, other, {
+						key: dropGlue0,
+						value: dropGlue1
+					});
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue3(other);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue3(other);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue3(map);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue3(map);
+			}
+		}
+	}
+}
+export function panicCaseRangeBackwards(): undefined {
+	const map: BTreeMap<Key, Value> = filled(10);
+	{
+		let unwound2 = false;
+		try {
+			const s2: BTreeMap<Key, Value> = map;
+			const held: Key = Key.make(9, 0);
+			let s!: Key;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = Key.make(2, 0);
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			Iter.count(BTreeMap.range(s2, Range.bounds(held, s), impl4, impl2));
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue3(map);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue3(map);
+			}
+		}
+	}
+}

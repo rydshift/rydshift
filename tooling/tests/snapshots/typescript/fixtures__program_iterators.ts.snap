@@ -1,0 +1,733 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U64, Usize, F64, Char, Str, Fmt, print, Vec, some, unwrapSome, unwinding, Option, Result, Tuple, RangeInclusive, Range, ref, RefRecord, deref, ParseIntError, HashMap, Iter, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Peekable, SortLayout, ArrayIter, MapIter, FilterMapIter } from "@rydshift/mirror";
+type Fib = {
+	current: bigint;
+	next: bigint;
+};
+const Fib = { make: function(): Fib {
+	return {
+		current: 0n,
+		next: 1n
+	} satisfies Fib;
+} };
+export function fmt(self: Fib, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Fib", ["current", "next"], [self.current, self.next], [U64.Debug, U64.Debug]);
+}
+export const impl0 = { fmt: (arg0: Fib, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Fib): Fib {
+	return {
+		current: U64.Clone.clone(self.current),
+		next: U64.Clone.clone(self.next)
+	} satisfies Fib;
+}
+export const impl1 = { clone: (arg0: Fib) => {
+	return clone(arg0);
+} };
+export function next(self: Fib): Option<bigint> {
+	const value: bigint = self.current;
+	self.current = self.next;
+	const try_: Option<bigint> = U64.checkedAdd(value, self.next);
+	if (try_ === null) {
+		return null;
+	}
+	const value2: bigint = unwrapSome<bigint>(try_);
+	self.next = value2;
+	return some(value);
+}
+export const impl3 = { next: (arg0: Fib | Ref<Fib>) => {
+	return next(deref(arg0));
+} };
+type Reading = {
+	station: string;
+	values: number[];
+};
+export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Reading", ["station", "values"], [self.station, self.values], [Str.Debug, Vec.Debug(I32.Debug)]);
+}
+export const impl4 = { fmt: (arg0: Reading, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function clone2(self: Reading): Reading {
+	return {
+		station: RefRecord.cloneShared<string>().clone(self.station),
+		values: Vec.Clone(I32.Clone).clone(self.values)
+	} satisfies Reading;
+}
+export const impl5 = { clone: (arg0: Reading) => {
+	return clone2(arg0);
+} };
+function groupedTotals(readings: Reading[]): [string, [number, number]][] {
+	const groups2: HashMap<string, [number, number], RandomState> = Iter.fold(Vec.iter(readings), HashMap.new(Str.Hash, Str.PartialEq, {
+		size: 32,
+		copy: true,
+		freeze: true,
+		name: "(&str, (i32, usize))"
+	}, HashMap.WIDE) satisfies HashMap<string, [number, number], RandomState>, (groups: HashMap<string, [number, number], RandomState>, reading: Reading): HashMap<string, [number, number], RandomState> => {
+		const entry: Ref<[number, number]> = HashMap.orDefault(HashMap.entry(groups, reading.station), Tuple.Default<[number, number]>([I32.Default, Usize.Default]));
+		const value: number = Iter.sum(Vec.iter(reading.values), I32);
+		const place: [number, number] = entry.v;
+		place[0] = I32.add(place[0], value);
+		const value2: number = Vec.len(reading.values);
+		const place2: [number, number] = entry.v;
+		place2[1] = Usize.add(place2[1], value2);
+		return groups;
+	});
+	let sorted: [string, [number, number]][] = Iter.collectVec(HashMap.iter(groups2));
+	Vec.sortByKey(sorted, (parameter: [string, [number, number]]): string => {
+		let station!: string;
+		const patternValue = parameter;
+		true && (station = patternValue[0], true) && true;
+		return station;
+	}, Str.PartialOrd, {
+		size: 32,
+		copy: true,
+		freeze: true,
+		name: "(&str, (i32, usize))"
+	});
+	return sorted;
+}
+function parseAll(fields: string[]): Result<number[], ParseIntError> {
+	return Iter.collectResultVec(Iter.map(Vec.iter(fields), (field: string): Result<number, ParseIntError> => {
+		return I32.fromStr(field);
+	}));
+}
+function tokenize(expression: string): string[] {
+	let characters: Peekable<string> = Iter.peekable(Str.chars(expression));
+	let tokens: string[] = Vec.new() satisfies string[];
+	loop: while (true) {
+		let ch!: string;
+		let patternValue: Option<string> = Iter.next(characters);
+		if (true && patternValue !== null && (ch = patternValue, true)) {
+			if (Char.isWhitespace(ch)) {
+				continue loop;
+			}
+			if (Char.isAsciiDigit(ch)) {
+				let number_: string = ch;
+				loop2: while (true) {
+					if (Option.isSomeAnd(Iter.peek(characters), (argument0_: string): boolean => {
+						return Char.isAsciiDigit(argument0_);
+					})) {
+						const string_: Ref<string> = ref(() => {
+							return number_;
+						}, (value: string) => {
+							number_ = value;
+						});
+						string_.v = Str.push(string_.v, Option.expect(Iter.next(characters), "peeked digit is available"));
+					} else {
+						break loop2;
+					}
+				}
+				Vec.push(tokens, number_);
+			} else {
+				Vec.push(tokens, Fmt.display(ch, Char.Display.fmt));
+			}
+		} else {
+			break loop;
+		}
+	}
+	return tokens;
+}
+function rollingAverages(values: number[], windowSize: number): number[] {
+	return Iter.collectVec(Iter.map(Vec.windows(values, windowSize), (window: number[]): number => {
+		return Iter.sum(Vec.iter(window), I32) / Vec.len(window);
+	}));
+}
+function countInitials<Parameter1>(names: Parameter1, dictionary1: {
+	readonly next: (iterator: Parameter1) => Option<string>;
+	readonly sizeHint?: ((iterator: Parameter1) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: Parameter1) => number) | undefined;
+	readonly last?: ((iterator: Parameter1) => Option<string>) | undefined;
+	readonly nth?: ((iterator: Parameter1, index: number) => Option<string>) | undefined;
+	"fold"?<Folded>(iterator: Parameter1, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: string) => void) | undefined;
+}, drop0?: (value: Parameter1) => void): [string, number][] {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const held: Parameter1 = names;
+			let s!: (arg0: string) => Option<string>;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = (name: string): Option<string> => {
+						return Iter.next(Str.chars(name));
+					};
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					}
+				}
+			}
+			const held2: FilterMapIter<string, string> = Iter.filterMap(Iter.fromRecord(held, dictionary1, drop0), s);
+			let s2!: HashMap<string, number, RandomState>;
+			let s3!: (arg0: HashMap<string, number, RandomState>, arg1: string) => HashMap<string, number, RandomState>;
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					s2 = HashMap.new(Char.Hash, Char.PartialEq, {
+						size: 16,
+						copy: true,
+						freeze: true,
+						name: "(char, usize)"
+					}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
+					s3 = (counts: HashMap<string, number, RandomState>, initial: string): HashMap<string, number, RandomState> => {
+						const place: Ref<number> = HashMap.orDefault(HashMap.entry(counts, initial), Usize.Default);
+						place.v = Usize.add(place.v, 1);
+						return counts;
+					};
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							Iter.drop(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							Iter.drop(held2);
+						}
+					}
+				}
+			}
+			const counts2: HashMap<string, number, RandomState> = Iter.fold(held2, s2, s3);
+			let sorted: [string, number][] = Iter.collectVec(HashMap.iter(counts2));
+			Vec.sortByKey(sorted, (parameter: [string, number]): string => {
+				let initial2!: string;
+				const patternValue = parameter;
+				true && (initial2 = patternValue[0], true) && true;
+				return initial2;
+			}, Char.PartialOrd, {
+				size: 16,
+				copy: true,
+				freeze: true,
+				name: "(char, usize)"
+			});
+			return sorted;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(names);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(names);
+					}
+				}
+			}
+		}
+	}
+}
+function adjacentPairs<T>(values: T[], dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}, layout0: SortLayout | undefined): [T, T][] {
+	return Iter.collectVec(Iter.zip(Iter.copied(Vec.iter(values), (value: T): T => {
+		return dictionary1.clone(value);
+	}), Iter.skip(Iter.copied(Vec.iter(values), (value2: T): T => {
+		return dictionary1.clone(value2);
+	}), 1)));
+}
+export function main(): undefined {
+	const firstTwelve: bigint[] = Iter.collectVec(Iter.take(Iter.fromRecord(Fib.make(), { next: (iterator: Fib) => {
+		return next(iterator);
+	} }), 12));
+	let v!: Arguments;
+	const args: [bigint[]] = [firstTwelve] satisfies [bigint[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["fibonacci ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [bigint[]] = [Iter.collectVec(Iter.take(Iter.skipWhile(Iter.fromRecord(Fib.make(), { next: (iterator: Fib) => {
+		return next(iterator);
+	} }), (value: bigint): boolean => {
+		const ordering: Option<OrderingType> = U64.PartialOrd.partialCmp(value, 20n);
+		return false || ordering === "Less";
+	}), 6))] satisfies [bigint[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["after 20 ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const labels: string[] = [
+		"a",
+		"b",
+		"c",
+		"d",
+		"e"
+	] satisfies string[];
+	const paired: [string, bigint][] = Iter.collectVec(Iter.zip(Vec.intoIter(labels.slice(), void 0, "positional"), Iter.skip(Iter.fromRecord(Fib.make(), { next: (iterator: Fib) => {
+		return next(iterator);
+	} }), 3)));
+	let v3!: Arguments;
+	const args5: [[string, bigint][]] = [paired] satisfies [[string, bigint][]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[string, bigint]>([Char.Debug, U64.Debug])).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["zipped ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const chained: number[] = Iter.collectVec(Iter.chain(Iter.chain(RangeInclusive.new(1, 3, I32), [10, 20] satisfies number[], void 0, "positional"), RangeInclusive.new(30, 31, I32)));
+	let v4!: Arguments;
+	const args7: [number[]] = [chained] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["chained ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const readings: Reading[] = [
+		{
+			station: "north",
+			values: [
+				12,
+				14,
+				13
+			] satisfies number[]
+		} satisfies Reading,
+		{
+			station: "south",
+			values: [20, 21] satisfies number[]
+		} satisfies Reading,
+		{
+			station: "north",
+			values: [15, 16] satisfies number[]
+		} satisfies Reading,
+		{
+			station: "west",
+			values: [9] satisfies number[]
+		} satisfies Reading
+	] satisfies Reading[];
+	const flattened: [string, number][] = Iter.collectVec(Iter.flatMap<Reading, MapIter<number, [string, number]>, [string, number]>(Vec.iter(readings), (reading: Reading): MapIter<number, [string, number]> => {
+		const s: ArrayIter<number> = Vec.iter(reading.values);
+		const reading2: Reading = reading;
+		return Iter.map(s, (value2: number): [string, number] => {
+			return [reading2.station, value2] satisfies [string, number];
+		});
+	}, "keeps"));
+	let v5!: Arguments;
+	const args9: [[string, number][]] = [flattened] satisfies [[string, number][]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, I32.Debug])).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["flat ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [[string, [number, number]][]] = [groupedTotals(readings)] satisfies [[string, [number, number]][]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[string, [number, number]]>([Str.Debug, Tuple.Debug<[number, number]>([I32.Debug, Usize.Debug])])).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["grouped ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const running: number[] = Iter.collectVec(Iter.scan<number, number, number>(Vec.intoIter([
+		3,
+		-1,
+		4,
+		2,
+		-5
+	] satisfies number[], void 0, "positional"), 0, (total: Ref<number>, value3: number): Option<number> => {
+		total.v = I32.add(total.v, value3);
+		return some(total.v);
+	}));
+	let v7!: Arguments;
+	const args13: [number[]] = [running] satisfies [number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["running ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const changes: number[] = Iter.collectVec(Iter.map(Vec.windows(firstTwelve, 2), (window: bigint[]): number => {
+		return I32.cast(U64.sub(Vec.index(window, 1), Vec.index(window, 0)), "u64");
+	}));
+	let v8!: Arguments;
+	const args15: [number[]] = [changes] satisfies [number[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["windows ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [string[]] = [tokenize("12 + 305*(7-2)")] satisfies [string[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["tokens ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const lookup: HashMap<string, number, RandomState> = Iter.collectHashMap(Iter.map(Iter.enumerate(Vec.intoIter([
+		"red",
+		"green",
+		"blue"
+	] satisfies string[], void 0, "positional")), (parameter: [number, string]): [string, number] => {
+		let index!: number;
+		let color!: string;
+		const patternValue = parameter;
+		true && (index = patternValue[0], true) && (color = patternValue[1], true);
+		return [color, Usize.Add.add(index, 1)] satisfies [string, number];
+	}), Str.Hash, Str.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+		size: 24,
+		copy: true,
+		freeze: true,
+		name: "(&str, usize)"
+	}, HashMap.WIDE);
+	let lookupRows: [string, number][] = Iter.collectVec(HashMap.iter(lookup));
+	Vec.sortByKey(lookupRows, (parameter2: [string, number]): string => {
+		let color2!: string;
+		const patternValue2 = parameter2;
+		true && (color2 = patternValue2[0], true) && true;
+		return color2;
+	}, Str.PartialOrd, {
+		size: 24,
+		copy: true,
+		freeze: true,
+		name: "(&str, usize)"
+	});
+	let v10!: Arguments;
+	const args19: [[string, number][]] = [lookupRows] satisfies [[string, number][]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, Usize.Debug])).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["map ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const banner: string = Iter.collectString(Iter.chain(Vec.intoIter([
+		"R",
+		"u",
+		"s",
+		"t"
+	] satisfies string[], void 0, "positional"), Str.chars(" → TS")));
+	let v11!: Arguments;
+	const args21: [string] = [banner] satisfies [string];
+	const args22: Argument[] = [Fmt.arg(args21[0], Str.Debug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["string ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [Result<number[], ParseIntError>] = [parseAll([
+		"12",
+		"-3",
+		"40"
+	] satisfies string[])] satisfies [Result<number[], ParseIntError>];
+	const args24: Argument[] = [Fmt.arg(args23[0], Result.Debug(Vec.Debug(I32.Debug), ParseIntError.Debug).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["parse good ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [Result<number[], ParseIntError>] = [parseAll([
+		"12",
+		"no",
+		"40"
+	] satisfies string[])] satisfies [Result<number[], ParseIntError>];
+	const args26: Argument[] = [Fmt.arg(args25[0], Result.Debug(Vec.Debug(I32.Debug), ParseIntError.Debug).fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["parse bad ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	const evensSquared: number[] = Iter.collectVec(Iter.takeWhile(Iter.map(Iter.filter(Range.new(0, 20), (value4: number): boolean => {
+		return I32.PartialEq.eq(I32.rem(value4, 2), 0);
+	}), (value5: number): number => {
+		return I32.Mul.mul(value5, value5);
+	}), (value6: number): boolean => {
+		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(value6, 200);
+		return false || ordering2 === "Less";
+	}));
+	let v14!: Arguments;
+	const args27: [number[]] = [evensSquared] satisfies [number[]];
+	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["pipeline ", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	const temperatures: number[] = [
+		10,
+		12,
+		15,
+		11,
+		18,
+		20,
+		19
+	] satisfies number[];
+	let v15!: Arguments;
+	const args29: [number[]] = [rollingAverages(temperatures, 3)] satisfies [number[]];
+	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(F64.Debug).fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["rolling ", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: 2,
+		debugHex: null
+	}]);
+	print(v15);
+	let v16!: Arguments;
+	const args31: [[number, number][]] = [adjacentPairs<number>(temperatures, I32.Clone, I32.Clone, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)"
+	})] satisfies [[number, number][]];
+	const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["pairs ", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v17!: Arguments;
+	const args33: [[string, number][]] = [countInitials(Vec.intoIter([
+		"alice",
+		"amy",
+		"bob",
+		"bianca",
+		"cora"
+	] satisfies string[], void 0, "positional"), {
+		next: (iterator: ArrayIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<string>) => {
+			return Iter.sizeHint(iterator);
+		}
+	})] satisfies [[string, number][]];
+	const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(Tuple.Debug<[string, number]>([Char.Debug, Usize.Debug])).fmt)] satisfies Argument[];
+	v17 = Fmt.compose(["initial groups ", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	const pages: number[][] = Iter.collectVec(Iter.map(RangeInclusive.new(1, 3, I32), (page: number): number[] => {
+		const s2: RangeInclusive<number> = RangeInclusive.new(1, 4, I32);
+		const page2: number = page;
+		return Iter.collectVec(Iter.map(s2, (row: number): number => {
+			return I32.Add.add(I32.Mul.mul(page2, 10), row);
+		}));
+	}));
+	const selected: number[] = Iter.collectVec(Iter.filter(Iter.copied(Iter.flatten<number[], number>(Vec.iter(pages), "keeps")), (value8: number): boolean => {
+		return I32.PartialEq.eq(I32.rem(value8, 2), 0);
+	}));
+	let v18!: Arguments;
+	const args35: [number[][], number[]] = [pages, selected] satisfies [number[][], number[]];
+	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args35[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v18 = Fmt.compose([
+		"nested pages ",
+		" selected ",
+		"\n"
+	], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	const alternating: number[] = Iter.collectVec(Iter.flatMap<[number, number], number[], number>(Iter.zip(Vec.intoIter([
+		1,
+		3,
+		5
+	] satisfies number[], void 0, "positional"), [
+		2,
+		4,
+		6
+	] satisfies number[], void 0, "positional"), (parameter3: [number, number]): number[] => {
+		let odd!: number;
+		let even!: number;
+		const patternValue3 = parameter3;
+		true && (odd = patternValue3[0], true) && (even = patternValue3[1], true);
+		return [odd, even] satisfies number[];
+	}, "keeps", void 0, {
+		kind: "fixed",
+		size: 2
+	}));
+	let v19!: Arguments;
+	const args37: [number[]] = [alternating] satisfies [number[]];
+	const args38: Argument[] = [Fmt.arg(args37[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["alternating ", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	return;
+}

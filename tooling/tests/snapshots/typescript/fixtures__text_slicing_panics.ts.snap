@@ -1,0 +1,184 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Usize, Bool, Str, Fmt, print, Option, Range, RangeFrom, RangeTo } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+export function main(): undefined {
+	const text: string = "héllo";
+	let v!: Arguments;
+	const args: [string, string, string] = [
+		Str.sliceRange(text, Range.new(0, 1)),
+		Str.sliceRange(text, Range.new(1, 3)),
+		Str.sliceRange(text, RangeFrom.new(3, Usize.MAX))
+	] satisfies [string, string, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], Str.Display.fmt),
+		Fmt.arg(args[2], Str.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Option<string>, Option<string>] = [Str.getRange(text, Range.new(0, 2)), Str.getRange(text, Range.new(1, 3))] satisfies [Option<string>, Option<string>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args3[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean, boolean] = [Str.isCharBoundary(text, 2), Str.isCharBoundary(text, 3)] satisfies [boolean, boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function panicCaseInsideACharacter(): undefined {
+	const text: string = "héllo";
+	const end: number = Option.mapOr(Str.find(text, "l"), 0, (index: number): number => {
+		return Usize.sub(index, 1);
+	});
+	let v!: Arguments;
+	const args: [string] = [Str.sliceRange(text, Range.new(0, end))] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCasePastTheEnd(): undefined {
+	const text: string = "abc";
+	const end: number = Usize.Add.add(Str.len(text), 1);
+	let v!: Arguments;
+	const args: [string] = [Str.sliceRange(text, RangeTo.new(end))] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseStartAfterEnd(): undefined {
+	const text: string = "abcdef";
+	let start!: number;
+	let end!: number;
+	let patternValue: [number, number] = [Usize.sub(Str.len(text), 2), 2] satisfies [number, number];
+	true && (start = patternValue[0], true) && (end = patternValue[1], true);
+	let v!: Arguments;
+	const args: [string] = [Str.sliceRange(text, Range.new(start, end))] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

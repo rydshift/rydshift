@@ -1,0 +1,370 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, F64, Bool, Str, Fmt, print, some, Option, Tuple, HashMap } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, RandomState } from "@rydshift/mirror";
+type Accumulator = {
+	total: number;
+};
+const Accumulator = {
+	addValue: function(self: Accumulator, value: number): undefined {
+		self.total = I32.add(self.total, value);
+		return;
+	},
+	getTotal: function(self: Accumulator): number {
+		return self.total;
+	},
+	addThenGet: function(self: Accumulator, value: number): number {
+		Accumulator.addValue(self, value);
+		return Accumulator.getTotal(self);
+	}
+};
+export function fmt(self: Accumulator, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Accumulator", ["total"], [self.total], [I32.Debug]);
+}
+export const impl0 = { fmt: (arg0: Accumulator, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+function make(value: number): number {
+	return I32.Add.add(value, 1);
+}
+function new_(value: number): number {
+	return I32.Mul.mul(value, 2);
+}
+function precedence(c: boolean, option: Option<number>, a: number, b: boolean): undefined {
+	let v!: Arguments;
+	const c2: boolean = c;
+	let v4!: number;
+	if (c2) {
+		v4 = 1;
+	} else {
+		v4 = 2;
+	}
+	const args: [number] = [I32.Add.add(v4, 1)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["if operand = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v5!: Arguments;
+	const args3: [number] = [I32.Mul.mul(Option.unwrapOr(option, 0), 2)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["unwrap operand = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args5: [boolean] = [Bool.PartialEq.eq(I32.PartialEq.eq(a, 1), c)] satisfies [boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["comparison chain = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const map: HashMap<string, number, RandomState> = HashMap.from([["a", 4] satisfies [string, number]] satisfies [string, number][], Str.Hash, Str.PartialEq, {
+		size: 24,
+		copy: true,
+		freeze: true,
+		name: "(&str, i32)"
+	}, HashMap.WIDE);
+	const total: number = 3;
+	let v7!: Arguments;
+	const args7: [number] = [I32.Add.add(total, Option.unwrapOr(Option.copied(HashMap.get(map, "a")), 0))] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], I32.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["map operand = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const x: number = 3;
+	let v8!: Arguments;
+	const args9: [number] = [I32.neg(I32.pow(x, 2))] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], I32.Debug.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["negative pow = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	let b2: boolean = !(c && b);
+	if (!b2) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(a, 0);
+		b2 = false || ordering === "Greater";
+	}
+	const args11: [boolean] = [b2] satisfies [boolean];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Debug.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["boolean precedence = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const small: number = 250;
+	let v10!: Arguments;
+	const args13: [number] = [I32.Add.add(I32.cast(small, "u8"), 10)] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], I32.Debug.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["cast arithmetic = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args15: [number] = [F64.Mul.mul(F64.Add.add(a, .5), 2)] satisfies [number];
+	const args16: Argument[] = [Fmt.arg(args15[0], F64.Debug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["cast grouped = ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	return;
+}
+function shadowing(): [number, number, number] {
+	const value: number = 1;
+	const value2: number = I32.Add.add(value, 2);
+	const value3: number = I32.Mul.mul(value2, 3);
+	let v!: Arguments;
+	const args: [number] = [value3] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["inner shadow = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const value4: number = I32.Add.add(value2, 4);
+	return [
+		value4,
+		make(value4),
+		new_(value4)
+	] satisfies [number, number, number];
+}
+export function main(): undefined {
+	let accumulator: Accumulator = { total: 0 } satisfies Accumulator;
+	Accumulator.addValue(accumulator, 5);
+	let v!: Arguments;
+	const args: [number] = [Accumulator.getTotal(accumulator)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["method on value = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [Accumulator.addThenGet(accumulator, 7)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["method through self = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	precedence(true, some(3), 1, false);
+	precedence(false, null, 2, true);
+	const _x: number = 3;
+	let v3!: Arguments;
+	const args5: [number] = [I32.Add.add(_x, 1)] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["leading underscore read = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const x1: number = 10;
+	const x1_2: number = 20;
+	let v4!: Arguments;
+	const args7: [[number, number]] = [[x1, x1_2] satisfies [number, number]] satisfies [[number, number]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["x_1 x1 = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const fooBar: number = 30;
+	let v5!: Arguments;
+	const args9: [number] = [fooBar] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], I32.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["foo_bar control = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [[number, number, number]] = [shadowing()] satisfies [[number, number, number]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[number, number, number]>([
+		I32.Debug,
+		I32.Debug,
+		I32.Debug
+	]).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["shadowing = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [[number, number]] = [[make(4), new_(4)] satisfies [number, number]] satisfies [[number, number]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["make new = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const arguments_: number = 1;
+	const eval_: number = 2;
+	const this_: number = 3;
+	const class_: number = 4;
+	const function_: number = 5;
+	const var_: number = 6;
+	const delete_: number = 7;
+	const typeof_: number = 8;
+	const yield_: number = 9;
+	const await_: number = 10;
+	let v8!: Arguments;
+	const args15: [[number, number, number, number, number, number, number, number, number, number]] = [[
+		arguments_,
+		eval_,
+		this_,
+		class_,
+		function_,
+		var_,
+		delete_,
+		typeof_,
+		yield_,
+		await_
+	] satisfies [number, number, number, number, number, number, number, number, number, number]] satisfies [[number, number, number, number, number, number, number, number, number, number]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[number, number, number, number, number, number, number, number, number, number]>([
+		I32.Debug,
+		I32.Debug,
+		I32.Debug,
+		I32.Debug,
+		I32.Debug,
+		I32.Debug,
+		I32.Debug,
+		I32.Debug,
+		I32.Debug,
+		I32.Debug
+	]).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["reserved locals = ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}

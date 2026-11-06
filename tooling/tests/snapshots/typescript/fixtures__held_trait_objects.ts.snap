@@ -1,0 +1,1208 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, U32, Usize, Str, Fmt, Dyn, format, print, Vec, some, panic, unwinding, Option, ref, deref, Rc, Future, Waker, Context } from "@rydshift/mirror";
+import type { ErrorVtable, Arguments, Argument, Ref, Formatter, Poll } from "@rydshift/mirror";
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function dropGlue1(value: Dyn<{
+	"show"(arg0: unknown): string;
+} & {
+	readonly Show: {
+		"show"(arg0: unknown): string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}, Wrap<unknown>>): void {
+	Dyn.drop({
+		data: value.data[0],
+		vtable: value.vtable
+	});
+}
+function dropGlue2(value: Wrap<Loud>): void {
+	dropGlue0(value[0]);
+}
+function dropGlue3(value: Dyn<{
+	"show"(arg0: unknown): string;
+} & {
+	readonly Show: {
+		"show"(arg0: unknown): string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}, Rc<Wrap<unknown>>>): void {
+	if (Rc.drop(value.data)) {
+		dropGlue1({
+			data: value.data.value,
+			vtable: value.vtable
+		});
+	}
+}
+function dropGlue4(value: Dyn<{
+	"show"(arg0: unknown): string;
+} & {
+	readonly Show: {
+		"show"(arg0: unknown): string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}, Outer<unknown>>): void {
+	dropGlue1({
+		data: value.data.inner,
+		vtable: value.vtable
+	});
+}
+function dropGlue5(value: Dyn<{
+	"show"(arg0: unknown): string;
+} & {
+	readonly Show: {
+		"show"(arg0: unknown): string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}, Wrap<unknown>>[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element);
+	});
+}
+function dropGlue6(value: Dyn<{
+	"show"(arg0: unknown): string;
+} & {
+	readonly Show: {
+		"show"(arg0: unknown): string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}, Labelled<unknown>>): void {
+	Dyn.drop({
+		data: value.data.value,
+		vtable: value.vtable
+	});
+}
+export function show(self: number): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number] = [self] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["u8 ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export const impl0 = { show: (arg0: number) => {
+	return show(arg0);
+} };
+type Loud = {
+	0: string;
+};
+export function show2(self: Loud): string {
+	return Str.toUppercase(self[0]);
+}
+export const impl1 = { show: (arg0: Loud) => {
+	return show2(arg0);
+} };
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type Wrap<T> = {
+	0: T;
+};
+export type Labelled<T> = {
+	label: string;
+	count: number;
+	value: T;
+};
+export type Outer<T> = {
+	tag: number;
+	inner: Wrap<T>;
+};
+function reported<E>(error: E, dictionary1: {
+	readonly source: (value: E) => Option<Dyn<ErrorVtable>>;
+}, dictionary2: {
+	readonly fmt: (value: E, formatter: Formatter) => unknown;
+}, dictionary3: {
+	readonly fmt: (value: E, formatter: Formatter) => unknown;
+}, drop0?: (value: E) => void): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [E] = [error] satisfies [E];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["failed: ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+function polled<F>(future: F | Ref<F>, dictionary1: {
+	readonly poll: (value: F | (F | Ref<F>), right: Context) => Poll<number>;
+} & {
+	readonly Output_drop?: ((value: number) => void) | undefined;
+}, drop0?: (value: F) => void): Option<number> {
+	let context: Context = Context.fromWaker(Waker.noop());
+	let patternValue: Poll<number> = dictionary1.poll(future, context);
+	let matched: boolean = false;
+	let value!: number;
+	if (!matched && true && patternValue.tag === "Ready" && (value = patternValue[0], true)) {
+		matched = true;
+		return some(value);
+	}
+	if (!matched && true && patternValue.tag === "Pending") {
+		matched = true;
+		return null;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+function described(labelled: Dyn<{
+	"show"(arg0: unknown): string;
+} & {
+	readonly Show: {
+		"show"(arg0: unknown): string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}, Labelled<unknown>>): string {
+	let v!: string;
+	let v2!: Arguments;
+	const s: string = labelled.data.label;
+	const s2: number = labelled.data.count;
+	const held: Dyn<{
+		"show"(arg0: unknown): string;
+	} & {
+		readonly Show: {
+			"show"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}, Labelled<unknown>> = labelled;
+	const dyn: Dyn<{
+		"show"(arg0: unknown): string;
+	} & {
+		readonly Show: {
+			"show"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}> = {
+		data: held.data.value,
+		vtable: held.vtable
+	};
+	const args: [string, number, string] = [
+		s,
+		s2,
+		dyn.vtable.show(dyn.data)
+	] satisfies [string, number, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], U32.Display.fmt),
+		Fmt.arg(args[2], Str.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" x",
+		": ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = format(v2);
+	return v;
+}
+function loudValue(): Wrap<Loud> {
+	return { 0: { 0: "passed" } satisfies Loud } satisfies Wrap<Loud>;
+}
+function shownTwice<T>(first: T, second: T, dictionary1: {
+	"show"(arg0: T): string;
+}, drop0?: (value: T) => void): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, string] = [dictionary1.show(first), dictionary1.show(second)] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" and ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function main(): undefined {
+	const vt = impl0;
+	const shown: Dyn<{
+		"show"(arg0: unknown): string;
+	} & {
+		readonly Show: {
+			"show"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}, Wrap<unknown>> = {
+		data: { 0: 1 } satisfies Wrap<number>,
+		vtable: {
+			...vt,
+			Show: vt
+		}
+	};
+	{
+		let unwound11 = false;
+		try {
+			let v!: Arguments;
+			const held: Dyn<{
+				"show"(arg0: unknown): string;
+			} & {
+				readonly Show: {
+					"show"(arg0: unknown): string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}, Wrap<unknown>> = shown;
+			const dyn: Dyn<{
+				"show"(arg0: unknown): string;
+			} & {
+				readonly Show: {
+					"show"(arg0: unknown): string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}> = {
+				data: held.data[0],
+				vtable: held.vtable
+			};
+			const args: [string] = [dyn.vtable.show(dyn.data)] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const vt2 = impl1;
+			const loud: Dyn<{
+				"show"(arg0: unknown): string;
+			} & {
+				readonly Show: {
+					"show"(arg0: unknown): string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}, Wrap<unknown>> = {
+				data: { 0: { 0: "boxed" } satisfies Loud } satisfies Wrap<Loud>,
+				vtable: {
+					...vt2,
+					Show: vt2,
+					[Dyn.DROP_GLUE]: dropGlue0
+				}
+			};
+			let live = true;
+			{
+				let unwound10 = false;
+				try {
+					let v2!: Arguments;
+					const held2: Dyn<{
+						"show"(arg0: unknown): string;
+					} & {
+						readonly Show: {
+							"show"(arg0: unknown): string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+					}, Wrap<unknown>> = loud;
+					const dyn2: Dyn<{
+						"show"(arg0: unknown): string;
+					} & {
+						readonly Show: {
+							"show"(arg0: unknown): string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+					}> = {
+						data: held2.data[0],
+						vtable: held2.vtable
+					};
+					const args3: [string] = [dyn2.vtable.show(dyn2.data)] satisfies [string];
+					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					live = false;
+					dropGlue1(loud);
+					const borrowed: Wrap<number> = { 0: 7 } satisfies Wrap<number>;
+					const vt3 = impl0;
+					const viewed: Dyn<{
+						"show"(arg0: unknown): string;
+					} & {
+						readonly Show: {
+							"show"(arg0: unknown): string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+					}, Wrap<unknown>> = {
+						data: borrowed,
+						vtable: {
+							...vt3,
+							Show: vt3
+						}
+					};
+					let v3!: Arguments;
+					const held3: Dyn<{
+						"show"(arg0: unknown): string;
+					} & {
+						readonly Show: {
+							"show"(arg0: unknown): string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+					}, Wrap<unknown>> = viewed;
+					const dyn3: Dyn<{
+						"show"(arg0: unknown): string;
+					} & {
+						readonly Show: {
+							"show"(arg0: unknown): string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+					}> = {
+						data: held3.data[0],
+						vtable: held3.vtable
+					};
+					const args5: [string] = [dyn3.vtable.show(dyn3.data)] satisfies [string];
+					const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					const passed: Wrap<Loud> = loudValue();
+					let live2 = true;
+					{
+						let unwound9 = false;
+						try {
+							let v4!: Arguments;
+							const held4: Dyn<{
+								"show"(arg0: unknown): string;
+							} & {
+								readonly Show: {
+									"show"(arg0: unknown): string;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+							}, Wrap<unknown>> = viewed;
+							const s: Dyn<{
+								"show"(arg0: unknown): string;
+							} & {
+								readonly Show: {
+									"show"(arg0: unknown): string;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+							}> = {
+								data: held4.data[0],
+								vtable: held4.vtable
+							};
+							const vt4 = impl1;
+							const args7: [string] = [shownTwice<Dyn<{
+								"show"(arg0: unknown): string;
+							} & {
+								readonly Show: {
+									"show"(arg0: unknown): string;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+							}>>(s, {
+								data: passed[0],
+								vtable: {
+									...vt4,
+									Show: vt4
+								}
+							}, { show: (arg0: Dyn<{
+								"show"(arg0: unknown): string;
+							} & {
+								readonly Show: {
+									"show"(arg0: unknown): string;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+							}>): string => {
+								return arg0.vtable.show(arg0.data);
+							} }, (value: Dyn<{
+								"show"(arg0: unknown): string;
+							} & {
+								readonly Show: {
+									"show"(arg0: unknown): string;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+							}>): void => {
+								Dyn.drop(value);
+							})] satisfies [string];
+							const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+							v4 = Fmt.compose(["", "\n"], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+							live2 = false;
+							dropGlue2(passed);
+							const vt5 = impl1;
+							let labelled: Dyn<{
+								"show"(arg0: unknown): string;
+							} & {
+								readonly Show: {
+									"show"(arg0: unknown): string;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+							}, Labelled<unknown>> = {
+								data: {
+									label: "first",
+									count: 1,
+									value: { 0: "labelled" } satisfies Loud
+								} satisfies Labelled<Loud>,
+								vtable: {
+									...vt5,
+									Show: vt5,
+									[Dyn.DROP_GLUE]: dropGlue0
+								}
+							};
+							{
+								let unwound8 = false;
+								try {
+									const place: Labelled<unknown> = labelled.data;
+									place.count = U32.add(place.count, 1);
+									const place2: Labelled<unknown> = labelled.data;
+									const string_: Ref<string> = ref(() => {
+										return place2.label;
+									}, (value: string) => {
+										place2.label = value;
+									});
+									string_.v = Str.push(string_.v, "!");
+									let v5!: Arguments;
+									const args9: [string] = [described(labelled)] satisfies [string];
+									const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+									v5 = Fmt.compose(["", "\n"], args10, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v5);
+									const vt6 = impl1;
+									const shared: Dyn<{
+										"show"(arg0: unknown): string;
+									} & {
+										readonly Show: {
+											"show"(arg0: unknown): string;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: never): void;
+									}, Rc<Wrap<unknown>>> = {
+										data: Rc.new({ 0: { 0: "shared" } satisfies Loud } satisfies Wrap<Loud>),
+										vtable: {
+											...vt6,
+											Show: vt6,
+											[Dyn.DROP_GLUE]: dropGlue0
+										}
+									};
+									let live3 = true;
+									{
+										let unwound7 = false;
+										try {
+											const fat: Dyn<{
+												"show"(arg0: unknown): string;
+											} & {
+												readonly Show: {
+													"show"(arg0: unknown): string;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: never): void;
+											}, Rc<Wrap<unknown>>> = shared;
+											const again: Dyn<{
+												"show"(arg0: unknown): string;
+											} & {
+												readonly Show: {
+													"show"(arg0: unknown): string;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: never): void;
+											}, Rc<Wrap<unknown>>> = {
+												data: Rc.Clone<Wrap<unknown>>().clone(fat.data),
+												vtable: fat.vtable
+											};
+											let live4 = true;
+											{
+												let unwound6 = false;
+												try {
+													let v6!: Arguments;
+													const fat2: Dyn<{
+														"show"(arg0: unknown): string;
+													} & {
+														readonly Show: {
+															"show"(arg0: unknown): string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}, Rc<Wrap<unknown>>> = shared;
+													const held5: Dyn<{
+														"show"(arg0: unknown): string;
+													} & {
+														readonly Show: {
+															"show"(arg0: unknown): string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}, Wrap<unknown>> = {
+														data: fat2.data.value,
+														vtable: fat2.vtable
+													};
+													const dyn4: Dyn<{
+														"show"(arg0: unknown): string;
+													} & {
+														readonly Show: {
+															"show"(arg0: unknown): string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}> = {
+														data: held5.data[0],
+														vtable: held5.vtable
+													};
+													const s2: string = dyn4.vtable.show(dyn4.data);
+													const fat3: Dyn<{
+														"show"(arg0: unknown): string;
+													} & {
+														readonly Show: {
+															"show"(arg0: unknown): string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}, Rc<Wrap<unknown>>> = again;
+													const args11: [string, number] = [s2, Rc.strongCount(fat3.data)] satisfies [string, number];
+													const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt), Fmt.arg(args11[1], Usize.Display.fmt)] satisfies Argument[];
+													v6 = Fmt.compose([
+														"",
+														" ",
+														"\n"
+													], args12, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}, {
+														arg: 1,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v6);
+													live3 = false;
+													dropGlue3(shared);
+													print(Fmt.compose(["one left\n"], [], []));
+													live4 = false;
+													dropGlue3(again);
+													const s4: Dyn<{
+														"show"(arg0: unknown): string;
+													} & {
+														readonly Show: {
+															"show"(arg0: unknown): string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}, Wrap<unknown>>[] = Vec.new() satisfies Dyn<{
+														"show"(arg0: unknown): string;
+													} & {
+														readonly Show: {
+															"show"(arg0: unknown): string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}, Wrap<unknown>>[];
+													const vt7 = impl0;
+													const held6: Dyn<{
+														"show"(arg0: unknown): string;
+													} & {
+														readonly Show: {
+															"show"(arg0: unknown): string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}, Wrap<unknown>> = {
+														data: { 0: 2 } satisfies Wrap<number>,
+														vtable: {
+															...vt7,
+															Show: vt7
+														}
+													};
+													let s3!: Dyn<{
+														"show"(arg0: unknown): string;
+													} & {
+														readonly Show: {
+															"show"(arg0: unknown): string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}, Wrap<unknown>>;
+													let live5 = true;
+													{
+														let unwound = false;
+														try {
+															const vt8 = impl1;
+															s3 = {
+																data: { 0: { 0: "listed" } satisfies Loud } satisfies Wrap<Loud>,
+																vtable: {
+																	...vt8,
+																	Show: vt8,
+																	[Dyn.DROP_GLUE]: dropGlue0
+																}
+															};
+															live5 = false;
+														} catch (thrown) {
+															unwound = true;
+															unwinding(thrown, () => {
+																if (live5) {
+																	dropGlue1(held6);
+																}
+															});
+															throw thrown;
+														} finally {
+															if (!unwound) {
+																if (live5) {
+																	dropGlue1(held6);
+																}
+															}
+														}
+													}
+													const shows: Dyn<{
+														"show"(arg0: unknown): string;
+													} & {
+														readonly Show: {
+															"show"(arg0: unknown): string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}, Wrap<unknown>>[] = [held6, s3] satisfies Dyn<{
+														"show"(arg0: unknown): string;
+													} & {
+														readonly Show: {
+															"show"(arg0: unknown): string;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: never): void;
+													}, Wrap<unknown>>[];
+													{
+														let unwound5 = false;
+														try {
+															loop: for (const item of shows) {
+																const each: Dyn<{
+																	"show"(arg0: unknown): string;
+																} & {
+																	readonly Show: {
+																		"show"(arg0: unknown): string;
+																	};
+																} & {
+																	[Dyn.DROP_GLUE]?(value: never): void;
+																}, Wrap<unknown>> = item;
+																let v7!: Arguments;
+																const held7: Dyn<{
+																	"show"(arg0: unknown): string;
+																} & {
+																	readonly Show: {
+																		"show"(arg0: unknown): string;
+																	};
+																} & {
+																	[Dyn.DROP_GLUE]?(value: never): void;
+																}, Wrap<unknown>> = each;
+																const dyn5: Dyn<{
+																	"show"(arg0: unknown): string;
+																} & {
+																	readonly Show: {
+																		"show"(arg0: unknown): string;
+																	};
+																} & {
+																	[Dyn.DROP_GLUE]?(value: never): void;
+																}> = {
+																	data: held7.data[0],
+																	vtable: held7.vtable
+																};
+																const args13: [string] = [dyn5.vtable.show(dyn5.data)] satisfies [string];
+																const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+																v7 = Fmt.compose(["", "\n"], args14, [{
+																	arg: 0,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																}]);
+																print(v7);
+															}
+															const vt9 = impl1;
+															let outer: Dyn<{
+																"show"(arg0: unknown): string;
+															} & {
+																readonly Show: {
+																	"show"(arg0: unknown): string;
+																};
+															} & {
+																[Dyn.DROP_GLUE]?(value: never): void;
+															}, Outer<unknown>> = {
+																data: {
+																	tag: 9,
+																	inner: { 0: { 0: "nested" } satisfies Loud } satisfies Wrap<Loud>
+																} satisfies Outer<Loud>,
+																vtable: {
+																	...vt9,
+																	Show: vt9,
+																	[Dyn.DROP_GLUE]: dropGlue0
+																}
+															};
+															let live6 = true;
+															{
+																let unwound4 = false;
+																try {
+																	const place3: Outer<unknown> = outer.data;
+																	place3.tag = U8.add(place3.tag, 1);
+																	let v8!: Arguments;
+																	const s5: number = outer.data.tag;
+																	const held8: Dyn<{
+																		"show"(arg0: unknown): string;
+																	} & {
+																		readonly Show: {
+																			"show"(arg0: unknown): string;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: never): void;
+																	}, Outer<unknown>> = outer;
+																	const held9: Dyn<{
+																		"show"(arg0: unknown): string;
+																	} & {
+																		readonly Show: {
+																			"show"(arg0: unknown): string;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: never): void;
+																	}, Wrap<unknown>> = {
+																		data: held8.data.inner,
+																		vtable: held8.vtable
+																	};
+																	const dyn6: Dyn<{
+																		"show"(arg0: unknown): string;
+																	} & {
+																		readonly Show: {
+																			"show"(arg0: unknown): string;
+																		};
+																	} & {
+																		[Dyn.DROP_GLUE]?(value: never): void;
+																	}> = {
+																		data: held9.data[0],
+																		vtable: held9.vtable
+																	};
+																	const args15: [number, string] = [s5, dyn6.vtable.show(dyn6.data)] satisfies [number, string];
+																	const args16: Argument[] = [Fmt.arg(args15[0], U8.Display.fmt), Fmt.arg(args15[1], Str.Display.fmt)] satisfies Argument[];
+																	v8 = Fmt.compose([
+																		"",
+																		" ",
+																		"\n"
+																	], args16, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}, {
+																		arg: 1,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v8);
+																	live6 = false;
+																	dropGlue4(outer);
+																	const failure: Dyn<ErrorVtable> = {
+																		data: "broken",
+																		vtable: {
+																			source: (value: string) => {
+																				return null;
+																			},
+																			Error: { source: (value: string) => {
+																				return null;
+																			} },
+																			Debug: Str.Debug,
+																			Display: Str.Display
+																		}
+																	};
+																	{
+																		let unwound3 = false;
+																		try {
+																			let v9!: Arguments;
+																			const args17: [string] = [reported<Dyn<ErrorVtable>>(failure, { source: (value: Dyn<ErrorVtable>) => {
+																				return value.vtable.Error.source(value.data);
+																			} }, Dyn.Display as {
+																				readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+																			}, Dyn.Debug as {
+																				readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+																			}, (value: Dyn<ErrorVtable>): void => {
+																				Dyn.drop(value);
+																			})] satisfies [string];
+																			const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
+																			v9 = Fmt.compose(["", "\n"], args18, [{
+																				arg: 0,
+																				fill: " ",
+																				align: null,
+																				sign: null,
+																				alternate: false,
+																				zeroPad: false,
+																				width: null,
+																				precision: null,
+																				debugHex: null
+																			}]);
+																			print(v9);
+																			const vt10 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+																				return Future.Future.poll(value, deref(right));
+																			} };
+																			let pending: Dyn<{
+																				"poll"(value: unknown, right: Context): Poll<number>;
+																			} & {
+																				readonly Future: {
+																					"poll"(value: unknown, right: Context): Poll<number>;
+																				};
+																			} & {
+																				[Dyn.DROP_GLUE]?(value: never): void;
+																			}> = {
+																				data: Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+																					return 4;
+																				}),
+																				vtable: {
+																					...vt10,
+																					Future: vt10
+																				}
+																			};
+																			{
+																				let unwound2 = false;
+																				try {
+																					let v10!: Arguments;
+																					const args19: [Option<number>] = [polled(pending, { poll: (value: Dyn<{
+																						"poll"(value: unknown, right: Context): Poll<number>;
+																					} & {
+																						readonly Future: {
+																							"poll"(value: unknown, right: Context): Poll<number>;
+																						};
+																					} & {
+																						[Dyn.DROP_GLUE]?(value: never): void;
+																					}> | Ref<Dyn<{
+																						"poll"(value: unknown, right: Context): Poll<number>;
+																					} & {
+																						readonly Future: {
+																							"poll"(value: unknown, right: Context): Poll<number>;
+																						};
+																					} & {
+																						[Dyn.DROP_GLUE]?(value: never): void;
+																					}>>, right: Context) => {
+																						const object_ = deref(value);
+																						return object_.vtable.poll(object_.data, right);
+																					} }, (value: Dyn<{
+																						"poll"(value: unknown, right: Context): Poll<number>;
+																					} & {
+																						readonly Future: {
+																							"poll"(value: unknown, right: Context): Poll<number>;
+																						};
+																					} & {
+																						[Dyn.DROP_GLUE]?(value: never): void;
+																					}>): void => {
+																						Dyn.drop(value);
+																					})] satisfies [Option<number>];
+																					const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+																					v10 = Fmt.compose(["", "\n"], args20, [{
+																						arg: 0,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					}]);
+																					print(v10);
+																					print(Fmt.compose(["end\n"], [], []));
+																					return;
+																				} catch (thrown2) {
+																					unwound2 = true;
+																					unwinding(thrown2, () => {
+																						Dyn.drop(pending);
+																					});
+																					throw thrown2;
+																				} finally {
+																					if (!unwound2) {
+																						Dyn.drop(pending);
+																					}
+																				}
+																			}
+																		} catch (thrown3) {
+																			unwound3 = true;
+																			unwinding(thrown3, () => {
+																				Dyn.drop(failure);
+																			});
+																			throw thrown3;
+																		} finally {
+																			if (!unwound3) {
+																				Dyn.drop(failure);
+																			}
+																		}
+																	}
+																} catch (thrown4) {
+																	unwound4 = true;
+																	unwinding(thrown4, () => {
+																		if (live6) {
+																			dropGlue4(outer);
+																		}
+																	});
+																	throw thrown4;
+																} finally {
+																	if (!unwound4) {
+																		if (live6) {
+																			dropGlue4(outer);
+																		}
+																	}
+																}
+															}
+														} catch (thrown5) {
+															unwound5 = true;
+															unwinding(thrown5, () => {
+																dropGlue5(shows);
+															});
+															throw thrown5;
+														} finally {
+															if (!unwound5) {
+																dropGlue5(shows);
+															}
+														}
+													}
+												} catch (thrown6) {
+													unwound6 = true;
+													unwinding(thrown6, () => {
+														if (live4) {
+															dropGlue3(again);
+														}
+													});
+													throw thrown6;
+												} finally {
+													if (!unwound6) {
+														if (live4) {
+															dropGlue3(again);
+														}
+													}
+												}
+											}
+										} catch (thrown7) {
+											unwound7 = true;
+											unwinding(thrown7, () => {
+												if (live3) {
+													dropGlue3(shared);
+												}
+											});
+											throw thrown7;
+										} finally {
+											if (!unwound7) {
+												if (live3) {
+													dropGlue3(shared);
+												}
+											}
+										}
+									}
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										dropGlue6(labelled);
+									});
+									throw thrown8;
+								} finally {
+									if (!unwound8) {
+										dropGlue6(labelled);
+									}
+								}
+							}
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
+								if (live2) {
+									dropGlue2(passed);
+								}
+							});
+							throw thrown9;
+						} finally {
+							if (!unwound9) {
+								if (live2) {
+									dropGlue2(passed);
+								}
+							}
+						}
+					}
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
+						if (live) {
+							dropGlue1(loud);
+						}
+					});
+					throw thrown10;
+				} finally {
+					if (!unwound10) {
+						if (live) {
+							dropGlue1(loud);
+						}
+					}
+				}
+			}
+		} catch (thrown11) {
+			unwound11 = true;
+			unwinding(thrown11, () => {
+				dropGlue1(shown);
+			});
+			throw thrown11;
+		} finally {
+			if (!unwound11) {
+				dropGlue1(shown);
+			}
+		}
+	}
+}

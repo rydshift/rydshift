@@ -1,0 +1,206 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I64, U8, Char, Str, Fmt, Formatter, format, print, Vec } from "@rydshift/mirror";
+import type { Option, Result, Arguments, Argument, FmtError, SortLayout } from "@rydshift/mirror";
+function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function marked<T>(marker: undefined, layout0: SortLayout, drop0?: (value: T) => void): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [undefined] = [marker] satisfies [undefined];
+	const args2: Argument[] = [Fmt.arg(args[0], { fmt: (value: undefined, formatter: Formatter) => {
+		return Formatter.writeStr(formatter, "PhantomData<" + layout0.name + ">");
+	} }.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+type Tagged<T> = {
+	value: number;
+	marker: undefined;
+};
+export function fmt<T>(self: Tagged<T>, f: Formatter, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, layout0: SortLayout, drop0?: (value: T) => void): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Tagged", ["value", "marker"], [self.value, self.marker], [U8.Debug, { fmt: (value: undefined, formatter: Formatter) => {
+		return Formatter.writeStr(formatter, "PhantomData<" + layout0.name + ">");
+	} }]);
+}
+export function impl0<T>(dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, layout0: SortLayout, drop0?: (value: T) => void): {
+	readonly fmt: (value: Tagged<T>, formatter: Formatter) => unknown;
+} {
+	const record = { fmt: (arg0: Tagged<T>, arg1: Formatter) => {
+		return fmt<T>(arg0, arg1, dictionary1, layout0, drop0);
+	} };
+	return record;
+}
+function tagged<T>(value: number, drop0?: (value: T) => void): Tagged<T> {
+	return {
+		value,
+		marker: void 0
+	} satisfies Tagged<T>;
+}
+function nested<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
+	return marked<T[]>(void 0, layout0, (value: T[]): void => {
+		dropGlue0(value, drop0);
+	});
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [string] = [marked<number>(void 0, {
+		size: 1,
+		copy: true,
+		freeze: true,
+		name: "u8"
+	})] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string] = [marked<string>(void 0, {
+		size: 24,
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String"
+	})] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string] = [marked<Option<[number, string]>>(void 0, {
+		size: 24,
+		copy: true,
+		freeze: true,
+		name: "core::option::Option<(u8, &str)>"
+	})] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const three: Tagged<bigint> = tagged<bigint>(3);
+	let v4!: Arguments;
+	const args7: [number, Tagged<bigint>] = [three.value, three] satisfies [number, Tagged<bigint>];
+	const args8: Argument[] = [Fmt.arg(args7[1], impl0<bigint>(I64.Debug, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "i64"
+	}).fmt), Fmt.arg(args7[0], U8.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Tagged<string>] = [{
+		value: 1,
+		marker: void 0
+	} satisfies Tagged<string>] satisfies [Tagged<string>];
+	const args10: Argument[] = [Fmt.arg(args9[0], impl0<string>(Char.Debug, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "char"
+	}).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [string] = [nested<number>({
+		size: 24,
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<u16>"
+	})] satisfies [string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}

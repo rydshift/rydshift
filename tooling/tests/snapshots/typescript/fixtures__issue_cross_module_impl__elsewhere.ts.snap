@@ -1,0 +1,40 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I64, Fmt, format, panic } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+export type Level = {
+	readonly tag: "Low";
+} | {
+	readonly tag: "High";
+	0: bigint;
+};
+export const Level = { described: function(self: Level): string {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Low") {
+		matched = true;
+		return "low";
+	}
+	let by!: bigint;
+	if (!matched && true && self.tag === "High" && (by = self[0], true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [bigint] = [by] satisfies [bigint];
+		const args2: Argument[] = [Fmt.arg(args[0], I64.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["high by ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+} };

@@ -1,0 +1,80 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Str, Fmt, format } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { OFFSET, describeShort } from "./second.ts";
+var BASECell: {
+	v: number;
+} | undefined;
+export function BASE(): number {
+	if (BASECell === void 0) {
+		BASECell = { v: 7 };
+	}
+	return BASECell.v;
+}
+var DOUBLEDCell: {
+	v: number;
+} | undefined;
+export function DOUBLED(): number {
+	if (DOUBLEDCell === void 0) {
+		DOUBLEDCell = { v: U32.Mul.mul(OFFSET(), 2) };
+	}
+	return DOUBLEDCell.v;
+}
+export function describe(): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number, number, string] = [
+		BASE(),
+		DOUBLED(),
+		describeShort()
+	] satisfies [number, number, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[1], U32.Display.fmt),
+		Fmt.arg(args[2], Str.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"first ",
+		" ",
+		" ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = format(v2);
+	return v;
+}

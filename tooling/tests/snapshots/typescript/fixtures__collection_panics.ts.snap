@@ -1,0 +1,199 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Str, Fmt, print, Vec, Option, Range, HashMap, BTreeMap, VecDeque, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, RandomState } from "@rydshift/mirror";
+function sized(length: number): number[] {
+	return Iter.collectVec(Iter.map(Range.new(0, length), (index: number): number => {
+		return U32.cast(index, "usize");
+	}));
+}
+export function main(): undefined {
+	const values: number[] = sized(3);
+	let v!: Arguments;
+	const args: [Option<number>, Option<number>] = [Vec.get(values, 5), Vec.first(values)] satisfies [Option<number>, Option<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseIndex(): undefined {
+	const values: number[] = sized(3);
+	let v!: Arguments;
+	const args: [number] = [Vec.index(values, Vec.len(sized(5)))] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseRemove(): undefined {
+	let values: number[] = sized(2);
+	Vec.remove(values, Vec.len(sized(4)));
+	return;
+}
+export function panicCaseInsert(): undefined {
+	let values: number[] = sized(2);
+	Vec.insert(values, Vec.len(sized(3)), 9);
+	return;
+}
+export function panicCaseSwapRemove(): undefined {
+	let values: number[] = sized(2);
+	Vec.swapRemove(values, Vec.len(sized(2)));
+	return;
+}
+export function panicCaseSplitOff(): undefined {
+	let values: number[] = sized(2);
+	const _rest: number[] = Vec.splitOff(values, Vec.len(sized(3)));
+	return;
+}
+export function panicCaseDrain(): undefined {
+	let values: number[] = sized(3);
+	Vec.drain(values, Range.new(1, Vec.len(sized(5))));
+	return;
+}
+export function panicCaseSliceRange(): undefined {
+	const values: number[] = sized(4);
+	const end: number = Vec.len(sized(2));
+	let v!: Arguments;
+	const args: [number[]] = [Vec.indexRange(values, Range.new(3, end))] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseDequeIndex(): undefined {
+	const queue: VecDeque<number> = Iter.collectVecDeque(Vec.intoIter(sized(2), void 0, "positional"));
+	let v!: Arguments;
+	const args: [number] = [VecDeque.index(queue, Vec.len(sized(2)))] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseMapIndex(): undefined {
+	let map: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+		size: 32,
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, u32)"
+	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
+	HashMap.insert(map, Fmt.display("present", Str.Display.fmt), 1);
+	let v!: Arguments;
+	const args: [number] = [HashMap.index(map, "absent")] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseBtreeIndex(): undefined {
+	const map: BTreeMap<number, number> = Iter.collectBTreeMap(Iter.map(Vec.intoIter(sized(2), void 0, "positional"), (key: number): [number, number] => {
+		return [key, key] satisfies [number, number];
+	}), U32.Ord, U32.PartialEq, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "(u32, u32)"
+	});
+	let v!: Arguments;
+	const args: [number] = [BTreeMap.index(map, 7)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseChunksZero(): undefined {
+	const values: number[] = sized(4);
+	loop: for (const item of Vec.chunks(values, Vec.len(sized(0)))) {
+		const chunk: number[] = item;
+		let v!: Arguments;
+		const args: [number[]] = [chunk] satisfies [number[]];
+		const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+		v = Fmt.compose(["", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	return;
+}

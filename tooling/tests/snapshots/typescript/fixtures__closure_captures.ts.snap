@@ -1,0 +1,624 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Usize, Str, Fmt, Closure, print, Vec, unwinding, Tuple, Rc, Cell } from "@rydshift/mirror";
+import type { Arguments, Argument, Remade } from "@rydshift/mirror";
+function dropGlue0(value: Rc<Cell<number>>): void {
+	Rc.drop(value);
+}
+function dropGlue2(value: ((arg0: number) => undefined)[]): void {
+	Vec.dropEach(value, (element) => {
+		Closure.drop(element);
+	});
+}
+function dropGlue1(value: Bus): void {
+	dropGlue2(value.listeners);
+}
+function dropGlue3(value: Noisy): void {
+	drop(value);
+}
+type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Bus = {
+	listeners: ((arg0: number) => undefined)[];
+};
+const Bus = {
+	subscribe: function<Parameter0 extends (arg0: number) => undefined>(self: Bus, listener: Parameter0, drop0?: (value: Parameter0) => void): undefined {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				const s: ((arg0: number) => undefined)[] = self.listeners;
+				live = false;
+				Vec.push(s, listener);
+				return;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(listener);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(listener);
+						}
+					}
+				}
+			}
+		}
+	},
+	emit: function(self: Bus, value: number): undefined {
+		loop: for (const item of self.listeners) {
+			const listener: (arg0: number) => undefined = item;
+			listener(value);
+		}
+		return;
+	}
+};
+export function main(): undefined {
+	const total: Rc<Cell<number>> = Rc.new(Cell.new(0));
+	{
+		let unwound17 = false;
+		try {
+			let bus: Bus = { listeners: Vec.new() satisfies ((arg0: number) => undefined)[] } satisfies Bus;
+			let live = true;
+			{
+				let unwound16 = false;
+				try {
+					const listenerTotal: Rc<Cell<number>> = Rc.Clone<Cell<number>>().clone(total);
+					let live2 = true;
+					{
+						let unwound15 = false;
+						try {
+							const s: Bus = bus;
+							live2 = false;
+							const make = (listenerTotal2: Rc<Cell<number>>): Remade<(arg0: number) => undefined> => {
+								let owned = true;
+								return Closure.remade(Closure.owning((value: number): undefined => {
+									return Cell.set(listenerTotal2.value, I32.Add.add(Cell.get(listenerTotal2.value), value));
+								}, (): void => {
+									if (owned) {
+										dropGlue0(listenerTotal2);
+									}
+								}), (): Remade<(arg0: number) => undefined> => {
+									const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue0]).clone([listenerTotal2]);
+									return make(made[0]);
+								});
+							};
+							Bus.subscribe<Remade<(arg0: number) => undefined>>(s, make(listenerTotal), (value: Remade<(arg0: number) => undefined>): void => {
+								Closure.drop(value);
+							});
+							const tag: Noisy = { 0: "tag" } satisfies Noisy;
+							{
+								let unwound14 = false;
+								try {
+									const s2: Bus = bus;
+									const tag2: string = tag[0];
+									Bus.subscribe<(arg0: number) => undefined>(s2, (value2: number): undefined => {
+										let v!: Arguments;
+										const args: [string, number] = [tag2, value2] satisfies [string, number];
+										const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+										v = Fmt.compose([
+											"",
+											" saw ",
+											"\n"
+										], args2, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}, {
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v);
+										return;
+									});
+									let v2!: Arguments;
+									const args3: [number] = [Rc.strongCount(total)] satisfies [number];
+									const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+									v2 = Fmt.compose(["count ", "\n"], args4, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v2);
+									Bus.emit(bus, 3);
+									Bus.emit(bus, 4);
+									let v3!: Arguments;
+									const args5: [number] = [Cell.get(total.value)] satisfies [number];
+									const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+									v3 = Fmt.compose(["total ", "\n"], args6, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v3);
+									live = false;
+									dropGlue1(bus);
+									let v4!: Arguments;
+									const args7: [number] = [Rc.strongCount(total)] satisfies [number];
+									const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+									v4 = Fmt.compose(["count ", "\n"], args8, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v4);
+									const first: Noisy = { 0: "first" } satisfies Noisy;
+									{
+										let unwound13 = false;
+										try {
+											const second: Noisy = { 0: "second" } satisfies Noisy;
+											{
+												let unwound12 = false;
+												try {
+													const first2: string = first[0];
+													const holder: () => undefined = (): undefined => {
+														let v5!: Arguments;
+														const args9: [string] = [first2] satisfies [string];
+														const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+														v5 = Fmt.compose(["holding ", "\n"], args10, [{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}]);
+														print(v5);
+														return;
+													};
+													holder();
+													print(Fmt.compose(["before scope end\n"], [], []));
+													const borrowed: () => undefined = (): undefined => {
+														let v6!: Arguments;
+														const args11: [string] = [second[0]] satisfies [string];
+														const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+														v6 = Fmt.compose(["borrowing ", "\n"], args12, [{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}]);
+														print(v6);
+														return;
+													};
+													borrowed();
+													const once: Noisy = { 0: "once" } satisfies Noisy;
+													let live3 = true;
+													{
+														let unwound11 = false;
+														try {
+															live3 = false;
+															const once2: Noisy = once;
+															let owned2 = true;
+															const consume: () => undefined = Closure.owning((): undefined => {
+																owned2 = false;
+																const taken: Noisy = once2;
+																{
+																	let unwound = false;
+																	try {
+																		let v7!: Arguments;
+																		const args13: [string] = [taken[0]] satisfies [string];
+																		const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+																		v7 = Fmt.compose(["took ", "\n"], args14, [{
+																			arg: 0,
+																			fill: " ",
+																			align: null,
+																			sign: null,
+																			alternate: false,
+																			zeroPad: false,
+																			width: null,
+																			precision: null,
+																			debugHex: null
+																		}]);
+																		print(v7);
+																		return;
+																	} catch (thrown) {
+																		unwound = true;
+																		unwinding(thrown, () => {
+																			dropGlue3(taken);
+																		});
+																		throw thrown;
+																	} finally {
+																		if (!unwound) {
+																			dropGlue3(taken);
+																		}
+																	}
+																}
+															}, (): void => {
+																if (owned2) {
+																	dropGlue3(once2);
+																}
+															});
+															let live4 = true;
+															{
+																let unwound10 = false;
+																try {
+																	live4 = false;
+																	const once3: () => undefined = consume;
+																	{
+																		let unwound2 = false;
+																		try {
+																			once3();
+																		} catch (thrown2) {
+																			unwound2 = true;
+																			unwinding(thrown2, () => {
+																				Closure.drop(once3);
+																			});
+																			throw thrown2;
+																		} finally {
+																			if (!unwound2) {
+																				Closure.drop(once3);
+																			}
+																		}
+																	}
+																	const kept: Noisy = { 0: "kept" } satisfies Noisy;
+																	let live5 = true;
+																	{
+																		let unwound9 = false;
+																		try {
+																			const moved: Noisy = { 0: "moved" } satisfies Noisy;
+																			let live6 = true;
+																			{
+																				let unwound8 = false;
+																				try {
+																					live5 = false;
+																					live6 = false;
+																					const kept2: Noisy = kept;
+																					const moved2: Noisy = moved;
+																					let owned3 = true;
+																					let owned4 = true;
+																					const finish: () => undefined = Closure.owning((): undefined => {
+																						const _borrow: Noisy = kept2;
+																						owned4 = false;
+																						dropGlue3(moved2);
+																						print(Fmt.compose(["finishing\n"], [], []));
+																						return;
+																					}, (): void => {
+																						if (owned3) {
+																							dropGlue3(kept2);
+																						}
+																						if (owned4) {
+																							dropGlue3(moved2);
+																						}
+																					});
+																					let live7 = true;
+																					{
+																						let unwound7 = false;
+																						try {
+																							print(Fmt.compose(["before finish\n"], [], []));
+																							live7 = false;
+																							const once4: () => undefined = finish;
+																							{
+																								let unwound3 = false;
+																								try {
+																									once4();
+																								} catch (thrown3) {
+																									unwound3 = true;
+																									unwinding(thrown3, () => {
+																										Closure.drop(once4);
+																									});
+																									throw thrown3;
+																								} finally {
+																									if (!unwound3) {
+																										Closure.drop(once4);
+																									}
+																								}
+																							}
+																							print(Fmt.compose(["after finish\n"], [], []));
+																							let v8!: () => number;
+																							const held: Noisy = { 0: "held" } satisfies Noisy;
+																							let live8 = true;
+																							{
+																								let unwound4 = false;
+																								try {
+																									live8 = false;
+																									const held2: Noisy = held;
+																									let owned5 = true;
+																									v8 = Closure.owning((): number => {
+																										const _borrow2: Noisy = held2;
+																										return 5;
+																									}, (): void => {
+																										if (owned5) {
+																											dropGlue3(held2);
+																										}
+																									});
+																								} catch (thrown4) {
+																									unwound4 = true;
+																									unwinding(thrown4, () => {
+																										if (live8) {
+																											dropGlue3(held);
+																										}
+																									});
+																									throw thrown4;
+																								} finally {
+																									if (!unwound4) {
+																										if (live8) {
+																											dropGlue3(held);
+																										}
+																									}
+																								}
+																							}
+																							const boxed: () => number = v8;
+																							let live9 = true;
+																							{
+																								let unwound6 = false;
+																								try {
+																									let v9!: Arguments;
+																									live9 = false;
+																									const once5: () => number = boxed;
+																									let v10!: number;
+																									{
+																										let unwound5 = false;
+																										try {
+																											v10 = once5();
+																										} catch (thrown5) {
+																											unwound5 = true;
+																											unwinding(thrown5, () => {
+																												Closure.drop(once5);
+																											});
+																											throw thrown5;
+																										} finally {
+																											if (!unwound5) {
+																												Closure.drop(once5);
+																											}
+																										}
+																									}
+																									const args15: [number] = [v10] satisfies [number];
+																									const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt)] satisfies Argument[];
+																									v9 = Fmt.compose(["boxed ", "\n"], args16, [{
+																										arg: 0,
+																										fill: " ",
+																										align: null,
+																										sign: null,
+																										alternate: false,
+																										zeroPad: false,
+																										width: null,
+																										precision: null,
+																										debugHex: null
+																									}]);
+																									print(v9);
+																									print(Fmt.compose(["end\n"], [], []));
+																									return;
+																								} catch (thrown6) {
+																									unwound6 = true;
+																									unwinding(thrown6, () => {
+																										if (live9) {
+																											Closure.drop(boxed);
+																										}
+																									});
+																									throw thrown6;
+																								} finally {
+																									if (!unwound6) {
+																										if (live9) {
+																											Closure.drop(boxed);
+																										}
+																									}
+																								}
+																							}
+																						} catch (thrown7) {
+																							unwound7 = true;
+																							unwinding(thrown7, () => {
+																								if (live7) {
+																									Closure.drop(finish);
+																								}
+																							});
+																							throw thrown7;
+																						} finally {
+																							if (!unwound7) {
+																								if (live7) {
+																									Closure.drop(finish);
+																								}
+																							}
+																						}
+																					}
+																				} catch (thrown8) {
+																					unwound8 = true;
+																					unwinding(thrown8, () => {
+																						if (live6) {
+																							dropGlue3(moved);
+																						}
+																					});
+																					throw thrown8;
+																				} finally {
+																					if (!unwound8) {
+																						if (live6) {
+																							dropGlue3(moved);
+																						}
+																					}
+																				}
+																			}
+																		} catch (thrown9) {
+																			unwound9 = true;
+																			unwinding(thrown9, () => {
+																				if (live5) {
+																					dropGlue3(kept);
+																				}
+																			});
+																			throw thrown9;
+																		} finally {
+																			if (!unwound9) {
+																				if (live5) {
+																					dropGlue3(kept);
+																				}
+																			}
+																		}
+																	}
+																} catch (thrown10) {
+																	unwound10 = true;
+																	unwinding(thrown10, () => {
+																		if (live4) {
+																			Closure.drop(consume);
+																		}
+																	});
+																	throw thrown10;
+																} finally {
+																	if (!unwound10) {
+																		if (live4) {
+																			Closure.drop(consume);
+																		}
+																	}
+																}
+															}
+														} catch (thrown11) {
+															unwound11 = true;
+															unwinding(thrown11, () => {
+																if (live3) {
+																	dropGlue3(once);
+																}
+															});
+															throw thrown11;
+														} finally {
+															if (!unwound11) {
+																if (live3) {
+																	dropGlue3(once);
+																}
+															}
+														}
+													}
+												} catch (thrown12) {
+													unwound12 = true;
+													unwinding(thrown12, () => {
+														dropGlue3(second);
+													});
+													throw thrown12;
+												} finally {
+													if (!unwound12) {
+														dropGlue3(second);
+													}
+												}
+											}
+										} catch (thrown13) {
+											unwound13 = true;
+											unwinding(thrown13, () => {
+												dropGlue3(first);
+											});
+											throw thrown13;
+										} finally {
+											if (!unwound13) {
+												dropGlue3(first);
+											}
+										}
+									}
+								} catch (thrown14) {
+									unwound14 = true;
+									unwinding(thrown14, () => {
+										dropGlue3(tag);
+									});
+									throw thrown14;
+								} finally {
+									if (!unwound14) {
+										dropGlue3(tag);
+									}
+								}
+							}
+						} catch (thrown15) {
+							unwound15 = true;
+							unwinding(thrown15, () => {
+								if (live2) {
+									dropGlue0(listenerTotal);
+								}
+							});
+							throw thrown15;
+						} finally {
+							if (!unwound15) {
+								if (live2) {
+									dropGlue0(listenerTotal);
+								}
+							}
+						}
+					}
+				} catch (thrown16) {
+					unwound16 = true;
+					unwinding(thrown16, () => {
+						if (live) {
+							dropGlue1(bus);
+						}
+					});
+					throw thrown16;
+				} finally {
+					if (!unwound16) {
+						if (live) {
+							dropGlue1(bus);
+						}
+					}
+				}
+			}
+		} catch (thrown17) {
+			unwound17 = true;
+			unwinding(thrown17, () => {
+				dropGlue0(total);
+			});
+			throw thrown17;
+		} finally {
+			if (!unwound17) {
+				dropGlue0(total);
+			}
+		}
+	}
+}

@@ -1,0 +1,851 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U8, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, panic, unwinding, RangeFull, Iter, Cow } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function dropGlue1(value: Loud[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue2(value: Cow<Loud[], Loud[]>): void {
+	if (value.tag === "Owned") {
+		dropGlue1(value[0]);
+	}
+}
+function dropGlue3(value: Loud[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue4(value: Loud[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+type Point = {
+	x: number;
+	y: number;
+};
+export function clone(self: Point): Point {
+	return {
+		x: I32.Clone.clone(self.x),
+		y: I32.Clone.clone(self.y)
+	} satisfies Point;
+}
+export const impl0 = { clone: (arg0: Point) => {
+	return clone(arg0);
+} };
+export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
+}
+export const impl1 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function eq(self: Point, other: Point): boolean {
+	return I32.PartialEq.eq(self.x, other.x) && I32.PartialEq.eq(self.y, other.y);
+}
+export const impl3 = { eq: (arg0: Point, arg1: Point) => {
+	return eq(arg0, arg1);
+} };
+export function fmt2(self: Point, formatter: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = formatter;
+	let v!: Arguments;
+	const args: [number, number] = [self.x, self.y] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"(",
+		", ",
+		")"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export const impl4 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+type Loud = {
+	0: string;
+};
+export function fmt3(self: Loud, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [Str.Debug]);
+}
+export const impl5 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export function eq2(self: Loud, other: Loud): boolean {
+	return Str.PartialEq.eq(self[0], other[0]);
+}
+export const impl7 = { eq: (arg0: Loud, arg1: Loud) => {
+	return eq2(arg0, arg1);
+} };
+export function clone2(self: Loud): Loud {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["clone ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return { 0: self[0] } satisfies Loud;
+}
+export const impl8 = { clone: (arg0: Loud) => {
+	return clone2(arg0);
+} };
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function kind<
+	B,
+	Associated0
+>(self: Cow<B, Associated0>, dictionary1: {
+	readonly toOwned: (value: B) => Associated0;
+} & {
+	readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	readonly fmt: (value: B, formatter: Formatter) => unknown;
+}, dictionary3: {
+	readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+}, drop0?: (value: B) => void): string {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Borrowed" && true) {
+		matched = true;
+		return "borrowed";
+	}
+	if (!matched && true && self.tag === "Owned" && true) {
+		matched = true;
+		return "owned";
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function shown<
+	B,
+	Associated0
+>(self: Cow<B, Associated0>, dictionary1: {
+	readonly toOwned: (value: B) => Associated0;
+} & {
+	readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	readonly fmt: (value: B, formatter: Formatter) => unknown;
+}, dictionary3: {
+	readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+}, drop0?: (value: B) => void): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, Cow<B, Associated0>] = [kind(self, dictionary1, dictionary2, dictionary3, drop0), self] satisfies [string, Cow<B, Associated0>];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Cow.Debug(dictionary2, dictionary1, dictionary3).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function impl10<
+	B,
+	Associated1
+>(dictionary1: {
+	readonly toOwned: (value: B) => Associated1;
+} & {
+	readonly Owned_drop?: ((value: Associated1) => void) | undefined;
+}, dictionary2: {
+	readonly fmt: (value: B, formatter: Formatter) => unknown;
+}, dictionary3: {
+	readonly fmt: (value: Associated1, formatter: Formatter) => unknown;
+}, drop0?: (value: B) => void): {
+	"kind"(arg0: Cow<B, Associated1>): string;
+	"shown"(arg0: Cow<B, Associated1>): string;
+} {
+	const record = {
+		kind: (arg0: Cow<B, Associated1>) => {
+			return kind(arg0, dictionary1, dictionary2, dictionary3, drop0);
+		},
+		shown: (arg0: Cow<B, Associated1>) => {
+			return shown(arg0, dictionary1, dictionary2, dictionary3, drop0);
+		}
+	};
+	return record;
+}
+function names(names2: Cow<string[], string[]>): number {
+	return Vec.len(Cow.deref(names2));
+}
+export function main(): undefined {
+	const listed: string[] = ["a", "b"] satisfies string[];
+	const borrowed: Cow<string[], string[]> = {
+		tag: "Borrowed",
+		0: listed
+	};
+	const owned: Cow<string[], string[]> = {
+		tag: "Owned",
+		0: ["c"] satisfies string[]
+	};
+	let v!: Arguments;
+	const args: [number, number] = [names(Cow.Clone({ toOwned: (value: string[]) => {
+		return Vec.toVec(value, Str.Clone);
+	} }).clone(borrowed)), names(Cow.Clone({ toOwned: (value: string[]) => {
+		return Vec.toVec(value, Str.Clone);
+	} }).clone(owned))] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string, string] = [shown(borrowed, { toOwned: (value: string[]) => {
+		return Vec.toVec(value, Str.Clone);
+	} }, Vec.Debug(Str.Debug), Vec.Debug(Str.Debug)), shown(owned, { toOwned: (value: string[]) => {
+		return Vec.toVec(value, Str.Clone);
+	} }, Vec.Debug(Str.Debug), Vec.Debug(Str.Debug))] satisfies [string, string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const same: Cow<string[], string[]> = {
+		tag: "Owned",
+		0: Vec.Clone(Str.Clone).clone(listed)
+	};
+	let v3!: Arguments;
+	const args5: [boolean] = [Cow.PartialEq(Vec.PartialEq(Str.PartialEq), { toOwned: (value: string[]) => {
+		return Vec.toVec(value, Str.Clone);
+	} }, { toOwned: (value: string[]) => {
+		return Vec.toVec(value, Str.Clone);
+	} }).eq(borrowed, same)] satisfies [boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let changed: Cow<string[], string[]> = Cow.Clone({ toOwned: (value: string[]) => {
+		return Vec.toVec(value, Str.Clone);
+	} }).clone(borrowed);
+	Vec.push(Cow.toMut(changed, { toOwned: (value: string[]) => {
+		return Vec.toVec(value, Str.Clone);
+	} }), "z");
+	let v4!: Arguments;
+	const args7: [string, Cow<string[], string[]>, string[]] = [
+		kind(changed, { toOwned: (value: string[]) => {
+			return Vec.toVec(value, Str.Clone);
+		} }, Vec.Debug(Str.Debug), Vec.Debug(Str.Debug)),
+		changed,
+		listed
+	] satisfies [string, Cow<string[], string[]>, string[]];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Str.Display.fmt),
+		Fmt.arg(args7[1], Cow.Debug(Vec.Debug(Str.Debug), { toOwned: (value: string[]) => {
+			return Vec.toVec(value, Str.Clone);
+		} }, Vec.Debug(Str.Debug)).fmt),
+		Fmt.arg(args7[2], Vec.Debug(Str.Debug).fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	const point: Point = {
+		x: 1,
+		y: 2
+	} satisfies Point;
+	const cow: Cow<Point, Point> = {
+		tag: "Borrowed",
+		0: point
+	};
+	let v5!: Arguments;
+	const args9: [number, Cow<Point, Point>] = [I32.Add.add(Cow.deref(cow).x, Cow.deref(cow).y), cow] satisfies [number, Cow<Point, Point>];
+	const args10: Argument[] = [
+		Fmt.arg(args9[1], Cow.Display(impl4, { toOwned: (value: Point) => {
+			return impl0.clone(value);
+		} }, impl4).fmt),
+		Fmt.arg(args9[1], Cow.Debug(impl1, { toOwned: (value: Point) => {
+			return impl0.clone(value);
+		} }, impl1).fmt),
+		Fmt.arg(args9[0], I32.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let moved: Cow<Point, Point> = Cow.Clone({ toOwned: (value: Point) => {
+		return impl0.clone(value);
+	} }).clone(cow);
+	Cow.toMut(moved, { toOwned: (value: Point) => {
+		return impl0.clone(value);
+	} }).x = 10;
+	let v6!: Arguments;
+	const args11: [string, Cow<Point, Point>, Point] = [
+		kind(moved, { toOwned: (value: Point) => {
+			return impl0.clone(value);
+		} }, impl1, impl1),
+		moved,
+		point
+	] satisfies [string, Cow<Point, Point>, Point];
+	const args12: Argument[] = [
+		Fmt.arg(args11[1], Cow.Display(impl4, { toOwned: (value: Point) => {
+			return impl0.clone(value);
+		} }, impl4).fmt),
+		Fmt.arg(args11[2], impl4.fmt),
+		Fmt.arg(args11[0], Str.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Point] = [Cow.intoOwned(cow, { toOwned: (value: Point) => {
+		return impl0.clone(value);
+	} })] satisfies [Point];
+	const args14: Argument[] = [Fmt.arg(args13[0], impl1.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const fromSlice: Cow<number[], number[]> = {
+		tag: "Borrowed",
+		0: Vec.indexRange([1, 2] satisfies number[], RangeFull.new())
+	};
+	const fromVec: Cow<number[], number[]> = {
+		tag: "Owned",
+		0: [3] satisfies number[]
+	};
+	const kept: number[] = [4] satisfies number[];
+	const fromBorrowedVec: Cow<number[], number[]> = {
+		tag: "Borrowed",
+		0: kept
+	};
+	let v8!: Arguments;
+	const args15: [string, string, string] = [
+		kind(fromSlice, { toOwned: (value: number[]) => {
+			return Vec.toVec(value, U8.Clone);
+		} }, Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)),
+		kind(fromVec, { toOwned: (value: number[]) => {
+			return Vec.toVec(value, U8.Clone);
+		} }, Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)),
+		kind(fromBorrowedVec, { toOwned: (value: number[]) => {
+			return Vec.toVec(value, U8.Clone);
+		} }, Vec.Debug(U8.Debug), Vec.Debug(U8.Debug))
+	] satisfies [string, string, string];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], Str.Display.fmt),
+		Fmt.arg(args15[1], Str.Display.fmt),
+		Fmt.arg(args15[2], Str.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	const empty: Cow<number[], number[]> = Cow.Default<number[], number[]>({ toOwned: (value: number[]) => {
+		return Vec.toVec(value, U8.Clone);
+	} }, Vec.Default<number>()).default() satisfies Cow<number[], number[]>;
+	let v9!: Arguments;
+	const args17: [string, Cow<number[], number[]>] = [kind(empty, { toOwned: (value: number[]) => {
+		return Vec.toVec(value, U8.Clone);
+	} }, Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)), empty] satisfies [string, Cow<number[], number[]>];
+	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt), Fmt.arg(args17[1], Cow.Debug(Vec.Debug(U8.Debug), { toOwned: (value: number[]) => {
+		return Vec.toVec(value, U8.Clone);
+	} }, Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const loud: Loud[] = [{ 0: "kept" } satisfies Loud] satisfies Loud[];
+	{
+		let unwound4 = false;
+		try {
+			const lent: Cow<Loud[], Loud[]> = {
+				tag: "Borrowed",
+				0: loud
+			};
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					live = false;
+					const made: Loud[] = Cow.intoOwned(lent, {
+						toOwned: (value: Loud[]) => {
+							return Vec.toVec(value, impl8, dropGlue0);
+						},
+						Owned_drop: dropGlue1
+					});
+					{
+						let unwound = false;
+						try {
+							let v10!: Arguments;
+							const args19: [number] = [Vec.len(made)] satisfies [number];
+							const args20: Argument[] = [Fmt.arg(args19[0], Usize.Display.fmt)] satisfies Argument[];
+							v10 = Fmt.compose(["made ", "\n"], args20, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v10);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue1(made);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue1(made);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue2(lent);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue2(lent);
+						}
+					}
+				}
+			}
+			let owning: Cow<Loud[], Loud[]> = {
+				tag: "Borrowed",
+				0: loud
+			};
+			{
+				let unwound3 = false;
+				try {
+					Cow.toMut(owning, {
+						toOwned: (value: Loud[]) => {
+							return Vec.toVec(value, impl8, dropGlue0);
+						},
+						Owned_drop: dropGlue1
+					});
+					Cow.toMut(owning, {
+						toOwned: (value: Loud[]) => {
+							return Vec.toVec(value, impl8, dropGlue0);
+						},
+						Owned_drop: dropGlue1
+					});
+					let v11!: Arguments;
+					const args21: [string] = [kind(owning, {
+						toOwned: (value: Loud[]) => {
+							return Vec.toVec(value, impl8, dropGlue0);
+						},
+						Owned_drop: dropGlue1
+					}, Vec.Debug(impl5), Vec.Debug(impl5), dropGlue3)] satisfies [string];
+					const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt)] satisfies Argument[];
+					v11 = Fmt.compose(["owning ", "\n"], args22, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v11);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue2(owning);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue2(owning);
+					}
+				}
+			}
+			const words: string[] = Iter.collectVec(Iter.map(Vec.intoIter(["a", "bc"] satisfies string[], void 0, "positional"), (value: string): string => {
+				return value;
+			}));
+			const made2: string[] = Iter.collectVec(Iter.map(Vec.intoIter(["def"] satisfies string[]), (value2: string): string => {
+				return value2;
+			}));
+			const text: string = "ghij";
+			const lengths: number = Iter.sum(Iter.map(Iter.chain(Vec.iter(words), made2, void 0, "coercible"), (word: string): number => {
+				return Str.len(word);
+			}), Usize);
+			let v12!: Arguments;
+			const args23: [string[], string[], string, number] = [
+				words,
+				made2,
+				text,
+				lengths
+			] satisfies [string[], string[], string, number];
+			const args24: Argument[] = [
+				Fmt.arg(args23[0], Vec.Debug(Str.Debug).fmt),
+				Fmt.arg(args23[1], Vec.Debug(Str.Debug).fmt),
+				Fmt.arg(args23[2], Str.Display.fmt),
+				Fmt.arg(args23[3], Usize.Display.fmt)
+			] satisfies Argument[];
+			v12 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				" ",
+				"\n"
+			], args24, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v12);
+			print(Fmt.compose(["end\n"], [], []));
+			return;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue4(loud);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue4(loud);
+			}
+		}
+	}
+}

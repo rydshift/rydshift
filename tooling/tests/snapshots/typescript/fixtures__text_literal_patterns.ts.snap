@@ -1,0 +1,122 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Usize, Str, Fmt, print, some, panic } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+function classify(word: string): string {
+	let matched: boolean = false;
+	if (!matched && word === "") {
+		matched = true;
+		return "empty";
+	}
+	if (!matched && (false || word === "yes" || word === "y")) {
+		matched = true;
+		return "agreed";
+	}
+	if (!matched && word === "héllo") {
+		matched = true;
+		return "greeting";
+	}
+	if (!matched && word === "🦀") {
+		matched = true;
+		return "crab";
+	}
+	let other!: string;
+	if (!matched && (other = word, true)) {
+		if (Str.startsWith(other, "#")) {
+			matched = true;
+			return "comment";
+		}
+	}
+	let other2!: string;
+	if (!matched && (other2 = word, true)) {
+		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Str.len(other2), 5);
+		if (false || ordering === "Greater") {
+			matched = true;
+			return "long";
+		}
+	}
+	if (!matched && true) {
+		matched = true;
+		return "other";
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function main(): undefined {
+	loop: for (const item of [
+		"",
+		"yes",
+		"y",
+		"héllo",
+		"hello",
+		"🦀",
+		"#note",
+		"lengthy",
+		"no"
+	] satisfies string[]) {
+		const word: string = item;
+		let v!: Arguments;
+		const args: [string, string] = [classify(word), word] satisfies [string, string];
+		const args2: Argument[] = [Fmt.arg(args[1], Str.Debug.fmt), Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	const owned: string = "yes";
+	let v2!: Arguments;
+	const args3: [string] = [classify(owned)] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const pair: [string, number] = ["a", 1] satisfies [string, number];
+	let matched: boolean = false;
+	if (!matched && true && pair[0] === "a" && pair[1] === 1) {
+		matched = true;
+		print(Fmt.compose(["a one\n"], [], []));
+	}
+	if (!matched && true) {
+		matched = true;
+		print(Fmt.compose(["something else\n"], [], []));
+	}
+	if (!matched) {
+		panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const maybe: Option<string> = some("y");
+	if (true && maybe !== null && maybe === "y") {
+		print(Fmt.compose(["some y\n"], [], []));
+		return;
+	}
+}

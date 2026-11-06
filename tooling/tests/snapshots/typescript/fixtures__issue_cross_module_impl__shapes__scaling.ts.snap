@@ -1,0 +1,16 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I64 } from "@rydshift/mirror";
+var FACTORCell: {
+	v: bigint;
+} | undefined;
+export function FACTOR(): bigint {
+	if (FACTORCell === void 0) {
+		FACTORCell = { v: 3n };
+	}
+	return FACTORCell.v;
+}
+export function bounded(value: bigint): bigint {
+	return I64.clamp(value, -100n, 100n);
+}

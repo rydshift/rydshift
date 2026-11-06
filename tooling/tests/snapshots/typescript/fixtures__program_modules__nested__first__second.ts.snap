@@ -1,0 +1,80 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Str, Fmt, format } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { ROOT } from "../../nested.ts";
+import { FIRST } from "../first.ts";
+import { VERSION } from "../../utilities.ts";
+import { map, scale } from "../../utilities/math.ts";
+export function report(value: number): string {
+	const mapped: number = map<number, number, (arg0: number) => number>(value, scale);
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, string, string, number] = [
+		VERSION(),
+		ROOT(),
+		FIRST(),
+		mapped
+	] satisfies [string, string, string, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[1], Str.Display.fmt),
+		Fmt.arg(args[2], Str.Display.fmt),
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[3], I32.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		"/",
+		"/",
+		":",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = format(v2);
+	return v;
+}

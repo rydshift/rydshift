@@ -1,0 +1,12 @@
+---
+source: tooling/tests/generated.rs
+---
+var VERSIONCell: {
+	v: string;
+} | undefined;
+export function VERSION(): string {
+	if (VERSIONCell === void 0) {
+		VERSIONCell = { v: "1.0" };
+	}
+	return VERSIONCell.v;
+}

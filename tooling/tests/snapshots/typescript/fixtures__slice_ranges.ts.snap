@@ -1,0 +1,298 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, Usize, Str, Fmt, print, Vec, Option, RangeInclusive, Range, RangeFrom, ref, VecDeque, RangeToInclusive, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+function values(): number[] {
+	return [
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[];
+}
+function span(start: number, end: number): Range<number> {
+	return Range.new(start, end);
+}
+function spanInclusive(start: number, end: number): RangeInclusive<number> {
+	return RangeInclusive.new(start, end, Usize);
+}
+export function main(): undefined {
+	let spent: RangeInclusive<number> = RangeInclusive.new(1, 2, Usize);
+	Iter.next(spent);
+	Iter.next(spent);
+	let v!: Arguments;
+	const args: [number[], RangeInclusive<number>] = [Vec.indexRange(values(), RangeInclusive.Clone(Usize.Clone).clone(spent)), spent] satisfies [number[], RangeInclusive<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args[1], RangeInclusive.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string] = [Str.sliceRange("abcd", RangeInclusive.Clone(Usize.Clone).clone(spent))] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number[]] = [Iter.collectVec(Vec.drain(values(), RangeInclusive.Clone(Usize.Clone).clone(spent)))] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Option<number[]>, Option<string>] = [Vec.getRange(values(), RangeInclusive.Clone(Usize.Clone).clone(spent)), Str.getRange("abcd", RangeInclusive.Clone(Usize.Clone).clone(spent))] satisfies [Option<number[]>, Option<string>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Vec.Debug(U8.Debug)).fmt), Fmt.arg(args7[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Option<number[]>, Option<string>] = [Vec.getRange(values(), Range.new(7, 9)), Str.getRange("abc", RangeInclusive.new(1, 3, Usize))] satisfies [Option<number[]>, Option<string>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Vec.Debug(U8.Debug)).fmt), Fmt.arg(args9[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number[], string] = [Vec.indexRange(values(), RangeInclusive.new(1, 3, Usize)), Str.sliceRange("héllo", RangeToInclusive.new(2))] satisfies [number[], string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args11[1], Str.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let text: string = "héllo";
+	const string_: Ref<string> = ref(() => {
+		return text;
+	}, (value: string) => {
+		text = value;
+	});
+	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 3));
+	string_.v = stringMutation[0];
+	const drained: string = Iter.collectString(stringMutation[1]);
+	let v7!: Arguments;
+	const args13: [string, string] = [drained, text] satisfies [string, string];
+	const args14: Argument[] = [Fmt.arg(args13[0], Str.Debug.fmt), Fmt.arg(args13[1], Str.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}
+export function panicCaseStartPastLength(): undefined {
+	Vec.indexRange(values(), Range.new(7, 9));
+	return;
+}
+export function panicCaseStartPastLengthBeforeEnd(): undefined {
+	Vec.indexRange(values(), span(6, 2));
+	return;
+}
+export function panicCaseStartPastEnd(): undefined {
+	Vec.indexRange(values(), span(3, 1));
+	return;
+}
+export function panicCaseInclusiveEndAtLength(): undefined {
+	Vec.indexRange(values(), RangeInclusive.new(1, 5, Usize));
+	return;
+}
+export function panicCaseInclusiveStartPastLength(): undefined {
+	Vec.indexRange(values(), spanInclusive(6, 5));
+	return;
+}
+export function panicCaseFromPastLength(): undefined {
+	Vec.indexRange(values(), RangeFrom.new(6, Usize.MAX));
+	return;
+}
+export function panicCaseToInclusivePastLength(): undefined {
+	Vec.indexRange(values(), RangeToInclusive.new(5));
+	return;
+}
+export function panicCaseDrainStartPastLength(): undefined {
+	Vec.drain(values(), span(6, 5));
+	return;
+}
+export function panicCaseDrainEndFirst(): undefined {
+	Vec.drain(values(), Range.new(7, 9));
+	return;
+}
+export function panicCaseDrainInclusive(): undefined {
+	Vec.drain(values(), RangeInclusive.new(1, 5, Usize));
+	return;
+}
+export function panicCaseDequeDrain(): undefined {
+	VecDeque.drain(VecDeque.from(values()), span(6, 5));
+	return;
+}
+export function panicCaseTextInclusiveEnd(): undefined {
+	Str.sliceRange("abc", RangeInclusive.new(1, 3, Usize));
+	return;
+}
+export function panicCaseTextInclusiveStart(): undefined {
+	Str.sliceRange("abc", RangeInclusive.new(4, 9, Usize));
+	return;
+}
+export function panicCaseTextDrainStart(): undefined {
+	let borrow: string = "é";
+	const string_: Ref<string> = ref(() => {
+		return borrow;
+	}, (value: string) => {
+		borrow = value;
+	});
+	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 2));
+	string_.v = stringMutation[0];
+	stringMutation[1];
+	return;
+}
+export function panicCaseTextDrainEnd(): undefined {
+	let borrow: string = "é";
+	const string_: Ref<string> = ref(() => {
+		return borrow;
+	}, (value: string) => {
+		borrow = value;
+	});
+	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(0, 1));
+	string_.v = stringMutation[0];
+	stringMutation[1];
+	return;
+}
+export function panicCaseTextDrainPast(): undefined {
+	let borrow: string = "ab";
+	const string_: Ref<string> = ref(() => {
+		return borrow;
+	}, (value: string) => {
+		borrow = value;
+	});
+	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 3));
+	string_.v = stringMutation[0];
+	stringMutation[1];
+	return;
+}

@@ -1,0 +1,50 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Fmt, format, Vec, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { BASE, DOUBLED } from "./first.ts";
+var OFFSETCell: {
+	v: number;
+} | undefined;
+export function OFFSET(): number {
+	if (OFFSETCell === void 0) {
+		OFFSETCell = { v: U32.Add.add(BASE(), 1) };
+	}
+	return OFFSETCell.v;
+}
+var TABLECell: {
+	v: number[];
+} | undefined;
+export function TABLE(): number[] {
+	if (TABLECell === void 0) {
+		TABLECell = { v: [
+			BASE(),
+			OFFSET(),
+			DOUBLED()
+		] satisfies number[] };
+	}
+	return TABLECell.v;
+}
+export function describeShort(): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number] = [OFFSET()] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["second ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function total(): number {
+	return Iter.sum(Vec.iter(TABLE()), U32);
+}

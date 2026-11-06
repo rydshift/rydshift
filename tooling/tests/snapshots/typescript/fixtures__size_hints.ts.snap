@@ -1,0 +1,708 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, Usize, Str, Fmt, print, Vec, some, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, Peekable, ArrayIter, UncountedIter, TextIter, FromFnIter, RepeatIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, FilterMapIter, EnumerateIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, InspectIter, FuseIter, CycleIter } from "@rydshift/mirror";
+function show<
+	I,
+	Associated0
+>(label: string, iterator: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: I) => number) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): undefined {
+	let v!: Arguments;
+	const args: [[number, Option<number>], string] = [Iter.sizeHint(Iter.fromRecord(iterator, dictionary1)), label] satisfies [[number, Option<number>], string];
+	const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		": ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function sources(): undefined {
+	const values: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5,
+		6
+	] satisfies number[];
+	show("slice", Vec.iter(values), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("range", Range.new(0, 10), {
+		next: (iterator: Range<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Range<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("range inclusive", RangeInclusive.new(0, 10, I32), {
+		next: (iterator: RangeInclusive<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RangeInclusive<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("range from", RangeFrom.new(5, I32.MAX), {
+		next: (iterator: RangeFrom<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RangeFrom<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("empty range", Range.new(Vec.len(values), 2), {
+		next: (iterator: Range<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Range<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("once", Iter.once(1), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("empty", Iter.empty<number>() satisfies ArrayIter<number>, {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("repeat", Iter.repeat(1, I32.Clone), {
+		next: (iterator: RepeatIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RepeatIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("repeat n", Iter.repeatN(1, 4, I32.Clone), {
+		next: (iterator: RepeatNIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RepeatNIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("from fn", Iter.fromFn((): Option<number> => {
+		return some(1);
+	}), {
+		next: (iterator: FromFnIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FromFnIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("successors", Iter.successors(some(1), (value: number): Option<number> => {
+		return some(I32.add(value, 1));
+	}), {
+		next: (iterator: SuccessorsIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: SuccessorsIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("option", Option.intoIter<number>(some(1)), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("none", Option.intoIter<number>(null), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("windows", Vec.windows(values, 2), {
+		next: (iterator: ArrayIter<number[]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number[]>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("chunks", Vec.chunks(values, 4), {
+		next: (iterator: ArrayIter<number[]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number[]>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("chunks exact", Vec.chunksExact(values, Usize.sub(Vec.len(values), 2)), {
+		next: (iterator: ArrayIter<number[]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number[]>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	return;
+}
+function text(): undefined {
+	const text2: string = "aé€😀";
+	let characters: TextIter<string> = Str.chars(text2);
+	show("chars", characters, {
+		next: (iterator: TextIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TextIter<string>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	Iter.next(characters);
+	Iter.nextBack(characters);
+	show("chars walked", characters, {
+		next: (iterator: TextIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TextIter<string>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("char indices", Str.charIndices(text2), {
+		next: (iterator: TextIter<[number, string]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TextIter<[number, string]>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("bytes", Str.bytes(text2), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("split", Str.split("a,b,c", ","), {
+		next: (iterator: UncountedIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<string>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("split whitespace", Str.splitWhitespace("a b"), {
+		next: (iterator: UncountedIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<string>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("lines", Str.lines("a\nb"), {
+		next: (iterator: UncountedIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<string>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("matches", Str.matches("abab", "ab"), {
+		next: (iterator: UncountedIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<string>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	let escaped: FlatMapIter<string, Iterable<string>, string> = Str.escapeDebug("a\n");
+	show("escape debug", escaped, {
+		next: (iterator: FlatMapIter<string, Iterable<string>, string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FlatMapIter<string, Iterable<string>, string>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	Iter.next(escaped);
+	Iter.next(escaped);
+	show("escape debug walked", escaped, {
+		next: (iterator: FlatMapIter<string, Iterable<string>, string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FlatMapIter<string, Iterable<string>, string>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	let owned: string = "héllo";
+	const string_: Ref<string> = ref(() => {
+		return owned;
+	}, (value: string) => {
+		owned = value;
+	});
+	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 4));
+	string_.v = stringMutation[0];
+	show("drain", stringMutation[1], {
+		next: (iterator: Iter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Iter<string>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	return;
+}
+function collections(): undefined {
+	const map: HashMap<number, number, RandomState> = Iter.collectHashMap(Iter.map(Range.new(0, 5), (key: number): [number, number] => {
+		return [key, key] satisfies [number, number];
+	}), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)"
+	}, HashMap.WIDE);
+	show("hash map", HashMap.iter(map), {
+		next: (iterator: ArrayIter<[number, number]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<[number, number]>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("hash map keys", HashMap.keys(map), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	const set: HashSet<number, RandomState> = Iter.collectHashSet(Range.new(0, 5), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	}, HashMap.WIDE);
+	const other: HashSet<number, RandomState> = Iter.collectHashSet(Range.new(3, 9), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	}, HashMap.WIDE);
+	show("hash set", HashSet.iter(set), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("union", HashSet.union(set, other), {
+		next: (iterator: ChainIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ChainIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("intersection", HashSet.intersection(set, other), {
+		next: (iterator: FilterIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FilterIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("difference", HashSet.difference(set, other), {
+		next: (iterator: FilterIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FilterIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("symmetric difference", HashSet.symmetricDifference(set, other), {
+		next: (iterator: ChainIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ChainIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	const tree: BTreeMap<number, number> = Iter.collectBTreeMap(Iter.map(Range.new(0, 8), (key2: number): [number, number] => {
+		return [key2, key2] satisfies [number, number];
+	}), I32.Ord, I32.PartialEq, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)"
+	});
+	show("btree map", BTreeMap.iter(tree), {
+		next: (iterator: ArrayIter<[number, number]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<[number, number]>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("btree range", BTreeMap.range(tree, Range.new(2, 5), I32.PartialOrd, I32.PartialEq), {
+		next: (iterator: UncountedIter<[number, number]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<[number, number]>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	const ordered: BTreeSet<number> = Iter.collectBTreeSet(Range.new(0, 8), I32.Ord, I32.PartialOrd, I32.PartialEq, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	});
+	show("btree set range", BTreeSet.range(ordered, RangeFrom.new(1, I32.MAX), I32.PartialOrd, I32.PartialEq), {
+		next: (iterator: UncountedIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	const deque: VecDeque<number> = Iter.collectVecDeque(Range.new(0, 4));
+	show("deque", VecDeque.iter(deque), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	return;
+}
+function adapters(): undefined {
+	const values: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5,
+		6,
+		7,
+		8
+	] satisfies number[];
+	show("map", Iter.map(Vec.iter(values), (value: number): number => {
+		return I32.mul(value, 2);
+	}), {
+		next: (iterator: MapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<number, number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("filter", Iter.filter(Vec.iter(values), (value2: number): boolean => {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value2, 2);
+		return false || ordering === "Greater";
+	}), {
+		next: (iterator: FilterIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FilterIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("filter map", Iter.filterMap(Vec.iter(values), (value3: number): Option<number> => {
+		return U32.checkedSub(U32.cast(value3, "i32"), 3);
+	}), {
+		next: (iterator: FilterMapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FilterMapIter<number, number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("take", Iter.take(Vec.iter(values), 3), {
+		next: (iterator: TakeIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TakeIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("take past", Iter.take(Vec.iter(values), Usize.Mul.mul(Vec.len(values), 4)), {
+		next: (iterator: TakeIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TakeIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("take of infinite", Iter.take(RangeFrom.new(0, I32.MAX), 5), {
+		next: (iterator: TakeIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TakeIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("skip", Iter.skip(Vec.iter(values), 3), {
+		next: (iterator: SkipIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: SkipIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("skip past", Iter.skip(Vec.iter(values), Usize.Mul.mul(Vec.len(values), 4)), {
+		next: (iterator: SkipIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: SkipIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("step by", Iter.stepBy(Vec.iter(values), 3), {
+		next: (iterator: StepByIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: StepByIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("chain", Iter.chain(Vec.iter(values), Vec.iter(values)), {
+		next: (iterator: ChainIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ChainIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("chain of infinite", Iter.chain(RangeFrom.new(0, I32.MAX), Range.new(0, 3)), {
+		next: (iterator: ChainIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ChainIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("zip", Iter.zip(Vec.iter(values), Range.new(0, 3)), {
+		next: (iterator: ZipIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ZipIter<number, number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("zip of infinite", Iter.zip(RangeFrom.new(0, I32.MAX), RangeFrom.new(5, I32.MAX)), {
+		next: (iterator: ZipIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ZipIter<number, number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("enumerate", Iter.enumerate(Vec.iter(values)), {
+		next: (iterator: EnumerateIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: EnumerateIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("take while", Iter.takeWhile(Vec.iter(values), (value4: number): boolean => {
+		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(value4, 4);
+		return false || ordering2 === "Less";
+	}), {
+		next: (iterator: TakeWhileIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TakeWhileIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("skip while", Iter.skipWhile(Vec.iter(values), (value5: number): boolean => {
+		const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(value5, 4);
+		return false || ordering3 === "Less";
+	}), {
+		next: (iterator: SkipWhileIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: SkipWhileIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("map while", Iter.mapWhile(Vec.iter(values), (value6: number): Option<number> => {
+		return some(value6);
+	}), {
+		next: (iterator: MapWhileIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapWhileIter<number, number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("scan", Iter.scan<number, number, number>(Vec.iter(values), 0, (total: Ref<number>, value7: number): Option<number> => {
+		const target: Ref<number> = total;
+		target.v = I32.add(target.v, value7);
+		return some(total.v);
+	}), {
+		next: (iterator: ScanIter<number, number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ScanIter<number, number, number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("flat map", Iter.flatMap<number, number[], number>(Vec.iter(values), (value8: number): number[] => {
+		return Vec.fromElem(value8, 2, I32.Clone);
+	}, "keeps"), {
+		next: (iterator: FlatMapIter<number, number[], number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FlatMapIter<number, number[], number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("flatten of arrays", Iter.flatten<number[], number>(Vec.intoIter([[1, 2] satisfies number[], [3, 4] satisfies number[]] satisfies number[][], void 0, "positional"), "keeps", void 0, {
+		kind: "fixed",
+		size: 2
+	}), {
+		next: (iterator: FlattenIter<number[], number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FlattenIter<number[], number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("cycle", Iter.cycle(Vec.iter(values), Iter.cloneArray<number>()), {
+		next: (iterator: CycleIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: CycleIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("cycle of empty", Iter.cycle(Vec.iter(Vec.new() satisfies number[]), Iter.cloneArray<number>()), {
+		next: (iterator: CycleIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: CycleIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("rev", Iter.rev(Vec.iter(values)), {
+		next: (iterator: RevIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RevIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("fuse", Iter.fuseFused(Vec.iter(values)), {
+		next: (iterator: FuseIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FuseIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	show("inspect", Iter.inspect(Vec.iter(values), (_: number): undefined => {
+		return;
+	}), {
+		next: (iterator: InspectIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: InspectIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	let peekable: Peekable<number> = Iter.peekable(Vec.iter(values));
+	Iter.peek(peekable);
+	show("peekable peeked", peekable, {
+		next: (iterator: Peekable<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Peekable<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	let flattened: FlattenIter<number[], number> = Iter.flatten<number[], number>(Vec.intoIter([[
+		1,
+		2,
+		3
+	] satisfies number[], [4] satisfies number[]] satisfies number[][]), "keeps");
+	Iter.next(flattened);
+	show("flatten walked", flattened, {
+		next: (iterator: FlattenIter<number[], number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FlattenIter<number[], number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	let taken: TakeWhileIter<number> = Iter.takeWhile(Vec.iter(values), (value9: number): boolean => {
+		const ordering4: Option<OrderingType> = I32.PartialOrd.partialCmp(value9, 2);
+		return false || ordering4 === "Less";
+	});
+	Iter.next(taken);
+	Iter.next(taken);
+	show("take while done", taken, {
+		next: (iterator: TakeWhileIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TakeWhileIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	return;
+}
+export function main(): undefined {
+	sources();
+	text();
+	collections();
+	adapters();
+	return;
+}

@@ -1,0 +1,421 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, Usize, Str, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, RangeInclusive, Duration, Never, VecDeque, ExitCode, Iter, Cow } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function bytes(cow: Cow<number[], number[]>): [number, number[]] {
+	return [Vec.len(Cow.deref(cow)), Cow.intoOwned(cow, { toOwned: (value: number[]) => {
+		return Vec.toVec(value, U8.Clone);
+	} })] satisfies [number, number[]];
+}
+function total(durations: Option<Duration>[]): Option<Duration> {
+	return Duration.sumSome(Vec.intoIter(durations));
+}
+function totalResults(durations: Result<Duration, string>[]): Result<Duration, string> {
+	return Duration.sumOk(Vec.intoIter(durations));
+}
+export function main(): undefined {
+	let deque: VecDeque<number> = Iter.collectVecDeque(RangeInclusive.new(1, 6, U8));
+	const back: VecDeque<number> = VecDeque.splitOff(deque, 4);
+	let other: VecDeque<number> = VecDeque.from([9, 8] satisfies number[]);
+	VecDeque.append(deque, other);
+	let v!: Arguments;
+	const args: [VecDeque<number>, VecDeque<number>, VecDeque<number>, VecDeque<number>] = [
+		VecDeque.splitOff(deque, 6),
+		deque,
+		back,
+		other
+	] satisfies [VecDeque<number>, VecDeque<number>, VecDeque<number>, VecDeque<number>];
+	const args2: Argument[] = [
+		Fmt.arg(args[1], VecDeque.Debug(U8.Debug).fmt),
+		Fmt.arg(args[2], VecDeque.Debug(U8.Debug).fmt),
+		Fmt.arg(args[3], VecDeque.Debug(U8.Debug).fmt),
+		Fmt.arg(args[0], VecDeque.Debug(U8.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number, number, number] = [
+		0,
+		42,
+		1
+	] satisfies [number, number, number];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], ExitCode.DebugUnix.fmt),
+		Fmt.arg(args3[1], ExitCode.DebugUnix.fmt),
+		Fmt.arg(args3[2], ExitCode.DebugUnix.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const parsed: Result<string, never> = Str.FromStr.fromStr("text");
+	let v3!: Arguments;
+	const args5: [Result<string, never>] = [parsed] satisfies [Result<string, never>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Str.Debug, Never.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [string, string, string, string, string, string] = [
+		"macos",
+		"unix",
+		"x86_64",
+		"dylib",
+		"",
+		"lib"
+	] satisfies [string, string, string, string, string, string];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Str.Display.fmt),
+		Fmt.arg(args7[1], Str.Display.fmt),
+		Fmt.arg(args7[2], Str.Display.fmt),
+		Fmt.arg(args7[3], Str.Debug.fmt),
+		Fmt.arg(args7[4], Str.Debug.fmt),
+		Fmt.arg(args7[5], Str.Debug.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: string[];
+	v5 = Vec.new() satisfies string[];
+	const built: string[] = v5;
+	let v6!: string;
+	v6 = "";
+	const named: string = v6;
+	let cleared: number[][] = Array.from({ length: 3 }, (): number[] => {
+		let v7!: number[];
+		v7 = Vec.new() satisfies number[];
+		return v7;
+	});
+	Vec.push(Vec.index(cleared, 1), 7);
+	let v8!: Arguments;
+	const args9: [string[], string, number[][]] = [
+		built,
+		named,
+		cleared
+	] satisfies [string[], string, number[][]];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Vec.Debug(Str.Debug).fmt),
+		Fmt.arg(args9[1], Str.Debug.fmt),
+		Fmt.arg(args9[2], Vec.Debug(Vec.Debug(U8.Debug)).fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	let v9!: Arguments;
+	const args11: [Option<Duration>, Option<Duration>] = [total([some(Duration.fromMillis(1500n)), some(Duration.fromSecs(2n))] satisfies Option<Duration>[]), total([some(Duration.fromSecs(1n)), null] satisfies Option<Duration>[])] satisfies [Option<Duration>, Option<Duration>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Duration.Debug).fmt), Fmt.arg(args11[1], Option.Debug(Duration.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args13: [Result<Duration, string>, Result<Duration, string>] = [totalResults([ok(Duration.fromNanos(5n)), ok(Duration.fromNanos(7n))] satisfies Result<Duration, string>[]), totalResults([ok(Duration.ZERO), err("late")] satisfies Result<Duration, string>[])] satisfies [Result<Duration, string>, Result<Duration, string>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(Duration.Debug, Str.Debug).fmt), Fmt.arg(args13[1], Result.Debug(Duration.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args15: [[number, number[]], [number, number[]]] = [bytes({
+		tag: "Borrowed",
+		0: [
+			1,
+			2,
+			3
+		] satisfies number[]
+	}), bytes({
+		tag: "Owned",
+		0: [4, 5] satisfies number[]
+	})] satisfies [[number, number[]], [number, number[]]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[number, number[]]>([Usize.Debug, Vec.Debug(U8.Debug)]).fmt), Fmt.arg(args15[1], Tuple.Debug<[number, number[]]>([Usize.Debug, Vec.Debug(U8.Debug)]).fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	return;
+}
+export function panicCaseSplitPastTheEnd(): undefined {
+	let deque: VecDeque<number> = VecDeque.from([1, 2] satisfies number[]);
+	VecDeque.splitOff(deque, 3);
+	return;
+}
+export function panicCaseDurationSumOverflow(): undefined {
+	total([some(Duration.MAX), some(Duration.fromSecs(1n))] satisfies Option<Duration>[]);
+	return;
+}

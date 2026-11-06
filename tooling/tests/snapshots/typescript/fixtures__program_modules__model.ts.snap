@@ -1,0 +1,100 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Str, Fmt, Formatter, panic } from "@rydshift/mirror";
+import type { Result, FmtError } from "@rydshift/mirror";
+import { normalized } from "./model/validation.ts";
+var DEFAULT_RATECell: {
+	v: number;
+} | undefined;
+export function DEFAULT_RATE(): number {
+	if (DEFAULT_RATECell === void 0) {
+		DEFAULT_RATECell = { v: 5 };
+	}
+	return DEFAULT_RATECell.v;
+}
+var APPLICATIONCell: {
+	v: string;
+} | undefined;
+export function APPLICATION(): string {
+	if (APPLICATIONCell === void 0) {
+		APPLICATIONCell = { v: "rydshift-modules" };
+	}
+	return APPLICATIONCell.v;
+}
+export type Level = "Low" | "Medium" | "High";
+export function fmt(self: Level, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Low") {
+		matched = true;
+		v = "Low";
+	}
+	if (!matched && self === "Medium") {
+		matched = true;
+		v = "Medium";
+	}
+	if (!matched && self === "High") {
+		matched = true;
+		v = "High";
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export const impl0 = { fmt: (arg0: Level, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Level): Level {
+	return self;
+}
+export const impl2 = { clone: (arg0: Level) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Level): Level => {
+	return value;
+} };
+export type Reading = {
+	name: string;
+	value: number;
+	level: Level;
+};
+export const Reading = { make: function(name: string, value: number, level: Level): Reading {
+	return {
+		name,
+		value,
+		level
+	} satisfies Reading;
+} };
+export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Reading", [
+		"name",
+		"value",
+		"level"
+	], [
+		self.name,
+		self.value,
+		self.level
+	], [
+		Str.Debug,
+		I32.Debug,
+		impl0
+	]);
+}
+export const impl4 = { fmt: (arg0: Reading, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+var ZEROCell: {
+	v: number;
+} | undefined;
+export function ZERO(): number {
+	if (ZEROCell === void 0) {
+		ZEROCell = { v: 0 };
+	}
+	return ZEROCell.v;
+}
+export function capped(value: number): number {
+	return normalized(value);
+}

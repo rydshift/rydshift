@@ -1,0 +1,404 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Usize, Char, Str, Fmt, format, print, Vec, some, ok, err, Option, Result, Unit, ref, deref, FmtError } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, WriteRecord, ArrayIter, FlatMapIter } from "@rydshift/mirror";
+type Pieces = {
+	written: string[];
+	failAfter: Option<number>;
+};
+export function default_(): Pieces {
+	return {
+		written: Vec.Default<string>().default() satisfies string[],
+		failAfter: Option.Default<number>().default() satisfies Option<number>
+	} satisfies Pieces;
+}
+export const impl0 = { default: () => {
+	return default_();
+} };
+export function writeStr(self: Pieces, piece: string): Result<undefined, FmtError> {
+	if (Option.PartialEq(Usize.PartialEq).eq(self.failAfter, some(Vec.len(self.written)))) {
+		return err(FmtError.error());
+	}
+	const s: string[] = self.written;
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string] = [piece] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["str:", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	Vec.push(s, v);
+	return ok(void 0);
+}
+export function writeChar(self: Pieces, character: string): Result<undefined, FmtError> {
+	if (Option.PartialEq(Usize.PartialEq).eq(self.failAfter, some(Vec.len(self.written)))) {
+		return err(FmtError.error());
+	}
+	const s: string[] = self.written;
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string] = [character] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Char.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["char:", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	Vec.push(s, v);
+	return ok(void 0);
+}
+export const impl1 = {
+	writeStr: (arg0: Pieces | Ref<Pieces>, arg1: string) => {
+		return writeStr(deref(arg0), arg1);
+	},
+	writeChar: (arg0: Pieces | Ref<Pieces>, arg1: string) => {
+		return writeChar(deref(arg0), arg1);
+	},
+	writeFmt: (writer: Pieces, argumentsValue: Arguments) => {
+		return Fmt.defaultWriteFmt(impl1, writer, argumentsValue);
+	}
+};
+function emit<Writer>(sink: Writer | Ref<Writer>, dictionary1: WriteRecord<Writer | Ref<Writer>>, drop0?: (value: Writer) => void): Result<undefined, FmtError> {
+	const try_: Result<undefined, FmtError> = dictionary1.writeStr(sink, "generic ");
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	try_.value;
+	const try_2: Result<undefined, FmtError> = dictionary1.writeChar(sink, "G");
+	if (!try_2.ok) {
+		return err(try_2.error);
+	}
+	try_2.value;
+	const s: Writer | Ref<Writer> = sink;
+	let v!: Arguments;
+	const args: [number] = [7] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([" ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: "right",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 4,
+		precision: null,
+		debugHex: null
+	}]);
+	return dictionary1.writeFmt(s, v);
+}
+function throughReference<Writer>(sink: Writer | Ref<Writer>, dictionary1: WriteRecord<Writer | Ref<Writer>>, drop0?: (value: Writer) => void): Result<undefined, FmtError> {
+	const try_: Result<undefined, FmtError> = dictionary1.writeStr(ref(() => {
+		return sink;
+	}, (value: Writer | Ref<Writer>) => {
+		sink = value;
+	}).v, "reference");
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	try_.value;
+	return dictionary1.writeChar(ref(() => {
+		return sink;
+	}, (value2: Writer | Ref<Writer>) => {
+		sink = value2;
+	}).v, "R");
+}
+export function main(): undefined {
+	let sink: Pieces = impl0.default();
+	let v!: Arguments;
+	const args: [Result<undefined, FmtError>] = [impl1.writeFmt(sink, Fmt.compose(["literal"], [], []))] satisfies [Result<undefined, FmtError>];
+	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["literal ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Result<undefined, FmtError>] = [impl1.writeFmt(sink, Fmt.compose([" line\n"], [], []))] satisfies [Result<undefined, FmtError>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["line ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const s: Pieces = sink;
+	let v4!: Arguments;
+	const args5: [string, string, string, number] = [
+		"abcdef",
+		"q\n",
+		"\n",
+		31
+	] satisfies [string, string, string, number];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Str.Display.fmt),
+		Fmt.arg(args5[1], Str.Debug.fmt),
+		Fmt.arg(args5[2], Char.Debug.fmt),
+		Fmt.arg(args5[3], I32.LowerHex.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		" [",
+		"] [",
+		"] [",
+		"] [",
+		"]"
+	], args6, [
+		{
+			arg: 0,
+			fill: "*",
+			align: "right",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 6,
+			precision: 3,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: "center",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 5,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: "+",
+			alternate: true,
+			zeroPad: true,
+			width: 8,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	const args7: [Result<undefined, FmtError>] = [impl1.writeFmt(s, v4)] satisfies [Result<undefined, FmtError>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["formats ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v5!: Arguments;
+	const args9: [Result<undefined, FmtError>, Result<undefined, FmtError>] = [writeStr(sink, " direct"), writeChar(sink, "D")] satisfies [Result<undefined, FmtError>, Result<undefined, FmtError>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt), Fmt.arg(args9[1], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"direct ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Result<undefined, FmtError>] = [emit<Pieces>(sink, impl1)] satisfies [Result<undefined, FmtError>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["generic ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Result<undefined, FmtError>] = [throughReference<Pieces>(sink, impl1)] satisfies [Result<undefined, FmtError>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["reference ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const s2: Pieces = sink;
+	let v9!: Arguments;
+	const args15: [ArrayIter<string>] = [Char.escapeDebug("\n")] satisfies [ArrayIter<string>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Char.DisplayEscapeDebug.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", ""], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	const args17: [Result<undefined, FmtError>] = [impl1.writeFmt(s2, v9)] satisfies [Result<undefined, FmtError>];
+	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["char escape ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v10!: Arguments;
+	const s3: Pieces = sink;
+	let v11!: Arguments;
+	const args19: [FlatMapIter<string, Iterable<string>, string>] = [Str.escapeDebug("q\n")] satisfies [FlatMapIter<string, Iterable<string>, string>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Str.DisplayEscapeDebug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", ""], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	const args21: [Result<undefined, FmtError>] = [impl1.writeFmt(s3, v11)] satisfies [Result<undefined, FmtError>];
+	const args22: Argument[] = [Fmt.arg(args21[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["str escape ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v12!: Arguments;
+	const args23: [string[]] = [sink.written] satisfies [string[]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["pieces ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let failing: Pieces = {
+		written: Vec.new() satisfies string[],
+		failAfter: some(2)
+	} satisfies Pieces;
+	let v13!: Arguments;
+	const args25: [Result<undefined, FmtError>] = [impl1.writeFmt(failing, Fmt.compose(["a2c"], [], []))] satisfies [Result<undefined, FmtError>];
+	const args26: Argument[] = [Fmt.arg(args25[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["failure ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [string[]] = [failing.written] satisfies [string[]];
+	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["before failure ", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	return;
+}

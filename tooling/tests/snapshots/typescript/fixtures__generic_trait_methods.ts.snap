@@ -1,0 +1,574 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, I64, U8, F64, Char, Str, Fmt, format, print, unwinding, RefRecord } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Formatter, OrderingType } from "@rydshift/mirror";
+export function twice<
+	Self,
+	T
+>(self: Self, detail: T, dictionary1: {
+	"name"(arg0: Self): string;
+	"describe"<T>(arg0: Self, arg1: T, dictionary3: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	}, drop1?: (value: T) => void): string;
+	"pick"<T>(arg0: Self, arg1: T, arg2: T, drop1?: (value: T) => void): T;
+	"twice"<T>(arg0: Self, arg1: T, dictionary3: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	}, dictionary4: {
+		readonly clone: (value: T) => T;
+	}, dictionary5: {
+		readonly clone: (value: T) => T;
+	}): string;
+}, dictionary3: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, dictionary4: {
+	readonly clone: (value: T) => T;
+}, dictionary5: {
+	readonly clone: (value: T) => T;
+}, drop0?: (value: Self) => void): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, string] = [dictionary1.describe(self, dictionary4.clone(detail), dictionary3), dictionary1.describe(self, dictionary4.clone(detail), dictionary3)] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" / ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+type Cat = {
+	lives: number;
+};
+type Robot = {};
+export function name(self: Cat): string {
+	return "cat";
+}
+export function describe<T>(self: Cat, detail: T, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): string {
+	{
+		let unwound = false;
+		try {
+			let v!: string;
+			let v2!: Arguments;
+			const args: [string, number, T] = [
+				name(self),
+				self.lives,
+				detail
+			] satisfies [string, number, T];
+			const args2: Argument[] = [
+				Fmt.arg(args[0], Str.Display.fmt),
+				Fmt.arg(args[1], U8.Display.fmt),
+				Fmt.arg(args[2], dictionary1.fmt)
+			] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" with ",
+				" lives: ",
+				""
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v = format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(detail);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(detail);
+				}
+			}
+		}
+	}
+}
+export function pick<T>(self: Cat, first: T, second: T, drop0?: (value: T) => void): T {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					const ordering: Option<OrderingType> = U8.PartialOrd.partialCmp(self.lives, 5);
+					if (false || ordering === "Greater") {
+						live = false;
+						return first;
+					} else {
+						live2 = false;
+						return second;
+					}
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(second);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(second);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(first);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(first);
+					}
+				}
+			}
+		}
+	}
+}
+export const impl0 = {
+	name: (arg0: Cat) => {
+		return name(arg0);
+	},
+	describe: <T>(arg0: Cat, arg1: T, dictionary1: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	}, drop0?: (value: T) => void): string => {
+		return describe(arg0, arg1, dictionary1, drop0);
+	},
+	pick: <T>(arg0: Cat, arg1: T, arg2: T, drop0?: (value: T) => void): T => {
+		return pick(arg0, arg1, arg2, drop0);
+	},
+	twice: <T>(arg0: Cat, arg1: T, dictionary1: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	}, dictionary2: {
+		readonly clone: (value: T) => T;
+	}, dictionary3: {
+		readonly clone: (value: T) => T;
+	}): string => {
+		return twice<Cat, T>(arg0, arg1, impl0, dictionary1, dictionary2, dictionary3);
+	}
+};
+export function name2(self: Robot): string {
+	return "robot";
+}
+export function describe2<T>(self: Robot, detail: T, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): string {
+	{
+		let unwound = false;
+		try {
+			let v!: string;
+			let v2!: Arguments;
+			const args: [string, T] = [name2(self), detail] satisfies [string, T];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], dictionary1.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"[",
+				"] ",
+				""
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(detail);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(detail);
+				}
+			}
+		}
+	}
+}
+export function pick2<T>(self: Robot, _first: T, second: T, drop0?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					return second;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(second);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(second);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (drop0 !== void 0) {
+					drop0(_first);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (drop0 !== void 0) {
+					drop0(_first);
+				}
+			}
+		}
+	}
+}
+export function twice2<T>(self: Robot, detail: T, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}, dictionary3: {
+	readonly clone: (value: T) => T;
+}): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [T] = [detail] satisfies [T];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		"",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export const impl1 = {
+	name: (arg0: Robot) => {
+		return name2(arg0);
+	},
+	describe: <T>(arg0: Robot, arg1: T, dictionary1: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	}, drop0?: (value: T) => void): string => {
+		return describe2(arg0, arg1, dictionary1, drop0);
+	},
+	pick: <T>(arg0: Robot, arg1: T, arg2: T, drop0?: (value: T) => void): T => {
+		return pick2(arg0, arg1, arg2, drop0);
+	},
+	twice: <T>(arg0: Robot, arg1: T, dictionary1: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	}, dictionary2: {
+		readonly clone: (value: T) => T;
+	}, dictionary3: {
+		readonly clone: (value: T) => T;
+	}): string => {
+		return twice2(arg0, arg1, dictionary1, dictionary2, dictionary3);
+	}
+};
+function show<D>(subject: D, number_: bigint, dictionary1: {
+	"name"(arg0: D): string;
+	"describe"<T>(arg0: D, arg1: T, dictionary3: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	}, drop1?: (value: T) => void): string;
+	"pick"<T>(arg0: D, arg1: T, arg2: T, drop1?: (value: T) => void): T;
+	"twice"<T>(arg0: D, arg1: T, dictionary3: {
+		readonly fmt: (value: T, formatter: Formatter) => unknown;
+	}, dictionary4: {
+		readonly clone: (value: T) => T;
+	}, dictionary5: {
+		readonly clone: (value: T) => T;
+	}): string;
+}, drop0?: (value: D) => void): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, string] = [dictionary1.describe(subject, number_, I64.Display), dictionary1.twice(subject, "x", Char.Display, Char.Clone, Char.Clone)] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" | ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function main(): undefined {
+	const cat: Cat = { lives: 9 } satisfies Cat;
+	const robot: Robot = {} satisfies Robot;
+	let v!: Arguments;
+	const args: [string] = [describe<string>(cat, "purrs", Str.Display)] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string] = [describe2<number>(robot, 42, I32.Display)] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string] = [twice<Cat, number>(cat, 1.5, impl0, F64.Display, F64.Clone, F64.Clone)] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [string] = [twice2<string>(robot, "ab", Str.Display, Str.Clone, RefRecord.cloneShared<string>())] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [string] = [show<Cat>(cat, -3n, impl0)] satisfies [string];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [string] = [show<Robot>(robot, 7n, impl1)] satisfies [string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [string, number] = [pick<string>(cat, "first", "second"), pick2<number>(robot, 1, 2)] satisfies [string, number];
+	const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt), Fmt.arg(args13[1], I32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [string] = [pick<string>({ lives: 2 } satisfies Cat, "a", "b")] satisfies [string];
+	const args16: Argument[] = [Fmt.arg(args15[0], Char.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}

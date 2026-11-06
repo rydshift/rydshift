@@ -1,0 +1,337 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Str, Fmt, print, unwinding, Result, RefCell, BorrowRefMut, Mutex, MutexGuard, PoisonError, ParseIntError } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+function dropGlue0(value: PoisonError<MutexGuard<number>>): void {
+	MutexGuard.drop(PoisonError.intoInner(value));
+}
+type Vector2 = {
+	x: number;
+	y: number;
+};
+export function fmt(self: Vector2, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Vector2", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
+}
+export const impl0 = { fmt: (arg0: Vector2, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Vector2): Vector2 {
+	const copy: Vector2 = self;
+	return {
+		x: copy.x,
+		y: copy.y
+	} satisfies Vector2;
+}
+export const impl2 = { clone: (arg0: Vector2) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Vector2): Vector2 => {
+	const copy2: Vector2 = value;
+	return {
+		x: copy2.x,
+		y: copy2.y
+	} satisfies Vector2;
+} };
+export function add(self: Vector2, other: Vector2): Vector2 {
+	return {
+		x: I32.Add.add(self.x, other.x),
+		y: I32.Add.add(self.y, other.y)
+	} satisfies Vector2;
+}
+export const impl4 = { add: (arg0: Vector2, arg1: Vector2) => {
+	return add(arg0, arg1);
+} };
+function level1(): undefined {
+	const v1: Vector2 = {
+		x: 1,
+		y: 2
+	} satisfies Vector2;
+	const v2: Vector2 = {
+		x: 3,
+		y: 4
+	} satisfies Vector2;
+	const copy: Vector2 = v1;
+	const s: Vector2 = {
+		x: copy.x,
+		y: copy.y
+	} satisfies Vector2;
+	const copy2: Vector2 = v2;
+	const v3: Vector2 = add(s, {
+		x: copy2.x,
+		y: copy2.y
+	} satisfies Vector2);
+	let v!: Arguments;
+	const args: [Vector2] = [v3] satisfies [Vector2];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type SmartBox<T> = {
+	value: T;
+};
+export function deref<T>(self: SmartBox<T>, drop0?: (value: T) => void): T {
+	return self.value;
+}
+export function impl5<T>(drop0?: (value: T) => void): {
+	"deref"(value: SmartBox<T>): T;
+} {
+	const record = { deref: (arg0: SmartBox<T>) => {
+		return deref<T>(arg0, drop0);
+	} };
+	return record;
+}
+type User = {
+	name: string;
+};
+const User = { sayHello: function(self: User): undefined {
+	let v!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["Hello ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+} };
+function level2(): undefined {
+	const myBox: SmartBox<User> = { value: { name: Fmt.display("Rust", Str.Display.fmt) } satisfies User } satisfies SmartBox<User>;
+	User.sayHello(deref<User>(myBox));
+	return;
+}
+export function panicCaseRefcellDoubleBorrow(): undefined {
+	const data: RefCell<number> = RefCell.new(5);
+	let mutRef1: BorrowRefMut<number> = RefCell.borrowMut(data);
+	{
+		let unwound2 = false;
+		try {
+			let mutRef2: BorrowRefMut<number> = RefCell.borrowMut(data);
+			{
+				let unwound = false;
+				try {
+					mutRef1.v = I32.add(mutRef1.v, 1);
+					mutRef2.v = I32.add(mutRef2.v, 1);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						BorrowRefMut.drop(mutRef2);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						BorrowRefMut.drop(mutRef2);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				BorrowRefMut.drop(mutRef1);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				BorrowRefMut.drop(mutRef1);
+			}
+		}
+	}
+}
+var GLOBAL_LOCKCell: {
+	v: Mutex<number>;
+} | undefined;
+function GLOBAL_LOCK(): Mutex<number> {
+	if (GLOBAL_LOCKCell === void 0) {
+		GLOBAL_LOCKCell = { v: Mutex.new(0) };
+	}
+	return GLOBAL_LOCKCell.v;
+}
+function dangerousFunction(): undefined {
+	const operand: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(GLOBAL_LOCK());
+	let v!: MutexGuard<number>;
+	{
+		let unwound = false;
+		try {
+			v = Result.unwrap(operand, PoisonError.Debug);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					dropGlue0(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					dropGlue0(operand.error);
+				}
+			}
+		}
+	}
+	const _guard: MutexGuard<number> = v;
+	{
+		let unwound2 = false;
+		try {
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				MutexGuard.drop(_guard);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				MutexGuard.drop(_guard);
+			}
+		}
+	}
+}
+function level4(): undefined {
+	dangerousFunction();
+	const operand: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(GLOBAL_LOCK());
+	let v!: MutexGuard<number>;
+	{
+		let unwound = false;
+		try {
+			v = Result.unwrap(operand, PoisonError.Debug);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					dropGlue0(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					dropGlue0(operand.error);
+				}
+			}
+		}
+	}
+	const _guard2: MutexGuard<number> = v;
+	{
+		let unwound2 = false;
+		try {
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				MutexGuard.drop(_guard2);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				MutexGuard.drop(_guard2);
+			}
+		}
+	}
+}
+function level5(): undefined {
+	const x: string = "5";
+	const x2: number = Result.unwrap(I32.fromStr(x), ParseIntError.Debug);
+	const x3: number = I32.Add.add(x2, 5);
+	let v!: Arguments;
+	const args: [number] = [x3] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	level1();
+	level2();
+	level4();
+	level5();
+	let tmp!: MutexGuard<number> | undefined;
+	{
+		let unwound2 = false;
+		try {
+			let v!: Arguments;
+			const operand: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(GLOBAL_LOCK());
+			let v2!: MutexGuard<number>;
+			{
+				let unwound = false;
+				try {
+					v2 = Result.unwrap(operand, PoisonError.Debug);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (!operand.ok) {
+							dropGlue0(operand.error);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (!operand.ok) {
+							dropGlue0(operand.error);
+						}
+					}
+				}
+			}
+			const t: MutexGuard<number> = v2;
+			tmp = t;
+			const args: [number] = [t.v] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+			v = Fmt.compose(["GLOBAL_LOCK value = ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp !== void 0) {
+					MutexGuard.drop(tmp);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp !== void 0) {
+					MutexGuard.drop(tmp);
+				}
+			}
+		}
+	}
+	return;
+}

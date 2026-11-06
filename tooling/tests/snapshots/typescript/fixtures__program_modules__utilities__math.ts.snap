@@ -1,0 +1,116 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Str, Fmt, format, unwinding } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Label } from "./math/detail.ts";
+var SCALECell: {
+	v: number;
+} | undefined;
+function SCALE(): number {
+	if (SCALECell === void 0) {
+		SCALECell = { v: 10 };
+	}
+	return SCALECell.v;
+}
+export function map<
+	T,
+	U,
+	Parameter2 extends (arg0: T) => U
+>(value: T, function_: Parameter2, drop0?: (value: T) => void, drop1?: (value: U) => void, drop2?: (value: Parameter2) => void): U {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					live2 = false;
+					const once: Parameter2 = function_;
+					live = false;
+					let v!: U;
+					{
+						let unwound = false;
+						try {
+							v = once(value);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (drop2 !== void 0) {
+									drop2(once);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (drop2 !== void 0) {
+									drop2(once);
+								}
+							}
+						}
+					}
+					return v;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop2 !== void 0) {
+								drop2(function_);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop2 !== void 0) {
+								drop2(function_);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function scale(value: number): number {
+	return I32.Mul.mul(value, SCALE());
+}
+export function label(value: string): Label {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string] = [value] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["label:", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return { 0: v } satisfies Label;
+}

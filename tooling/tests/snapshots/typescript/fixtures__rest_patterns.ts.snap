@@ -1,0 +1,469 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Usize, Fmt, print, Vec, some, unwrapSome, panic, Option, Result, RangeFrom, ref, RangeTo } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+function sharedRest(held: Option<number[]>): number {
+	let first!: number;
+	let last!: number;
+	let rest!: number[];
+	let rest2!: number[];
+	if (true && held !== null && true && held.length >= 2 && (first = Vec.index(held, 0), true) && (last = Vec.index(held, held.length - 1), true) && (rest2 = Vec.slice(held, 1, held.length - 1), true) && true && (rest = rest2, true) && true) {
+		return I32.Add.add(I32.Add.add(I32.add(first, I32.Mul.mul(Vec.index(rest, 0), 10)), I32.Mul.mul(Vec.index(rest, 1), 100)), I32.mul(last, 1e3));
+	} else {
+		return -1;
+	}
+}
+function vecRest(held: Ref<Option<number[]>>): number {
+	let patternValue: Option<number[] | SliceMut<number>> = Option.asMut(held, false);
+	let matched: boolean = false;
+	let first!: Ref<number>;
+	let last!: Ref<number>;
+	let rest!: number[] | SliceMut<number>;
+	let rest2!: number[] | SliceMut<number>;
+	if (!matched && true && patternValue !== null && true && patternValue.length >= 2 && (first = ref(() => {
+		return Vec.index(unwrapSome<number[] | SliceMut<number>>(patternValue), 0);
+	}, (value: number) => {
+		return Vec.setIndex(unwrapSome<number[] | SliceMut<number>>(patternValue), 0, value);
+	}), true) && (last = ref(() => {
+		return Vec.index(unwrapSome<number[] | SliceMut<number>>(patternValue), unwrapSome<number[] | SliceMut<number>>(patternValue).length - 1);
+	}, (value2: number) => {
+		return Vec.setIndex(unwrapSome<number[] | SliceMut<number>>(patternValue), unwrapSome<number[] | SliceMut<number>>(patternValue).length - 1, value2);
+	}), true) && (rest2 = Vec.sliceMut(patternValue, 1, patternValue.length - 1), true) && true && (rest = rest2, true) && true) {
+		matched = true;
+		first.v = I32.add(first.v, 1);
+		loop: for (const item of Vec.iterMut(rest)) {
+			const value3: Ref<number> = item;
+			value3.v = I32.mul(value3.v, 2);
+		}
+		last.v = I32.add(last.v, 1);
+		return Result.unwrapOr(I32.tryCast(Vec.len(rest), "usize"), -1);
+	}
+	let only!: Ref<number>;
+	if (!matched && true && patternValue !== null && true && patternValue.length === 1 && (only = ref(() => {
+		return Vec.index(unwrapSome<number[] | SliceMut<number>>(patternValue), 0);
+	}, (value4: number) => {
+		return Vec.setIndex(unwrapSome<number[] | SliceMut<number>>(patternValue), 0, value4);
+	}), true)) {
+		matched = true;
+		const value5: number = I32.neg(only.v);
+		only.v = value5;
+		return -1;
+	}
+	if (!matched && true && patternValue !== null && true && patternValue.length === 0) {
+		matched = true;
+		return -2;
+	}
+	if (!matched && true && patternValue === null) {
+		matched = true;
+		return -3;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+function sharedRestOfMutable(values: number[] | SliceMut<number>): number {
+	let first!: number;
+	let rest!: number[];
+	let rest2!: number[];
+	if (true && values.length >= 1 && (first = Vec.index(values, 0), true) && (rest2 = Vec.slice(values, 1, values.length - 0), true) && true && (rest = rest2, true) && true) {
+		return Usize.Add.add(Result.unwrapOr(Usize.tryCast(first, "i32"), 0), Vec.len(rest));
+	} else {
+		return 0;
+	}
+}
+function mutableRestOfMutable(values: number[] | SliceMut<number>): number {
+	let first!: Ref<number>;
+	let rest!: number[] | SliceMut<number>;
+	let rest2!: number[] | SliceMut<number>;
+	if (true && values.length >= 1 && (first = ref(() => {
+		return Vec.index(values, 0);
+	}, (value: number) => {
+		return Vec.setIndex(values, 0, value);
+	}), true) && (rest2 = Vec.sliceMut(values, 1, values.length - 0), true) && true && (rest = rest2, true) && true) {
+		first.v = I32.add(first.v, 1);
+		let inner!: Ref<number>;
+		if (true && rest.length >= 1 && (inner = ref(() => {
+			return Vec.index(rest, 0);
+		}, (value2: number) => {
+			return Vec.setIndex(rest, 0, value2);
+		}), true)) {
+			inner.v = I32.add(inner.v, 50);
+		}
+		return Vec.len(rest);
+	} else {
+		return 0;
+	}
+}
+function tailOfTail(values: number[] | SliceMut<number>): number {
+	let matched: boolean = false;
+	let middle!: number[] | SliceMut<number>;
+	let rest!: number[] | SliceMut<number>;
+	if (!matched && true && values.length >= 2 && true && true && (rest = Vec.sliceMut(values, 1, values.length - 1), true) && true && (middle = rest, true) && true) {
+		matched = true;
+		let matched2: boolean = false;
+		let inner!: number[] | SliceMut<number>;
+		let rest2!: number[] | SliceMut<number>;
+		if (!matched2 && true && middle.length >= 1 && true && (rest2 = Vec.sliceMut(middle, 1, middle.length - 0), true) && true && (inner = rest2, true) && true) {
+			matched2 = true;
+			loop: for (const item of Vec.iterMut(inner)) {
+				const value: Ref<number> = item;
+				value.v = I32.add(value.v, 1e3);
+			}
+			return Result.unwrapOr(I32.tryCast(Vec.len(inner), "usize"), -1);
+		}
+		if (!matched2 && true && middle.length === 0) {
+			matched2 = true;
+			return -1;
+		}
+		return panic("internal error: entered unreachable code: no match arm matched");
+	}
+	if (!matched && true) {
+		matched = true;
+		return -2;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function main(): undefined {
+	let whole: number[] = [
+		1,
+		2,
+		3,
+		4
+	] satisfies number[];
+	let v!: Arguments;
+	const args: [number, number, number] = [
+		sharedRestOfMutable(Vec.indexMutRange(whole, RangeFrom.new(1, Usize.MAX))),
+		mutableRestOfMutable(Vec.indexMutRange(whole, RangeFrom.new(1, Usize.MAX))),
+		mutableRestOfMutable(Vec.indexMutRange(whole, RangeFrom.new(4, Usize.MAX)))
+	] satisfies [number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Usize.Display.fmt),
+		Fmt.arg(args[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number[]] = [whole] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number, number] = [sharedRest(some([
+		1,
+		2,
+		3,
+		4
+	] satisfies number[])), sharedRest(null)] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let long: Option<number[]> = some([
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[]);
+	let single: Option<number[]> = some([7] satisfies number[]);
+	let none: Option<number[]> = null;
+	let bare: Option<number[]> = some(Vec.new() satisfies number[]);
+	let v4!: Arguments;
+	const args7: [number, number, number, number] = [
+		vecRest(ref(() => {
+			return long;
+		}, (value: Option<number[]>) => {
+			long = value;
+		})),
+		vecRest(ref(() => {
+			return single;
+		}, (value2: Option<number[]>) => {
+			single = value2;
+		})),
+		vecRest(ref(() => {
+			return bare;
+		}, (value3: Option<number[]>) => {
+			bare = value3;
+		})),
+		vecRest(ref(() => {
+			return none;
+		}, (value4: Option<number[]>) => {
+			none = value4;
+		}))
+	] satisfies [number, number, number, number];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], I32.Display.fmt),
+		Fmt.arg(args7[1], I32.Display.fmt),
+		Fmt.arg(args7[2], I32.Display.fmt),
+		Fmt.arg(args7[3], I32.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Option<number[]>, Option<number[]>, Option<number[]>, Option<number[]>] = [
+		long,
+		single,
+		bare,
+		none
+	] satisfies [Option<number[]>, Option<number[]>, Option<number[]>, Option<number[]>];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Option.Debug(Vec.Debug(I32.Debug)).fmt),
+		Fmt.arg(args9[1], Option.Debug(Vec.Debug(I32.Debug)).fmt),
+		Fmt.arg(args9[2], Option.Debug(Vec.Debug(I32.Debug)).fmt),
+		Fmt.arg(args9[3], Option.Debug(Vec.Debug(I32.Debug)).fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let wide: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5,
+		6
+	] satisfies number[];
+	let v6!: Arguments;
+	const slice: number[] = wide;
+	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
+	const args11: [number, number, number] = [
+		tailOfTail(Vec.sliceMut(slice2, 0, Vec.len(slice2))),
+		tailOfTail(Vec.indexMutRange(wide, RangeTo.new(2))),
+		tailOfTail(Vec.indexMutRange(wide, RangeTo.new(1)))
+	] satisfies [number, number, number];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], I32.Display.fmt),
+		Fmt.arg(args11[1], I32.Display.fmt),
+		Fmt.arg(args11[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number[]] = [wide] satisfies [number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}

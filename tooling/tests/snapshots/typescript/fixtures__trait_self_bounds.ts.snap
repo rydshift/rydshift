@@ -1,0 +1,449 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Str, Fmt, format, print } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Formatter, OrderingType } from "@rydshift/mirror";
+export function compare<
+	Self,
+	Other
+>(self: Self, other: Other, dictionary1: {
+	readonly clone: (value: Self) => Self;
+}, dictionary2: {
+	"area"(arg0: Self): number;
+	"name"(arg0: Self): string;
+	"compare"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	"twice"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	readonly Clone: {
+		readonly clone: (value: Self) => Self;
+	};
+}, dictionary4: {
+	"area"(arg0: Other): number;
+	"name"(arg0: Other): string;
+	"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
+	"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
+	readonly Clone: {
+		readonly clone: (value: Other) => Other;
+	};
+}, drop0?: (value: Self) => void, drop1?: (value: Other) => void): string {
+	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(dictionary2.area(self), dictionary4.area(other));
+	const c: boolean = false || ordering === "Greater" || ordering === "Equal";
+	let v3!: string;
+	if (c) {
+		v3 = ">=";
+	} else {
+		let v4!: string;
+		v4 = "<";
+		v3 = v4;
+	}
+	const order: string = v3;
+	let v5!: string;
+	let v6!: Arguments;
+	const args: [string, string, string] = [
+		dictionary2.name(self),
+		dictionary4.name(other),
+		order
+	] satisfies [string, string, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[2], Str.Display.fmt),
+		Fmt.arg(args[1], Str.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v5 = format(v6);
+	return v5;
+}
+export function twice<
+	Self,
+	Other
+>(self: Self, other: Other, dictionary1: {
+	readonly clone: (value: Self) => Self;
+}, dictionary2: {
+	"area"(arg0: Self): number;
+	"name"(arg0: Self): string;
+	"compare"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	"twice"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	readonly Clone: {
+		readonly clone: (value: Self) => Self;
+	};
+}, dictionary4: {
+	"area"(arg0: Other): number;
+	"name"(arg0: Other): string;
+	"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
+	"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
+	readonly Clone: {
+		readonly clone: (value: Other) => Other;
+	};
+}, drop0?: (value: Self) => void, drop1?: (value: Other) => void): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, string] = [dictionary4.compare(other, self, dictionary2, drop0), dictionary2.compare(self, other, dictionary4, drop1)] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" / ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+type Square = {
+	0: number;
+};
+export function clone(self: Square): Square {
+	return { 0: U32.Clone.clone(self[0]) } satisfies Square;
+}
+export const impl0 = { clone: (arg0: Square) => {
+	return clone(arg0);
+} };
+type Rectangle = {
+	0: number;
+	1: number;
+};
+export function clone2(self: Rectangle): Rectangle {
+	return {
+		0: U32.Clone.clone(self[0]),
+		1: U32.Clone.clone(self[1])
+	} satisfies Rectangle;
+}
+export const impl1 = { clone: (arg0: Rectangle) => {
+	return clone2(arg0);
+} };
+export function area(self: Square): number {
+	return U32.Mul.mul(self[0], self[0]);
+}
+export function name(self: Square): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["square ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function impl2(supertrait0: {
+	readonly clone: (value: Square) => Square;
+}): {
+	"area"(arg0: Square): number;
+	"name"(arg0: Square): string;
+	"compare"<Other>(arg0: Square, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	"twice"<Other>(arg0: Square, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	readonly Clone: {
+		readonly clone: (value: Square) => Square;
+	};
+} {
+	const record = {
+		area: (arg0: Square) => {
+			return area(arg0);
+		},
+		name: (arg0: Square) => {
+			return name(arg0);
+		},
+		compare: <Other>(arg0: Square, arg1: Other, dictionary1: {
+			"area"(arg0: Other): number;
+			"name"(arg0: Other): string;
+			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
+			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
+			readonly Clone: {
+				readonly clone: (value: Other) => Other;
+			};
+		}, drop0?: (value: Other) => void): string => {
+			return compare<Square, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
+		},
+		twice: <Other>(arg0: Square, arg1: Other, dictionary1: {
+			"area"(arg0: Other): number;
+			"name"(arg0: Other): string;
+			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
+			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
+			readonly Clone: {
+				readonly clone: (value: Other) => Other;
+			};
+		}, drop0?: (value: Other) => void): string => {
+			return twice<Square, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
+		},
+		Clone: supertrait0
+	};
+	return record;
+}
+export function area2(self: Rectangle): number {
+	return U32.Mul.mul(self[0], self[1]);
+}
+export function name2(self: Rectangle): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number, number] = [self[0], self[1]] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"rectangle ",
+		"x",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function impl3(supertrait0: {
+	readonly clone: (value: Rectangle) => Rectangle;
+}): {
+	"area"(arg0: Rectangle): number;
+	"name"(arg0: Rectangle): string;
+	"compare"<Other>(arg0: Rectangle, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	"twice"<Other>(arg0: Rectangle, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	readonly Clone: {
+		readonly clone: (value: Rectangle) => Rectangle;
+	};
+} {
+	const record = {
+		area: (arg0: Rectangle) => {
+			return area2(arg0);
+		},
+		name: (arg0: Rectangle) => {
+			return name2(arg0);
+		},
+		compare: <Other>(arg0: Rectangle, arg1: Other, dictionary1: {
+			"area"(arg0: Other): number;
+			"name"(arg0: Other): string;
+			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
+			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
+			readonly Clone: {
+				readonly clone: (value: Other) => Other;
+			};
+		}, drop0?: (value: Other) => void): string => {
+			return compare<Rectangle, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
+		},
+		twice: <Other>(arg0: Rectangle, arg1: Other, dictionary1: {
+			"area"(arg0: Other): number;
+			"name"(arg0: Other): string;
+			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
+			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
+			readonly Clone: {
+				readonly clone: (value: Other) => Other;
+			};
+		}, drop0?: (value: Other) => void): string => {
+			return twice<Rectangle, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
+		},
+		Clone: supertrait0
+	};
+	return record;
+}
+type Labelled<T> = {
+	0: T;
+};
+const Labelled = { with_: function<
+	T,
+	Other
+>(self: Labelled<T>, other: Other, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, dictionary3: {
+	readonly fmt: (value: Other, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void, drop1?: (value: Other) => void): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [T, Other] = [self[0], other] satisfies [T, Other];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt), Fmt.arg(args[1], dictionary3.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		": ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+} };
+function describe<
+	First,
+	Second
+>(first: First, second: Second, dictionary2: {
+	"area"(arg0: First): number;
+	"name"(arg0: First): string;
+	"compare"<Other>(arg0: First, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	"twice"<Other>(arg0: First, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	readonly Clone: {
+		readonly clone: (value: First) => First;
+	};
+}, dictionary3: {
+	"area"(arg0: Second): number;
+	"name"(arg0: Second): string;
+	"compare"<Other>(arg0: Second, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	"twice"<Other>(arg0: Second, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
+	readonly Clone: {
+		readonly clone: (value: Second) => Second;
+	};
+}, drop0?: (value: First) => void, drop1?: (value: Second) => void): string {
+	return dictionary2.twice(first, second, dictionary3, drop1);
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [string] = [compare<Square, Rectangle>({ 0: 3 } satisfies Square, {
+		0: 2,
+		1: 4
+	} satisfies Rectangle, impl0, impl2(impl0), impl3(impl1))] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string] = [describe<Rectangle, Square>({
+		0: 1,
+		1: 1
+	} satisfies Rectangle, { 0: 2 } satisfies Square, impl3(impl1), impl2(impl0))] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string] = [describe<Square, Square>({ 0: 5 } satisfies Square, { 0: 5 } satisfies Square, impl2(impl0), impl2(impl0))] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [string] = [Labelled.with_<string, number>({ 0: "area" } satisfies Labelled<string>, area({ 0: 4 } satisfies Square), Str.Display, U32.Display)] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}

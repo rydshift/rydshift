@@ -1,0 +1,127 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Usize, Str, Fmt, print, Vec, Cell } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function step(log: Cell<number>, name: string, value: number): number {
+	Cell.set(log, U32.Add.add(U32.Mul.mul(Cell.get(log), 10), U32.cast(value, "usize")));
+	let v!: Arguments;
+	const args: [string] = [name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return value;
+}
+export function main(): undefined {
+	const log: Cell<number> = Cell.new(0);
+	const repeat: number = 0;
+	let cells: number[] = Array.from({ length: 4 }, () => {
+		return repeat;
+	});
+	const value: number = step(log, "value", 2);
+	Vec.indexMut(cells, step(log, "place", 1)).v = value;
+	let v!: Arguments;
+	const args: [number, number[]] = [Cell.get(log), cells] satisfies [number, number[]];
+	const args2: Argument[] = [Fmt.arg(args[1], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const value2: number = step(log, "compound value", 4);
+	const index = Vec.indexMut(cells, step(log, "compound place", 3));
+	index.v = Usize.add(index.v, value2);
+	let v2!: Arguments;
+	const args3: [number, number[]] = [Cell.get(log), cells] satisfies [number, number[]];
+	const args4: Argument[] = [Fmt.arg(args3[1], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let grid: number[][] = Vec.fromElem(Vec.fromElem(0, 2, Usize.Clone), 2, Vec.Clone(Usize.Clone));
+	const value3: number = step(log, "cell", 9);
+	Vec.indexMut(Vec.index(grid, step(log, "row", 1)), step(log, "column", 0)).v = value3;
+	let v3!: Arguments;
+	const args5: [number, number[][]] = [Cell.get(log), grid] satisfies [number, number[][]];
+	const args6: Argument[] = [Fmt.arg(args5[1], Vec.Debug(Vec.Debug(Usize.Debug)).fmt), Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}

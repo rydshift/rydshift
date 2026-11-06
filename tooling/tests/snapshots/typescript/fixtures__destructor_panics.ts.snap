@@ -1,0 +1,596 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, Fmt, format, print, Vec, panic, unwinding, continued, continueUnwinding, Range, BTreeMap, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, VecDeque } from "@rydshift/mirror";
+function dropGlue0(value: Bomb): void {
+	drop(value);
+}
+function dropGlue1(value: Pair): void {
+	let failure!: unknown;
+	try {
+		dropGlue0(value._first);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue0(value._second);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue2(value: Guarded): void {
+	let failure!: unknown;
+	try {
+		drop_2(value);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue0(value._inner);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue3(value: Bomb[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue4(value: [Bomb, Bomb]): void {
+	let failure!: unknown;
+	try {
+		dropGlue0(value[0]);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue0(value[1]);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue5(value: [number, Bomb]): void {
+	dropGlue0(value[1]);
+}
+function dropGlue6(value: BTreeMap<number, Bomb>): void {
+	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
+		dropGlue0(entry[1]);
+	});
+}
+function dropGlue7(value: VecDeque<Bomb>): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+type Bomb = {
+	name: number;
+	armed: boolean;
+};
+export function drop(self: Bomb): undefined {
+	let v!: Arguments;
+	const args: [number] = [self.name] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if (self.armed) {
+		let v2!: Arguments;
+		const args3: [number] = [self.name] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["bomb ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panic(format(v2));
+	}
+}
+function bomb(name: number): Bomb {
+	return {
+		name,
+		armed: true
+	} satisfies Bomb;
+}
+function quiet(name: number): Bomb {
+	return {
+		name,
+		armed: false
+	} satisfies Bomb;
+}
+type Pair = {
+	_first: Bomb;
+	_second: Bomb;
+};
+type Guarded = {
+	_inner: Bomb;
+};
+export function drop_2(self: Guarded): undefined {
+	print(Fmt.compose(["drop guarded\n"], [], []));
+	panic(format(Fmt.compose(["guarded"], [], [])));
+}
+export function main(): undefined {
+	let tmp!: Bomb | undefined;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const t: Bomb = quiet(0);
+			tmp = t;
+			const args: [number] = [t.name] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["nothing panics: ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
+	return;
+}
+export function panicCaseFieldPanics(): undefined {
+	const held: Bomb = bomb(1);
+	let s!: Bomb;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = quiet(2);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const _pair: Pair = {
+		_first: held,
+		_second: s
+	} satisfies Pair;
+	{
+		let unwound2 = false;
+		try {
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue1(_pair);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue1(_pair);
+			}
+		}
+	}
+}
+export function panicCaseDestructorPanics(): undefined {
+	const _guarded: Guarded = { _inner: quiet(3) } satisfies Guarded;
+	{
+		let unwound = false;
+		try {
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue2(_guarded);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue2(_guarded);
+			}
+		}
+	}
+}
+export function panicCaseElementPanics(): undefined {
+	const held2: Bomb = quiet(4);
+	let s2!: Bomb;
+	let s3!: Bomb;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Bomb = bomb(5);
+			let s!: Bomb;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = quiet(6);
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	const _values: Bomb[] = Vec.from([
+		held2,
+		s2,
+		s3
+	] satisfies Bomb[]);
+	{
+		let unwound3 = false;
+		try {
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue3(_values);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue3(_values);
+			}
+		}
+	}
+}
+export function panicCaseTuplePartPanics(): undefined {
+	const held: Bomb = bomb(7);
+	let s!: Bomb;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = quiet(8);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const _parts: [Bomb, Bomb] = [held, s] satisfies [Bomb, Bomb];
+	{
+		let unwound2 = false;
+		try {
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue4(_parts);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue4(_parts);
+			}
+		}
+	}
+}
+export function panicCaseEntryPanics(): undefined {
+	const held2: [number, Bomb] = [1, quiet(9)] satisfies [number, Bomb];
+	let s2!: [number, Bomb];
+	let s3!: [number, Bomb];
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: [number, Bomb] = [2, bomb(10)] satisfies [number, Bomb];
+			let s!: [number, Bomb];
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = [3, quiet(11)] satisfies [number, Bomb];
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue5(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue5(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue5(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue5(held2);
+				}
+			}
+		}
+	}
+	const _map: BTreeMap<number, Bomb> = BTreeMap.from([
+		held2,
+		s2,
+		s3
+	] satisfies [number, Bomb][], I32.Ord, I32.PartialEq, {
+		size: 12,
+		copy: false,
+		freeze: true,
+		name: "(i32, fixtures::destructor_panics::Bomb)"
+	}, { value: dropGlue0 });
+	{
+		let unwound3 = false;
+		try {
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue6(_map);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue6(_map);
+			}
+		}
+	}
+}
+export function panicCaseLocalPanics(): undefined {
+	const _earlier: Bomb = quiet(12);
+	{
+		let unwound2 = false;
+		try {
+			const _later: Bomb = bomb(13);
+			{
+				let unwound = false;
+				try {
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue0(_later);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue0(_later);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(_earlier);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(_earlier);
+			}
+		}
+	}
+}
+export function panicCaseCollectPanics(): undefined {
+	const _values: Bomb[] = Iter.collectVec(Iter.map(Range.new(14, 18), (name: number): Bomb => {
+		if (U32.PartialEq.eq(name, 16)) {
+			let v!: Arguments;
+			const args: [number] = [name] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["no bomb ", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			panic(format(v));
+		}
+		return quiet(name);
+	}), dropGlue0);
+	{
+		let unwound = false;
+		try {
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue3(_values);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue3(_values);
+			}
+		}
+	}
+}
+export function panicCaseCollectDequePanics(): undefined {
+	const _values: VecDeque<Bomb> = Iter.collectVecDeque(Iter.map(Range.new(18, 21), (name: number): Bomb => {
+		if (U32.PartialEq.eq(name, 20)) {
+			let v!: Arguments;
+			const args: [number] = [name] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["no bomb ", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			panic(format(v));
+		}
+		return quiet(name);
+	}), dropGlue0);
+	{
+		let unwound = false;
+		try {
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue7(_values);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue7(_values);
+			}
+		}
+	}
+}
+export function panicCaseDestructorPanicsWhileUnwinding(): undefined {
+	const _first: Bomb = quiet(21);
+	{
+		let unwound3 = false;
+		try {
+			const _second: Bomb = bomb(22);
+			{
+				let unwound2 = false;
+				try {
+					const _third: Bomb = quiet(23);
+					{
+						let unwound = false;
+						try {
+							panic(format(Fmt.compose(["first panic"], [], [])));
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue0(_third);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue0(_third);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue0(_second);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue0(_second);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue0(_first);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue0(_first);
+			}
+		}
+	}
+}

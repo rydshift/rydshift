@@ -1,0 +1,501 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, Fmt, Closure, print, Vec, some, unwrapSome, unwinding, Option, Tuple, Range, deref, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, ArrayIter, FlatMapIter } from "@rydshift/mirror";
+function dropGlue0(value: Countdown): void {
+	drop(value);
+}
+type Countdown = {
+	left: number;
+};
+export function clone(self: Countdown): Countdown {
+	return { left: U32.Clone.clone(self.left) } satisfies Countdown;
+}
+export const impl0 = { clone: (arg0: Countdown) => {
+	return clone(arg0);
+} };
+export function next(self: Countdown): Option<number> {
+	const try_: Option<number> = U32.checkedSub(self.left, 1);
+	if (try_ === null) {
+		return null;
+	}
+	const value: number = unwrapSome<number>(try_);
+	self.left = value;
+	return some(self.left);
+}
+export const impl1 = { next: (arg0: Countdown | Ref<Countdown>) => {
+	return next(deref(arg0));
+} };
+export function drop(self: Countdown): undefined {
+	let v!: Arguments;
+	const args: [number] = [self.left] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop countdown at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function chained<J>(other: J, dictionary1: {
+	readonly next: (iterator: J) => Option<number>;
+	readonly sizeHint?: ((iterator: J) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: J) => number) | undefined;
+	readonly last?: ((iterator: J) => Option<number>) | undefined;
+	readonly nth?: ((iterator: J, index: number) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: J, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, drop0?: (value: J) => void): number[] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: Range<number> = Range.new(10, 12);
+			live = false;
+			const iterable = {
+				intoIter: (value: J) => {
+					return value;
+				},
+				intoIter_0: dictionary1,
+				IntoIter_drop: drop0
+			};
+			return Iter.collectVec(Iter.chain(s, Iter.fromRecord(iterable.intoIter(other), iterable.intoIter_0, drop0)));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(other);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(other);
+					}
+				}
+			}
+		}
+	}
+}
+function zipped<J>(other: J, dictionary1: {
+	readonly next: (iterator: J) => Option<number>;
+	readonly sizeHint?: ((iterator: J) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: J) => number) | undefined;
+	readonly last?: ((iterator: J) => Option<number>) | undefined;
+	readonly nth?: ((iterator: J, index: number) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: J, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, drop0?: (value: J) => void): [number, number][] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: Range<number> = Range.new(10, 20);
+			live = false;
+			const iterable = {
+				intoIter: (value: J) => {
+					return value;
+				},
+				intoIter_0: dictionary1,
+				IntoIter_drop: drop0
+			};
+			return Iter.collectVec(Iter.zip(s, Iter.fromRecord(iterable.intoIter(other), iterable.intoIter_0, drop0)));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(other);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(other);
+					}
+				}
+			}
+		}
+	}
+}
+function cycled<I>(iterator: I, dictionary1: {
+	readonly next: (iterator: I) => Option<number>;
+	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: I) => number) | undefined;
+	readonly last?: ((iterator: I) => Option<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, dictionary2: {
+	readonly clone: (value: I) => I;
+}, drop0?: (value: I) => void): number[] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Iter.collectVec(Iter.take(Iter.cycle(Iter.fromRecord(iterator, dictionary1, drop0), Iter.cloneRecord(dictionary2)), 5));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iterator);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iterator);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number[]] = [chained({ left: 2 } satisfies Countdown, impl1, dropGlue0)] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number[]] = [chained(Range.new(1, 3), {
+		next: (iterator: Range<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Range<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	})] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [[number, number][]] = [zipped({ left: 3 } satisfies Countdown, impl1, dropGlue0)] satisfies [[number, number][]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[number, number]>([U32.Debug, U32.Debug])).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const s: Range<number> = Range.new(0, 2);
+	const iterable = {
+		intoIter: (value: Countdown) => {
+			return value;
+		},
+		intoIter_0: { next: (iterator: Countdown) => {
+			return next(iterator);
+		} },
+		IntoIter_drop: dropGlue0
+	};
+	const args7: [number[]] = [Iter.collectVec(Iter.chain(s, Iter.fromRecord(iterable.intoIter({ left: 2 } satisfies Countdown), iterable.intoIter_0, dropGlue0)))] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const s2: Range<number> = Range.new(0, 9);
+	const iterable2 = {
+		intoIter: (value: Countdown) => {
+			return value;
+		},
+		intoIter_0: { next: (iterator: Countdown) => {
+			return next(iterator);
+		} },
+		IntoIter_drop: dropGlue0
+	};
+	const args9: [[number, number][]] = [Iter.collectVec(Iter.zip(s2, Iter.fromRecord(iterable2.intoIter({ left: 2 } satisfies Countdown), iterable2.intoIter_0, dropGlue0)))] satisfies [[number, number][]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, U32.Debug])).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const iterable3 = {
+		intoIter: (value: Countdown) => {
+			return value;
+		},
+		intoIter_0: { next: (iterator: Countdown) => {
+			return next(iterator);
+		} },
+		IntoIter_drop: dropGlue0
+	};
+	const flat: number[] = Iter.collectVec(Iter.flatMapInto<number, Countdown, number>(Range.new(1, 4), (left: number): Countdown => {
+		return { left } satisfies Countdown;
+	}, "keeps", (value: Countdown) => {
+		return Iter.fromRecord(iterable3.intoIter(value), iterable3.intoIter_0, dropGlue0);
+	}));
+	let v6!: Arguments;
+	const args11: [number[]] = [flat] satisfies [number[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const s4: Countdown[] = Vec.new() satisfies Countdown[];
+	const held: Countdown = { left: 1 } satisfies Countdown;
+	let s3!: Countdown;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s3 = { left: 2 } satisfies Countdown;
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const iterable4 = {
+		intoIter: (value: Countdown) => {
+			return value;
+		},
+		intoIter_0: { next: (iterator: Countdown) => {
+			return next(iterator);
+		} },
+		IntoIter_drop: dropGlue0
+	};
+	const nested: number[] = Iter.collectVec(Iter.flattenInto<Countdown, number>(Vec.intoIter([held, s3] satisfies Countdown[], dropGlue0), "keeps", (value: Countdown) => {
+		return Iter.fromRecord(iterable4.intoIter(value), iterable4.intoIter_0, dropGlue0);
+	}));
+	let v7!: Arguments;
+	const args13: [number[]] = [nested] satisfies [number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const iterable5 = {
+		intoIter: (value: Countdown) => {
+			return value;
+		},
+		intoIter_0: { next: (iterator: Countdown) => {
+			return next(iterator);
+		} },
+		IntoIter_drop: dropGlue0
+	};
+	let partly: FlatMapIter<number, Countdown, number> = Iter.flatMapInto<number, Countdown, number>(Range.new(1, 4), (left2: number): Countdown => {
+		return { left: left2 } satisfies Countdown;
+	}, "keeps", (value: Countdown) => {
+		return Iter.fromRecord(iterable5.intoIter(value), iterable5.intoIter_0, dropGlue0);
+	});
+	let live2 = true;
+	{
+		let unwound3 = false;
+		try {
+			let v8!: Arguments;
+			const args15: [Option<number>] = [Iter.next(partly)] satisfies [Option<number>];
+			const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v8 = Fmt.compose(["", "\n"], args16, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+			const copy: FlatMapIter<number, Countdown, number> = Iter.cloneFlatMap<number, Countdown, number>(Range.Clone(U32.Clone), Closure.cloneShared<(arg0: number) => Countdown>(), Iter.cloneRecord(impl0)).clone(partly);
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					let v9!: Arguments;
+					live2 = false;
+					const s5: number[] = Iter.collectVec(partly);
+					live3 = false;
+					const args17: [number[], number[]] = [s5, Iter.collectVec(copy)] satisfies [number[], number[]];
+					const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args17[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v9 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args18, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v9);
+					let v10!: Arguments;
+					const args19: [number[]] = [cycled({ left: 2 } satisfies Countdown, impl1, impl0, dropGlue0)] satisfies [number[]];
+					const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v10 = Fmt.compose(["", "\n"], args20, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v10);
+					let v11!: Arguments;
+					const args21: [number[]] = [cycled(Vec.intoIter([1, 2] satisfies number[], void 0, "positional"), {
+						next: (iterator: ArrayIter<number>) => {
+							return Iter.next(iterator);
+						},
+						sizeHint: (iterator: ArrayIter<number>) => {
+							return Iter.sizeHint(iterator);
+						}
+					}, Iter.cloneArray<number>(U32.Clone))] satisfies [number[]];
+					const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v11 = Fmt.compose(["", "\n"], args22, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v11);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							Iter.drop(copy);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							Iter.drop(copy);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live2) {
+					Iter.drop(partly);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live2) {
+					Iter.drop(partly);
+				}
+			}
+		}
+	}
+}

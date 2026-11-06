@@ -1,0 +1,360 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, Usize, Bool, Char, Str, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, RangeFrom, BTreeMap, RangeToInclusive, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function charRanges(): undefined {
+	const letters: string = Iter.collectString(RangeInclusive.chars("a", "e"));
+	const backwards: string[] = Iter.collectVec(Iter.rev(Range.chars("a", "e")));
+	let v!: Arguments;
+	const args: [string, string[]] = [letters, backwards] satisfies [string, string[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"chars = ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	loop: for (const item of RangeInclusive.chars("x", "z")) {
+		const letter: string = item;
+		let v2!: Arguments;
+		const args3: [string] = [letter] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Char.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	print(Fmt.compose(["\n"], [], []));
+	let v3!: Arguments;
+	const args5: [boolean, boolean, boolean] = [
+		RangeInclusive.containsWith(RangeInclusive.chars("b", "y"), "q", Char.PartialOrd),
+		Range.containsWith(Range.chars("b", "y"), "y", Char.PartialOrd),
+		RangeInclusive.containsWith(RangeInclusive.chars("1", "8"), "x", Char.PartialOrd)
+	] satisfies [boolean, boolean, boolean];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Bool.Display.fmt),
+		Fmt.arg(args5[1], Bool.Display.fmt),
+		Fmt.arg(args5[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"contains = ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let ages: BTreeMap<string, number> = BTreeMap.new(Str.Ord) satisfies BTreeMap<string, number>;
+	loop2: for (const item2 of [
+		["ann", 31] satisfies [string, number],
+		["bob", 25] satisfies [string, number],
+		["cy", 40] satisfies [string, number],
+		["dee", 19] satisfies [string, number]
+	] satisfies [string, number][]) {
+		const item3: [string, number] = item2;
+		let name!: string;
+		let age!: number;
+		const patternValue = item3;
+		true && (name = patternValue[0], true) && (age = patternValue[1], true);
+		BTreeMap.insert(ages, name, age);
+	}
+	let v4!: Arguments;
+	const args7: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, Range.bounds("b", "d"), Str.PartialOrd, Str.PartialEq))] satisfies [[string, number][]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, I32.Debug])).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["range = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, RangeFrom.bounds("cy"), Str.PartialOrd, Str.PartialEq))] satisfies [[string, number][]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, I32.Debug])).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["from = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, RangeToInclusive.new("bob"), Str.PartialOrd, Str.PartialEq))] satisfies [[string, number][]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, I32.Debug])).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["to = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [boolean] = [Range.containsWith(Range.bounds("apple", "melon"), "kiwi", Str.PartialOrd)] satisfies [boolean];
+	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["words = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}
+function bounds(): undefined {
+	const digits: RangeInclusive<string> = RangeInclusive.chars("0", "9");
+	let v!: Arguments;
+	const args: [boolean, boolean] = [RangeInclusive.isEmptyWith(digits, Char.PartialOrd), RangeInclusive.containsWith(digits, "5", Char.PartialOrd)] satisfies [boolean, boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"bounds = ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const empty: Range<string> = Range.chars("z", "a");
+	let v2!: Arguments;
+	const args3: [boolean, number] = [Range.isEmptyWith(empty, Char.PartialOrd), Iter.count(empty)] satisfies [boolean, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"empty = ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const astral: string[] = Iter.collectVec(RangeInclusive.chars("￿", "𐀁"));
+	let v3!: Arguments;
+	const args5: [boolean, string[]] = [RangeInclusive.containsWith(RangeInclusive.chars("￿", "𐀁"), "𐀀", Char.PartialOrd), astral] satisfies [boolean, string[]];
+	const args6: Argument[] = [Fmt.arg(args5[1], Vec.Debug(Char.Debug).fmt), Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"astral = ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const gap: number[] = Iter.collectVec(Iter.map(RangeInclusive.chars("퟾", ""), (scalar: string): number => {
+		return U32.cast(scalar, "char");
+	}));
+	let v4!: Arguments;
+	const args7: [number[]] = [gap] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["gap = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let letters: RangeFrom<string> = RangeFrom.chars("a");
+	let v5!: Arguments;
+	const args9: [Option<string>, Option<string>] = [Iter.next(letters), Iter.nth(letters, 2)] satisfies [Option<string>, Option<string>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args9[1], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"from = ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const stepped: string = Iter.collectString(Iter.stepBy(RangeInclusive.chars("a", "z"), 5));
+	let v6!: Arguments;
+	const args11: [number, string] = [Iter.count(RangeInclusive.chars("a", "z")), stepped] satisfies [number, string];
+	const args12: Argument[] = [Fmt.arg(args11[1], Str.Display.fmt), Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"stepped = ",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+export function main(): undefined {
+	charRanges();
+	bounds();
+	return;
+}

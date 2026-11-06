@@ -1,0 +1,172 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Fmt, print, unwinding, Range } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+type Noisy = {
+	0: number;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	let v!: number;
+	block: {
+		const _a: Noisy = { 0: 1 } satisfies Noisy;
+		{
+			let unwound3 = false;
+			try {
+				loop: for (const item of Range.new(0, 3)) {
+					const index: number = item;
+					const _b: Noisy = { 0: U32.Add.add(10, index) } satisfies Noisy;
+					{
+						let unwound = false;
+						try {
+							if (U32.PartialEq.eq(index, 1)) {
+								v = U32.Mul.mul(index, 100);
+								break block;
+							}
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue0(_b);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue0(_b);
+							}
+						}
+					}
+				}
+				const _c: Noisy = { 0: 99 } satisfies Noisy;
+				{
+					let unwound2 = false;
+					try {
+						v = 0;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							dropGlue0(_c);
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							dropGlue0(_c);
+						}
+					}
+				}
+			} catch (thrown3) {
+				unwound3 = true;
+				unwinding(thrown3, () => {
+					dropGlue0(_a);
+				});
+				throw thrown3;
+			} finally {
+				if (!unwound3) {
+					dropGlue0(_a);
+				}
+			}
+		}
+	}
+	const result: number = v;
+	let v2!: Arguments;
+	const args: [number] = [result] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["result ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let count: number = 0;
+	loop2: while (true) {
+		const _d: Noisy = { 0: U32.Add.add(20, count) } satisfies Noisy;
+		{
+			let unwound5 = false;
+			try {
+				count = U32.add(count, 1);
+				loop3: while (true) {
+					const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(count, 5);
+					if (false || ordering === "Less") {
+						const _e: Noisy = { 0: U32.Add.add(30, count) } satisfies Noisy;
+						{
+							let unwound4 = false;
+							try {
+								count = U32.add(count, 1);
+								if (U32.PartialEq.eq(count, 3)) {
+									continue loop2;
+								}
+								if (U32.PartialEq.eq(count, 5)) {
+									break loop2;
+								}
+							} catch (thrown4) {
+								unwound4 = true;
+								unwinding(thrown4, () => {
+									dropGlue0(_e);
+								});
+								throw thrown4;
+							} finally {
+								if (!unwound4) {
+									dropGlue0(_e);
+								}
+							}
+						}
+					} else {
+						break loop3;
+					}
+				}
+			} catch (thrown5) {
+				unwound5 = true;
+				unwinding(thrown5, () => {
+					dropGlue0(_d);
+				});
+				throw thrown5;
+			} finally {
+				if (!unwound5) {
+					dropGlue0(_d);
+				}
+			}
+		}
+	}
+	let v3!: Arguments;
+	const args3: [number] = [count] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["count ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}

@@ -1,0 +1,616 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, F64, Bool, Fmt, print } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+export function add(a: number, b: number): number {
+	return I32.Add.add(a, b);
+}
+export function subtract(x: number, y: number): number {
+	return x - y;
+}
+export function multiply(num1: number, num2: number): number {
+	return I32.Mul.mul(num1, num2);
+}
+export function divide(dividend: number, divisor: number): number {
+	if (!F64.PartialEq.eq(divisor, 0)) {
+		return dividend / divisor;
+	} else {
+		return 0;
+	}
+}
+export function calculateArea(width: number, height: number): number {
+	return F64.Mul.mul(width, height);
+}
+export function calculatePerimeter(width: number, height: number): number {
+	return F64.Mul.mul(2, F64.Add.add(width, height));
+}
+export function isEven(number_: number): boolean {
+	return I32.PartialEq.eq(I32.rem(number_, 2), 0);
+}
+export function isPositive(value: number): boolean {
+	const ordering: Option<OrderingType> = F64.PartialOrd.partialCmp(value, 0);
+	return false || ordering === "Greater";
+}
+export function absoluteValue(number_: number): number {
+	const ordering: Option<OrderingType> = F64.PartialOrd.partialCmp(number_, 0);
+	if (false || ordering === "Less") {
+		return -number_;
+	} else {
+		return number_;
+	}
+}
+export function maxOfTwo(a: number, b: number): number {
+	const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(a, b);
+	if (false || ordering === "Greater") {
+		return a;
+	} else {
+		return b;
+	}
+}
+export function minOfTwo(x: number, y: number): number {
+	const ordering: Option<OrderingType> = F64.PartialOrd.partialCmp(x, y);
+	if (false || ordering === "Less") {
+		return x;
+	} else {
+		return y;
+	}
+}
+export function square(number_: number): number {
+	return F64.Mul.mul(number_, number_);
+}
+export function cube(value: number): number {
+	return F64.Mul.mul(F64.Mul.mul(value, value), value);
+}
+export function calculateCompoundInterest(principal: number, rate: number, time: number): number {
+	const base: number = F64.Add.add(1, rate);
+	const amount: number = F64.Mul.mul(principal, F64.powf(base, time));
+	return amount - principal;
+}
+export function celsiusToFahrenheit(celsius: number): number {
+	return F64.Add.add(F64.Mul.mul(celsius, 9) / 5, 32);
+}
+export function fahrenheitToCelsius(fahrenheit: number): number {
+	return F64.Mul.mul(fahrenheit - 32, 5) / 9;
+}
+export function calculateBmi(weightKg: number, heightM: number): number {
+	return weightKg / F64.Mul.mul(heightM, heightM);
+}
+export function calculateDistance(x1: number, y1: number, x2: number, y2: number): number {
+	const dx: number = x2 - x1;
+	const dy: number = y2 - y1;
+	return F64.sqrt(F64.Add.add(F64.Mul.mul(dx, dx), F64.Mul.mul(dy, dy)));
+}
+export function sumOfRange(start: number, end: number): number {
+	let total: number = 0;
+	let current: number = start;
+	loop: while (true) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(current, end);
+		if (false || ordering === "Less" || ordering === "Equal") {
+			total = I32.add(total, current);
+			current = I32.add(current, 1);
+		} else {
+			break loop;
+		}
+	}
+	return total;
+}
+export function factorial(n: number): number {
+	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(n, 1);
+	if (false || ordering === "Less" || ordering === "Equal") {
+		return 1;
+	} else {
+		return U32.Mul.mul(n, factorial(U32.sub(n, 1)));
+	}
+}
+export function main(): undefined {
+	loop: for (const item of [
+		[5, 3] satisfies [number, number],
+		[-10, 7] satisfies [number, number],
+		[0, 0] satisfies [number, number]
+	] satisfies [number, number][]) {
+		const item2: [number, number] = item;
+		let left!: number;
+		let right!: number;
+		const patternValue = item2;
+		true && (left = patternValue[0], true) && (right = patternValue[1], true);
+		let v!: Arguments;
+		const args: [number, number, number] = [
+			add(left, right),
+			left,
+			right
+		] satisfies [number, number, number];
+		const args2: Argument[] = [
+			Fmt.arg(args[1], I32.Display.fmt),
+			Fmt.arg(args[2], I32.Display.fmt),
+			Fmt.arg(args[0], I32.Debug.fmt)
+		] satisfies Argument[];
+		v = Fmt.compose([
+			"add(",
+			", ",
+			") = ",
+			"\n"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v);
+		let v2!: Arguments;
+		const args3: [number, number, number] = [
+			multiply(left, right),
+			left,
+			right
+		] satisfies [number, number, number];
+		const args4: Argument[] = [
+			Fmt.arg(args3[1], I32.Display.fmt),
+			Fmt.arg(args3[2], I32.Display.fmt),
+			Fmt.arg(args3[0], I32.Debug.fmt)
+		] satisfies Argument[];
+		v2 = Fmt.compose([
+			"multiply(",
+			", ",
+			") = ",
+			"\n"
+		], args4, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v2);
+	}
+	let v3!: Arguments;
+	const args5: [number] = [subtract(10.5, 3.2)] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], F64.Debug.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["subtract(10.5, 3.2) = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [divide(10, 2)] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], F64.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["divide(10.0, 2.0) = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number] = [divide(10, 0)] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], F64.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["divide(10.0, 0.0) = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [calculateArea(5, 4)] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], F64.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["calculate_area(5.0, 4.0) = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number] = [calculatePerimeter(5, 3)] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], F64.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["calculate_perimeter(5.0, 3.0) = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	loop2: for (const item3 of [
+		-2,
+		0,
+		7
+	] satisfies number[]) {
+		const number_: number = item3;
+		let v8!: Arguments;
+		const args15: [boolean, number] = [isEven(number_), number_] satisfies [boolean, number];
+		const args16: Argument[] = [Fmt.arg(args15[1], I32.Display.fmt), Fmt.arg(args15[0], Bool.Debug.fmt)] satisfies Argument[];
+		v8 = Fmt.compose([
+			"is_even(",
+			") = ",
+			"\n"
+		], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v8);
+	}
+	loop3: for (const item4 of [
+		-3,
+		0,
+		5
+	] satisfies number[]) {
+		const value: number = item4;
+		let v9!: Arguments;
+		const args17: [boolean, number] = [isPositive(value), value] satisfies [boolean, number];
+		const args18: Argument[] = [Fmt.arg(args17[1], F64.Display.fmt), Fmt.arg(args17[0], Bool.Debug.fmt)] satisfies Argument[];
+		v9 = Fmt.compose([
+			"is_positive(",
+			") = ",
+			"\n"
+		], args18, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v9);
+		let v10!: Arguments;
+		const args19: [number, number] = [absoluteValue(value), value] satisfies [number, number];
+		const args20: Argument[] = [Fmt.arg(args19[1], F64.Display.fmt), Fmt.arg(args19[0], F64.Debug.fmt)] satisfies Argument[];
+		v10 = Fmt.compose([
+			"absolute_value(",
+			") = ",
+			"\n"
+		], args20, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v10);
+	}
+	let v11!: Arguments;
+	const args21: [number] = [maxOfTwo(10, 20)] satisfies [number];
+	const args22: Argument[] = [Fmt.arg(args21[0], I32.Debug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["max_of_two(10, 20) = ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [number] = [minOfTwo(10, 20)] satisfies [number];
+	const args24: Argument[] = [Fmt.arg(args23[0], F64.Debug.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["min_of_two(10.0, 20.0) = ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [number] = [square(5)] satisfies [number];
+	const args26: Argument[] = [Fmt.arg(args25[0], F64.Debug.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["square(5.0) = ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [number] = [cube(3)] satisfies [number];
+	const args28: Argument[] = [Fmt.arg(args27[0], F64.Debug.fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["cube(3.0) = ", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v15!: Arguments;
+	const args29: [number] = [calculateCompoundInterest(1e3, .05, 2)] satisfies [number];
+	const args30: Argument[] = [Fmt.arg(args29[0], F64.Debug.fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["calculate_compound_interest(1000.0, 0.05, 2.0) = ", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	let v16!: Arguments;
+	const args31: [number] = [celsiusToFahrenheit(0)] satisfies [number];
+	const args32: Argument[] = [Fmt.arg(args31[0], F64.Debug.fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["celsius_to_fahrenheit(0.0) = ", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v17!: Arguments;
+	const args33: [number] = [celsiusToFahrenheit(100)] satisfies [number];
+	const args34: Argument[] = [Fmt.arg(args33[0], F64.Debug.fmt)] satisfies Argument[];
+	v17 = Fmt.compose(["celsius_to_fahrenheit(100.0) = ", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let v18!: Arguments;
+	const args35: [number] = [fahrenheitToCelsius(32)] satisfies [number];
+	const args36: Argument[] = [Fmt.arg(args35[0], F64.Debug.fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["fahrenheit_to_celsius(32.0) = ", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let v19!: Arguments;
+	const args37: [number] = [calculateBmi(70, 1.75)] satisfies [number];
+	const args38: Argument[] = [Fmt.arg(args37[0], F64.Debug.fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["calculate_bmi(70.0, 1.75) = ", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	let v20!: Arguments;
+	const args39: [number] = [calculateDistance(0, 0, 3, 4)] satisfies [number];
+	const args40: Argument[] = [Fmt.arg(args39[0], F64.Debug.fmt)] satisfies Argument[];
+	v20 = Fmt.compose(["calculate_distance(0.0, 0.0, 3.0, 4.0) = ", "\n"], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v20);
+	let v21!: Arguments;
+	const args41: [number] = [sumOfRange(1, 5)] satisfies [number];
+	const args42: Argument[] = [Fmt.arg(args41[0], I32.Debug.fmt)] satisfies Argument[];
+	v21 = Fmt.compose(["sum_of_range(1, 5) = ", "\n"], args42, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v21);
+	let v22!: Arguments;
+	const args43: [number] = [sumOfRange(5, 1)] satisfies [number];
+	const args44: Argument[] = [Fmt.arg(args43[0], I32.Debug.fmt)] satisfies Argument[];
+	v22 = Fmt.compose(["sum_of_range(5, 1) = ", "\n"], args44, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v22);
+	loop4: for (const item5 of [
+		0,
+		1,
+		5,
+		10
+	] satisfies number[]) {
+		const number_2: number = item5;
+		let v23!: Arguments;
+		const args45: [number, number] = [factorial(number_2), number_2] satisfies [number, number];
+		const args46: Argument[] = [Fmt.arg(args45[1], U32.Display.fmt), Fmt.arg(args45[0], U32.Debug.fmt)] satisfies Argument[];
+		v23 = Fmt.compose([
+			"factorial(",
+			") = ",
+			"\n"
+		], args46, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v23);
+	}
+	return;
+}

@@ -1,0 +1,847 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U8, U32, Usize, Bool, Char, Str, Fmt, format, print, Vec, Cmp, Option, Result, Tuple, Range, ref, ParseIntError, Ordering, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
+export function panicCaseSliceCharBoundary(): undefined {
+	const text: string = "é";
+	let v!: Arguments;
+	const args: [string] = [Str.sliceRange(text, Range.new(0, 1))] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function comparison(left: string, right: string): OrderingType {
+	return Str.Ord.cmp(left, right);
+}
+export function main(): undefined {
+	const text: string = "héllo wörld";
+	let v!: Arguments;
+	const args: [number] = [Str.len(text)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["len = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [Iter.count(Str.chars(text))] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["chars count = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string] = [Iter.collectString(Iter.rev(Str.chars("a🦀é")))] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Debug.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["emoji reverse = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [[number, string][]] = [Iter.collectVec(Str.charIndices(text))] satisfies [[number, string][]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[number, string]>([Usize.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["char indices = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number[]] = [Iter.collectVec(Str.bytes("éA"))] satisfies [number[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["bytes = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [string] = [Str.sliceRange("hello", Range.new(0, 2))] satisfies [string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["ascii slice = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Option<string>] = [Str.getRange("é", Range.new(0, 1))] satisfies [Option<string>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["multibyte get bad = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [Option<string>] = [Str.getRange("é", Range.new(0, 2))] satisfies [Option<string>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["multibyte get good = ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [Option<number>] = [Str.find(text, "wörld")] satisfies [Option<number>];
+	const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["find = ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [Option<number>] = [Str.find(text, "ö")] satisfies [Option<number>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["find char = ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [Option<number>] = [Str.rfind("ababa", "ba")] satisfies [Option<number>];
+	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["rfind = ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [string[]] = [Iter.collectVec(Str.split("a,b,,c", ","))] satisfies [string[]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["split = ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [string[]] = [Iter.collectVec(Str.split("a1b2c", (character: string): boolean => {
+		return Char.isAsciiDigit(character);
+	}))] satisfies [string[]];
+	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["split closure = ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [string[]] = [Iter.collectVec(Str.splitWhitespace(" a	 b\n c "))] satisfies [string[]];
+	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["whitespace = ", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v15!: Arguments;
+	const args29: [string[]] = [Iter.collectVec(Str.lines("a\r\nb\nc\n"))] satisfies [string[]];
+	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["lines = ", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	let v16!: Arguments;
+	const args31: [string] = [Str.trim(" 	 hello \n")] satisfies [string];
+	const args32: Argument[] = [Fmt.arg(args31[0], Str.Debug.fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["trim = ", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v17!: Arguments;
+	const args33: [string] = [Str.trimStart("  hello  ")] satisfies [string];
+	const args34: Argument[] = [Fmt.arg(args33[0], Str.Debug.fmt)] satisfies Argument[];
+	v17 = Fmt.compose(["trim_start = ", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let v18!: Arguments;
+	const args35: [string] = [Str.trimEnd("  hello  ")] satisfies [string];
+	const args36: Argument[] = [Fmt.arg(args35[0], Str.Debug.fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["trim_end = ", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let v19!: Arguments;
+	const args37: [string] = [Str.trimMatches("...hello...", ".")] satisfies [string];
+	const args38: Argument[] = [Fmt.arg(args37[0], Str.Debug.fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["trim_matches = ", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	let v20!: Arguments;
+	const args39: [Option<string>] = [Str.stripPrefix("foobar", "foo")] satisfies [Option<string>];
+	const args40: Argument[] = [Fmt.arg(args39[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v20 = Fmt.compose(["strip prefix = ", "\n"], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v20);
+	let v21!: Arguments;
+	const args41: [Option<string>] = [Str.stripSuffix("foobar", "bar")] satisfies [Option<string>];
+	const args42: Argument[] = [Fmt.arg(args41[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v21 = Fmt.compose(["strip suffix = ", "\n"], args42, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v21);
+	let v22!: Arguments;
+	const args43: [string] = [Str.replace("a-b-a", "a", "x")] satisfies [string];
+	const args44: Argument[] = [Fmt.arg(args43[0], Str.Debug.fmt)] satisfies Argument[];
+	v22 = Fmt.compose(["replace = ", "\n"], args44, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v22);
+	let v23!: Arguments;
+	const args45: [string] = [Str.toUppercase("straße")] satisfies [string];
+	const args46: Argument[] = [Fmt.arg(args45[0], Str.Debug.fmt)] satisfies Argument[];
+	v23 = Fmt.compose(["uppercase sharp s = ", "\n"], args46, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v23);
+	let v24!: Arguments;
+	const args47: [string] = [Str.toLowercase("ÉCOLE")] satisfies [string];
+	const args48: Argument[] = [Fmt.arg(args47[0], Str.Debug.fmt)] satisfies Argument[];
+	v24 = Fmt.compose(["lowercase = ", "\n"], args48, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v24);
+	let v25!: Arguments;
+	const args49: [boolean, boolean] = [Str.startsWith(text, "hé"), Str.endsWith(text, "rld")] satisfies [boolean, boolean];
+	const args50: Argument[] = [Fmt.arg(args49[0], Bool.Debug.fmt), Fmt.arg(args49[1], Bool.Debug.fmt)] satisfies Argument[];
+	v25 = Fmt.compose([
+		"starts ends = ",
+		" ",
+		"\n"
+	], args50, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v25);
+	let v26!: Arguments;
+	const args51: [boolean] = [Str.contains(text, "llo")] satisfies [boolean];
+	const args52: Argument[] = [Fmt.arg(args51[0], Bool.Debug.fmt)] satisfies Argument[];
+	v26 = Fmt.compose(["contains string = ", "\n"], args52, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v26);
+	let v27!: Arguments;
+	const args53: [boolean] = [Str.contains(text, "ö")] satisfies [boolean];
+	const args54: Argument[] = [Fmt.arg(args53[0], Bool.Debug.fmt)] satisfies Argument[];
+	v27 = Fmt.compose(["contains char = ", "\n"], args54, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v27);
+	let v28!: Arguments;
+	const args55: [boolean] = [Str.contains(text, (character2: string): boolean => {
+		return Char.isUppercase(character2);
+	})] satisfies [boolean];
+	const args56: Argument[] = [Fmt.arg(args55[0], Bool.Debug.fmt)] satisfies Argument[];
+	v28 = Fmt.compose(["contains closure = ", "\n"], args56, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v28);
+	let v29!: Arguments;
+	const args57: [boolean] = [Cmp.lt(Str.PartialOrd, "a", "b")] satisfies [boolean];
+	const args58: Argument[] = [Fmt.arg(args57[0], Bool.Debug.fmt)] satisfies Argument[];
+	v29 = Fmt.compose(["ascii comparison = ", "\n"], args58, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v29);
+	loop: for (const item of [
+		["é", "z"] satisfies [string, string],
+		["🦀", "é"] satisfies [string, string],
+		["same", "same"] satisfies [string, string]
+	] satisfies [string, string][]) {
+		const pair: [string, string] = item;
+		let v30!: Arguments;
+		const args59: [OrderingType, [string, string]] = [comparison(pair[0], pair[1]), pair] satisfies [OrderingType, [string, string]];
+		const args60: Argument[] = [Fmt.arg(args59[1], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt), Fmt.arg(args59[0], Ordering.Debug.fmt)] satisfies Argument[];
+		v30 = Fmt.compose([
+			"cmp ",
+			" = ",
+			"\n"
+		], args60, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v30);
+	}
+	loop2: for (const item2 of [
+		"A",
+		"é",
+		"7",
+		" ",
+		"\n"
+	] satisfies string[]) {
+		const character3: string = item2;
+		let v31!: Arguments;
+		const args61: [[boolean, boolean, boolean, boolean, boolean, boolean], string] = [[
+			Char.isAlphabetic(character3),
+			Char.isNumeric(character3),
+			Char.isAlphanumeric(character3),
+			Char.isWhitespace(character3),
+			Char.isUppercase(character3),
+			Char.isLowercase(character3)
+		] satisfies [boolean, boolean, boolean, boolean, boolean, boolean], character3] satisfies [[boolean, boolean, boolean, boolean, boolean, boolean], string];
+		const args62: Argument[] = [Fmt.arg(args61[1], Char.Debug.fmt), Fmt.arg(args61[0], Tuple.Debug<[boolean, boolean, boolean, boolean, boolean, boolean]>([
+			Bool.Debug,
+			Bool.Debug,
+			Bool.Debug,
+			Bool.Debug,
+			Bool.Debug,
+			Bool.Debug
+		]).fmt)] satisfies Argument[];
+		v31 = Fmt.compose([
+			"char classes ",
+			" = ",
+			"\n"
+		], args62, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v31);
+	}
+	let v32!: Arguments;
+	const args63: [Option<number>] = [Char.toDigit("f", 16)] satisfies [Option<number>];
+	const args64: Argument[] = [Fmt.arg(args63[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v32 = Fmt.compose(["to_digit = ", "\n"], args64, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v32);
+	let v33!: Arguments;
+	const args65: [Option<number>] = [Char.toDigit("g", 16)] satisfies [Option<number>];
+	const args66: Argument[] = [Fmt.arg(args65[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v33 = Fmt.compose(["to_digit invalid = ", "\n"], args66, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v33);
+	let v34!: Arguments;
+	const args67: [Option<string>] = [Char.fromDigit(15, 16)] satisfies [Option<string>];
+	const args68: Argument[] = [Fmt.arg(args67[0], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
+	v34 = Fmt.compose(["from_digit = ", "\n"], args68, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v34);
+	let v35!: Arguments;
+	const args69: [Option<string>] = [Char.fromDigit(16, 16)] satisfies [Option<string>];
+	const args70: Argument[] = [Fmt.arg(args69[0], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
+	v35 = Fmt.compose(["from_digit invalid = ", "\n"], args70, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v35);
+	let built: string = "";
+	const string_: Ref<string> = ref(() => {
+		return built;
+	}, (value: string) => {
+		built = value;
+	});
+	string_.v = Str.pushStr(string_.v, "hello");
+	const string_2: Ref<string> = ref(() => {
+		return built;
+	}, (value2: string) => {
+		built = value2;
+	});
+	string_2.v = Str.push(string_2.v, " ");
+	const crab: string = "🦀";
+	const string_3: Ref<string> = ref(() => {
+		return built;
+	}, (value3: string) => {
+		built = value3;
+	});
+	string_3.v = Str.pushStr(string_3.v, crab);
+	let v36!: Arguments;
+	const args71: [string] = [built] satisfies [string];
+	const args72: Argument[] = [Fmt.arg(args71[0], Str.Debug.fmt)] satisfies Argument[];
+	v36 = Fmt.compose(["built = ", "\n"], args72, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v36);
+	let v37!: Arguments;
+	let v38!: string;
+	v38 = format(Fmt.compose(["key:7"], [], []));
+	const args73: [string] = [v38] satisfies [string];
+	const args74: Argument[] = [Fmt.arg(args73[0], Str.Debug.fmt)] satisfies Argument[];
+	v37 = Fmt.compose(["format concat = ", "\n"], args74, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v37);
+	let v39!: Arguments;
+	const args75: [string] = [Str.repeat("ab", 3)] satisfies [string];
+	const args76: Argument[] = [Fmt.arg(args75[0], Str.Debug.fmt)] satisfies Argument[];
+	v39 = Fmt.compose(["repeat = ", "\n"], args76, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v39);
+	let v40!: Arguments;
+	const args77: [Option<[string, string]>] = [Str.splitOnce("key=value", "=")] satisfies [Option<[string, string]>];
+	const args78: Argument[] = [Fmt.arg(args77[0], Option.Debug(Tuple.Debug<[string, string]>([Str.Debug, Str.Debug])).fmt)] satisfies Argument[];
+	v40 = Fmt.compose(["split_once some = ", "\n"], args78, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v40);
+	let v41!: Arguments;
+	const args79: [Option<[string, string]>] = [Str.splitOnce("key", "=")] satisfies [Option<[string, string]>];
+	const args80: Argument[] = [Fmt.arg(args79[0], Option.Debug(Tuple.Debug<[string, string]>([Str.Debug, Str.Debug])).fmt)] satisfies Argument[];
+	v41 = Fmt.compose(["split_once none = ", "\n"], args80, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v41);
+	let v42!: Arguments;
+	const args81: [Result<number, ParseIntError>] = [I32.fromStr("42")] satisfies [Result<number, ParseIntError>];
+	const args82: Argument[] = [Fmt.arg(args81[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v42 = Fmt.compose(["parse ok = ", "\n"], args82, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v42);
+	let v43!: Arguments;
+	const args83: [Result<number, ParseIntError>] = [I32.fromStr("four")] satisfies [Result<number, ParseIntError>];
+	const args84: Argument[] = [Fmt.arg(args83[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v43 = Fmt.compose(["parse bad = ", "\n"], args84, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v43);
+	let v44!: Arguments;
+	const args85: [number] = [Vec.index(Str.asBytes("é"), 0)] satisfies [number];
+	const args86: Argument[] = [Fmt.arg(args85[0], U8.Debug.fmt)] satisfies Argument[];
+	v44 = Fmt.compose(["first byte = ", "\n"], args86, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v44);
+	let v45!: Arguments;
+	const args87: [number, number] = [Char.lenUtf8("a"), Char.lenUtf8("🦀")] satisfies [number, number];
+	const args88: Argument[] = [Fmt.arg(args87[0], Usize.Debug.fmt), Fmt.arg(args87[1], Usize.Debug.fmt)] satisfies Argument[];
+	v45 = Fmt.compose([
+		"char len utf8 = ",
+		" ",
+		"\n"
+	], args88, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v45);
+	let v46!: Arguments;
+	const args89: [string, string] = [Str.toAsciiUppercase("Rust"), Str.toAsciiLowercase("Rust")] satisfies [string, string];
+	const args90: Argument[] = [Fmt.arg(args89[0], Str.Debug.fmt), Fmt.arg(args89[1], Str.Debug.fmt)] satisfies Argument[];
+	v46 = Fmt.compose([
+		"ascii cases = ",
+		" ",
+		"\n"
+	], args90, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v46);
+	let v47!: Arguments;
+	const args91: [boolean] = [Str.eqIgnoreAsciiCase("Rust", "rUsT")] satisfies [boolean];
+	const args92: Argument[] = [Fmt.arg(args91[0], Bool.Debug.fmt)] satisfies Argument[];
+	v47 = Fmt.compose(["eq ignore ascii = ", "\n"], args92, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v47);
+	return;
+}

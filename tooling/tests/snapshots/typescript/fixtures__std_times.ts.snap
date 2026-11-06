@@ -1,0 +1,242 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U64, Bool, Fmt, print, Vec, Cmp, Option, Result, ref, SystemTime, Duration } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [Duration, Duration, boolean] = [
+		Duration.ZERO,
+		Duration.MAX,
+		Duration.isZero(Duration.ZERO)
+	] satisfies [Duration, Duration, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Duration.Debug.fmt),
+		Fmt.arg(args[1], Duration.Debug.fmt),
+		Fmt.arg(args[2], Bool.Debug.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const parts: Duration[] = [
+		Duration.fromMillis(1500n),
+		Duration.fromSecs(2n),
+		Duration.fromMicros(250n)
+	] satisfies Duration[];
+	const total: Duration = Duration.sum(Vec.iter(parts));
+	const owned: Duration = Duration.sum(Vec.intoIter(parts.map((element: Duration): Duration => {
+		return element;
+	})));
+	let v2!: Arguments;
+	const args3: [Duration, Duration] = [total, owned] satisfies [Duration, Duration];
+	const args4: Argument[] = [Fmt.arg(args3[0], Duration.Debug.fmt), Fmt.arg(args3[1], Duration.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Option<bigint>] = [Result.ok(Result.map(SystemTime.durationSince(SystemTime.UNIX_EPOCH, SystemTime.UNIX_EPOCH), (elapsed: Duration): bigint => {
+		return Duration.asSecs(elapsed);
+	}))] satisfies [Option<bigint>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U64.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [boolean] = [Result.isOk(SystemTime.durationSince(SystemTime.now(), SystemTime.UNIX_EPOCH))] satisfies [boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Duration, Duration] = [Duration.Add.add(total, Duration.fromSecs(1n)), Duration.Mul.mul(total, 2)] satisfies [Duration, Duration];
+	const args10: Argument[] = [Fmt.arg(args9[0], Duration.Debug.fmt), Fmt.arg(args9[1], Duration.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Duration, Duration] = [Duration.Sub.sub(total, Duration.fromMillis(500n)), Duration.Div.div(total, 4)] satisfies [Duration, Duration];
+	const args12: Argument[] = [Fmt.arg(args11[0], Duration.Debug.fmt), Fmt.arg(args11[1], Duration.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let running: Duration = Duration.fromSecs(1n);
+	const target: Ref<Duration> = ref(() => {
+		return running;
+	}, (value: Duration) => {
+		running = value;
+	});
+	target.v = Duration.Add.add(target.v, Duration.fromMillis(250n));
+	const target2: Ref<Duration> = ref(() => {
+		return running;
+	}, (value2: Duration) => {
+		running = value2;
+	});
+	target2.v = Duration.Sub.sub(target2.v, Duration.fromMillis(50n));
+	const target3: Ref<Duration> = ref(() => {
+		return running;
+	}, (value3: Duration) => {
+		running = value3;
+	});
+	target3.v = Duration.Mul.mul(target3.v, 3);
+	const target4: Ref<Duration> = ref(() => {
+		return running;
+	}, (value4: Duration) => {
+		running = value4;
+	});
+	target4.v = Duration.Div.div(target4.v, 2);
+	let v7!: Arguments;
+	const args13: [boolean, Duration] = [Cmp.gt(Duration.PartialOrd, running, total), running] satisfies [boolean, Duration];
+	const args14: Argument[] = [Fmt.arg(args13[1], Duration.Debug.fmt), Fmt.arg(args13[0], Bool.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}

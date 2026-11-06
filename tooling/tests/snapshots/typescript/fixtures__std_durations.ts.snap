@@ -1,0 +1,448 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, U64, U128, F64, Bool, Fmt, print, Cmp, Option, ref, Duration } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+export function main(): undefined {
+	const second: Duration = Duration.fromSecs(1n);
+	const half: Duration = Duration.fromMillis(500n);
+	const tiny: Duration = Duration.fromNanos(1n);
+	let v!: Arguments;
+	const args: [Duration, Duration, Duration] = [
+		Duration.Add.add(second, half),
+		Duration.Sub.sub(second, half),
+		Duration.Add.add(second, tiny)
+	] satisfies [Duration, Duration, Duration];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Duration.Debug.fmt),
+		Fmt.arg(args[1], Duration.Debug.fmt),
+		Fmt.arg(args[2], Duration.Debug.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Duration, Duration, Duration] = [
+		Duration.Mul.mul(half, 3),
+		Duration.Div.div(second, 4),
+		Duration.fromMicros(1500n)
+	] satisfies [Duration, Duration, Duration];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Duration.Debug.fmt),
+		Fmt.arg(args3[1], Duration.Debug.fmt),
+		Fmt.arg(args3[2], Duration.Debug.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Option<Duration>, Option<Duration>] = [Duration.checkedSub(half, second), Duration.checkedSub(second, half)] satisfies [Option<Duration>, Option<Duration>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Duration.Debug).fmt), Fmt.arg(args5[1], Option.Debug(Duration.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Duration, Option<Duration>] = [Duration.saturatingSub(half, second), Duration.checkedAdd(Duration.MAX, tiny)] satisfies [Duration, Option<Duration>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Duration.Debug.fmt), Fmt.arg(args7[1], Option.Debug(Duration.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number, bigint, bigint, bigint] = [
+		Duration.asSecsF64(Duration.Add.add(second, half)),
+		Duration.asMillis(half),
+		Duration.asMicros(half),
+		Duration.asNanos(tiny)
+	] satisfies [number, bigint, bigint, bigint];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], F64.Display.fmt),
+		Fmt.arg(args9[1], U128.Display.fmt),
+		Fmt.arg(args9[2], U128.Display.fmt),
+		Fmt.arg(args9[3], U128.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [bigint, number] = [Duration.asSecs(Duration.Add.add(second, half)), Duration.subsecMillis(Duration.Add.add(second, half))] satisfies [bigint, number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U64.Display.fmt), Fmt.arg(args11[1], U32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Duration, Duration, Duration] = [
+		Duration.fromSecsF64(2.25),
+		Duration.ZERO,
+		Duration.fromSecs(3725n)
+	] satisfies [Duration, Duration, Duration];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], Duration.Debug.fmt),
+		Fmt.arg(args13[1], Duration.Debug.fmt),
+		Fmt.arg(args13[2], Duration.Debug.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [Duration, Duration, Duration] = [
+		Duration.Add.add(half, tiny),
+		Duration.fromNanos(1234567n),
+		half
+	] satisfies [Duration, Duration, Duration];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], Duration.Debug.fmt),
+		Fmt.arg(args15[1], Duration.Debug.fmt),
+		Fmt.arg(args15[2], Duration.Debug.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"|\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: 1,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: 3,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: "right",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 10,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [boolean, boolean] = [Cmp.gt(Duration.PartialOrd, second, half), Duration.PartialEq.eq(Duration.fromMillis(1000n), second)] satisfies [boolean, boolean];
+	const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt), Fmt.arg(args17[1], Bool.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let total: Duration = Duration.ZERO;
+	loop: for (const item of [
+		half,
+		half,
+		tiny
+	] satisfies Duration[]) {
+		const step: Duration = item;
+		const target: Ref<Duration> = ref(() => {
+			return total;
+		}, (value: Duration) => {
+			total = value;
+		});
+		target.v = Duration.Add.add(target.v, step);
+	}
+	let v10!: Arguments;
+	const args19: [boolean, Duration] = [Duration.isZero(total), total] satisfies [boolean, Duration];
+	const args20: Argument[] = [Fmt.arg(args19[1], Duration.Debug.fmt), Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	return;
+}
+export function panicCaseSubtractionOverflow(): undefined {
+	Duration.Sub.sub(Duration.fromMillis(1n), Duration.fromSecs(1n));
+	return;
+}

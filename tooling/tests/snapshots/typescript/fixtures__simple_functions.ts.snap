@@ -1,0 +1,244 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, F64, Bool, Str, Fmt, format, print, Vec } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+export function addTwoNumbers(firstNumber: number, secondNumber: number): number {
+	return I32.Add.add(firstNumber, secondNumber);
+}
+export function calculateDiscountPrice(originalPrice: number, discountRate: number): number {
+	const discountAmount: number = F64.Mul.mul(originalPrice, discountRate);
+	return originalPrice - discountAmount;
+}
+export function getUserDisplayName(firstName: string, lastName: string): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, string] = [firstName, lastName] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	const fullName: string = v;
+	return fullName;
+}
+export function validateEmailFormat(emailAddress: string): boolean {
+	const hasAtSymbol: boolean = Str.contains(emailAddress, "@");
+	const hasDot: boolean = Str.contains(emailAddress, ".");
+	return hasAtSymbol && hasDot;
+}
+export function processListItems(inputList: string[]): string[] {
+	let processedItems: string[] = Vec.new() satisfies string[];
+	loop: for (const item of inputList) {
+		const currentItem: string = item;
+		const trimmedItem: string = Fmt.display(Str.trim(currentItem), Str.Display.fmt);
+		if (!Str.isEmpty(trimmedItem)) {
+			Vec.push(processedItems, trimmedItem);
+		}
+	}
+	return processedItems;
+}
+export function convertTemperatureUnits(celsiusTemp: number): number {
+	return F64.Add.add(F64.Mul.mul(celsiusTemp, 9) / 5, 32);
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [addTwoNumbers(5, 3)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["add_two_numbers(5, 3) = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [addTwoNumbers(-10, 7)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["add_two_numbers(-10, 7) = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [calculateDiscountPrice(100, .1)] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], F64.Debug.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["calculate_discount_price(100.0, 0.1) = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [calculateDiscountPrice(200, .25)] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], F64.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["calculate_discount_price(200.0, 0.25) = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [string] = [getUserDisplayName(Fmt.display("John", Str.Display.fmt), Fmt.display("Doe", Str.Display.fmt))] satisfies [string];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["get_user_display_name(John, Doe) = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	loop: for (const item of [
+		"user@example.com",
+		"userexample.com",
+		"user@examplecom",
+		""
+	] satisfies string[]) {
+		const email: string = item;
+		let v6!: Arguments;
+		const args11: [boolean, string] = [validateEmailFormat(Fmt.display(email, Str.Display.fmt)), email] satisfies [boolean, string];
+		const args12: Argument[] = [Fmt.arg(args11[1], Str.Debug.fmt), Fmt.arg(args11[0], Bool.Debug.fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"validate_email_format(",
+			") = ",
+			"\n"
+		], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+	}
+	let v7!: Arguments;
+	const args13: [string[]] = [processListItems([
+		Fmt.display(" first ", Str.Display.fmt),
+		Fmt.display(" ", Str.Display.fmt),
+		Fmt.display("second", Str.Display.fmt)
+	] satisfies string[])] satisfies [string[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["process_list_items(...) = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [string[]] = [processListItems(Vec.new() satisfies string[])] satisfies [string[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["process_list_items(empty) = ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [number] = [convertTemperatureUnits(0)] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], F64.Debug.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["convert_temperature_units(0.0) = ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [number] = [convertTemperatureUnits(100)] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], F64.Debug.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["convert_temperature_units(100.0) = ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	return;
+}

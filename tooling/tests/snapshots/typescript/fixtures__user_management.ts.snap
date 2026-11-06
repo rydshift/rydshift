@@ -1,0 +1,757 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Usize, Bool, Str, Fmt, format, print, some, ok, err, panic, Result, Unit } from "@rydshift/mirror";
+import type { Option, Arguments, Argument } from "@rydshift/mirror";
+export type UserAccount = {
+	userId: number;
+	userName: string;
+	emailAddress: string;
+	firstName: string;
+	lastName: string;
+	phoneNumber: Option<string>;
+	dateOfBirth: Option<string>;
+	isActive: boolean;
+	accountType: AccountType;
+	createdAt: string;
+	lastLogin: Option<string>;
+	profilePictureUrl: Option<string>;
+};
+export const UserAccount = {
+	createNewUser: function(userName: string, emailAddress: string, firstName: string, lastName: string): UserAccount {
+		return {
+			userId: 0,
+			userName,
+			emailAddress,
+			firstName,
+			lastName,
+			phoneNumber: null,
+			dateOfBirth: null,
+			isActive: true,
+			accountType: ("FreeUser" satisfies AccountType) as AccountType,
+			createdAt: Fmt.display("2024-01-01", Str.Display.fmt),
+			lastLogin: null,
+			profilePictureUrl: null
+		} satisfies UserAccount;
+	},
+	getFullName: function(self: UserAccount): string {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string, string] = [self.firstName, self.lastName] satisfies [string, string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" ",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	},
+	updateEmailAddress: function(self: UserAccount, newEmail: string): Result<undefined, string> {
+		if (UserAccount.validateEmailFormat(self, newEmail)) {
+			self.emailAddress = newEmail;
+			return ok(void 0);
+		} else {
+			return err(Fmt.display("Invalid email format", Str.Display.fmt));
+		}
+	},
+	setPhoneNumber: function(self: UserAccount, phoneNumber: string): undefined {
+		const value: Option<string> = some(phoneNumber);
+		self.phoneNumber = value;
+		return;
+	},
+	updateProfilePicture: function(self: UserAccount, pictureUrl: string): undefined {
+		const value: Option<string> = some(pictureUrl);
+		self.profilePictureUrl = value;
+		return;
+	},
+	upgradeToPremium: function(self: UserAccount): undefined {
+		const value: AccountType = ("PremiumUser" satisfies AccountType) as AccountType;
+		self.accountType = value;
+		return;
+	},
+	deactivateAccount: function(self: UserAccount): undefined {
+		self.isActive = false;
+		self.lastLogin = null;
+		return;
+	},
+	recordLoginAttempt: function(self: UserAccount, loginTime: string): undefined {
+		const value: Option<string> = some(loginTime);
+		self.lastLogin = value;
+		return;
+	},
+	getAccountStatus: function(self: UserAccount): string {
+		let patternValue: UserAccount = self;
+		let matched: boolean = false;
+		if (!matched && patternValue.accountType === "FreeUser") {
+			matched = true;
+			return Fmt.display("Free User", Str.Display.fmt);
+		}
+		if (!matched && patternValue.accountType === "PremiumUser") {
+			matched = true;
+			return Fmt.display("Premium User", Str.Display.fmt);
+		}
+		if (!matched && patternValue.accountType === "AdminUser") {
+			matched = true;
+			return Fmt.display("Administrator", Str.Display.fmt);
+		}
+		if (!matched && patternValue.accountType === "GuestUser") {
+			matched = true;
+			return Fmt.display("Guest", Str.Display.fmt);
+		}
+		return panic("internal error: entered unreachable code: no match arm matched");
+	},
+	validateEmailFormat: function(self: UserAccount, email: string): boolean {
+		return Str.contains(email, "@") && Str.contains(email, ".");
+	}
+};
+export type UserPreferences = {
+	notificationSettings: NotificationSettings;
+	themePreference: ThemeType;
+	languageCode: string;
+	timeZone: string;
+	privacyLevel: PrivacyLevel;
+};
+export const UserPreferences = {
+	createDefaultPreferences: function(): UserPreferences {
+		return {
+			notificationSettings: NotificationSettings.createDefault(),
+			themePreference: ("SystemDefault" satisfies ThemeType) as ThemeType,
+			languageCode: Fmt.display("en", Str.Display.fmt),
+			timeZone: Fmt.display("UTC", Str.Display.fmt),
+			privacyLevel: ("FriendsOnly" satisfies PrivacyLevel) as PrivacyLevel
+		} satisfies UserPreferences;
+	},
+	updateThemePreference: function(self: UserPreferences, newTheme: ThemeType): undefined {
+		self.themePreference = newTheme;
+		return;
+	},
+	changeLanguageSetting: function(self: UserPreferences, languageCode: string): undefined {
+		self.languageCode = languageCode;
+		return;
+	},
+	setPrivacyLevel: function(self: UserPreferences, privacyLevel: PrivacyLevel): undefined {
+		self.privacyLevel = privacyLevel;
+		return;
+	}
+};
+export type NotificationSettings = {
+	emailNotifications: boolean;
+	pushNotifications: boolean;
+	smsNotifications: boolean;
+	weeklyDigest: boolean;
+	marketingEmails: boolean;
+};
+export const NotificationSettings = {
+	createDefault: function(): NotificationSettings {
+		return {
+			emailNotifications: true,
+			pushNotifications: true,
+			smsNotifications: false,
+			weeklyDigest: true,
+			marketingEmails: false
+		} satisfies NotificationSettings;
+	},
+	enableAllNotifications: function(self: NotificationSettings): undefined {
+		self.emailNotifications = true;
+		self.pushNotifications = true;
+		self.smsNotifications = true;
+		self.weeklyDigest = true;
+		self.marketingEmails = true;
+		return;
+	},
+	disableMarketingCommunications: function(self: NotificationSettings): undefined {
+		self.marketingEmails = false;
+		self.weeklyDigest = false;
+		return;
+	}
+};
+export type AccountType = "FreeUser" | "PremiumUser" | "AdminUser" | "GuestUser";
+export type ThemeType = "LightMode" | "DarkMode" | "SystemDefault";
+export type PrivacyLevel = "PublicProfile" | "FriendsOnly" | "PrivateProfile";
+export type UserAction = {
+	readonly tag: "CreateAccount";
+	userData: UserAccount;
+} | {
+	readonly tag: "UpdateProfile";
+	userId: number;
+	newData: UserAccount;
+} | {
+	readonly tag: "ChangePassword";
+	userId: number;
+	oldPassword: string;
+	newPassword: string;
+} | {
+	readonly tag: "DeactivateAccount";
+	userId: number;
+	reason: string;
+} | {
+	readonly tag: "LoginAttempt";
+	emailAddress: string;
+	passwordHash: string;
+};
+export function processUserRegistration(userName: string, emailAddress: string, firstName: string, lastName: string): Result<UserAccount, string> {
+	const newUser: UserAccount = UserAccount.createNewUser(userName, emailAddress, firstName, lastName);
+	if (UserAccount.validateEmailFormat(newUser, newUser.emailAddress)) {
+		return ok(newUser);
+	} else {
+		return err(Fmt.display("Registration failed: Invalid email address", Str.Display.fmt));
+	}
+}
+export function generateUserSummary(userAccount: UserAccount, userPreferences: UserPreferences): string {
+	const fullName: string = UserAccount.getFullName(userAccount);
+	const accountStatus: string = UserAccount.getAccountStatus(userAccount);
+	let v!: string;
+	let patternValue: UserPreferences = userPreferences;
+	let matched: boolean = false;
+	if (!matched && patternValue.themePreference === "LightMode") {
+		matched = true;
+		v = "Light";
+	}
+	if (!matched && patternValue.themePreference === "DarkMode") {
+		matched = true;
+		v = "Dark";
+	}
+	if (!matched && patternValue.themePreference === "SystemDefault") {
+		matched = true;
+		v = "System Default";
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const themeName: string = v;
+	let v2!: string;
+	let v3!: Arguments;
+	const args: [string, string, string, string] = [
+		fullName,
+		accountStatus,
+		themeName,
+		userPreferences.languageCode
+	] satisfies [string, string, string, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], Str.Display.fmt),
+		Fmt.arg(args[2], Str.Display.fmt),
+		Fmt.arg(args[3], Str.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"User: ",
+		" | Status: ",
+		" | Theme: ",
+		" | Language: ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v2 = format(v3);
+	return v2;
+}
+export function main(): undefined {
+	const invalid: Result<UserAccount, string> = processUserRegistration(Fmt.display("bad", Str.Display.fmt), Fmt.display("invalid", Str.Display.fmt), Fmt.display("Bad", Str.Display.fmt), Fmt.display("Email", Str.Display.fmt));
+	let v!: Arguments;
+	const args: [boolean] = [Result.isErr(invalid)] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["process_user_registration(invalid).is_err() = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let user: UserAccount = Result.unwrap(processUserRegistration(Fmt.display("ada", Str.Display.fmt), Fmt.display("ada@example.com", Str.Display.fmt), Fmt.display("Ada", Str.Display.fmt), Fmt.display("Lovelace", Str.Display.fmt)), Str.Debug);
+	let v2!: Arguments;
+	const args3: [string] = [UserAccount.getFullName(user)] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["user.get_full_name() = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Result<undefined, string>] = [UserAccount.updateEmailAddress(user, Fmt.display("ada@math.org", Str.Display.fmt))] satisfies [Result<undefined, string>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Unit.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["user.update_email_address(valid) = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Result<undefined, string>] = [UserAccount.updateEmailAddress(user, Fmt.display("invalid", Str.Display.fmt))] satisfies [Result<undefined, string>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(Unit.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["user.update_email_address(invalid) = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	UserAccount.setPhoneNumber(user, Fmt.display("555-0100", Str.Display.fmt));
+	UserAccount.updateProfilePicture(user, Fmt.display("avatar.png", Str.Display.fmt));
+	UserAccount.recordLoginAttempt(user, Fmt.display("2024-01-02", Str.Display.fmt));
+	let v5!: Arguments;
+	const args9: [string] = [UserAccount.getAccountStatus(user)] satisfies [string];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["user.get_account_status(free) = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	UserAccount.upgradeToPremium(user);
+	let v6!: Arguments;
+	const args11: [string] = [UserAccount.getAccountStatus(user)] satisfies [string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["user.get_account_status(premium) = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	UserAccount.deactivateAccount(user);
+	let v7!: Arguments;
+	const args13: [boolean] = [user.isActive] satisfies [boolean];
+	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["user.is_active = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let preferences: UserPreferences = UserPreferences.createDefaultPreferences();
+	NotificationSettings.enableAllNotifications(preferences.notificationSettings);
+	NotificationSettings.disableMarketingCommunications(preferences.notificationSettings);
+	UserPreferences.updateThemePreference(preferences, ("DarkMode" satisfies ThemeType) as ThemeType);
+	UserPreferences.changeLanguageSetting(preferences, Fmt.display("pl", Str.Display.fmt));
+	UserPreferences.setPrivacyLevel(preferences, ("PrivateProfile" satisfies PrivacyLevel) as PrivacyLevel);
+	let v8!: Arguments;
+	const args15: [string] = [generateUserSummary(user, preferences)] satisfies [string];
+	const args16: Argument[] = [Fmt.arg(args15[0], Str.Debug.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["generate_user_summary(...) = ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	loop: for (const item of [
+		("FreeUser" satisfies AccountType) as AccountType,
+		("PremiumUser" satisfies AccountType) as AccountType,
+		("AdminUser" satisfies AccountType) as AccountType,
+		("GuestUser" satisfies AccountType) as AccountType
+	] satisfies AccountType[]) {
+		const accountType: AccountType = item;
+		user.accountType = accountType;
+		let v9!: Arguments;
+		const args17: [string] = [UserAccount.getAccountStatus(user)] satisfies [string];
+		const args18: Argument[] = [Fmt.arg(args17[0], Str.Debug.fmt)] satisfies Argument[];
+		v9 = Fmt.compose(["user.get_account_status() = ", "\n"], args18, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v9);
+	}
+	loop2: for (const item2 of [
+		("LightMode" satisfies ThemeType) as ThemeType,
+		("DarkMode" satisfies ThemeType) as ThemeType,
+		("SystemDefault" satisfies ThemeType) as ThemeType
+	] satisfies ThemeType[]) {
+		const theme: ThemeType = item2;
+		UserPreferences.updateThemePreference(preferences, theme);
+		let v10!: Arguments;
+		const args19: [string] = [generateUserSummary(user, preferences)] satisfies [string];
+		const args20: Argument[] = [Fmt.arg(args19[0], Str.Debug.fmt)] satisfies Argument[];
+		v10 = Fmt.compose(["generate_user_summary(theme) = ", "\n"], args20, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v10);
+	}
+	loop3: for (const item3 of [
+		("PublicProfile" satisfies PrivacyLevel) as PrivacyLevel,
+		("FriendsOnly" satisfies PrivacyLevel) as PrivacyLevel,
+		("PrivateProfile" satisfies PrivacyLevel) as PrivacyLevel
+	] satisfies PrivacyLevel[]) {
+		const privacy: PrivacyLevel = item3;
+		UserPreferences.setPrivacyLevel(preferences, privacy);
+		let v11!: Arguments;
+		const args21: [string] = [preferences.languageCode] satisfies [string];
+		const args22: Argument[] = [Fmt.arg(args21[0], Str.Debug.fmt)] satisfies Argument[];
+		v11 = Fmt.compose(["preferences.language_code = ", "\n"], args22, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v11);
+	}
+	const actions: UserAction[] = [
+		({
+			tag: "CreateAccount",
+			userData: UserAccount.createNewUser(Fmt.display("new", Str.Display.fmt), Fmt.display("new@example.com", Str.Display.fmt), Fmt.display("New", Str.Display.fmt), Fmt.display("User", Str.Display.fmt))
+		} satisfies UserAction) as UserAction,
+		({
+			tag: "UpdateProfile",
+			userId: 1,
+			newData: UserAccount.createNewUser(Fmt.display("updated", Str.Display.fmt), Fmt.display("updated@example.com", Str.Display.fmt), Fmt.display("Updated", Str.Display.fmt), Fmt.display("User", Str.Display.fmt))
+		} satisfies UserAction) as UserAction,
+		({
+			tag: "ChangePassword",
+			userId: 2,
+			oldPassword: Fmt.display("old", Str.Display.fmt),
+			newPassword: Fmt.display("new", Str.Display.fmt)
+		} satisfies UserAction) as UserAction,
+		({
+			tag: "DeactivateAccount",
+			userId: 3,
+			reason: Fmt.display("requested", Str.Display.fmt)
+		} satisfies UserAction) as UserAction,
+		({
+			tag: "LoginAttempt",
+			emailAddress: Fmt.display("ada@example.com", Str.Display.fmt),
+			passwordHash: Fmt.display("hash", Str.Display.fmt)
+		} satisfies UserAction) as UserAction
+	] satisfies UserAction[];
+	loop4: for (const item4 of actions) {
+		const action: UserAction = item4;
+		let v12!: string;
+		let matched: boolean = false;
+		let userData!: UserAccount;
+		if (!matched && true && action.tag === "CreateAccount" && (userData = action.userData, true)) {
+			matched = true;
+			let v13!: string;
+			let v14!: Arguments;
+			const args23: [string] = [userData.userName] satisfies [string];
+			const args24: Argument[] = [Fmt.arg(args23[0], Str.Display.fmt)] satisfies Argument[];
+			v14 = Fmt.compose(["create:", ""], args24, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v13 = format(v14);
+			v12 = v13;
+		}
+		let userId!: number;
+		let newData!: UserAccount;
+		if (!matched && true && action.tag === "UpdateProfile" && (userId = action.userId, true) && (newData = action.newData, true)) {
+			matched = true;
+			let v15!: string;
+			let v16!: Arguments;
+			const args25: [string, number] = [newData.userName, userId] satisfies [string, number];
+			const args26: Argument[] = [Fmt.arg(args25[1], U32.Display.fmt), Fmt.arg(args25[0], Str.Display.fmt)] satisfies Argument[];
+			v16 = Fmt.compose([
+				"update:",
+				":",
+				""
+			], args26, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v15 = format(v16);
+			v12 = v15;
+		}
+		let userId2!: number;
+		let oldPassword!: string;
+		let newPassword!: string;
+		if (!matched && true && action.tag === "ChangePassword" && (userId2 = action.userId, true) && (oldPassword = action.oldPassword, true) && (newPassword = action.newPassword, true)) {
+			matched = true;
+			let v17!: string;
+			let v18!: Arguments;
+			const args27: [number, number, number] = [
+				Str.len(oldPassword),
+				Str.len(newPassword),
+				userId2
+			] satisfies [number, number, number];
+			const args28: Argument[] = [
+				Fmt.arg(args27[2], U32.Display.fmt),
+				Fmt.arg(args27[0], Usize.Display.fmt),
+				Fmt.arg(args27[1], Usize.Display.fmt)
+			] satisfies Argument[];
+			v18 = Fmt.compose([
+				"password:",
+				":",
+				":",
+				""
+			], args28, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v17 = format(v18);
+			v12 = v17;
+		}
+		let userId3!: number;
+		let reason!: string;
+		if (!matched && true && action.tag === "DeactivateAccount" && (userId3 = action.userId, true) && (reason = action.reason, true)) {
+			matched = true;
+			let v19!: string;
+			let v20!: Arguments;
+			const args29: [number, string] = [userId3, reason] satisfies [number, string];
+			const args30: Argument[] = [Fmt.arg(args29[0], U32.Display.fmt), Fmt.arg(args29[1], Str.Display.fmt)] satisfies Argument[];
+			v20 = Fmt.compose([
+				"deactivate:",
+				":",
+				""
+			], args30, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v19 = format(v20);
+			v12 = v19;
+		}
+		let emailAddress!: string;
+		let passwordHash!: string;
+		if (!matched && true && action.tag === "LoginAttempt" && (emailAddress = action.emailAddress, true) && (passwordHash = action.passwordHash, true)) {
+			matched = true;
+			let v21!: string;
+			let v22!: Arguments;
+			const args31: [string, string] = [emailAddress, passwordHash] satisfies [string, string];
+			const args32: Argument[] = [Fmt.arg(args31[0], Str.Display.fmt), Fmt.arg(args31[1], Str.Display.fmt)] satisfies Argument[];
+			v22 = Fmt.compose([
+				"login:",
+				":",
+				""
+			], args32, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v21 = format(v22);
+			v12 = v21;
+		}
+		if (!matched) {
+			v12 = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const label: string = v12;
+		let v23!: Arguments;
+		const args33: [string] = [label] satisfies [string];
+		const args34: Argument[] = [Fmt.arg(args33[0], Str.Debug.fmt)] satisfies Argument[];
+		v23 = Fmt.compose(["user_action = ", "\n"], args34, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v23);
+	}
+	return;
+}

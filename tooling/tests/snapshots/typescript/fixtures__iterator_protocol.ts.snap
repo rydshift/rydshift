@@ -1,0 +1,121 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Fmt, print, Vec, some, Option, deref, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+type Countdown = {
+	from: number;
+};
+export function next(self: Countdown): Option<number> {
+	if (U32.PartialEq.eq(self.from, 0)) {
+		return null;
+	} else {
+		self.from = U32.sub(self.from, 1);
+		return some(self.from);
+	}
+}
+export const impl0 = { next: (arg0: Countdown | Ref<Countdown>) => {
+	return next(deref(arg0));
+} };
+export function main(): undefined {
+	const iterator: Countdown = { from: 3 } satisfies Countdown;
+	loop: for (const item of Iter.fromRecord(iterator, { next: (iterator: Countdown) => {
+		return next(iterator);
+	} })) {
+		const left: number = item;
+		let v!: Arguments;
+		const args: [number] = [left] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["left ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	let manual: Countdown = { from: 5 } satisfies Countdown;
+	const iterator2: Countdown = manual;
+	loop2: for (const item2 of Iter.fromRecord(iterator2, { next: (iterator: Countdown) => {
+		return next(iterator);
+	} })) {
+		const value: number = item2;
+		if (U32.PartialEq.eq(value, 3)) {
+			break loop2;
+		}
+		let v2!: Arguments;
+		const args3: [number] = [value] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["borrowed ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	let v3!: Arguments;
+	const args5: [Option<number>] = [next(manual)] satisfies [Option<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["still there ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const doubled: number[] = Iter.collectVec(Iter.map(Iter.fromRecord({ from: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
+		return next(iterator);
+	} }), (value2: number): number => {
+		return U32.Mul.mul(value2, 2);
+	}));
+	let v4!: Arguments;
+	const args7: [number[]] = [doubled] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const total: number = Iter.sum(Iter.fromRecord({ from: 5 } satisfies Countdown, { next: (iterator: Countdown) => {
+		return next(iterator);
+	} }), U32);
+	let v5!: Arguments;
+	const args9: [number] = [total] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["total ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}

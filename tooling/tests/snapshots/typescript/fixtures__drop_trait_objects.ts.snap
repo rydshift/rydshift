@@ -1,0 +1,602 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Usize, Str, Fmt, Dyn, print, Vec, unwinding } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: Dyn<{
+	"area"(arg0: unknown): number;
+	"name"(arg0: unknown): string;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+type Square = {
+	0: number;
+};
+type Noisy = {
+	0: string;
+	1: number;
+};
+export function area(self: Square): number {
+	return U32.Mul.mul(self[0], self[0]);
+}
+export function name(self: Square): string {
+	return "square";
+}
+export const impl0 = {
+	area: (arg0: Square) => {
+		return area(arg0);
+	},
+	name: (arg0: Square) => {
+		return name(arg0);
+	}
+};
+export function area2(self: Noisy): number {
+	return self[1];
+}
+export function name2(self: Noisy): string {
+	return self[0];
+}
+export const impl1 = {
+	area: (arg0: Noisy) => {
+		return area2(arg0);
+	},
+	name: (arg0: Noisy) => {
+		return name2(arg0);
+	}
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function boxed(noisy: boolean, name3: string): Dyn<{
+	"area"(arg0: unknown): number;
+	"name"(arg0: unknown): string;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}> {
+	let v!: Dyn<{
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): string;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>;
+	const c: boolean = noisy;
+	let v4!: Dyn<{
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): string;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>;
+	if (c) {
+		let v5!: Dyn<{
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+		} & {
+			readonly Shape: {
+				"area"(arg0: unknown): number;
+				"name"(arg0: unknown): string;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: never): void;
+		}>;
+		const vt3 = impl1;
+		v5 = {
+			data: {
+				0: name3,
+				1: 3
+			} satisfies Noisy,
+			vtable: {
+				...vt3,
+				Shape: vt3,
+				[Dyn.DROP_GLUE]: dropGlue0
+			}
+		};
+		v4 = v5;
+	} else {
+		const vt4 = impl0;
+		v4 = {
+			data: { 0: 4 } satisfies Square,
+			vtable: {
+				...vt4,
+				Shape: vt4
+			}
+		};
+	}
+	v = v4;
+	return v;
+}
+function describe(shape: Dyn<{
+	"area"(arg0: unknown): number;
+	"name"(arg0: unknown): string;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>): number {
+	let v!: Arguments;
+	const dyn: Dyn<{
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): string;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}> = shape;
+	const s: string = dyn.vtable.name(dyn.data);
+	const dyn2: Dyn<{
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): string;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}> = shape;
+	const args: [string, number] = [s, dyn2.vtable.area(dyn2.data)] satisfies [string, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" has area ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const dyn3: Dyn<{
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): string;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}> = shape;
+	return dyn3.vtable.area(dyn3.data);
+}
+function consume(shape: Dyn<{
+	"area"(arg0: unknown): number;
+	"name"(arg0: unknown): string;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>): number {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const dyn: Dyn<{
+				"area"(arg0: unknown): number;
+				"name"(arg0: unknown): string;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"name"(arg0: unknown): string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}> = shape;
+			const args: [string] = [dyn.vtable.name(dyn.data)] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["consuming ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const dyn2: Dyn<{
+				"area"(arg0: unknown): number;
+				"name"(arg0: unknown): string;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"name"(arg0: unknown): string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}> = shape;
+			return dyn2.vtable.area(dyn2.data);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Dyn.drop(shape);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Dyn.drop(shape);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const first: Dyn<{
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): string;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}> = boxed(true, "first");
+	{
+		let unwound6 = false;
+		try {
+			const second: Dyn<{
+				"area"(arg0: unknown): number;
+				"name"(arg0: unknown): string;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"name"(arg0: unknown): string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}> = boxed(false, "second");
+			{
+				let unwound5 = false;
+				try {
+					let v!: Arguments;
+					const args: [number] = [U32.Add.add(describe(first), describe(second))] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					const borrowed: Noisy = {
+						0: "borrowed",
+						1: 5
+					} satisfies Noisy;
+					{
+						let unwound4 = false;
+						try {
+							let v2!: Arguments;
+							const vt = impl1;
+							const args3: [number] = [describe({
+								data: borrowed,
+								vtable: {
+									...vt,
+									Shape: vt
+								}
+							})] satisfies [number];
+							const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose(["", "\n"], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+							let v3!: Arguments;
+							const args5: [number] = [consume(boxed(true, "consumed"))] satisfies [number];
+							const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							const held: Dyn<{
+								"area"(arg0: unknown): number;
+								"name"(arg0: unknown): string;
+							} & {
+								readonly Shape: {
+									"area"(arg0: unknown): number;
+									"name"(arg0: unknown): string;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+							}> = boxed(true, "in array");
+							let s!: Dyn<{
+								"area"(arg0: unknown): number;
+								"name"(arg0: unknown): string;
+							} & {
+								readonly Shape: {
+									"area"(arg0: unknown): number;
+									"name"(arg0: unknown): string;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+							}>;
+							let live = true;
+							{
+								let unwound = false;
+								try {
+									s = boxed(false, "plain");
+									live = false;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live) {
+											Dyn.drop(held);
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live) {
+											Dyn.drop(held);
+										}
+									}
+								}
+							}
+							const shapes: Dyn<{
+								"area"(arg0: unknown): number;
+								"name"(arg0: unknown): string;
+							} & {
+								readonly Shape: {
+									"area"(arg0: unknown): number;
+									"name"(arg0: unknown): string;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+							}>[] = [held, s] satisfies Dyn<{
+								"area"(arg0: unknown): number;
+								"name"(arg0: unknown): string;
+							} & {
+								readonly Shape: {
+									"area"(arg0: unknown): number;
+									"name"(arg0: unknown): string;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+							}>[];
+							{
+								let unwound3 = false;
+								try {
+									let v4!: Arguments;
+									const args7: [number] = [Vec.len(shapes)] satisfies [number];
+									const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+									v4 = Fmt.compose(["", "\n"], args8, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v4);
+									let slot: Dyn<{
+										"area"(arg0: unknown): number;
+										"name"(arg0: unknown): string;
+									} & {
+										readonly Shape: {
+											"area"(arg0: unknown): number;
+											"name"(arg0: unknown): string;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: never): void;
+									}> = boxed(true, "old");
+									{
+										let unwound2 = false;
+										try {
+											let v5!: Arguments;
+											const dyn: Dyn<{
+												"area"(arg0: unknown): number;
+												"name"(arg0: unknown): string;
+											} & {
+												readonly Shape: {
+													"area"(arg0: unknown): number;
+													"name"(arg0: unknown): string;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: never): void;
+											}> = slot;
+											const args9: [string] = [dyn.vtable.name(dyn.data)] satisfies [string];
+											const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+											v5 = Fmt.compose(["slot ", "\n"], args10, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v5);
+											const old: Dyn<{
+												"area"(arg0: unknown): number;
+												"name"(arg0: unknown): string;
+											} & {
+												readonly Shape: {
+													"area"(arg0: unknown): number;
+													"name"(arg0: unknown): string;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: never): void;
+											}> = slot;
+											slot = boxed(true, "new");
+											Dyn.drop(old);
+											let v6!: Arguments;
+											const dyn2: Dyn<{
+												"area"(arg0: unknown): number;
+												"name"(arg0: unknown): string;
+											} & {
+												readonly Shape: {
+													"area"(arg0: unknown): number;
+													"name"(arg0: unknown): string;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: never): void;
+											}> = slot;
+											const args11: [string] = [dyn2.vtable.name(dyn2.data)] satisfies [string];
+											const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+											v6 = Fmt.compose(["slot ", "\n"], args12, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v6);
+											print(Fmt.compose(["end\n"], [], []));
+											return;
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												Dyn.drop(slot);
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												Dyn.drop(slot);
+											}
+										}
+									}
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										dropGlue1(shapes);
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										dropGlue1(shapes);
+									}
+								}
+							}
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								dropGlue0(borrowed);
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								dropGlue0(borrowed);
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						Dyn.drop(second);
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						Dyn.drop(second);
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				Dyn.drop(first);
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				Dyn.drop(first);
+			}
+		}
+	}
+}

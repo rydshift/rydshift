@@ -1,0 +1,141 @@
+---
+source: tooling/tests/generated.rs
+---
+import { F32, F64, Str, Fmt, print, Result, ParseFloatError } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+export function main(): undefined {
+	const pastTie: string = "1.000000059604644775390625001";
+	let v!: Arguments;
+	const args: [Result<number, ParseFloatError>, string] = [F32.fromStr(pastTie), pastTie] satisfies [Result<number, ParseFloatError>, string];
+	const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], Result.Debug(F32.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" as f32 = ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Result<number, ParseFloatError>, string] = [F64.fromStr(pastTie), pastTie] satisfies [Result<number, ParseFloatError>, string];
+	const args4: Argument[] = [Fmt.arg(args3[1], Str.Display.fmt), Fmt.arg(args3[0], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" as f64 = ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const tie: string = "1.000000059604644775390625";
+	let v3!: Arguments;
+	const args5: [Result<number, ParseFloatError>, string] = [F32.fromStr(tie), tie] satisfies [Result<number, ParseFloatError>, string];
+	const args6: Argument[] = [Fmt.arg(args5[1], Str.Display.fmt), Fmt.arg(args5[0], Result.Debug(F32.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" as f32 = ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	loop: for (const item of [
+		"3.4028236e38",
+		"3.4028235e38",
+		"1e-46",
+		"1.4e-45",
+		"-0",
+		"inf",
+		"-NaN",
+		"1_0",
+		" 1",
+		"+.5",
+		"5."
+	] satisfies string[]) {
+		const text: string = item;
+		let v4!: Arguments;
+		const args7: [Result<number, ParseFloatError>, string] = [F32.fromStr(text), text] satisfies [Result<number, ParseFloatError>, string];
+		const args8: Argument[] = [Fmt.arg(args7[1], Str.Debug.fmt), Fmt.arg(args7[0], Result.Debug(F32.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];
+		v4 = Fmt.compose([
+			"",
+			" as f32 = ",
+			"\n"
+		], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+	}
+	return;
+}

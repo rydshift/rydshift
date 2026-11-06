@@ -1,0 +1,468 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Usize, Str, Fmt, format as mirrorFormat, print, Vec, some, ok, err, panic, Option, Result, Tuple, Range as MirrorRange, Ordering, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, ParseIntError, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+import { helper, scale as scale2 } from "./name_collisions/helpers.ts";
+export type Range = {
+	low: number;
+	high: number;
+};
+export const Range = { width: function(self: Range): number {
+	return I32.sub(self.high, self.low);
+} };
+export function fmt(self: Range, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Range", ["low", "high"], [self.low, self.high], [I32.Debug, I32.Debug]);
+}
+export const impl0 = { fmt: (arg0: Range, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Range): Range {
+	return {
+		low: I32.Clone.clone(self.low),
+		high: I32.Clone.clone(self.high)
+	} satisfies Range;
+}
+export const impl1 = { clone: (arg0: Range) => {
+	return clone(arg0);
+} };
+export function eq(self: Range, other: Range): boolean {
+	return I32.PartialEq.eq(self.low, other.low) && I32.PartialEq.eq(self.high, other.high);
+}
+export const impl3 = { eq: (arg0: Range, arg1: Range) => {
+	return eq(arg0, arg1);
+} };
+function format(value: number): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number] = [value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["<", ">"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = mirrorFormat(v2);
+	const rendered: string = v;
+	return rendered;
+}
+function runtimeNamesAsLocals(input: string): Result<number, string> {
+	const ok2: number = Str.len(input);
+	const err2: string = "no digits";
+	const some2: Option<number> = some(ok2);
+	const panic2: number = 2;
+	const try_: Result<number, string> = Result.mapErr(I32.fromStr(input), (_: ParseIntError): string => {
+		return Fmt.display(err2, Str.Display.fmt);
+	});
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	const parsed: number = try_.value;
+	const total: number = I32.Add.add(I32.Add.add(parsed, panic2), Result.unwrapOr(I32.tryCast(Option.unwrapOr(some2, 0), "usize"), 0));
+	return ok(total);
+}
+function firstUse(): number {
+	return helper();
+}
+function localBesideAnImport(): number {
+	const helper2: number = 100;
+	const scale: number = 2;
+	return I32.Add.add(I32.Add.add(helper2, helper()), scale2(scale));
+}
+function compilerShapedNames(): number {
+	const dictionary0_: number = 1;
+	const argument: number = 2;
+	const argument_2: number = I32.Add.add(argument, 3);
+	const argument_3: number = I32.Mul.mul(argument_2, 2);
+	const ordering: number = 4;
+	const matched: number = 5;
+	const value: number = Iter.sum(Iter.map(Vec.iter([
+		dictionary0_,
+		argument_3,
+		ordering,
+		matched
+	] satisfies number[]), (argument_4: number): number => {
+		return I32.add(argument_4, 1);
+	}), I32);
+	let patternValue: OrderingType = I32.Ord.cmp(value, 20);
+	let matched2: boolean = false;
+	if (!matched2 && true && patternValue === Ordering.Less) {
+		matched2 = true;
+		return value;
+	}
+	if (!matched2 && (false || true && patternValue === Ordering.Equal || true && patternValue === Ordering.Greater)) {
+		matched2 = true;
+		return I32.Add.add(value, ordering);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+var NCell: {
+	v: number;
+} | undefined;
+function N(): number {
+	if (NCell === void 0) {
+		NCell = { v: 2 };
+	}
+	return NCell.v;
+}
+type Row = {
+	cells: number[];
+};
+const Row = {
+	filled: function(value: number, N_: number): Row {
+		const repeat: number = value;
+		return { cells: Array.from({ length: N_ }, () => {
+			return repeat;
+		}) } satisfies Row;
+	},
+	width: function(self: Row, N_: number): number {
+		return N_;
+	}
+};
+function repeated(value: number, N_: number): [number[], number] {
+	const repeat: number = value;
+	return [Array.from({ length: N_ }, () => {
+		return repeat;
+	}), Usize.Mul.mul(N_, 2)] satisfies [number[], number];
+}
+function firstOf<Parameter0>(values: Parameter0[], dictionary1: {
+	readonly clone: (value: Parameter0) => Parameter0;
+}, drop0?: (value: Parameter0) => void): Option<Parameter0> {
+	return Option.cloned(Vec.first(values), dictionary1);
+}
+function labels(): number {
+	let total: number = 0;
+	loop: for (const item of MirrorRange.new(0, 4)) {
+		const row: number = item;
+		loop2: for (const item2 of MirrorRange.new(0, 4)) {
+			const column: number = item2;
+			const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(column, row);
+			if (false || ordering === "Greater") {
+				continue loop;
+			}
+			if (I32.PartialEq.eq(row, 3)) {
+				break loop;
+			}
+			total = I32.add(total, I32.Add.add(I32.Mul.mul(row, 10), column));
+		}
+	}
+	return total;
+}
+export function main(): undefined {
+	const range: Range = {
+		low: 2,
+		high: 9
+	} satisfies Range;
+	let v!: Arguments;
+	const args: [Range, number] = [range, Range.width(range)] satisfies [Range, number];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"range ",
+		" is ",
+		" wide\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const builtin: number[] = Iter.collectVec(MirrorRange.new(0, 3));
+	let v2!: Arguments;
+	const args3: [number[]] = [builtin] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["std range ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string] = [format(5)] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["format ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Result<number, string>] = [runtimeNamesAsLocals("40")] satisfies [Result<number, string>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["locals ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Result<number, string>] = [runtimeNamesAsLocals("x")] satisfies [Result<number, string>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["locals ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number, number] = [firstUse(), localBesideAnImport()] satisfies [number, number];
+	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt), Fmt.arg(args11[1], I32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"imports ",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number] = [compilerShapedNames()] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["shapes ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const three: Row = Row.filled(4, 3);
+	const two: Row = Row.filled(1, 2);
+	let v8!: Arguments;
+	const args15: [number[], number, number[], number, number] = [
+		three.cells,
+		Row.width(three, 3),
+		two.cells,
+		Row.width(two, 2),
+		N()
+	] satisfies [number[], number, number[], number, number];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args15[1], Usize.Display.fmt),
+		Fmt.arg(args15[2], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args15[3], Usize.Display.fmt),
+		Fmt.arg(args15[4], Usize.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"const ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [[number[], number], [number[], number]] = [repeated(4, 3), repeated(1, 2)] satisfies [[number[], number], [number[], number]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Tuple.Debug<[number[], number]>([Vec.Debug(I32.Debug), Usize.Debug]).fmt), Fmt.arg(args17[1], Tuple.Debug<[number[], number]>([Vec.Debug(I32.Debug), Usize.Debug]).fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"const fn ",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const inferred: [number[], number] = repeated(9, 4);
+	let v10!: Arguments;
+	const args19: [[number[], number]] = [inferred] satisfies [[number[], number]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Tuple.Debug<[number[], number]>([Vec.Debug(I32.Debug), Usize.Debug]).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["const fn inferred ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [Option<number>, Option<string>] = [firstOf<number>([7, 8] satisfies number[], I32.Clone), firstOf<string>([] satisfies string[], Str.Clone)] satisfies [Option<number>, Option<string>];
+	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args21[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"type ",
+		" ",
+		"\n"
+	], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [number] = [labels()] satisfies [number];
+	const args24: Argument[] = [Fmt.arg(args23[0], I32.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["labels ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	return;
+}

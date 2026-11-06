@@ -1,0 +1,1527 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, F64, Bool, Char, Fmt, print, Vec, Cmp, some, unwinding, continued, continueUnwinding, Option, Tuple, Rc, Cell, RefCell, RangeFull, Reverse } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: Rc<Loud>): void {
+	Rc.drop(value);
+}
+function dropGlue2(value: Rc<number>): void {
+	Rc.drop(value);
+}
+type Loud = {
+	0: number;
+	1: string;
+};
+export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0], self[1]], [U32.Debug, Char.Debug]);
+}
+export const impl0 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function eq(self: Loud, other: Loud): boolean {
+	let v!: Arguments;
+	const args: [number, string, number, string] = [
+		self[0],
+		self[1],
+		other[0],
+		other[1]
+	] satisfies [number, string, number, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[1], Char.Display.fmt),
+		Fmt.arg(args[2], U32.Display.fmt),
+		Fmt.arg(args[3], Char.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"eq ",
+		"",
+		" ",
+		"",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return U32.PartialEq.eq(self[0], other[0]);
+}
+export const impl1 = { eq: (arg0: Loud, arg1: Loud) => {
+	return eq(arg0, arg1);
+} };
+export function partialCmp(self: Loud, other: Loud): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export function lt(self: Loud, other: Loud): boolean {
+	let v!: Arguments;
+	const args: [number, string, number, string] = [
+		self[0],
+		self[1],
+		other[0],
+		other[1]
+	] satisfies [number, string, number, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[1], Char.Display.fmt),
+		Fmt.arg(args[2], U32.Display.fmt),
+		Fmt.arg(args[3], Char.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"lt ",
+		"",
+		" ",
+		"",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self[0], other[0]);
+	return false || ordering === "Less";
+}
+export function gt(self: Loud, other: Loud): boolean {
+	let v!: Arguments;
+	const args: [number, string, number, string] = [
+		self[0],
+		self[1],
+		other[0],
+		other[1]
+	] satisfies [number, string, number, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[1], Char.Display.fmt),
+		Fmt.arg(args[2], U32.Display.fmt),
+		Fmt.arg(args[3], Char.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"gt ",
+		"",
+		" ",
+		"",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self[0], other[0]);
+	return false || ordering === "Greater";
+}
+export const impl3 = {
+	partialCmp: (arg0: Loud, arg1: Loud) => {
+		return partialCmp(arg0, arg1);
+	},
+	lt: (arg0: Loud, arg1: Loud) => {
+		return lt(arg0, arg1);
+	},
+	gt: (arg0: Loud, arg1: Loud) => {
+		return gt(arg0, arg1);
+	}
+};
+export function cmp(self: Loud, other: Loud): OrderingType {
+	let v!: Arguments;
+	const args: [number, string, number, string] = [
+		self[0],
+		self[1],
+		other[0],
+		other[1]
+	] satisfies [number, string, number, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[1], Char.Display.fmt),
+		Fmt.arg(args[2], U32.Display.fmt),
+		Fmt.arg(args[3], Char.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"cmp ",
+		"",
+		" ",
+		"",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return U32.Ord.cmp(self[0], other[0]);
+}
+export const impl4 = { cmp: (arg0: Loud, arg1: Loud) => {
+	return cmp(arg0, arg1);
+} };
+type Noisy = {
+	0: number;
+};
+export function fmt2(self: Noisy, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Noisy", [self[0]], [U32.Debug]);
+}
+export const impl5 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function eq2(self: Noisy, other: Noisy): boolean {
+	return U32.PartialEq.eq(self[0], other[0]);
+}
+export const impl7 = { eq: (arg0: Noisy, arg1: Noisy) => {
+	return eq2(arg0, arg1);
+} };
+export function assertFieldsAreEq(self: Noisy): undefined {
+	return;
+}
+export function partialCmp2(self: Noisy, other: Noisy): Option<OrderingType> {
+	return some(cmp2(self, other));
+}
+export const impl9 = { partialCmp: (arg0: Noisy, arg1: Noisy) => {
+	return partialCmp2(arg0, arg1);
+} };
+export function cmp2(self: Noisy, other: Noisy): OrderingType {
+	return U32.Ord.cmp(self[0], other[0]);
+}
+export const impl10 = { cmp: (arg0: Noisy, arg1: Noisy) => {
+	return cmp2(arg0, arg1);
+} };
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Picky = {
+	0: number;
+};
+export function fmt3(self: Picky, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Picky", [self[0]], [U32.Debug]);
+}
+export const impl12 = { fmt: (arg0: Picky, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export function eq3(self: Picky, other: Picky): boolean {
+	return U32.PartialEq.eq(self[0], other[0]);
+}
+export const impl14 = { eq: (arg0: Picky, arg1: Picky) => {
+	return eq3(arg0, arg1);
+} };
+export function assertFieldsAreEq2(self: Picky): undefined {
+	return;
+}
+export function partialCmp3(self: Picky, other: Picky): Option<OrderingType> {
+	return some(cmp3(self, other));
+}
+export const impl16 = { partialCmp: (arg0: Picky, arg1: Picky) => {
+	return partialCmp3(arg0, arg1);
+} };
+export function cmp3(self: Picky, other: Picky): OrderingType {
+	return U32.Ord.cmp(self[0], other[0]);
+}
+export function max(self: Picky, other: Picky): Picky {
+	print(Fmt.compose(["own max\n"], [], []));
+	if (U32.isMultipleOf(self[0], 2)) {
+		return self;
+	} else {
+		return other;
+	}
+}
+export const impl17 = {
+	cmp: (arg0: Picky, arg1: Picky) => {
+		return cmp3(arg0, arg1);
+	},
+	max: (arg0: Picky, arg1: Picky) => {
+		return max(arg0, arg1);
+	}
+};
+function below<T>(left: T, right: T, dictionary1: {
+	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+}, dictionary2: {
+	readonly eq: (left: T, right: T) => boolean;
+}, drop0?: (value: T) => void): boolean {
+	return Cmp.lt(dictionary1, left, right);
+}
+function differ<T>(left: T, right: T, dictionary1: {
+	readonly eq: (left: T, right: T) => boolean;
+}, drop0?: (value: T) => void): boolean {
+	return Cmp.ne(dictionary1, left, right);
+}
+function largest<T>(left: T, right: T, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T) => boolean;
+}, drop0?: (value: T) => void): T {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const s: T = left;
+					live2 = false;
+					return Cmp.max(s, right, dictionary1, dictionary2, drop0);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(right);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [Loud] = [Cmp.max({
+		0: 1,
+		1: "a"
+	} satisfies Loud, {
+		0: 1,
+		1: "b"
+	} satisfies Loud, impl4, impl3)] satisfies [Loud];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Loud] = [Cmp.min({
+		0: 1,
+		1: "a"
+	} satisfies Loud, {
+		0: 1,
+		1: "b"
+	} satisfies Loud, impl4, impl3)] satisfies [Loud];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Loud] = [Cmp.clamp({
+		0: 5,
+		1: "a"
+	} satisfies Loud, {
+		0: 1,
+		1: "b"
+	} satisfies Loud, {
+		0: 3,
+		1: "c"
+	} satisfies Loud, impl4, impl3)] satisfies [Loud];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl0.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Loud] = [Cmp.clamp({
+		0: 0,
+		1: "a"
+	} satisfies Loud, {
+		0: 1,
+		1: "b"
+	} satisfies Loud, {
+		0: 3,
+		1: "c"
+	} satisfies Loud, impl4, impl3)] satisfies [Loud];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl0.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Loud] = [largest<Loud>({
+		0: 2,
+		1: "x"
+	} satisfies Loud, {
+		0: 2,
+		1: "y"
+	} satisfies Loud, impl4, impl3, impl1)] satisfies [Loud];
+	const args10: Argument[] = [Fmt.arg(args9[0], impl0.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Picky] = [largest<Picky>({ 0: 3 } satisfies Picky, { 0: 5 } satisfies Picky, impl17, impl16, impl14)] satisfies [Picky];
+	const args12: Argument[] = [Fmt.arg(args11[0], impl12.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Picky] = [Cmp.max({ 0: 4 } satisfies Picky, { 0: 5 } satisfies Picky, impl17, impl16)] satisfies [Picky];
+	const args14: Argument[] = [Fmt.arg(args13[0], impl12.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let tmp!: Noisy | undefined;
+	{
+		let unwound2 = false;
+		try {
+			let v8!: Arguments;
+			const held: Noisy = { 0: 7 } satisfies Noisy;
+			let s!: Noisy;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = { 0: 7 } satisfies Noisy;
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			const t: Noisy = Cmp.max(held, s, impl10, impl9, dropGlue0);
+			tmp = t;
+			const args15: [Noisy] = [t] satisfies [Noisy];
+			const args16: Argument[] = [Fmt.arg(args15[0], impl5.fmt)] satisfies Argument[];
+			v8 = Fmt.compose(["", "\n"], args16, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
+	let tmp2!: Noisy | undefined;
+	{
+		let unwound5 = false;
+		try {
+			let v9!: Arguments;
+			const held3: Noisy = { 0: 9 } satisfies Noisy;
+			let s3!: Noisy;
+			let s4!: Noisy;
+			let live3 = true;
+			{
+				let unwound4 = false;
+				try {
+					const held2: Noisy = { 0: 1 } satisfies Noisy;
+					let s2!: Noisy;
+					let live2 = true;
+					{
+						let unwound3 = false;
+						try {
+							s2 = { 0: 4 } satisfies Noisy;
+							live2 = false;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live2) {
+									dropGlue0(held2);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live2) {
+									dropGlue0(held2);
+								}
+							}
+						}
+					}
+					s3 = held2;
+					s4 = s2;
+					live3 = false;
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live3) {
+							dropGlue0(held3);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live3) {
+							dropGlue0(held3);
+						}
+					}
+				}
+			}
+			const t2: Noisy = Cmp.clamp(held3, s3, s4, impl10, impl9, dropGlue0);
+			tmp2 = t2;
+			const args17: [Noisy] = [t2] satisfies [Noisy];
+			const args18: Argument[] = [Fmt.arg(args17[0], impl5.fmt)] satisfies Argument[];
+			v9 = Fmt.compose(["", "\n"], args18, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v9);
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			}
+		}
+	}
+	let tmp3!: Noisy | undefined;
+	{
+		let unwound8 = false;
+		try {
+			let v10!: Arguments;
+			const held5: Noisy = { 0: 2 } satisfies Noisy;
+			let s6!: Noisy;
+			let s7!: (arg0: Noisy) => Reverse<number>;
+			let live5 = true;
+			{
+				let unwound7 = false;
+				try {
+					const held4: Noisy = { 0: 8 } satisfies Noisy;
+					let s5!: (arg0: Noisy) => Reverse<number>;
+					let live4 = true;
+					{
+						let unwound6 = false;
+						try {
+							s5 = (noisy: Noisy): Reverse<number> => {
+								return Reverse.new(noisy[0]);
+							};
+							live4 = false;
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (live4) {
+									dropGlue0(held4);
+								}
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								if (live4) {
+									dropGlue0(held4);
+								}
+							}
+						}
+					}
+					s6 = held4;
+					s7 = s5;
+					live5 = false;
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						if (live5) {
+							dropGlue0(held5);
+						}
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						if (live5) {
+							dropGlue0(held5);
+						}
+					}
+				}
+			}
+			const t3: Noisy = Cmp.maxByKey(held5, s6, s7, Reverse.PartialOrd(U32.PartialOrd), dropGlue0);
+			tmp3 = t3;
+			const args19: [Noisy] = [t3] satisfies [Noisy];
+			const args20: Argument[] = [Fmt.arg(args19[0], impl5.fmt)] satisfies Argument[];
+			v10 = Fmt.compose(["", "\n"], args20, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v10);
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				if (tmp3 !== void 0) {
+					dropGlue0(tmp3);
+				}
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				if (tmp3 !== void 0) {
+					dropGlue0(tmp3);
+				}
+			}
+		}
+	}
+	let v11!: Arguments;
+	const args21: [Loud] = [Cmp.minByKey({
+		0: 4,
+		1: "a"
+	} satisfies Loud, {
+		0: 4,
+		1: "b"
+	} satisfies Loud, (loud: Loud): number => {
+		return loud[0];
+	}, U32.PartialOrd)] satisfies [Loud];
+	const args22: Argument[] = [Fmt.arg(args21[0], impl0.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	const values: Loud[] = [
+		{
+			0: 1,
+			1: "a"
+		} satisfies Loud,
+		{
+			0: 2,
+			1: "b"
+		} satisfies Loud,
+		{
+			0: 3,
+			1: "c"
+		} satisfies Loud
+	] satisfies Loud[];
+	let v12!: Arguments;
+	const args23: [boolean] = [Vec.startsWith(values, [{
+		0: 1,
+		1: "p"
+	} satisfies Loud] satisfies Loud[], impl1)] satisfies [boolean];
+	const args24: Argument[] = [Fmt.arg(args23[0], Bool.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [boolean] = [Vec.endsWith(values, [{
+		0: 3,
+		1: "s"
+	} satisfies Loud] satisfies Loud[], impl1)] satisfies [boolean];
+	const args26: Argument[] = [Fmt.arg(args25[0], Bool.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [boolean] = [Vec.contains(values, {
+		0: 2,
+		1: "q"
+	} satisfies Loud, impl1)] satisfies [boolean];
+	const args28: Argument[] = [Fmt.arg(args27[0], Bool.Display.fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v15!: Arguments;
+	const args29: [boolean] = [Vec.PartialEq(impl1).eq(Vec.indexRange(values, RangeFull.new()), [
+		{
+			0: 1,
+			1: "x"
+		} satisfies Loud,
+		{
+			0: 2,
+			1: "y"
+		} satisfies Loud,
+		{
+			0: 3,
+			1: "z"
+		} satisfies Loud
+	] satisfies Loud[])] satisfies [boolean];
+	const args30: Argument[] = [Fmt.arg(args29[0], Bool.Display.fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	let v16!: Arguments;
+	const args31: [boolean] = [below<Loud>({
+		0: 1,
+		1: "a"
+	} satisfies Loud, {
+		0: 2,
+		1: "b"
+	} satisfies Loud, impl3, impl1)] satisfies [boolean];
+	const args32: Argument[] = [Fmt.arg(args31[0], Bool.Display.fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v17!: Arguments;
+	const args33: [boolean] = [differ<Loud>({
+		0: 1,
+		1: "a"
+	} satisfies Loud, {
+		0: 1,
+		1: "b"
+	} satisfies Loud, impl1)] satisfies [boolean];
+	const args34: Argument[] = [Fmt.arg(args33[0], Bool.Display.fmt)] satisfies Argument[];
+	v17 = Fmt.compose(["", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let v18!: Arguments;
+	const args35: [boolean] = [below<[Loud, Loud]>([{
+		0: 1,
+		1: "a"
+	} satisfies Loud, {
+		0: 2,
+		1: "b"
+	} satisfies Loud] satisfies [Loud, Loud], [{
+		0: 1,
+		1: "c"
+	} satisfies Loud, {
+		0: 3,
+		1: "d"
+	} satisfies Loud] satisfies [Loud, Loud], Tuple.PartialOrd<[Loud, Loud]>([impl3, impl3]), Tuple.PartialEq<[Loud, Loud]>([impl1, impl1]))] satisfies [boolean];
+	const args36: Argument[] = [Fmt.arg(args35[0], Bool.Display.fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let v19!: Arguments;
+	const args37: [boolean] = [differ<[Loud, Loud]>([{
+		0: 1,
+		1: "a"
+	} satisfies Loud, {
+		0: 2,
+		1: "b"
+	} satisfies Loud] satisfies [Loud, Loud], [{
+		0: 1,
+		1: "c"
+	} satisfies Loud, {
+		0: 2,
+		1: "d"
+	} satisfies Loud] satisfies [Loud, Loud], Tuple.PartialEq<[Loud, Loud]>([impl1, impl1]))] satisfies [boolean];
+	const args38: Argument[] = [Fmt.arg(args37[0], Bool.Display.fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	let v20!: Arguments;
+	const args39: [boolean] = [below<Reverse<Loud>>(Reverse.new({
+		0: 1,
+		1: "a"
+	} satisfies Loud), Reverse.new({
+		0: 2,
+		1: "b"
+	} satisfies Loud), Reverse.PartialOrd(impl3), Reverse.PartialEq(impl1))] satisfies [boolean];
+	const args40: Argument[] = [Fmt.arg(args39[0], Bool.Display.fmt)] satisfies Argument[];
+	v20 = Fmt.compose(["", "\n"], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v20);
+	let tmp4!: Rc<Loud> | undefined;
+	let tmp5!: Rc<Loud> | undefined;
+	{
+		let unwound9 = false;
+		try {
+			let v21!: Arguments;
+			const t4: Rc<Loud> = Rc.new({
+				0: 1,
+				1: "a"
+			} satisfies Loud);
+			tmp4 = t4;
+			const s8: Rc<Loud> = t4;
+			const t5: Rc<Loud> = Rc.new({
+				0: 2,
+				1: "b"
+			} satisfies Loud);
+			tmp5 = t5;
+			const args41: [boolean] = [below<Rc<Loud>>(s8, t5, Rc.PartialOrd(impl3), Rc.PartialEqIdentity(impl1), dropGlue1)] satisfies [boolean];
+			const args42: Argument[] = [Fmt.arg(args41[0], Bool.Display.fmt)] satisfies Argument[];
+			v21 = Fmt.compose(["", "\n"], args42, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v21);
+		} catch (thrown9) {
+			unwound9 = true;
+			unwinding(thrown9, () => {
+				let failure!: unknown;
+				try {
+					if (tmp5 !== void 0) {
+						dropGlue1(tmp5);
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (tmp4 !== void 0) {
+						dropGlue1(tmp4);
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			});
+			throw thrown9;
+		} finally {
+			if (!unwound9) {
+				let failure!: unknown;
+				try {
+					if (tmp5 !== void 0) {
+						dropGlue1(tmp5);
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (tmp4 !== void 0) {
+						dropGlue1(tmp4);
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			}
+		}
+	}
+	let v22!: Arguments;
+	const args43: [boolean] = [below<RefCell<Loud>>(RefCell.new({
+		0: 1,
+		1: "a"
+	} satisfies Loud), RefCell.new({
+		0: 2,
+		1: "b"
+	} satisfies Loud), RefCell.PartialOrd(impl3), RefCell.PartialEq(impl1))] satisfies [boolean];
+	const args44: Argument[] = [Fmt.arg(args43[0], Bool.Display.fmt)] satisfies Argument[];
+	v22 = Fmt.compose(["", "\n"], args44, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v22);
+	let v23!: Arguments;
+	const args45: [boolean] = [below<Cell<number>>(Cell.new(1), Cell.new(2), Cell.PartialOrd(I32.PartialOrd, I32.Clone, I32.Clone), Cell.PartialEq(I32.PartialEq, I32.Clone, I32.Clone))] satisfies [boolean];
+	const args46: Argument[] = [Fmt.arg(args45[0], Bool.Display.fmt)] satisfies Argument[];
+	v23 = Fmt.compose(["", "\n"], args46, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v23);
+	let v24!: Arguments;
+	const args47: [boolean] = [below<Option<Loud>>(some({
+		0: 1,
+		1: "a"
+	} satisfies Loud), some({
+		0: 2,
+		1: "b"
+	} satisfies Loud), Option.PartialOrd(impl3), Option.PartialEq(impl1))] satisfies [boolean];
+	const args48: Argument[] = [Fmt.arg(args47[0], Bool.Display.fmt)] satisfies Argument[];
+	v24 = Fmt.compose(["", "\n"], args48, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v24);
+	const nan: Rc<number> = Rc.new(Number.NaN);
+	{
+		let unwound14 = false;
+		try {
+			let tmp6!: Rc<number> | undefined;
+			{
+				let unwound10 = false;
+				try {
+					let v25!: Arguments;
+					const s9: Rc<number> = nan;
+					const t6: Rc<number> = Rc.Clone<number>().clone(nan);
+					tmp6 = t6;
+					const args49: [boolean] = [Rc.PartialEq(F64.PartialEq).eq(s9, t6)] satisfies [boolean];
+					const args50: Argument[] = [Fmt.arg(args49[0], Bool.Display.fmt)] satisfies Argument[];
+					v25 = Fmt.compose(["", "\n"], args50, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v25);
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
+						if (tmp6 !== void 0) {
+							dropGlue2(tmp6);
+						}
+					});
+					throw thrown10;
+				} finally {
+					if (!unwound10) {
+						if (tmp6 !== void 0) {
+							dropGlue2(tmp6);
+						}
+					}
+				}
+			}
+			const loud2: Rc<Loud> = Rc.new({
+				0: 1,
+				1: "a"
+			} satisfies Loud);
+			{
+				let unwound13 = false;
+				try {
+					let tmp7!: Rc<Loud> | undefined;
+					let tmp8!: Rc<Loud> | undefined;
+					{
+						let unwound11 = false;
+						try {
+							let v26!: Arguments;
+							const s10: Rc<Loud> = loud2;
+							const t7: Rc<Loud> = Rc.Clone<Loud>().clone(loud2);
+							tmp7 = t7;
+							const s12: boolean = Rc.PartialEqIdentity(impl1).eq(s10, t7);
+							const s11: Rc<Loud> = loud2;
+							const t8: Rc<Loud> = Rc.Clone<Loud>().clone(loud2);
+							tmp8 = t8;
+							const args51: [boolean, boolean] = [s12, Cmp.ne(Rc.PartialEqIdentity(impl1), s11, t8)] satisfies [boolean, boolean];
+							const args52: Argument[] = [Fmt.arg(args51[0], Bool.Display.fmt), Fmt.arg(args51[1], Bool.Display.fmt)] satisfies Argument[];
+							v26 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args52, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v26);
+						} catch (thrown11) {
+							unwound11 = true;
+							unwinding(thrown11, () => {
+								let failure2!: unknown;
+								try {
+									if (tmp8 !== void 0) {
+										dropGlue1(tmp8);
+									}
+								} catch (error3) {
+									failure2 = continued(failure2, error3);
+								}
+								try {
+									if (tmp7 !== void 0) {
+										dropGlue1(tmp7);
+									}
+								} catch (error4) {
+									failure2 = continued(failure2, error4);
+								}
+								if (failure2 !== void 0) {
+									throw continueUnwinding(failure2);
+								}
+							});
+							throw thrown11;
+						} finally {
+							if (!unwound11) {
+								let failure2!: unknown;
+								try {
+									if (tmp8 !== void 0) {
+										dropGlue1(tmp8);
+									}
+								} catch (error3) {
+									failure2 = continued(failure2, error3);
+								}
+								try {
+									if (tmp7 !== void 0) {
+										dropGlue1(tmp7);
+									}
+								} catch (error4) {
+									failure2 = continued(failure2, error4);
+								}
+								if (failure2 !== void 0) {
+									throw continueUnwinding(failure2);
+								}
+							}
+						}
+					}
+					let tmp9!: Rc<Loud> | undefined;
+					{
+						let unwound12 = false;
+						try {
+							let v27!: Arguments;
+							const s13: Rc<Loud> = loud2;
+							const t9: Rc<Loud> = Rc.new({
+								0: 1,
+								1: "b"
+							} satisfies Loud);
+							tmp9 = t9;
+							const args53: [boolean] = [Rc.PartialEqIdentity(impl1).eq(s13, t9)] satisfies [boolean];
+							const args54: Argument[] = [Fmt.arg(args53[0], Bool.Display.fmt)] satisfies Argument[];
+							v27 = Fmt.compose(["", "\n"], args54, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v27);
+						} catch (thrown12) {
+							unwound12 = true;
+							unwinding(thrown12, () => {
+								if (tmp9 !== void 0) {
+									dropGlue1(tmp9);
+								}
+							});
+							throw thrown12;
+						} finally {
+							if (!unwound12) {
+								if (tmp9 !== void 0) {
+									dropGlue1(tmp9);
+								}
+							}
+						}
+					}
+					return;
+				} catch (thrown13) {
+					unwound13 = true;
+					unwinding(thrown13, () => {
+						dropGlue1(loud2);
+					});
+					throw thrown13;
+				} finally {
+					if (!unwound13) {
+						dropGlue1(loud2);
+					}
+				}
+			}
+		} catch (thrown14) {
+			unwound14 = true;
+			unwinding(thrown14, () => {
+				dropGlue2(nan);
+			});
+			throw thrown14;
+		} finally {
+			if (!unwound14) {
+				dropGlue2(nan);
+			}
+		}
+	}
+}
+export function panicCaseClampBoundsReversed(): undefined {
+	let tmp!: Noisy | undefined;
+	{
+		let unwound3 = false;
+		try {
+			let v!: Arguments;
+			const held2: Noisy = { 0: 2 } satisfies Noisy;
+			let s2!: Noisy;
+			let s3!: Noisy;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					const held: Noisy = { 0: 5 } satisfies Noisy;
+					let s!: Noisy;
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							s = { 0: 3 } satisfies Noisy;
+							live = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									dropGlue0(held);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									dropGlue0(held);
+								}
+							}
+						}
+					}
+					s2 = held;
+					s3 = s;
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue0(held2);
+						}
+					}
+				}
+			}
+			const t: Noisy = Cmp.clamp(held2, s2, s3, impl10, impl9, dropGlue0);
+			tmp = t;
+			const args: [Noisy] = [t] satisfies [Noisy];
+			const args2: Argument[] = [Fmt.arg(args[0], impl5.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
+	return;
+}

@@ -1,0 +1,40 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, panic } from "@rydshift/mirror";
+import type { Option, OrderingType } from "@rydshift/mirror";
+import type { Reading } from "../model.ts";
+var LIMITCell: {
+	v: number;
+} | undefined;
+function LIMIT(): number {
+	if (LIMITCell === void 0) {
+		LIMITCell = { v: 100 };
+	}
+	return LIMITCell.v;
+}
+export function valid(reading: Reading): boolean {
+	let v!: boolean;
+	let patternValue: Reading = reading;
+	let matched: boolean = false;
+	if (!matched && patternValue.level === "High") {
+		matched = true;
+		v = true;
+	}
+	if (!matched && true) {
+		matched = true;
+		v = false;
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	let b: boolean = v;
+	if (!b) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(I32.abs(reading.value), LIMIT());
+		b = false || ordering === "Less" || ordering === "Equal";
+	}
+	return b;
+}
+export function normalized(value: number): number {
+	return I32.clamp(value, I32.neg(LIMIT()), LIMIT());
+}

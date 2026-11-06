@@ -1,0 +1,63 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Str, Fmt, format } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { scale, label } from "./math.ts";
+import { impl1 } from "./math/detail.ts";
+import type { Label } from "./math/detail.ts";
+export function headline<T>(value: T, dictionary1: {
+	"summary"(arg0: T): string;
+	readonly KIND: () => string;
+}, drop0?: (value: T) => void): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, string] = [dictionary1.KIND(), dictionary1.summary(value)] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"[",
+		"] ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function scaledLabel(value: number): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [Label] = [label(Fmt.display(scale(value), I32.Display.fmt))] satisfies [Label];
+	const args2: Argument[] = [Fmt.arg(args[0], impl1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}

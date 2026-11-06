@@ -1,0 +1,132 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Usize, Str, Fmt, print } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+type Generator = {
+	value: number;
+};
+function console(value: number): number {
+	return U32.Add.add(value, 1);
+}
+function require(name: string): number {
+	return Str.len(name);
+}
+export function main(): undefined {
+	const eval_: number = 2;
+	const arguments_: number = 3;
+	const undefined_: number = 5;
+	const window: Generator = { value: U32.Add.add(eval_, arguments_) } satisfies Generator;
+	const process: number = console(undefined_);
+	const module: number = require("module");
+	const exports: number = U32.Mul.mul(window.value, 2);
+	let v!: Arguments;
+	const args: [number, number, number, number, number, number, number] = [
+		window.value,
+		eval_,
+		arguments_,
+		undefined_,
+		process,
+		module,
+		exports
+	] satisfies [number, number, number, number, number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[1], U32.Display.fmt),
+		Fmt.arg(args[2], U32.Display.fmt),
+		Fmt.arg(args[3], U32.Display.fmt),
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[4], U32.Display.fmt),
+		Fmt.arg(args[5], Usize.Display.fmt),
+		Fmt.arg(args[6], U32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 6,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}

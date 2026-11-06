@@ -1,0 +1,295 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Str, Fmt, format, print, Vec, some, panic, Iter } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+export function add(a: number, b: number): number {
+	return I32.Add.add(a, b);
+}
+export type Person = {
+	name: string;
+	age: number;
+	email: Option<string>;
+};
+export const Person = {
+	make: function(name: string, age: number): Person {
+		return {
+			name,
+			age,
+			email: null
+		} satisfies Person;
+	},
+	setEmail: function(self: Person, email: string): undefined {
+		const value: Option<string> = some(email);
+		self.email = value;
+		return;
+	},
+	greet: function(self: Person): string {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string] = [self.name] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["Hello, my name is ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+};
+export type Color = "Red" | "Green" | "Blue";
+export type Message = {
+	readonly tag: "Quit";
+} | {
+	readonly tag: "Move";
+	x: number;
+	y: number;
+} | {
+	readonly tag: "Write";
+	0: string;
+};
+export function processNumbers(numbers: number[]): number[] {
+	return Iter.collectVec(Iter.map(Iter.filter(Vec.iter(numbers), (parameter: number): boolean => {
+		let x!: number;
+		const patternValue = parameter;
+		x = patternValue, true;
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(x, 0);
+		return false || ordering === "Greater";
+	}), (parameter2: number): number => {
+		let x2!: number;
+		const patternValue2 = parameter2;
+		x2 = patternValue2, true;
+		return I32.Mul.mul(x2, 2);
+	}));
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [add(2, 3)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["add(2, 3) = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [add(-2, 2)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["add(-2, 2) = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let person: Person = Person.make(Fmt.display("Alice", Str.Display.fmt), 30);
+	Person.setEmail(person, Fmt.display("alice@example.com", Str.Display.fmt));
+	let v3!: Arguments;
+	const args5: [string] = [Person.greet(person)] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const numbers: number[] = [
+		1,
+		-2,
+		3,
+		-4,
+		5
+	] satisfies number[];
+	const processed: number[] = processNumbers(numbers);
+	let v4!: Arguments;
+	const args7: [number[]] = [processed] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["Processed numbers: ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number[]] = [processNumbers(Vec.new() satisfies number[])] satisfies [number[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["process_numbers(empty) = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	loop: for (const item of [
+		("Red" satisfies Color) as Color,
+		("Green" satisfies Color) as Color,
+		("Blue" satisfies Color) as Color
+	] satisfies Color[]) {
+		const color: Color = item;
+		let v6!: string;
+		let matched: boolean = false;
+		if (!matched && color === "Red") {
+			matched = true;
+			v6 = "red";
+		}
+		if (!matched && color === "Green") {
+			matched = true;
+			v6 = "green";
+		}
+		if (!matched && color === "Blue") {
+			matched = true;
+			v6 = "blue";
+		}
+		if (!matched) {
+			v6 = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const label: string = v6;
+		let v7!: Arguments;
+		const args11: [string] = [label] satisfies [string];
+		const args12: Argument[] = [Fmt.arg(args11[0], Str.Debug.fmt)] satisfies Argument[];
+		v7 = Fmt.compose(["color = ", "\n"], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v7);
+	}
+	loop2: for (const item2 of [
+		({ tag: "Quit" } satisfies Message) as Message,
+		({
+			tag: "Move",
+			x: 1,
+			y: 2
+		} satisfies Message) as Message,
+		({
+			tag: "Write",
+			0: Fmt.display("hello", Str.Display.fmt)
+		} satisfies Message) as Message
+	] satisfies Message[]) {
+		const message: Message = item2;
+		let v8!: string;
+		let matched2: boolean = false;
+		if (!matched2 && true && message.tag === "Quit") {
+			matched2 = true;
+			v8 = Fmt.display("quit", Str.Display.fmt);
+		}
+		let x!: number;
+		let y!: number;
+		if (!matched2 && true && message.tag === "Move" && (x = message.x, true) && (y = message.y, true)) {
+			matched2 = true;
+			let v9!: string;
+			let v10!: Arguments;
+			const args13: [number, number] = [x, y] satisfies [number, number];
+			const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt), Fmt.arg(args13[1], I32.Display.fmt)] satisfies Argument[];
+			v10 = Fmt.compose([
+				"move:",
+				":",
+				""
+			], args14, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v9 = format(v10);
+			v8 = v9;
+		}
+		let text!: string;
+		if (!matched2 && true && message.tag === "Write" && (text = message[0], true)) {
+			matched2 = true;
+			let v11!: string;
+			let v12!: Arguments;
+			const args15: [string] = [text] satisfies [string];
+			const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+			v12 = Fmt.compose(["write:", ""], args16, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v11 = format(v12);
+			v8 = v11;
+		}
+		if (!matched2) {
+			v8 = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		const label2: string = v8;
+		let v13!: Arguments;
+		const args17: [string] = [label2] satisfies [string];
+		const args18: Argument[] = [Fmt.arg(args17[0], Str.Debug.fmt)] satisfies Argument[];
+		v13 = Fmt.compose(["message = ", "\n"], args18, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v13);
+	}
+	return;
+}

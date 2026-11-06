@@ -1,0 +1,1184 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U8, Usize, Bool, Str, Fmt, print, Vec, some, panic, Option, Result, Tuple, RangeInclusive, Range, Ordering, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+export type Key = {
+	group: number;
+	item: number;
+};
+export function clone(self: Key): Key {
+	return {
+		group: I32.Clone.clone(self.group),
+		item: I32.Clone.clone(self.item)
+	} satisfies Key;
+}
+export const impl0 = { clone: (arg0: Key) => {
+	return clone(arg0);
+} };
+export function fmt(self: Key, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Key", ["group", "item"], [self.group, self.item], [I32.Debug, I32.Debug]);
+}
+export const impl1 = { fmt: (arg0: Key, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function assertFieldsAreEq(self: Key): undefined {
+	return;
+}
+export function hash<__H>(self: Key, state: Hasher, drop0?: (value: __H) => void): undefined {
+	I32.Hash.hash(self.group, state);
+	return I32.Hash.hash(self.item, state);
+}
+export const impl3 = { hash: <__H>(arg0: Key, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export function eq(self: Key, other: Key): boolean {
+	return I32.PartialEq.eq(self.group, other.group) && I32.PartialEq.eq(self.item, other.item);
+}
+export const impl5 = { eq: (arg0: Key, arg1: Key) => {
+	return eq(arg0, arg1);
+} };
+export function cmp(self: Key, other: Key): OrderingType {
+	let patternValue: OrderingType = I32.Ord.cmp(self.group, other.group);
+	let matched: boolean = false;
+	if (!matched && true && patternValue === Ordering.Equal) {
+		matched = true;
+		return I32.Ord.cmp(self.item, other.item);
+	}
+	let cmp2!: OrderingType;
+	if (!matched && (cmp2 = patternValue, true)) {
+		matched = true;
+		return cmp2;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl6 = { cmp: (arg0: Key, arg1: Key) => {
+	return cmp(arg0, arg1);
+} };
+export function partialCmp(self: Key, other: Key): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export const impl7 = { partialCmp: (arg0: Key, arg1: Key) => {
+	return partialCmp(arg0, arg1);
+} };
+export function panicCaseIndexOutOfBounds(): undefined {
+	const values: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	const index: number = 5;
+	let v!: Arguments;
+	const args: [number] = [Vec.index(values, index)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function vectorEdits(): number[] {
+	let values: number[] = [1, 2] satisfies number[];
+	Vec.push(values, 3);
+	Vec.insert(values, 1, 9);
+	Vec.remove(values, 0);
+	Vec.swapRemove(values, 1);
+	Vec.push(values, 9);
+	Vec.push(values, 9);
+	Vec.dedup(values, I32.PartialEq);
+	Vec.retain(values, (value: number): boolean => {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value, 2);
+		return false || ordering === "Greater";
+	});
+	return values;
+}
+export function wordCounts(text: string): [string, number][] {
+	let counts: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+		size: 32,
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, i32)"
+	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
+	loop: for (const item of Str.splitWhitespace(text)) {
+		const word: string = item;
+		const place: Ref<number> = HashMap.orInsert(HashMap.entry(counts, Fmt.display(word, Str.Display.fmt)), 0);
+		place.v = I32.add(place.v, 1);
+	}
+	HashMap.orInsert(HashMap.andModify(HashMap.entry(counts, Fmt.display("missing", Str.Display.fmt)), (count: Ref<number>): undefined => {
+		count.v = I32.add(count.v, 1);
+		return;
+	}), 0);
+	let pairs: [string, number][] = Iter.collectVec(HashMap.iter(counts));
+	Vec.sort(pairs, Tuple.PartialOrd<[string, number]>([Str.PartialOrd, I32.PartialOrd]), {
+		size: 32,
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, i32)"
+	});
+	return pairs;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number[]] = [vectorEdits()] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["vector_edits = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let values: number[] = [
+		5,
+		1,
+		4,
+		2,
+		3
+	] satisfies number[];
+	let v2!: Arguments;
+	const args3: [Option<number>] = [Vec.pop(values)] satisfies [Option<number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["pop = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	Vec.push(values, 6);
+	Vec.truncate(values, 4);
+	let v3!: Arguments;
+	const args5: [number[]] = [values] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["truncate = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const drained: number[] = Iter.collectVec(Vec.drain(values, Range.new(1, 3)));
+	let v4!: Arguments;
+	const args7: [number[], number[]] = [drained, values] satisfies [number[], number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args7[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"drain = ",
+		" remaining ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	Vec.extend(values, [8, 7] satisfies number[]);
+	const tail: number[] = Vec.splitOff(values, 2);
+	let v5!: Arguments;
+	const args9: [number[], number[]] = [values, tail] satisfies [number[], number[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args9[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"extend split = ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let sorted: number[] = [
+		3,
+		1,
+		2,
+		1
+	] satisfies number[];
+	Vec.sort(sorted, I32.PartialOrd, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	});
+	let v6!: Arguments;
+	const args11: [number[]] = [sorted] satisfies [number[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["sort = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	Vec.sortBy(sorted, (left: number, right: number): OrderingType => {
+		return I32.Ord.cmp(right, left);
+	}, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	});
+	let v7!: Arguments;
+	const args13: [number[]] = [sorted] satisfies [number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["sort_by = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let keyed: string[] = [
+		"bbb",
+		"a",
+		"cc"
+	] satisfies string[];
+	Vec.sortByKey(keyed, (text: string): number => {
+		return Str.len(text);
+	}, Usize.PartialOrd, {
+		size: 16,
+		copy: true,
+		freeze: true,
+		name: "&str"
+	});
+	let v8!: Arguments;
+	const args15: [string[]] = [keyed] satisfies [string[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["sort_by_key = ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let unstable: number[] = [
+		4,
+		2,
+		3,
+		1
+	] satisfies number[];
+	Vec.sortUnstable(unstable, I32.PartialOrd, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	});
+	let v9!: Arguments;
+	const args17: [number[]] = [unstable] satisfies [number[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["sort_unstable = ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [Result<number, number>, Result<number, number>] = [Vec.binarySearch(unstable, 3, I32.Ord), Vec.binarySearch(unstable, 9, I32.Ord)] satisfies [Result<number, number>, Result<number, number>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(Usize.Debug, Usize.Debug).fmt), Fmt.arg(args19[1], Result.Debug(Usize.Debug, Usize.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"binary_search = ",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [boolean] = [Vec.contains(unstable, 2, I32.PartialEq)] satisfies [boolean];
+	const args22: Argument[] = [Fmt.arg(args21[0], Bool.Debug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["contains = ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [number[][]] = [Iter.collectVec(Vec.windows(unstable, 2))] satisfies [number[][]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["windows = ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [number[][]] = [Iter.collectVec(Vec.chunks(unstable, 3))] satisfies [number[][]];
+	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["chunks = ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [number[]] = [Vec.concat([[1, 2] satisfies number[], [3] satisfies number[]] satisfies number[][], I32.Clone)] satisfies [number[]];
+	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["concat = ", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v15!: Arguments;
+	const args29: [number[]] = [Vec.join([[1, 2] satisfies number[], [3] satisfies number[]] satisfies number[][], 0, I32.Clone)] satisfies [number[]];
+	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["join = ", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	Vec.reverse(unstable);
+	let v16!: Arguments;
+	const args31: [number[]] = [unstable] satisfies [number[]];
+	const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["reverse = ", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v17!: Arguments;
+	const args33: [Option<number>, Option<number>, Option<number>, number[]] = [
+		Vec.first(unstable),
+		Vec.last(unstable),
+		Vec.get(unstable, 2),
+		Iter.collectVec(Iter.copied(Iter.rev(Vec.iter(unstable))))
+	] satisfies [Option<number>, Option<number>, Option<number>, number[]];
+	const args34: Argument[] = [
+		Fmt.arg(args33[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args33[1], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args33[2], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args33[3], Vec.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v17 = Fmt.compose([
+		"ends get rev = ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args34, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v17);
+	let v18!: Arguments;
+	const args35: [number[]] = [Vec.fromElem(0, 5, U8.Clone)] satisfies [number[]];
+	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["repeated vec = ", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let v19!: Arguments;
+	const args37: [number[][]] = [Vec.fromElem(Vec.fromElem(0, 3, I32.Clone), 2, Vec.Clone(I32.Clone))] satisfies [number[][]];
+	const args38: Argument[] = [Fmt.arg(args37[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["nested vec = ", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	const sliceSource: number[] = [
+		0,
+		1,
+		2,
+		3
+	] satisfies number[];
+	let v20!: Arguments;
+	const args39: [number[]] = [Vec.indexRange(sliceSource, Range.new(1, 3))] satisfies [number[]];
+	const args40: Argument[] = [Fmt.arg(args39[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v20 = Fmt.compose(["shared slice = ", "\n"], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v20);
+	let mutableSlice: number[] = [
+		3,
+		2,
+		1
+	] satisfies number[];
+	Vec.sort(Vec.indexMutRange(mutableSlice, RangeTo.new(2)), I32.PartialOrd, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	});
+	let v21!: Arguments;
+	const args41: [number[]] = [mutableSlice] satisfies [number[]];
+	const args42: Argument[] = [Fmt.arg(args41[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v21 = Fmt.compose(["mutable slice = ", "\n"], args42, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v21);
+	let v22!: Arguments;
+	const args43: [[string, number][]] = [wordCounts("red blue red")] satisfies [[string, number][]];
+	const args44: Argument[] = [Fmt.arg(args43[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, I32.Debug])).fmt)] satisfies Argument[];
+	v22 = Fmt.compose(["word counts = ", "\n"], args44, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v22);
+	let map: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+		size: 24,
+		copy: true,
+		freeze: true,
+		name: "(&str, i32)"
+	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
+	HashMap.insert(map, "a", 1);
+	HashMap.insert(map, "b", 2);
+	let v23!: Arguments;
+	const args45: [Option<number>, boolean, number] = [
+		HashMap.get(map, "a"),
+		HashMap.containsKey(map, "b"),
+		HashMap.len(map)
+	] satisfies [Option<number>, boolean, number];
+	const args46: Argument[] = [
+		Fmt.arg(args45[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args45[1], Bool.Debug.fmt),
+		Fmt.arg(args45[2], Usize.Debug.fmt)
+	] satisfies Argument[];
+	v23 = Fmt.compose([
+		"map lookup = ",
+		" ",
+		" ",
+		"\n"
+	], args46, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v23);
+	let v24!: Arguments;
+	const args47: [Option<number>] = [HashMap.remove(map, "a")] satisfies [Option<number>];
+	const args48: Argument[] = [Fmt.arg(args47[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v24 = Fmt.compose(["map remove = ", "\n"], args48, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v24);
+	let defaultMap: HashMap<string, number[], RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+		size: 40,
+		copy: false,
+		freeze: true,
+		name: "(&str, alloc::vec::Vec<i32>)"
+	}, HashMap.WIDE) satisfies HashMap<string, number[], RandomState>;
+	Vec.push(HashMap.orDefaultValue(HashMap.entry(defaultMap, "x"), Vec.Default<number>()), 3);
+	let v25!: Arguments;
+	const args49: [Option<number[]>] = [HashMap.get(defaultMap, "x")] satisfies [Option<number[]>];
+	const args50: Argument[] = [Fmt.arg(args49[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v25 = Fmt.compose(["or_default = ", "\n"], args50, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v25);
+	let tupleMap: HashMap<[number, number], string, RandomState> = HashMap.new(Tuple.Hash<[number, number]>([I32.Hash, I32.Hash]), Tuple.PartialEq<[number, number]>([I32.PartialEq, I32.PartialEq]), {
+		size: 24,
+		copy: true,
+		freeze: true,
+		name: "((i32, i32), &str)"
+	}, HashMap.WIDE) satisfies HashMap<[number, number], string, RandomState>;
+	HashMap.insert(tupleMap, [1, 2] satisfies [number, number], "point");
+	let v26!: Arguments;
+	const args51: [Option<string>] = [HashMap.get(tupleMap, [1, 2] satisfies [number, number])] satisfies [Option<string>];
+	const args52: Argument[] = [Fmt.arg(args51[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v26 = Fmt.compose(["tuple key = ", "\n"], args52, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v26);
+	let structMap: HashMap<Key, string, RandomState> = HashMap.new(impl3, impl5, {
+		size: 24,
+		copy: false,
+		freeze: true,
+		name: "(fixtures::collections::Key, &str)"
+	}, HashMap.WIDE) satisfies HashMap<Key, string, RandomState>;
+	HashMap.insert(structMap, {
+		group: 1,
+		item: 2
+	} satisfies Key, "value");
+	let v27!: Arguments;
+	const args53: [Option<string>] = [HashMap.get(structMap, {
+		group: 1,
+		item: 2
+	} satisfies Key)] satisfies [Option<string>];
+	const args54: Argument[] = [Fmt.arg(args53[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v27 = Fmt.compose(["struct key = ", "\n"], args54, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v27);
+	const left2: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter([
+		1,
+		2,
+		3
+	] satisfies number[], void 0, "positional"), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	}, HashMap.WIDE);
+	const right2: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter([3, 4] satisfies number[], void 0, "positional"), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	}, HashMap.WIDE);
+	let union: number[] = Iter.collectVec(Iter.copied(HashSet.union(left2, right2)));
+	Vec.sort(union, I32.PartialOrd, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	});
+	let v28!: Arguments;
+	const args55: [number[]] = [union] satisfies [number[]];
+	const args56: Argument[] = [Fmt.arg(args55[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v28 = Fmt.compose(["set union = ", "\n"], args56, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v28);
+	let intersection: number[] = Iter.collectVec(Iter.copied(HashSet.intersection(left2, right2)));
+	Vec.sort(intersection, I32.PartialOrd, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	});
+	let v29!: Arguments;
+	const args57: [number[]] = [intersection] satisfies [number[]];
+	const args58: Argument[] = [Fmt.arg(args57[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v29 = Fmt.compose(["set intersection = ", "\n"], args58, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v29);
+	let difference: number[] = Iter.collectVec(Iter.copied(HashSet.difference(left2, right2)));
+	Vec.sort(difference, I32.PartialOrd, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	});
+	let v30!: Arguments;
+	const args59: [number[]] = [difference] satisfies [number[]];
+	const args60: Argument[] = [Fmt.arg(args59[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v30 = Fmt.compose(["set difference = ", "\n"], args60, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v30);
+	let v31!: Arguments;
+	const args61: [boolean] = [Iter.all(Vec.iter(intersection), (value5: number): boolean => {
+		return HashSet.contains(left2, value5);
+	})] satisfies [boolean];
+	const args62: Argument[] = [Fmt.arg(args61[0], Bool.Debug.fmt)] satisfies Argument[];
+	v31 = Fmt.compose(["set subset = ", "\n"], args62, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v31);
+	let v32!: Arguments;
+	const args63: [boolean] = [HashSet.isDisjoint(left2, HashSet.from([8, 9] satisfies number[], I32.Hash, I32.PartialEq, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	}, HashMap.WIDE))] satisfies [boolean];
+	const args64: Argument[] = [Fmt.arg(args63[0], Bool.Debug.fmt)] satisfies Argument[];
+	v32 = Fmt.compose(["set disjoint = ", "\n"], args64, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v32);
+	let treeMap: BTreeMap<number, string> = BTreeMap.new(I32.Ord) satisfies BTreeMap<number, string>;
+	BTreeMap.insert(treeMap, 3, "c");
+	BTreeMap.insert(treeMap, 1, "a");
+	BTreeMap.insert(treeMap, 2, "b");
+	let v33!: Arguments;
+	const args65: [BTreeMap<number, string>] = [treeMap] satisfies [BTreeMap<number, string>];
+	const args66: Argument[] = [Fmt.arg(args65[0], BTreeMap.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v33 = Fmt.compose(["btree map = ", "\n"], args66, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v33);
+	let v34!: Arguments;
+	const args67: [[number, string][]] = [Iter.collectVec(BTreeMap.range(treeMap, RangeInclusive.new(2, 3, I32), I32.PartialOrd, I32.PartialEq))] satisfies [[number, string][]];
+	const args68: Argument[] = [Fmt.arg(args67[0], Vec.Debug(Tuple.Debug<[number, string]>([I32.Debug, Str.Debug])).fmt)] satisfies Argument[];
+	v34 = Fmt.compose(["btree range = ", "\n"], args68, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v34);
+	let v35!: Arguments;
+	const args69: [Option<[number, string]>, Option<[number, string]>] = [BTreeMap.firstKeyValue(treeMap), BTreeMap.lastKeyValue(treeMap)] satisfies [Option<[number, string]>, Option<[number, string]>];
+	const args70: Argument[] = [Fmt.arg(args69[0], Option.Debug(Tuple.Debug<[number, string]>([I32.Debug, Str.Debug])).fmt), Fmt.arg(args69[1], Option.Debug(Tuple.Debug<[number, string]>([I32.Debug, Str.Debug])).fmt)] satisfies Argument[];
+	v35 = Fmt.compose([
+		"btree ends = ",
+		" ",
+		"\n"
+	], args70, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v35);
+	const treeSet: BTreeSet<number> = Iter.collectBTreeSet(Vec.intoIter([
+		3,
+		1,
+		2
+	] satisfies number[], void 0, "positional"), I32.Ord, I32.PartialOrd, I32.PartialEq, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	});
+	let v36!: Arguments;
+	const args71: [BTreeSet<number>, Option<number>, Option<number>] = [
+		treeSet,
+		BTreeSet.first(treeSet),
+		BTreeSet.last(treeSet)
+	] satisfies [BTreeSet<number>, Option<number>, Option<number>];
+	const args72: Argument[] = [
+		Fmt.arg(args71[0], BTreeSet.Debug(I32.Debug).fmt),
+		Fmt.arg(args71[1], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args71[2], Option.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v36 = Fmt.compose([
+		"btree set = ",
+		" ",
+		" ",
+		"\n"
+	], args72, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v36);
+	let deque: VecDeque<number> = VecDeque.from([
+		1,
+		2,
+		3
+	] satisfies number[]);
+	VecDeque.pushFront(deque, 0);
+	VecDeque.rotateLeft(deque, 1);
+	const poppedBack: Option<number> = VecDeque.popBack(deque);
+	let v37!: Arguments;
+	const args73: [VecDeque<number>, Option<number>] = [deque, poppedBack] satisfies [VecDeque<number>, Option<number>];
+	const args74: Argument[] = [Fmt.arg(args73[0], VecDeque.Debug(I32.Debug).fmt), Fmt.arg(args73[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v37 = Fmt.compose([
+		"deque = ",
+		" pop_back ",
+		"\n"
+	], args74, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v37);
+	let heap: BinaryHeap<number> = BinaryHeap.new(I32.PartialOrd) satisfies BinaryHeap<number>;
+	BinaryHeap.extend(heap, [
+		3,
+		1,
+		4
+	] satisfies number[]);
+	let v38!: Arguments;
+	const args75: [Option<number>, Option<number>] = [BinaryHeap.pop(heap), BinaryHeap.pop(heap)] satisfies [Option<number>, Option<number>];
+	const args76: Argument[] = [Fmt.arg(args75[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args75[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v38 = Fmt.compose([
+		"heap pops = ",
+		" ",
+		"\n"
+	], args76, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v38);
+	let reverseHeap: BinaryHeap<Reverse<number>> = BinaryHeap.new(Reverse.PartialOrd(I32.PartialOrd)) satisfies BinaryHeap<Reverse<number>>;
+	BinaryHeap.extend(reverseHeap, [
+		Reverse.new(3),
+		Reverse.new(1),
+		Reverse.new(4)
+	] satisfies Reverse<number>[]);
+	let v39!: Arguments;
+	const args77: [Option<Reverse<number>>] = [BinaryHeap.pop(reverseHeap)] satisfies [Option<Reverse<number>>];
+	const args78: Argument[] = [Fmt.arg(args77[0], Option.Debug(Reverse.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v39 = Fmt.compose(["reverse heap = ", "\n"], args78, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v39);
+	const debugSet: HashSet<number, RandomState> = HashSet.from([3] satisfies number[], I32.Hash, I32.PartialEq, {
+		size: 4,
+		copy: true,
+		freeze: true,
+		name: "i32"
+	}, HashMap.WIDE);
+	let v40!: Arguments;
+	const args79: [HashMap<string, number, RandomState>, HashSet<number, RandomState>, BTreeMap<number, string>, VecDeque<number>] = [
+		map,
+		debugSet,
+		treeMap,
+		deque
+	] satisfies [HashMap<string, number, RandomState>, HashSet<number, RandomState>, BTreeMap<number, string>, VecDeque<number>];
+	const args80: Argument[] = [
+		Fmt.arg(args79[0], HashMap.Debug(Str.Debug, I32.Debug).fmt),
+		Fmt.arg(args79[1], HashSet.Debug(I32.Debug).fmt),
+		Fmt.arg(args79[2], BTreeMap.Debug(I32.Debug, Str.Debug).fmt),
+		Fmt.arg(args79[3], VecDeque.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v40 = Fmt.compose([
+		"debug collections = ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args80, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v40);
+	return;
+}

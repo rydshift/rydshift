@@ -1,0 +1,353 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Usize, Bool, Str, Fmt, print, Vec, unwinding, Rc, RefCell, BorrowRef, BorrowRefMut } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function dropGlue0(value: Rc<string>): void {
+	Rc.drop(value);
+}
+function dropGlue1(value: Rc<RefCell<number[]>>): void {
+	Rc.drop(value);
+}
+function dropGlue2(value: Rc<number>): void {
+	Rc.drop(value);
+}
+export function main(): undefined {
+	const first: Rc<number> = Rc.new(5);
+	{
+		let unwound10 = false;
+		try {
+			const shared: Rc<number> = Rc.Clone<number>().clone(first);
+			{
+				let unwound9 = false;
+				try {
+					const equal: Rc<number> = Rc.new(5);
+					{
+						let unwound8 = false;
+						try {
+							let v!: Arguments;
+							const args: [boolean, boolean, boolean] = [
+								Rc.ptrEq(first, shared),
+								Rc.ptrEq(first, equal),
+								Rc.PartialEqIdentity(I32.PartialEq).eq(first, equal)
+							] satisfies [boolean, boolean, boolean];
+							const args2: Argument[] = [
+								Fmt.arg(args[0], Bool.Display.fmt),
+								Fmt.arg(args[1], Bool.Display.fmt),
+								Fmt.arg(args[2], Bool.Display.fmt)
+							] satisfies Argument[];
+							v = Fmt.compose([
+								"",
+								" ",
+								" ",
+								"\n"
+							], args2, [
+								{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 2,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}
+							]);
+							print(v);
+							const cell: Rc<RefCell<number[]>> = Rc.new(RefCell.new([1] satisfies number[]));
+							{
+								let unwound7 = false;
+								try {
+									const other: Rc<RefCell<number[]>> = Rc.Clone<RefCell<number[]>>().clone(cell);
+									{
+										let unwound6 = false;
+										try {
+											let tmp!: BorrowRefMut<number[]> | undefined;
+											{
+												let unwound = false;
+												try {
+													const t: BorrowRefMut<number[]> = RefCell.borrowMut(other.value);
+													tmp = t;
+													Vec.push(t.v, 2);
+												} catch (thrown) {
+													unwound = true;
+													unwinding(thrown, () => {
+														if (tmp !== void 0) {
+															BorrowRefMut.drop(tmp);
+														}
+													});
+													throw thrown;
+												} finally {
+													if (!unwound) {
+														if (tmp !== void 0) {
+															BorrowRefMut.drop(tmp);
+														}
+													}
+												}
+											}
+											let tmp2!: BorrowRef<number[]> | undefined;
+											{
+												let unwound2 = false;
+												try {
+													let v2!: Arguments;
+													const t2: BorrowRef<number[]> = RefCell.borrow(cell.value);
+													tmp2 = t2;
+													const args3: [BorrowRef<number[]>, boolean, number] = [
+														t2,
+														Rc.ptrEq(cell, other),
+														Rc.strongCount(cell)
+													] satisfies [BorrowRef<number[]>, boolean, number];
+													const args4: Argument[] = [
+														Fmt.arg(args3[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt),
+														Fmt.arg(args3[1], Bool.Display.fmt),
+														Fmt.arg(args3[2], Usize.Display.fmt)
+													] satisfies Argument[];
+													v2 = Fmt.compose([
+														"",
+														" ",
+														" ",
+														"\n"
+													], args4, [
+														{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 1,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 2,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}
+													]);
+													print(v2);
+												} catch (thrown2) {
+													unwound2 = true;
+													unwinding(thrown2, () => {
+														if (tmp2 !== void 0) {
+															BorrowRef.drop(tmp2);
+														}
+													});
+													throw thrown2;
+												} finally {
+													if (!unwound2) {
+														if (tmp2 !== void 0) {
+															BorrowRef.drop(tmp2);
+														}
+													}
+												}
+											}
+											const atomic: Rc<string> = Rc.new(Fmt.display("text", Str.Display.fmt));
+											{
+												let unwound5 = false;
+												try {
+													const copy: Rc<string> = Rc.Clone<string>().clone(atomic);
+													let live = true;
+													{
+														let unwound4 = false;
+														try {
+															let tmp3!: Rc<string> | undefined;
+															{
+																let unwound3 = false;
+																try {
+																	let v3!: Arguments;
+																	const s2: boolean = Rc.ptrEq(atomic, copy);
+																	const s: Rc<string> = atomic;
+																	const t3: Rc<string> = Rc.new(Fmt.display("text", Str.Display.fmt));
+																	tmp3 = t3;
+																	const args5: [boolean, boolean] = [s2, Rc.ptrEq(s, t3)] satisfies [boolean, boolean];
+																	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
+																	v3 = Fmt.compose([
+																		"",
+																		" ",
+																		"\n"
+																	], args6, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}, {
+																		arg: 1,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v3);
+																} catch (thrown3) {
+																	unwound3 = true;
+																	unwinding(thrown3, () => {
+																		if (tmp3 !== void 0) {
+																			dropGlue0(tmp3);
+																		}
+																	});
+																	throw thrown3;
+																} finally {
+																	if (!unwound3) {
+																		if (tmp3 !== void 0) {
+																			dropGlue0(tmp3);
+																		}
+																	}
+																}
+															}
+															live = false;
+															dropGlue0(copy);
+															let v4!: Arguments;
+															const args7: [number] = [Rc.strongCount(atomic)] satisfies [number];
+															const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+															v4 = Fmt.compose(["", "\n"], args8, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v4);
+															return;
+														} catch (thrown4) {
+															unwound4 = true;
+															unwinding(thrown4, () => {
+																if (live) {
+																	dropGlue0(copy);
+																}
+															});
+															throw thrown4;
+														} finally {
+															if (!unwound4) {
+																if (live) {
+																	dropGlue0(copy);
+																}
+															}
+														}
+													}
+												} catch (thrown5) {
+													unwound5 = true;
+													unwinding(thrown5, () => {
+														dropGlue0(atomic);
+													});
+													throw thrown5;
+												} finally {
+													if (!unwound5) {
+														dropGlue0(atomic);
+													}
+												}
+											}
+										} catch (thrown6) {
+											unwound6 = true;
+											unwinding(thrown6, () => {
+												dropGlue1(other);
+											});
+											throw thrown6;
+										} finally {
+											if (!unwound6) {
+												dropGlue1(other);
+											}
+										}
+									}
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
+										dropGlue1(cell);
+									});
+									throw thrown7;
+								} finally {
+									if (!unwound7) {
+										dropGlue1(cell);
+									}
+								}
+							}
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
+								dropGlue2(equal);
+							});
+							throw thrown8;
+						} finally {
+							if (!unwound8) {
+								dropGlue2(equal);
+							}
+						}
+					}
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
+						dropGlue2(shared);
+					});
+					throw thrown9;
+				} finally {
+					if (!unwound9) {
+						dropGlue2(shared);
+					}
+				}
+			}
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
+				dropGlue2(first);
+			});
+			throw thrown10;
+		} finally {
+			if (!unwound10) {
+				dropGlue2(first);
+			}
+		}
+	}
+}

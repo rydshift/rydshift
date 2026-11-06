@@ -1,0 +1,22 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32 } from "@rydshift/mirror";
+export function area(width: number, height: number): number {
+	return U32.Mul.mul(width, height);
+}
+var UNITCell: {
+	v: number;
+} | undefined;
+export function UNIT(): number {
+	if (UNITCell === void 0) {
+		UNITCell = { v: 1 };
+	}
+	return UNITCell.v;
+}
+function hidden(): string {
+	return "hidden";
+}
+export function reveal(): string {
+	return hidden();
+}

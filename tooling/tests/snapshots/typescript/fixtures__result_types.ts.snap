@@ -1,0 +1,1360 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Usize, Bool, Str, Fmt, format, print, Vec, some, ok, err, panic, Result, Tuple, Iter } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+export function testBasicIfLetOk(result: Result<number, string>): string {
+	let value!: number;
+	if (true && result.ok && (value = result.value, true)) {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number] = [value] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["Success: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	} else {
+		return Fmt.display("Failed", Str.Display.fmt);
+	}
+}
+export function testBasicIfLetErr(result: Result<number, string>): string {
+	let error!: string;
+	if (true && !result.ok && (error = result.error, true)) {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string] = [error] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["Error: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	} else {
+		return Fmt.display("Success", Str.Display.fmt);
+	}
+}
+export function testMatchResultSimple(result: Result<string, string>): string {
+	let matched: boolean = false;
+	let data!: string;
+	if (!matched && true && result.ok && (data = result.value, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string] = [data] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["Got data: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let error!: string;
+	if (!matched && true && !result.ok && (error = result.error, true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [string] = [error] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["Got error: ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testMatchResultWithGuards(result: Result<number, string>): string {
+	let matched: boolean = false;
+	let n!: number;
+	if (!matched && true && result.ok && (n = result.value, true)) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(n, 100);
+		if (false || ordering === "Greater") {
+			matched = true;
+			return Fmt.display("Large success", Str.Display.fmt);
+		}
+	}
+	let n2!: number;
+	if (!matched && true && result.ok && (n2 = result.value, true)) {
+		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(n2, 0);
+		if (false || ordering2 === "Greater") {
+			matched = true;
+			return Fmt.display("Small success", Str.Display.fmt);
+		}
+	}
+	let n3!: number;
+	if (!matched && true && result.ok && (n3 = result.value, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number] = [n3] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["Zero or negative success: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let e!: string;
+	if (!matched && true && !result.ok && (e = result.error, true)) {
+		if (Str.contains(e, "critical")) {
+			matched = true;
+			return Fmt.display("Critical error", Str.Display.fmt);
+		}
+	}
+	let e2!: string;
+	if (!matched && true && !result.ok && (e2 = result.error, true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [string] = [e2] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["Regular error: ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testNestedResult(result: Result<Result<number, string>, string>): string {
+	let matched: boolean = false;
+	let value!: number;
+	if (!matched && true && result.ok && true && result.value.ok && (value = result.value.value, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number] = [value] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["Nested success: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let innerError!: string;
+	if (!matched && true && result.ok && true && !result.value.ok && (innerError = result.value.error, true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [string] = [innerError] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["Inner error: ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	let outerError!: string;
+	if (!matched && true && !result.ok && (outerError = result.error, true)) {
+		matched = true;
+		let v5!: string;
+		let v6!: Arguments;
+		const args5: [string] = [outerError] satisfies [string];
+		const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+		v6 = Fmt.compose(["Outer error: ", ""], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v5 = format(v6);
+		return v5;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testResultWithTuple(result: Result<[number, string], number>): string {
+	let matched: boolean = false;
+	let number_!: number;
+	let text!: string;
+	if (!matched && true && result.ok && true && (number_ = result.value[0], true) && (text = result.value[1], true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number, string] = [number_, text] satisfies [number, string];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"Success: ",
+			" and ",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let code!: number;
+	if (!matched && true && !result.ok && (code = result.error, true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [number] = [code] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["Error code: ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testResultWithStruct(result: Result<User, string>): string {
+	let matched: boolean = false;
+	let name!: string;
+	let age!: number;
+	if (!matched && true && result.ok && true && (name = result.value.name, true) && (age = result.value.age, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string, number] = [name, age] satisfies [string, number];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"User: ",
+			" (",
+			")"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let error!: string;
+	if (!matched && true && !result.ok && (error = result.error, true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [string] = [error] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["Failed to get user: ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export type User = {
+	name: string;
+	age: number;
+};
+export function testResultChainIfLet(first: Result<number, string>, second: Result<string, string>): string {
+	let num!: number;
+	if (true && first.ok && (num = first.value, true)) {
+		let text!: string;
+		if (true && second.ok && (text = second.value, true)) {
+			let v!: string;
+			let v2!: Arguments;
+			const args: [number, string] = [num, text] satisfies [number, string];
+			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"Both ok: ",
+				" and ",
+				""
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = format(v2);
+			return v;
+		} else {
+			let v3!: string;
+			let v4!: Arguments;
+			const args3: [number] = [num] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["First ok: ", ""], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v3 = format(v4);
+			return v3;
+		}
+	} else {
+		return Fmt.display("First failed", Str.Display.fmt);
+	}
+}
+export function testResultParameterDestructuringOk(result: Result<number, string>): number {
+	let matched: boolean = false;
+	let value!: number;
+	if (!matched && true && result.ok && (value = result.value, true)) {
+		matched = true;
+		return I32.Mul.mul(value, 2);
+	}
+	if (!matched && true && !result.ok && true) {
+		matched = true;
+		return 0;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testResultParameterDestructuringErr(result: Result<number, string>): string {
+	let matched: boolean = false;
+	if (!matched && true && result.ok && true) {
+		matched = true;
+		return Fmt.display("Success", Str.Display.fmt);
+	}
+	let error!: string;
+	if (!matched && true && !result.ok && (error = result.error, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string] = [error] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["Error was: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testResultUnwrapOr(result: Result<number, string>): number {
+	return Result.unwrapOr(result, 0);
+}
+export function testResultMapLike(result: Result<string, string>): Result<number, string> {
+	let matched: boolean = false;
+	let s!: string;
+	if (!matched && true && result.ok && (s = result.value, true)) {
+		matched = true;
+		return ok(Str.len(s));
+	}
+	let e!: string;
+	if (!matched && true && !result.ok && (e = result.error, true)) {
+		matched = true;
+		return err(e);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testResultAndThenLike(result: Result<number, string>): Result<string, string> {
+	let matched: boolean = false;
+	let n!: number;
+	if (!matched && true && result.ok && (n = result.value, true)) {
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(n, 0);
+		if (false || ordering === "Greater") {
+			matched = true;
+			let v!: string;
+			let v2!: Arguments;
+			const args: [number] = [n] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["Positive: ", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = format(v2);
+			return ok(v);
+		}
+	}
+	if (!matched && true && result.ok && true) {
+		matched = true;
+		return err(Fmt.display("Non-positive number", Str.Display.fmt));
+	}
+	let e!: string;
+	if (!matched && true && !result.ok && (e = result.error, true)) {
+		matched = true;
+		return err(e);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testResultWithOption(result: Result<Option<number>, string>): string {
+	let matched: boolean = false;
+	let value!: number;
+	if (!matched && true && result.ok && true && result.value !== null && (value = result.value, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number] = [value] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["Got value: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	if (!matched && true && result.ok && true && result.value === null) {
+		matched = true;
+		return Fmt.display("Got None", Str.Display.fmt);
+	}
+	let error!: string;
+	if (!matched && true && !result.ok && (error = result.error, true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [string] = [error] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["Error: ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testMultipleResultMatch(first: Result<number, string>, second: Result<number, string>): string {
+	let patternValue: [Result<number, string>, Result<number, string>] = [first, second] satisfies [Result<number, string>, Result<number, string>];
+	let matched: boolean = false;
+	let a!: number;
+	let b!: number;
+	if (!matched && true && true && patternValue[0].ok && (a = patternValue[0].value, true) && true && patternValue[1].ok && (b = patternValue[1].value, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number, number] = [a, b] satisfies [number, number];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"Both ok: ",
+			" and ",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let a2!: number;
+	let e!: string;
+	if (!matched && true && true && patternValue[0].ok && (a2 = patternValue[0].value, true) && true && !patternValue[1].ok && (e = patternValue[1].error, true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [number, string] = [a2, e] satisfies [number, string];
+		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose([
+			"First ok: ",
+			", second error: ",
+			""
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	let e2!: string;
+	let b2!: number;
+	if (!matched && true && true && !patternValue[0].ok && (e2 = patternValue[0].error, true) && true && patternValue[1].ok && (b2 = patternValue[1].value, true)) {
+		matched = true;
+		let v5!: string;
+		let v6!: Arguments;
+		const args5: [string, number] = [e2, b2] satisfies [string, number];
+		const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"First error: ",
+			", second ok: ",
+			""
+		], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v5 = format(v6);
+		return v5;
+	}
+	let e1!: string;
+	let e2_2!: string;
+	if (!matched && true && true && !patternValue[0].ok && (e1 = patternValue[0].error, true) && true && !patternValue[1].ok && (e2_2 = patternValue[1].error, true)) {
+		matched = true;
+		let v7!: string;
+		let v8!: Arguments;
+		const args7: [string, string] = [e1, e2_2] satisfies [string, string];
+		const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt), Fmt.arg(args7[1], Str.Display.fmt)] satisfies Argument[];
+		v8 = Fmt.compose([
+			"Both errors: ",
+			" and ",
+			""
+		], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v7 = format(v8);
+		return v7;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testResultIsOkErr(result: Result<number, string>): [boolean, boolean] {
+	const isOk: boolean = Result.isOk(result);
+	const isErr: boolean = Result.isErr(result);
+	return [isOk, isErr] satisfies [boolean, boolean];
+}
+export function testResultEarlyReturn(values: number[]): Result<number, string> {
+	loop: for (const item of values) {
+		const value: number = item;
+		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value, 0);
+		if (false || ordering === "Less") {
+			return err(Fmt.display("Negative value found", Str.Display.fmt));
+		}
+	}
+	return ok(Iter.sum(Vec.iter(values), I32));
+}
+export function testResultQuestionMarkLike(first: Result<number, string>, second: Result<number, string>): Result<number, string> {
+	const try_: Result<number, string> = first;
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	const a: number = try_.value;
+	const try_2: Result<number, string> = second;
+	if (!try_2.ok) {
+		return err(try_2.error);
+	}
+	const b: number = try_2.value;
+	return ok(I32.Add.add(a, b));
+}
+export function testResultWithCustomTypes(result: Result<SuccessData, ErrorData>): string {
+	let matched: boolean = false;
+	let value!: number;
+	let message!: string;
+	if (!matched && true && result.ok && true && (value = result.value.value, true) && (message = result.value.message, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number, string] = [value, message] satisfies [number, string];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"Success: ",
+			" (",
+			")"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	let code!: number;
+	let description!: string;
+	if (!matched && true && !result.ok && true && (code = result.error.code, true) && (description = result.error.description, true)) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [number, string] = [code, description] satisfies [number, string];
+		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose([
+			"Error ",
+			": ",
+			""
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = format(v4);
+		return v3;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export type SuccessData = {
+	value: number;
+	message: string;
+};
+export type ErrorData = {
+	code: number;
+	description: string;
+};
+export function main(): undefined {
+	loop: for (const item of [ok(42), err(Fmt.display("failed", Str.Display.fmt))] satisfies Result<number, string>[]) {
+		const result: Result<number, string> = item;
+		let v!: Arguments;
+		const args: [string] = [testBasicIfLetOk(Result.Clone(I32.Clone, Str.Clone).clone(result))] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Debug.fmt)] satisfies Argument[];
+		v = Fmt.compose(["test_basic_if_let_ok(result) = ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		let v2!: Arguments;
+		const args3: [string] = [testBasicIfLetErr(Result.Clone(I32.Clone, Str.Clone).clone(result))] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Debug.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["test_basic_if_let_err(result) = ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+		let v3!: Arguments;
+		const args5: [number] = [testResultParameterDestructuringOk(Result.Clone(I32.Clone, Str.Clone).clone(result))] satisfies [number];
+		const args6: Argument[] = [Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
+		v3 = Fmt.compose(["test_result_parameter_destructuring_ok(result) = ", "\n"], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+		let v4!: Arguments;
+		const args7: [string] = [testResultParameterDestructuringErr(Result.Clone(I32.Clone, Str.Clone).clone(result))] satisfies [string];
+		const args8: Argument[] = [Fmt.arg(args7[0], Str.Debug.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["test_result_parameter_destructuring_err(result) = ", "\n"], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+		let v5!: Arguments;
+		const args9: [number] = [testResultUnwrapOr(Result.Clone(I32.Clone, Str.Clone).clone(result))] satisfies [number];
+		const args10: Argument[] = [Fmt.arg(args9[0], I32.Debug.fmt)] satisfies Argument[];
+		v5 = Fmt.compose(["test_result_unwrap_or(result) = ", "\n"], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+		let v6!: Arguments;
+		const args11: [[boolean, boolean]] = [testResultIsOkErr(result)] satisfies [[boolean, boolean]];
+		const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[boolean, boolean]>([Bool.Debug, Bool.Debug]).fmt)] satisfies Argument[];
+		v6 = Fmt.compose(["test_result_is_ok_err(result) = ", "\n"], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+	}
+	let v7!: Arguments;
+	const args13: [string] = [testMatchResultSimple(ok(Fmt.display("hello", Str.Display.fmt)))] satisfies [string];
+	const args14: Argument[] = [Fmt.arg(args13[0], Str.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["test_match_result_simple(Ok) = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [string] = [testMatchResultSimple(err(Fmt.display("oops", Str.Display.fmt)))] satisfies [string];
+	const args16: Argument[] = [Fmt.arg(args15[0], Str.Debug.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["test_match_result_simple(Err) = ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	loop2: for (const item2 of [
+		ok(-1),
+		ok(0),
+		ok(50),
+		ok(150),
+		err(Fmt.display("bad", Str.Display.fmt))
+	] satisfies Result<number, string>[]) {
+		const result2: Result<number, string> = item2;
+		let v9!: Arguments;
+		const args17: [string] = [testMatchResultWithGuards(result2)] satisfies [string];
+		const args18: Argument[] = [Fmt.arg(args17[0], Str.Debug.fmt)] satisfies Argument[];
+		v9 = Fmt.compose(["test_match_result_with_guards(result) = ", "\n"], args18, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v9);
+	}
+	loop3: for (const item3 of [
+		ok(ok(10)),
+		ok(err(Fmt.display("inner", Str.Display.fmt))),
+		err(Fmt.display("outer", Str.Display.fmt))
+	] satisfies Result<Result<number, string>, string>[]) {
+		const result3: Result<Result<number, string>, string> = item3;
+		let v10!: Arguments;
+		const args19: [string] = [testNestedResult(result3)] satisfies [string];
+		const args20: Argument[] = [Fmt.arg(args19[0], Str.Debug.fmt)] satisfies Argument[];
+		v10 = Fmt.compose(["test_nested_result(result) = ", "\n"], args20, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v10);
+	}
+	let v11!: Arguments;
+	const args21: [string] = [testResultWithTuple(ok([1, Fmt.display("world", Str.Display.fmt)] satisfies [number, string]))] satisfies [string];
+	const args22: Argument[] = [Fmt.arg(args21[0], Str.Debug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["test_result_with_tuple(Ok) = ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [string] = [testResultWithTuple(err(7))] satisfies [string];
+	const args24: Argument[] = [Fmt.arg(args23[0], Str.Debug.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["test_result_with_tuple(Err) = ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [string] = [testResultWithStruct(ok({
+		name: Fmt.display("Ada", Str.Display.fmt),
+		age: 30
+	} satisfies User))] satisfies [string];
+	const args26: Argument[] = [Fmt.arg(args25[0], Str.Debug.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["test_result_with_struct(Ok) = ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [string] = [testResultWithStruct(err(Fmt.display("bad", Str.Display.fmt)))] satisfies [string];
+	const args28: Argument[] = [Fmt.arg(args27[0], Str.Debug.fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["test_result_with_struct(Err) = ", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v15!: Arguments;
+	const args29: [string] = [testResultChainIfLet(ok(10), ok(Fmt.display("world", Str.Display.fmt)))] satisfies [string];
+	const args30: Argument[] = [Fmt.arg(args29[0], Str.Debug.fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["test_result_chain_if_let(both) = ", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	let v16!: Arguments;
+	const args31: [string] = [testResultChainIfLet(ok(10), err(Fmt.display("bad", Str.Display.fmt)))] satisfies [string];
+	const args32: Argument[] = [Fmt.arg(args31[0], Str.Debug.fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["test_result_chain_if_let(first) = ", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v17!: Arguments;
+	const args33: [string] = [testResultChainIfLet(err(Fmt.display("bad", Str.Display.fmt)), ok(Fmt.display("world", Str.Display.fmt)))] satisfies [string];
+	const args34: Argument[] = [Fmt.arg(args33[0], Str.Debug.fmt)] satisfies Argument[];
+	v17 = Fmt.compose(["test_result_chain_if_let(failed) = ", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let v18!: Arguments;
+	const args35: [Result<number, string>] = [testResultMapLike(ok(Fmt.display("hello", Str.Display.fmt)))] satisfies [Result<number, string>];
+	const args36: Argument[] = [Fmt.arg(args35[0], Result.Debug(Usize.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["test_result_map_like(Ok) = ", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let v19!: Arguments;
+	const args37: [Result<number, string>] = [testResultMapLike(err(Fmt.display("bad", Str.Display.fmt)))] satisfies [Result<number, string>];
+	const args38: Argument[] = [Fmt.arg(args37[0], Result.Debug(Usize.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["test_result_map_like(Err) = ", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	loop4: for (const item4 of [
+		ok(2),
+		ok(-1),
+		err(Fmt.display("bad", Str.Display.fmt))
+	] satisfies Result<number, string>[]) {
+		const result4: Result<number, string> = item4;
+		let v20!: Arguments;
+		const args39: [Result<string, string>] = [testResultAndThenLike(result4)] satisfies [Result<string, string>];
+		const args40: Argument[] = [Fmt.arg(args39[0], Result.Debug(Str.Debug, Str.Debug).fmt)] satisfies Argument[];
+		v20 = Fmt.compose(["test_result_and_then_like(result) = ", "\n"], args40, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v20);
+	}
+	loop5: for (const item5 of [
+		ok(some(3)),
+		ok(null),
+		err(Fmt.display("bad", Str.Display.fmt))
+	] satisfies Result<Option<number>, string>[]) {
+		const result5: Result<Option<number>, string> = item5;
+		let v21!: Arguments;
+		const args41: [string] = [testResultWithOption(result5)] satisfies [string];
+		const args42: Argument[] = [Fmt.arg(args41[0], Str.Debug.fmt)] satisfies Argument[];
+		v21 = Fmt.compose(["test_result_with_option(result) = ", "\n"], args42, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v21);
+	}
+	let v22!: Arguments;
+	const args43: [string] = [testMultipleResultMatch(ok(1), ok(2))] satisfies [string];
+	const args44: Argument[] = [Fmt.arg(args43[0], Str.Debug.fmt)] satisfies Argument[];
+	v22 = Fmt.compose(["test_multiple_result_match(ok, ok) = ", "\n"], args44, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v22);
+	let v23!: Arguments;
+	const args45: [string] = [testMultipleResultMatch(ok(1), err(Fmt.display("second", Str.Display.fmt)))] satisfies [string];
+	const args46: Argument[] = [Fmt.arg(args45[0], Str.Debug.fmt)] satisfies Argument[];
+	v23 = Fmt.compose(["test_multiple_result_match(ok, err) = ", "\n"], args46, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v23);
+	let v24!: Arguments;
+	const args47: [string] = [testMultipleResultMatch(err(Fmt.display("first", Str.Display.fmt)), ok(2))] satisfies [string];
+	const args48: Argument[] = [Fmt.arg(args47[0], Str.Debug.fmt)] satisfies Argument[];
+	v24 = Fmt.compose(["test_multiple_result_match(err, ok) = ", "\n"], args48, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v24);
+	let v25!: Arguments;
+	const args49: [Result<number, string>] = [testResultEarlyReturn([
+		1,
+		2,
+		3
+	] satisfies number[])] satisfies [Result<number, string>];
+	const args50: Argument[] = [Fmt.arg(args49[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v25 = Fmt.compose(["test_result_early_return(values) = ", "\n"], args50, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v25);
+	let v26!: Arguments;
+	const args51: [Result<number, string>] = [testResultEarlyReturn([
+		1,
+		-2,
+		3
+	] satisfies number[])] satisfies [Result<number, string>];
+	const args52: Argument[] = [Fmt.arg(args51[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v26 = Fmt.compose(["test_result_early_return(negative) = ", "\n"], args52, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v26);
+	let v27!: Arguments;
+	const args53: [Result<number, string>] = [testResultEarlyReturn(Vec.new() satisfies number[])] satisfies [Result<number, string>];
+	const args54: Argument[] = [Fmt.arg(args53[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v27 = Fmt.compose(["test_result_early_return(empty) = ", "\n"], args54, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v27);
+	let v28!: Arguments;
+	const args55: [Result<number, string>] = [testResultQuestionMarkLike(ok(10), ok(20))] satisfies [Result<number, string>];
+	const args56: Argument[] = [Fmt.arg(args55[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v28 = Fmt.compose(["test_result_question_mark_like(ok, ok) = ", "\n"], args56, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v28);
+	let v29!: Arguments;
+	const args57: [Result<number, string>] = [testResultQuestionMarkLike(err(Fmt.display("first failed", Str.Display.fmt)), ok(20))] satisfies [Result<number, string>];
+	const args58: Argument[] = [Fmt.arg(args57[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v29 = Fmt.compose(["test_result_question_mark_like(err, ok) = ", "\n"], args58, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v29);
+	let v30!: Arguments;
+	const args59: [Result<number, string>] = [testResultQuestionMarkLike(ok(10), err(Fmt.display("second failed", Str.Display.fmt)))] satisfies [Result<number, string>];
+	const args60: Argument[] = [Fmt.arg(args59[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v30 = Fmt.compose(["test_result_question_mark_like(ok, err) = ", "\n"], args60, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v30);
+	let v31!: Arguments;
+	const args61: [string] = [testResultWithCustomTypes(ok({
+		value: 7,
+		message: Fmt.display("yes", Str.Display.fmt)
+	} satisfies SuccessData))] satisfies [string];
+	const args62: Argument[] = [Fmt.arg(args61[0], Str.Debug.fmt)] satisfies Argument[];
+	v31 = Fmt.compose(["test_result_with_custom_types(Ok) = ", "\n"], args62, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v31);
+	let v32!: Arguments;
+	const args63: [string] = [testResultWithCustomTypes(err({
+		code: 500,
+		description: Fmt.display("no", Str.Display.fmt)
+	} satisfies ErrorData))] satisfies [string];
+	const args64: Argument[] = [Fmt.arg(args63[0], Str.Debug.fmt)] satisfies Argument[];
+	v32 = Fmt.compose(["test_result_with_custom_types(Err) = ", "\n"], args64, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v32);
+	return;
+}

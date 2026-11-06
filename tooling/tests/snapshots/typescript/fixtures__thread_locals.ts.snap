@@ -1,0 +1,472 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, U64, Usize, Fmt, print, LocalKey, Vec, unwinding, Result, Cell, RefCell, BorrowRef, AccessError } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+var COUNTERCell: {
+	v: LocalKey<Cell<number>>;
+} | undefined;
+function COUNTER(): LocalKey<Cell<number>> {
+	if (COUNTERCell === void 0) {
+		COUNTERCell = { v: LocalKey.new((): Cell<number> => {
+			let v!: Cell<number>;
+			print(Fmt.compose(["COUNTER is made\n"], [], []));
+			v = Cell.new(1);
+			return v;
+		}) };
+	}
+	return COUNTERCell.v;
+}
+var PRESETCell: {
+	v: LocalKey<Cell<number>>;
+} | undefined;
+function PRESET(): LocalKey<Cell<number>> {
+	if (PRESETCell === void 0) {
+		PRESETCell = { v: LocalKey.new((): Cell<number> => {
+			let v!: Cell<number>;
+			print(Fmt.compose(["PRESET is made\n"], [], []));
+			v = Cell.new(100);
+			return v;
+		}) };
+	}
+	return PRESETCell.v;
+}
+var DEPTHCell: {
+	v: LocalKey<Cell<number>>;
+} | undefined;
+function DEPTH(): LocalKey<Cell<number>> {
+	if (DEPTHCell === void 0) {
+		DEPTHCell = { v: LocalKey.new((): Cell<number> => {
+			let v!: Cell<number>;
+			v = Cell.new(0);
+			return v;
+		}) };
+	}
+	return DEPTHCell.v;
+}
+var NAMESCell: {
+	v: LocalKey<RefCell<number[]>>;
+} | undefined;
+function NAMES(): LocalKey<RefCell<number[]>> {
+	if (NAMESCell === void 0) {
+		NAMESCell = { v: LocalKey.new((): RefCell<number[]> => {
+			let v!: RefCell<number[]>;
+			print(Fmt.compose(["NAMES is made\n"], [], []));
+			v = RefCell.new([1, 2] satisfies number[]);
+			return v;
+		}) };
+	}
+	return NAMESCell.v;
+}
+var TOTALCell: {
+	v: LocalKey<RefCell<bigint>>;
+} | undefined;
+function TOTAL(): LocalKey<RefCell<bigint>> {
+	if (TOTALCell === void 0) {
+		TOTALCell = { v: LocalKey.new((): RefCell<bigint> => {
+			let v!: RefCell<bigint>;
+			v = RefCell.new(10n);
+			return v;
+		}) };
+	}
+	return TOTALCell.v;
+}
+var GUARDEDCell: {
+	v: LocalKey<RefCell<number[]>>;
+} | undefined;
+function GUARDED(): LocalKey<RefCell<number[]>> {
+	if (GUARDEDCell === void 0) {
+		GUARDEDCell = { v: LocalKey.new((): RefCell<number[]> => {
+			let v!: RefCell<number[]>;
+			v = RefCell.new(Vec.new() satisfies number[]);
+			return v;
+		}) };
+	}
+	return GUARDEDCell.v;
+}
+export function main(): undefined {
+	print(Fmt.compose(["before any read\n"], [], []));
+	let v!: Arguments;
+	const args: [number] = [LocalKey.get(COUNTER())] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["get ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [LocalKey.get(COUNTER())] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["get again ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	LocalKey.setCell(COUNTER(), 5);
+	let v3!: Arguments;
+	const args5: [number] = [LocalKey.get(COUNTER())] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["after set ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [LocalKey.replaceCell(COUNTER(), 7)] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["replace gave ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	LocalKey.update(COUNTER(), (value: number): number => {
+		return U32.Mul.mul(value, 3);
+	});
+	let v5!: Arguments;
+	const args9: [number] = [LocalKey.get(COUNTER())] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["after update ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [LocalKey.takeCell(COUNTER(), U32.Default)] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["take gave ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number] = [LocalKey.get(COUNTER())] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["after take ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const tried: Result<number, AccessError> = LocalKey.tryWith(COUNTER(), (counter: Cell<number>): number => {
+		return U32.Add.add(Cell.get(counter), 1);
+	});
+	let v8!: Arguments;
+	const args15: [Result<number, AccessError>] = [tried] satisfies [Result<number, AccessError>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(U32.Debug, AccessError.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["try_with gave ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const doubled: number = LocalKey.with(COUNTER(), (counter2: Cell<number>): number => {
+		Cell.set(counter2, U32.Add.add(Cell.get(counter2), 4));
+		return U32.Mul.mul(Cell.get(counter2), 2);
+	});
+	let v9!: Arguments;
+	const args17: [number] = [doubled] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["with gave ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	LocalKey.setCell(PRESET(), 3);
+	let v10!: Arguments;
+	const args19: [number] = [LocalKey.get(PRESET())] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], U32.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["preset ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const nested: number = LocalKey.with(COUNTER(), (counter3: Cell<number>): number => {
+		return LocalKey.with(DEPTH(), (depth: Cell<number>): number => {
+			Cell.set(depth, U32.Add.add(Cell.get(depth), 1));
+			return U32.Add.add(Cell.get(counter3), Cell.get(depth));
+		});
+	});
+	let v11!: Arguments;
+	const args21: [number, number] = [LocalKey.get(DEPTH()), nested] satisfies [number, number];
+	const args22: Argument[] = [Fmt.arg(args21[1], U32.Display.fmt), Fmt.arg(args21[0], U32.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"nested ",
+		" depth ",
+		"\n"
+	], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	LocalKey.withBorrowMutObject(NAMES(), (names: number[]): undefined => {
+		return Vec.push(names, 3);
+	});
+	let v12!: Arguments;
+	const args23: [number] = [LocalKey.withBorrow(NAMES(), (names2: number[]): number => {
+		return Vec.len(names2);
+	})] satisfies [number];
+	const args24: Argument[] = [Fmt.arg(args23[0], Usize.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["names ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [number] = [LocalKey.with(NAMES(), (names3: RefCell<number[]>): number => {
+		let tmp!: BorrowRef<number[]> | undefined;
+		{
+			let unwound = false;
+			try {
+				const t: BorrowRef<number[]> = RefCell.borrow(names3);
+				tmp = t;
+				return Vec.len(t.v);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				}
+			}
+		}
+	})] satisfies [number];
+	const args26: Argument[] = [Fmt.arg(args25[0], Usize.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["names through with ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [number[]] = [LocalKey.replaceRefCell(NAMES(), [9] satisfies number[])] satisfies [number[]];
+	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["names replaced ", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v15!: Arguments;
+	const args29: [number[]] = [LocalKey.takeRefCell(NAMES(), Vec.Default<number>())] satisfies [number[]];
+	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["names taken ", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	LocalKey.setRefCell(NAMES(), [4, 5] satisfies number[]);
+	LocalKey.withBorrow(NAMES(), (names4: number[]): undefined => {
+		let v16!: Arguments;
+		const args31: [number[]] = [names4] satisfies [number[]];
+		const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+		v16 = Fmt.compose(["names set ", "\n"], args32, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v16);
+		return;
+	});
+	LocalKey.withBorrowMut(TOTAL(), (total: Ref<bigint>): undefined => {
+		total.v = U64.add(total.v, 5n);
+		return;
+	});
+	let v17!: Arguments;
+	const args33: [bigint] = [LocalKey.withBorrow(TOTAL(), (total2: bigint): bigint => {
+		return total2;
+	})] satisfies [bigint];
+	const args34: Argument[] = [Fmt.arg(args33[0], U64.Display.fmt)] satisfies Argument[];
+	v17 = Fmt.compose(["total ", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	LocalKey.setRefCell(TOTAL(), 1n);
+	let v18!: Arguments;
+	const args35: [bigint] = [LocalKey.replaceRefCell(TOTAL(), 2n)] satisfies [bigint];
+	const args36: Argument[] = [Fmt.arg(args35[0], U64.Display.fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["total replaced ", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let v19!: Arguments;
+	const args37: [bigint, bigint] = [LocalKey.takeRefCell(TOTAL(), U64.Default), LocalKey.withBorrow(TOTAL(), (total3: bigint): bigint => {
+		return total3;
+	})] satisfies [bigint, bigint];
+	const args38: Argument[] = [Fmt.arg(args37[0], U64.Display.fmt), Fmt.arg(args37[1], U64.Display.fmt)] satisfies Argument[];
+	v19 = Fmt.compose([
+		"total taken ",
+		" then ",
+		"\n"
+	], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	return;
+}
+export function panicCaseWithBorrowMutWhileBorrowed(): undefined {
+	LocalKey.withBorrow(GUARDED(), (_held: number[]): undefined => {
+		LocalKey.withBorrowMutObject(GUARDED(), (held: number[]): undefined => {
+			return Vec.push(held, 1);
+		});
+		return;
+	});
+	return;
+}

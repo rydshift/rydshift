@@ -1,0 +1,470 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, Usize, Str, Fmt, print, Vec, panic, Option, ParseIntError, Utf8Error, FromUtf8Error, Iter } from "@rydshift/mirror";
+import type { Result, Arguments, Argument } from "@rydshift/mirror";
+function describe(bytes: number[]): undefined {
+	let patternValue: Result<string, Utf8Error> = Str.fromUtf8Str(bytes);
+	let matched: boolean = false;
+	let text!: string;
+	if (!matched && true && patternValue.ok && (text = patternValue.value, true)) {
+		matched = true;
+		let v!: Arguments;
+		const args: [number, number[], string] = [
+			Str.len(text),
+			bytes,
+			text
+		] satisfies [number, number[], string];
+		const args2: Argument[] = [
+			Fmt.arg(args[1], Vec.Debug(U8.Debug).fmt),
+			Fmt.arg(args[2], Str.Debug.fmt),
+			Fmt.arg(args[0], Usize.Display.fmt)
+		] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			": ok ",
+			" ",
+			"\n"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v);
+		return;
+	}
+	let error!: Utf8Error;
+	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+		matched = true;
+		let v2!: Arguments;
+		const args3: [number, Option<number>, number[], Utf8Error] = [
+			Utf8Error.validUpTo(error),
+			Utf8Error.errorLen(error),
+			bytes,
+			error
+		] satisfies [number, Option<number>, number[], Utf8Error];
+		const args4: Argument[] = [
+			Fmt.arg(args3[2], Vec.Debug(U8.Debug).fmt),
+			Fmt.arg(args3[3], Utf8Error.Display.fmt),
+			Fmt.arg(args3[0], Usize.Display.fmt),
+			Fmt.arg(args3[1], Option.Debug(Usize.Debug).fmt),
+			Fmt.arg(args3[3], Utf8Error.Debug.fmt)
+		] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			": ",
+			" (valid up to ",
+			", length ",
+			") ",
+			"\n"
+		], args4, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 4,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v2);
+		return;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function main(): undefined {
+	const cases: number[][] = [
+		[],
+		[
+			112,
+			108,
+			97,
+			105,
+			110
+		],
+		[
+			239,
+			187,
+			191,
+			97
+		] satisfies number[],
+		[195, 169] satisfies number[],
+		[
+			226,
+			130,
+			172
+		] satisfies number[],
+		[
+			240,
+			159,
+			152,
+			128
+		] satisfies number[],
+		[97, 128] satisfies number[],
+		[97, 195] satisfies number[],
+		[226, 130] satisfies number[],
+		[226, 65] satisfies number[],
+		[
+			226,
+			130,
+			65
+		] satisfies number[],
+		[
+			237,
+			160,
+			128
+		] satisfies number[],
+		[
+			244,
+			144,
+			128,
+			128
+		] satisfies number[],
+		[192, 175] satisfies number[]
+	] satisfies number[][];
+	loop: for (const item of cases.slice()) {
+		const bytes: number[] = item;
+		describe(bytes);
+	}
+	const owned: Result<string, FromUtf8Error> = Str.fromUtf8([
+		239,
+		187,
+		191,
+		104,
+		105
+	] satisfies number[]);
+	let matched: boolean = false;
+	let text!: string;
+	if (!matched && true && owned.ok && (text = owned.value, true)) {
+		matched = true;
+		let v!: Arguments;
+		const args: [number, string] = [Iter.count(Str.chars(text)), text] satisfies [number, string];
+		const args2: Argument[] = [Fmt.arg(args[1], Str.Debug.fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"owned ",
+			" ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	let error!: FromUtf8Error;
+	if (!matched && true && !owned.ok && (error = owned.error, true)) {
+		matched = true;
+		let v2!: Arguments;
+		const args3: [FromUtf8Error] = [error] satisfies [FromUtf8Error];
+		const args4: Argument[] = [Fmt.arg(args3[0], FromUtf8Error.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["owned failed ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	if (!matched) {
+		panic("internal error: entered unreachable code: no match arm matched");
+	}
+	let patternValue: Result<string, FromUtf8Error> = Str.fromUtf8([
+		111,
+		107,
+		255,
+		33
+	] satisfies number[]);
+	let matched2: boolean = false;
+	let text2!: string;
+	if (!matched2 && true && patternValue.ok && (text2 = patternValue.value, true)) {
+		matched2 = true;
+		let v3!: Arguments;
+		const args5: [string] = [text2] satisfies [string];
+		const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+		v3 = Fmt.compose(["unexpected ", "\n"], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+	}
+	let error2!: FromUtf8Error;
+	if (!matched2 && true && !patternValue.ok && (error2 = patternValue.error, true)) {
+		matched2 = true;
+		let v4!: Arguments;
+		const args7: [Utf8Error, FromUtf8Error] = [FromUtf8Error.utf8Error(error2), error2] satisfies [Utf8Error, FromUtf8Error];
+		const args8: Argument[] = [Fmt.arg(args7[1], FromUtf8Error.Display.fmt), Fmt.arg(args7[0], Utf8Error.Debug.fmt)] satisfies Argument[];
+		v4 = Fmt.compose([
+			"",
+			" / ",
+			"\n"
+		], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+		let v5!: Arguments;
+		const args9: [FromUtf8Error] = [error2] satisfies [FromUtf8Error];
+		const args10: Argument[] = [Fmt.arg(args9[0], FromUtf8Error.Debug.fmt)] satisfies Argument[];
+		v5 = Fmt.compose(["", "\n"], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+		const bytes2: number[] = FromUtf8Error.intoBytes(error2);
+		let v6!: Arguments;
+		const args11: [number[]] = [bytes2] satisfies [number[]];
+		const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+		v6 = Fmt.compose(["given back ", "\n"], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+	}
+	if (!matched2) {
+		panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const lossy: string = Str.fromUtf8Lossy([
+		97,
+		255,
+		98,
+		226,
+		130
+	] satisfies number[]);
+	let v7!: Arguments;
+	const args13: [number, string] = [Str.len(lossy), lossy] satisfies [number, string];
+	const args14: Argument[] = [Fmt.arg(args13[1], Str.Debug.fmt), Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"lossy ",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const clean: string = Str.fromUtf8Lossy([
+		99,
+		108,
+		101,
+		97,
+		110
+	]);
+	let v8!: Arguments;
+	const args15: [string] = [clean] satisfies [string];
+	const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["clean ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const ownedClean: string = Str.from(clean);
+	let v9!: Arguments;
+	const args17: [string] = [ownedClean] satisfies [string];
+	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["owned ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let error3!: ParseIntError;
+	let patternValue2: Result<number, ParseIntError> = U8.fromStr("12x");
+	if (true && !patternValue2.ok && (error3 = patternValue2.error, true)) {
+		let v10!: Arguments;
+		const args19: [ParseIntError] = [error3] satisfies [ParseIntError];
+		const args20: Argument[] = [Fmt.arg(args19[0], ParseIntError.Debug.fmt)] satisfies Argument[];
+		v10 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args20, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v10);
+		return;
+	}
+}

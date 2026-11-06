@@ -1,0 +1,64 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, U64, Char, Str, Fmt, print, Vec, Tuple, BTreeMap, BTreeSet, VecDeque } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { recorded } from "./hashers.ts";
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [[bigint, string[]]] = [recorded<VecDeque<number>>(VecDeque.from([1, 2] satisfies number[]), VecDeque.Hash(U8.Hash))] satisfies [[bigint, string[]]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[bigint, string[]]>([U64.Debug, Vec.Debug(Str.Debug)]).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[bigint, string[]]] = [recorded<BTreeSet<number>>(BTreeSet.from([2, 1] satisfies number[], U8.Ord, U8.PartialOrd, U8.PartialEq, {
+		size: 1,
+		copy: true,
+		freeze: true,
+		name: "u8"
+	}), BTreeSet.Hash(U8.Hash))] satisfies [[bigint, string[]]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[bigint, string[]]>([U64.Debug, Vec.Debug(Str.Debug)]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [[bigint, string[]]] = [recorded<BTreeMap<number, string>>(BTreeMap.from([[1, "a"] satisfies [number, string]] satisfies [number, string][], U8.Ord, U8.PartialEq, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "(u8, char)"
+	}), BTreeMap.Hash(U8.Hash, Char.Hash))] satisfies [[bigint, string[]]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[bigint, string[]]>([U64.Debug, Vec.Debug(Str.Debug)]).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}

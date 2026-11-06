@@ -1,0 +1,494 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, F64, Bool, Str, Fmt, format, print } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+export type TestUser = {
+	userName: string;
+	userId: number;
+	emailAddress: string;
+	isActive: boolean;
+	accountBalance: number;
+};
+export const TestUser = {
+	make: function(userName: string, userId: number, emailAddress: string): TestUser {
+		return {
+			userName,
+			userId,
+			emailAddress,
+			isActive: true,
+			accountBalance: 0
+		} satisfies TestUser;
+	},
+	getDisplayName: function(self: TestUser): string {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string] = [self.userName] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["User: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	},
+	getUserId: function(self: TestUser): number {
+		return self.userId;
+	},
+	updateBalance: function(self: TestUser, newBalance: number): undefined {
+		self.accountBalance = newBalance;
+		return;
+	},
+	isPremiumUser: function(self: TestUser): boolean {
+		const ordering: Option<OrderingType> = F64.PartialOrd.partialCmp(self.accountBalance, 100);
+		return false || ordering === "Greater";
+	}
+};
+export function testTemplateLiteralIssues(): undefined {
+	let testUser: TestUser = TestUser.make(Fmt.display("john_doe", Str.Display.fmt), 12345, Fmt.display("john@example.com", Str.Display.fmt));
+	TestUser.updateBalance(testUser, 250.75);
+	const userDisplayName: string = TestUser.getDisplayName(testUser);
+	const currentUserId: number = TestUser.getUserId(testUser);
+	const isPremium: boolean = TestUser.isPremiumUser(testUser);
+	let v!: Arguments;
+	const args: [string] = [userDisplayName] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["User Info: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [currentUserId] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["ID: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean] = [isPremium] satisfies [boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["Premium Status: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [string, number] = [testUser.userName, testUser.userId] satisfies [string, number];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt), Fmt.arg(args7[1], U32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"User: ",
+		" (ID: ",
+		")\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [string] = [testUser.emailAddress] satisfies [string];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["Email: ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [boolean] = [testUser.isActive] satisfies [boolean];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["Active: ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number] = [testUser.accountBalance] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], F64.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["Balance: $", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: 2,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [string] = [TestUser.getDisplayName(testUser)] satisfies [string];
+	const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["Display: ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [number] = [TestUser.getUserId(testUser)] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["User ID: ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [boolean] = [TestUser.isPremiumUser(testUser)] satisfies [boolean];
+	const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["Is Premium: ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const c: boolean = testUser.isActive;
+	let v14!: string;
+	if (c) {
+		v14 = "Active";
+	} else {
+		let v15!: string;
+		v15 = "Inactive";
+		v14 = v15;
+	}
+	const args21: [string, number] = [v14, testUser.accountBalance] satisfies [string, number];
+	const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt), Fmt.arg(args21[1], F64.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"Status: ",
+		" - Balance: $",
+		"\n"
+	], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: 2,
+		debugHex: null
+	}]);
+	print(v11);
+	let v16!: Arguments;
+	const s: string = TestUser.getDisplayName(testUser);
+	const s2: number = testUser.userId;
+	const s3: number = testUser.accountBalance;
+	const c2: boolean = TestUser.isPremiumUser(testUser);
+	let v19!: string;
+	if (c2) {
+		v19 = "premium";
+	} else {
+		let v20!: string;
+		v20 = "standard";
+		v19 = v20;
+	}
+	const args23: [string, number, number, string] = [
+		s,
+		s2,
+		s3,
+		v19
+	] satisfies [string, number, number, string];
+	const args24: Argument[] = [
+		Fmt.arg(args23[0], Str.Display.fmt),
+		Fmt.arg(args23[1], U32.Display.fmt),
+		Fmt.arg(args23[2], F64.Display.fmt),
+		Fmt.arg(args23[3], Str.Display.fmt)
+	] satisfies Argument[];
+	v16 = Fmt.compose([
+		"Summary: ",
+		" (",
+		") has $",
+		" and is ",
+		"\n"
+	], args24, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: 2,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v16);
+	return;
+}
+export function testConstructorParameters(): undefined {
+	const userOne: TestUser = TestUser.make(Fmt.display("alice_smith", Str.Display.fmt), 1001, Fmt.display("alice@test.com", Str.Display.fmt));
+	const userTwo: TestUser = TestUser.make(Fmt.display("bob_jones", Str.Display.fmt), 1002, Fmt.display("bob@test.com", Str.Display.fmt));
+	let v!: Arguments;
+	const args: [string, string] = [userOne.userName, userTwo.userName] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"Created users: ",
+		" and ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function testFormatStringEdgeCases(): undefined {
+	const basePrice: number = 99.99;
+	const taxRate: number = .08;
+	const finalPrice: number = F64.Mul.mul(basePrice, F64.Add.add(1, taxRate));
+	let v!: Arguments;
+	const args: [number] = [basePrice] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], F64.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["Base price: $", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: 2,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [F64.Mul.mul(taxRate, 100)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], F64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["Tax rate: ", "%\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: 1,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [finalPrice] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], F64.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["Final price: $", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: 2,
+		debugHex: null
+	}]);
+	print(v3);
+	const productName: string = "Premium Widget";
+	const productCode: string = "PW-001";
+	const stockCount: number = 42;
+	let v4!: Arguments;
+	const args7: [string, string] = [productName, productCode] satisfies [string, string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt), Fmt.arg(args7[1], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"Product: ",
+		" (Code: ",
+		")\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number] = [stockCount] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["Stock: ", " units available\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [basePrice] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], F64.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["Price: $", " per unit\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: 2,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+export function main(): undefined {
+	testTemplateLiteralIssues();
+	testConstructorParameters();
+	testFormatStringEdgeCases();
+	return;
+}

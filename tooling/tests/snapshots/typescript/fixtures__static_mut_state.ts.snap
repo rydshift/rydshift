@@ -1,0 +1,172 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I64, U32, U64, Str, Fmt, print, Vec } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { SHARED, bump } from "./static_mut_state/other.ts";
+var COUNTERCell: {
+	v: number;
+} | undefined;
+function COUNTER(): {
+	v: number;
+} {
+	if (COUNTERCell === void 0) {
+		COUNTERCell = { v: 0 };
+	}
+	return COUNTERCell;
+}
+var LABELCell: {
+	v: string;
+} | undefined;
+function LABEL(): {
+	v: string;
+} {
+	if (LABELCell === void 0) {
+		LABELCell = { v: "start" };
+	}
+	return LABELCell;
+}
+var TOTALSCell: {
+	v: bigint[];
+} | undefined;
+function TOTALS(): {
+	v: bigint[];
+} {
+	if (TOTALSCell === void 0) {
+		const repeat: bigint = 0n;
+		TOTALSCell = { v: Array.from({ length: 3 }, () => {
+			return repeat;
+		}) };
+	}
+	return TOTALSCell;
+}
+function count(): number {
+	COUNTER().v = U32.add(COUNTER().v, 1);
+	return COUNTER().v;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number, number, number] = [
+		count(),
+		count(),
+		count()
+	] satisfies [number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[1], U32.Display.fmt),
+		Fmt.arg(args[2], U32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	LABEL().v = "changed";
+	let v2!: string;
+	v2 = LABEL().v;
+	const label: string = v2;
+	let v3!: Arguments;
+	const args3: [string] = [label] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	Vec.indexMut(TOTALS().v, 1).v = 7n;
+	const index = Vec.indexMut(TOTALS().v, 2);
+	index.v = U64.add(index.v, 5n);
+	let v4!: bigint[];
+	v4 = TOTALS().v.slice();
+	const totals: bigint[] = v4;
+	let v5!: Arguments;
+	const args5: [bigint[]] = [totals] satisfies [bigint[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args7: [bigint] = [bump()] satisfies [bigint];
+	const args8: Argument[] = [Fmt.arg(args7[0], I64.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	SHARED().v = 100n;
+	let v7!: Arguments;
+	const args9: [bigint] = [bump()] satisfies [bigint];
+	const args10: Argument[] = [Fmt.arg(args9[0], I64.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}

@@ -1,0 +1,887 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, Usize, Bool, Str, Fmt, format, print, Vec, some, panic, unwinding, continued, continueUnwinding, Tuple, Range, RefRecord, Cell, Ordering, HashMap, BTreeMap, Iter, RandomState } from "@rydshift/mirror";
+import type { Option, Result, Arguments, Argument, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+function dropGlue0(value: Fragile): void {
+	drop(value);
+}
+function dropGlue1(value: Fragile[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue2(value: Fragile[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue3(value: [Fragile, Fragile, Fragile]): void {
+	let failure!: unknown;
+	try {
+		dropGlue0(value[0]);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue0(value[1]);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	try {
+		dropGlue0(value[2]);
+	} catch (error3) {
+		failure = continued(failure, error3);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue4(value: Option<Fragile>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue5(value: HashMap<number, Fragile, RandomState>): void {
+	for (const entry of value) {
+		dropGlue0(entry[1]);
+	}
+}
+function dropGlue6(value: BTreeMap<number, Fragile>): void {
+	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
+		dropGlue0(entry[1]);
+	});
+}
+function dropGlue7(value: Fragile[][]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element);
+	});
+}
+var PANIC_ONCell: {
+	v: number;
+} | undefined;
+function PANIC_ON(): {
+	v: number;
+} {
+	if (PANIC_ONCell === void 0) {
+		PANIC_ONCell = { v: 0 };
+	}
+	return PANIC_ONCell;
+}
+function panicOn(id: number): undefined {
+	PANIC_ON().v = id;
+	return;
+}
+type Fragile = {
+	id: number;
+	copy: boolean;
+};
+export function fmt(self: Fragile, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Fragile", ["id", "copy"], [self.id, self.copy], [U32.Debug, Bool.Debug]);
+}
+export const impl0 = { fmt: (arg0: Fragile, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function eq(self: Fragile, other: Fragile): boolean {
+	return U32.PartialEq.eq(self.id, other.id) && Bool.PartialEq.eq(self.copy, other.copy);
+}
+export const impl2 = { eq: (arg0: Fragile, arg1: Fragile) => {
+	return eq(arg0, arg1);
+} };
+export function assertFieldsAreEq(self: Fragile): undefined {
+	return;
+}
+export function partialCmp(self: Fragile, other: Fragile): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export const impl4 = { partialCmp: (arg0: Fragile, arg1: Fragile) => {
+	return partialCmp(arg0, arg1);
+} };
+export function cmp(self: Fragile, other: Fragile): OrderingType {
+	let patternValue: OrderingType = U32.Ord.cmp(self.id, other.id);
+	let matched: boolean = false;
+	if (!matched && true && patternValue === Ordering.Equal) {
+		matched = true;
+		return Bool.Ord.cmp(self.copy, other.copy);
+	}
+	let cmp2!: OrderingType;
+	if (!matched && (cmp2 = patternValue, true)) {
+		matched = true;
+		return cmp2;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl5 = { cmp: (arg0: Fragile, arg1: Fragile) => {
+	return cmp(arg0, arg1);
+} };
+export function hash<__H>(self: Fragile, state: Hasher, drop0?: (value: __H) => void): undefined {
+	U32.Hash.hash(self.id, state);
+	return Bool.Hash.hash(self.copy, state);
+}
+export const impl6 = { hash: <__H>(arg0: Fragile, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+function fragile(id: number): Fragile {
+	return {
+		id,
+		copy: false
+	} satisfies Fragile;
+}
+export function clone(self: Fragile): Fragile {
+	const s: number = self.id;
+	let v!: number;
+	v = PANIC_ON().v;
+	if (U32.PartialEq.eq(s, v)) {
+		let v2!: Arguments;
+		const args: [number] = [self.id] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["clone of ", " panics"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panic(format(v2));
+	}
+	return {
+		id: self.id,
+		copy: true
+	} satisfies Fragile;
+}
+export const impl7 = { clone: (arg0: Fragile) => {
+	return clone(arg0);
+} };
+export function drop(self: Fragile): undefined {
+	let v!: Arguments;
+	const c: boolean = self.copy;
+	let v4!: string;
+	if (c) {
+		v4 = "copy ";
+	} else {
+		let v5!: string;
+		v5 = "";
+		v4 = v5;
+	}
+	const args: [string, number] = [v4, self.id] satisfies [string, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"drop ",
+		"",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Point = {
+	x: number;
+};
+export function fmt2(self: Point, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["x"], [self.x], [I32.Debug]);
+}
+export const impl9 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function clone2(self: Point): Point {
+	return { x: I32.Clone.clone(self.x) } satisfies Point;
+}
+export const impl10 = { clone: (arg0: Point) => {
+	return clone2(arg0);
+} };
+function duplicate<T>(value: T, dictionary1: {
+	readonly clone: (value: T) => T;
+}, drop0?: (value: T) => void): T {
+	return dictionary1.clone(value);
+}
+export function main(): undefined {
+	const original: number[][] = [[1, 2] satisfies number[], [3] satisfies number[]] satisfies number[][];
+	let copied: number[][] = Vec.toVec(original, Vec.Clone(I32.Clone));
+	Vec.push(Vec.index(copied, 0), 9);
+	let v!: Arguments;
+	const args: [number[][], number[][]] = [original, copied] satisfies [number[][], number[][]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args[1], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const points: Point[] = [{ x: 1 } satisfies Point, { x: 2 } satisfies Point] satisfies Point[];
+	let moved: Point[] = Vec.toVec(points, impl10);
+	Vec.index(moved, 1).x = 7;
+	let v2!: Arguments;
+	const args3: [Point[], Point[]] = [points, moved] satisfies [Point[], Point[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(impl9).fmt), Fmt.arg(args3[1], Vec.Debug(impl9).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const filled: Fragile[] = Vec.fromElem(fragile(4), 2, impl7, dropGlue0);
+	{
+		let unwound = false;
+		try {
+			let v3!: Arguments;
+			const args5: [number] = [Vec.len(filled)] satisfies [number];
+			const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			const cell: Cell<number> = Cell.new(1);
+			Cell.set(duplicate<Cell<number>>(cell, RefRecord.cloneShared<Cell<number>>()), 7);
+			let v4!: Arguments;
+			const args7: [number] = [Cell.get(cell)] satisfies [number];
+			const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["cell ", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(filled);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(filled);
+			}
+		}
+	}
+}
+export function panicCaseVecClone(): undefined {
+	const s4: Fragile[] = Vec.new() satisfies Fragile[];
+	const held2: Fragile = fragile(1);
+	let s2!: Fragile;
+	let s3!: Fragile;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Fragile = fragile(2);
+			let s!: Fragile;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = fragile(3);
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	const values: Fragile[] = [
+		held2,
+		s2,
+		s3
+	] satisfies Fragile[];
+	{
+		let unwound4 = false;
+		try {
+			panicOn(3);
+			const _copy: Fragile[] = Vec.Clone(impl7, dropGlue0).clone(values);
+			{
+				let unwound3 = false;
+				try {
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue1(_copy);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue1(_copy);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue1(values);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue1(values);
+			}
+		}
+	}
+}
+export function panicCaseToVec(): undefined {
+	const held2: Fragile = fragile(1);
+	let s2!: Fragile;
+	let s3!: Fragile;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Fragile = fragile(2);
+			let s!: Fragile;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = fragile(3);
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	const values: Fragile[] = [
+		held2,
+		s2,
+		s3
+	] satisfies Fragile[];
+	{
+		let unwound4 = false;
+		try {
+			panicOn(2);
+			const _copy: Fragile[] = Vec.toVec(values, impl7, dropGlue0);
+			{
+				let unwound3 = false;
+				try {
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue1(_copy);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue1(_copy);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue2(values);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue2(values);
+			}
+		}
+	}
+}
+export function panicCaseFromElem(): undefined {
+	panicOn(0);
+	const value: Fragile = fragile(5);
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			const held: Fragile = clone(value);
+			let s!: Fragile;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = clone(value);
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			const _made: Fragile[] = Vec.from([held, s] satisfies Fragile[]);
+			{
+				let unwound3 = false;
+				try {
+					panicOn(5);
+					live = false;
+					const _filled: Fragile[] = Vec.fromElem(value, 4, impl7, dropGlue0);
+					{
+						let unwound2 = false;
+						try {
+							return;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								dropGlue1(_filled);
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								dropGlue1(_filled);
+							}
+						}
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue1(_made);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue1(_made);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					dropGlue0(value);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					dropGlue0(value);
+				}
+			}
+		}
+	}
+}
+export function panicCaseTupleClone(): undefined {
+	const held2: Fragile = fragile(1);
+	let s2!: Fragile;
+	let s3!: Fragile;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Fragile = fragile(2);
+			let s!: Fragile;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = fragile(3);
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	const tuple: [Fragile, Fragile, Fragile] = [
+		held2,
+		s2,
+		s3
+	] satisfies [Fragile, Fragile, Fragile];
+	{
+		let unwound4 = false;
+		try {
+			panicOn(3);
+			const _copy: [Fragile, Fragile, Fragile] = Tuple.Clone<[Fragile, Fragile, Fragile]>([
+				impl7,
+				impl7,
+				impl7
+			], [
+				dropGlue0,
+				dropGlue0,
+				dropGlue0
+			]).clone(tuple);
+			{
+				let unwound3 = false;
+				try {
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue3(_copy);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue3(_copy);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue3(tuple);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue3(tuple);
+			}
+		}
+	}
+}
+export function panicCaseHashMapClone(): undefined {
+	let map: HashMap<number, Fragile, RandomState> = HashMap.new(I32.Hash, I32.PartialEq, {
+		size: 12,
+		copy: false,
+		freeze: true,
+		name: "(i32, fixtures::clone_panics::Fragile)"
+	}, HashMap.WIDE) satisfies HashMap<number, Fragile, RandomState>;
+	{
+		let unwound3 = false;
+		try {
+			let tmp!: Option<Fragile> | undefined;
+			{
+				let unwound = false;
+				try {
+					const t: Option<Fragile> = HashMap.insert(map, 1, fragile(10), { value: dropGlue0 });
+					tmp = t;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							dropGlue4(tmp);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							dropGlue4(tmp);
+						}
+					}
+				}
+			}
+			panicOn(10);
+			const _copy: HashMap<number, Fragile, RandomState> = HashMap.Clone(I32.Clone, impl7, RandomState.Clone, { value: dropGlue0 }).clone(map);
+			{
+				let unwound2 = false;
+				try {
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue5(_copy);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue5(_copy);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue5(map);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue5(map);
+			}
+		}
+	}
+}
+export function panicCaseBtreeMapClone(): undefined {
+	const map: BTreeMap<number, Fragile> = Iter.collectBTreeMap(Iter.map(Range.new(0, 30), (id: number): [number, Fragile] => {
+		return [id, fragile(U32.Add.add(id, 100))] satisfies [number, Fragile];
+	}), U32.Ord, U32.PartialEq, {
+		size: 12,
+		copy: false,
+		freeze: true,
+		name: "(u32, fixtures::clone_panics::Fragile)"
+	}, { value: dropGlue0 });
+	{
+		let unwound2 = false;
+		try {
+			panicOn(120);
+			const _copy: BTreeMap<number, Fragile> = BTreeMap.Clone(U32.Clone, impl7, { value: dropGlue0 }).clone(map);
+			{
+				let unwound = false;
+				try {
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue6(_copy);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue6(_copy);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue6(map);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue6(map);
+			}
+		}
+	}
+}
+export function panicCaseConcat(): undefined {
+	const held2: Fragile[] = [fragile(1)] satisfies Fragile[];
+	let s3!: Fragile[];
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const s2: Fragile[] = Vec.new() satisfies Fragile[];
+			const held: Fragile = fragile(2);
+			let s!: Fragile;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = fragile(3);
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s3 = [held, s] satisfies Fragile[];
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue1(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue1(held2);
+				}
+			}
+		}
+	}
+	const parts: Fragile[][] = [held2, s3] satisfies Fragile[][];
+	{
+		let unwound4 = false;
+		try {
+			panicOn(3);
+			const _joined: Fragile[] = Vec.concat(parts, impl7, dropGlue0);
+			{
+				let unwound3 = false;
+				try {
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue1(_joined);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue1(_joined);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue7(parts);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue7(parts);
+			}
+		}
+	}
+}

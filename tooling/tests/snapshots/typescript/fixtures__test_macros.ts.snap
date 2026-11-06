@@ -1,0 +1,214 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Fmt, format, print, eprint, panic, Unit } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+export function panicCasePanicMacro(): undefined {
+	panic(format(Fmt.compose(["This is a panic message"], [], [])));
+}
+export function testAssertMacros(x: number, y: number): undefined {
+	const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(x, 0);
+	if (!(false || ordering === "Greater")) {
+		panic("assertion failed: x > 0");
+	}
+	const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(x, y);
+	if (!(false || ordering2 === "Less")) {
+		panic(format(Fmt.compose(["x should be less than y"], [], [])));
+	}
+	return;
+}
+export function testDbgMacros(value: number): number {
+	let v!: number;
+	let patternValue: number = I32.Mul.mul(value, 2);
+	let matched: boolean = false;
+	let tmp!: number;
+	if (!matched && (tmp = patternValue, true)) {
+		matched = true;
+		let v2!: Arguments;
+		const args: [number] = [tmp] satisfies [unknown];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["[fixtures/src/test_macros.rs:11:18] value * 2 = ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		eprint(v2);
+		v = tmp;
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const result: number = v;
+	let v3!: number;
+	let matched2: boolean = false;
+	let tmp2!: number;
+	if (!matched2 && (tmp2 = result, true)) {
+		matched2 = true;
+		let v4!: Arguments;
+		const args3: [number] = [tmp2] satisfies [unknown];
+		const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["[fixtures/src/test_macros.rs:12:5] result = ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		eprint(v4);
+		v3 = tmp2;
+	}
+	if (!matched2) {
+		v3 = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const s: number = v3;
+	let v5!: number;
+	let matched3: boolean = false;
+	let tmp3!: number;
+	if (!matched3 && (tmp3 = value, true)) {
+		matched3 = true;
+		let v6!: Arguments;
+		const args5: [number] = [tmp3] satisfies [unknown];
+		const args6: Argument[] = [Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
+		v6 = Fmt.compose(["[fixtures/src/test_macros.rs:12:5] value = ", "\n"], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		eprint(v6);
+		v5 = tmp3;
+	}
+	if (!matched3) {
+		v5 = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	[s, v5] satisfies [number, number];
+	return result;
+}
+export function testUnreachableMacros(): undefined {
+	if (false) {
+		panic("internal error: entered unreachable code");
+	}
+	if (true) {
+		return;
+	}
+	panic(format(Fmt.compose(["internal error: entered unreachable code: This should never be reached"], [], [])));
+}
+export function panicCaseAssertFailure(): undefined {
+	testAssertMacros(10, 5);
+	return;
+}
+export function panicCaseUnreachableMacro(): undefined {
+	panic(format(Fmt.compose(["internal error: entered unreachable code: This should never be reached"], [], [])));
+}
+export function main(): undefined {
+	const x: number = 5;
+	const y: number = 10;
+	const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(x, 0);
+	if (!(false || ordering === "Greater")) {
+		panic("assertion failed: x > 0");
+	}
+	testAssertMacros(x, y);
+	let v!: number;
+	let patternValue: number = I32.Mul.mul(x, 2);
+	let matched: boolean = false;
+	let tmp!: number;
+	if (!matched && (tmp = patternValue, true)) {
+		matched = true;
+		let v2!: Arguments;
+		const args: [number] = [tmp] satisfies [unknown];
+		const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["[fixtures/src/test_macros.rs:43:19] x * 2 = ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		eprint(v2);
+		v = tmp;
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	const doubled: number = v;
+	let v3!: Arguments;
+	const args3: [number, number] = [x, doubled] satisfies [number, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"All tests passed, x = ",
+		", doubled = ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args5: [number] = [testDbgMacros(42)] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["test_dbg_macros(42) = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	testUnreachableMacros();
+	let v5!: Arguments;
+	const args7: [undefined] = [void 0] satisfies [undefined];
+	const args8: Argument[] = [Fmt.arg(args7[0], Unit.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["test_unreachable_macros() = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}

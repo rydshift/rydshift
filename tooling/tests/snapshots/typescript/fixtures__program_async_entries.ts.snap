@@ -1,0 +1,427 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, Usize, Str, Fmt, format, print, panic, unwinding, Result, ref, deref, Future, Waker } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Ref, OrderingType, Context, Poll } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Later = {
+	remaining: number;
+	polls: number;
+};
+export function poll(self: Later, context: Context): Poll<number> {
+	self.polls = U8.add(self.polls, 1);
+	if (U8.PartialEq.eq(self.remaining, 0)) {
+		return {
+			tag: "Ready",
+			0: self.polls
+		};
+	} else {
+		self.remaining = U8.sub(self.remaining, 1);
+		Waker.wake(deref(deref(context).waker));
+		return { tag: "Pending" };
+	}
+}
+export const impl1 = { poll: (arg0: Later, arg1: Context) => {
+	return poll(arg0, arg1);
+} };
+function later(remaining: number): Later {
+	return {
+		remaining,
+		polls: 0
+	} satisfies Later;
+}
+function doubled(value: number): Future<number> {
+	const value2: number = value;
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+		const value3: number = value2;
+		const held: Noisy = { 0: "doubled" } satisfies Noisy;
+		{
+			let unwound = false;
+			try {
+				let v!: number;
+				let patternValue: Later = later(1);
+				let matched: boolean = false;
+				let __awaitee!: Later;
+				if (!matched && (__awaitee = patternValue, true)) {
+					matched = true;
+					let polled!: Poll<number>;
+					while (true) {
+						polled = poll(__awaitee, _taskContext);
+						if (polled.tag !== "Pending") {
+							break;
+						}
+						_taskContext = yield void 0;
+					}
+					v = polled[0];
+				}
+				if (!matched) {
+					v = panic("internal error: entered unreachable code: no match arm matched");
+				}
+				const polls: number = v;
+				let v2!: Arguments;
+				const args: [string, number] = [held[0], polls] satisfies [string, number];
+				const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+				v2 = Fmt.compose([
+					"doubled after ",
+					" polls, holding ",
+					"\n"
+				], args2, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}, {
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v2);
+				return U8.Mul.mul(value3, 2);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue0(held);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue0(held);
+				}
+			}
+		}
+	});
+}
+export function mainFuture(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		const first: Noisy = { 0: "first" } satisfies Noisy;
+		let live = true;
+		{
+			let unwound5 = false;
+			try {
+				print(Fmt.compose(["start\n"], [], []));
+				let v!: number;
+				let patternValue: Later = later(3);
+				let matched: boolean = false;
+				let __awaitee!: Later;
+				if (!matched && (__awaitee = patternValue, true)) {
+					matched = true;
+					let polled!: Poll<number>;
+					while (true) {
+						polled = poll(__awaitee, _taskContext);
+						if (polled.tag !== "Pending") {
+							break;
+						}
+						_taskContext = yield void 0;
+					}
+					v = polled[0];
+				}
+				if (!matched) {
+					v = panic("internal error: entered unreachable code: no match arm matched");
+				}
+				const polls: number = v;
+				let v2!: Arguments;
+				const args: [number] = [polls] satisfies [number];
+				const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+				v2 = Fmt.compose(["polled ", " times\n"], args2, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v2);
+				let v3!: number;
+				let patternValue2: Future<number> = doubled(21);
+				let matched2: boolean = false;
+				let __awaitee2!: Future<number>;
+				if (!matched2 && (__awaitee2 = patternValue2, true)) {
+					{
+						let unwound = false;
+						try {
+							matched2 = true;
+							let polled2!: Poll<number>;
+							while (true) {
+								polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+									return Future.Future.poll(value, deref(right));
+								} }.poll(ref(() => {
+									return __awaitee2;
+								}, (value: Future<number>) => {
+									__awaitee2 = value;
+								}), _taskContext);
+								if (polled2.tag !== "Pending") {
+									break;
+								}
+								_taskContext = yield void 0;
+							}
+							v3 = polled2[0];
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Future.drop(__awaitee2);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Future.drop(__awaitee2);
+							}
+						}
+					}
+				}
+				if (!matched2) {
+					v3 = panic("internal error: entered unreachable code: no match arm matched");
+				}
+				const value2: number = v3;
+				let v4!: Arguments;
+				const args3: [number] = [value2] satisfies [number];
+				const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+				v4 = Fmt.compose(["value ", "\n"], args4, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v4);
+				const block: Future<number> = Future.fromCoroutine(function* (_taskContext2: Context): Generator<undefined, number, Context> {
+					const inner: Noisy = { 0: "block" } satisfies Noisy;
+					{
+						let unwound2 = false;
+						try {
+							let patternValue3: Later = later(2);
+							let matched3: boolean = false;
+							let __awaitee3!: Later;
+							if (!matched3 && (__awaitee3 = patternValue3, true)) {
+								matched3 = true;
+								let polled3!: Poll<number>;
+								while (true) {
+									polled3 = poll(__awaitee3, _taskContext2);
+									if (polled3.tag !== "Pending") {
+										break;
+									}
+									_taskContext2 = yield void 0;
+								}
+								polled3[0];
+							}
+							if (!matched3) {
+								panic("internal error: entered unreachable code: no match arm matched");
+							}
+							return Str.len(inner[0]);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								dropGlue0(inner);
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								dropGlue0(inner);
+							}
+						}
+					}
+				});
+				let live2 = true;
+				{
+					let unwound4 = false;
+					try {
+						let v5!: Arguments;
+						let v6!: number;
+						live2 = false;
+						let patternValue4: Future<number> = block;
+						let matched4: boolean = false;
+						let __awaitee4!: Future<number>;
+						if (!matched4 && (__awaitee4 = patternValue4, true)) {
+							{
+								let unwound3 = false;
+								try {
+									matched4 = true;
+									let polled4!: Poll<number>;
+									while (true) {
+										polled4 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+											return Future.Future.poll(value, deref(right));
+										} }.poll(ref(() => {
+											return __awaitee4;
+										}, (value3: Future<number>) => {
+											__awaitee4 = value3;
+										}), _taskContext);
+										if (polled4.tag !== "Pending") {
+											break;
+										}
+										_taskContext = yield void 0;
+									}
+									v6 = polled4[0];
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										Future.drop(__awaitee4);
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										Future.drop(__awaitee4);
+									}
+								}
+							}
+						}
+						if (!matched4) {
+							v6 = panic("internal error: entered unreachable code: no match arm matched");
+						}
+						const args5: [number] = [v6] satisfies [number];
+						const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+						v5 = Fmt.compose(["block ", "\n"], args6, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v5);
+						live = false;
+						dropGlue0(first);
+						print(Fmt.compose(["end\n"], [], []));
+						return;
+					} catch (thrown4) {
+						unwound4 = true;
+						unwinding(thrown4, () => {
+							if (live2) {
+								Future.drop(block);
+							}
+						});
+						throw thrown4;
+					} finally {
+						if (!unwound4) {
+							if (live2) {
+								Future.drop(block);
+							}
+						}
+					}
+				}
+			} catch (thrown5) {
+				unwound5 = true;
+				unwinding(thrown5, () => {
+					if (live) {
+						dropGlue0(first);
+					}
+				});
+				throw thrown5;
+			} finally {
+				if (!unwound5) {
+					if (live) {
+						dropGlue0(first);
+					}
+				}
+			}
+		}
+	});
+}
+export function main(): Promise<undefined> {
+	return Future.promise(mainFuture());
+}
+export function panicCaseAfterAnAwaitFuture(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		const _held: Noisy = { 0: "held" } satisfies Noisy;
+		{
+			let unwound = false;
+			try {
+				let v!: number;
+				let patternValue: Later = later(2);
+				let matched: boolean = false;
+				let __awaitee!: Later;
+				if (!matched && (__awaitee = patternValue, true)) {
+					matched = true;
+					let polled!: Poll<number>;
+					while (true) {
+						polled = poll(__awaitee, _taskContext);
+						if (polled.tag !== "Pending") {
+							break;
+						}
+						_taskContext = yield void 0;
+					}
+					v = polled[0];
+				}
+				if (!matched) {
+					v = panic("internal error: entered unreachable code: no match arm matched");
+				}
+				const polls: number = v;
+				const limit: number = Result.unwrapOr(U8.fromStr("1"), 0);
+				const ordering: Option<OrderingType> = U8.PartialOrd.partialCmp(polls, limit);
+				if (!(false || ordering === "Less" || ordering === "Equal")) {
+					let v2!: Arguments;
+					const args: [number] = [polls] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["polled ", " times"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					panic(format(v2));
+				}
+				return;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue0(_held);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue0(_held);
+				}
+			}
+		}
+	});
+}
+export function panicCaseAfterAnAwait(): Promise<undefined> {
+	return Future.promise(panicCaseAfterAnAwaitFuture());
+}

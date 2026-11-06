@@ -1,0 +1,643 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U32, Usize, Str, Fmt, Closure, format, print, panic, unwinding, Tuple } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, FmtError, Remade } from "@rydshift/mirror";
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+var PANIC_ONCell: {
+	v: number;
+} | undefined;
+function PANIC_ON(): {
+	v: number;
+} {
+	if (PANIC_ONCell === void 0) {
+		PANIC_ONCell = { v: 0 };
+	}
+	return PANIC_ONCell;
+}
+type Loud = {
+	0: number;
+};
+export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
+}
+export const impl0 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Loud): Loud {
+	const s: number = self[0];
+	let v!: number;
+	v = PANIC_ON().v;
+	if (U32.PartialEq.eq(s, v)) {
+		let v2!: Arguments;
+		const args: [number] = [self[0]] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["clone of ", " panics"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panic(format(v2));
+	}
+	let v3!: Arguments;
+	const args3: [number] = [self[0]] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["clone ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return { 0: U32.Add.add(self[0], 100) } satisfies Loud;
+}
+export const impl1 = { clone: (arg0: Loud) => {
+	return clone(arg0);
+} };
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function twice<F extends () => number>(call: F, dictionary2: {
+	readonly clone: (value: F) => F;
+}, drop0?: (value: F) => void): [number, number, number] {
+	{
+		let unwound2 = false;
+		try {
+			const first: number = call();
+			let copy: F = dictionary2.clone(call);
+			{
+				let unwound = false;
+				try {
+					return [
+						first,
+						call(),
+						copy()
+					] satisfies [number, number, number];
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop0 !== void 0) {
+							drop0(copy);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop0 !== void 0) {
+							drop0(copy);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (drop0 !== void 0) {
+					drop0(call);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (drop0 !== void 0) {
+					drop0(call);
+				}
+			}
+		}
+	}
+}
+function duplicate<F>(call: F, dictionary1: {
+	readonly clone: (value: F) => F;
+}, drop0?: (value: F) => void): F {
+	return dictionary1.clone(call);
+}
+export function main(): undefined {
+	let count: number = 0;
+	const tag: string = "n";
+	const make = (count2: number, tag2: string): Remade<() => string> => {
+		return Closure.remade((): string => {
+			count2 = U32.add(count2, 1);
+			let v!: string;
+			let v2!: Arguments;
+			const args: [string, number] = [tag2, count2] satisfies [string, number];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				"",
+				""
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = format(v2);
+			return v;
+		}, (): Remade<() => string> => {
+			const made: [number, string] = Tuple.Clone<[number, string]>([U32.Clone, Str.Clone], [void 0, void 0]).clone([count2, tag2]);
+			return make(made[0], made[1]);
+		});
+	};
+	let counter: Remade<() => string> = make(count, tag);
+	counter();
+	let copy: Remade<() => string> = duplicate<Remade<() => string>>(counter, Closure.cloneRemade<() => string>());
+	let v3!: Arguments;
+	const args3: [string, string, string, number] = [
+		counter(),
+		copy(),
+		copy(),
+		count
+	] satisfies [string, string, string, number];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Str.Display.fmt),
+		Fmt.arg(args3[1], Str.Display.fmt),
+		Fmt.arg(args3[2], Str.Display.fmt),
+		Fmt.arg(args3[3], U32.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" outer ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const make2 = (count3: number): Remade<() => number> => {
+		return Closure.remade((): number => {
+			count3 = U32.add(count3, 10);
+			return count3;
+		}, (): Remade<() => number> => {
+			const made2: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0]).clone([count3]);
+			return make2(made2[0]);
+		});
+	};
+	const args5: [[number, number, number]] = [twice<Remade<() => number>>(make2(count), Closure.cloneRemade<() => number>())] satisfies [[number, number, number]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number, number, number]>([
+		U32.Debug,
+		U32.Debug,
+		U32.Debug
+	]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const label: string = "label";
+	const make3 = (label2: string): Remade<() => string> => {
+		return Closure.remade((): string => {
+			const length: number = Str.len(label2);
+			let v5!: string;
+			let v6!: Arguments;
+			const args7: [string, number] = [label2, length] satisfies [string, number];
+			const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
+			v6 = Fmt.compose([
+				"",
+				":",
+				""
+			], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v5 = format(v6);
+			return v5;
+		}, (): Remade<() => string> => {
+			const made3: [string] = Tuple.Clone<[string]>([Str.Clone], [void 0]).clone([label2]);
+			return make3(made3[0]);
+		});
+	};
+	const labelled: Remade<() => string> = make3(label);
+	const other: Remade<() => string> = duplicate<Remade<() => string>>(labelled, Closure.cloneRemade<() => string>());
+	let v7!: Arguments;
+	const args9: [string, string] = [labelled(), other()] satisfies [string, string];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt), Fmt.arg(args9[1], Str.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const loud: Loud = { 0: 3 } satisfies Loud;
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const make4 = (loud2: Loud): Remade<() => number> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((): number => {
+					const loud3: Loud = loud2;
+					return loud3[0];
+				}, (): void => {
+					if (owned) {
+						dropGlue0(loud2);
+					}
+				}), (): Remade<() => number> => {
+					const made4: [Loud] = Tuple.Clone<[Loud]>([impl1], [dropGlue0]).clone([loud2]);
+					return make4(made4[0]);
+				});
+			};
+			const held: Remade<() => number> = make4(loud);
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					const copy2: Remade<() => number> = duplicate<Remade<() => number>>(held, Closure.cloneRemade<() => number>(), (value: Remade<() => number>): void => {
+						Closure.drop(value);
+					});
+					let live3 = true;
+					{
+						let unwound = false;
+						try {
+							let v8!: Arguments;
+							const args11: [number, number] = [held(), copy2()] satisfies [number, number];
+							const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], U32.Display.fmt)] satisfies Argument[];
+							v8 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args12, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v8);
+							live2 = false;
+							Closure.drop(held);
+							print(Fmt.compose(["first dropped\n"], [], []));
+							live3 = false;
+							Closure.drop(copy2);
+							const shared: number = 5;
+							const reads: () => number = (): number => {
+								return I32.Add.add(shared, 1);
+							};
+							const again: () => number = duplicate<() => number>(reads, Closure.cloneShared<() => number>());
+							let v9!: Arguments;
+							const args13: [number, number] = [reads(), again()] satisfies [number, number];
+							const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt), Fmt.arg(args13[1], I32.Display.fmt)] satisfies Argument[];
+							v9 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args14, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v9);
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live3) {
+									Closure.drop(copy2);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live3) {
+									Closure.drop(copy2);
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							Closure.drop(held);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							Closure.drop(held);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue0(loud);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue0(loud);
+				}
+			}
+		}
+	}
+}
+export function panicCaseClonePanics(): undefined {
+	const first: Loud = { 0: 1 } satisfies Loud;
+	let live = true;
+	{
+		let unwound5 = false;
+		try {
+			const second: Loud = { 0: 2 } satisfies Loud;
+			let live2 = true;
+			{
+				let unwound4 = false;
+				try {
+					const third: Loud = { 0: 3 } satisfies Loud;
+					let live3 = true;
+					{
+						let unwound3 = false;
+						try {
+							live = false;
+							live2 = false;
+							live3 = false;
+							const make = (first2: Loud, second2: Loud, third2: Loud): Remade<() => number> => {
+								let owned = true;
+								let owned2 = true;
+								let owned3 = true;
+								return Closure.remade(Closure.owning((): number => {
+									const all: [Loud, Loud, Loud] = [
+										first2,
+										second2,
+										third2
+									] satisfies [Loud, Loud, Loud];
+									return U32.Add.add(U32.Add.add(all[0][0], all[1][0]), all[2][0]);
+								}, (): void => {
+									if (owned) {
+										dropGlue0(first2);
+									}
+									if (owned2) {
+										dropGlue0(second2);
+									}
+									if (owned3) {
+										dropGlue0(third2);
+									}
+								}), (): Remade<() => number> => {
+									const made: [Loud, Loud, Loud] = Tuple.Clone<[Loud, Loud, Loud]>([
+										impl1,
+										impl1,
+										impl1
+									], [
+										dropGlue0,
+										dropGlue0,
+										dropGlue0
+									]).clone([
+										first2,
+										second2,
+										third2
+									]);
+									return make(made[0], made[1], made[2]);
+								});
+							};
+							const held: Remade<() => number> = make(first, second, third);
+							{
+								let unwound2 = false;
+								try {
+									PANIC_ON().v = 3;
+									const _copy: Remade<() => number> = duplicate<Remade<() => number>>(held, Closure.cloneRemade<() => number>(), (value: Remade<() => number>): void => {
+										Closure.drop(value);
+									});
+									{
+										let unwound = false;
+										try {
+											return;
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												Closure.drop(_copy);
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												Closure.drop(_copy);
+											}
+										}
+									}
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										Closure.drop(held);
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										Closure.drop(held);
+									}
+								}
+							}
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live3) {
+									dropGlue0(third);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live3) {
+									dropGlue0(third);
+								}
+							}
+						}
+					}
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live2) {
+							dropGlue0(second);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live2) {
+							dropGlue0(second);
+						}
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live) {
+					dropGlue0(first);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live) {
+					dropGlue0(first);
+				}
+			}
+		}
+	}
+}

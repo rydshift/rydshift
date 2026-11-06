@@ -1,0 +1,1931 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Usize, Fmt, format, print, Vec, some, unwrapSome, panic, unwinding, Option, Unit, deref, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, ArrayIter } from "@rydshift/mirror";
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function dropGlue1(value: Tally): void {
+	drop_3(value);
+}
+function dropGlue2(value: Folded): void {
+	drop_5(value);
+}
+function dropGlue3(value: Falling): void {
+	drop_6(value);
+}
+function dropGlue4(value: Fragile): void {
+	drop_4(value);
+}
+function dropGlue5<
+	I,
+	Associated0
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as Associated0);
+		}
+	}
+}
+function dropGlue6(value: Falling[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue3(element);
+	});
+}
+function dropGlue7(value: Louds): void {
+	drop_2(value);
+}
+function dropGlue8(value: Option<Loud>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue9(value: Loud[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue10(value: Fallings): void {
+	drop_7(value);
+}
+function dropGlue11(value: Fragiles): void {
+	drop_8(value);
+}
+function dropGlue12(value: Option<Fragile>): void {
+	if (value !== null) {
+		dropGlue4(value);
+	}
+}
+type Loud = {
+	0: number;
+};
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop loud ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Louds = {
+	given: number;
+	end: number;
+};
+const Louds = { make: function(end: number): Louds {
+	return {
+		given: 0,
+		end
+	} satisfies Louds;
+} };
+export function next(self: Louds): Option<Loud> {
+	if (U32.PartialEq.eq(self.given, self.end)) {
+		return null;
+	}
+	self.given = U32.add(self.given, 1);
+	return some({ 0: self.given } satisfies Loud);
+}
+export const impl2 = {
+	next: (arg0: Louds | Ref<Louds>) => {
+		return next(deref(arg0));
+	},
+	Item_drop: dropGlue0
+};
+export function drop_2(self: Louds): undefined {
+	let v!: Arguments;
+	const args: [number] = [self.given] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop louds at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Tally = {
+	left: number;
+};
+export function next2(self: Tally): Option<Loud> {
+	if (Usize.PartialEq.eq(self.left, 0)) {
+		return null;
+	}
+	self.left = Usize.sub(self.left, 1);
+	return some({ 0: 70 } satisfies Loud);
+}
+export function count(self: Tally): number {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [number] = [self.left] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["tally counts ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return self.left;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(self);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(self);
+			}
+		}
+	}
+}
+export const impl4 = {
+	next: (arg0: Tally | Ref<Tally>) => {
+		return next2(deref(arg0));
+	},
+	count: (arg0: Tally) => {
+		return count(arg0);
+	},
+	Item_drop: dropGlue0
+};
+export function drop_3(self: Tally): undefined {
+	let v!: Arguments;
+	const args: [number] = [self.left] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop tally at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Fragile = {
+	0: number;
+};
+export function drop_4(self: Fragile): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop fragile ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if (U32.PartialEq.eq(self[0], 2)) {
+		panic(format(Fmt.compose(["fragile 2 broke"], [], [])));
+	}
+}
+type Fragiles = {
+	given: number;
+};
+type Folded = {
+	left: number;
+};
+export function next3(self: Folded): Option<undefined> {
+	if (U32.PartialEq.eq(self.left, 0)) {
+		return null;
+	}
+	self.left = U32.sub(self.left, 1);
+	return some(void 0);
+}
+export function fold<
+	Accumulated,
+	Folder extends (arg0: Accumulated, arg1: undefined) => Accumulated
+>(self: Folded, initial: Accumulated, folder: Folder, drop0?: (value: Accumulated) => void, drop1?: (value: Folder) => void): Accumulated {
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			{
+				let unwound3 = false;
+				try {
+					{
+						let unwound2 = false;
+						try {
+							let v!: Arguments;
+							const args: [number] = [self.left] satisfies [number];
+							const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["own fold at ", "\n"], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v);
+							live = false;
+							let accumulated: Accumulated = initial;
+							let live2 = true;
+							{
+								let unwound = false;
+								try {
+									loop: while (true) {
+										let item!: undefined;
+										let patternValue: Option<undefined> = next3(self);
+										if (true && patternValue !== null && (item = unwrapSome<undefined>(patternValue), true)) {
+											live2 = false;
+											const old: Accumulated = accumulated;
+											const was = live2;
+											accumulated = folder(accumulated, item);
+											live2 = true;
+											if (was) {
+												if (drop0 !== void 0) {
+													drop0(old);
+												}
+											}
+										} else {
+											break loop;
+										}
+									}
+									live2 = false;
+									return accumulated;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live2) {
+											if (drop0 !== void 0) {
+												drop0(accumulated);
+											}
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live2) {
+											if (drop0 !== void 0) {
+												drop0(accumulated);
+											}
+										}
+									}
+								}
+							}
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (drop1 !== void 0) {
+									drop1(folder);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (drop1 !== void 0) {
+									drop1(folder);
+								}
+							}
+						}
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(initial);
+							}
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(initial);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue2(self);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue2(self);
+			}
+		}
+	}
+}
+export const impl7 = {
+	next: (arg0: Folded | Ref<Folded>) => {
+		return next3(deref(arg0));
+	},
+	fold: <
+		Accumulated,
+		Folder extends (arg0: Accumulated, arg1: undefined) => Accumulated
+	>(arg0: Folded, arg1: Accumulated, arg2: Folder, drop0?: (value: Accumulated) => void, drop1?: (value: Folder) => void): Accumulated => {
+		return fold(arg0, arg1, arg2, drop0, drop1);
+	}
+};
+export function drop_5(self: Folded): undefined {
+	let v!: Arguments;
+	const args: [number] = [self.left] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop folded at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Falling = {
+	0: number;
+};
+export function drop_6(self: Falling): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop falling ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Fallings = {
+	given: number;
+	end: number;
+};
+export function next4(self: Fallings): Option<Falling> {
+	if (U32.PartialEq.eq(self.given, self.end)) {
+		return null;
+	}
+	self.given = U32.add(self.given, 1);
+	return some({ 0: self.given } satisfies Falling);
+}
+export const impl10 = {
+	next: (arg0: Fallings | Ref<Fallings>) => {
+		return next4(deref(arg0));
+	},
+	Item_drop: dropGlue3
+};
+export function drop_7(self: Fallings): undefined {
+	let v!: Arguments;
+	const args: [number] = [self.given] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop fallings at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function next5(self: Fragiles): Option<Fragile> {
+	if (U32.PartialEq.eq(self.given, 4)) {
+		return null;
+	}
+	self.given = U32.add(self.given, 1);
+	return some({ 0: self.given } satisfies Fragile);
+}
+export const impl12 = {
+	next: (arg0: Fragiles | Ref<Fragiles>) => {
+		return next5(deref(arg0));
+	},
+	Item_drop: dropGlue4
+};
+export function drop_8(self: Fragiles): undefined {
+	let v!: Arguments;
+	const args: [number] = [self.given] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop fragiles at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function counted<
+	I,
+	Associated0
+>(items: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: I) => number) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): number {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Iter.count(Iter.fromRecord(items, dictionary1, drop0), dictionary1.Item_drop);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function lasted<
+	I,
+	Associated0
+>(items: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: I) => number) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Option<Associated0> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Iter.last(Iter.fromRecord(items, dictionary1, drop0), dictionary1.Item_drop);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function nthOf<
+	I,
+	Associated0
+>(items: I, index: number, dictionary1: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: I) => number) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Option<Associated0> {
+	{
+		let unwound2 = false;
+		try {
+			const found: Option<Associated0> = Iter.nth(Iter.fromRecord(items, dictionary1), index, dictionary1.Item_drop);
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					print(Fmt.compose(["nth taken\n"], [], []));
+					live = false;
+					return found;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue5(found, dictionary1.Item_drop);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue5(found, dictionary1.Item_drop);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (drop0 !== void 0) {
+					drop0(items);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (drop0 !== void 0) {
+					drop0(items);
+				}
+			}
+		}
+	}
+}
+function countedAll<
+	J,
+	Associated0,
+	Associated1
+>(items: J, dictionary1: {
+	readonly intoIter: (value: J) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<Associated1>;
+		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number) => Option<Associated1>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: J) => void): number {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Iter.count(Iter.fromRecord(dictionary1.intoIter(items), dictionary1.intoIter_0, dictionary1.IntoIter_drop), dictionary1.intoIter_0.Item_drop);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function lastedAll<
+	J,
+	Associated0,
+	Associated1
+>(items: J, dictionary1: {
+	readonly intoIter: (value: J) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<Associated1>;
+		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number) => Option<Associated1>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: J) => void): Option<Associated1> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Iter.last(Iter.fromRecord(dictionary1.intoIter(items), dictionary1.intoIter_0, dictionary1.IntoIter_drop), dictionary1.intoIter_0.Item_drop);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function sumFolded<Items>(items: Items, dictionary1: {
+	readonly next: (iterator: Items) => Option<undefined>;
+	readonly sizeHint?: ((iterator: Items) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: Items) => number) | undefined;
+	readonly last?: ((iterator: Items) => Option<undefined>) | undefined;
+	readonly nth?: ((iterator: Items, index: number) => Option<undefined>) | undefined;
+	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: undefined) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: undefined) => void) | undefined;
+}, drop0?: (value: Items) => void): undefined {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const held2: Items = items;
+			let s!: (arg0: undefined) => number;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = (parameter: undefined): number => {
+						const patternValue = parameter;
+						return 1;
+					};
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					}
+				}
+			}
+			const total: number = Iter.sum(Iter.map(Iter.fromRecord(held2, dictionary1, drop0), s), U32);
+			let v!: Arguments;
+			const args: [number] = [total] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["sum ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function collectFolded<Items>(items: Items, dictionary1: {
+	readonly next: (iterator: Items) => Option<undefined>;
+	readonly sizeHint?: ((iterator: Items) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: Items) => number) | undefined;
+	readonly last?: ((iterator: Items) => Option<undefined>) | undefined;
+	readonly nth?: ((iterator: Items, index: number) => Option<undefined>) | undefined;
+	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: undefined) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: undefined) => void) | undefined;
+}, drop0?: (value: Items) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const collected: undefined = Iter.collectUnit(Iter.fromRecord(items, dictionary1, drop0));
+			let v!: Arguments;
+			const args: [undefined] = [collected] satisfies [undefined];
+			const args2: Argument[] = [Fmt.arg(args[0], Unit.Debug.fmt)] satisfies Argument[];
+			v = Fmt.compose(["collect ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function forEachFolded<Items>(items: Items, dictionary1: {
+	readonly next: (iterator: Items) => Option<undefined>;
+	readonly sizeHint?: ((iterator: Items) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: Items) => number) | undefined;
+	readonly last?: ((iterator: Items) => Option<undefined>) | undefined;
+	readonly nth?: ((iterator: Items, index: number) => Option<undefined>) | undefined;
+	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: undefined) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: undefined) => void) | undefined;
+}, drop0?: (value: Items) => void): undefined {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const held2: Items = items;
+			let s!: (arg0: undefined) => undefined;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = (parameter: undefined): undefined => {
+						const patternValue = parameter;
+						print(Fmt.compose(["visit\n"], [], []));
+						return;
+					};
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					}
+				}
+			}
+			Iter.forEach(Iter.fromRecord(held2, dictionary1, drop0), s);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function maxFolded<Items>(items: Items, dictionary1: {
+	readonly next: (iterator: Items) => Option<undefined>;
+	readonly sizeHint?: ((iterator: Items) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: Items) => number) | undefined;
+	readonly last?: ((iterator: Items) => Option<undefined>) | undefined;
+	readonly nth?: ((iterator: Items, index: number) => Option<undefined>) | undefined;
+	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: undefined) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: undefined) => void) | undefined;
+}, drop0?: (value: Items) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			live = false;
+			const args: [Option<undefined>] = [Iter.max(Iter.fromRecord(items, dictionary1, drop0), Unit.Ord, Unit.PartialOrd, dictionary1.Item_drop)] satisfies [Option<undefined>];
+			const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Unit.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose(["max ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function sumFalling<Items>(items: Items, dictionary1: {
+	readonly next: (iterator: Items) => Option<Falling>;
+	readonly sizeHint?: ((iterator: Items) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: Items) => number) | undefined;
+	readonly last?: ((iterator: Items) => Option<Falling>) | undefined;
+	readonly nth?: ((iterator: Items, index: number) => Option<Falling>) | undefined;
+	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: Falling) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Falling) => void) | undefined;
+}, drop0?: (value: Items) => void): undefined {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const held2: Items = items;
+			let s!: (arg0: Falling) => number;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s = (item: Falling): number => {
+						{
+							let unwound = false;
+							try {
+								return item[0];
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									dropGlue3(item);
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									dropGlue3(item);
+								}
+							}
+						}
+					};
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					}
+				}
+			}
+			const total: number = Iter.sum(Iter.map(Iter.fromRecord(held2, dictionary1, drop0), s), U32);
+			let v!: Arguments;
+			const args: [number] = [total] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["falling sum ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function collectFalling<Items>(items: Items, dictionary1: {
+	readonly next: (iterator: Items) => Option<Falling>;
+	readonly sizeHint?: ((iterator: Items) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: Items) => number) | undefined;
+	readonly last?: ((iterator: Items) => Option<Falling>) | undefined;
+	readonly nth?: ((iterator: Items, index: number) => Option<Falling>) | undefined;
+	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: Falling) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Falling) => void) | undefined;
+}, drop0?: (value: Items) => void): undefined {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const collected: Falling[] = Iter.collectVec(Iter.fromRecord(items, dictionary1, drop0), dictionary1.Item_drop);
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					let v!: Arguments;
+					const args: [number] = [Vec.len(collected)] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["falling collected ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					live2 = false;
+					dropGlue6(collected);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							dropGlue6(collected);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							dropGlue6(collected);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function held(loud: Option<Loud>): number {
+	return Option.mapOr(loud, 0, (loud2: Loud): number => {
+		return loud2[0];
+	});
+}
+export function main(): undefined {
+	print(Fmt.compose(["generic count\n"], [], []));
+	let v!: Arguments;
+	const args: [number] = [counted(Louds.make(3), impl2, dropGlue7)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["counted ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	print(Fmt.compose(["generic last\n"], [], []));
+	const last: Option<Loud> = lasted(Louds.make(3), impl2, dropGlue7);
+	let live = true;
+	{
+		let unwound14 = false;
+		try {
+			let v2!: Arguments;
+			const args3: [number] = [held(Option.asRef(last))] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["last ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			live = false;
+			dropGlue8(last);
+			print(Fmt.compose(["generic nth\n"], [], []));
+			const found: Option<Loud> = nthOf(Louds.make(4), 2, impl2, dropGlue7);
+			let live2 = true;
+			{
+				let unwound13 = false;
+				try {
+					let v3!: Arguments;
+					const args5: [number] = [held(Option.asRef(found))] satisfies [number];
+					const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["nth ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					live2 = false;
+					dropGlue8(found);
+					const missing: Option<Loud> = nthOf(Louds.make(2), 5, impl2, dropGlue7);
+					{
+						let unwound12 = false;
+						try {
+							let v4!: Arguments;
+							const args7: [number] = [held(Option.asRef(missing))] satisfies [number];
+							const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+							v4 = Fmt.compose(["nth ", "\n"], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+							print(Fmt.compose(["direct count\n"], [], []));
+							let v5!: Arguments;
+							const args9: [number] = [Iter.count(Iter.fromRecord(Louds.make(3), {
+								next: (iterator: Louds) => {
+									return next(iterator);
+								},
+								Item_drop: dropGlue0
+							}, dropGlue7), dropGlue0)] satisfies [number];
+							const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+							v5 = Fmt.compose(["counted ", "\n"], args10, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v5);
+							print(Fmt.compose(["direct last\n"], [], []));
+							const last2: Option<Loud> = Iter.last(Iter.fromRecord(Louds.make(3), {
+								next: (iterator: Louds) => {
+									return next(iterator);
+								},
+								Item_drop: dropGlue0
+							}, dropGlue7), dropGlue0);
+							let live3 = true;
+							{
+								let unwound11 = false;
+								try {
+									let v6!: Arguments;
+									const args11: [number] = [held(Option.asRef(last2))] satisfies [number];
+									const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+									v6 = Fmt.compose(["last ", "\n"], args12, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v6);
+									live3 = false;
+									dropGlue8(last2);
+									print(Fmt.compose(["direct nth\n"], [], []));
+									let louds: Louds = Louds.make(5);
+									let live4 = true;
+									{
+										let unwound10 = false;
+										try {
+											const found2: Option<Loud> = Iter.nth(Iter.fromRecord(louds, {
+												next: (iterator: Louds) => {
+													return next(iterator);
+												},
+												Item_drop: dropGlue0
+											}), 1, dropGlue0);
+											let live5 = true;
+											{
+												let unwound9 = false;
+												try {
+													let v7!: Arguments;
+													const args13: [number] = [held(Option.asRef(found2))] satisfies [number];
+													const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt)] satisfies Argument[];
+													v7 = Fmt.compose(["nth ", "\n"], args14, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v7);
+													live5 = false;
+													dropGlue8(found2);
+													const next6: Option<Loud> = next(louds);
+													let live6 = true;
+													{
+														let unwound8 = false;
+														try {
+															let v8!: Arguments;
+															const args15: [number] = [held(Option.asRef(next6))] satisfies [number];
+															const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
+															v8 = Fmt.compose(["next ", "\n"], args16, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v8);
+															live6 = false;
+															dropGlue8(next6);
+															live4 = false;
+															dropGlue7(louds);
+															print(Fmt.compose(["own count\n"], [], []));
+															let v9!: Arguments;
+															const args17: [number] = [count({ left: 2 } satisfies Tally)] satisfies [number];
+															const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt)] satisfies Argument[];
+															v9 = Fmt.compose(["counted ", "\n"], args18, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v9);
+															let v10!: Arguments;
+															const args19: [number] = [counted({ left: 3 } satisfies Tally, impl4, dropGlue1)] satisfies [number];
+															const args20: Argument[] = [Fmt.arg(args19[0], Usize.Display.fmt)] satisfies Argument[];
+															v10 = Fmt.compose(["counted ", "\n"], args20, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v10);
+															print(Fmt.compose(["standard iterators\n"], [], []));
+															let v11!: Arguments;
+															const s2: Loud[] = Vec.new() satisfies Loud[];
+															const held2: Loud = { 0: 11 } satisfies Loud;
+															let s!: Loud;
+															let live7 = true;
+															{
+																let unwound = false;
+																try {
+																	s = { 0: 12 } satisfies Loud;
+																	live7 = false;
+																} catch (thrown) {
+																	unwound = true;
+																	unwinding(thrown, () => {
+																		if (live7) {
+																			dropGlue0(held2);
+																		}
+																	});
+																	throw thrown;
+																} finally {
+																	if (!unwound) {
+																		if (live7) {
+																			dropGlue0(held2);
+																		}
+																	}
+																}
+															}
+															const args21: [number] = [counted(Vec.intoIter([held2, s] satisfies Loud[], dropGlue0), {
+																next: (iterator: ArrayIter<Loud>) => {
+																	return Iter.next(iterator);
+																},
+																sizeHint: (iterator: ArrayIter<Loud>) => {
+																	return Iter.sizeHint(iterator);
+																},
+																Item_drop: dropGlue0
+															}, (value: ArrayIter<Loud>): void => {
+																Iter.drop(value);
+															})] satisfies [number];
+															const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
+															v11 = Fmt.compose(["counted ", "\n"], args22, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v11);
+															let v12!: Arguments;
+															const s4: Loud[] = Vec.new() satisfies Loud[];
+															const held3: Loud = { 0: 13 } satisfies Loud;
+															let s3!: Loud;
+															let live8 = true;
+															{
+																let unwound2 = false;
+																try {
+																	s3 = { 0: 14 } satisfies Loud;
+																	live8 = false;
+																} catch (thrown2) {
+																	unwound2 = true;
+																	unwinding(thrown2, () => {
+																		if (live8) {
+																			dropGlue0(held3);
+																		}
+																	});
+																	throw thrown2;
+																} finally {
+																	if (!unwound2) {
+																		if (live8) {
+																			dropGlue0(held3);
+																		}
+																	}
+																}
+															}
+															const args23: [number] = [countedAll([held3, s3] satisfies Loud[], {
+																intoIter: (value: Loud[]) => {
+																	return Vec.intoIter(value, dropGlue0);
+																},
+																intoIter_0: {
+																	next: (iterator: ArrayIter<Loud>) => {
+																		return Iter.next(iterator);
+																	},
+																	sizeHint: (iterator: ArrayIter<Loud>) => {
+																		return Iter.sizeHint(iterator);
+																	},
+																	Item_drop: dropGlue0
+																},
+																IntoIter_drop: (value: ArrayIter<Loud>): void => {
+																	Iter.drop(value);
+																},
+																Item_drop: dropGlue0
+															}, dropGlue9)] satisfies [number];
+															const args24: Argument[] = [Fmt.arg(args23[0], Usize.Display.fmt)] satisfies Argument[];
+															v12 = Fmt.compose(["counted ", "\n"], args24, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v12);
+															const s6: Loud[] = Vec.new() satisfies Loud[];
+															const held4: Loud = { 0: 15 } satisfies Loud;
+															let s5!: Loud;
+															let live9 = true;
+															{
+																let unwound3 = false;
+																try {
+																	s5 = { 0: 16 } satisfies Loud;
+																	live9 = false;
+																} catch (thrown3) {
+																	unwound3 = true;
+																	unwinding(thrown3, () => {
+																		if (live9) {
+																			dropGlue0(held4);
+																		}
+																	});
+																	throw thrown3;
+																} finally {
+																	if (!unwound3) {
+																		if (live9) {
+																			dropGlue0(held4);
+																		}
+																	}
+																}
+															}
+															const last3: Option<Loud> = lasted(Vec.intoIter([held4, s5] satisfies Loud[], dropGlue0), {
+																next: (iterator: ArrayIter<Loud>) => {
+																	return Iter.next(iterator);
+																},
+																sizeHint: (iterator: ArrayIter<Loud>) => {
+																	return Iter.sizeHint(iterator);
+																},
+																Item_drop: dropGlue0
+															}, (value: ArrayIter<Loud>): void => {
+																Iter.drop(value);
+															});
+															let live10 = true;
+															{
+																let unwound7 = false;
+																try {
+																	let v13!: Arguments;
+																	const args25: [number] = [held(Option.asRef(last3))] satisfies [number];
+																	const args26: Argument[] = [Fmt.arg(args25[0], U32.Display.fmt)] satisfies Argument[];
+																	v13 = Fmt.compose(["last ", "\n"], args26, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v13);
+																	live10 = false;
+																	dropGlue8(last3);
+																	const s8: Loud[] = Vec.new() satisfies Loud[];
+																	const held5: Loud = { 0: 17 } satisfies Loud;
+																	let s7!: Loud;
+																	let live11 = true;
+																	{
+																		let unwound4 = false;
+																		try {
+																			s7 = { 0: 18 } satisfies Loud;
+																			live11 = false;
+																		} catch (thrown4) {
+																			unwound4 = true;
+																			unwinding(thrown4, () => {
+																				if (live11) {
+																					dropGlue0(held5);
+																				}
+																			});
+																			throw thrown4;
+																		} finally {
+																			if (!unwound4) {
+																				if (live11) {
+																					dropGlue0(held5);
+																				}
+																			}
+																		}
+																	}
+																	const last4: Option<Loud> = lastedAll([held5, s7] satisfies Loud[], {
+																		intoIter: (value: Loud[]) => {
+																			return Vec.intoIter(value, dropGlue0);
+																		},
+																		intoIter_0: {
+																			next: (iterator: ArrayIter<Loud>) => {
+																				return Iter.next(iterator);
+																			},
+																			sizeHint: (iterator: ArrayIter<Loud>) => {
+																				return Iter.sizeHint(iterator);
+																			},
+																			Item_drop: dropGlue0
+																		},
+																		IntoIter_drop: (value: ArrayIter<Loud>): void => {
+																			Iter.drop(value);
+																		},
+																		Item_drop: dropGlue0
+																	}, dropGlue9);
+																	let live12 = true;
+																	{
+																		let unwound6 = false;
+																		try {
+																			let v14!: Arguments;
+																			const args27: [number] = [held(Option.asRef(last4))] satisfies [number];
+																			const args28: Argument[] = [Fmt.arg(args27[0], U32.Display.fmt)] satisfies Argument[];
+																			v14 = Fmt.compose(["last ", "\n"], args28, [{
+																				arg: 0,
+																				fill: " ",
+																				align: null,
+																				sign: null,
+																				alternate: false,
+																				zeroPad: false,
+																				width: null,
+																				precision: null,
+																				debugHex: null
+																			}]);
+																			print(v14);
+																			live12 = false;
+																			dropGlue8(last4);
+																			let v15!: Arguments;
+																			const args29: [number] = [counted(Option.intoIter<Loud>(some({ 0: 19 } satisfies Loud), dropGlue0), {
+																				next: (iterator: ArrayIter<Loud>) => {
+																					return Iter.next(iterator);
+																				},
+																				sizeHint: (iterator: ArrayIter<Loud>) => {
+																					return Iter.sizeHint(iterator);
+																				},
+																				Item_drop: dropGlue0
+																			}, (value: ArrayIter<Loud>): void => {
+																				Iter.drop(value);
+																			})] satisfies [number];
+																			const args30: Argument[] = [Fmt.arg(args29[0], Usize.Display.fmt)] satisfies Argument[];
+																			v15 = Fmt.compose(["counted ", "\n"], args30, [{
+																				arg: 0,
+																				fill: " ",
+																				align: null,
+																				sign: null,
+																				alternate: false,
+																				zeroPad: false,
+																				width: null,
+																				precision: null,
+																				debugHex: null
+																			}]);
+																			print(v15);
+																			const last5: Option<Loud> = lasted(Option.intoIter<Loud>(some({ 0: 20 } satisfies Loud), dropGlue0), {
+																				next: (iterator: ArrayIter<Loud>) => {
+																					return Iter.next(iterator);
+																				},
+																				sizeHint: (iterator: ArrayIter<Loud>) => {
+																					return Iter.sizeHint(iterator);
+																				},
+																				Item_drop: dropGlue0
+																			}, (value: ArrayIter<Loud>): void => {
+																				Iter.drop(value);
+																			});
+																			let live13 = true;
+																			{
+																				let unwound5 = false;
+																				try {
+																					let v16!: Arguments;
+																					const args31: [number] = [held(Option.asRef(last5))] satisfies [number];
+																					const args32: Argument[] = [Fmt.arg(args31[0], U32.Display.fmt)] satisfies Argument[];
+																					v16 = Fmt.compose(["last ", "\n"], args32, [{
+																						arg: 0,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					}]);
+																					print(v16);
+																					live13 = false;
+																					dropGlue8(last5);
+																					print(Fmt.compose(["own fold consumers\n"], [], []));
+																					sumFolded({ left: 3 } satisfies Folded, impl7, dropGlue2);
+																					collectFolded({ left: 3 } satisfies Folded, impl7, dropGlue2);
+																					forEachFolded({ left: 3 } satisfies Folded, impl7, dropGlue2);
+																					maxFolded({ left: 3 } satisfies Folded, impl7, dropGlue2);
+																					print(Fmt.compose(["generic falling consumers\n"], [], []));
+																					sumFalling({
+																						given: 0,
+																						end: 3
+																					} satisfies Fallings, impl10, dropGlue10);
+																					collectFalling({
+																						given: 0,
+																						end: 3
+																					} satisfies Fallings, impl10, dropGlue10);
+																					print(Fmt.compose(["done\n"], [], []));
+																					return;
+																				} catch (thrown5) {
+																					unwound5 = true;
+																					unwinding(thrown5, () => {
+																						if (live13) {
+																							dropGlue8(last5);
+																						}
+																					});
+																					throw thrown5;
+																				} finally {
+																					if (!unwound5) {
+																						if (live13) {
+																							dropGlue8(last5);
+																						}
+																					}
+																				}
+																			}
+																		} catch (thrown6) {
+																			unwound6 = true;
+																			unwinding(thrown6, () => {
+																				if (live12) {
+																					dropGlue8(last4);
+																				}
+																			});
+																			throw thrown6;
+																		} finally {
+																			if (!unwound6) {
+																				if (live12) {
+																					dropGlue8(last4);
+																				}
+																			}
+																		}
+																	}
+																} catch (thrown7) {
+																	unwound7 = true;
+																	unwinding(thrown7, () => {
+																		if (live10) {
+																			dropGlue8(last3);
+																		}
+																	});
+																	throw thrown7;
+																} finally {
+																	if (!unwound7) {
+																		if (live10) {
+																			dropGlue8(last3);
+																		}
+																	}
+																}
+															}
+														} catch (thrown8) {
+															unwound8 = true;
+															unwinding(thrown8, () => {
+																if (live6) {
+																	dropGlue8(next6);
+																}
+															});
+															throw thrown8;
+														} finally {
+															if (!unwound8) {
+																if (live6) {
+																	dropGlue8(next6);
+																}
+															}
+														}
+													}
+												} catch (thrown9) {
+													unwound9 = true;
+													unwinding(thrown9, () => {
+														if (live5) {
+															dropGlue8(found2);
+														}
+													});
+													throw thrown9;
+												} finally {
+													if (!unwound9) {
+														if (live5) {
+															dropGlue8(found2);
+														}
+													}
+												}
+											}
+										} catch (thrown10) {
+											unwound10 = true;
+											unwinding(thrown10, () => {
+												if (live4) {
+													dropGlue7(louds);
+												}
+											});
+											throw thrown10;
+										} finally {
+											if (!unwound10) {
+												if (live4) {
+													dropGlue7(louds);
+												}
+											}
+										}
+									}
+								} catch (thrown11) {
+									unwound11 = true;
+									unwinding(thrown11, () => {
+										if (live3) {
+											dropGlue8(last2);
+										}
+									});
+									throw thrown11;
+								} finally {
+									if (!unwound11) {
+										if (live3) {
+											dropGlue8(last2);
+										}
+									}
+								}
+							}
+						} catch (thrown12) {
+							unwound12 = true;
+							unwinding(thrown12, () => {
+								dropGlue8(missing);
+							});
+							throw thrown12;
+						} finally {
+							if (!unwound12) {
+								dropGlue8(missing);
+							}
+						}
+					}
+				} catch (thrown13) {
+					unwound13 = true;
+					unwinding(thrown13, () => {
+						if (live2) {
+							dropGlue8(found);
+						}
+					});
+					throw thrown13;
+				} finally {
+					if (!unwound13) {
+						if (live2) {
+							dropGlue8(found);
+						}
+					}
+				}
+			}
+		} catch (thrown14) {
+			unwound14 = true;
+			unwinding(thrown14, () => {
+				if (live) {
+					dropGlue8(last);
+				}
+			});
+			throw thrown14;
+		} finally {
+			if (!unwound14) {
+				if (live) {
+					dropGlue8(last);
+				}
+			}
+		}
+	}
+}
+export function panicCaseItemDropInGenericCount(): undefined {
+	let v!: Arguments;
+	const args: [number] = [counted({ given: 0 } satisfies Fragiles, impl12, dropGlue11)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["counted ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseItemDropInNth(): undefined {
+	let fragiles: Fragiles = { given: 0 } satisfies Fragiles;
+	{
+		let unwound4 = false;
+		try {
+			const found: Option<Fragile> = Iter.nth(Iter.fromRecord(fragiles, {
+				next: (iterator: Fragiles) => {
+					return next5(iterator);
+				},
+				Item_drop: dropGlue4
+			}), 3, dropGlue4);
+			let live = true;
+			{
+				let unwound3 = false;
+				try {
+					let v!: Arguments;
+					live = false;
+					const held2: Option<Fragile> = found;
+					let s!: (arg0: Fragile) => number;
+					let live2 = true;
+					{
+						let unwound2 = false;
+						try {
+							s = (fragile: Fragile): number => {
+								{
+									let unwound = false;
+									try {
+										return fragile[0];
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
+											dropGlue4(fragile);
+										});
+										throw thrown;
+									} finally {
+										if (!unwound) {
+											dropGlue4(fragile);
+										}
+									}
+								}
+							};
+							live2 = false;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live2) {
+									dropGlue12(held2);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live2) {
+									dropGlue12(held2);
+								}
+							}
+						}
+					}
+					const args: [number] = [Option.mapOr(held2, 0, s)] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["found ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live) {
+							dropGlue12(found);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live) {
+							dropGlue12(found);
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue11(fragiles);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue11(fragiles);
+			}
+		}
+	}
+}

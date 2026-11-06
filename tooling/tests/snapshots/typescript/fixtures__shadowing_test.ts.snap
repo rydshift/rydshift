@@ -1,0 +1,376 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Fmt, print, some, panic, Result, ParseIntError } from "@rydshift/mirror";
+import type { Option, Arguments, Argument } from "@rydshift/mirror";
+export function basicShadow(): number {
+	const x: number = 5;
+	const x2: number = I32.Add.add(x, 10);
+	return I32.Mul.mul(x2, 2);
+}
+export function typeShadow(): number {
+	const x: string = "5";
+	const x2: number = Result.unwrap(I32.fromStr(x), ParseIntError.Debug);
+	return I32.Add.add(x2, 5);
+}
+export function nestedShadow(): number {
+	const x: number = 1;
+	let v!: number;
+	v = 10;
+	const result: number = v;
+	return I32.Add.add(x, result);
+}
+export function closureShadow(): number {
+	const x: number = 5;
+	const getX: () => number = (): number => {
+		return x;
+	};
+	const x2: number = 100;
+	return I32.Add.add(getX(), x2);
+}
+export function paramShadow(x: number): number {
+	const x2: number = I32.Mul.mul(x, 2);
+	return I32.Add.add(x2, 1);
+}
+export function loopShadow(): number {
+	let sum: number = 0;
+	loop: for (const item of [
+		1,
+		2,
+		3
+	] satisfies number[]) {
+		const x: number = item;
+		const x2: number = I32.Mul.mul(x, 10);
+		sum = I32.add(sum, x2);
+	}
+	return sum;
+}
+export function multiShadow(): number {
+	const a: number = 1;
+	const b: number = 2;
+	const a2: number = I32.Add.add(a, b);
+	const b2: number = I32.Add.add(a2, b);
+	const a3: number = I32.Add.add(a2, b2);
+	return I32.Add.add(a3, b2);
+}
+export function matchShadow(opt: Option<number>): number {
+	const x: number = 100;
+	let matched: boolean = false;
+	let x2!: number;
+	if (!matched && true && opt !== null && (x2 = opt, true)) {
+		matched = true;
+		return I32.Add.add(x2, 1);
+	}
+	if (!matched && true && opt === null) {
+		matched = true;
+		return x;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function runTests(): undefined {
+	let v!: Arguments;
+	const args: [number] = [basicShadow()] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["basic_shadow: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [typeShadow()] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["type_shadow: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [nestedShadow()] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["nested_shadow: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [closureShadow()] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["closure_shadow: ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number] = [paramShadow(5)] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["param_shadow(5): ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [loopShadow()] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["loop_shadow: ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number] = [multiShadow()] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["multi_shadow: ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number] = [matchShadow(some(10))] satisfies [number];
+	const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["match_shadow(Some(10)): ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [number] = [matchShadow(null)] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], I32.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["match_shadow(None): ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return;
+}
+export function main(): undefined {
+	runTests();
+	let v!: Arguments;
+	const args: [number] = [basicShadow()] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["basic_shadow() = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [typeShadow()] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["type_shadow() = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [nestedShadow()] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["nested_shadow() = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [closureShadow()] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], I32.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["closure_shadow() = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number] = [paramShadow(5)] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], I32.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["param_shadow(5) = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [paramShadow(10)] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], I32.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["param_shadow(10) = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number] = [paramShadow(-1)] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], I32.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["param_shadow(-1) = ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number] = [loopShadow()] satisfies [number];
+	const args16: Argument[] = [Fmt.arg(args15[0], I32.Debug.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["loop_shadow() = ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [number] = [multiShadow()] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], I32.Debug.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["multi_shadow() = ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [number] = [matchShadow(some(10))] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], I32.Debug.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["match_shadow(Some(10)) = ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [number] = [matchShadow(null)] satisfies [number];
+	const args22: Argument[] = [Fmt.arg(args21[0], I32.Debug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["match_shadow(None) = ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	return;
+}

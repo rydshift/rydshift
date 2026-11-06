@@ -1,0 +1,1795 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Usize, Bool, Str, Fmt, print, Vec, Cmp, some, unwrapSome, panic, unwinding, continued, continueUnwinding, Option, RangeInclusive, ref, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Iter } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, SortLayout } from "@rydshift/mirror";
+function dropGlue1<T>(value: TreeNode<T>, drop0?: (value: T) => void): void {
+	let failure!: unknown;
+	try {
+		if (drop0 !== void 0) {
+			drop0(value.value);
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue0(value.left, drop0);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	try {
+		dropGlue0(value.right, drop0);
+	} catch (error3) {
+		failure = continued(failure, error3);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue0<T>(value: Option<TreeNode<T>>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		dropGlue1(value, drop0);
+	}
+}
+function dropGlue5(value: Rc<RefCell<FamilyNode>>[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue2(element);
+	});
+}
+function dropGlue4(value: FamilyNode): void {
+	let failure!: unknown;
+	try {
+		Weak.drop(value.parent);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue5(value.children);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue3(value: RefCell<FamilyNode>): void {
+	dropGlue4(RefCell.intoInner(value));
+}
+function dropGlue2(value: Rc<RefCell<FamilyNode>>): void {
+	if (Rc.drop(value)) {
+		dropGlue3(value.value);
+	}
+}
+function dropGlue6(value: Option<Rc<RefCell<FamilyNode>>>): void {
+	if (value !== null) {
+		dropGlue2(value);
+	}
+}
+type ListNode = {
+	value: number;
+	next: Option<ListNode>;
+};
+export function fmt(self: ListNode, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "ListNode", ["value", "next"], [self.value, self.next], [I32.Debug, Option.Debug(impl0)]);
+}
+export const impl0 = { fmt: (arg0: ListNode, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+type List = {
+	head: Option<ListNode>;
+	len: number;
+};
+const List = {
+	push: function(self: List, value: number): undefined {
+		const s: number = value;
+		const place: List = self;
+		const value3: Option<ListNode> = some({
+			value: s,
+			next: Option.take(ref(() => {
+				return place.head;
+			}, (value2: Option<ListNode>) => {
+				place.head = value2;
+			}))
+		} satisfies ListNode);
+		self.head = value3;
+		self.len = Usize.add(self.len, 1);
+		return;
+	},
+	pop: function(self: List): Option<number> {
+		const place: List = self;
+		return Option.map(Option.take(ref(() => {
+			return place.head;
+		}, (value: Option<ListNode>) => {
+			place.head = value;
+		})), (node: ListNode): number => {
+			const place2: ListNode = node;
+			const value3: Option<ListNode> = Option.take(ref(() => {
+				return place2.next;
+			}, (value2: Option<ListNode>) => {
+				place2.next = value2;
+			}));
+			self.head = value3;
+			self.len = Usize.sub(self.len, 1);
+			return node.value;
+		});
+	},
+	reverse: function(self: List): undefined {
+		const place: List = self;
+		let current: Option<ListNode> = Option.take(ref(() => {
+			return place.head;
+		}, (value: Option<ListNode>) => {
+			place.head = value;
+		}));
+		let reversed: Option<ListNode> = null;
+		loop: while (true) {
+			let node!: ListNode;
+			if (true && current !== null && (node = current, true)) {
+				const place2: ListNode = node;
+				current = Option.take(ref(() => {
+					return place2.next;
+				}, (value2: Option<ListNode>) => {
+					place2.next = value2;
+				}));
+				node.next = reversed;
+				reversed = some(node);
+			} else {
+				break loop;
+			}
+		}
+		self.head = reversed;
+		return;
+	}
+};
+export function fmt2(self: List, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "List", ["head", "len"], [self.head, self.len], [Option.Debug(impl0), Usize.Debug]);
+}
+export const impl1 = { fmt: (arg0: List, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function default_(): List {
+	return {
+		head: Option.Default<ListNode>().default() satisfies Option<ListNode>,
+		len: Usize.Default.default()
+	} satisfies List;
+}
+export const impl2 = { default: () => {
+	return default_();
+} };
+type ListIter = {
+	next: Option<ListNode>;
+};
+export function next(self: ListIter): Option<number> {
+	return Option.map(self.next, (node: ListNode): number => {
+		const value: Option<ListNode> = Option.asDeref(node.next);
+		self.next = value;
+		return node.value;
+	});
+}
+export const impl4 = { next: (arg0: ListIter | Ref<ListIter>) => {
+	return next(deref(arg0));
+} };
+type ListIterMut = {
+	next: Option<ListNode>;
+};
+export function next2(self: ListIterMut): Option<Ref<number>> {
+	const place: ListIterMut = self;
+	return Option.map(Option.take(ref(() => {
+		return place.next;
+	}, (value: Option<ListNode>) => {
+		place.next = value;
+	})), (node: ListNode): Ref<number> => {
+		let v!: Ref<number>;
+		const place2: ListNode = node;
+		const value3: Option<ListNode> = Option.asMut(ref(() => {
+			return place2.next;
+		}, (value2: Option<ListNode>) => {
+			place2.next = value2;
+		}), false);
+		self.next = value3;
+		const place3: ListNode = node;
+		v = ref(() => {
+			return place3.value;
+		}, (value4: number) => {
+			place3.value = value4;
+		});
+		return v;
+	});
+}
+export const impl5 = { next: (arg0: ListIterMut | Ref<ListIterMut>) => {
+	return next2(deref(arg0));
+} };
+type ListIntoIter = {
+	0: List;
+};
+export function next3(self: ListIntoIter): Option<number> {
+	return List.pop(self[0]);
+}
+export const impl6 = { next: (arg0: ListIntoIter | Ref<ListIntoIter>) => {
+	return next3(deref(arg0));
+} };
+export function intoIter(self: List): ListIter {
+	return { next: Option.asDeref(self.head) } satisfies ListIter;
+}
+export const impl7 = {
+	intoIter: (arg0: List) => {
+		return intoIter(arg0);
+	},
+	intoIter_0: impl4
+};
+export function intoIter2(self: List): ListIterMut {
+	const place: List = self;
+	return { next: Option.asMut(ref(() => {
+		return place.head;
+	}, (value: Option<ListNode>) => {
+		place.head = value;
+	}), false) } satisfies ListIterMut;
+}
+export const impl8 = {
+	intoIter: (arg0: List) => {
+		return intoIter2(arg0);
+	},
+	intoIter_0: impl5
+};
+export function intoIter3(self: List): ListIntoIter {
+	return { 0: self } satisfies ListIntoIter;
+}
+export const impl9 = {
+	intoIter: (arg0: List) => {
+		return intoIter3(arg0);
+	},
+	intoIter_0: impl6
+};
+type TreeNode<T> = {
+	value: T;
+	left: Option<TreeNode<T>>;
+	right: Option<TreeNode<T>>;
+};
+export function fmt3<T>(self: TreeNode<T>, f: Formatter, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "TreeNode", [
+		"value",
+		"left",
+		"right"
+	], [
+		self.value,
+		self.left,
+		self.right
+	], [
+		dictionary1,
+		Option.Debug(impl10<T>(dictionary1, drop0)),
+		Option.Debug(impl10<T>(dictionary1, drop0))
+	]);
+}
+export function impl10<T>(dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): {
+	readonly fmt: (value: TreeNode<T>, formatter: Formatter) => unknown;
+} {
+	const record = { fmt: (arg0: TreeNode<T>, arg1: Formatter) => {
+		return fmt3<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+type SearchTree<T> = {
+	root: Option<TreeNode<T>>;
+};
+const SearchTree = {
+	insert: function<T>(self: SearchTree<T>, value: T, dictionary1: {
+		readonly cmp: (left: T, right: T) => OrderingType;
+	}, dictionary2: {
+		readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	}, dictionary3: {
+		readonly eq: (left: T, right: T) => boolean;
+	}, drop0?: (value: T) => void): boolean {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				const place: SearchTree<T> = self;
+				let link: Ref<Option<TreeNode<T>>> = ref(() => {
+					return place.root;
+				}, (value2: Option<TreeNode<T>>) => {
+					place.root = value2;
+				});
+				loop: while (true) {
+					let matched: boolean = false;
+					let node!: TreeNode<T>;
+					if (!matched && true && link.v !== null && (node = link.v, true)) {
+						matched = true;
+						let patternValue: OrderingType = dictionary1.cmp(value, node.value);
+						let matched2: boolean = false;
+						if (!matched2 && true && patternValue === Ordering.Less) {
+							matched2 = true;
+							const place2: TreeNode<T> = node;
+							link = ref(() => {
+								return place2.left;
+							}, (value3: Option<TreeNode<T>>) => {
+								place2.left = value3;
+							});
+						}
+						if (!matched2 && true && patternValue === Ordering.Greater) {
+							matched2 = true;
+							const place3: TreeNode<T> = node;
+							link = ref(() => {
+								return place3.right;
+							}, (value4: Option<TreeNode<T>>) => {
+								place3.right = value4;
+							});
+						}
+						if (!matched2 && true && patternValue === Ordering.Equal) {
+							matched2 = true;
+							return false;
+						}
+						if (!matched2) {
+							panic("internal error: entered unreachable code: no match arm matched");
+						}
+					}
+					if (!matched && true && link.v === null) {
+						matched = true;
+						live = false;
+						const value5: Option<TreeNode<T>> = some({
+							value,
+							left: null,
+							right: null
+						} satisfies TreeNode<T>);
+						const old: Option<TreeNode<T>> = link.v;
+						link.v = value5;
+						dropGlue0(old, drop0);
+						return true;
+					}
+					if (!matched) {
+						panic("internal error: entered unreachable code: no match arm matched");
+					}
+				}
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(value);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(value);
+						}
+					}
+				}
+			}
+		}
+	},
+	contains: function<T>(self: SearchTree<T>, value: T, dictionary1: {
+		readonly cmp: (left: T, right: T) => OrderingType;
+	}, dictionary2: {
+		readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	}, dictionary3: {
+		readonly eq: (left: T, right: T) => boolean;
+	}, drop0?: (value: T) => void): boolean {
+		let link: Option<TreeNode<T>> = Option.asDeref(self.root);
+		loop: while (true) {
+			let node!: TreeNode<T>;
+			if (true && link !== null && (node = link, true)) {
+				if (Cmp.lt(dictionary2, value, node.value)) {
+					link = Option.asDeref(node.left);
+				} else if (Cmp.gt(dictionary2, value, node.value)) {
+					link = Option.asDeref(node.right);
+				} else {
+					return true;
+				}
+			} else {
+				break loop;
+			}
+		}
+		return false;
+	},
+	values: function<T>(self: SearchTree<T>, dictionary1: {
+		readonly cmp: (left: T, right: T) => OrderingType;
+	}, dictionary2: {
+		readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	}, dictionary3: {
+		readonly eq: (left: T, right: T) => boolean;
+	}, layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
+		let values: T[] = Vec.new() satisfies T[];
+		walk<T>(Option.asDeref(self.root), values, drop0);
+		return values;
+	},
+	height: function<T>(self: SearchTree<T>, dictionary1: {
+		readonly cmp: (left: T, right: T) => OrderingType;
+	}, dictionary2: {
+		readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	}, dictionary3: {
+		readonly eq: (left: T, right: T) => boolean;
+	}, drop0?: (value: T) => void): number {
+		return height<T>(Option.asDeref(self.root), drop0);
+	},
+	min: function<T>(self: SearchTree<T>, dictionary1: {
+		readonly cmp: (left: T, right: T) => OrderingType;
+	}, dictionary2: {
+		readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	}, dictionary3: {
+		readonly eq: (left: T, right: T) => boolean;
+	}, drop0?: (value: T) => void): Option<T> {
+		const try_: Option<TreeNode<T>> = Option.asDeref(self.root);
+		if (try_ === null) {
+			return null;
+		}
+		let node: TreeNode<T> = unwrapSome<TreeNode<T>>(try_);
+		loop: while (true) {
+			let left!: TreeNode<T>;
+			let patternValue: Option<TreeNode<T>> = Option.asDeref(node.left);
+			if (true && patternValue !== null && (left = patternValue, true)) {
+				node = left;
+			} else {
+				break loop;
+			}
+		}
+		return some(node.value);
+	},
+	max: function<T>(self: SearchTree<T>, dictionary1: {
+		readonly cmp: (left: T, right: T) => OrderingType;
+	}, dictionary2: {
+		readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	}, dictionary3: {
+		readonly eq: (left: T, right: T) => boolean;
+	}, drop0?: (value: T) => void): Option<T> {
+		const try_: Option<TreeNode<T>> = Option.asDeref(self.root);
+		if (try_ === null) {
+			return null;
+		}
+		let node: TreeNode<T> = unwrapSome<TreeNode<T>>(try_);
+		loop: while (true) {
+			let right!: TreeNode<T>;
+			let patternValue: Option<TreeNode<T>> = Option.asDeref(node.right);
+			if (true && patternValue !== null && (right = patternValue, true)) {
+				node = right;
+			} else {
+				break loop;
+			}
+		}
+		return some(node.value);
+	},
+	remove: function<T>(self: SearchTree<T>, value: T, dictionary1: {
+		readonly cmp: (left: T, right: T) => OrderingType;
+	}, dictionary2: {
+		readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	}, dictionary3: {
+		readonly eq: (left: T, right: T) => boolean;
+	}, drop0?: (value: T) => void): boolean {
+		const place: SearchTree<T> = self;
+		return removeNode<T>(ref(() => {
+			return place.root;
+		}, (value2: Option<TreeNode<T>>) => {
+			place.root = value2;
+		}), value, dictionary1, dictionary2, dictionary3, drop0);
+	}
+};
+export function fmt4<T>(self: SearchTree<T>, f: Formatter, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "SearchTree", ["root"], [self.root], [Option.Debug(impl10<T>(dictionary1, drop0))]);
+}
+export function impl11<T>(dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): {
+	readonly fmt: (value: SearchTree<T>, formatter: Formatter) => unknown;
+} {
+	const record = { fmt: (arg0: SearchTree<T>, arg1: Formatter) => {
+		return fmt4<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+export function default_2<T>(dictionary1: {
+	readonly default: () => T;
+}, drop0?: (value: T) => void): SearchTree<T> {
+	return { root: Option.Default<TreeNode<T>>().default() satisfies Option<TreeNode<T>> } satisfies SearchTree<T>;
+}
+export function impl12<T>(dictionary1: {
+	readonly default: () => T;
+}, drop0?: (value: T) => void): {
+	readonly default: () => SearchTree<T>;
+} {
+	const record = { default: () => {
+		return default_2<T>(dictionary1, drop0);
+	} };
+	return record;
+}
+function walk<T>(node: Option<TreeNode<T>>, values: T[], drop0?: (value: T) => void): undefined {
+	let node2!: TreeNode<T>;
+	if (true && node !== null && (node2 = node, true)) {
+		walk<T>(Option.asDeref(node2.left), values, drop0);
+		Vec.push(values, node2.value);
+		walk<T>(Option.asDeref(node2.right), values, drop0);
+		return;
+	}
+}
+function height<T>(node: Option<TreeNode<T>>, drop0?: (value: T) => void): number {
+	return Option.mapOr(node, 0, (node2: TreeNode<T>): number => {
+		return Usize.Add.add(1, Usize.max(height<T>(Option.asDeref(node2.left), drop0), height<T>(Option.asDeref(node2.right), drop0)));
+	});
+}
+function takeMin<T>(link: Ref<Option<TreeNode<T>>>, drop0?: (value: T) => void): T {
+	if (Option.isSomeAnd(Option.asRef(link.v), (node: TreeNode<T>): boolean => {
+		return Option.isNone(node.left);
+	})) {
+		let node2: TreeNode<T> = Option.expect(Option.take(link), "minimum node exists");
+		let moved = false;
+		{
+			let unwound = false;
+			try {
+				const place: TreeNode<T> = node2;
+				const value2: Option<TreeNode<T>> = Option.take(ref(() => {
+					return place.right;
+				}, (value: Option<TreeNode<T>>) => {
+					place.right = value;
+				}));
+				const old: Option<TreeNode<T>> = link.v;
+				link.v = value2;
+				dropGlue0(old, drop0);
+				moved = true;
+				return node2.value;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					{
+						if (!moved) {
+							if (drop0 !== void 0) {
+								drop0(node2.value);
+							}
+						}
+						dropGlue0(node2.left, drop0);
+						dropGlue0(node2.right, drop0);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					{
+						if (!moved) {
+							if (drop0 !== void 0) {
+								drop0(node2.value);
+							}
+						}
+						dropGlue0(node2.left, drop0);
+						dropGlue0(node2.right, drop0);
+					}
+				}
+			}
+		}
+	} else {
+		const place2: TreeNode<T> = Option.expect(Option.asMut(link, false), "subtree exists");
+		return takeMin<T>(ref(() => {
+			return place2.left;
+		}, (value3: Option<TreeNode<T>>) => {
+			place2.left = value3;
+		}), drop0);
+	}
+}
+function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T) => boolean;
+}, drop0?: (value: T) => void): boolean {
+	let node!: TreeNode<T>;
+	if (!(true && link.v !== null && (node = link.v, true))) {
+		return false;
+	}
+	if (Cmp.lt(dictionary2, value, node.value)) {
+		const place: TreeNode<T> = node;
+		return removeNode<T>(ref(() => {
+			return place.left;
+		}, (value2: Option<TreeNode<T>>) => {
+			place.left = value2;
+		}), value, dictionary1, dictionary2, dictionary3, drop0);
+	}
+	if (Cmp.gt(dictionary2, value, node.value)) {
+		const place2: TreeNode<T> = node;
+		return removeNode<T>(ref(() => {
+			return place2.right;
+		}, (value3: Option<TreeNode<T>>) => {
+			place2.right = value3;
+		}), value, dictionary1, dictionary2, dictionary3, drop0);
+	}
+	let removed: TreeNode<T> = Option.expect(Option.take(link), "matched node exists");
+	let live = true;
+	{
+		let unwound5 = false;
+		try {
+			const place3: TreeNode<T> = removed;
+			const held: Option<TreeNode<T>> = Option.take(ref(() => {
+				return place3.left;
+			}, (value4: Option<TreeNode<T>>) => {
+				place3.left = value4;
+			}));
+			let s!: Option<TreeNode<T>>;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					const place4: TreeNode<T> = removed;
+					s = Option.take(ref(() => {
+						return place4.right;
+					}, (value5: Option<TreeNode<T>>) => {
+						place4.right = value5;
+					}));
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							dropGlue0(held, drop0);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							dropGlue0(held, drop0);
+						}
+					}
+				}
+			}
+			let patternValue: [Option<TreeNode<T>>, Option<TreeNode<T>>] = [held, s] satisfies [Option<TreeNode<T>>, Option<TreeNode<T>>];
+			let matched: boolean = false;
+			let right!: Option<TreeNode<T>>;
+			let live3 = false;
+			if (!matched && true && true && patternValue[0] === null && (right = patternValue[1], live3 = true, true)) {
+				{
+					let unwound2 = false;
+					try {
+						matched = true;
+						live3 = false;
+						const old: Option<TreeNode<T>> = link.v;
+						link.v = right;
+						dropGlue0(old, drop0);
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (live3) {
+								dropGlue0(right, drop0);
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (live3) {
+								dropGlue0(right, drop0);
+							}
+						}
+					}
+				}
+			}
+			let left!: Option<TreeNode<T>>;
+			let live4 = false;
+			if (!matched && true && (left = patternValue[0], live4 = true, true) && true && patternValue[1] === null) {
+				{
+					let unwound3 = false;
+					try {
+						matched = true;
+						live4 = false;
+						const old2: Option<TreeNode<T>> = link.v;
+						link.v = left;
+						dropGlue0(old2, drop0);
+					} catch (thrown3) {
+						unwound3 = true;
+						unwinding(thrown3, () => {
+							if (live4) {
+								dropGlue0(left, drop0);
+							}
+						});
+						throw thrown3;
+					} finally {
+						if (!unwound3) {
+							if (live4) {
+								dropGlue0(left, drop0);
+							}
+						}
+					}
+				}
+			}
+			let left2!: Option<TreeNode<T>>;
+			let live5 = false;
+			let right2!: Option<TreeNode<T>>;
+			let live6 = false;
+			if (!matched && true && (left2 = patternValue[0], live5 = true, true) && true && (right2 = patternValue[1], live6 = true, true) && true && patternValue[1] !== null && true) {
+				{
+					let unwound4 = false;
+					try {
+						matched = true;
+						live5 = false;
+						const old3: Option<TreeNode<T>> = removed.left;
+						removed.left = left2;
+						dropGlue0(old3, drop0);
+						live6 = false;
+						const old4: Option<TreeNode<T>> = removed.right;
+						removed.right = right2;
+						dropGlue0(old4, drop0);
+						const place5: TreeNode<T> = removed;
+						const value7: T = takeMin<T>(ref(() => {
+							return place5.right;
+						}, (value6: Option<TreeNode<T>>) => {
+							place5.right = value6;
+						}), drop0);
+						const old5: T = removed.value;
+						removed.value = value7;
+						if (drop0 !== void 0) {
+							drop0(old5);
+						}
+						live = false;
+						const value8: Option<TreeNode<T>> = some(removed);
+						const old6: Option<TreeNode<T>> = link.v;
+						link.v = value8;
+						dropGlue0(old6, drop0);
+					} catch (thrown4) {
+						unwound4 = true;
+						unwinding(thrown4, () => {
+							let failure!: unknown;
+							try {
+								if (live6) {
+									dropGlue0(right2, drop0);
+								}
+							} catch (error) {
+								failure = continued(failure, error);
+							}
+							try {
+								if (live5) {
+									dropGlue0(left2, drop0);
+								}
+							} catch (error2) {
+								failure = continued(failure, error2);
+							}
+							if (failure !== void 0) {
+								throw continueUnwinding(failure);
+							}
+						});
+						throw thrown4;
+					} finally {
+						if (!unwound4) {
+							let failure!: unknown;
+							try {
+								if (live6) {
+									dropGlue0(right2, drop0);
+								}
+							} catch (error) {
+								failure = continued(failure, error);
+							}
+							try {
+								if (live5) {
+									dropGlue0(left2, drop0);
+								}
+							} catch (error2) {
+								failure = continued(failure, error2);
+							}
+							if (failure !== void 0) {
+								throw continueUnwinding(failure);
+							}
+						}
+					}
+				}
+			}
+			if (!matched) {
+				panic("internal error: entered unreachable code: no match arm matched");
+			}
+			return true;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live) {
+					dropGlue1(removed, drop0);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live) {
+					dropGlue1(removed, drop0);
+				}
+			}
+		}
+	}
+}
+type FamilyNode = {
+	name: string;
+	parent: Weak<RefCell<FamilyNode>>;
+	children: Rc<RefCell<FamilyNode>>[];
+};
+export function fmt5(self: FamilyNode, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "FamilyNode", [
+		"name",
+		"parent",
+		"children"
+	], [
+		self.name,
+		self.parent,
+		self.children
+	], [
+		Str.Debug,
+		Weak.Debug,
+		Vec.Debug(Rc.Debug(RefCell.Debug(impl14)))
+	]);
+}
+export const impl14 = { fmt: (arg0: FamilyNode, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+function familyNode(name: string): Rc<RefCell<FamilyNode>> {
+	const s: string = name;
+	const held: Weak<RefCell<FamilyNode>> = Weak.new() satisfies Weak<RefCell<FamilyNode>>;
+	let s2!: Rc<RefCell<FamilyNode>>[];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s2 = Vec.new() satisfies Rc<RefCell<FamilyNode>>[];
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Weak.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Weak.drop(held);
+				}
+			}
+		}
+	}
+	return Rc.new(RefCell.new({
+		name: s,
+		parent: held,
+		children: s2
+	} satisfies FamilyNode));
+}
+function addChild(parent: Rc<RefCell<FamilyNode>>, child: Rc<RefCell<FamilyNode>>): undefined {
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			let tmp!: BorrowRefMut<FamilyNode> | undefined;
+			{
+				let unwound2 = false;
+				try {
+					const value: Weak<RefCell<FamilyNode>> = Rc.downgrade(parent);
+					let live2 = true;
+					{
+						let unwound = false;
+						try {
+							const t: BorrowRefMut<FamilyNode> = RefCell.borrowMut(child.value);
+							tmp = t;
+							const place: FamilyNode = t.v;
+							live2 = false;
+							const old: Weak<RefCell<FamilyNode>> = place.parent;
+							place.parent = value;
+							Weak.drop(old);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
+									Weak.drop(value);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live2) {
+									Weak.drop(value);
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							BorrowRefMut.drop(tmp);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							BorrowRefMut.drop(tmp);
+						}
+					}
+				}
+			}
+			let tmp2!: BorrowRefMut<FamilyNode> | undefined;
+			{
+				let unwound3 = false;
+				try {
+					const t2: BorrowRefMut<FamilyNode> = RefCell.borrowMut(parent.value);
+					tmp2 = t2;
+					const s: Rc<RefCell<FamilyNode>>[] = t2.v.children;
+					live = false;
+					Vec.push(s, child);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (tmp2 !== void 0) {
+							BorrowRefMut.drop(tmp2);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (tmp2 !== void 0) {
+							BorrowRefMut.drop(tmp2);
+						}
+					}
+				}
+			}
+			return;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					dropGlue2(child);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					dropGlue2(child);
+				}
+			}
+		}
+	}
+}
+function pathToRoot(start: Rc<RefCell<FamilyNode>>): string[] {
+	let path: string[] = Vec.new() satisfies string[];
+	let current: Option<Rc<RefCell<FamilyNode>>> = some(Rc.Clone<RefCell<FamilyNode>>().clone(start));
+	let moved = false;
+	{
+		let unwound5 = false;
+		try {
+			loop: while (true) {
+				let node!: Rc<RefCell<FamilyNode>>;
+				if (true && current !== null && (node = current, true)) {
+					{
+						let unwound4 = false;
+						try {
+							moved = true;
+							let tmp!: BorrowRef<FamilyNode> | undefined;
+							{
+								let unwound = false;
+								try {
+									const s: string[] = path;
+									const t: BorrowRef<FamilyNode> = RefCell.borrow(node.value);
+									tmp = t;
+									Vec.push(s, Str.Clone.clone(t.v.name));
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (tmp !== void 0) {
+											BorrowRef.drop(tmp);
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (tmp !== void 0) {
+											BorrowRef.drop(tmp);
+										}
+									}
+								}
+							}
+							let tmp2!: BorrowRef<FamilyNode> | undefined;
+							{
+								let unwound3 = false;
+								try {
+									const t2: BorrowRef<FamilyNode> = RefCell.borrow(node.value);
+									tmp2 = t2;
+									const old: Option<Rc<RefCell<FamilyNode>>> = current;
+									current = Weak.upgrade(t2.v.parent);
+									{
+										let unwound2 = false;
+										try {
+											if (old !== null) {
+												if (!moved) {
+													dropGlue2(old);
+												}
+											} else {
+												dropGlue6(old);
+											}
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												moved = false;
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												moved = false;
+											}
+										}
+									}
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (tmp2 !== void 0) {
+											BorrowRef.drop(tmp2);
+										}
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (tmp2 !== void 0) {
+											BorrowRef.drop(tmp2);
+										}
+									}
+								}
+							}
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								dropGlue2(node);
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								dropGlue2(node);
+							}
+						}
+					}
+				} else {
+					break loop;
+				}
+			}
+			return path;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (current !== null) {
+					if (!moved) {
+						dropGlue2(current);
+					}
+				} else {
+					dropGlue6(current);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (current !== null) {
+					if (!moved) {
+						dropGlue2(current);
+					}
+				} else {
+					dropGlue6(current);
+				}
+			}
+		}
+	}
+}
+function siblingCount(node: Rc<RefCell<FamilyNode>>): number {
+	let tmp!: BorrowRef<FamilyNode> | undefined;
+	{
+		let unwound4 = false;
+		try {
+			const t: BorrowRef<FamilyNode> = RefCell.borrow(node.value);
+			tmp = t;
+			const held: Option<Rc<RefCell<FamilyNode>>> = Weak.upgrade(t.v.parent);
+			let s!: (arg0: Rc<RefCell<FamilyNode>>) => number;
+			let live = true;
+			{
+				let unwound3 = false;
+				try {
+					s = (parent: Rc<RefCell<FamilyNode>>): number => {
+						{
+							let unwound2 = false;
+							try {
+								let tmp2!: BorrowRef<FamilyNode> | undefined;
+								{
+									let unwound = false;
+									try {
+										const t2: BorrowRef<FamilyNode> = RefCell.borrow(parent.value);
+										tmp2 = t2;
+										return Usize.saturatingSub(Vec.len(t2.v.children), 1);
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
+											if (tmp2 !== void 0) {
+												BorrowRef.drop(tmp2);
+											}
+										});
+										throw thrown;
+									} finally {
+										if (!unwound) {
+											if (tmp2 !== void 0) {
+												BorrowRef.drop(tmp2);
+											}
+										}
+									}
+								}
+							} catch (thrown2) {
+								unwound2 = true;
+								unwinding(thrown2, () => {
+									dropGlue2(parent);
+								});
+								throw thrown2;
+							} finally {
+								if (!unwound2) {
+									dropGlue2(parent);
+								}
+							}
+						}
+					};
+					live = false;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live) {
+							dropGlue6(held);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live) {
+							dropGlue6(held);
+						}
+					}
+				}
+			}
+			return Option.mapOr(held, 0, s);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (tmp !== void 0) {
+					BorrowRef.drop(tmp);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (tmp !== void 0) {
+					BorrowRef.drop(tmp);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let list: List = impl2.default();
+	loop: for (const item of RangeInclusive.new(1, 5, I32)) {
+		const value: number = item;
+		List.push(list, value);
+	}
+	let v!: Arguments;
+	const args: [number[], number] = [Iter.collectVec(Iter.copied(Iter.fromRecord(intoIter(list), { next: (iterator: ListIter) => {
+		return next(iterator);
+	} }))), list.len] satisfies [number[], number];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"list ",
+		" len ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const iterator: ListIterMut = intoIter2(list);
+	loop2: for (const item2 of Iter.fromRecord(iterator, { next: (iterator: ListIterMut) => {
+		return next2(iterator);
+	} })) {
+		const value3: Ref<number> = item2;
+		value3.v = I32.mul(value3.v, 10);
+	}
+	List.reverse(list);
+	let v2!: Arguments;
+	const args3: [number[]] = [Iter.collectVec(Iter.copied(Iter.fromRecord(intoIter(list), { next: (iterator: ListIter) => {
+		return next(iterator);
+	} })))] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["reversed ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Option<number>, number] = [List.pop(list), list.len] satisfies [Option<number>, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"pop ",
+		" remaining ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number[]] = [Iter.collectVec(Iter.fromRecord(intoIter3(list), { next: (iterator: ListIntoIter) => {
+		return next3(iterator);
+	} }))] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["owned ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let tree: SearchTree<number> = impl12<number>(I32.Default).default();
+	loop3: for (const item3 of [
+		8,
+		3,
+		10,
+		1,
+		6,
+		14,
+		4,
+		7,
+		13
+	] satisfies number[]) {
+		const value5: number = item3;
+		let v5!: Arguments;
+		const args9: [boolean, number] = [SearchTree.insert<number>(tree, value5, I32.Ord, I32.PartialOrd, I32.PartialEq), value5] satisfies [boolean, number];
+		const args10: Argument[] = [Fmt.arg(args9[1], I32.Display.fmt), Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+		v5 = Fmt.compose([
+			"insert ",
+			" ",
+			"\n"
+		], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+	}
+	let v6!: Arguments;
+	const args11: [boolean] = [SearchTree.insert<number>(tree, 6, I32.Ord, I32.PartialOrd, I32.PartialEq)] satisfies [boolean];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["duplicate ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number[]] = [SearchTree.values<number>(tree, I32.Ord, I32.PartialOrd, I32.PartialEq, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "&i32"
+	})] satisfies [number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["tree ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [boolean, boolean] = [SearchTree.contains<number>(tree, 7, I32.Ord, I32.PartialOrd, I32.PartialEq), SearchTree.contains<number>(tree, 9, I32.Ord, I32.PartialOrd, I32.PartialEq)] satisfies [boolean, boolean];
+	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt), Fmt.arg(args15[1], Bool.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"contains ",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [Option<number>, Option<number>, number] = [
+		SearchTree.min<number>(tree, I32.Ord, I32.PartialOrd, I32.PartialEq),
+		SearchTree.max<number>(tree, I32.Ord, I32.PartialOrd, I32.PartialEq),
+		SearchTree.height<number>(tree, I32.Ord, I32.PartialOrd, I32.PartialEq)
+	] satisfies [Option<number>, Option<number>, number];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args17[1], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args17[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"bounds ",
+		" ",
+		" height ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	loop4: for (const item4 of [
+		1,
+		14,
+		3,
+		8
+	] satisfies number[]) {
+		const value6: number = item4;
+		let v10!: Arguments;
+		const args19: [boolean, number[], number] = [
+			SearchTree.remove<number>(tree, value6, I32.Ord, I32.PartialOrd, I32.PartialEq),
+			SearchTree.values<number>(tree, I32.Ord, I32.PartialOrd, I32.PartialEq, {
+				size: 8,
+				copy: true,
+				freeze: true,
+				name: "&i32"
+			}),
+			value6
+		] satisfies [boolean, number[], number];
+		const args20: Argument[] = [
+			Fmt.arg(args19[2], I32.Display.fmt),
+			Fmt.arg(args19[0], Bool.Display.fmt),
+			Fmt.arg(args19[1], Vec.Debug(I32.Debug).fmt)
+		] satisfies Argument[];
+		v10 = Fmt.compose([
+			"remove ",
+			" ",
+			" ",
+			"\n"
+		], args20, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v10);
+	}
+	const root: Rc<RefCell<FamilyNode>> = familyNode("root");
+	{
+		let unwound6 = false;
+		try {
+			const left: Rc<RefCell<FamilyNode>> = familyNode("left");
+			let live = true;
+			{
+				let unwound5 = false;
+				try {
+					const right: Rc<RefCell<FamilyNode>> = familyNode("right");
+					{
+						let unwound4 = false;
+						try {
+							const leaf: Rc<RefCell<FamilyNode>> = familyNode("leaf");
+							{
+								let unwound3 = false;
+								try {
+									addChild(root, Rc.Clone<RefCell<FamilyNode>>().clone(left));
+									addChild(root, Rc.Clone<RefCell<FamilyNode>>().clone(right));
+									addChild(left, Rc.Clone<RefCell<FamilyNode>>().clone(leaf));
+									let v11!: Arguments;
+									const args21: [string[], number] = [pathToRoot(leaf), siblingCount(left)] satisfies [string[], number];
+									const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(Str.Debug).fmt), Fmt.arg(args21[1], Usize.Display.fmt)] satisfies Argument[];
+									v11 = Fmt.compose([
+										"path ",
+										" siblings ",
+										"\n"
+									], args22, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v11);
+									let v12!: Arguments;
+									const args23: [number, number] = [Rc.strongCount(root), Rc.weakCount(root)] satisfies [number, number];
+									const args24: Argument[] = [Fmt.arg(args23[0], Usize.Display.fmt), Fmt.arg(args23[1], Usize.Display.fmt)] satisfies Argument[];
+									v12 = Fmt.compose([
+										"counts root ",
+										" ",
+										"\n"
+									], args24, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v12);
+									let v13!: Arguments;
+									const args25: [number, number] = [Rc.strongCount(left), Rc.weakCount(left)] satisfies [number, number];
+									const args26: Argument[] = [Fmt.arg(args25[0], Usize.Display.fmt), Fmt.arg(args25[1], Usize.Display.fmt)] satisfies Argument[];
+									v13 = Fmt.compose([
+										"counts left ",
+										" ",
+										"\n"
+									], args26, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v13);
+									let tmp!: BorrowRefMut<FamilyNode> | undefined;
+									let tmp2!: Rc<RefCell<FamilyNode>> | undefined;
+									{
+										let unwound = false;
+										try {
+											const t: BorrowRefMut<FamilyNode> = RefCell.borrowMut(root.value);
+											tmp = t;
+											const t2: Rc<RefCell<FamilyNode>> = Vec.remove(t.v.children, 0);
+											tmp2 = t2;
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												let failure!: unknown;
+												try {
+													if (tmp2 !== void 0) {
+														dropGlue2(tmp2);
+													}
+												} catch (error) {
+													failure = continued(failure, error);
+												}
+												try {
+													if (tmp !== void 0) {
+														BorrowRefMut.drop(tmp);
+													}
+												} catch (error2) {
+													failure = continued(failure, error2);
+												}
+												if (failure !== void 0) {
+													throw continueUnwinding(failure);
+												}
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												let failure!: unknown;
+												try {
+													if (tmp2 !== void 0) {
+														dropGlue2(tmp2);
+													}
+												} catch (error) {
+													failure = continued(failure, error);
+												}
+												try {
+													if (tmp !== void 0) {
+														BorrowRefMut.drop(tmp);
+													}
+												} catch (error2) {
+													failure = continued(failure, error2);
+												}
+												if (failure !== void 0) {
+													throw continueUnwinding(failure);
+												}
+											}
+										}
+									}
+									live = false;
+									dropGlue2(left);
+									let tmp3!: BorrowRef<FamilyNode> | undefined;
+									let tmp4!: Option<Rc<RefCell<FamilyNode>>> | undefined;
+									{
+										let unwound2 = false;
+										try {
+											let v14!: Arguments;
+											const t3: BorrowRef<FamilyNode> = RefCell.borrow(leaf.value);
+											tmp3 = t3;
+											const t4: Option<Rc<RefCell<FamilyNode>>> = Weak.upgrade(t3.v.parent);
+											tmp4 = t4;
+											const args27: [boolean, string[]] = [Option.isSome(t4), pathToRoot(leaf)] satisfies [boolean, string[]];
+											const args28: Argument[] = [Fmt.arg(args27[0], Bool.Display.fmt), Fmt.arg(args27[1], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+											v14 = Fmt.compose([
+												"detached parent ",
+												" path ",
+												"\n"
+											], args28, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}, {
+												arg: 1,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v14);
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												let failure2!: unknown;
+												try {
+													if (tmp4 !== void 0) {
+														dropGlue6(tmp4);
+													}
+												} catch (error3) {
+													failure2 = continued(failure2, error3);
+												}
+												try {
+													if (tmp3 !== void 0) {
+														BorrowRef.drop(tmp3);
+													}
+												} catch (error4) {
+													failure2 = continued(failure2, error4);
+												}
+												if (failure2 !== void 0) {
+													throw continueUnwinding(failure2);
+												}
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												let failure2!: unknown;
+												try {
+													if (tmp4 !== void 0) {
+														dropGlue6(tmp4);
+													}
+												} catch (error3) {
+													failure2 = continued(failure2, error3);
+												}
+												try {
+													if (tmp3 !== void 0) {
+														BorrowRef.drop(tmp3);
+													}
+												} catch (error4) {
+													failure2 = continued(failure2, error4);
+												}
+												if (failure2 !== void 0) {
+													throw continueUnwinding(failure2);
+												}
+											}
+										}
+									}
+									return;
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										dropGlue2(leaf);
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										dropGlue2(leaf);
+									}
+								}
+							}
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								dropGlue2(right);
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								dropGlue2(right);
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (live) {
+							dropGlue2(left);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (live) {
+							dropGlue2(left);
+						}
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				dropGlue2(root);
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				dropGlue2(root);
+			}
+		}
+	}
+}

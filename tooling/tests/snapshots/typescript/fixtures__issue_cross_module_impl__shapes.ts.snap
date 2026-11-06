@@ -1,0 +1,92 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I64, U32, Fmt, format } from "@rydshift/mirror";
+import type { Option, Result, Arguments, Argument, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+import { Meter as Meter2 } from "./shapes.ts";
+import { FACTOR, bounded } from "./shapes/scaling.ts";
+import type { Level } from "./elsewhere.ts";
+export type Meter = {
+	reading: bigint;
+	calls: number;
+};
+export const Meter = {
+	level: function(self: Meter): Level {
+		const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(self.reading, 10n);
+		if (false || ordering === "Greater") {
+			return ({
+				tag: "High",
+				0: I64.sub(self.reading, 10n)
+			} satisfies Level) as Level;
+		} else {
+			return ({ tag: "Low" } satisfies Level) as Level;
+		}
+	},
+	make: function(reading: bigint): Meter {
+		return {
+			reading,
+			calls: 0
+		} satisfies Meter;
+	},
+	calls: function(self: Meter): number {
+		return self.calls;
+	},
+	summary: function(self: Meter): string {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [bigint, number] = [Meter2.scaled(self), Meter.calls(self)] satisfies [bigint, number];
+		const args2: Argument[] = [Fmt.arg(args[0], I64.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" read ",
+			" times"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	},
+	scaled: function(self: Meter): bigint {
+		return I64.Add.add(bounded(I64.Mul.mul(self.reading, FACTOR())), I64.cast(self.calls, "u32"));
+	},
+	read: function(self: Meter): bigint {
+		self.calls = U32.add(self.calls, 1);
+		return self.reading;
+	},
+	zero: function(): Meter {
+		return Meter.make(0n);
+	}
+};
+export function fmt(self: Meter, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Meter", ["reading", "calls"], [self.reading, self.calls], [I64.Debug, U32.Debug]);
+}
+export const impl0 = { fmt: (arg0: Meter, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Meter): Meter {
+	return {
+		reading: I64.Clone.clone(self.reading),
+		calls: U32.Clone.clone(self.calls)
+	} satisfies Meter;
+}
+export const impl1 = { clone: (arg0: Meter) => {
+	return clone(arg0);
+} };

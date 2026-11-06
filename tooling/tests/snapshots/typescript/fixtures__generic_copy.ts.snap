@@ -1,0 +1,660 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Isize, Fmt, Formatter, print, Vec, panic, Tuple, Range, ref } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, FmtError, SortLayout } from "@rydshift/mirror";
+export type Point = {
+	x: number;
+	y: number;
+};
+export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
+}
+export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Point): Point {
+	const copy: Point = self;
+	return {
+		x: copy.x,
+		y: copy.y
+	} satisfies Point;
+}
+export const impl2 = { clone: (arg0: Point) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Point): Point => {
+	const copy2: Point = value;
+	return {
+		x: copy2.x,
+		y: copy2.y
+	} satisfies Point;
+} };
+export function eq(self: Point, other: Point): boolean {
+	return I32.PartialEq.eq(self.x, other.x) && I32.PartialEq.eq(self.y, other.y);
+}
+export const impl5 = { eq: (arg0: Point, arg1: Point) => {
+	return eq(arg0, arg1);
+} };
+function duplicate<T>(value: T, dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}): [T, T] {
+	return [dictionary1.clone(value), dictionary1.clone(value)] satisfies [T, T];
+}
+function fill<T>(value: T, count: number, dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}, layout0: SortLayout | undefined): T[] {
+	let items: T[] = Vec.new() satisfies T[];
+	loop: for (const item of Range.new(0, count)) {
+		const _: number = item;
+		Vec.push(items, dictionary1.clone(value));
+	}
+	return items;
+}
+function swapPair<T>(pair: Ref<[T, T]>, dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}): undefined {
+	let first!: T;
+	let second!: T;
+	true && (first = dictionary1.clone(pair.v[0]), true) && (second = dictionary1.clone(pair.v[1]), true);
+	const value: [T, T] = [dictionary1.clone(second), dictionary1.clone(first)] satisfies [T, T];
+	pair.v = value;
+	return;
+}
+type Holder<T> = {
+	current: T;
+	previous: T;
+};
+const Holder = {
+	make: function<T>(value: T, dictionary1: {
+		readonly clone: (value: T) => T;
+	}, dictionary2: {
+		readonly clone: (value: T) => T;
+	}): Holder<T> {
+		return {
+			current: dictionary1.clone(value),
+			previous: dictionary1.clone(value)
+		} satisfies Holder<T>;
+	},
+	set: function<T>(self: Holder<T>, value: T, dictionary1: {
+		readonly clone: (value: T) => T;
+	}, dictionary2: {
+		readonly clone: (value: T) => T;
+	}): undefined {
+		const value2: T = dictionary1.clone(self.current);
+		self.previous = value2;
+		const value3: T = dictionary1.clone(value);
+		self.current = value3;
+		return;
+	}
+};
+export function main(): undefined {
+	let left!: Point;
+	let right!: Point;
+	let patternValue: [Point, Point] = duplicate<Point>({
+		x: 1,
+		y: 2
+	} satisfies Point, impl3, impl2);
+	true && (left = function(): Point {
+		const copy2: Point = patternValue[0];
+		return {
+			x: copy2.x,
+			y: copy2.y
+		} satisfies Point;
+	}(), true) && (right = function(): Point {
+		const copy4: Point = patternValue[1];
+		return {
+			x: copy4.x,
+			y: copy4.y
+		} satisfies Point;
+	}(), true);
+	left.x = 10;
+	let v!: Arguments;
+	const args: [Point, Point] = [left, right] satisfies [Point, Point];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt), Fmt.arg(args[1], impl0.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"duplicate = ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let points: Point[] = fill<Point>({
+		x: 0,
+		y: 0
+	} satisfies Point, 3, impl3, impl2, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "fixtures::generic_copy::Point"
+	});
+	Vec.index(points, 0).x = 7;
+	let v2!: Arguments;
+	const args3: [Point[]] = [points] satisfies [Point[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["fill = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let pair: [Point, Point] = [{
+		x: 1,
+		y: 1
+	} satisfies Point, {
+		x: 2,
+		y: 2
+	} satisfies Point] satisfies [Point, Point];
+	swapPair<Point>(ref(() => {
+		return pair;
+	}, (value: [Point, Point]) => {
+		pair = value;
+	}), impl3, impl2);
+	pair[0].y = 9;
+	let v3!: Arguments;
+	const args5: [[Point, Point]] = [pair] satisfies [[Point, Point]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[Point, Point]>([impl0, impl0]).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["swap = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let holder: Holder<Point> = Holder.make<Point>({
+		x: 3,
+		y: 3
+	} satisfies Point, impl3, impl2);
+	holder.current.x = 30;
+	let v4!: Arguments;
+	const args7: [Point, Point] = [holder.current, holder.previous] satisfies [Point, Point];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl0.fmt), Fmt.arg(args7[1], impl0.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"holder = ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	Holder.set<Point>(holder, {
+		x: 4,
+		y: 4
+	} satisfies Point, impl3, impl2);
+	holder.current.y = 40;
+	let v5!: Arguments;
+	const args9: [Point, Point] = [holder.current, holder.previous] satisfies [Point, Point];
+	const args10: Argument[] = [Fmt.arg(args9[0], impl0.fmt), Fmt.arg(args9[1], impl0.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"holder = ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const numbers: [number, number] = duplicate<number>(5, I32.Clone, I32.Clone);
+	let v6!: Arguments;
+	const args11: [[number, number]] = [numbers] satisfies [[number, number]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["numbers = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const original: Shape = ({
+		tag: "Segment",
+		from: {
+			x: 0,
+			y: 0
+		} satisfies Point,
+		to: {
+			x: 1,
+			y: 1
+		} satisfies Point
+	} satisfies Shape) as Shape;
+	const copyEnum: Shape = original;
+	let moved: Shape = copyEnum.tag === "Dot" ? function(): Shape {
+		const copy7: Point = (copyEnum as {
+			readonly 0: Point;
+		})[0];
+		return {
+			tag: "Dot",
+			0: {
+				x: copy7.x,
+				y: copy7.y
+			} satisfies Point
+		} satisfies Shape;
+	}() : copyEnum.tag === "Segment" ? function(): Shape {
+		const copy5: Point = (copyEnum as {
+			readonly from: Point;
+		}).from;
+		const copy6: Point = (copyEnum as {
+			readonly to: Point;
+		}).to;
+		return {
+			tag: "Segment",
+			from: {
+				x: copy5.x,
+				y: copy5.y
+			} satisfies Point,
+			to: {
+				x: copy6.x,
+				y: copy6.y
+			} satisfies Point
+		} satisfies Shape;
+	}() : { tag: "Empty" } satisfies Shape;
+	let from!: Point;
+	let patternValue2: Shape = moved;
+	if (true && patternValue2.tag === "Segment" && (from = patternValue2.from, true)) {
+		from.x = 5;
+	}
+	let v7!: Arguments;
+	const args13: [Shape, Shape, Shape] = [
+		({ tag: "Empty" } satisfies Shape) as Shape,
+		original,
+		moved
+	] satisfies [Shape, Shape, Shape];
+	const args14: Argument[] = [
+		Fmt.arg(args13[1], impl7.fmt),
+		Fmt.arg(args13[2], impl7.fmt),
+		Fmt.arg(args13[0], impl7.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"enum copy = ",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	const dot: Shape = ({
+		tag: "Dot",
+		0: {
+			x: 2,
+			y: 2
+		} satisfies Point
+	} satisfies Shape) as Shape;
+	const copyEnum2: Shape = dot;
+	let otherDot: Shape = copyEnum2.tag === "Dot" ? function(): Shape {
+		const copy10: Point = (copyEnum2 as {
+			readonly 0: Point;
+		})[0];
+		return {
+			tag: "Dot",
+			0: {
+				x: copy10.x,
+				y: copy10.y
+			} satisfies Point
+		} satisfies Shape;
+	}() : copyEnum2.tag === "Segment" ? function(): Shape {
+		const copy8: Point = (copyEnum2 as {
+			readonly from: Point;
+		}).from;
+		const copy9: Point = (copyEnum2 as {
+			readonly to: Point;
+		}).to;
+		return {
+			tag: "Segment",
+			from: {
+				x: copy8.x,
+				y: copy8.y
+			} satisfies Point,
+			to: {
+				x: copy9.x,
+				y: copy9.y
+			} satisfies Point
+		} satisfies Shape;
+	}() : { tag: "Empty" } satisfies Shape;
+	let point!: Point;
+	let patternValue3: Shape = otherDot;
+	if (true && patternValue3.tag === "Dot" && (point = patternValue3[0], true)) {
+		point.y = 8;
+	}
+	let v8!: Arguments;
+	const args15: [Shape, Shape] = [dot, otherDot] satisfies [Shape, Shape];
+	const args16: Argument[] = [Fmt.arg(args15[0], impl7.fmt), Fmt.arg(args15[1], impl7.fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"enum copy = ",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let first!: Point[];
+	let second!: Point[];
+	let patternValue4: [Point[], Point[]] = both<Point>([{
+		x: 1,
+		y: 1
+	} satisfies Point, {
+		x: 2,
+		y: 2
+	} satisfies Point] satisfies Point[], impl3, impl2);
+	true && (first = patternValue4[0].map((element: Point): Point => {
+		const copy11: Point = element;
+		return {
+			x: copy11.x,
+			y: copy11.y
+		} satisfies Point;
+	}), true) && (second = patternValue4[1].map((element2: Point): Point => {
+		const copy12: Point = element2;
+		return {
+			x: copy12.x,
+			y: copy12.y
+		} satisfies Point;
+	}), true);
+	Vec.indexMut(first, 0).v.x = 50;
+	let v9!: Arguments;
+	const args17: [Point[], Point[]] = [first, second] satisfies [Point[], Point[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(impl0).fmt), Fmt.arg(args17[1], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"arrays = ",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return;
+}
+export type Shape = {
+	readonly tag: "Dot";
+	0: Point;
+} | {
+	readonly tag: "Segment";
+	from: Point;
+	to: Point;
+} | {
+	readonly tag: "Empty";
+};
+export function fmt2(self: Shape, f: Formatter): Result<undefined, FmtError> {
+	let matched: boolean = false;
+	let __self0!: Point;
+	if (!matched && true && self.tag === "Dot" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Dot", [__self0], [impl0]);
+	}
+	let __self0_2!: Point;
+	let __self1!: Point;
+	if (!matched && true && self.tag === "Segment" && (__self0_2 = self.from, true) && (__self1 = self.to, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Segment", ["from", "to"], [__self0_2, __self1], [impl0, impl0]);
+	}
+	if (!matched && true && self.tag === "Empty") {
+		matched = true;
+		return Formatter.writeStr(f, "Empty");
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl7 = { fmt: (arg0: Shape, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function clone2(self: Shape): Shape {
+	const copyEnum: Shape = self;
+	return copyEnum.tag === "Dot" ? function(): Shape {
+		const copy3: Point = (copyEnum as {
+			readonly 0: Point;
+		})[0];
+		return {
+			tag: "Dot",
+			0: {
+				x: copy3.x,
+				y: copy3.y
+			} satisfies Point
+		} satisfies Shape;
+	}() : copyEnum.tag === "Segment" ? function(): Shape {
+		const copy: Point = (copyEnum as {
+			readonly from: Point;
+		}).from;
+		const copy2: Point = (copyEnum as {
+			readonly to: Point;
+		}).to;
+		return {
+			tag: "Segment",
+			from: {
+				x: copy.x,
+				y: copy.y
+			} satisfies Point,
+			to: {
+				x: copy2.x,
+				y: copy2.y
+			} satisfies Point
+		} satisfies Shape;
+	}() : { tag: "Empty" } satisfies Shape;
+}
+export const impl9 = { clone: (arg0: Shape) => {
+	return clone2(arg0);
+} };
+export const impl10 = { clone: (value: Shape): Shape => {
+	const copyEnum2: Shape = value;
+	return copyEnum2.tag === "Dot" ? function(): Shape {
+		const copy6: Point = (copyEnum2 as {
+			readonly 0: Point;
+		})[0];
+		return {
+			tag: "Dot",
+			0: {
+				x: copy6.x,
+				y: copy6.y
+			} satisfies Point
+		} satisfies Shape;
+	}() : copyEnum2.tag === "Segment" ? function(): Shape {
+		const copy4: Point = (copyEnum2 as {
+			readonly from: Point;
+		}).from;
+		const copy5: Point = (copyEnum2 as {
+			readonly to: Point;
+		}).to;
+		return {
+			tag: "Segment",
+			from: {
+				x: copy4.x,
+				y: copy4.y
+			} satisfies Point,
+			to: {
+				x: copy5.x,
+				y: copy5.y
+			} satisfies Point
+		} satisfies Shape;
+	}() : { tag: "Empty" } satisfies Shape;
+} };
+export function eq2(self: Shape, other: Shape): boolean {
+	const enum_: Shape = self;
+	const s: number = enum_.tag === "Dot" ? 0 : enum_.tag === "Segment" ? 1 : 2;
+	const enum_2: Shape = other;
+	let b: boolean = Isize.PartialEq.eq(s, enum_2.tag === "Dot" ? 0 : enum_2.tag === "Segment" ? 1 : 2);
+	let v!: boolean;
+	let __self0!: Point;
+	let __arg10!: Point;
+	let __self0_2!: Point;
+	let __self1!: Point;
+	let __arg10_2!: Point;
+	let __arg11!: Point;
+	if (b) {
+		let patternValue: [Shape, Shape] = [self, other] satisfies [Shape, Shape];
+		let matched: boolean = false;
+		if (!matched && true && true && patternValue[0].tag === "Dot" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Dot" && (__arg10 = patternValue[1][0], true)) {
+			matched = true;
+			v = impl5.eq(__self0, __arg10);
+		}
+		if (!matched && true && true && patternValue[0].tag === "Segment" && (__self0_2 = patternValue[0].from, true) && (__self1 = patternValue[0].to, true) && true && patternValue[1].tag === "Segment" && (__arg10_2 = patternValue[1].from, true) && (__arg11 = patternValue[1].to, true)) {
+			matched = true;
+			v = impl5.eq(__self0_2, __arg10_2) && impl5.eq(__self1, __arg11);
+		}
+		if (!matched && true) {
+			matched = true;
+			v = true;
+		}
+		if (!matched) {
+			v = panic("internal error: entered unreachable code: no match arm matched");
+		}
+		b = v;
+	}
+	return b;
+}
+export const impl12 = { eq: (arg0: Shape, arg1: Shape) => {
+	return eq2(arg0, arg1);
+} };
+function both<T>(items: T[], dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T) => T;
+}): [T[], T[]] {
+	const copy: T[] = items.map((element: T): T => {
+		return dictionary1.clone(element);
+	});
+	return [items.map((element2: T): T => {
+		return dictionary1.clone(element2);
+	}), copy.map((element3: T): T => {
+		return dictionary1.clone(element3);
+	})] satisfies [T[], T[]];
+}

@@ -1,0 +1,1109 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Bool, Str, Fmt, format, print, Thread, Vec, panic, unwinding, Result, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+function dropGlue0(value: PoisonError<MutexGuard<number>>): void {
+	MutexGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue1(value: TryLockError<MutexGuard<number>>): void {
+	if (value.tag === "Poisoned") {
+		dropGlue0(value[0]);
+	}
+}
+function dropGlue2(value: PoisonError<RwLockWriteGuard<number>>): void {
+	RwLockWriteGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue4(value: PoisonError<MutexGuard<Loud>>): void {
+	MutexGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue3(value: Result<MutexGuard<Loud>, PoisonError<MutexGuard<Loud>>>): void {
+	if (value.ok) {
+		MutexGuard.drop(value.value);
+	} else {
+		dropGlue4(value.error);
+	}
+}
+function dropGlue5(value: PoisonError<MutexGuard<number[]>>): void {
+	MutexGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue6(value: TryLockError<MutexGuard<number[]>>): void {
+	if (value.tag === "Poisoned") {
+		dropGlue5(value[0]);
+	}
+}
+function dropGlue7(value: Result<MutexGuard<number[]>, TryLockError<MutexGuard<number[]>>>): void {
+	if (value.ok) {
+		MutexGuard.drop(value.value);
+	} else {
+		dropGlue6(value.error);
+	}
+}
+function dropGlue8(value: PoisonError<RwLockReadGuard<number>>): void {
+	RwLockReadGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue9(value: Witness): void {
+	drop(value);
+}
+function dropGlue10(value: Locker): void {
+	drop_2(value);
+}
+function dropGlue11(value: Reader): void {
+	drop_3(value);
+}
+function dropGlue12(value: LoudWitness): void {
+	drop_4(value);
+}
+type Witness = {
+	0: Mutex<number>;
+};
+export function drop(self: Witness): undefined {
+	let v!: Arguments;
+	const args: [boolean, Mutex<number>] = [Thread.panicking(), self[0]] satisfies [boolean, Mutex<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Mutex.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"drop sees ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let patternValue: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(self[0]);
+	let matched: boolean = false;
+	let guard!: MutexGuard<number>;
+	if (!matched && true && patternValue.ok && (guard = patternValue.value, true)) {
+		{
+			let unwound = false;
+			try {
+				matched = true;
+				let v2!: Arguments;
+				const args3: [number] = [guard.v] satisfies [number];
+				const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+				v2 = Fmt.compose(["ok ", "\n"], args4, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v2);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					MutexGuard.drop(guard);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					MutexGuard.drop(guard);
+				}
+			}
+		}
+	}
+	let error!: PoisonError<MutexGuard<number>>;
+	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+		{
+			let unwound2 = false;
+			try {
+				matched = true;
+				let v3!: Arguments;
+				const args5: [PoisonError<MutexGuard<number>>, PoisonError<MutexGuard<number>>] = [error, error] satisfies [PoisonError<MutexGuard<number>>, PoisonError<MutexGuard<number>>];
+				const args6: Argument[] = [Fmt.arg(args5[0], PoisonError.Debug.fmt), Fmt.arg(args5[1], PoisonError.Display.fmt)] satisfies Argument[];
+				v3 = Fmt.compose([
+					"err ",
+					" ",
+					"\n"
+				], args6, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}, {
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v3);
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					dropGlue0(error);
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					dropGlue0(error);
+				}
+			}
+		}
+	}
+	if (!matched) {
+		panic("internal error: entered unreachable code: no match arm matched");
+	}
+	let patternValue2: Result<MutexGuard<number>, TryLockError<MutexGuard<number>>> = Mutex.tryLock(self[0]);
+	let matched2: boolean = false;
+	let guard2!: MutexGuard<number>;
+	if (!matched2 && true && patternValue2.ok && (guard2 = patternValue2.value, true)) {
+		{
+			let unwound3 = false;
+			try {
+				matched2 = true;
+				let v4!: Arguments;
+				const args7: [number] = [guard2.v] satisfies [number];
+				const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
+				v4 = Fmt.compose(["try ok ", "\n"], args8, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v4);
+			} catch (thrown3) {
+				unwound3 = true;
+				unwinding(thrown3, () => {
+					MutexGuard.drop(guard2);
+				});
+				throw thrown3;
+			} finally {
+				if (!unwound3) {
+					MutexGuard.drop(guard2);
+				}
+			}
+		}
+	}
+	let error2!: TryLockError<MutexGuard<number>>;
+	if (!matched2 && true && !patternValue2.ok && (error2 = patternValue2.error, true)) {
+		{
+			let unwound4 = false;
+			try {
+				matched2 = true;
+				let v5!: Arguments;
+				const args9: [TryLockError<MutexGuard<number>>, TryLockError<MutexGuard<number>>] = [error2, error2] satisfies [TryLockError<MutexGuard<number>>, TryLockError<MutexGuard<number>>];
+				const args10: Argument[] = [Fmt.arg(args9[0], TryLockError.Debug.fmt), Fmt.arg(args9[1], TryLockError.Display.fmt)] satisfies Argument[];
+				v5 = Fmt.compose([
+					"try err ",
+					" ",
+					"\n"
+				], args10, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}, {
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v5);
+			} catch (thrown4) {
+				unwound4 = true;
+				unwinding(thrown4, () => {
+					dropGlue1(error2);
+				});
+				throw thrown4;
+			} finally {
+				if (!unwound4) {
+					dropGlue1(error2);
+				}
+			}
+		}
+	}
+	if (!matched2) {
+		panic("internal error: entered unreachable code: no match arm matched");
+	}
+	let v6!: Arguments;
+	const args11: [Mutex<number>] = [self[0]] satisfies [Mutex<number>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Mutex.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["after ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+type Locker = {
+	0: Mutex<number>;
+};
+export function drop_2(self: Locker): undefined {
+	const operand: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(self[0]);
+	let v!: MutexGuard<number>;
+	{
+		let unwound = false;
+		try {
+			v = Result.unwrap(operand, PoisonError.Debug);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					dropGlue0(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					dropGlue0(operand.error);
+				}
+			}
+		}
+	}
+	const guard: MutexGuard<number> = v;
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			let v2!: Arguments;
+			const args: [number] = [guard.v] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["locker sees ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			live = false;
+			MutexGuard.drop(guard);
+			let v3!: Arguments;
+			const args3: [Mutex<number>] = [self[0]] satisfies [Mutex<number>];
+			const args4: Argument[] = [Fmt.arg(args3[0], Mutex.Debug(I32.Debug).fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["locker leaves ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					MutexGuard.drop(guard);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					MutexGuard.drop(guard);
+				}
+			}
+		}
+	}
+}
+type Reader = {
+	0: RwLock<number>;
+};
+export function drop_3(self: Reader): undefined {
+	let v!: Arguments;
+	const args: [boolean, RwLock<number>] = [Thread.panicking(), self[0]] satisfies [boolean, RwLock<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], RwLock.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"reader sees ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let patternValue: Result<RwLockWriteGuard<number>, PoisonError<RwLockWriteGuard<number>>> = RwLock.write(self[0]);
+	let matched: boolean = false;
+	let guard!: RwLockWriteGuard<number>;
+	if (!matched && true && patternValue.ok && (guard = patternValue.value, true)) {
+		{
+			let unwound = false;
+			try {
+				matched = true;
+				let v2!: Arguments;
+				const args3: [number] = [guard.v] satisfies [number];
+				const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+				v2 = Fmt.compose(["write ok ", "\n"], args4, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v2);
+				return;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					RwLockWriteGuard.drop(guard);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					RwLockWriteGuard.drop(guard);
+				}
+			}
+		}
+	}
+	let error!: PoisonError<RwLockWriteGuard<number>>;
+	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+		{
+			let unwound2 = false;
+			try {
+				matched = true;
+				let v3!: Arguments;
+				const args5: [PoisonError<RwLockWriteGuard<number>>, PoisonError<RwLockWriteGuard<number>>] = [error, error] satisfies [PoisonError<RwLockWriteGuard<number>>, PoisonError<RwLockWriteGuard<number>>];
+				const args6: Argument[] = [Fmt.arg(args5[0], PoisonError.Debug.fmt), Fmt.arg(args5[1], PoisonError.Display.fmt)] satisfies Argument[];
+				v3 = Fmt.compose([
+					"write err ",
+					" ",
+					"\n"
+				], args6, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}, {
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v3);
+				return;
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					dropGlue2(error);
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					dropGlue2(error);
+				}
+			}
+		}
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+type Loud = {};
+export function fmt(self: Loud, _formatter: Formatter): Result<undefined, FmtError> {
+	panic(format(Fmt.compose(["loud"], [], [])));
+}
+export const impl3 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+type LoudWitness = {
+	0: Mutex<Loud>;
+};
+export function drop_4(self: LoudWitness): undefined {
+	let tmp!: Result<MutexGuard<Loud>, PoisonError<MutexGuard<Loud>>> | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: Result<MutexGuard<Loud>, PoisonError<MutexGuard<Loud>>> = Mutex.lock(self[0]);
+			tmp = t;
+			let patternValue: Result<MutexGuard<Loud>, PoisonError<MutexGuard<Loud>>> = t;
+			let matched: boolean = false;
+			if (!matched && true && patternValue.ok && true) {
+				matched = true;
+				print(Fmt.compose(["loud clean\n"], [], []));
+				return;
+			}
+			if (!matched && true && !patternValue.ok && true) {
+				matched = true;
+				print(Fmt.compose(["loud poisoned\n"], [], []));
+				return;
+			}
+			return panic("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue3(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue3(tmp);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [boolean] = [Thread.panicking()] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["panicking ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const values: Mutex<number[]> = Mutex.new([1, 2] satisfies number[]);
+	let v2!: Arguments;
+	const args3: [Mutex<number[]>] = [values] satisfies [Mutex<number[]>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Mutex.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const operand: Result<MutexGuard<number[]>, PoisonError<MutexGuard<number[]>>> = Mutex.lock(values);
+	let v3!: MutexGuard<number[]>;
+	{
+		let unwound = false;
+		try {
+			v3 = Result.unwrap(operand, PoisonError.Debug);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					dropGlue5(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					dropGlue5(operand.error);
+				}
+			}
+		}
+	}
+	const _guard: MutexGuard<number[]> = v3;
+	{
+		let unwound4 = false;
+		try {
+			let v4!: Arguments;
+			const args5: [Mutex<number[]>] = [values] satisfies [Mutex<number[]>];
+			const args6: Argument[] = [Fmt.arg(args5[0], Mutex.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			let temporary!: Result<MutexGuard<number[]>, TryLockError<MutexGuard<number[]>>>;
+			let live = false;
+			let moved = false;
+			{
+				let unwound3 = false;
+				try {
+					temporary = Mutex.tryLock(values);
+					live = true;
+					let patternValue: Result<MutexGuard<number[]>, TryLockError<MutexGuard<number[]>>> = temporary;
+					let matched: boolean = false;
+					if (!matched && true && patternValue.ok && true) {
+						matched = true;
+						print(Fmt.compose(["locked twice\n"], [], []));
+					}
+					let error!: TryLockError<MutexGuard<number[]>>;
+					if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+						{
+							let unwound2 = false;
+							try {
+								matched = true;
+								moved = true;
+								let v5!: Arguments;
+								const args7: [TryLockError<MutexGuard<number[]>>, TryLockError<MutexGuard<number[]>>] = [error, error] satisfies [TryLockError<MutexGuard<number[]>>, TryLockError<MutexGuard<number[]>>];
+								const args8: Argument[] = [Fmt.arg(args7[0], TryLockError.Debug.fmt), Fmt.arg(args7[1], TryLockError.Display.fmt)] satisfies Argument[];
+								v5 = Fmt.compose([
+									"",
+									" ",
+									"\n"
+								], args8, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}, {
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v5);
+							} catch (thrown2) {
+								unwound2 = true;
+								unwinding(thrown2, () => {
+									dropGlue6(error);
+								});
+								throw thrown2;
+							} finally {
+								if (!unwound2) {
+									dropGlue6(error);
+								}
+							}
+						}
+					}
+					if (!matched) {
+						panic("internal error: entered unreachable code: no match arm matched");
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live) {
+							if (!temporary.ok) {
+								if (!moved) {
+									dropGlue6(temporary.error);
+								}
+							} else {
+								dropGlue7(temporary);
+							}
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live) {
+							if (!temporary.ok) {
+								if (!moved) {
+									dropGlue6(temporary.error);
+								}
+							} else {
+								dropGlue7(temporary);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				MutexGuard.drop(_guard);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				MutexGuard.drop(_guard);
+			}
+		}
+	}
+	let v6!: Arguments;
+	const args9: [Result<number[], PoisonError<number[]>>] = [Mutex.intoInner(values)] satisfies [Result<number[], PoisonError<number[]>>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(Vec.Debug(I32.Debug), PoisonError.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const lock: RwLock<number> = RwLock.new(5);
+	const operand2: Result<RwLockWriteGuard<number>, PoisonError<RwLockWriteGuard<number>>> = RwLock.write(lock);
+	let v7!: RwLockWriteGuard<number>;
+	{
+		let unwound5 = false;
+		try {
+			v7 = Result.unwrap(operand2, PoisonError.Debug);
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (!operand2.ok) {
+					dropGlue2(operand2.error);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (!operand2.ok) {
+					dropGlue2(operand2.error);
+				}
+			}
+		}
+	}
+	const _writer: RwLockWriteGuard<number> = v7;
+	{
+		let unwound6 = false;
+		try {
+			let v8!: Arguments;
+			const args11: [RwLock<number>] = [lock] satisfies [RwLock<number>];
+			const args12: Argument[] = [Fmt.arg(args11[0], RwLock.Debug(I32.Debug).fmt)] satisfies Argument[];
+			v8 = Fmt.compose(["", "\n"], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				RwLockWriteGuard.drop(_writer);
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				RwLockWriteGuard.drop(_writer);
+			}
+		}
+	}
+	const operand3: Result<RwLockReadGuard<number>, PoisonError<RwLockReadGuard<number>>> = RwLock.read(lock);
+	let v9!: RwLockReadGuard<number>;
+	{
+		let unwound7 = false;
+		try {
+			v9 = Result.unwrap(operand3, PoisonError.Debug);
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				if (!operand3.ok) {
+					dropGlue8(operand3.error);
+				}
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				if (!operand3.ok) {
+					dropGlue8(operand3.error);
+				}
+			}
+		}
+	}
+	const _reader: RwLockReadGuard<number> = v9;
+	{
+		let unwound8 = false;
+		try {
+			let v10!: Arguments;
+			const args13: [RwLock<number>] = [lock] satisfies [RwLock<number>];
+			const args14: Argument[] = [Fmt.arg(args13[0], RwLock.Debug(I32.Debug).fmt)] satisfies Argument[];
+			v10 = Fmt.compose(["", "\n"], args14, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v10);
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				RwLockReadGuard.drop(_reader);
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				RwLockReadGuard.drop(_reader);
+			}
+		}
+	}
+	let v11!: Arguments;
+	const args15: [RwLock<number>] = [lock] satisfies [RwLock<number>];
+	const args16: Argument[] = [Fmt.arg(args15[0], RwLock.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	return;
+}
+export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
+	const mutex: Mutex<number> = Mutex.new(4);
+	const _witness: Witness = { 0: mutex } satisfies Witness;
+	{
+		let unwound3 = false;
+		try {
+			const operand: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(mutex);
+			let v!: MutexGuard<number>;
+			{
+				let unwound = false;
+				try {
+					v = Result.unwrap(operand, PoisonError.Debug);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (!operand.ok) {
+							dropGlue0(operand.error);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (!operand.ok) {
+							dropGlue0(operand.error);
+						}
+					}
+				}
+			}
+			const _guard: MutexGuard<number> = v;
+			{
+				let unwound2 = false;
+				try {
+					panic(format(Fmt.compose(["boom"], [], [])));
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						MutexGuard.drop(_guard);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						MutexGuard.drop(_guard);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue9(_witness);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue9(_witness);
+			}
+		}
+	}
+}
+export function panicCaseGuardTakenWhileUnwinding(): undefined {
+	const mutex: Mutex<number> = Mutex.new(1);
+	const _witness: Witness = { 0: mutex } satisfies Witness;
+	{
+		let unwound2 = false;
+		try {
+			const _locker: Locker = { 0: mutex } satisfies Locker;
+			{
+				let unwound = false;
+				try {
+					panic(format(Fmt.compose(["boom"], [], [])));
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue10(_locker);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue10(_locker);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue9(_witness);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue9(_witness);
+			}
+		}
+	}
+}
+export function panicCaseRwlockPoisonedByWriter(): undefined {
+	const lock: RwLock<number> = RwLock.new(7);
+	const _reader: Reader = { 0: lock } satisfies Reader;
+	{
+		let unwound3 = false;
+		try {
+			const operand: Result<RwLockWriteGuard<number>, PoisonError<RwLockWriteGuard<number>>> = RwLock.write(lock);
+			let v!: RwLockWriteGuard<number>;
+			{
+				let unwound = false;
+				try {
+					v = Result.unwrap(operand, PoisonError.Debug);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (!operand.ok) {
+							dropGlue2(operand.error);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (!operand.ok) {
+							dropGlue2(operand.error);
+						}
+					}
+				}
+			}
+			const _writer: RwLockWriteGuard<number> = v;
+			{
+				let unwound2 = false;
+				try {
+					panic(format(Fmt.compose(["boom"], [], [])));
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						RwLockWriteGuard.drop(_writer);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						RwLockWriteGuard.drop(_writer);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue11(_reader);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue11(_reader);
+			}
+		}
+	}
+}
+export function panicCaseRwlockNeverPoisonedByReader(): undefined {
+	const lock: RwLock<number> = RwLock.new(3);
+	const _reader: Reader = { 0: lock } satisfies Reader;
+	{
+		let unwound3 = false;
+		try {
+			const operand: Result<RwLockReadGuard<number>, PoisonError<RwLockReadGuard<number>>> = RwLock.read(lock);
+			let v!: RwLockReadGuard<number>;
+			{
+				let unwound = false;
+				try {
+					v = Result.unwrap(operand, PoisonError.Debug);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (!operand.ok) {
+							dropGlue8(operand.error);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (!operand.ok) {
+							dropGlue8(operand.error);
+						}
+					}
+				}
+			}
+			const _read: RwLockReadGuard<number> = v;
+			{
+				let unwound2 = false;
+				try {
+					panic(format(Fmt.compose(["boom"], [], [])));
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						RwLockReadGuard.drop(_read);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						RwLockReadGuard.drop(_read);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue11(_reader);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue11(_reader);
+			}
+		}
+	}
+}
+export function panicCaseMutexPoisonedByDebug(): undefined {
+	const mutex: Mutex<Loud> = Mutex.new({} satisfies Loud);
+	const _witness: LoudWitness = { 0: mutex } satisfies LoudWitness;
+	{
+		let unwound = false;
+		try {
+			let v!: string;
+			let v2!: Arguments;
+			const args: [Mutex<Loud>] = [mutex] satisfies [Mutex<Loud>];
+			const args2: Argument[] = [Fmt.arg(args[0], Mutex.Debug(impl3).fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = format(v2);
+			const text: string = v;
+			let v3!: Arguments;
+			const args3: [string] = [text] satisfies [string];
+			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue12(_witness);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue12(_witness);
+			}
+		}
+	}
+}

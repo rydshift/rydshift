@@ -1,0 +1,1249 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, I64, U8, Usize, F64, Str, Fmt, format, print, Vec, some, ok, err, unwrapSome, panic, unwinding, Option, Iter } from "@rydshift/mirror";
+import type { Result, Arguments, Argument } from "@rydshift/mirror";
+function dropGlue0<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as T);
+		}
+	}
+}
+export type Point = {
+	x: number;
+	y: number;
+};
+export type User = {
+	name: string;
+	age: number;
+	email: Option<string>;
+};
+export type Rectangle = {
+	topLeft: Point;
+	bottomRight: Point;
+};
+export type Color = {
+	readonly tag: "Red";
+} | {
+	readonly tag: "Green";
+} | {
+	readonly tag: "Blue";
+} | {
+	readonly tag: "Rgb";
+	0: number;
+	1: number;
+	2: number;
+} | {
+	readonly tag: "Named";
+	name: string;
+};
+export function testTupleParams(parameter: [number, number]): number {
+	let x!: number;
+	let y!: number;
+	const patternValue = parameter;
+	true && (x = patternValue[0], true) && (y = patternValue[1], true);
+	return I32.Add.add(x, y);
+}
+export function testStructParams(parameter: Point): number {
+	let x!: number;
+	let y!: number;
+	const patternValue = parameter;
+	true && (x = patternValue.x, true) && (y = patternValue.y, true);
+	return I32.Mul.mul(x, y);
+}
+export function testMixedParams(name: string, parameter: Point, age: number): string {
+	let x!: number;
+	let y!: number;
+	const patternValue = parameter;
+	true && (x = patternValue.x, true) && (y = patternValue.y, true);
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, number, number, number] = [
+		name,
+		age,
+		x,
+		y
+	] satisfies [string, number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], I32.Display.fmt),
+		Fmt.arg(args[2], I32.Display.fmt),
+		Fmt.arg(args[3], I32.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" is ",
+		" years old and lives at (",
+		", ",
+		")"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = format(v2);
+	return v;
+}
+export function testNestedTupleParams(parameter: [[number, number], [number, number]]): number {
+	let a!: number;
+	let b!: number;
+	let c!: number;
+	let d!: number;
+	const patternValue = parameter;
+	true && true && (a = patternValue[0][0], true) && (b = patternValue[0][1], true) && true && (c = patternValue[1][0], true) && (d = patternValue[1][1], true);
+	return I32.Add.add(I32.Add.add(I32.Add.add(a, b), c), d);
+}
+export function testNestedStructParams(parameter: Rectangle): number {
+	let x1!: number;
+	let y1!: number;
+	let x2!: number;
+	let y2!: number;
+	const patternValue = parameter;
+	true && true && (x1 = patternValue.topLeft.x, true) && (y1 = patternValue.topLeft.y, true) && true && (x2 = patternValue.bottomRight.x, true) && (y2 = patternValue.bottomRight.y, true);
+	return I32.Mul.mul(I32.sub(x2, x1), I32.sub(y2, y1));
+}
+export function testStructRenamedParams(parameter: Point): number {
+	let width!: number;
+	let height!: number;
+	const patternValue = parameter;
+	true && (width = patternValue.x, true) && (height = patternValue.y, true);
+	return I32.Mul.mul(width, height);
+}
+export function testTupleStructParams(color: Color): number {
+	let matched: boolean = false;
+	let r!: number;
+	let g!: number;
+	let b!: number;
+	if (!matched && true && color.tag === "Rgb" && (r = color[0], true) && (g = color[1], true) && (b = color[2], true)) {
+		matched = true;
+		return U8.div(U8.Add.add(U8.Add.add(r, g), b), 3);
+	}
+	if (!matched && true) {
+		matched = true;
+		return 0;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testComplexNestedParams(parameter: [User, Point]): string {
+	let name!: string;
+	let age!: number;
+	let email!: Option<string>;
+	let x!: number;
+	let y!: number;
+	const patternValue = parameter;
+	true && true && (name = patternValue[0].name, true) && (age = patternValue[0].age, true) && (email = patternValue[0].email, true) && true && (x = patternValue[1].x, true) && (y = patternValue[1].y, true);
+	let matched: boolean = false;
+	let emailAddr!: string;
+	if (!matched && true && email !== null && (emailAddr = email, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string, number, number, number, string] = [
+			name,
+			age,
+			x,
+			y,
+			emailAddr
+		] satisfies [string, number, number, number, string];
+		const args2: Argument[] = [
+			Fmt.arg(args[0], Str.Display.fmt),
+			Fmt.arg(args[1], I32.Display.fmt),
+			Fmt.arg(args[2], I32.Display.fmt),
+			Fmt.arg(args[3], I32.Display.fmt),
+			Fmt.arg(args[4], Str.Display.fmt)
+		] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" (",
+			") at (",
+			", ",
+			") - ",
+			""
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 4,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		v = format(v2);
+		return v;
+	}
+	if (!matched && true && email === null) {
+		matched = true;
+		let v3!: string;
+		let v4!: Arguments;
+		const args3: [string, number, number, number] = [
+			name,
+			age,
+			x,
+			y
+		] satisfies [string, number, number, number];
+		const args4: Argument[] = [
+			Fmt.arg(args3[0], Str.Display.fmt),
+			Fmt.arg(args3[1], I32.Display.fmt),
+			Fmt.arg(args3[2], I32.Display.fmt),
+			Fmt.arg(args3[3], I32.Display.fmt)
+		] satisfies Argument[];
+		v4 = Fmt.compose([
+			"",
+			" (",
+			") at (",
+			", ",
+			")"
+		], args4, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		v3 = format(v4);
+		return v3;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testMultipleTupleParams(parameter: [number, number], parameter2: [number, number]): number {
+	let a!: number;
+	let b!: number;
+	const patternValue = parameter;
+	true && (a = patternValue[0], true) && (b = patternValue[1], true);
+	let c!: number;
+	let d!: number;
+	const patternValue2 = parameter2;
+	true && (c = patternValue2[0], true) && (d = patternValue2[1], true);
+	return I32.Add.add(I32.Mul.mul(a, c), I32.Mul.mul(b, d));
+}
+export function testMultipleStructParams(parameter: Point, parameter2: Point): number {
+	let x1!: number;
+	let y1!: number;
+	const patternValue = parameter;
+	true && (x1 = patternValue.x, true) && (y1 = patternValue.y, true);
+	let x2!: number;
+	let y2!: number;
+	const patternValue2 = parameter2;
+	true && (x2 = patternValue2.x, true) && (y2 = patternValue2.y, true);
+	const dx: number = I32.sub(x2, x1);
+	const dy: number = I32.sub(y2, y1);
+	return F64.sqrt(F64.Add.add(F64.Mul.mul(dx, dx), F64.Mul.mul(dy, dy)));
+}
+export function testPartialDestructuring(parameter: Point): number {
+	let x!: number;
+	const patternValue = parameter;
+	true && (x = patternValue.x, true);
+	return I32.Mul.mul(x, 2);
+}
+export function testArrayDestructuring(parameter: number[]): number {
+	let first!: number;
+	let second!: number;
+	let third!: number;
+	const patternValue = parameter;
+	true && patternValue.length === 3 && (first = Vec.index(patternValue, 0), true) && (second = Vec.index(patternValue, 1), true) && (third = Vec.index(patternValue, 2), true);
+	return I32.Add.add(I32.Add.add(first, second), third);
+}
+export function testSlicePatternDestructuring(slice: number[]): number {
+	let matched: boolean = false;
+	let first!: number;
+	let rest!: number[];
+	let rest2!: number[];
+	if (!matched && true && slice.length >= 1 && (first = Vec.index(slice, 0), true) && (rest2 = Vec.slice(slice, 1, slice.length - 0), true) && true && (rest = rest2, true) && true) {
+		matched = true;
+		return I32.add(first, I32.cast(Vec.len(rest), "usize"));
+	}
+	if (!matched && true) {
+		matched = true;
+		return 0;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testReferenceDestructuring(parameter: Point): number {
+	let x!: number;
+	let y!: number;
+	const patternValue = parameter;
+	true && (x = patternValue.x, true) && (y = patternValue.y, true);
+	return I32.Add.add(x, y);
+}
+export function testMutReferenceDestructuring(point: Point): number {
+	point.x = I32.add(point.x, 1);
+	point.y = I32.add(point.y, 1);
+	return I32.Add.add(point.x, point.y);
+}
+export function testOptionDestructuring(option: Option<number>): number {
+	let matched: boolean = false;
+	let value!: number;
+	if (!matched && true && option !== null && (value = option, true)) {
+		matched = true;
+		return I32.Mul.mul(value, 2);
+	}
+	if (!matched && true && option === null) {
+		matched = true;
+		return 0;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testResultDestructuring(result: Result<string, string>): string {
+	let matched: boolean = false;
+	let value!: string;
+	if (!matched && true && result.ok && (value = result.value, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string] = [value] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["Success: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	if (!matched && true && !result.ok && true) {
+		matched = true;
+		return Fmt.display("Error occurred", Str.Display.fmt);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testEnumDestructuring(color: Color): string {
+	let matched: boolean = false;
+	let name!: string;
+	if (!matched && true && color.tag === "Named" && (name = color.name, true)) {
+		matched = true;
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string] = [name] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["Color name: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+	if (!matched && true) {
+		matched = true;
+		return Fmt.display("Other color", Str.Display.fmt);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testTripleNested(parameter: [User, Rectangle]): string {
+	let user!: User;
+	let rectangle!: Rectangle;
+	const patternValue = parameter;
+	true && (user = patternValue[0], true) && (rectangle = patternValue[1], true);
+	let matched: boolean = false;
+	let email!: string;
+	if (!matched && true && user.email !== null && (email = user.email, true)) {
+		matched = true;
+		let x1!: number;
+		let y1!: number;
+		let x2!: number;
+		let y2!: number;
+		true && true && (x1 = rectangle.topLeft.x, true) && (y1 = rectangle.topLeft.y, true) && true && (x2 = rectangle.bottomRight.x, true) && (y2 = rectangle.bottomRight.y, true);
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string, number, string, number, number, number, number] = [
+			user.name,
+			user.age,
+			email,
+			x1,
+			y1,
+			x2,
+			y2
+		] satisfies [string, number, string, number, number, number, number];
+		const args2: Argument[] = [
+			Fmt.arg(args[0], Str.Display.fmt),
+			Fmt.arg(args[1], I32.Display.fmt),
+			Fmt.arg(args[2], Str.Display.fmt),
+			Fmt.arg(args[3], I32.Display.fmt),
+			Fmt.arg(args[4], I32.Display.fmt),
+			Fmt.arg(args[5], I32.Display.fmt),
+			Fmt.arg(args[6], I32.Display.fmt)
+		] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" (",
+			", ",
+			") owns rectangle from (",
+			",",
+			") to (",
+			",",
+			")"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 4,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 5,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 6,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		v = format(v2);
+		return v;
+	}
+	if (!matched && true && user.email === null) {
+		matched = true;
+		return Fmt.display("User has no email", Str.Display.fmt);
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export function testMixedTupleDestructuring(parameter: [string, Point, number[]]): string {
+	let name!: string;
+	let x!: number;
+	let y!: number;
+	let values!: number[];
+	const patternValue = parameter;
+	true && (name = patternValue[0], true) && true && (x = patternValue[1].x, true) && (y = patternValue[1].y, true) && (values = patternValue[2], true);
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, number, number, number] = [
+		name,
+		x,
+		y,
+		Vec.len(values)
+	] satisfies [string, number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], I32.Display.fmt),
+		Fmt.arg(args[2], I32.Display.fmt),
+		Fmt.arg(args[3], Usize.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" at (",
+		", ",
+		") with ",
+		" values"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = format(v2);
+	return v;
+}
+export function testClosureWithDestructuring(): number {
+	const points: [number, number][] = [
+		[1, 2] satisfies [number, number],
+		[3, 4] satisfies [number, number],
+		[5, 6] satisfies [number, number]
+	] satisfies [number, number][];
+	return Iter.sum(Iter.map(Vec.intoIter(points, void 0, "positional"), (parameter: [number, number]): number => {
+		let x!: number;
+		let y!: number;
+		const patternValue = parameter;
+		true && (x = patternValue[0], true) && (y = patternValue[1], true);
+		return I32.Add.add(x, y);
+	}), I32);
+}
+export function testGenericDestructuring<T>(option: Option<T>, drop0?: (value: T) => void): Option<T> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return option;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(option, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(option, drop0);
+				}
+			}
+		}
+	}
+}
+export function testWhereClauseDestructuring<T>(parameter: Point, dictionary1: {
+	readonly from: (value: number) => T;
+}, drop0?: (value: T) => void): T {
+	let x!: number;
+	let y!: number;
+	const patternValue = parameter;
+	true && (x = patternValue.x, true) && (y = patternValue.y, true);
+	return dictionary1.from(I32.Add.add(x, y));
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [testTupleParams([3, 5] satisfies [number, number])] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["test_tuple_params((3, 5)) = ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [testStructParams({
+		x: 10,
+		y: 20
+	} satisfies Point)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["test_struct_params(point) = ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string] = [testMixedParams(Fmt.display("Ada", Str.Display.fmt), {
+		x: 1,
+		y: 2
+	} satisfies Point, 30)] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Debug.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["test_mixed_params(...) = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [testNestedTupleParams([[1, 2] satisfies [number, number], [3, 4] satisfies [number, number]] satisfies [[number, number], [number, number]])] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], I32.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["test_nested_tuple_params(...) = ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number] = [testNestedStructParams({
+		topLeft: {
+			x: 1,
+			y: 2
+		} satisfies Point,
+		bottomRight: {
+			x: 6,
+			y: 8
+		} satisfies Point
+	} satisfies Rectangle)] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], I32.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["test_nested_struct_params(...) = ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [testStructRenamedParams({
+		x: 3,
+		y: 4
+	} satisfies Point)] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], I32.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["test_struct_renamed_params(...) = ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	loop: for (const item of [
+		({ tag: "Red" } satisfies Color) as Color,
+		({ tag: "Green" } satisfies Color) as Color,
+		({ tag: "Blue" } satisfies Color) as Color,
+		({
+			tag: "Rgb",
+			0: 3,
+			1: 6,
+			2: 9
+		} satisfies Color) as Color,
+		({
+			tag: "Named",
+			name: Fmt.display("blue", Str.Display.fmt)
+		} satisfies Color) as Color
+	] satisfies Color[]) {
+		const color: Color = item;
+		let v7!: Arguments;
+		const args13: [number] = [testTupleStructParams(color)] satisfies [number];
+		const args14: Argument[] = [Fmt.arg(args13[0], U8.Debug.fmt)] satisfies Argument[];
+		v7 = Fmt.compose(["test_tuple_struct_params(color) = ", "\n"], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v7);
+	}
+	loop2: for (const item2 of [some(Fmt.display("ada@example.com", Str.Display.fmt)), null] satisfies Option<string>[]) {
+		const email: Option<string> = item2;
+		const user: User = {
+			name: Fmt.display("Ada", Str.Display.fmt),
+			age: 30,
+			email
+		} satisfies User;
+		let v8!: Arguments;
+		const args15: [string] = [testComplexNestedParams([user, {
+			x: 1,
+			y: 2
+		} satisfies Point] satisfies [User, Point])] satisfies [string];
+		const args16: Argument[] = [Fmt.arg(args15[0], Str.Debug.fmt)] satisfies Argument[];
+		v8 = Fmt.compose(["test_complex_nested_params(...) = ", "\n"], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v8);
+	}
+	let v9!: Arguments;
+	const args17: [number] = [testMultipleTupleParams([1, 2] satisfies [number, number], [3, 4] satisfies [number, number])] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], I32.Debug.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["test_multiple_tuple_params(...) = ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [number] = [testMultipleStructParams({
+		x: 0,
+		y: 0
+	} satisfies Point, {
+		x: 3,
+		y: 4
+	} satisfies Point)] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], F64.Debug.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["test_multiple_struct_params(...) = ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [number] = [testPartialDestructuring({
+		x: 4,
+		y: 9
+	} satisfies Point)] satisfies [number];
+	const args22: Argument[] = [Fmt.arg(args21[0], I32.Debug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["test_partial_destructuring(...) = ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [number] = [testArrayDestructuring([
+		10,
+		20,
+		30
+	] satisfies number[])] satisfies [number];
+	const args24: Argument[] = [Fmt.arg(args23[0], I32.Debug.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["test_array_destructuring(...) = ", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [number] = [testSlicePatternDestructuring([
+		5,
+		6,
+		7
+	] satisfies number[])] satisfies [number];
+	const args26: Argument[] = [Fmt.arg(args25[0], I32.Debug.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["test_slice_pattern_destructuring(nonempty) = ", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [number] = [testSlicePatternDestructuring([] satisfies number[])] satisfies [number];
+	const args28: Argument[] = [Fmt.arg(args27[0], I32.Debug.fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["test_slice_pattern_destructuring(empty) = ", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v15!: Arguments;
+	const args29: [number] = [testReferenceDestructuring({
+		x: 2,
+		y: 3
+	} satisfies Point)] satisfies [number];
+	const args30: Argument[] = [Fmt.arg(args29[0], I32.Debug.fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["test_reference_destructuring(...) = ", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	let mutablePoint: Point = {
+		x: 2,
+		y: 3
+	} satisfies Point;
+	let v16!: Arguments;
+	const args31: [number] = [testMutReferenceDestructuring(mutablePoint)] satisfies [number];
+	const args32: Argument[] = [Fmt.arg(args31[0], I32.Debug.fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["test_mut_reference_destructuring(...) = ", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v17!: Arguments;
+	const args33: [number] = [testOptionDestructuring(some(5))] satisfies [number];
+	const args34: Argument[] = [Fmt.arg(args33[0], I32.Debug.fmt)] satisfies Argument[];
+	v17 = Fmt.compose(["test_option_destructuring(Some) = ", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let v18!: Arguments;
+	const args35: [number] = [testOptionDestructuring(null)] satisfies [number];
+	const args36: Argument[] = [Fmt.arg(args35[0], I32.Debug.fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["test_option_destructuring(None) = ", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let v19!: Arguments;
+	const args37: [string] = [testResultDestructuring(ok(Fmt.display("yes", Str.Display.fmt)))] satisfies [string];
+	const args38: Argument[] = [Fmt.arg(args37[0], Str.Debug.fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["test_result_destructuring(Ok) = ", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	let v20!: Arguments;
+	const args39: [string] = [testResultDestructuring(err(Fmt.display("no", Str.Display.fmt)))] satisfies [string];
+	const args40: Argument[] = [Fmt.arg(args39[0], Str.Debug.fmt)] satisfies Argument[];
+	v20 = Fmt.compose(["test_result_destructuring(Err) = ", "\n"], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v20);
+	let v21!: Arguments;
+	const args41: [string] = [testEnumDestructuring(({
+		tag: "Named",
+		name: Fmt.display("red", Str.Display.fmt)
+	} satisfies Color) as Color)] satisfies [string];
+	const args42: Argument[] = [Fmt.arg(args41[0], Str.Debug.fmt)] satisfies Argument[];
+	v21 = Fmt.compose(["test_enum_destructuring(named) = ", "\n"], args42, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v21);
+	let v22!: Arguments;
+	const args43: [string] = [testEnumDestructuring(({ tag: "Red" } satisfies Color) as Color)] satisfies [string];
+	const args44: Argument[] = [Fmt.arg(args43[0], Str.Debug.fmt)] satisfies Argument[];
+	v22 = Fmt.compose(["test_enum_destructuring(other) = ", "\n"], args44, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v22);
+	const userWithEmail: User = {
+		name: Fmt.display("Ada", Str.Display.fmt),
+		age: 30,
+		email: some(Fmt.display("ada@example.com", Str.Display.fmt))
+	} satisfies User;
+	const rectangle: Rectangle = {
+		topLeft: {
+			x: 0,
+			y: 0
+		} satisfies Point,
+		bottomRight: {
+			x: 3,
+			y: 4
+		} satisfies Point
+	} satisfies Rectangle;
+	let v23!: Arguments;
+	const args45: [string] = [testTripleNested([userWithEmail, rectangle] satisfies [User, Rectangle])] satisfies [string];
+	const args46: Argument[] = [Fmt.arg(args45[0], Str.Debug.fmt)] satisfies Argument[];
+	v23 = Fmt.compose(["test_triple_nested(...) = ", "\n"], args46, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v23);
+	let v24!: Arguments;
+	const args47: [string] = [testMixedTupleDestructuring([
+		Fmt.display("data", Str.Display.fmt),
+		{
+			x: 1,
+			y: 2
+		} satisfies Point,
+		[3, 4] satisfies number[]
+	] satisfies [string, Point, number[]])] satisfies [string];
+	const args48: Argument[] = [Fmt.arg(args47[0], Str.Debug.fmt)] satisfies Argument[];
+	v24 = Fmt.compose(["test_mixed_tuple_destructuring(...) = ", "\n"], args48, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v24);
+	let v25!: Arguments;
+	const args49: [number] = [testClosureWithDestructuring()] satisfies [number];
+	const args50: Argument[] = [Fmt.arg(args49[0], I32.Debug.fmt)] satisfies Argument[];
+	v25 = Fmt.compose(["test_closure_with_destructuring() = ", "\n"], args50, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v25);
+	let v26!: Arguments;
+	const args51: [Option<number>] = [testGenericDestructuring<number>(some(5))] satisfies [Option<number>];
+	const args52: Argument[] = [Fmt.arg(args51[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v26 = Fmt.compose(["test_generic_destructuring(Some) = ", "\n"], args52, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v26);
+	let v27!: Arguments;
+	const args53: [Option<number>] = [testGenericDestructuring<number>(null)] satisfies [Option<number>];
+	const args54: Argument[] = [Fmt.arg(args53[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v27 = Fmt.compose(["test_generic_destructuring(None) = ", "\n"], args54, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v27);
+	let v28!: Arguments;
+	const args55: [bigint] = [testWhereClauseDestructuring<bigint>({
+		x: 4,
+		y: 5
+	} satisfies Point, { from: (value: number) => {
+		return I64.cast(value, "i32");
+	} })] satisfies [bigint];
+	const args56: Argument[] = [Fmt.arg(args55[0], I64.Debug.fmt)] satisfies Argument[];
+	v28 = Fmt.compose(["test_where_clause_destructuring::<i64>(...) = ", "\n"], args56, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v28);
+	return;
+}

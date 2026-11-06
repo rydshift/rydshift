@@ -1,0 +1,1143 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Isize, U8, U16, U32, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, some, ok, err, panic, Option, Result, Tuple, ref, ParseIntError, Ordering, HashMap, HashSet, BTreeMap, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, TryFromIntError, OrderingType, FmtError, Hasher, RandomState } from "@rydshift/mirror";
+type Meters = {
+	0: number;
+};
+export function fmt(self: Meters, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [I32.Debug]);
+}
+export const impl0 = { fmt: (arg0: Meters, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Meters): Meters {
+	const copy: Meters = self;
+	return { 0: copy[0] } satisfies Meters;
+}
+export const impl2 = { clone: (arg0: Meters) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Meters): Meters => {
+	const copy2: Meters = value;
+	return { 0: copy2[0] } satisfies Meters;
+} };
+export function eq(self: Meters, other: Meters): boolean {
+	return I32.PartialEq.eq(self[0], other[0]);
+}
+export const impl5 = { eq: (arg0: Meters, arg1: Meters) => {
+	return eq(arg0, arg1);
+} };
+export function assertFieldsAreEq(self: Meters): undefined {
+	return;
+}
+export function partialCmp(self: Meters, other: Meters): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export const impl7 = { partialCmp: (arg0: Meters, arg1: Meters) => {
+	return partialCmp(arg0, arg1);
+} };
+export function cmp(self: Meters, other: Meters): OrderingType {
+	return I32.Ord.cmp(self[0], other[0]);
+}
+export const impl8 = { cmp: (arg0: Meters, arg1: Meters) => {
+	return cmp(arg0, arg1);
+} };
+export function hash<__H>(self: Meters, state: Hasher, drop0?: (value: __H) => void): undefined {
+	return I32.Hash.hash(self[0], state);
+}
+export const impl9 = { hash: <__H>(arg0: Meters, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+	return hash(arg0, arg1, drop0);
+} };
+export function deref(self: Meters): number {
+	return self[0];
+}
+export const impl10 = { deref: (arg0: Meters) => {
+	return deref(arg0);
+} };
+export function add(self: Meters, other: Meters): Meters {
+	return { 0: I32.Add.add(self[0], other[0]) } satisfies Meters;
+}
+export const impl11 = { add: (arg0: Meters, arg1: Meters) => {
+	return add(arg0, arg1);
+} };
+export function mul(self: Meters, factor: number): Meters {
+	return { 0: I32.Mul.mul(self[0], factor) } satisfies Meters;
+}
+export const impl12 = { mul: (arg0: Meters, arg1: number) => {
+	return mul(arg0, arg1);
+} };
+export function fmt2(self: Meters, formatter: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = formatter;
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "m"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export const impl13 = { fmt: (arg0: Meters, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export function from(value: number): Meters {
+	return { 0: value } satisfies Meters;
+}
+export const impl14 = { from: (arg0: number) => {
+	return from(arg0);
+} };
+export function tryFrom(value: bigint): Result<Meters, string> {
+	return Result.mapErr(Result.map(I32.tryCast(value, "i64"), (argument0) => {
+		return { 0: argument0 };
+	}), (_: TryFromIntError): string => {
+		return "distance out of range";
+	});
+}
+export const impl15 = { tryFrom: (arg0: bigint) => {
+	return tryFrom(arg0);
+} };
+export function fromStr(text: string): Result<Meters, string> {
+	const try_: Result<string, string> = Option.okOrElse(Str.stripSuffix(text, "m"), (): string => {
+		return "missing m suffix";
+	});
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	const number_: string = try_.value;
+	return Result.mapErr(Result.map(I32.fromStr(number_), (argument0) => {
+		return { 0: argument0 };
+	}), (error: ParseIntError): string => {
+		return Fmt.display(error, ParseIntError.Display.fmt);
+	});
+}
+export const impl16 = { fromStr: (arg0: string) => {
+	return fromStr(arg0);
+} };
+type NoUrl = {};
+type HasUrl = {};
+type Request<State> = {
+	url: Option<string>;
+	headers: [string, string][];
+	state: undefined;
+};
+const Request = {
+	make: function(): Request<NoUrl> {
+		return {
+			url: null,
+			headers: Vec.new() satisfies [string, string][],
+			state: void 0
+		} satisfies Request<NoUrl>;
+	},
+	url: function(self: Request<NoUrl>, url: string): Request<HasUrl> {
+		return {
+			url: some(url),
+			headers: self.headers,
+			state: void 0
+		} satisfies Request<HasUrl>;
+	},
+	header: function<State>(self: Request<State>, name: string, value: string, drop0?: (value: State) => void): Request<State> {
+		Vec.push(self.headers, [name, value] satisfies [string, string]);
+		return self;
+	},
+	send: function(self: Request<HasUrl>): string {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string, [string, string][]] = [Option.unwrapOr(self.url, ""), self.headers] satisfies [string, [string, string][]];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Vec.Debug(Tuple.Debug<[string, string]>([Str.Debug, Str.Debug])).fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" ",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}
+};
+type Config = {
+	host: string;
+	port: number;
+	retries: number;
+};
+export function fmt3(self: Config, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Config", [
+		"host",
+		"port",
+		"retries"
+	], [
+		self.host,
+		self.port,
+		self.retries
+	], [
+		Str.Debug,
+		U16.Debug,
+		U8.Debug
+	]);
+}
+export const impl20 = { fmt: (arg0: Config, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export function eq2(self: Config, other: Config): boolean {
+	return U16.PartialEq.eq(self.port, other.port) && U8.PartialEq.eq(self.retries, other.retries) && Str.PartialEq.eq(self.host, other.host);
+}
+export const impl22 = { eq: (arg0: Config, arg1: Config) => {
+	return eq2(arg0, arg1);
+} };
+type ConfigBuilder = {
+	host: Option<string>;
+	port: Option<number>;
+	retries: number;
+};
+const ConfigBuilder = {
+	host: function(self: ConfigBuilder, host2: string): ConfigBuilder {
+		const value: Option<string> = some(host2);
+		self.host = value;
+		return self;
+	},
+	port: function(self: ConfigBuilder, port: number): ConfigBuilder {
+		const value: Option<number> = some(port);
+		self.port = value;
+		return self;
+	},
+	retries: function(self: ConfigBuilder, retries: number): ConfigBuilder {
+		self.retries = retries;
+		return self;
+	},
+	build: function(self: ConfigBuilder): Result<Config, string> {
+		const try_: Result<string, string> = Option.okOr(self.host, "host is required");
+		if (!try_.ok) {
+			return err(try_.error);
+		}
+		const s: string = try_.value;
+		const try_2: Result<number, string> = Option.okOr(self.port, "port is required");
+		if (!try_2.ok) {
+			return err(try_2.error);
+		}
+		return ok({
+			host: s,
+			port: try_2.value,
+			retries: self.retries
+		} satisfies Config);
+	}
+};
+export function fmt4(self: ConfigBuilder, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "ConfigBuilder", [
+		"host",
+		"port",
+		"retries"
+	], [
+		self.host,
+		self.port,
+		self.retries
+	], [
+		Option.Debug(Str.Debug),
+		Option.Debug(U16.Debug),
+		U8.Debug
+	]);
+}
+export const impl23 = { fmt: (arg0: ConfigBuilder, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export function default_(): ConfigBuilder {
+	return {
+		host: Option.Default<string>().default() satisfies Option<string>,
+		port: Option.Default<number>().default() satisfies Option<number>,
+		retries: U8.Default.default()
+	} satisfies ConfigBuilder;
+}
+export const impl24 = { default: () => {
+	return default_();
+} };
+type Version = {
+	major: number;
+	minor: number;
+	patch: number;
+};
+export function fmt5(self: Version, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Version", [
+		"major",
+		"minor",
+		"patch"
+	], [
+		self.major,
+		self.minor,
+		self.patch
+	], [
+		U8.Debug,
+		U8.Debug,
+		U8.Debug
+	]);
+}
+export const impl26 = { fmt: (arg0: Version, arg1: Formatter) => {
+	return fmt5(arg0, arg1);
+} };
+export function clone2(self: Version): Version {
+	const copy: Version = self;
+	return {
+		major: copy.major,
+		minor: copy.minor,
+		patch: copy.patch
+	} satisfies Version;
+}
+export const impl28 = { clone: (arg0: Version) => {
+	return clone2(arg0);
+} };
+export const impl29 = { clone: (value: Version): Version => {
+	const copy2: Version = value;
+	return {
+		major: copy2.major,
+		minor: copy2.minor,
+		patch: copy2.patch
+	} satisfies Version;
+} };
+export function eq3(self: Version, other: Version): boolean {
+	return U8.PartialEq.eq(self.major, other.major) && U8.PartialEq.eq(self.minor, other.minor) && U8.PartialEq.eq(self.patch, other.patch);
+}
+export const impl31 = { eq: (arg0: Version, arg1: Version) => {
+	return eq3(arg0, arg1);
+} };
+export function assertFieldsAreEq2(self: Version): undefined {
+	return;
+}
+export function partialCmp2(self: Version, other: Version): Option<OrderingType> {
+	return some(cmp2(self, other));
+}
+export const impl33 = { partialCmp: (arg0: Version, arg1: Version) => {
+	return partialCmp2(arg0, arg1);
+} };
+export function cmp2(self: Version, other: Version): OrderingType {
+	let patternValue: OrderingType = U8.Ord.cmp(self.major, other.major);
+	let matched: boolean = false;
+	if (!matched && true && patternValue === Ordering.Equal) {
+		matched = true;
+		let patternValue2: OrderingType = U8.Ord.cmp(self.minor, other.minor);
+		let matched2: boolean = false;
+		if (!matched2 && true && patternValue2 === Ordering.Equal) {
+			matched2 = true;
+			return U8.Ord.cmp(self.patch, other.patch);
+		}
+		let cmp4!: OrderingType;
+		if (!matched2 && (cmp4 = patternValue2, true)) {
+			matched2 = true;
+			return cmp4;
+		}
+		return panic("internal error: entered unreachable code: no match arm matched");
+	}
+	let cmp5!: OrderingType;
+	if (!matched && (cmp5 = patternValue, true)) {
+		matched = true;
+		return cmp5;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched");
+}
+export const impl34 = { cmp: (arg0: Version, arg1: Version) => {
+	return cmp2(arg0, arg1);
+} };
+export function hash2<__H>(self: Version, state: Hasher, drop0?: (value: __H) => void): undefined {
+	U8.Hash.hash(self.major, state);
+	U8.Hash.hash(self.minor, state);
+	return U8.Hash.hash(self.patch, state);
+}
+export const impl35 = { hash: <__H>(arg0: Version, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+	return hash2(arg0, arg1, drop0);
+} };
+type Stability = "Experimental" | "Stable" | "Deprecated";
+export function fmt6(self: Stability, f: Formatter): Result<undefined, FmtError> {
+	const s: Formatter = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Experimental") {
+		matched = true;
+		v = "Experimental";
+	}
+	if (!matched && self === "Stable") {
+		matched = true;
+		v = "Stable";
+	}
+	if (!matched && self === "Deprecated") {
+		matched = true;
+		v = "Deprecated";
+	}
+	if (!matched) {
+		v = panic("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export const impl36 = { fmt: (arg0: Stability, arg1: Formatter) => {
+	return fmt6(arg0, arg1);
+} };
+export function clone3(self: Stability): Stability {
+	return self;
+}
+export const impl38 = { clone: (arg0: Stability) => {
+	return clone3(arg0);
+} };
+export const impl39 = { clone: (value: Stability): Stability => {
+	return value;
+} };
+export function eq4(self: Stability, other: Stability): boolean {
+	const enum_: Stability = self;
+	const s: number = enum_ === "Experimental" ? 0 : enum_ === "Stable" ? 1 : 2;
+	const enum_2: Stability = other;
+	return Isize.PartialEq.eq(s, enum_2 === "Experimental" ? 0 : enum_2 === "Stable" ? 1 : 2);
+}
+export const impl41 = { eq: (arg0: Stability, arg1: Stability) => {
+	return eq4(arg0, arg1);
+} };
+export function partialCmp3(self: Stability, other: Stability): Option<OrderingType> {
+	return some(cmp3(self, other));
+}
+export const impl43 = { partialCmp: (arg0: Stability, arg1: Stability) => {
+	return partialCmp3(arg0, arg1);
+} };
+export function cmp3(self: Stability, other: Stability): OrderingType {
+	const enum_: Stability = self;
+	const s: number = enum_ === "Experimental" ? 0 : enum_ === "Stable" ? 1 : 2;
+	const enum_2: Stability = other;
+	return Isize.Ord.cmp(s, enum_2 === "Experimental" ? 0 : enum_2 === "Stable" ? 1 : 2);
+}
+export const impl44 = { cmp: (arg0: Stability, arg1: Stability) => {
+	return cmp3(arg0, arg1);
+} };
+type UserKey = {
+	tenant: string;
+	id: number;
+};
+export function fmt7(self: UserKey, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "UserKey", ["tenant", "id"], [self.tenant, self.id], [Str.Debug, U32.Debug]);
+}
+export const impl45 = { fmt: (arg0: UserKey, arg1: Formatter) => {
+	return fmt7(arg0, arg1);
+} };
+export function clone4(self: UserKey): UserKey {
+	return {
+		tenant: Str.Clone.clone(self.tenant),
+		id: U32.Clone.clone(self.id)
+	} satisfies UserKey;
+}
+export const impl46 = { clone: (arg0: UserKey) => {
+	return clone4(arg0);
+} };
+export function eq5(self: UserKey, other: UserKey): boolean {
+	return U32.PartialEq.eq(self.id, other.id) && Str.PartialEq.eq(self.tenant, other.tenant);
+}
+export const impl48 = { eq: (arg0: UserKey, arg1: UserKey) => {
+	return eq5(arg0, arg1);
+} };
+export function assertFieldsAreEq3(self: UserKey): undefined {
+	return;
+}
+export function hash3<__H>(self: UserKey, state: Hasher, drop0?: (value: __H) => void): undefined {
+	Str.Hash.hash(self.tenant, state);
+	return U32.Hash.hash(self.id, state);
+}
+export const impl50 = { hash: <__H>(arg0: UserKey, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+	return hash3(arg0, arg1, drop0);
+} };
+type Settings = {
+	theme: string;
+	pageSize: number;
+	alerts: boolean;
+};
+export function fmt8(self: Settings, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Settings", [
+		"theme",
+		"page_size",
+		"alerts"
+	], [
+		self.theme,
+		self.pageSize,
+		self.alerts
+	], [
+		Str.Debug,
+		Usize.Debug,
+		Bool.Debug
+	]);
+}
+export const impl51 = { fmt: (arg0: Settings, arg1: Formatter) => {
+	return fmt8(arg0, arg1);
+} };
+export function clone5(self: Settings): Settings {
+	return {
+		theme: Str.Clone.clone(self.theme),
+		pageSize: Usize.Clone.clone(self.pageSize),
+		alerts: Bool.Clone.clone(self.alerts)
+	} satisfies Settings;
+}
+export const impl52 = { clone: (arg0: Settings) => {
+	return clone5(arg0);
+} };
+export function eq6(self: Settings, other: Settings): boolean {
+	return Bool.PartialEq.eq(self.alerts, other.alerts) && Str.PartialEq.eq(self.theme, other.theme) && Usize.PartialEq.eq(self.pageSize, other.pageSize);
+}
+export const impl54 = { eq: (arg0: Settings, arg1: Settings) => {
+	return eq6(arg0, arg1);
+} };
+export function assertFieldsAreEq4(self: Settings): undefined {
+	return;
+}
+export function default_2(): Settings {
+	return {
+		theme: "light",
+		pageSize: 20,
+		alerts: true
+	} satisfies Settings;
+}
+export const impl56 = { default: () => {
+	return default_2();
+} };
+type Point = {
+	x: number;
+	y: number;
+};
+export function fmt9(self: Point, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
+}
+export const impl57 = { fmt: (arg0: Point, arg1: Formatter) => {
+	return fmt9(arg0, arg1);
+} };
+export function clone6(self: Point): Point {
+	const copy: Point = self;
+	return {
+		x: copy.x,
+		y: copy.y
+	} satisfies Point;
+}
+export const impl59 = { clone: (arg0: Point) => {
+	return clone6(arg0);
+} };
+export const impl60 = { clone: (value: Point): Point => {
+	const copy2: Point = value;
+	return {
+		x: copy2.x,
+		y: copy2.y
+	} satisfies Point;
+} };
+type Label = {
+	0: string;
+};
+export function fmt10(self: Label, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Label", [self[0]], [Str.Debug]);
+}
+export const impl61 = { fmt: (arg0: Label, arg1: Formatter) => {
+	return fmt10(arg0, arg1);
+} };
+export function clone7(self: Label): Label {
+	return { 0: Str.Clone.clone(self[0]) } satisfies Label;
+}
+export const impl62 = { clone: (arg0: Label) => {
+	return clone7(arg0);
+} };
+type Buffer = {
+	values: number[];
+};
+const Buffer = { sum: function(self: Buffer, N: number): number {
+	return Iter.sum(Vec.iter(self.values), I32);
+} };
+export function fmt11(self: Buffer, f: Formatter, N: number): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Buffer", ["values"], [self.values], [Vec.Debug(I32.Debug)]);
+}
+export function impl63(N: number): {
+	readonly fmt: (value: Buffer, formatter: Formatter) => unknown;
+} {
+	const record = { fmt: (arg0: Buffer, arg1: Formatter) => {
+		return fmt11(arg0, arg1, N);
+	} };
+	return record;
+}
+type VectorCollector = {};
+export function collectValues(values: number[]): number[] {
+	return Iter.collectVec(Iter.map(Vec.iter(values), (value: number): number => {
+		return I32.mul(value, 2);
+	}));
+}
+export const impl65 = { collectValues: (arg0: number[]) => {
+	return collectValues(arg0);
+} };
+export function describe<T>(self: T, dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [T] = [self] satisfies [T];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["display:", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function impl66<T>(dictionary1: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, drop0?: (value: T) => void): {
+	"describe"(arg0: T): string;
+} {
+	const record = { describe: (arg0: T) => {
+		return describe<T>(arg0, dictionary1, drop0);
+	} };
+	return record;
+}
+export function main(): undefined {
+	const distance: Meters = add(from(7), mul({ 0: 5 } satisfies Meters, 3));
+	let v!: Arguments;
+	const args: [number, Meters] = [deref(distance), distance] satisfies [number, Meters];
+	const args2: Argument[] = [Fmt.arg(args[1], impl13.fmt), Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"newtype ",
+		" deref ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	loop: for (const item of [
+		"42m",
+		"-7m",
+		"oops",
+		"8"
+	] satisfies string[]) {
+		const text: string = item;
+		let v2!: Arguments;
+		const args3: [Result<Meters, string>, string] = [impl16.fromStr(text), text] satisfies [Result<Meters, string>, string];
+		const args4: Argument[] = [Fmt.arg(args3[1], Str.Display.fmt), Fmt.arg(args3[0], Result.Debug(impl0, Str.Debug).fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"parse ",
+			" ",
+			"\n"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	let v3!: Arguments;
+	const args5: [Result<Meters, string>, Result<Meters, string>] = [tryFrom(120n), tryFrom(9223372036854775807n)] satisfies [Result<Meters, string>, Result<Meters, string>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(impl0, Str.Debug).fmt), Fmt.arg(args5[1], Result.Debug(impl0, Str.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"try ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const request: Request<HasUrl> = Request.header<HasUrl>(Request.url(Request.header<NoUrl>(Request.make(), "accept", "text/plain"), "/status"), "x-id", "7");
+	let v4!: Arguments;
+	const args7: [string] = [Request.send(request)] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["request ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Result<Config, string>] = [ConfigBuilder.build(ConfigBuilder.retries(ConfigBuilder.port(ConfigBuilder.host(impl24.default(), "localhost"), 8080), 3))] satisfies [Result<Config, string>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(impl20, Str.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["builder ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Result<Config, string>] = [ConfigBuilder.build(ConfigBuilder.port(impl24.default(), 80))] satisfies [Result<Config, string>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(impl20, Str.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["builder error ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let versions: Version[] = [
+		{
+			major: 2,
+			minor: 0,
+			patch: 0
+		} satisfies Version,
+		{
+			major: 1,
+			minor: 9,
+			patch: 4
+		} satisfies Version,
+		{
+			major: 1,
+			minor: 10,
+			patch: 0
+		} satisfies Version
+	] satisfies Version[];
+	Vec.sort(versions, impl33, {
+		size: 3,
+		copy: true,
+		freeze: true,
+		name: "fixtures::program_types::Version"
+	});
+	const versionNames: BTreeMap<Version, string> = Iter.collectBTreeMap(Iter.zip(Iter.copied(Vec.iter(versions), (value: Version): Version => {
+		const copy: Version = value;
+		return {
+			major: copy.major,
+			minor: copy.minor,
+			patch: copy.patch
+		} satisfies Version;
+	}), [
+		"old",
+		"current",
+		"next"
+	] satisfies string[], void 0, "positional"), impl34, impl31, {
+		size: 24,
+		copy: true,
+		freeze: true,
+		name: "(fixtures::program_types::Version, &str)"
+	});
+	let v7!: Arguments;
+	const args13: [Version[], BTreeMap<Version, string>] = [versions, versionNames] satisfies [Version[], BTreeMap<Version, string>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(impl26).fmt), Fmt.arg(args13[1], BTreeMap.Debug(impl26, Str.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"ordered ",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let stability: Stability[] = [
+		("Deprecated" satisfies Stability) as Stability,
+		("Experimental" satisfies Stability) as Stability,
+		("Stable" satisfies Stability) as Stability
+	] satisfies Stability[];
+	Vec.sort(stability, impl43, {
+		size: 1,
+		copy: true,
+		freeze: true,
+		name: "fixtures::program_types::Stability"
+	});
+	let v8!: Arguments;
+	const args15: [Stability[]] = [stability] satisfies [Stability[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(impl36).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["enum order ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const key: UserKey = {
+		tenant: "acme",
+		id: 7
+	} satisfies UserKey;
+	let users: HashMap<UserKey, string, RandomState> = HashMap.new(impl50, impl48, {
+		size: 48,
+		copy: false,
+		freeze: true,
+		name: "(fixtures::program_types::UserKey, &str)"
+	}, HashMap.WIDE) satisfies HashMap<UserKey, string, RandomState>;
+	HashMap.insert(users, impl46.clone(key), "Ada");
+	const keys: HashSet<UserKey, RandomState> = HashSet.from([impl46.clone(key), {
+		tenant: "acme",
+		id: 8
+	} satisfies UserKey] satisfies UserKey[], impl50, impl48, {
+		size: 32,
+		copy: false,
+		freeze: true,
+		name: "fixtures::program_types::UserKey"
+	}, HashMap.WIDE);
+	let v9!: Arguments;
+	const args17: [Option<string>, boolean, number] = [
+		HashMap.get(users, key),
+		HashSet.contains(keys, key),
+		HashSet.len(keys)
+	] satisfies [Option<string>, boolean, number];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], Option.Debug(Str.Debug).fmt),
+		Fmt.arg(args17[1], Bool.Display.fmt),
+		Fmt.arg(args17[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"hash ",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	const field: string = "dark";
+	const base: Settings = default_2();
+	const settings: Settings = {
+		theme: field,
+		pageSize: base.pageSize,
+		alerts: base.alerts
+	} satisfies Settings;
+	let v10!: Arguments;
+	const args19: [Settings] = [settings] satisfies [Settings];
+	const args20: Argument[] = [Fmt.arg(args19[0], impl51.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["default ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const point: Point = {
+		x: 1,
+		y: 2
+	} satisfies Point;
+	const copy2: Point = point;
+	let copied: Point = {
+		x: copy2.x,
+		y: copy2.y
+	} satisfies Point;
+	copied.x = 9;
+	let v11!: Arguments;
+	const args21: [Point, Point, number] = [
+		point,
+		copied,
+		I32.Add.add(point.y, copied.y)
+	] satisfies [Point, Point, number];
+	const args22: Argument[] = [
+		Fmt.arg(args21[0], impl57.fmt),
+		Fmt.arg(args21[1], impl57.fmt),
+		Fmt.arg(args21[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v11 = Fmt.compose([
+		"copy ",
+		" ",
+		" ysum ",
+		"\n"
+	], args22, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v11);
+	const label: Label = { 0: "first" } satisfies Label;
+	let cloned: Label = impl62.clone(label);
+	const place: Label = cloned;
+	const string_: Ref<string> = ref(() => {
+		return place[0];
+	}, (value2: string) => {
+		place[0] = value2;
+	});
+	string_.v = Str.pushStr(string_.v, " copy");
+	let v12!: Arguments;
+	const args23: [Label, Label] = [label, cloned] satisfies [Label, Label];
+	const args24: Argument[] = [Fmt.arg(args23[0], impl61.fmt), Fmt.arg(args23[1], impl61.fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"clone ",
+		" ",
+		"\n"
+	], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	const small: Buffer = { values: [
+		1,
+		2,
+		3
+	] satisfies number[] } satisfies Buffer;
+	const large: Buffer = { values: [
+		2,
+		4,
+		6,
+		8,
+		10
+	] satisfies number[] } satisfies Buffer;
+	let v13!: Arguments;
+	const args25: [number, number] = [Buffer.sum(small, 3), Buffer.sum(large, 5)] satisfies [number, number];
+	const args26: Argument[] = [Fmt.arg(args25[0], I32.Display.fmt), Fmt.arg(args25[1], I32.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose([
+		"buffers ",
+		" ",
+		"\n"
+	], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [number[]] = [collectValues([
+		1,
+		3,
+		5
+	] satisfies number[])] satisfies [number[]];
+	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["associated ", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v15!: Arguments;
+	const args29: [string] = [describe<Meters>({ 0: 33 } satisfies Meters, impl13)] satisfies [string];
+	const args30: Argument[] = [Fmt.arg(args29[0], Str.Display.fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["blanket ", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	return;
+}
+export function panicCaseInvalidBuilder(): undefined {
+	const config: Config = Result.expect(ConfigBuilder.build(ConfigBuilder.host(impl24.default(), "localhost")), "valid configuration", Str.Debug);
+	let v!: Arguments;
+	const args: [Config] = [config] satisfies [Config];
+	const args2: Argument[] = [Fmt.arg(args[0], impl20.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
