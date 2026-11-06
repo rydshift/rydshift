@@ -102,7 +102,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_2)
             }
             let mapped: RydshiftMirror.MapIter<Swift.Int32, Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).map({ (value_4: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try RydshiftMirror.Integer<Swift.Int32>.mul(value_4, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (38 as Swift.UInt32), column: (51 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.mul(value_4, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (42 as Swift.UInt32), column: (51 as Swift.UInt32)))
             })
             try crate.iterator_debug.show(RydshiftMirror.Str("map"), mapped, RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>>.self)
             _ = try mapped.next()
@@ -117,7 +117,7 @@ extension crate {
             _ = try filtered.next()
             try crate.iterator_debug.show(RydshiftMirror.Str("filter stepped"), filtered, RydshiftMirror.FilterIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.FilterIter<Swift.Int32>>.self)
             let filtered_map: RydshiftMirror.FilterMapIter<Swift.Int32, Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).filterMap({ (value_6: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> in
-                return ((try RydshiftMirror.Integer<Swift.Int32>.rem(value_6, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (51 as Swift.UInt32), column: (30 as Swift.UInt32)))) == (0 as Swift.Int32)).thenSome(value_6)
+                return ((try RydshiftMirror.Integer<Swift.Int32>.rem(value_6, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (55 as Swift.UInt32), column: (30 as Swift.UInt32)))) == (0 as Swift.Int32)).thenSome(value_6)
             })
             try crate.iterator_debug.show(RydshiftMirror.Str("filter_map"), filtered_map, RydshiftMirror.FilterMapIter<Swift.Int32, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.FilterMapIter<Swift.Int32, Swift.Int32>>.self)
             _ = try filtered_map.next()
@@ -139,7 +139,7 @@ extension crate {
             _ = try enumerated.next()
             try crate.iterator_debug.show(RydshiftMirror.Str("enumerate stepped"), enumerated, RydshiftMirror.EnumerateIter<Swift.Unicode.Scalar>.Debug<RydshiftMirror.IterDebug<Swift.Unicode.Scalar, RydshiftMirror.Chars.Debug>>.self, RydshiftMirror.NoGlue<RydshiftMirror.EnumerateIter<Swift.Unicode.Scalar>>.self)
             try crate.iterator_debug.show(RydshiftMirror.Str("enumerate map"), RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32)][...], .coercible).map({ (value_7: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try RydshiftMirror.Integer<Swift.Int32>.mul(value_7, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (77 as Swift.UInt32), column: (36 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.mul(value_7, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (81 as Swift.UInt32), column: (36 as Swift.UInt32)))
             }).enumerate(), RydshiftMirror.EnumerateIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.EnumerateIter<Swift.Int32>>.self)
             do {
                 let value_8 = RydshiftMirror.Str("array")
@@ -196,7 +196,7 @@ extension crate {
             _ = try zipped_chars.next()
             try crate.iterator_debug.show(RydshiftMirror.Str("zip of chars stepped"), zipped_chars, RydshiftMirror.ZipIter<Swift.Unicode.Scalar, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Unicode.Scalar, RydshiftMirror.Chars.Debug>, RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.ZipIter<Swift.Unicode.Scalar, Swift.Int32>>.self)
             try crate.iterator_debug.show(RydshiftMirror.Str("zip of maps"), try RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32)][...], .coercible).map({ (value_11: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try RydshiftMirror.Integer<Swift.Int32>.add(value_11, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (133 as Swift.UInt32), column: (52 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.add(value_11, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (139 as Swift.UInt32), column: (36 as Swift.UInt32)))
             }).zip(RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (2 as Swift.Int32))), RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>.OpaqueDebug.self, RydshiftMirror.NoGlue<RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>>.self)
             let chained: RydshiftMirror.ChainIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32)][...], .coercible).chain(RydshiftMirror.Elements([(2 as Swift.Int32)][...], .coercible))
             try crate.iterator_debug.show(RydshiftMirror.Str("chain"), chained, RydshiftMirror.ChainIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>, RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.ChainIter<Swift.Int32>>.self)

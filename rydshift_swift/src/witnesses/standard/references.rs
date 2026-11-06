@@ -71,6 +71,9 @@ impl SwiftCodegen<'_> {
                             )
                             .member(name, vec![inner])
                         }
+                        Witnessed::Format(FmtTrait::Display) if !to_string_specialized(ty) => {
+                            runtime_type(Runtime::Unspecialized, vec![inner])
+                        }
                         Witnessed::Format(_)
                         | Witnessed::Hash
                         | Witnessed::Clone
@@ -116,4 +119,21 @@ impl SwiftCodegen<'_> {
             Witnessed::Hasher => return unsupported(),
         })
     }
+}
+
+/// Whether the standard library's `to_string` specializes for the reference `ty`, as it does
+/// for `&str` through as many as twelve shared references: of any other, the referred value's
+/// witness writes it, but its `to_string` is the unspecialized one.
+fn to_string_specialized(ty: &Type) -> bool {
+    let mut depth = 0_usize;
+    let mut current = ty;
+    while let Type::Reference {
+        mutable: false,
+        pointee,
+    } = current
+    {
+        depth = depth.saturating_add(1);
+        current = pointee;
+    }
+    *current == Type::Str && depth <= 12
 }

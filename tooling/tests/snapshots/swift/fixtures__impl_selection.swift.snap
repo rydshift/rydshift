@@ -121,7 +121,7 @@ extension crate {
                 let args: RydshiftMirror.Tuple1<crate.impl_selection.Triangle> = RydshiftMirror.Tuple1(this)
                 let value_2: crate.impl_selection.Triangle = args._0
                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try crate.impl_selection.impl1.fmt(value_2, formatter)
+                    return try RydshiftMirror.Unspecialized<crate.impl_selection.impl1>.fmt(value_2, formatter)
                 })]
                 value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("a "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
                 value = try RydshiftMirror.RustString.format(value_1)
@@ -136,7 +136,7 @@ extension crate {
             let args: (RydshiftMirror.RustString, S) = (temporary, shape)
             let value_2: S = args.1
             let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                return try Witness1.Bound1.fmt(value_2, formatter)
+                return try RydshiftMirror.Unspecialized<Witness1.Bound1>.fmt(value_2, formatter)
             })
             let value_3: RydshiftMirror.RustString = args.0
             let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -263,7 +263,7 @@ extension crate {
                 let args: RydshiftMirror.Tuple1<T> = RydshiftMirror.Tuple1(this)
                 let value_2: T = args._0
                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try Witness1.fmt(value_2, formatter)
+                    return try RydshiftMirror.Unspecialized<Witness1>.fmt(value_2, formatter)
                 })]
                 value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("described "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
                 value = try RydshiftMirror.RustString.format(value_1)
@@ -1515,7 +1515,7 @@ extension crate.impl_selection.Shape {
         let args: (Value, Swift.UInt32, Swift.Double) = (this, try Self.SIDES(), try Self.area(this))
         let value_2: Value = args.0
         let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-            return try Self.Bound1.fmt(value_2, formatter)
+            return try RydshiftMirror.Unspecialized<Self.Bound1>.fmt(value_2, formatter)
         })
         let value_3: Swift.UInt32 = args.1
         let value_6 = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

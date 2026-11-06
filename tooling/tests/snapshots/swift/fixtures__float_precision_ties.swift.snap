@@ -13,7 +13,7 @@ extension crate {
                     let args: RydshiftMirror.Tuple1<Swift.Double> = RydshiftMirror.Tuple1(value)
                     let value_2: Swift.Double = args._0
                     let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                        return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_2, formatter)
+                        return try RydshiftMirror.Unspecialized<RydshiftMirror.Floating<Swift.Double>.Display>.fmt(value_2, formatter)
                     })
                     let value_3: Swift.Double = args._0
                     let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -30,7 +30,7 @@ extension crate {
                     let args_2: RydshiftMirror.Tuple1<Swift.Float> = RydshiftMirror.Tuple1(value_5)
                     let value_7: Swift.Float = args_2._0
                     let value_9 = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                        return try RydshiftMirror.Floating<Swift.Float>.Display.fmt(value_7, formatter_2)
+                        return try RydshiftMirror.Unspecialized<RydshiftMirror.Floating<Swift.Float>.Display>.fmt(value_7, formatter_2)
                     })
                     let value_8: Swift.Float = args_2._0
                     let args_3: Swift.Array<RydshiftMirror.Argument> = [value_9, RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

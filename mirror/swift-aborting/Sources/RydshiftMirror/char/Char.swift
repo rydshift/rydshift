@@ -26,6 +26,11 @@ public enum Char {
     public enum Display: DisplayWitness {
         public typealias Value = Unicode.Scalar
 
+        /// Rust's: its UTF-8 made a string.
+        public static func _toString(_ value: Unicode.Scalar) -> RustString {
+            RustString(char: value)
+        }
+
         public static func fmt(_ value: Unicode.Scalar, _ formatter: Formatter)
             -> FmtResult
         {

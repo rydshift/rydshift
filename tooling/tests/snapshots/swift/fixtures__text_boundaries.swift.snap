@@ -215,7 +215,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_54)
             }
             let owned: RydshiftMirror.RustString = try RydshiftMirror.RustString.withCapacity((1 as Swift.UInt))
-            owned.push(crab)
+            try owned.push(crab)
             try owned.insert((0 as Swift.UInt), ("\u{e9}" as Swift.Unicode.Scalar), at: RydshiftMirror.Location(file: "fixtures/src/text_boundaries.rs", line: (54 as Swift.UInt32), column: (11 as Swift.UInt32)))
             try owned.insertStr((2 as Swift.UInt), RydshiftMirror.Str("-+"), at: RydshiftMirror.Location(file: "fixtures/src/text_boundaries.rs", line: (55 as Swift.UInt32), column: (11 as Swift.UInt32)))
             do {

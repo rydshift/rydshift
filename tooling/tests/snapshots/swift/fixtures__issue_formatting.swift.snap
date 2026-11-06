@@ -456,7 +456,7 @@ extension crate {
                             let args_34: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(value_44)
                             let value_46: Swift.Int32 = args_34._0
                             let args_35: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_46, formatter_17)
+                                return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.Int32>.Display>.fmt(value_46, formatter_17)
                             })]
                             value_45 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("state field = working "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_35)
                             try RydshiftMirror.Io.print(value_45)
@@ -473,7 +473,7 @@ extension crate {
                             let args_36: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(code)
                             let value_48: Swift.Int32 = args_36._0
                             let args_37: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_48, formatter_18)
+                                return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.Int32>.Display>.fmt(value_48, formatter_18)
                             })]
                             value_47 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("state field = failed "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_37)
                             try RydshiftMirror.Io.print(value_47)

@@ -83,6 +83,22 @@ public struct Arguments {
         arguments = []
     }
 
+    /// `Arguments::estimated_capacity`: the literal pieces' length, doubled where a placeholder
+    /// follows them, and nothing where one leads and they are under sixteen bytes.
+    var estimatedCapacity: Swift.UInt {
+        if let text = asStr() { return Swift.UInt(text.bytes.count) }
+        var length: Swift.UInt = 0
+        var startsWithPlaceholder = false
+        for piece in template {
+            switch piece {
+            case .literal(let text): length &+= Swift.UInt(text.utf8CodeUnitCount)
+            case .text(let text): length &+= Swift.UInt(text.bytes.count)
+            case .placeholder: if length == 0 { startsWithPlaceholder = true }
+            }
+        }
+        return startsWithPlaceholder && length < 16 ? 0 : length &* 2
+    }
+
     /// `fmt::write`: writes each piece of the template to `sink`, each placeholder by its
     /// argument with a formatter set to what the placeholder asks.
     func write(to sink: FormatSink) -> FmtResult {

@@ -24,11 +24,16 @@ tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std
 `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String`, `Vec` and `Box` are
 final classes (`RustString`, `Vec`, `Box`) that hold what they own alone, so a move shares the
 object (and a type may hold itself through a box, which a Swift value cannot) and
-a `&mut` of one is the object; a `Vec` keeps `RawVec`'s cap beside its elements and moves it as
+a `&mut` of one is the object; a `String` keeps its `RawVec<u8>` cap beside its bytes
+(`string/StringCapacity.swift`): `format!` sizes it by `Arguments::estimated_capacity`, `to_string`
+is the standard library's specialization at the value's type, which its `Display` witness gives
+(`DisplayWitness._toString`, which a reference's and a `NonZero`'s witness do not override, as
+`Unspecialized`), and a string made without following Rust's growth (`replace`, a case mapping,
+`join`) has an unknown cap, which reading fails; a `Vec` keeps `RawVec`'s cap beside its elements and moves it as
 each operation of Rust's does, by the layout of its elements (`VecGrowth`, `vec/Capacity.swift`),
 which the code that makes it knows or is handed as a hash map's growth is, and which is unknown
-only where nothing can hand it (a destructor's, an island's, a framework's array, a heap's or a
-string's buffer until they keep theirs), where reading the capacity fails, saying so; a `collect`
+only where nothing can hand it (a destructor's, an island's, a framework's array or a heap's),
+where reading the capacity fails, saying so; a `collect`
 takes the path Rust's `SpecFromIter` takes, a vector's own `IntoIter` kept and an
 `InPlaceIterable` adapter of one gathered in its buffer (`Iter.inPlace`); its iterators (`iter/`) are subclasses of `Iter`, each adapter
 and source ported from the standard library of the pinned toolchain, which is what they are

@@ -316,7 +316,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_56)
             }
             let string_map: RydshiftMirror.HashMap<RydshiftMirror.Str, RydshiftMirror.RustString, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<RydshiftMirror.Str, RydshiftMirror.RustString, RydshiftMirror.RandomState>.new(RydshiftMirror.Str.Hash.self, RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.self, (40 as Swift.Int), RydshiftMirror.TableGroup.wide)
-            (try (try string_map.entry(RydshiftMirror.Str("text"))).orDefault(RydshiftMirror.RustString.Default.self)).value.pushStr(RydshiftMirror.Str("hello"))
+            try (try (try string_map.entry(RydshiftMirror.Str("text"))).orDefault(RydshiftMirror.RustString.Default.self)).value.pushStr(RydshiftMirror.Str("hello"))
             do {
                 var value_58: RydshiftMirror.Arguments
                 let args_50: RydshiftMirror.Tuple1<Swift.Optional<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(try string_map.get(RydshiftMirror.Str("text")))

@@ -80,7 +80,7 @@ extension crate.issue_cross_module_impl.elsewhere.Level {
                 let args: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(by)
                 let value_3: Swift.Int64 = args._0
                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_3, formatter)
+                    return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.Int64>.Display>.fmt(value_3, formatter)
                 })]
                 value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("high by "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
                 value_1 = try RydshiftMirror.RustString.format(value_2)

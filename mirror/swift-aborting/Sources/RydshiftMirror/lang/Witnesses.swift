@@ -13,6 +13,37 @@ public protocol DebugWitness {
 public protocol DisplayWitness {
     associatedtype Value
     static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult
+    /// `ToString::to_string`, which the standard library specializes for some types at the
+    /// type the value is, so the witness of each of those writes its own.
+    static func _toString(_ value: Value) -> RustString
+}
+
+extension DisplayWitness {
+    public static func _toString(_ value: Value) -> RustString {
+        unspecializedToString(value, Self.self)
+    }
+}
+
+/// `to_string` where nothing specializes it: a string made empty, written by the `Display`.
+func unspecializedToString<Shown: DisplayWitness>(_ value: Shown.Value, _ shown: Shown.Type)-> RustString
+{
+    let output = RustString()
+    if case .err = Shown.fmt(value, Formatter(output)) {
+        Panics.raise(
+            "a Display implementation returned an error unexpectedly: Error",
+            at: StdLocations.current.text.stringDisplay)
+    }
+    return output
+}
+
+/// The `Display` of a type the standard library's `to_string` does not specialize for, whose
+/// witness is that of one it does: a reference, a `NonZero`, a `Wrapping`, a `Saturating`.
+public enum Unspecialized<Shown: DisplayWitness>: DisplayWitness {
+    public typealias Value = Shown.Value
+
+    public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
+        Shown.fmt(value, formatter)
+    }
 }
 
 /// `fmt::Octal`.

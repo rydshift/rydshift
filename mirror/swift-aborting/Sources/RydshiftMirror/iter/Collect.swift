@@ -262,7 +262,8 @@ extension Iter {
 extension Iter where Item == Unicode.Scalar {
     public func collectString() -> RustString {
         let text = RustString()
-        _ = sizeHint()
+        let hint = sizeHint()
+        text.reserve(hint.0)
         forEach { (character: Unicode.Scalar) in text.push(character) }
         return text
     }

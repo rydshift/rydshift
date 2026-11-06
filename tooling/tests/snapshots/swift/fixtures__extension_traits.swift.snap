@@ -844,12 +844,12 @@ extension crate.extension_traits.Extra {
                             holds_part = false
                             do throws(RydshiftMirror.Panic) {
                                 if index > (0 as Swift.UInt) {
-                                    text.pushStr(separator)
+                                    try text.pushStr(separator)
                                 }
                                 do {
                                     let value_1 = text
                                     let temporary: RydshiftMirror.RustString = try RydshiftMirror.RustString.displayed(item_1, Witness4.self)
-                                    value_1.pushStr(temporary.str)
+                                    try value_1.pushStr(temporary.str)
                                 }
                             } catch let panic {
                                 RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in

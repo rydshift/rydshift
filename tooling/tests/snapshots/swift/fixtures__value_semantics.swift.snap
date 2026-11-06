@@ -310,13 +310,13 @@ extension crate {
         }
 
         public static func append_text(_ text: RydshiftMirror.RustString, _ suffix: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> () {
-            text.pushStr(suffix)
-            text.push(("!" as Swift.Unicode.Scalar))
+            try text.pushStr(suffix)
+            try text.push(("!" as Swift.Unicode.Scalar))
             try text.insert((0 as Swift.UInt), ("[" as Swift.Unicode.Scalar), at: RydshiftMirror.Location(file: "fixtures/src/value_semantics.rs", line: (114 as Swift.UInt32), column: (10 as Swift.UInt32)))
             do {
                 let value = RydshiftMirror.Str("]")
                 let value_1 = text
-                value_1.pushStr(value)
+                try value_1.pushStr(value)
             }
             return
         }

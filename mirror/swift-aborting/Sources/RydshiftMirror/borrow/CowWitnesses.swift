@@ -85,6 +85,15 @@ extension Cow {
             case .Owned(let owned): return OwnedDisplay.fmt(owned, formatter)
             }
         }
+
+        /// Rust's specializes a `Cow<str>`'s, as the text made a string, and no other.
+        public static func _toString(_ value: Cow<B, O>) -> RustString {
+            guard B.self == Str.self else { return unspecializedToString(value, Self.self) }
+            switch value {
+            case .Borrowed(let borrowed): return BorrowedDisplay._toString(borrowed)
+            case .Owned(let owned): return OwnedDisplay._toString(owned)
+            }
+        }
     }
 
     /// The owned type's default, owned.

@@ -491,7 +491,7 @@ extension crate {
                         let args: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(cents)
                         let value_2: Swift.Int64 = args._0
                         let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_2, formatter_1)
+                            return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.Int64>.Display>.fmt(value_2, formatter_1)
                         })]
                         value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("invalid amount: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" cents")], args_1)
                         return try value_3.writeFmt(value_1)
@@ -507,11 +507,11 @@ extension crate {
                         let args_2: (Swift.Int64, Swift.Int64) = (available, requested)
                         let value_5: Swift.Int64 = args_2.0
                         let value_7 = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_5, formatter_2)
+                            return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.Int64>.Display>.fmt(value_5, formatter_2)
                         })
                         let value_6: Swift.Int64 = args_2.1
                         let args_3: Swift.Array<RydshiftMirror.Argument> = [value_7, RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_6, formatter_3)
+                            return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.Int64>.Display>.fmt(value_6, formatter_3)
                         })]
                         value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("insufficient funds: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" available, "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" requested")], args_3)
                         return try value_8.writeFmt(value_4)
@@ -1098,7 +1098,7 @@ extension crate {
                                         })
                                         let value_21: Swift.Double = args_10.2
                                         let args_11: Swift.Array<RydshiftMirror.Argument> = [value_20, value_22, RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                            return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_21, formatter_7)
+                                            return try RydshiftMirror.Unspecialized<RydshiftMirror.Floating<Swift.Double>.Display>.fmt(value_21, formatter_7)
                                         })]
                                         value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("  "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" rate="), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: .literal((3 as Swift.Int)))), RydshiftMirror.Piece.literal("\n")], args_11)
                                         try RydshiftMirror.Io.print(value_16)

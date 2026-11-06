@@ -146,7 +146,7 @@ extension crate {
             do {
                 let value_37 = names
                 let value_38 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_37.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (30 as Swift.UInt32), column: (10 as Swift.UInt32)))
-                value_37.elements[value_38].push(("e" as Swift.Unicode.Scalar))
+                try value_37.elements[value_38].push(("e" as Swift.Unicode.Scalar))
             }
             do {
                 var value_39: RydshiftMirror.Arguments

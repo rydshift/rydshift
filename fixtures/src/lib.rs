@@ -335,6 +335,7 @@ pub mod std_bounds_more;
 pub mod std_coverage;
 pub mod std_durations;
 pub mod std_objects;
+pub mod string_capacity;
 pub mod sum_drops;
 pub mod sum_wrapped;
 pub mod sync_poisoning;

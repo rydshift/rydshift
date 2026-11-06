@@ -19,6 +19,8 @@ use crate::decisions::IntegerHolding;
 
 /// How a string function reaches the runtime.
 enum StrCall {
+    /// A string buffer operation TypeScript cannot represent.
+    Capacity,
     /// `Str.method(operands)`.
     Value(StrMethod),
     /// `text = Str.method(text, operands)`: the runtime returns the text as it is afterwards.
@@ -35,6 +37,11 @@ enum StrCall {
 
 fn str_call(function: StringFunction) -> StrCall {
     match function {
+        StringFunction::Capacity
+        | StringFunction::Reserve
+        | StringFunction::ReserveExact
+        | StringFunction::ShrinkToFit
+        | StringFunction::ShrinkTo => StrCall::Capacity,
         StringFunction::New => StrCall::Empty,
         StringFunction::Deref => StrCall::Identity,
         StringFunction::Parse => StrCall::Parse,
@@ -102,6 +109,10 @@ impl<'a> TsCodegen<'_, 'a> {
             (call, _) => call,
         };
         match call {
+            StrCall::Capacity => self.rejected(
+                span,
+                "rydshift: the TypeScript back end does not translate a string's capacity",
+            ),
             // A slice of text is read at the range it is indexed by.
             StrCall::Value(StrMethod::SliceRange) => js.call(
                 self.runtime_member(RuntimeValue::Str, StrMethod::SliceRange.as_str()),

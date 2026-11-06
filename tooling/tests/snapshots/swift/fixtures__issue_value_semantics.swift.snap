@@ -351,8 +351,8 @@ extension crate {
                 try RydshiftMirror.Io.print(value_44)
             }
             let text: RydshiftMirror.RustString = RydshiftMirror.RustString()
-            text.push(("a" as Swift.Unicode.Scalar))
-            text.pushStr(RydshiftMirror.Str("bc"))
+            try text.push(("a" as Swift.Unicode.Scalar))
+            try text.pushStr(RydshiftMirror.Str("bc"))
             try text.insert((1 as Swift.UInt), ("-" as Swift.Unicode.Scalar), at: RydshiftMirror.Location(file: "fixtures/src/issue_value_semantics.rs", line: (84 as Swift.UInt32), column: (10 as Swift.UInt32)))
             do {
                 var value_46: RydshiftMirror.Arguments
@@ -377,7 +377,7 @@ extension crate {
             }
             do {
                 let value_50 = RydshiftMirror.Str("!")
-                text.pushStr(value_50)
+                try text.pushStr(value_50)
             }
             do {
                 var value_51: RydshiftMirror.Arguments

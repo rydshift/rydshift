@@ -50,14 +50,26 @@ impl<'ir> Lowering<'ir, '_> {
             }
             StringFunction::Deref => receiver()?.member("str"),
             StringFunction::Len => receiver()?.member("len"),
+            StringFunction::Capacity => receiver()?.member("capacity"),
+            StringFunction::Reserve | StringFunction::ReserveExact => {
+                let text = receiver()?;
+                let method = if function == StringFunction::Reserve {
+                    "reserve"
+                } else {
+                    "reserveExact"
+                };
+                text.member(method).call(values.collect()).tried()
+            }
+            StringFunction::ShrinkToFit => receiver()?.member("shrinkToFit").call(Vec::new()),
+            StringFunction::ShrinkTo => receiver()?.member("shrinkTo").call(values.collect()),
             StringFunction::IsEmpty => receiver()?.member("isEmpty"),
             StringFunction::Push => {
                 let text = receiver()?;
-                text.member("push").call(values.collect())
+                text.member("push").call(values.collect()).tried()
             }
             StringFunction::PushStr => {
                 let text = receiver()?;
-                text.member("pushStr").call(values.collect())
+                text.member("pushStr").call(values.collect()).tried()
             }
             StringFunction::Clear => receiver()?.member("clear").call(Vec::new()),
             StringFunction::Remove => {

@@ -279,15 +279,15 @@ extension crate {
             }
             let text: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("before"))
             let was: RydshiftMirror.RustString = text.replace(with: RydshiftMirror.RustString(RydshiftMirror.Str("after")))
-            text.push(("!" as Swift.Unicode.Scalar))
+            try text.push(("!" as Swift.Unicode.Scalar))
             do {
                 let value_31 = RydshiftMirror.Str("?")
-                text.pushStr(value_31)
+                try text.pushStr(value_31)
             }
             let suffix: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("\u{2026}"))
             do {
                 let value_32 = suffix.str
-                text.pushStr(value_32)
+                try text.pushStr(value_32)
             }
             do {
                 var value_33: RydshiftMirror.Arguments

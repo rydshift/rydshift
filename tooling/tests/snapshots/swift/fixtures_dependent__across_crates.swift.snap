@@ -299,7 +299,7 @@ extension crate {
                     let args_20: (Swift.Double, fixtures_dependency_base_0_1_0.crate.shapes.Shape) = (try fixtures_dependency_base_0_1_0.crate.shapes.Shape.area(shape), shape)
                     let value_27: fixtures_dependency_base_0_1_0.crate.shapes.Shape = args_20.1
                     let value_29 = RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                        return try fixtures_dependency_base_0_1_0.crate.shapes.impl1.fmt(value_27, formatter_12)
+                        return try RydshiftMirror.Unspecialized<fixtures_dependency_base_0_1_0.crate.shapes.impl1>.fmt(value_27, formatter_12)
                     })
                     let value_28: Swift.Double = args_20.0
                     let args_21: Swift.Array<RydshiftMirror.Argument> = [value_29, RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

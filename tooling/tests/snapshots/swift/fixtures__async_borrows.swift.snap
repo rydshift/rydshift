@@ -675,7 +675,7 @@ extension crate {
                     let args: (Swift.UInt, Swift.UInt, RydshiftMirror.RustString, Swift.UInt) = (self.borrowed!.len, self.value!.len, self.borrowed!, self.length_before!)
                     let value_5: RydshiftMirror.RustString = args.2
                     let value_7: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                        return try RydshiftMirror.RustString.Display.fmt(value_5, formatter)
+                        return try RydshiftMirror.Unspecialized<RydshiftMirror.RustString.Display>.fmt(value_5, formatter)
                     })
                     let value_6: Swift.UInt = args.3
                     let value_9: RydshiftMirror.Argument = RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

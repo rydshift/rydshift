@@ -204,6 +204,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StringFunction::IsEmpty
                 | StringFunction::StartsWith
                 | StringFunction::Len
+                | StringFunction::Capacity
+                | StringFunction::Reserve
+                | StringFunction::ReserveExact
+                | StringFunction::ShrinkToFit
+                | StringFunction::ShrinkTo
                 | StringFunction::ToUppercase
                 | StringFunction::StripPrefix
                 | StringFunction::Push

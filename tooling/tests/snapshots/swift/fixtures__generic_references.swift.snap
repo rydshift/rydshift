@@ -703,7 +703,7 @@ extension crate {
             let value_37: (crate.generic_references.Counter, crate.generic_references.Counter) = (try crate.generic_references.counter((1 as Swift.Int32), RydshiftMirror.Str("left")), try crate.generic_references.counter((2 as Swift.Int32), RydshiftMirror.Str("right")))
             var left_1: crate.generic_references.Counter = value_37.0
             var right_1: crate.generic_references.Counter = value_37.1
-            (try crate.generic_references.pick(RydshiftMirror.MutRef(get: { () -> crate.generic_references.Counter in
+            try (try crate.generic_references.pick(RydshiftMirror.MutRef(get: { () -> crate.generic_references.Counter in
                 return left_1
             }, set: { (written_13: crate.generic_references.Counter) -> () in
                 left_1 = written_13

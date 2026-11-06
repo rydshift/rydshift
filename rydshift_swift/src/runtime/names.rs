@@ -105,6 +105,7 @@ impl Runtime {
             Runtime::Referred => "Referred",
             Runtime::SharedReference => "SharedReference",
             Runtime::TypeId => "TypeId",
+            Runtime::Unspecialized => "Unspecialized",
             Runtime::TypeIdentity => "TypeIdentity",
             Runtime::PayloadIdentities => "PayloadIdentities",
             Runtime::Identified => "Identified",

@@ -192,7 +192,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_1)
             }
             var text: RydshiftMirror.AssertUnwindSafe<RydshiftMirror.RustString> = RydshiftMirror.AssertUnwindSafe<RydshiftMirror.RustString>(RydshiftMirror.RustString(RydshiftMirror.Str("safe")))
-            RydshiftMirror.MutRef(get: { () -> RydshiftMirror.AssertUnwindSafe<RydshiftMirror.RustString> in
+            try RydshiftMirror.MutRef(get: { () -> RydshiftMirror.AssertUnwindSafe<RydshiftMirror.RustString> in
                 return text
             }, set: { (written_1: RydshiftMirror.AssertUnwindSafe<RydshiftMirror.RustString>) -> () in
                 text = written_1

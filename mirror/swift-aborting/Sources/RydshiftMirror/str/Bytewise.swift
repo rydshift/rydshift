@@ -8,10 +8,12 @@ extension Str {
         guard !overflow, length <= Swift.UInt(Swift.Int.max) else {
             Panics.raise("capacity overflow", at: StdLocations.current.slices.repeatCapacityOverflow)
         }
+        // Empty text repeated any number of times is empty, which Rust's doubling reaches at once.
+        guard !bytes.isEmpty else { return RustString(bytes: [], cap: 0) }
         var repeated: [UInt8] = []
         repeated.reserveCapacity(Swift.Int(length))
         for _ in 0..<count { repeated.append(contentsOf: bytes) }
-        return RustString(bytes: repeated)
+        return RustString(bytes: repeated, cap: length)
     }
 
     /// `eq_ignore_ascii_case`: as long, and each byte equal once an ASCII capital is made small.

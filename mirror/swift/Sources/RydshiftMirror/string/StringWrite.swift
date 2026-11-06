@@ -3,12 +3,12 @@
 /// default, the arguments written through them.
 extension RustString: FormatSink {
     public func writeStr(_ text: Str) throws(Panic) -> FmtResult {
-        pushStr(text)
+        try pushStr(text)
         return .ok(())
     }
 
     public func writeChar(_ character: Unicode.Scalar) throws(Panic) -> FmtResult {
-        push(character)
+        try push(character)
         return .ok(())
     }
 

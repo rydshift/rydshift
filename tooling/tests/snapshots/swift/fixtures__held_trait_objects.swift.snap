@@ -93,7 +93,7 @@ extension crate {
                 let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(this)
                 let value_2: Swift.UInt8 = args._0
                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_2, formatter)
+                    return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt8>.Display>.fmt(value_2, formatter)
                 })]
                 value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("u8 "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
                 value = try RydshiftMirror.RustString.format(value_1)
@@ -191,7 +191,7 @@ extension crate {
             let args: RydshiftMirror.Tuple1<E> = RydshiftMirror.Tuple1(error)
             let value_2: E = args._0
             let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                return try Witness2.fmt(value_2, formatter)
+                return try RydshiftMirror.Unspecialized<Witness2>.fmt(value_2, formatter)
             })]
             value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("failed: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
             value = try RydshiftMirror.RustString.format(value_1)
@@ -370,7 +370,7 @@ extension crate {
                                 let value_21 = labelled
                                 value_21.value.count = try RydshiftMirror.Integer<Swift.UInt32>.add(value_21.value.count, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/held_trait_objects.rs", line: (98 as Swift.UInt32), column: (5 as Swift.UInt32)))
                             }
-                            labelled.value.label.push(("!" as Swift.Unicode.Scalar))
+                            try labelled.value.label.push(("!" as Swift.Unicode.Scalar))
                             do {
                                 var value_22: RydshiftMirror.Arguments
                                 let temporary_4: RydshiftMirror.RustString = try crate.held_trait_objects.described(labelled.value)

@@ -266,7 +266,7 @@ extension crate {
             })
             let value_4: T = args.1
             let args_1: Swift.Array<RydshiftMirror.Argument> = [value_5, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                return try Witness3.fmt(value_4, formatter_1)
+                return try RydshiftMirror.Unspecialized<Witness3>.fmt(value_4, formatter_1)
             })]
             value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(": "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
             value_1 = try RydshiftMirror.RustString.format(value_2)
@@ -279,7 +279,7 @@ extension crate {
             let args: RydshiftMirror.Tuple1<RydshiftMirror.DynDisplay> = RydshiftMirror.Tuple1(value)
             let value_3: RydshiftMirror.DynDisplay = args._0
             let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                return try RydshiftMirror.DynDisplay.Display.fmt(value_3, formatter)
+                return try RydshiftMirror.Unspecialized<RydshiftMirror.DynDisplay.Display>.fmt(value_3, formatter)
             })]
             value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("["), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("]")], args_1)
             value_1 = try RydshiftMirror.RustString.format(value_2)
@@ -746,7 +746,7 @@ extension crate {
                 var value: RydshiftMirror.Arguments
                 let temporary: RydshiftMirror.RustString = try crate.generic_items.shown((5 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.Display.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
                 let value_1 = temporary
-                let temporary_1: RydshiftMirror.RustString = try crate.generic_items.shown(crab, crate.generic_items.impl4.self, RydshiftMirror.NoGlue<crate.generic_items.Crab>.self)
+                let temporary_1: RydshiftMirror.RustString = try crate.generic_items.shown(crab, RydshiftMirror.Unspecialized<crate.generic_items.impl4>.self, RydshiftMirror.NoGlue<crate.generic_items.Crab>.self)
                 let args: (RydshiftMirror.RustString, RydshiftMirror.RustString) = (value_1, temporary_1)
                 let value_2: RydshiftMirror.RustString = args.0
                 let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

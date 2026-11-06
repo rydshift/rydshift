@@ -271,8 +271,9 @@ extension Iter {
 extension Iter where Item == Unicode.Scalar {
     public func collectString() throws(Panic) -> RustString {
         let text = RustString()
-        _ = try sizeHint()
-        try forEach { (character: Unicode.Scalar) throws(Panic) in text.push(character) }
+        let hint = try sizeHint()
+        try text.reserve(hint.0)
+        try forEach { (character: Unicode.Scalar) throws(Panic) in try text.push(character) }
         return text
     }
 }
@@ -280,7 +281,7 @@ extension Iter where Item == Unicode.Scalar {
 extension Iter where Item == Str {
     public func collectString() throws(Panic) -> RustString {
         let text = RustString()
-        try forEach { (part: Str) throws(Panic) in text.pushStr(part) }
+        try forEach { (part: Str) throws(Panic) in try text.pushStr(part) }
         return text
     }
 }
@@ -288,7 +289,7 @@ extension Iter where Item == Str {
 extension Iter where Item == RustString {
     public func collectString() throws(Panic) -> RustString {
         guard let first = try next() else { return RustString() }
-        try forEach { (part: RustString) throws(Panic) in first.pushStr(part.str) }
+        try forEach { (part: RustString) throws(Panic) in try first.pushStr(part.str) }
         return first
     }
 }

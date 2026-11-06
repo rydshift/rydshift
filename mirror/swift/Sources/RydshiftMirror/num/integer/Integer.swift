@@ -145,6 +145,16 @@ public enum Integer<T: FixedWidthInteger> {
             try formatter.padIntegral(
                 value.signum() >= 0, [], Array(Swift.String(value.magnitude).utf8))
         }
+
+        /// Rust's: an unsigned integer is its digits made a string; a signed one is written into
+        /// a string with room for the most digits its type has, and a sign where it is negative.
+        public static func _toString(_ value: T) throws(Panic) -> RustString {
+            let digits = Array(Swift.String(value.magnitude).utf8)
+            guard T.isSigned else { return RustString(bytes: digits, cap: Swift.UInt(digits.count)) }
+            let room = Swift.UInt(Swift.String(T.max).utf8.count)
+            if value < 0 { return RustString(bytes: [UInt8(ascii: "-")] + digits, cap: room + 1) }
+            return RustString(bytes: digits, cap: room)
+        }
     }
 
     public enum Debug: DebugWitness {

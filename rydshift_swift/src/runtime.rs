@@ -265,6 +265,7 @@ pub(crate) enum Runtime {
     AssertUnwindSafe,
     Identified,
     TypeId,
+    Unspecialized,
     TypeIdentity,
     PayloadIdentities,
     ExitCode,

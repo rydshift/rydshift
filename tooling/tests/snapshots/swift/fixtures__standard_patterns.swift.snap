@@ -168,13 +168,13 @@ extension crate {
                             })
                             let value_3: RydshiftMirror.RustString = args.1
                             let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                return try RydshiftMirror.RustString.Display.fmt(value_3, formatter_1)
+                                return try RydshiftMirror.Unspecialized<RydshiftMirror.RustString.Display>.fmt(value_3, formatter_1)
                             })]
                             value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("occupied "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                             try RydshiftMirror.Io.print(value_1)
                         }
                         let value_5: RydshiftMirror.RustString = occupied.getMut().value
-                        value_5.pushStr(RydshiftMirror.Str(" and more"))
+                        try value_5.pushStr(RydshiftMirror.Str(" and more"))
                         break block
                     }
                 }
@@ -211,7 +211,7 @@ extension crate {
                                     })
                                     let value_11: RydshiftMirror.RustString = args_4.1
                                     let args_5: Swift.Array<RydshiftMirror.Argument> = [value_12, RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                        return try RydshiftMirror.RustString.Display.fmt(value_11, formatter_4)
+                                        return try RydshiftMirror.Unspecialized<RydshiftMirror.RustString.Display>.fmt(value_11, formatter_4)
                                     })]
                                     value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("inserted "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                                     try RydshiftMirror.Io.print(value_9)

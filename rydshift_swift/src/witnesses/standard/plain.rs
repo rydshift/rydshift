@@ -336,7 +336,13 @@ impl SwiftCodegen<'_> {
                 if let Type::Std(_, held) = ty
                     && let Some(integer) = held.first()
                 {
-                    return self.standard_witness(witnessed, integer, proof, span);
+                    let written = self.standard_witness(witnessed, integer, proof, span)?;
+                    // Its `to_string` is not the integer's, which the standard library specializes.
+                    return Some(if witnessed == Witnessed::Format(FmtTrait::Display) {
+                        runtime_type(Runtime::Unspecialized, vec![written])
+                    } else {
+                        written
+                    });
                 }
                 self.error(
                     span,

@@ -63,13 +63,13 @@ extension crate {
             }
             let text: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("a"))
             let borrowed: RydshiftMirror.RustString = text
-            borrowed.push(("b" as Swift.Unicode.Scalar))
+            try borrowed.push(("b" as Swift.Unicode.Scalar))
             do {
                 var value_8: RydshiftMirror.Arguments
                 let args_6: (Swift.UInt, RydshiftMirror.RustString) = (borrowed.len, borrowed)
                 let value_9: RydshiftMirror.RustString = args_6.1
                 let value_11 = RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try RydshiftMirror.RustString.Display.fmt(value_9, formatter_4)
+                    return try RydshiftMirror.Unspecialized<RydshiftMirror.RustString.Display>.fmt(value_9, formatter_4)
                 })
                 let value_10: Swift.UInt = args_6.0
                 let args_7: Swift.Array<RydshiftMirror.Argument> = [value_11, RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

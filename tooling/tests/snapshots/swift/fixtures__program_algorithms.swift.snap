@@ -134,9 +134,9 @@ extension crate {
                         }
                     }
                     if !current.isEmpty {
-                        current.push((" " as Swift.Unicode.Scalar))
+                        try current.push((" " as Swift.Unicode.Scalar))
                     }
-                    current.pushStr(word)
+                    try current.pushStr(word)
                 }
             }
             if !current.isEmpty {
@@ -154,7 +154,7 @@ extension crate {
                 let symbol: RydshiftMirror.Str = item.1
                 block_1: while true {
                     if value_1 >= number {
-                        result.pushStr(symbol)
+                        try result.pushStr(symbol)
                         do {
                             let value_2 = number
                             value_1 = try RydshiftMirror.Integer<Swift.UInt32>.sub(value_1, value_2, at: RydshiftMirror.Location(file: "fixtures/src/program_algorithms.rs", line: (120 as Swift.UInt32), column: (13 as Swift.UInt32)))

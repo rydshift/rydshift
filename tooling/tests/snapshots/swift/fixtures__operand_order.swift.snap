@@ -103,7 +103,7 @@ extension crate {
             let text: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("a"))
             let value_13 = text.len
             var value_12: Swift.UInt
-            text.push(("b" as Swift.Unicode.Scalar))
+            try text.push(("b" as Swift.Unicode.Scalar))
             value_12 = text.len
             let grown: Swift.UInt = try crate.operand_order.lengths(value_13, value_12)
             do {

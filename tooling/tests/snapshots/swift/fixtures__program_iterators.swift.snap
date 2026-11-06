@@ -159,7 +159,7 @@ extension crate {
                                 if try (try characters.peek()).isSomeAnd({ (argument0: Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> Swift.Bool in
                                     return RydshiftMirror.Char.isAsciiDigit(argument0)
                                 }) {
-                                    number.push(try (try characters.next()).expect(RydshiftMirror.Str("peeked digit is available"), at: RydshiftMirror.Location(file: "fixtures/src/program_iterators.rs", line: (64 as Swift.UInt32), column: (47 as Swift.UInt32))))
+                                    try number.push(try (try characters.next()).expect(RydshiftMirror.Str("peeked digit is available"), at: RydshiftMirror.Location(file: "fixtures/src/program_iterators.rs", line: (64 as Swift.UInt32), column: (47 as Swift.UInt32))))
                                 } else {
                                     break block_3
                                 }

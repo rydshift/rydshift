@@ -168,6 +168,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 span,
                 "rydshift: the TypeScript back end does not translate `array::from_fn`",
             ),
+            StdItem::Library(LibraryFunction::StringWithCapacity) => self.rejected(
+                span,
+                "rydshift: the TypeScript back end does not translate a string's capacity",
+            ),
             StdItem::Library(function) => {
                 let mut values = values.peekable();
                 let (namespace, member) = match self.cow_member(function, arguments) {

@@ -23,7 +23,7 @@ extension IslandCodecs {
                 writer.raw(value.bytes[...])
             },
             decode: { (reader: inout IslandReader) -> RustString in
-                RustString(bytes: IslandCodecs.utf8(&reader))
+                RustString(bytes: IslandCodecs.utf8(&reader), cap: nil)
             })
     }
 

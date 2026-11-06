@@ -313,7 +313,7 @@ extension crate {
                 value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("bump "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_6)
             }
-            named.name.pushStr(RydshiftMirror.Str(" behind"))
+            try named.name.pushStr(RydshiftMirror.Str(" behind"))
             do {
                 var value_10: RydshiftMirror.Arguments
                 let args_6: RydshiftMirror.Tuple1<crate.closure_copies.Named> = RydshiftMirror.Tuple1(named)

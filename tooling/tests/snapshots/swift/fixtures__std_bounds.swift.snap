@@ -191,7 +191,7 @@ extension crate {
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(try Witness1.borrow(value))
                 let value_3: RydshiftMirror.RustString = args._0
                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try RydshiftMirror.RustString.Display.fmt(value_3, formatter)
+                    return try RydshiftMirror.Unspecialized<RydshiftMirror.RustString.Display>.fmt(value_3, formatter)
                 })]
                 value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("<"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(">")], args_1)
                 value_1 = try RydshiftMirror.RustString.format(value_2)

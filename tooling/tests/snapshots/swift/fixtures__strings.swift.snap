@@ -407,10 +407,10 @@ extension crate {
                 try RydshiftMirror.Io.print(value_74)
             }
             let built: RydshiftMirror.RustString = RydshiftMirror.RustString()
-            built.pushStr(RydshiftMirror.Str("hello"))
-            built.push((" " as Swift.Unicode.Scalar))
+            try built.pushStr(RydshiftMirror.Str("hello"))
+            try built.push((" " as Swift.Unicode.Scalar))
             let crab: RydshiftMirror.Str = RydshiftMirror.Str("\u{1f980}")
-            built.pushStr(crab)
+            try built.pushStr(crab)
             do {
                 var value_76: RydshiftMirror.Arguments
                 let args_70: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(built)

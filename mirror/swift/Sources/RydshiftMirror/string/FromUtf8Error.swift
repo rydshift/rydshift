@@ -67,6 +67,6 @@ extension RustString {
         if let error = Str.utf8Error(vector.elements[...]) {
             return .err(FromUtf8Error(bytes: vector, error: error))
         }
-        return .ok(RustString(bytes: vector.elements))
+        return .ok(RustString(bytes: vector.elements, cap: vector.cap))
     }
 }

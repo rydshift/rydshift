@@ -404,10 +404,11 @@ impl<'ir> Lowering<'ir, '_> {
             self.spill(value, out)
         };
         let place = self.place(target, out)?;
-        // `String += &str` pushes the text onto the string, which changes in place.
+        // `String += &str` pushes the text onto the string, which changes in place and panics as
+        // a growth past `isize::MAX` bytes does.
         if op == BinaryOp::Add && matches!(target.ty, Type::Std(StdType::String, _)) {
             out.push(Statement::Expression(
-                place.member("pushStr").call(vec![value]),
+                place.member("pushStr").call(vec![value]).tried(),
             ));
             return Some(());
         }

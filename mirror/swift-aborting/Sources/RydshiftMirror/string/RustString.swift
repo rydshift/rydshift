@@ -4,37 +4,48 @@
 /// string itself.
 public final class RustString {
     public var bytes: [UInt8]
+    /// `RawVec<u8>`'s cap, unknown only where no Rust buffer handed it to the runtime.
+    var cap: Cap
 
-    public init(bytes: [UInt8]) {
+    init(bytes: [UInt8], cap: Cap) {
         self.bytes = bytes
+        self.cap = cap
+    }
+
+    /// Text made where nothing models how Rust allocated its buffer.
+    public convenience init(bytes: [UInt8]) {
+        self.init(bytes: bytes, cap: nil)
     }
 
     /// `String::new`.
     public convenience init() {
-        self.init(bytes: [])
+        self.init(bytes: [], cap: 0)
     }
 
     /// `mem::replace` of the string a `&mut` is, and an assignment through one: it holds
     /// `other`'s text, and what it held is a string of its own.
     public func replace(with other: RustString) -> RustString {
-        let old = RustString(bytes: bytes)
+        let old = RustString(bytes: bytes, cap: cap)
         bytes = other.bytes
+        cap = other.cap
         return old
     }
 
     /// `mem::swap` of two strings.
     public func swap(with other: RustString) {
         Swift.swap(&bytes, &other.bytes)
+        Swift.swap(&cap, &other.cap)
     }
 
     /// `String::from` of a `&str`, and `to_string` and `to_owned` of one.
     public convenience init(_ text: Str) {
-        self.init(bytes: Array(text.bytes))
+        self.init(bytes: Array(text.bytes), cap: Swift.UInt(text.bytes.count))
     }
 
     /// `String::from` of a `char`: its UTF-8.
     public convenience init(char character: Unicode.Scalar) {
-        self.init(bytes: Char.utf8(character))
+        let encoded = Char.utf8(character)
+        self.init(bytes: encoded, cap: Swift.UInt(encoded.count))
     }
 
     /// `as_str`, and `Deref`: the text, borrowed.
@@ -57,10 +68,13 @@ public final class RustString {
     }
 
     public func push(_ character: Unicode.Scalar) {
-        bytes.append(contentsOf: Char.utf8(character))
+        let encoded = Char.utf8(character)
+        reserve(Swift.UInt(encoded.count))
+        bytes.append(contentsOf: encoded)
     }
 
     public func pushStr(_ text: Str) {
+        reserve(Swift.UInt(text.bytes.count))
         bytes.append(contentsOf: text.bytes)
     }
 
@@ -93,6 +107,7 @@ public final class RustString {
         guard str.isCharBoundary(index) else {
             Panics.raise("assertion failed: self.is_char_boundary(idx)", at: location)
         }
+        reserve(Swift.UInt(text.bytes.count))
         bytes.insert(contentsOf: text.bytes, at: Swift.Int(index))
     }
 
@@ -131,24 +146,28 @@ public final class RustString {
     /// `format!`: the text `arguments` write, which panics where an implementation fails on
     /// its own.
     public static func format(_ arguments: Arguments) -> RustString {
-        let (bytes, failed) = arguments.written()
-        if failed { Panics.raise("\(streamDidNot): Error", at: StdLocations.current.text.stringFormat) }
-        return RustString(bytes: bytes)
+        if let text = arguments.asStr() { return RustString(text) }
+        let output = withCapacity(arguments.estimatedCapacity)
+        if case .err = arguments.write(to: output) {
+            Panics.raise("\(streamDidNot): Error", at: StdLocations.current.text.stringFormat)
+        }
+        return output
     }
 
-    /// `to_string` of a value by its `Display`, which panics where the implementation fails.
+    /// `to_string` of a value by its `Display`, as the standard library specializes it at the
+    /// value's type, which panics where the implementation fails.
     public static func displayed<Shown: DisplayWitness>(_ value: Shown.Value, _ shown: Shown.Type)-> RustString
     {
-        let sink = ByteSink()
-        if case .err = Shown.fmt(value, Formatter(sink)) {
-            Panics.raise(
-                "a Display implementation returned an error unexpectedly: Error", at: StdLocations.current.text.stringDisplay)
-        }
-        return RustString(bytes: sink.bytes)
+        Shown._toString(value)
     }
 
     public enum Display: DisplayWitness {
         public typealias Value = RustString
+
+        /// Rust's: the text made a string of its own.
+        public static func _toString(_ value: RustString) -> RustString {
+            RustString(value.str)
+        }
 
         public static func fmt(_ value: RustString, _ formatter: Formatter)
             -> FmtResult
@@ -177,7 +196,7 @@ public final class RustString {
         public typealias Value = RustString
 
         public static func clone(_ value: RustString, at location: Location) -> RustString {
-            RustString(bytes: value.bytes)
+            RustString(bytes: value.bytes, cap: Swift.UInt(value.bytes.count))
         }
     }
 
@@ -221,14 +240,14 @@ extension RustString {
         guard capacity <= Swift.UInt(Swift.Int.max) else {
             Panics.raise("capacity overflow", at: StdLocations.current.collections.capacityOverflow)
         }
-        return RustString()
+        return RustString(bytes: [], cap: capacity)
     }
 
     /// `split_off`: the text from the byte `at` on, taken off this string.
     public func splitOff(_ at: Swift.UInt, at location: Location) -> RustString {
         guard str.isCharBoundary(at) else { Panics.raise("assertion failed: self.is_char_boundary(at)", at: location) }
         let start = Swift.Int(at)
-        let tail = RustString(bytes: Array(bytes[start...]))
+        let tail = RustString(bytes: Array(bytes[start...]), cap: Swift.UInt(bytes.count - start))
         bytes.removeSubrange(start...)
         return tail
     }
@@ -238,10 +257,9 @@ extension RustString {
         bytes[...]
     }
 
-    /// `into_bytes`: the text's bytes, as a vector of its own, of the buffer whose capacity the
-    /// string does not keep.
+    /// `into_bytes`: the text's bytes in the string's buffer.
     public func intoBytes() -> Vec<UInt8> {
-        Vec(elements: bytes, growth: .bytes, cap: nil)
+        Vec(elements: bytes, growth: .bytes, cap: cap)
     }
 
     /// `FromStr` of `String`, whose error is `Infallible`: a string of the text.

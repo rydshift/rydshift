@@ -16,6 +16,11 @@ public struct Str: Equatable {
     public enum Display: DisplayWitness {
         public typealias Value = Str
 
+        /// Rust's: the text made a string.
+        public static func _toString(_ value: Str) -> RustString {
+            RustString(value)
+        }
+
         public static func fmt(_ value: Str, _ formatter: Formatter) -> FmtResult {
             formatter.pad(Array(value.bytes))
         }

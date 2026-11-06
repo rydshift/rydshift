@@ -4,6 +4,11 @@ public enum Boolean {
     public enum Display: DisplayWitness, DebugWitness {
         public typealias Value = Swift.Bool
 
+        /// Rust's: `true` or `false` made a string.
+        public static func _toString(_ value: Swift.Bool) -> RustString {
+            RustString(Str(value ? "true" : "false"))
+        }
+
         public static func fmt(_ value: Swift.Bool, _ formatter: Formatter)
             -> FmtResult
         {

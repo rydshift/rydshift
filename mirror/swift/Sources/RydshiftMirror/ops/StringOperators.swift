@@ -8,7 +8,7 @@ extension RustString {
         public typealias Output = RustString
 
         public static func add(_ value: RustString, _ rhs: Str, at location: Location) throws(Panic) -> RustString {
-            value.pushStr(rhs)
+            try value.pushStr(rhs)
             return value
         }
     }

@@ -27,6 +27,23 @@ fn text(ty: &Type) -> bool {
     )
 }
 
+/// Whether the standard library's `to_string` of `ty` is its text made a string: `String`, and
+/// `str` through as many as twelve shared references.
+fn text_to_string(ty: &Type) -> bool {
+    let mut depth = 0_usize;
+    let mut current = ty;
+    while let Type::Reference {
+        mutable: false,
+        pointee,
+    } = current
+    {
+        depth = depth.saturating_add(1);
+        current = pointee;
+    }
+    (*current == Type::Str && depth <= 12)
+        || (matches!(current, Type::Std(StdType::String, _)) && depth == 0)
+}
+
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn std_trait_method(
         &mut self,
@@ -118,9 +135,11 @@ impl<'ir> Lowering<'ir, '_> {
                 let text = self.one(arguments, span, out)?;
                 self.parsed(text, self_type, span)
             }
-            StdTraitMethodName::ToString | StdTraitMethodName::ToOwned
-                if self_type.is_some_and(text) =>
-            {
+            StdTraitMethodName::ToString if self_type.is_some_and(text_to_string) => {
+                let value = self.one(arguments, span, out)?;
+                Some(self.owned_text(value, self_type))
+            }
+            StdTraitMethodName::ToOwned if self_type.is_some_and(text) => {
                 let value = self.one(arguments, span, out)?;
                 Some(self.owned_text(value, self_type))
             }

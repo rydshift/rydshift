@@ -980,7 +980,7 @@ extension crate {
                 let args: RydshiftMirror.Tuple1<T> = RydshiftMirror.Tuple1(this)
                 let value_2: T = args._0
                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try Witness1.fmt(value_2, formatter)
+                    return try RydshiftMirror.Unspecialized<Witness1>.fmt(value_2, formatter)
                 })]
                 value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("display:"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
                 value = try RydshiftMirror.RustString.format(value_1)
@@ -1159,7 +1159,7 @@ extension crate {
             }
             let label: crate.program_types.Label = crate.program_types.Label(RydshiftMirror.RustString(RydshiftMirror.Str("first")))
             let cloned: crate.program_types.Label = try crate.program_types.impl62.clone(label, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (326 as Swift.UInt32), column: (28 as Swift.UInt32)))
-            cloned._0.pushStr(RydshiftMirror.Str(" copy"))
+            try cloned._0.pushStr(RydshiftMirror.Str(" copy"))
             do {
                 var value_39: RydshiftMirror.Arguments
                 let args_22: (crate.program_types.Label, crate.program_types.Label) = (label, cloned)
