@@ -8,13 +8,13 @@ use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperati
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{ArrayLength, IntType, Type};
 
-use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::vec::VecMethod;
 use super::super::types::boxed_mutable_reference;
+use super::super::{TsCodegen, index_number};
 
 /// The element type of a vector, an array or a slice, behind any references.
 pub(crate) fn element_of(ty: &Type) -> Option<&Type> {
@@ -229,5 +229,45 @@ pub(crate) fn hands_element_glue(function: VecFunction) -> bool {
         | VecFunction::ReserveExact
         | VecFunction::ShrinkToFit
         | VecFunction::ShrinkTo => false,
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// `array::from_fn`: the runtime's, at the length the array's type gives, with the drop of
+    /// the elements made where a call of `make` panics.
+    pub(crate) fn array_from_fn(
+        &self,
+        values: Vec<JsExpression<'a>>,
+        output: &Type,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let Type::Array { element, length } = output else {
+            return self.rejected(span, "rydshift: `array::from_fn` making what is no array");
+        };
+        let count = match length {
+            ArrayLength::Constant(count) => match usize::try_from(*count) {
+                Ok(count) => js.number(index_number(count)),
+                Err(_) => {
+                    return self
+                        .rejected(span, "rydshift: an array length that does not fit an index");
+                }
+            },
+            ArrayLength::Parameter(parameter) => self.runtime_index(
+                js.ident(&self.const_parameter(parameter)),
+                &Type::Int(IntType::Usize),
+            ),
+        };
+        let Some(make) = values.into_iter().next() else {
+            return self.rejected(span, "rydshift: `array::from_fn` without its closure");
+        };
+        // The closure takes the index as the runtime holds a `usize`, which the call's integer
+        // sites make it convert.
+        let mut handed = vec![count, make];
+        handed.extend(self.drop_function(element, span));
+        js.call(
+            self.runtime_member(RuntimeValue::Vec, VecMethod::FromFn.as_str()),
+            handed,
+        )
     }
 }

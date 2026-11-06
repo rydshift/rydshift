@@ -253,7 +253,7 @@ export function remGuard<T extends Integer>(spec: IntegerState<T>, left: bigint,
 
 export function parse<T extends Integer>(spec: IntegerState<T>, value: string, radix: number): Result<T, ParseIntError> {
   if (!Number.isInteger(radix) || radix < 2 || radix > 36) {
-    panic("from_str_radix: must lie in the range `[2, 36]`");
+    panic(`from_ascii_bytes_radix: radix must lie in the range \`[2, 36]\` - found ${radix}`);
   }
   if (value.length === 0) {
     return { ok: false, error: new ParseIntError("Empty") };

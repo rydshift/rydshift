@@ -246,8 +246,14 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.rejected(span, "rydshift: compound assignment without its operands");
         };
         let target_ty = argument.ty.peel_references();
-        // A type parameter assigns through the record of its bound.
-        if matches!(target_ty, Type::Parameter(_) | Type::Projection { .. }) {
+        // A type parameter assigns through the record of its bound, and a `Wrapping` or a
+        // `Saturating` through the record of its impl, whose operator is its integer's function.
+        if matches!(
+            target_ty,
+            Type::Parameter(_)
+                | Type::Projection { .. }
+                | Type::Std(StdType::Wrapping | StdType::Saturating, _)
+        ) {
             let (Some(record), Some(method)) = (
                 impls
                     .first()

@@ -30,6 +30,7 @@ use rydshift_ir::types::{IntType, Type};
 use super::TsCodegen;
 use super::calls::collection_methods::hands_drop_glue;
 use super::calls::cows::CowMember;
+use super::calls::vec::element_of;
 use super::runtime::dynamic::DynField;
 use super::runtime::fmt::FmtMethod;
 use super::runtime::library::library_member_held;
@@ -162,12 +163,9 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::CollectionMethod(call) => {
                 self.collection_method(call, impls, layouts, arguments, values.collect(), span)
             }
-            // `array::from_fn` is made of the length its array's type gives, which the runtime is
-            // not handed yet.
-            StdItem::Library(LibraryFunction::ArrayFromFn) => self.rejected(
-                span,
-                "rydshift: the TypeScript back end does not translate `array::from_fn`",
-            ),
+            StdItem::Library(LibraryFunction::ArrayFromFn) => {
+                self.array_from_fn(values.collect(), output, span)
+            }
             StdItem::Library(LibraryFunction::StringWithCapacity) => self.rejected(
                 span,
                 "rydshift: the TypeScript back end does not translate a string's capacity",
@@ -190,6 +188,16 @@ impl<'a> TsCodegen<'_, 'a> {
                         return js.undefined();
                     };
                     operands.push(record);
+                }
+                // `fill_with` drops each element it writes over.
+                if function == LibraryFunction::SliceFillWith {
+                    operands.extend(
+                        arguments
+                            .first()
+                            .and_then(|slice| element_of(&slice.ty))
+                            .and_then(|element| self.drop_function(element, span)),
+                    );
+                    return js.call(self.runtime_member(namespace, member), operands);
                 }
                 // An ordered choice drops the value it does not give back, and the keys it
                 // makes.

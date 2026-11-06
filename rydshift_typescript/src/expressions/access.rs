@@ -128,10 +128,11 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     pub(super) fn std_field_read(&self, base: &Expression, field: &StdField) -> JsExpression<'a> {
-        self.js.member(
-            self.compile_expr(without_copy(base)),
-            std_field_member(*field),
-        )
+        let value = self.compile_expr(without_copy(base));
+        match std_field_member(*field) {
+            Some(member) => self.js.member(value, member),
+            None => value,
+        }
     }
 }
 

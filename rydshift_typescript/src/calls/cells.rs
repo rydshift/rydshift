@@ -11,7 +11,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::place::may_be_nullish;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::cells::{CellMember, GuardMember};
+use super::super::runtime::cells::{CellMember, GuardMember, PeekMutMember};
 use super::super::runtime::javascript::RcField;
 use super::super::types::boxed_mutable_reference;
 
@@ -141,22 +141,33 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// `DerefMut::deref_mut` on `operand`, whose result has type `output`. A `RefMut` is itself
     /// the reference when the value it guards is written through a reference object, and gives
-    /// the value otherwise. Every other standard `DerefMut` is the value it is called on.
+    /// the value otherwise; a heap's `PeekMut` is that guard once it sets the rest of the heap
+    /// aside. Every other standard `DerefMut` is the value it is called on.
     pub(crate) fn deref_mut(
         &self,
         operand: Option<&Expression>,
         value: JsExpression<'a>,
         output: &Type,
     ) -> JsExpression<'a> {
-        let guarded = operand.is_some_and(|operand| {
-            matches!(
-                operand.ty.peel_references(),
-                Type::Std(
-                    StdType::RefMut | StdType::MutexGuard | StdType::RwLockWriteGuard,
-                    _
-                )
+        let operand_ty = operand.map(|operand| operand.ty.peel_references());
+        let value = if matches!(operand_ty, Some(Type::Std(StdType::PeekMut, _))) {
+            self.js.call(
+                self.runtime_member(RuntimeValue::PeekMut, PeekMutMember::Place.as_str()),
+                [value],
             )
-        });
+        } else {
+            value
+        };
+        let guarded = matches!(
+            operand_ty,
+            Some(Type::Std(
+                StdType::RefMut
+                    | StdType::MutexGuard
+                    | StdType::RwLockWriteGuard
+                    | StdType::PeekMut,
+                _
+            ))
+        );
         let through_reference = matches!(
             output,
             Type::Reference { mutable: true, pointee } if boxed_mutable_reference(pointee, self.index)

@@ -250,10 +250,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     None
                 }
             },
-            ExpressionKind::StdField { base, field } => Some(
-                self.js
-                    .target_member(self.compile_place(base), std_field_member(*field)),
-            ),
+            ExpressionKind::StdField { base, field } => match std_field_member(*field) {
+                Some(member) => Some(self.js.target_member(self.compile_place(base), member)),
+                None => self.assignment_target(base, span),
+            },
             ExpressionKind::StaticMut(symbol) => Some(self.js.target_member(
                 self.static_cell(*symbol, span),
                 ReferenceField::Value.as_str(),

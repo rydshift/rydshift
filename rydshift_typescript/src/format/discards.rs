@@ -1,8 +1,10 @@
-//! Functions of `Option` and `Result` that discard a value with drop glue. The runtime does
-//! not know that glue, so the part is dropped here, once the call is over.
+//! Functions of `Option` and `Result` that discard a value with drop glue, the library's
+//! `Option::and` and `Result`'s `and`, `or`, `map_or`, `is_ok_and` and `is_err_and` among them.
+//! The runtime does not know that glue, so the part is dropped here, once the call is over.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, LogicalOperator, Statement};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::{StdItem, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -30,9 +32,65 @@ enum Discard {
     Unpaired,
     /// The fallback of an `Ok`, or the error of an `Err`.
     ValueOrFallback,
+    /// What the receiver holds, where it holds a value, or the second operand otherwise.
+    HeldOrSecond,
 }
 
-fn discard(function: OptionResultFunction) -> Option<Discard> {
+fn discard(item: StdItem) -> Option<Discard> {
+    match item {
+        StdItem::OptionResult(function) => function_discard(function),
+        StdItem::Library(function) => library_discard(function),
+        StdItem::Any(_)
+        | StdItem::Atomic(_)
+        | StdItem::Cell(_)
+        | StdItem::Char(_)
+        | StdItem::Clone(_)
+        | StdItem::Cmp(_)
+        | StdItem::Collection(_)
+        | StdItem::CollectionMethod(_)
+        | StdItem::Duration(_)
+        | StdItem::Fmt(_)
+        | StdItem::Future(_)
+        | StdItem::Hint(_)
+        | StdItem::Iter(_)
+        | StdItem::Mem(_)
+        | StdItem::Num(_)
+        | StdItem::Ops(_)
+        | StdItem::Panic(_)
+        | StdItem::Range(_)
+        | StdItem::Slice(_)
+        | StdItem::String(_)
+        | StdItem::Sync(_)
+        | StdItem::Thread(_)
+        | StdItem::Unwind(_)
+        | StdItem::Vec(_) => None,
+    }
+}
+
+/// What a library function of an option or a result discards: `and` what the receiver holds or
+/// the other operand, `or` and `map_or` the other operand or the error, and `is_ok_and` and
+/// `is_err_and` the side its closure is not handed.
+fn library_discard(function: LibraryFunction) -> Option<Discard> {
+    if matches!(
+        function,
+        LibraryFunction::OptionAnd | LibraryFunction::ResultAnd
+    ) {
+        Some(Discard::HeldOrSecond)
+    } else if matches!(
+        function,
+        LibraryFunction::ResultOr | LibraryFunction::ResultMapOr
+    ) {
+        Some(Discard::ValueOrFallback)
+    } else if function == LibraryFunction::ResultIsOkAnd {
+        Some(Discard::Error)
+    } else if function == LibraryFunction::ResultIsErrAnd {
+        Some(Discard::Value)
+    } else {
+        None
+    }
+}
+
+fn function_discard(function: OptionResultFunction) -> Option<Discard> {
     if matches!(
         function,
         OptionResultFunction::ResultUnwrap
@@ -82,11 +140,7 @@ impl<'a> TsCodegen<'_, 'a> {
         output: &Type,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
-        let item = call.item;
-        let StdItem::OptionResult(function) = item else {
-            return None;
-        };
-        let discarded = discard(function)?;
+        let discarded = discard(call.item)?;
         let js = &self.js;
         let names: Vec<String> = self
             .operands(arguments)
@@ -142,7 +196,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | Discard::Value
             | Discard::Filtered
             | Discard::Unpaired
-            | Discard::ValueOrFallback => None,
+            | Discard::ValueOrFallback
+            | Discard::HeldOrSecond => None,
         };
         let call = self.std_call_with(
             call,
@@ -193,6 +248,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 Vec::new()
             }
             Discard::ValueOrFallback => vec![js.if_stmt(holds_value(), second(), Some(error()))],
+            Discard::HeldOrSecond => {
+                let held = part(0).and_then(|ty| {
+                    let held = if matches!(receiver_ty, Type::Std(StdType::Result, _)) {
+                        place.clone().field(ResultField::Value.as_str())
+                    } else {
+                        place.clone().some_payload(ty.clone())
+                    };
+                    self.drop_call(ty, held.read(self))
+                });
+                vec![js.if_stmt(holds_value(), held.into_iter().collect(), Some(second()))]
+            }
         };
         if finalizer.is_empty() {
             for statement in body {

@@ -266,8 +266,16 @@ impl<'a> TsCodegen<'_, 'a> {
             StdConstructor::AssertUnwindSafe => {
                 self.reject_untranslated(Untranslated::AssertUnwindSafe, span)
             }
-            StdConstructor::Wrapping => self.reject_untranslated(Untranslated::Wrapping, span),
-            StdConstructor::Saturating => self.reject_untranslated(Untranslated::Saturating, span),
+            // Each is the integer it holds.
+            StdConstructor::Wrapping | StdConstructor::Saturating => {
+                match values.into_iter().next() {
+                    Some(value) => value,
+                    None => self.rejected(
+                        span,
+                        "rydshift: a wrapper of an integer without the integer it holds",
+                    ),
+                }
+            }
             StdConstructor::RangeFull => self.js.call(
                 self.runtime_member(RuntimeValue::RangeFull, RangeMethod::New.as_str()),
                 [],

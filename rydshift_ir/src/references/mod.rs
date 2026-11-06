@@ -22,9 +22,6 @@ pub trait References {
     fn symbol(&mut self, symbol: SymbolId);
 
     fn call(&mut self, _call: &Call) {}
-
-    /// Each proof the item holds, nested ones and supertraits' included.
-    fn proof(&mut self, _proof: &Proof) {}
 }
 
 impl References for BTreeSet<SymbolId> {
@@ -423,7 +420,6 @@ pub(super) fn proofs_symbols(proofs: &[Proof], symbols: &mut dyn References) {
 }
 
 fn proof_symbols(proof: &Proof, symbols: &mut dyn References) {
-    symbols.proof(proof);
     match &proof.source {
         ProofSource::Local(symbol) => {
             symbols.symbol(*symbol);

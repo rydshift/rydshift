@@ -120,6 +120,10 @@ export interface IntegerNamespace<T extends Integer> {
   rotateRight(value: T, amount: number): T;
   swapBytes(value: T): T;
   reverseBits(value: T): T;
+  toBe(value: T): T;
+  toLe(value: T): T;
+  fromBe(value: T): T;
+  fromLe(value: T): T;
   min(left: T, right: T): T;
   max(left: T, right: T): T;
   clamp(value: T, minimum: T, maximum: T): T;

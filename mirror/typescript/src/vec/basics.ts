@@ -333,6 +333,23 @@ export function fromElem<T>(value: T, count: number, clone: Clone<T>, dropValue?
   return values;
 }
 
+/**
+ * `array::from_fn`: `make` called at each index from zero, in order. A call that panics drops the
+ * elements made before it, in order, as the guard of `from_fn` does.
+ */
+export function fromFn<T>(count: number, make: (index: number) => T, dropValue?: (value: T) => void): T[] {
+  const values: T[] = [];
+  try {
+    for (let index = 0; index < count; index += 1) values.push(make(index));
+  } catch (error) {
+    unwinding(error, () => {
+      if (dropValue !== undefined) dropEach(values, dropValue);
+    });
+    throw error;
+  }
+  return values;
+}
+
 /** The elements cloned in order; a clone that panics drops the clones already made. */
 export function toVec<T>(values: Slice<T>, clone?: Clone<T>, dropValue?: (value: T) => void): T[] {
   const array = arrayOf(values);

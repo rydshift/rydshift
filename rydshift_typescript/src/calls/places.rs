@@ -12,7 +12,7 @@ use super::super::TsCodegen;
 use super::super::calls::collections::collection_namespace;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::cells::GuardMember;
+use super::super::runtime::cells::{GuardMember, PeekMutMember};
 use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::javascript::RcField;
 use super::super::runtime::ordering::TraitMethod;
@@ -41,6 +41,16 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             self.js.ident(parameter)
         };
+        // A heap's guard sets the rest of the heap aside as it lends the greatest mutably.
+        let value =
+            if mutable && matches!(self_ty.peel_references(), Type::Std(StdType::PeekMut, _)) {
+                self.js.call(
+                    self.runtime_member(RuntimeValue::PeekMut, PeekMutMember::Place.as_str()),
+                    [value],
+                )
+            } else {
+                value
+            };
         let Some((held, target)) = standard_target(self_ty) else {
             self.error(
                 span,
@@ -292,6 +302,7 @@ fn standard_target(ty: &Type) -> Option<(Held, Type)> {
             | StdType::MutexGuard
             | StdType::RwLockReadGuard
             | StdType::RwLockWriteGuard
+            | StdType::PeekMut
     ) {
         return Some((Held::Field(GuardMember::Value.as_str()), first()?));
     }

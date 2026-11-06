@@ -43,9 +43,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdConstructor::ResultOk => place.clone().field(ResultField::Value.as_str()),
                 StdConstructor::ResultErr => place.clone().field(ResultField::Error.as_str()),
                 StdConstructor::Reverse => place.clone().index(PatternIndex::Number(0)),
-                StdConstructor::AssertUnwindSafe
-                | StdConstructor::Wrapping
-                | StdConstructor::Saturating => place.clone().index(PatternIndex::Number(0)),
+                StdConstructor::AssertUnwindSafe => place.clone().index(PatternIndex::Number(0)),
+                // Each is the integer it holds.
+                StdConstructor::Wrapping | StdConstructor::Saturating => place.clone(),
                 StdConstructor::Tagged(_) => place.clone().index(PatternIndex::Number(0)),
                 // The entry a variant holds is the entry itself.
                 StdConstructor::EntryOccupied(_) | StdConstructor::EntryVacant(_) => place.clone(),

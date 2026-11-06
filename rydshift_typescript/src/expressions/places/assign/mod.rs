@@ -31,6 +31,11 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return self.mutable_borrow(inner, span);
         }
+        if let ExpressionKind::StdField { base, field } = &place.kind
+            && std_field_member(*field).is_none()
+        {
+            return self.mutable_borrow(base, span);
+        }
         if !self.reference_is_boxed(&place.ty) {
             return self.compile_expr(place);
         }
@@ -274,8 +279,11 @@ impl<'a> TsCodegen<'_, 'a> {
             return Some(self.member_place(&held, key));
         }
         if let ExpressionKind::StdField { base, field } = &target.kind {
+            let Some(member) = std_field_member(*field) else {
+                return self.read_and_write(base, span);
+            };
             let held = self.held_base(self.compile_place(base), &base.ty);
-            return Some(self.member_place(&held, std_field_member(*field)));
+            return Some(self.member_place(&held, member));
         }
         if let ExpressionKind::TupleField { base, index } = &target.kind {
             let held = self.held_base(self.compile_place(base), &base.ty);

@@ -12,11 +12,13 @@ import {
 } from "../basic.ts";
 import {
 	countOnes as generalCountOnes, countZeros as generalCountZeros, divEuclid as generalDivEuclid,
-	isNegative as generalIsNegative, isPositive as generalIsPositive, leadingOnes as generalLeadingOnes,
+	fromBe as generalFromBe, fromLe as generalFromLe, isNegative as generalIsNegative,
+	isPositive as generalIsPositive, leadingOnes as generalLeadingOnes,
 	leadingZeros as generalLeadingZeros, remEuclid as generalRemEuclid,
 	reverseBits as generalReverseBits, rotateLeft as generalRotateLeft,
 	rotateRight as generalRotateRight, signum as generalSignum, swapBytes as generalSwapBytes,
-	trailingOnes as generalTrailingOnes, trailingZeros as generalTrailingZeros,
+	toBe as generalToBe, toLe as generalToLe, trailingOnes as generalTrailingOnes,
+	trailingZeros as generalTrailingZeros,
 } from "../bits.ts";
 import {
 	binary, display, hash, lowerHex, octal, ord, parse, partialEq, upperHex,
@@ -301,6 +303,10 @@ export function rotateLeft(value: bigint, amount: number): bigint { return gener
 export function rotateRight(value: bigint, amount: number): bigint { return generalRotateRight(STATE, value, amount); }
 export function swapBytes(value: bigint): bigint { return generalSwapBytes(STATE, value); }
 export function reverseBits(value: bigint): bigint { return generalReverseBits(STATE, value); }
+export function toBe(value: bigint): bigint { return generalToBe(STATE, value); }
+export function toLe(value: bigint): bigint { return generalToLe(value); }
+export function fromBe(value: bigint): bigint { return generalFromBe(STATE, value); }
+export function fromLe(value: bigint): bigint { return generalFromLe(value); }
 export function min(left: bigint, right: bigint): bigint { return generalMin(STATE, left, right); }
 export function max(left: bigint, right: bigint): bigint { return generalMax(STATE, left, right); }
 export function clamp(value: bigint, minimum: bigint, maximum: bigint): bigint { return generalClamp(STATE, value, minimum, maximum); }

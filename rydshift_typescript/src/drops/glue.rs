@@ -42,6 +42,8 @@ fn release_namespace(std_type: StdType) -> RuntimeValue {
         RuntimeValue::RwLockWriteGuard
     } else if std_type == StdType::Rc {
         RuntimeValue::Rc
+    } else if std_type == StdType::PeekMut {
+        RuntimeValue::PeekMut
     } else if std_type == StdType::Future {
         RuntimeValue::Future
     } else {
@@ -88,7 +90,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     return self.drop_call(
                         arguments.first()?,
                         self.js
-                            .member(value, std_field_member(StdField::ReverseValue)),
+                            .member(value, std_field_member(StdField::ReverseValue)?),
                     );
                 }
                 StdDrop::Nothing

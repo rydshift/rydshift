@@ -50,9 +50,14 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             member
         };
+        // A heap's guard is written by its element's `Debug` alone, though its impl bounds `Ord`.
+        let guard = matches!(ty.peel_references(), Type::Std(StdType::PeekMut, _));
         let records: Option<Vec<_>> = nested
             .iter()
             .filter(|proof| !(identity && proof.trait_ref.trait_id == TraitId::Std(StdTrait::Eq)))
+            .filter(|proof| {
+                !guard || matches!(proof.trait_ref.trait_id, TraitId::Std(StdTrait::Fmt(_)))
+            })
             .map(|proof| match proof.trait_ref.trait_id {
                 TraitId::Std(StdTrait::Fmt(_)) => self.fmt_record_for_bound(proof, span),
                 TraitId::Std(
@@ -253,6 +258,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         StdType::RefMut => RuntimeValue::BorrowRefMut,
         StdType::Mutex => RuntimeValue::Mutex,
         StdType::MutexGuard => RuntimeValue::MutexGuard,
+        StdType::PeekMut => RuntimeValue::PeekMut,
         StdType::RwLock => RuntimeValue::RwLock,
         StdType::RwLockReadGuard => RuntimeValue::RwLockReadGuard,
         StdType::RwLockWriteGuard => RuntimeValue::RwLockWriteGuard,
@@ -326,7 +332,6 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::BTreeEntry(_)
         | StdType::Peekable
         | StdType::Iterator
-        | StdType::PeekMut
         | StdType::Wrapping
         | StdType::Saturating
         | StdType::JoinHandle

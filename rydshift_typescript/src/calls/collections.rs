@@ -14,6 +14,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::format::StdCall;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::cells::PeekMutMember;
 use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::iterator::IterMethod;
 use super::super::types::boxed_mutable_reference;
@@ -185,14 +186,34 @@ impl<'a> TsCodegen<'_, 'a> {
             CollectionFunction::AssertUnwindSafeNew => {
                 return self.reject_untranslated(Untranslated::AssertUnwindSafe, span);
             }
-            CollectionFunction::PeekMutPop | CollectionFunction::PeekMutRefresh => {
-                return self.reject_untranslated(Untranslated::PeekMut, span);
+            // A heap's guard: its greatest taken out, which a comparison that panics drops by the
+            // element's glue, or sifted down while the guard lives.
+            CollectionFunction::PeekMutPop => {
+                let element = match arguments.first().map(|guard| guard.ty.peel_references()) {
+                    Some(Type::Std(StdType::PeekMut, parts)) => parts.first(),
+                    Some(_) | None => None,
+                };
+                values.extend(element.and_then(|element| self.drop_function(element, span)));
+                return self.js.call(
+                    self.runtime_member(RuntimeValue::PeekMut, PeekMutMember::Pop.as_str()),
+                    values,
+                );
             }
-            CollectionFunction::WrappingNew => {
-                return self.reject_untranslated(Untranslated::Wrapping, span);
+            CollectionFunction::PeekMutRefresh => {
+                return self.js.call(
+                    self.runtime_member(RuntimeValue::PeekMut, PeekMutMember::Refresh.as_str()),
+                    values,
+                );
             }
-            CollectionFunction::SaturatingNew => {
-                return self.reject_untranslated(Untranslated::Saturating, span);
+            // Each is the integer it holds.
+            CollectionFunction::WrappingNew | CollectionFunction::SaturatingNew => {
+                return match values.into_iter().next() {
+                    Some(value) => value,
+                    None => self.rejected(
+                        span,
+                        "rydshift: a wrapper of an integer without the integer it holds",
+                    ),
+                };
             }
             CollectionFunction::From(kind) => {
                 for bound in collection_proofs(function, impls) {

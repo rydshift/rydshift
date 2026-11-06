@@ -1,6 +1,7 @@
 //! The names of `@rydshift/mirror`, the runtime library generated TypeScript imports.
 
 pub mod methods;
+mod names;
 mod scalars;
 mod values;
 
@@ -11,27 +12,7 @@ pub mod dynamic;
 /// The module specifier generated code imports the runtime from.
 pub const RUNTIME_MODULE: &str = "@rydshift/mirror";
 
-/// An enum of runtime names: its variants in order, the name each is exported under, and all
-/// of them as a list.
-macro_rules! runtime_names {
-    ($(#[$meta:meta])* $name:ident { $($variant:ident => $text:literal,)+ }) => {
-        $(#[$meta])*
-        #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
-        pub enum $name {
-            $($variant,)+
-        }
-
-        impl $name {
-            pub const ALL: &'static [Self] = &[$(Self::$variant,)+];
-
-            pub const fn as_str(self) -> &'static str {
-                match self {
-                    $(Self::$variant => $text,)+
-                }
-            }
-        }
-    };
-}
+use names::runtime_names;
 
 runtime_names! {
     /// A value the runtime exports: a namespace of functions, or a function.
@@ -115,6 +96,8 @@ runtime_names! {
         RefCell => "RefCell",
         BorrowRef => "BorrowRef",
         BorrowRefMut => "BorrowRefMut",
+        BorrowError => "BorrowError",
+        BorrowMutError => "BorrowMutError",
         Mutex => "Mutex",
         MutexGuard => "MutexGuard",
         RwLock => "RwLock",
@@ -134,6 +117,7 @@ runtime_names! {
         AccessError => "AccessError",
         ParseCharError => "ParseCharError",
         Never => "Never",
+        TypeId => "TypeId",
         TryFromIntError => "TryFromIntError",
         CharTryFromError => "CharTryFromError",
         Ordering => "Ordering",
@@ -146,6 +130,7 @@ runtime_names! {
         BTreeSet => "BTreeSet",
         VecDeque => "VecDeque",
         BinaryHeap => "BinaryHeap",
+        PeekMut => "PeekMut",
         Reverse => "Reverse",
         ManuallyDrop => "ManuallyDrop",
         ExitCode => "ExitCode",
@@ -187,6 +172,8 @@ runtime_names! {
         RefCell => "RefCell",
         BorrowRef => "BorrowRef",
         BorrowRefMut => "BorrowRefMut",
+        BorrowError => "BorrowError",
+        BorrowMutError => "BorrowMutError",
         Mutex => "Mutex",
         MutexGuard => "MutexGuard",
         RwLock => "RwLock",
@@ -224,6 +211,7 @@ runtime_names! {
         BTreeSet => "BTreeSet",
         VecDeque => "VecDeque",
         BinaryHeap => "BinaryHeap",
+        PeekMut => "PeekMut",
         Reverse => "Reverse",
         Entry => "Entry",
         BTreeEntry => "BTreeEntry",

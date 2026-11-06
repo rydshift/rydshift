@@ -296,7 +296,7 @@ fn from_item(ty: &Type) -> Option<StdItem> {
 fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
     Some(match ty.peel_references() {
         Type::Std(StdType::Rc, _) => StdItem::Cell(CellFunction::RcDeref),
-        Type::Std(StdType::Ref | StdType::RwLockReadGuard, _) => {
+        Type::Std(StdType::Ref | StdType::RwLockReadGuard | StdType::PeekMut, _) => {
             StdItem::Cell(CellFunction::RefDeref)
         }
         Type::Std(StdType::RefMut | StdType::MutexGuard | StdType::RwLockWriteGuard, _) => {

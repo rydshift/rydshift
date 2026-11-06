@@ -150,6 +150,26 @@ export function swapBytes<T extends Integer>(spec: IntegerState<T>, value: T): T
   return wrapped(spec, output);
 }
 
+/** `to_be`: the integer with its bytes in big-endian order, swapped on the little-endian targets JavaScript runs on. */
+export function toBe<T extends Integer>(spec: IntegerState<T>, value: T): T {
+  return swapBytes(spec, value);
+}
+
+/** `to_le`: the integer as it is, on a little-endian target. */
+export function toLe<T extends Integer>(value: T): T {
+  return value;
+}
+
+/** `from_be`: the integer whose big-endian bytes `value` holds. */
+export function fromBe<T extends Integer>(spec: IntegerState<T>, value: T): T {
+  return swapBytes(spec, value);
+}
+
+/** `from_le`: the integer whose little-endian bytes `value` holds, itself on a little-endian target. */
+export function fromLe<T extends Integer>(value: T): T {
+  return value;
+}
+
 export function reverseBits<T extends Integer>(spec: IntegerState<T>, value: T): T {
   let input = bigintValue(spec, value) & spec.mask;
   let output = 0n;

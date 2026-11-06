@@ -15,6 +15,15 @@ use super::super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::super::runtime::records::RecordParameter;
 use crate::decisions::Single;
 
+/// How the integer an operator works on is held: as itself, or as a `Wrapping` or a `Saturating`
+/// of it, whose operators are the integer's wrapping and saturating functions.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Held {
+    Plain,
+    Wrapping,
+    Saturating,
+}
+
 /// The function of an integer's namespace that `op` is in a crate without overflow checks,
 /// where the operators of the standard library wrap; none where it is the same either way.
 fn wrapping_function(op: BinaryOp) -> Option<IntMethod> {
@@ -22,12 +31,54 @@ fn wrapping_function(op: BinaryOp) -> Option<IntMethod> {
     (Some(wrapping) != IntMethod::of_operator(op, Overflow::Checked)).then_some(wrapping)
 }
 
+/// The function of the integer's namespace that a wrapper's `op` is: `Wrapping`'s wraps, and
+/// `Saturating`'s saturates but for its `%`. None where it is the integer's own operator, as each
+/// bit operator is.
+const fn wrapper_function(held: Held, op: BinaryOp) -> Option<IntMethod> {
+    match (held, op) {
+        (Held::Wrapping, BinaryOp::Add) => Some(IntMethod::WrappingAdd),
+        (Held::Wrapping, BinaryOp::Sub) => Some(IntMethod::WrappingSub),
+        (Held::Wrapping, BinaryOp::Mul) => Some(IntMethod::WrappingMul),
+        (Held::Wrapping, BinaryOp::Div) => Some(IntMethod::WrappingDiv),
+        (Held::Wrapping, BinaryOp::Rem) => Some(IntMethod::WrappingRem),
+        (Held::Wrapping, BinaryOp::Shl) => Some(IntMethod::WrappingShl),
+        (Held::Wrapping, BinaryOp::Shr) => Some(IntMethod::WrappingShr),
+        (Held::Saturating, BinaryOp::Add) => Some(IntMethod::SaturatingAdd),
+        (Held::Saturating, BinaryOp::Sub) => Some(IntMethod::SaturatingSub),
+        (Held::Saturating, BinaryOp::Mul) => Some(IntMethod::SaturatingMul),
+        (Held::Saturating, BinaryOp::Div) => Some(IntMethod::SaturatingDiv),
+        (Held::Plain, _)
+        | (
+            Held::Wrapping | Held::Saturating,
+            BinaryOp::Rem
+            | BinaryOp::Shl
+            | BinaryOp::Shr
+            | BinaryOp::BitAnd
+            | BinaryOp::BitOr
+            | BinaryOp::BitXor
+            | BinaryOp::Eq
+            | BinaryOp::Ne
+            | BinaryOp::Lt
+            | BinaryOp::Le
+            | BinaryOp::Gt
+            | BinaryOp::Ge,
+        ) => None,
+    }
+}
+
 impl<'a> TsCodegen<'_, 'a> {
     /// The record of an operator trait or of `Index` for a number, a bool, text or a time value: a
-    /// member of the type's namespace. The runtime has none for a compound assignment, which
-    /// is the operator applied to what the target holds.
+    /// member of the type's namespace. A `NonZero`'s operators are those of the integer it holds,
+    /// and a `Wrapping`'s and a `Saturating`'s its wrapping and saturating functions. The runtime
+    /// has none for a compound assignment, which is the operator applied to what the target holds.
     pub(super) fn operator_record(&self, bound: &Proof) -> Option<JsExpression<'a>> {
-        let namespace = match bound.trait_ref.self_ty.peel_references() {
+        let (operand, held) = match bound.trait_ref.self_ty.peel_references() {
+            Type::Std(StdType::NonZero, parts) => (parts.first()?, Held::Plain),
+            Type::Std(StdType::Wrapping, parts) => (parts.first()?, Held::Wrapping),
+            Type::Std(StdType::Saturating, parts) => (parts.first()?, Held::Saturating),
+            other => (other, Held::Plain),
+        };
+        let namespace = match operand {
             Type::Int(int) => RuntimeValue::of_int(*int, self.program.integers),
             // An `f32` computed as an `f64` has the operators of one, which round nothing.
             Type::Float(FloatType::F32) if self.decided().single == Single::Double => {
@@ -56,22 +107,33 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let js = &self.js;
         let trait_id = bound.trait_ref.trait_id;
-        // In a crate without overflow checks, an integer's operator wraps.
-        let wrapping = matches!(bound.trait_ref.self_ty.peel_references(), Type::Int(_))
+        // In a crate without overflow checks, an integer's operator wraps; a wrapper's is its
+        // own whatever the crate checks.
+        let wrapping = matches!(operand, Type::Int(_))
+            && held == Held::Plain
             && !self.decided().overflow.checks();
-        let wrapping_op = |op: BinaryOp| wrapping.then(|| wrapping_function(op)).flatten();
+        let function_of = |op: BinaryOp| {
+            wrapper_function(held, op).or_else(|| wrapping.then(|| wrapping_function(op)).flatten())
+        };
         if let TraitId::Std(StdTrait::Binary(op)) = trait_id
-            && let (Some(function), Some(method)) = (wrapping_op(op), TraitMethod::of_binary(op))
+            && let (Some(function), Some(method)) = (function_of(op), TraitMethod::of_binary(op))
         {
             return Some(js.object([(
                 method.as_str().to_string(),
                 self.runtime_member(namespace, function.as_str()),
             )]));
         }
-        if trait_id == TraitId::Std(StdTrait::Unary(UnaryOp::Neg)) && wrapping {
+        let negation = match held {
+            Held::Wrapping => Some(IntMethod::WrappingNeg),
+            Held::Saturating => Some(IntMethod::SaturatingNeg),
+            Held::Plain => wrapping.then_some(IntMethod::WrappingNeg),
+        };
+        if trait_id == TraitId::Std(StdTrait::Unary(UnaryOp::Neg))
+            && let Some(function) = negation
+        {
             return Some(js.object([(
                 TraitMethod::Neg.as_str().to_string(),
-                self.runtime_member(namespace, IntMethod::WrappingNeg.as_str()),
+                self.runtime_member(namespace, function.as_str()),
             )]));
         }
         if let TraitId::Std(StdTrait::Binary(op)) = trait_id {
@@ -96,7 +158,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let target = RecordParameter::Left.as_str();
         let operand = RecordParameter::Right.as_str();
         let self_ty = bound.trait_ref.self_ty.peel_references();
-        let combine_function = match wrapping_op(op) {
+        let combine_function = match function_of(op) {
             Some(function) => self.runtime_member(namespace, function.as_str()),
             None => js.member(
                 self.runtime_member(namespace, record.as_str()),

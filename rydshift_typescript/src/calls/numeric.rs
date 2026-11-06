@@ -4,7 +4,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::integer::IntMethod;
@@ -85,34 +85,49 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(output),
             ),
         };
+        // What adds and multiplies, of an integer's namespace: a sum is handed what it adds with,
+        // and a product what it multiplies with.
+        let folded = |int: IntType, add: IntMethod, mul: IntMethod| {
+            let namespace = RuntimeValue::of_int(int, self.program.integers);
+            let field = |field: NumericOpsField, member: &str| {
+                (
+                    field.as_str().to_owned(),
+                    self.runtime_member(namespace, member),
+                )
+            };
+            if sum {
+                self.js.object([
+                    field(
+                        NumericOpsField::SumIdentity,
+                        NumericOpsField::SumIdentity.as_str(),
+                    ),
+                    field(NumericOpsField::Add, add.as_str()),
+                ])
+            } else {
+                self.js.object([
+                    field(
+                        NumericOpsField::ProductIdentity,
+                        NumericOpsField::ProductIdentity.as_str(),
+                    ),
+                    field(NumericOpsField::Mul, mul.as_str()),
+                ])
+            }
+        };
         let operations = match number {
-            // In a crate without overflow checks, a sum or a product of integers wraps.
+            // In a crate without overflow checks, a sum or a product of integers wraps, and a
+            // `Wrapping`'s does in any crate, as its operators do.
             Some(Type::Int(int)) if !self.decided().overflow.checks() => {
-                let namespace = RuntimeValue::of_int(*int, self.program.integers);
-                let field = |field: NumericOpsField, member: &str| {
-                    (
-                        field.as_str().to_owned(),
-                        self.runtime_member(namespace, member),
-                    )
-                };
-                // A sum is handed what it adds with, and a product what it multiplies with.
-                if sum {
-                    self.js.object([
-                        field(
-                            NumericOpsField::SumIdentity,
-                            NumericOpsField::SumIdentity.as_str(),
-                        ),
-                        field(NumericOpsField::Add, IntMethod::WrappingAdd.as_str()),
-                    ])
-                } else {
-                    self.js.object([
-                        field(
-                            NumericOpsField::ProductIdentity,
-                            NumericOpsField::ProductIdentity.as_str(),
-                        ),
-                        field(NumericOpsField::Mul, IntMethod::WrappingMul.as_str()),
-                    ])
-                }
+                folded(*int, IntMethod::WrappingAdd, IntMethod::WrappingMul)
+            }
+            Some(Type::Std(StdType::Wrapping, parts))
+                if let Some(Type::Int(int)) = parts.first() =>
+            {
+                folded(*int, IntMethod::WrappingAdd, IntMethod::WrappingMul)
+            }
+            Some(Type::Std(StdType::Saturating, parts))
+                if let Some(Type::Int(int)) = parts.first() =>
+            {
+                folded(*int, IntMethod::SaturatingAdd, IntMethod::SaturatingMul)
             }
             Some(Type::Int(int)) => self.runtime(RuntimeValue::of_int(*int, self.program.integers)),
             Some(Type::Float(float)) => self.runtime(RuntimeValue::of_float(*float)),

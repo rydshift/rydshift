@@ -231,11 +231,11 @@ impl<'a> TsCodegen<'_, 'a> {
             parts: fields
                 .iter()
                 .map(|field| {
-                    (
-                        PartStep::StdField(*field),
-                        place.clone().field(std_field_member(*field)),
-                        held.clone(),
-                    )
+                    let part = match std_field_member(*field) {
+                        Some(member) => place.clone().field(member),
+                        None => place.clone(),
+                    };
+                    (PartStep::StdField(*field), part, held.clone())
                 })
                 .collect(),
         }]

@@ -25,6 +25,15 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
+        // A `NonZero` is the integer it holds, whose operators its own are.
+        let operand_ty = match operand_ty {
+            Type::Std(StdType::NonZero, held)
+                if let Some(integer @ Type::Int(_)) = held.first() =>
+            {
+                integer
+            }
+            other => other,
+        };
         // An integer's own operator under `integers = "unchecked"` is JavaScript's, whatever trait
         // proves it.
         let proof = proof.filter(|_| {

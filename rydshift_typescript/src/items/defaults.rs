@@ -230,7 +230,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::SystemTime
                 | StdType::PhantomData
                 | StdType::TryFromIntError
-                | StdType::CharTryFromError,
+                | StdType::CharTryFromError
+                | StdType::NonZero
+                | StdType::Wrapping
+                | StdType::Saturating
+                | StdType::TypeId,
                 _,
             ) => value,
             // A `Poll` and a `Bound` are never changed in place, so one of values that are their

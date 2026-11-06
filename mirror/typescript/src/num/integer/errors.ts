@@ -1,5 +1,6 @@
 import type { Debug, Display, FromStr } from "../../lang/traits.ts";
 import type { Integer } from "./spec.ts";
+import type { Result } from "../../result/index.ts";
 import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple, pad, writeStrFormatter } from "../../fmt/fmt.ts";
 
 export type ParseIntErrorKind =
@@ -42,19 +43,19 @@ export const DebugParseIntError: Debug<ParseIntError> = {
 };
 
 /**
- * The `FromStr` of a `NonZero` of the integer whose record is `integer`: the integer's parse, which
- * reports a zero it reads as `Zero`, after any error the integer's own parse reports first.
+ * What a `NonZero`'s parse gives of what its integer's parse gave: a zero reported as `Zero`,
+ * after any error the integer's own parse reports first.
  */
+export function zeroRefused<T extends Integer>(parsed: Result<T, ParseIntError>): Result<T, ParseIntError> {
+  if (parsed.ok && (parsed.value === 0 || parsed.value === 0n)) {
+    return { ok: false, error: new ParseIntError("Zero") };
+  }
+  return parsed;
+}
+
+/** The `FromStr` of a `NonZero` of the integer whose record is `integer`. */
 export function refusingZero<T extends Integer>(integer: FromStr<T, ParseIntError>): FromStr<T, ParseIntError> {
-  return {
-    fromStr: (value) => {
-      const parsed = integer.fromStr(value);
-      if (parsed.ok && (parsed.value === 0 || parsed.value === 0n)) {
-        return { ok: false, error: new ParseIntError("Zero") };
-      }
-      return parsed;
-    },
-  };
+  return { fromStr: (value) => zeroRefused(integer.fromStr(value)) };
 }
 
 /** Which side of the target type's range a value that did not fit was on, or that it was the zero a `NonZero` cannot hold. */

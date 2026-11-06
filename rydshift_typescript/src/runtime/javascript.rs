@@ -98,15 +98,14 @@ pub enum AdtField {
     Tag,
 }
 
-/// The member of the runtime's object a field of a standard type is.
-pub const fn std_field_member(field: StdField) -> &'static str {
+/// The member of the runtime's object a field of a standard type is: none for a `Wrapping` or a
+/// `Saturating`, each held as the integer it holds.
+pub const fn std_field_member(field: StdField) -> Option<&'static str> {
     match field {
-        StdField::RangeStart => "start",
-        StdField::RangeEnd => "end",
-        StdField::ReverseValue => "0",
-        StdField::AssertUnwindSafeValue | StdField::WrappingValue | StdField::SaturatingValue => {
-            "0"
-        }
+        StdField::RangeStart => Some("start"),
+        StdField::RangeEnd => Some("end"),
+        StdField::ReverseValue | StdField::AssertUnwindSafeValue => Some("0"),
+        StdField::WrappingValue | StdField::SaturatingValue => None,
     }
 }
 

@@ -1,4 +1,4 @@
-import { type Formatter, placeholder, debugStruct as debugStructFormatter, fieldDebugStruct, finishDebugStruct } from "../fmt/fmt.ts";
+import { type Formatter, placeholder, debugStruct as debugStructFormatter, fieldDebugStruct, finishDebugStruct, pad } from "../fmt/fmt.ts";
 import { forwardPartialOrd } from "../cmp/cmp.ts";
 import { err, ok } from "../result/result.ts";
 import type { Result } from "../result/index.ts";
@@ -80,8 +80,26 @@ export function DefaultCell<T>(inner: Default<T>): Default<Cell<T>> {
   return { default: () => newCell(inner.default()) };
 }
 
+/** `cell::BorrowError`: what `RefCell::try_borrow` gives while the cell is borrowed mutably. */
 export class BorrowError {}
+/** `cell::BorrowMutError`: what `RefCell::try_borrow_mut` gives while the cell is borrowed. */
 export class BorrowMutError {}
+
+export const DebugBorrowError: Debug<BorrowError> = {
+  fmt: (_value, formatter) => finishDebugStruct(debugStructFormatter(formatter, "BorrowError")),
+};
+
+export const DisplayBorrowError: Display<BorrowError> = {
+  fmt: (_value, formatter) => pad(formatter, "RefCell already mutably borrowed"),
+};
+
+export const DebugBorrowMutError: Debug<BorrowMutError> = {
+  fmt: (_value, formatter) => finishDebugStruct(debugStructFormatter(formatter, "BorrowMutError")),
+};
+
+export const DisplayBorrowMutError: Display<BorrowMutError> = {
+  fmt: (_value, formatter) => pad(formatter, "RefCell already borrowed"),
+};
 
 /** What a guard changes of the cell it borrows from. */
 interface BorrowOwner {

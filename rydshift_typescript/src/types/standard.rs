@@ -127,9 +127,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     .map_or_else(|| js.ty_never(), |element| self.compile_type(element));
                 self.runtime_type_with_arguments(RuntimeType::Range, vec![argument])
             }
-            // Each is the value it holds: a `NonZero` is its integer.
+            // Each is the value it holds: a `NonZero`, a `Wrapping` and a `Saturating` are their
+            // integer.
             Type::Std(
-                StdType::Box | StdType::MaybeUninit | StdType::ManuallyDrop | StdType::NonZero,
+                StdType::Box
+                | StdType::MaybeUninit
+                | StdType::ManuallyDrop
+                | StdType::NonZero
+                | StdType::Wrapping
+                | StdType::Saturating,
                 arguments,
             ) => arguments
                 .first()
@@ -180,6 +186,8 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::FmtArgument, _) => self.runtime_type(RuntimeType::Argument),
             Type::Std(StdType::ParseIntError, _) => self.runtime_type(RuntimeType::ParseIntError),
             Type::Std(StdType::Utf8Error, _) => self.runtime_type(RuntimeType::Utf8Error),
+            Type::Std(StdType::BorrowError, _) => self.runtime_type(RuntimeType::BorrowError),
+            Type::Std(StdType::BorrowMutError, _) => self.runtime_type(RuntimeType::BorrowMutError),
             Type::Std(StdType::FromUtf8Error, _) => self.runtime_type(RuntimeType::FromUtf8Error),
             Type::Std(StdType::TryFromIntError, _) => {
                 self.runtime_type(RuntimeType::TryFromIntError)
@@ -428,6 +436,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
                 self.runtime_type_with_arguments(RuntimeType::RangeFrom, vec![element])
             }
+            Type::Std(StdType::PeekMut, arguments) => {
+                self.wrapper_type(RuntimeType::PeekMut, arguments)
+            }
             Type::Std(StdType::Peekable, arguments) => {
                 let element = arguments
                     .first()
@@ -436,10 +447,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             // The back end rejects each of these where an item declares it or a call makes it.
             Type::Std(
-                StdType::PeekMut
-                | StdType::Wrapping
-                | StdType::Saturating
-                | StdType::JoinHandle
+                StdType::JoinHandle
                 | StdType::ScopedJoinHandle
                 | StdType::ThreadScope
                 | StdType::ThreadBuilder
@@ -455,8 +463,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::SendError
                 | StdType::TrySendError
                 | StdType::RecvError
-                | StdType::BorrowError
-                | StdType::BorrowMutError
                 | StdType::TryRecvError
                 | StdType::RecvTimeoutError
                 | StdType::Atomic

@@ -8,10 +8,11 @@ import { unwinding, withCleanup } from "../../lang/panic.ts";
 import { retain as retainVec } from "../../vec/basics.ts";
 import type { Formatter } from "../../fmt/fmt.ts";
 import type { Option } from "../../option/index.ts";
-import { some } from "../../option/option.ts";
+import { some, unwrapSome } from "../../option/option.ts";
+import { REF_BRAND, type Ref } from "../../lang/ref.ts";
 import { type ArrayIter, Iter } from "../../iter/iter.ts";
 import { of } from "../../iter/sources.ts";
-import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../../fmt/fmt.ts";
+import { debugList as debugListFormatter, debugTuple as debugTupleFormatter, entriesDebugList, fieldDebugTuple, finishDebugList, finishDebugTuple } from "../../fmt/fmt.ts";
 import { consume } from "../../iter/consume.ts";
 
 export class BinaryHeap<T> implements Iterable<T> {
@@ -172,6 +173,82 @@ export function pop<T>(self: BinaryHeap<T>, dropValue?: (value: T) => void): Opt
 
 export function peek<T>(self: BinaryHeap<T>): Option<T> {
   return self.values.length === 0 ? null : some(at(self, 0));
+}
+
+/** `peek_mut`: the guard of the greatest value, where there is one. */
+export function peekMut<T>(self: BinaryHeap<T>): Option<PeekMut<T>> {
+  return self.values.length === 0 ? null : new PeekMut(self);
+}
+
+/**
+ * `binary_heap::PeekMut`, as Rust's: its first mutable borrow sets the rest of the heap aside
+ * while the heap holds more than one, as Rust's leaks them until the guard drops, so a guard that
+ * is never dropped leaves the heap holding the greatest alone. Its drop puts them back and sifts
+ * the greatest down, where it was lent mutably.
+ */
+export class PeekMut<T> implements Ref<T> {
+  /** A guard lent mutably is a `Ref` place to the greatest value. */
+  readonly [REF_BRAND] = true;
+  /** The heap's whole array, set aside while the greatest is lent mutably. */
+  setAside: T[] | undefined = undefined;
+
+  constructor(readonly heap: BinaryHeap<T>) {}
+
+  /** `Deref`: the greatest value. */
+  get v(): T {
+    return at(this.heap, 0);
+  }
+
+  set v(value: T) {
+    this.heap.values[0] = value;
+  }
+}
+
+/** `DerefMut`: the guard as the place of the greatest, the rest set aside the first time there is a rest. */
+export function place<T>(self: PeekMut<T>): PeekMut<T> {
+  if (self.setAside === undefined && self.heap.values.length > 1) {
+    self.setAside = self.heap.values;
+    self.heap.values = [at(self.heap, 0)];
+  }
+  return self;
+}
+
+/** Puts back what a mutable borrow set aside: whether there was any. */
+function restore<T>(self: PeekMut<T>): boolean {
+  const whole = self.setAside;
+  if (whole === undefined) return false;
+  self.setAside = undefined;
+  whole[0] = at(self.heap, 0);
+  self.heap.values = whole;
+  return true;
+}
+
+/** The drop of the guard: the greatest sifted down where it was lent mutably. */
+export function dropPeekMut<T>(self: PeekMut<T>): undefined {
+  if (restore(self)) siftDownRange(self.heap, 0, self.heap.values.length);
+}
+
+/** `PeekMut::refresh`: the greatest sifted down where it was lent mutably, and whether another took its place. */
+export function refresh<T>(self: PeekMut<T>): boolean {
+  if (!restore(self)) return false;
+  return siftDownRange(self.heap, 0, self.heap.values.length) !== 0;
+}
+
+/** `PeekMut::pop`: the greatest, taken out as `pop` takes it, which a comparison that panics drops. */
+export function popPeekMut<T>(self: PeekMut<T>, dropValue?: (value: T) => void): T {
+  restore(self);
+  return unwrapSome<T>(pop(self.heap, dropValue));
+}
+
+/** `PeekMut(greatest)`. */
+export function DebugPeekMut<T>(element: Debug<T>): Debug<PeekMut<T>> {
+  return {
+    fmt: (guard, formatter: Formatter) => {
+      const builder = debugTupleFormatter(formatter, "PeekMut");
+      fieldDebugTuple(builder, guard.v, element);
+      finishDebugTuple(builder);
+    },
+  };
 }
 
 export function len<T>(self: BinaryHeap<T>): number {

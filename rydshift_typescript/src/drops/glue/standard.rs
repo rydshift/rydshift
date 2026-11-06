@@ -244,7 +244,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.continuing(
                     ends.iter()
                         .filter_map(|end| {
-                            self.drop_call(held, js.member(read(), std_field_member(*end)))
+                            self.drop_call(held, js.member(read(), std_field_member(*end)?))
                         })
                         .collect(),
                 )

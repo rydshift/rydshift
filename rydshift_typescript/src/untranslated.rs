@@ -1,14 +1,10 @@
-//! What of the standard library TypeScript does not translate: threads, waits, unwinding,
-//! `NonZero::from_str_radix`, a heap's `PeekMut`, `Wrapping` and `Saturating`, and the errors of a
-//! `RefCell`'s fallible borrows.
+//! What of the standard library TypeScript does not translate: threads, waits and unwinding.
 //! The runtime has one thread, so some of it would be exact there, but only a thread's own
 //! statics are generated: each other call is rejected where it is, and each type where an item
 //! declares it.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::item::{Code, Constant, ConstantKind, Function, Item};
-use rydshift_ir::std_item::collection::CollectionFunction;
-use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use rydshift_ir::std_item::sync::SyncFunction;
 use rydshift_ir::std_item::thread::ThreadFunction;
 use rydshift_ir::std_item::unwind::UnwindFunction;
@@ -33,15 +29,9 @@ pub(crate) enum Untranslated {
     PanicHooks,
     IoErrors,
     AssertUnwindSafe,
-    NonZeroFromStrRadix,
-    PeekMut,
-    Wrapping,
-    Saturating,
     /// A trait's method that sorts what its own type parameters build, which each call through
     /// the trait hands the impl that meets it.
     RequiredLayouts,
-    /// What `RefCell::try_borrow` and `try_borrow_mut` give while the cell is borrowed.
-    BorrowErrors,
 }
 
 impl Untranslated {
@@ -57,14 +47,9 @@ impl Untranslated {
             Self::PanicHooks => "panic hooks",
             Self::IoErrors => "`io::Error`",
             Self::AssertUnwindSafe => "`AssertUnwindSafe`",
-            Self::NonZeroFromStrRadix => "`NonZero::from_str_radix`",
-            Self::PeekMut => "`BinaryHeap::peek_mut`",
-            Self::Wrapping => "`num::Wrapping`",
-            Self::Saturating => "`num::Saturating`",
             Self::RequiredLayouts => {
                 "a trait's method that sorts what its own type parameters build"
             }
-            Self::BorrowErrors => "the errors of `RefCell::try_borrow` and `try_borrow_mut`",
         }
     }
 
@@ -166,13 +151,6 @@ impl Untranslated {
             StdItem::Sync(function) => Some(Self::of_sync(function)),
             StdItem::Atomic(_) => Some(Self::Atomics),
             StdItem::Unwind(function) => Some(Self::of_unwind(function)),
-            StdItem::Collection(
-                CollectionFunction::PeekMutPop | CollectionFunction::PeekMutRefresh,
-            )
-            | StdItem::CollectionMethod(CollectionCall {
-                operation: CollectionOperation::PeekMut,
-                ..
-            }) => Some(Self::PeekMut),
             StdItem::Any(_)
             | StdItem::Cell(_)
             | StdItem::Char(_)
@@ -217,15 +195,16 @@ impl Untranslated {
             | StdType::RecvError
             | StdType::TryRecvError
             | StdType::RecvTimeoutError => Self::Channels,
-            StdType::BorrowError | StdType::BorrowMutError => Self::BorrowErrors,
             StdType::Atomic | StdType::AtomicOrdering => Self::Atomics,
             StdType::PanicHookInfo | StdType::PanicLocation => Self::PanicHooks,
             StdType::IoError => Self::IoErrors,
             StdType::AssertUnwindSafe => Self::AssertUnwindSafe,
-            StdType::PeekMut => Self::PeekMut,
-            StdType::Wrapping => Self::Wrapping,
-            StdType::Saturating => Self::Saturating,
             StdType::LocalKey
+            | StdType::BorrowError
+            | StdType::BorrowMutError
+            | StdType::PeekMut
+            | StdType::Wrapping
+            | StdType::Saturating
             | StdType::AccessError
             | StdType::Option
             | StdType::Result

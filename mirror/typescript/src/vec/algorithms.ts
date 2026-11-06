@@ -74,9 +74,13 @@ export function fill<T>(
   if (finalIndex >= 0) set(values, finalIndex, value);
 }
 
-export function fillWith<T>(values: Slice<T>, makeValue: () => T): undefined {
+/** `fill_with`: each element made, then the one it writes over dropped, as `*element = make()` drops it. */
+export function fillWith<T>(values: Slice<T>, makeValue: () => T, dropValue?: (value: T) => void): undefined {
   for (let index = 0; index < length(values); index += 1) {
-    set(values, index, makeValue());
+    const made = makeValue();
+    const replaced = checked(values, index);
+    set(values, index, made);
+    dropValue?.(replaced);
   }
 }
 

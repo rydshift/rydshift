@@ -230,7 +230,8 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         }
         // Every proof but how the iterators it takes are made and stepped is a record the
-        // method takes for its items: to copy, compare or order them.
+        // method takes for its items: to copy, compare or order them. A sum's or a product's
+        // own impl is the operations it was handed above.
         for bound in impls.iter().filter(|bound| {
             !matches!(
                 bound.trait_ref.trait_id,
@@ -239,6 +240,8 @@ impl<'a> TsCodegen<'_, 'a> {
                         | StdTrait::IntoIterator
                         | StdTrait::DoubleEndedIterator
                         | StdTrait::ExactSizeIterator
+                        | StdTrait::Sum
+                        | StdTrait::Product
                 )
             )
         }) {

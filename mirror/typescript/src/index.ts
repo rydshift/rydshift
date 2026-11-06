@@ -23,6 +23,7 @@ export {
 	RefRecord,
 	RustPanic,
 	Tuple,
+	TypeId,
 	Unit,
 	unwinding,
 } from "./lang/index.ts";
@@ -158,9 +159,9 @@ export type {
 	BTreeSetUnion,
 } from "./collections/btree-set/index.ts";
 export { VecDeque } from "./collections/vec-deque/index.ts";
-export { BinaryHeap } from "./collections/binary-heap/index.ts";
+export { BinaryHeap, PeekMut } from "./collections/binary-heap/index.ts";
 
-export { BorrowRef, BorrowRefMut, Cell, RefCell } from "./cell/index.ts";
+export { BorrowError, BorrowMutError, BorrowRef, BorrowRefMut, Cell, RefCell } from "./cell/index.ts";
 export { Rc, Weak } from "./rc/index.ts";
 export {
 	Mutex,

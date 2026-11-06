@@ -3,6 +3,7 @@ export {
 	push,
 	pop,
 	peek,
+	peekMut,
 	len,
 	isEmpty,
 	iter,

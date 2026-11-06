@@ -1,4 +1,6 @@
 import type {
+	BorrowError as BorrowErrorObject,
+	BorrowMutError as BorrowMutErrorObject,
 	BorrowRef as BorrowRefObject,
 	BorrowRefMut as BorrowRefMutObject,
 	Cell as CellObject,
@@ -13,3 +15,7 @@ export * as BorrowRef from "./namespaces/borrow-ref.ts";
 export type BorrowRef<T> = BorrowRefObject<T>;
 export * as BorrowRefMut from "./namespaces/borrow-ref-mut.ts";
 export type BorrowRefMut<T> = BorrowRefMutObject<T>;
+export * as BorrowError from "./namespaces/borrow-error.ts";
+export type BorrowError = BorrowErrorObject;
+export * as BorrowMutError from "./namespaces/borrow-mut-error.ts";
+export type BorrowMutError = BorrowMutErrorObject;

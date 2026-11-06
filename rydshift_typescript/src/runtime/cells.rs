@@ -60,6 +60,25 @@ impl CellMember {
     }
 }
 
+/// Members of the runtime's `PeekMut` a call reaches.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum PeekMutMember {
+    /// `DerefMut`: the guard as the place of the greatest, the rest of the heap set aside.
+    Place,
+    Pop,
+    Refresh,
+}
+
+impl PeekMutMember {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Place => "place",
+            Self::Pop => "pop",
+            Self::Refresh => "refresh",
+        }
+    }
+}
+
 /// Members of a value that gives something back when it is dropped: a borrow guard, and the
 /// `drop` of a shared or weak pointer.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

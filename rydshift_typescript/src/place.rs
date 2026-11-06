@@ -9,7 +9,7 @@ use rydshift_ir::types::Type;
 use super::js::Param as JsParam;
 use super::runtime::RuntimeValue;
 use super::runtime::dynamic::DynField;
-use super::runtime::javascript::ReferenceField;
+use super::runtime::javascript::{ReferenceField, std_field_member};
 use super::runtime::vec::VecMethod;
 use super::types::boxed_mutable_reference;
 use super::{TsCodegen, index_number};
@@ -67,6 +67,10 @@ impl PatternPlace {
             ExpressionKind::TupleField { base, index } => {
                 Self::of_expression(codegen, base).index(PatternIndex::Number(*index))
             }
+            ExpressionKind::StdField { base, field } => match std_field_member(*field) {
+                Some(member) => Self::of_expression(codegen, base).field(member),
+                None => Self::of_expression(codegen, base),
+            },
             ExpressionKind::Field {
                 base,
                 symbol,
@@ -158,7 +162,6 @@ impl PatternPlace {
             | ExpressionKind::StdAdt { .. }
             | ExpressionKind::Range { .. }
             | ExpressionKind::Index { .. }
-            | ExpressionKind::StdField { .. }
             | ExpressionKind::FormatArguments { .. }
             | ExpressionKind::IntegerCrossing { .. } => Self::temporary(codegen, expression),
         }

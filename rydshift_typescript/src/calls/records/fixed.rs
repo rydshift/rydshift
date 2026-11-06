@@ -220,15 +220,19 @@ impl<'a> TsCodegen<'_, 'a> {
 pub(crate) fn fixed_namespace(ty: &Type, holding: IntegerHolding) -> Option<RuntimeValue> {
     Some(match ty.peel_references() {
         Type::Int(int) => RuntimeValue::of_int(*int, holding),
-        // A `NonZero` is the integer it holds, whose records its impls are.
-        Type::Std(StdType::NonZero, held) if let Some(Type::Int(int)) = held.first() => {
+        // A `NonZero`, a `Wrapping` and a `Saturating` are the integer they hold, whose records
+        // their impls are but for their operators.
+        Type::Std(StdType::NonZero | StdType::Wrapping | StdType::Saturating, held)
+            if let Some(Type::Int(int)) = held.first() =>
+        {
             RuntimeValue::of_int(*int, holding)
         }
         Type::Float(float) => RuntimeValue::of_float(*float),
         Type::Bool => RuntimeValue::Bool,
         Type::Char => RuntimeValue::Char,
-        // A `TypeId` is its hash written as text, compared and copied as text.
-        Type::Str | Type::Std(StdType::String | StdType::TypeId, _) => RuntimeValue::Str,
+        Type::Str | Type::Std(StdType::String, _) => RuntimeValue::Str,
+        // A `TypeId` is its hash written as hex digits, ordered, hashed and written as Rust's.
+        Type::Std(StdType::TypeId, _) => RuntimeValue::TypeId,
         Type::Unit => RuntimeValue::Unit,
         Type::Std(StdType::Ordering, _) => RuntimeValue::Ordering,
         Type::Std(StdType::RangeFull, _) => RuntimeValue::RangeFull,
@@ -237,6 +241,8 @@ pub(crate) fn fixed_namespace(ty: &Type, holding: IntegerHolding) -> Option<Runt
         Type::Std(StdType::BuildHasherDefault, _) => RuntimeValue::BuildHasherDefault,
         Type::Std(StdType::ParseIntError, _) => RuntimeValue::ParseIntError,
         Type::Std(StdType::Utf8Error, _) => RuntimeValue::Utf8Error,
+        Type::Std(StdType::BorrowError, _) => RuntimeValue::BorrowError,
+        Type::Std(StdType::BorrowMutError, _) => RuntimeValue::BorrowMutError,
         Type::Std(StdType::FromUtf8Error, _) => RuntimeValue::FromUtf8Error,
         Type::Std(StdType::ParseFloatError, _) => RuntimeValue::ParseFloatError,
         Type::Std(StdType::ParseBoolError, _) => RuntimeValue::ParseBoolError,

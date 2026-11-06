@@ -31,6 +31,7 @@ export {
 	resize,
 	resizeWith,
 	fromElem,
+	fromFn,
 	toVec,
 	repeat,
 } from "../basics.ts";

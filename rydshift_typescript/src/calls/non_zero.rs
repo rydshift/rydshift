@@ -2,7 +2,7 @@
 //! integer, so `get` gives the value as it is, and so does what the standard library makes of an
 //! integer it proves is not zero; `new` and `TryFrom` give it where it is not zero and what Rust's
 //! give of a zero otherwise: `None`, and `TryFromIntError(Zero)`. Its conversions are the
-//! integers', and its parse the integer's, which refuses a zero.
+//! integers', and its parses the integer's, which refuse a zero.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, TSType};
 use rydshift_ir::expression::{Expression, Literal};
@@ -16,10 +16,10 @@ use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::integer::IntMethod;
+use super::super::runtime::methods::member_case;
 use super::super::runtime::ordering::TraitRecordMember;
 use super::super::types::is_bigint;
 use crate::decisions::IntegerHolding;
-use crate::untranslated::Untranslated;
 
 /// What the runtime's `TryFromIntError` namespace makes an error with.
 #[derive(Clone, Copy)]
@@ -41,12 +41,15 @@ impl TryFromIntErrorMember {
 enum ParseIntErrorMember {
     /// The `FromStr` of a `NonZero`, of its integer's.
     RefusingZero,
+    /// A `NonZero`'s parse of what its integer's parse gave.
+    ZeroRefused,
 }
 
 impl ParseIntErrorMember {
     const fn as_str(self) -> &'static str {
         match self {
             Self::RefusingZero => "refusingZero",
+            Self::ZeroRefused => "zeroRefused",
         }
     }
 }
@@ -126,9 +129,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     "rydshift: a function of `NonZero` without its integer",
                 ),
             },
-            NonZeroFunction::FromStrRadix(_) => {
-                self.reject_untranslated(Untranslated::NonZeroFromStrRadix, span)
-            }
+            // The integer's parse, whose radix check panics as Rust's does, then a zero refused.
+            NonZeroFunction::FromStrRadix(int) => self.js.call(
+                self.runtime_member(
+                    RuntimeValue::ParseIntError,
+                    ParseIntErrorMember::ZeroRefused.as_str(),
+                ),
+                [self.js.call(
+                    self.runtime_member(
+                        RuntimeValue::of_int(int, IntegerHolding::Exact),
+                        &member_case(NumMethod::FromStrRadix.name()),
+                    ),
+                    std::iter::once(value).chain(values),
+                )],
+            ),
         }
     }
 

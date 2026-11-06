@@ -59,7 +59,8 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::Weak
         | StdType::MutexGuard
         | StdType::RwLockReadGuard
-        | StdType::RwLockWriteGuard => StdDrop::Releases,
+        | StdType::RwLockWriteGuard
+        | StdType::PeekMut => StdDrop::Releases,
         StdType::Rc => StdDrop::Shared,
         StdType::Box | StdType::Pin => StdDrop::Boxed,
         StdType::Reverse | StdType::AssertUnwindSafe => StdDrop::Field,
@@ -129,12 +130,13 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::DefaultHasher
         | StdType::RandomState
         | StdType::BuildHasherDefault
-        | StdType::LocalKey => StdDrop::Nothing,
-        // No value of these is generated: the back end rejects each where it is made.
-        StdType::PeekMut
+        | StdType::LocalKey
         | StdType::Wrapping
         | StdType::Saturating
-        | StdType::JoinHandle
+        | StdType::BorrowError
+        | StdType::BorrowMutError => StdDrop::Nothing,
+        // No value of these is generated: the back end rejects each where it is made.
+        StdType::JoinHandle
         | StdType::ScopedJoinHandle
         | StdType::ThreadScope
         | StdType::ThreadBuilder
@@ -150,8 +152,6 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::SendError
         | StdType::TrySendError
         | StdType::RecvError
-        | StdType::BorrowError
-        | StdType::BorrowMutError
         | StdType::TryRecvError
         | StdType::RecvTimeoutError
         | StdType::Atomic

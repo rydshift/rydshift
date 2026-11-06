@@ -308,6 +308,7 @@ pub(crate) fn hands_drop_glue(item: StdItem) -> bool {
                 | LibraryFunction::CmpMinBy
                 | LibraryFunction::CmpMaxByKey
                 | LibraryFunction::CmpMinByKey
+                | LibraryFunction::SliceFillWith
         ),
         StdItem::Cell(_)
         | StdItem::Any(_)
