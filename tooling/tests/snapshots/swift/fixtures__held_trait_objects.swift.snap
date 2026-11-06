@@ -118,7 +118,7 @@ extension crate {
             public typealias Value = crate.held_trait_objects.Loud
 
             public static func show(_ this: crate.held_trait_objects.Loud) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                return this._0.toUppercase()
+                return try this._0.toUppercase()
             }
         }
 

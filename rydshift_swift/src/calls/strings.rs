@@ -157,8 +157,12 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 return self.parsed_by(text, parts.first(), &call.proofs, span);
             }
-            StringFunction::ToUppercase => receiver()?.member("toUppercase").call(Vec::new()),
-            StringFunction::ToLowercase => receiver()?.member("toLowercase").call(Vec::new()),
+            StringFunction::ToUppercase => {
+                receiver()?.member("toUppercase").call(Vec::new()).tried()
+            }
+            StringFunction::ToLowercase => {
+                receiver()?.member("toLowercase").call(Vec::new()).tried()
+            }
             StringFunction::ToAsciiUppercase => {
                 receiver()?.member("toAsciiUppercase").call(Vec::new())
             }

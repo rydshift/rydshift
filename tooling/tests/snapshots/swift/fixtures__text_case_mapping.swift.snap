@@ -8,7 +8,7 @@ extension crate {
         public static func main() throws(RydshiftMirror.Panic) -> () {
             do {
                 var value: RydshiftMirror.Arguments
-                let temporary: RydshiftMirror.RustString = RydshiftMirror.Str("stra\u{df}e").toUppercase()
+                let temporary: RydshiftMirror.RustString = try RydshiftMirror.Str("stra\u{df}e").toUppercase()
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
                 let value_1: RydshiftMirror.RustString = args._0
                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -19,7 +19,7 @@ extension crate {
             }
             do {
                 var value_2: RydshiftMirror.Arguments
-                let temporary_1: RydshiftMirror.RustString = RydshiftMirror.Str("\u{fb01}x").toUppercase()
+                let temporary_1: RydshiftMirror.RustString = try RydshiftMirror.Str("\u{fb01}x").toUppercase()
                 let args_2: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_1)
                 let value_3: RydshiftMirror.RustString = args_2._0
                 let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -30,9 +30,9 @@ extension crate {
             }
             do {
                 var value_4: RydshiftMirror.Arguments
-                let temporary_2: RydshiftMirror.RustString = RydshiftMirror.Str("\u{130}").toLowercase()
+                let temporary_2: RydshiftMirror.RustString = try RydshiftMirror.Str("\u{130}").toLowercase()
                 let value_5 = temporary_2
-                let temporary_3: RydshiftMirror.RustString = RydshiftMirror.Str("\u{130}").toLowercase()
+                let temporary_3: RydshiftMirror.RustString = try RydshiftMirror.Str("\u{130}").toLowercase()
                 let args_4: (RydshiftMirror.RustString, Swift.UInt) = (value_5, try RydshiftMirror.Chars(temporary_3.str).count())
                 let value_6: RydshiftMirror.RustString = args_4.0
                 let value_8 = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -47,7 +47,7 @@ extension crate {
             }
             do {
                 var value_9: RydshiftMirror.Arguments
-                let temporary_4: RydshiftMirror.RustString = RydshiftMirror.Str("\u{3a3}\u{391}\u{3a3} \u{39f}\u{394}\u{39f}\u{3a3}").toLowercase()
+                let temporary_4: RydshiftMirror.RustString = try RydshiftMirror.Str("\u{3a3}\u{391}\u{3a3} \u{39f}\u{394}\u{39f}\u{3a3}").toLowercase()
                 let args_6: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_4)
                 let value_10: RydshiftMirror.RustString = args_6._0
                 let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -97,7 +97,7 @@ extension crate {
             }
             do {
                 var value_20: RydshiftMirror.Arguments
-                let temporary_9: RydshiftMirror.RustString = RydshiftMirror.Str("\u{a7b5}").toUppercase()
+                let temporary_9: RydshiftMirror.RustString = try RydshiftMirror.Str("\u{a7b5}").toUppercase()
                 let args_14: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_9)
                 let value_21: RydshiftMirror.RustString = args_14._0
                 let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

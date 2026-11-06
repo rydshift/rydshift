@@ -24,11 +24,11 @@ private final class ReleasedValues {
 }
 
 @Test(.stdLocations) func bytesThatAreNoTextAreReplacedRunByRun() throws {
-    let lossy = RustString.fromUtf8Lossy(ArraySlice<UInt8>([0x61, 0xFF, 0x62, 0xE2, 0x82]))
+    let lossy = try RustString.fromUtf8Lossy(ArraySlice<UInt8>([0x61, 0xFF, 0x62, 0xE2, 0x82]))
     #expect(plain(lossy) == "a\u{FFFD}b\u{FFFD}")
     #expect(lossy.len == 8)
-    #expect(plain(RustString.fromUtf8Lossy(ArraySlice("clean".utf8))) == "clean")
-    #expect(plain(RustString.fromUtf8Lossy(ArraySlice<UInt8>([0xF0, 0x9F, 0x98, 0x80, 0xC0, 0x80]))) == "😀\u{FFFD}\u{FFFD}")
+    #expect(plain(try RustString.fromUtf8Lossy(ArraySlice("clean".utf8))) == "clean")
+    #expect(plain(try RustString.fromUtf8Lossy(ArraySlice<UInt8>([0xF0, 0x9F, 0x98, 0x80, 0xC0, 0x80]))) == "😀\u{FFFD}\u{FFFD}")
     guard case .ok(let parsed) = RustString.fromStr(str("words")) else {
         Issue.record("a string parsed from text failed")
         return

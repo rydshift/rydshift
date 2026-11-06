@@ -28,10 +28,10 @@ func plain(_ text: RustString) -> Swift.String {
     #expect(try joined(Char.toUppercase("1")) == "1")
 }
 
-@Test(.stdLocations) func textMapsItsCaseWithTheFinalSigma() {
-    #expect(plain(str("ΣΑΣ ΟΔΟΣ").toLowercase()) == "σας οδος")
-    #expect(plain(str("straße").toUppercase()) == "STRASSE")
-    #expect(plain(str("Σ").toLowercase()) == "σ")
+@Test(.stdLocations) func textMapsItsCaseWithTheFinalSigma() throws {
+    #expect(plain(try str("ΣΑΣ ΟΔΟΣ").toLowercase()) == "σας οδος")
+    #expect(plain(try str("straße").toUppercase()) == "STRASSE")
+    #expect(plain(try str("Σ").toLowercase()) == "σ")
     #expect(plain(str("Hello, Wörld").toAsciiUppercase()) == "HELLO, WöRLD")
     #expect(plain(str("ÀB").toAsciiLowercase()) == "Àb")
 }

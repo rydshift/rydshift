@@ -1,7 +1,8 @@
 //! A string's byte buffer capacity: empty and preallocated strings, amortized and exact
 //! reservations, pushes of each UTF-8 width, insertion, shrinking, cloning and byte buffers;
 //! `format!` sized by its estimate; `to_string` as the standard library specializes it at each
-//! type, in generic code too; and what removes text, which keeps the buffer.
+//! type, in generic code too; what removes text, which keeps the buffer; and what makes text
+//! anew: `replace` by each pattern, `replacen`, case mappings and joins.
 
 use std::borrow::Cow;
 use std::fmt::Display;
@@ -57,6 +58,48 @@ fn converted() {
         shown(String::from("abc")),
         shown(&String::from("abc")),
         shown(five)
+    );
+}
+
+#[expect(
+    clippy::manual_pattern_char_comparison,
+    reason = "a closure pattern starts `replace` from nothing, where a `char` starts it at the text's length"
+)]
+fn remade() {
+    let text = "a-b-c-d-e-f-g-h-i-j";
+    println!(
+        "replace {} {} {} {} {} {} {}",
+        text.replace('-', "+").capacity(),
+        text.replace("-", "+").capacity(),
+        text.replace('-', "==").capacity(),
+        text.replace("-b", "").capacity(),
+        text.replace(|character: char| character == '-', "+")
+            .capacity(),
+        text.replace(['a', 'b'], "xyz").capacity(),
+        text.replacen('-', "+", 2).capacity()
+    );
+    println!(
+        "case {} {} {} {} {}",
+        "hello".to_uppercase().capacity(),
+        "straße".to_uppercase().capacity(),
+        "ΣΑΣ ΟΔΟΣ".to_lowercase().capacity(),
+        "abcdefghijklmnopqrstuvwxyzß".to_uppercase().capacity(),
+        "İ".to_lowercase().capacity()
+    );
+    println!(
+        "lossy {} {} {} {}",
+        String::from_utf8_lossy(b"clean").into_owned().capacity(),
+        String::from_utf8_lossy(b"a\xffb\xe2\x82")
+            .into_owned()
+            .capacity(),
+        "MiXeD".to_ascii_lowercase().capacity(),
+        "MiXeD".to_ascii_uppercase().capacity()
+    );
+    println!(
+        "join {} {} {}",
+        ["ab", "c", "def"].join("--").capacity(),
+        ["ab", "c"].concat().capacity(),
+        [String::from("x"), String::from("yz")].join(" ").capacity()
     );
 }
 
@@ -164,6 +207,7 @@ pub fn main() {
     );
     formatted();
     converted();
+    remade();
     removed();
 }
 

@@ -575,7 +575,7 @@ extension crate {
                 do {
                     var value_57: RydshiftMirror.Arguments
                     let temporary_3: Swift.Optional<RydshiftMirror.RustString> = try (try RydshiftMirror.Option<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(value_56, at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (99 as Swift.UInt32), column: (19 as Swift.UInt32)))).map({ (text: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
-                        return text.str.toUppercase()
+                        return try text.str.toUppercase()
                     })
                     let args_32: (Swift.Optional<RydshiftMirror.RustString>, Swift.Optional<RydshiftMirror.RustString>) = (temporary_3, value_56)
                     let value_58: Swift.Optional<RydshiftMirror.RustString> = args_32.1

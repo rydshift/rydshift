@@ -566,7 +566,7 @@ extension crate {
             }
 
             public static func first(_ this: crate.impl_selection.Wrapper<RydshiftMirror.Str>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                return this._0.toUppercase()
+                return try this._0.toUppercase()
             }
         }
 

@@ -28,8 +28,9 @@ a `&mut` of one is the object; a `String` keeps its `RawVec<u8>` cap beside its 
 (`string/StringCapacity.swift`): `format!` sizes it by `Arguments::estimated_capacity`, `to_string`
 is the standard library's specialization at the value's type, which its `Display` witness gives
 (`DisplayWitness._toString`, which a reference's and a `NonZero`'s witness do not override, as
-`Unspecialized`), and a string made without following Rust's growth (`replace`, a case mapping,
-`join`) has an unknown cap, which reading fails; a `Vec` keeps `RawVec`'s cap beside its elements and moves it as
+`Unspecialized`), `replace`, `replacen`, a case mapping, a join and a lossy conversion follow
+Rust's reservations and pushes, and a string made where nothing follows Rust's growth (a
+formatted panic's payload, an island's) has an unknown cap, which reading fails; a `Vec` keeps `RawVec`'s cap beside its elements and moves it as
 each operation of Rust's does, by the layout of its elements (`VecGrowth`, `vec/Capacity.swift`),
 which the code that makes it knows or is handed as a hash map's growth is, and which is unknown
 only where nothing can hand it (a destructor's, an island's, a framework's array), where

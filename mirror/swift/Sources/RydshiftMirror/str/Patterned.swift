@@ -83,22 +83,34 @@ extension Str {
         try replaced(pattern, replacement, limit: count)
     }
 
+    /// Rust's: `replace` of one ASCII byte by another maps the bytes, in a buffer as long as the
+    /// text; any other `replace` starts from the text's length where what it finds is no longer
+    /// than its replacement, and from nothing otherwise, and `replacen` from 32; each piece is then
+    /// pushed, growing the string as a push does.
     func replaced(_ pattern: StrPattern, _ replacement: Str, limit: Swift.UInt?) throws(Panic)
         -> RustString
     {
+        if limit == nil, let from = pattern.asciiByte, replacement.bytes.count == 1,
+            let to = replacement.bytes.first
+        {
+            let mapped = bytes.map { (byte: UInt8) in byte == from ? to : byte }
+            return RustString(bytes: mapped, cap: Swift.UInt(mapped.count))
+        }
+        let fits = pattern.utf8Length.map { (length: Swift.Int) in length <= replacement.bytes.count }
+        let result = RustString(
+            bytes: [], cap: limit != nil ? 32 : fits == true ? Swift.UInt(bytes.count) : 0)
         let searcher = pattern.searcher(self)
-        var result: [UInt8] = []
         var lastEnd = 0
         var left = limit
         while left != 0 {
             left = left.map { (count: Swift.UInt) in count - 1 }
             guard let found = try searcher.nextMatch() else { break }
-            result.append(contentsOf: searcher.piece(lastEnd, found.0).bytes)
-            result.append(contentsOf: replacement.bytes)
+            try result.pushStr(searcher.piece(lastEnd, found.0))
+            try result.pushStr(replacement)
             lastEnd = found.1
         }
-        result.append(contentsOf: searcher.piece(lastEnd, bytes.count).bytes)
-        return RustString(bytes: result)
+        try result.pushStr(searcher.piece(lastEnd, bytes.count))
+        return result
     }
 
     /// `trim_matches`: from the first `char` the pattern rejects from the front to the end of the

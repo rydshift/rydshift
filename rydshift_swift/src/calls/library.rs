@@ -347,7 +347,7 @@ impl<'ir> Lowering<'ir, '_> {
             }
             LibraryFunction::StringFromUtf8Lossy => (
                 Called::Made(Runtime::RustString, "fromUtf8Lossy"),
-                Panics::Never,
+                Panics::May,
             ),
             LibraryFunction::StrEscapeDebug => (Called::Method("escapeDebug"), Panics::Never),
             // A size of zero panics.

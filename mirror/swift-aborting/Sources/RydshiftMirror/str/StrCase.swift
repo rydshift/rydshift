@@ -6,14 +6,20 @@ extension Str {
         scalars.map { (entry: (Swift.Int, Unicode.Scalar)) in entry.1 }
     }
 
-    /// The text of `characters`, as UTF-8.
-    static func text(_ characters: [Unicode.Scalar]) -> RustString {
-        RustString(bytes: characters.flatMap(Char.utf8))
+    /// The text of `characters`, the case of this text, as Rust's `to_lowercase` and
+    /// `to_uppercase` make it: a buffer as long as this text, holding its ASCII prefix converted,
+    /// and each `char` after it pushed.
+    func cased(_ characters: [Unicode.Scalar]) -> RustString {
+        let prefix = bytes.prefix { (byte: UInt8) in byte <= 127 }.count
+        let result = RustString(
+            bytes: characters.prefix(prefix).flatMap(Char.utf8), cap: Swift.UInt(bytes.count))
+        for character in characters.dropFirst(prefix) { result.push(character) }
+        return result
     }
 
     /// `str::to_uppercase`.
     public func toUppercase() -> RustString {
-        Str.text(characters.flatMap { (character: Unicode.Scalar) in
+        cased(characters.flatMap { (character: Unicode.Scalar) in
             Char.mapped(UnicodeTables.TO_UPPERCASE_RUNS, UnicodeTables.TO_UPPERCASE_EXPANSIONS, character)
         })
     }
@@ -34,7 +40,7 @@ extension Str {
                 && !Str.casedAfterIgnorable(characters[(index + 1)...])
             lowered.append(final ? "\u{3C2}" : "\u{3C3}")
         }
-        return Str.text(lowered)
+        return cased(lowered)
     }
 
     /// Whether, past the `char`s the final sigma's rule skips, the next of `characters` is cased.
@@ -47,13 +53,17 @@ extension Str {
         return false
     }
 
-    /// `str::to_ascii_uppercase`.
+    /// `str::to_ascii_uppercase`: the text made a string of its own, then changed in place.
     public func toAsciiUppercase() -> RustString {
-        RustString(bytes: bytes.map { (byte: UInt8) in (0x61...0x7A).contains(byte) ? byte & ~0x20 : byte })
+        RustString(
+            bytes: bytes.map { (byte: UInt8) in (0x61...0x7A).contains(byte) ? byte & ~0x20 : byte },
+            cap: Swift.UInt(bytes.count))
     }
 
     /// `str::to_ascii_lowercase`.
     public func toAsciiLowercase() -> RustString {
-        RustString(bytes: bytes.map { (byte: UInt8) in (0x41...0x5A).contains(byte) ? byte | 0x20 : byte })
+        RustString(
+            bytes: bytes.map { (byte: UInt8) in (0x41...0x5A).contains(byte) ? byte | 0x20 : byte },
+            cap: Swift.UInt(bytes.count))
     }
 }

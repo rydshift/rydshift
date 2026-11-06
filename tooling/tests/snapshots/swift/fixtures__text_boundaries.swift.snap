@@ -312,9 +312,9 @@ extension crate {
             }
             do {
                 var value_80: RydshiftMirror.Arguments
-                let temporary_8: RydshiftMirror.RustString = RydshiftMirror.Str("A\u{301}").toLowercase()
+                let temporary_8: RydshiftMirror.RustString = try RydshiftMirror.Str("A\u{301}").toLowercase()
                 let value_81 = temporary_8
-                let temporary_9: RydshiftMirror.RustString = RydshiftMirror.Str("\u{df}").toUppercase()
+                let temporary_9: RydshiftMirror.RustString = try RydshiftMirror.Str("\u{df}").toUppercase()
                 let args_42: (RydshiftMirror.RustString, RydshiftMirror.RustString) = (value_81, temporary_9)
                 let value_82: RydshiftMirror.RustString = args_42.0
                 let value_84 = RydshiftMirror.Argument({ (formatter_38: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

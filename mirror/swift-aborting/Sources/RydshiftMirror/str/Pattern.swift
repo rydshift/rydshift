@@ -7,6 +7,25 @@ public enum StrPattern {
     case text(Str)
     case predicate((Unicode.Scalar) -> Swift.Bool)
 
+    /// The length of what `Pattern::as_utf8_pattern` gives: a `char`'s UTF-8 or the text; nothing
+    /// for any other pattern.
+    var utf8Length: Swift.Int? {
+        switch self {
+        case .char(let needle): Char.utf8(needle).count
+        case .text(let needle): needle.bytes.count
+        case .chars, .predicate: nil
+        }
+    }
+
+    /// The one ASCII byte `replace`'s fast path swaps: one byte of text, or an ASCII `char`.
+    var asciiByte: UInt8? {
+        switch self {
+        case .char(let needle): needle.isASCII ? UInt8(truncatingIfNeeded: needle.value) : nil
+        case .text(let needle): needle.bytes.count == 1 ? needle.bytes.first : nil
+        case .chars, .predicate: nil
+        }
+    }
+
     /// `Pattern::into_searcher`: nothing is asked of the pattern until the search steps.
     func searcher(_ haystack: Str) -> any Searcher {
         switch self {

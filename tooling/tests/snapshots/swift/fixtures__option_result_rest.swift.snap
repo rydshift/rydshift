@@ -68,7 +68,7 @@ extension crate {
             do {
                 var value_12: RydshiftMirror.Arguments
                 let temporary: RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString> = try `some`.okOrElse({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
-                    return RydshiftMirror.Str("missing").toUppercase()
+                    return try RydshiftMirror.Str("missing").toUppercase()
                 })
                 let args_4: (RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>, RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.Str>) = (temporary, none.okOr(RydshiftMirror.Str("missing")))
                 let value_13: RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString> = args_4.0

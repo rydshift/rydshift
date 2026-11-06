@@ -788,7 +788,7 @@ extension crate {
                         }
                         do {
                             var value_42: RydshiftMirror.Arguments
-                            let temporary_3: RydshiftMirror.RustString = (try crate.smart_pointers.impl4.deref(name)).toUppercase()
+                            let temporary_3: RydshiftMirror.RustString = try (try crate.smart_pointers.impl4.deref(name)).toUppercase()
                             let args_32: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_3)
                             let value_43: RydshiftMirror.RustString = args_32._0
                             let args_33: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

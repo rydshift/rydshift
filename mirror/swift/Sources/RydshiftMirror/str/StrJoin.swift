@@ -46,6 +46,6 @@ extension Str {
             bytes.append(contentsOf: separator.bytes)
             bytes.append(contentsOf: part)
         }
-        return RustString(bytes: bytes)
+        return RustString(bytes: bytes, cap: reserved)
     }
 }
