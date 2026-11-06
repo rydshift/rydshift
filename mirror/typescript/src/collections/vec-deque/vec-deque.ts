@@ -22,7 +22,7 @@ import { writeLengthPrefix as writeLengthPrefixHasher } from "../../hash/hash.ts
 import { sliceRange } from "../../slice/range.ts";
 import { SliceMut } from "../../vec/slice-mut.ts";
 import { of } from "../../iter/sources.ts";
-import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../../fmt/fmt.ts";
+import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../../fmt/builders.ts";
 import { consume } from "../../iter/consume.ts";
 
 export class VecDeque<T> implements Iterable<T> {

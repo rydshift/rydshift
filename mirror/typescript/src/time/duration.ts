@@ -2,16 +2,18 @@ import {
 	type Formatter,
 	OK_UNIT,
 	align as alignFormatter,
-	debugStruct,
-	fieldDebugStruct,
 	fillFormatter,
-	finishDebugStruct,
 	pad,
 	precision as precisionFormatter,
 	signPlus as signPlusFormatter,
 	widthFormatter,
 	writeStrFormatter,
 } from "../fmt/fmt.ts";
+import {
+	debugStruct,
+	fieldDebugStruct,
+	finishDebugStruct,
+} from "../fmt/builders.ts";
 import { panic } from "../lang/panic.ts";
 import { fromBigIntF32 } from "../num/float/general.ts";
 import { err, ok } from "../result/result.ts";

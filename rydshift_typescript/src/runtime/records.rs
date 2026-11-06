@@ -10,6 +10,7 @@ pub enum RecordParameter {
     Value,
     Formatter,
     Iterator,
+    Index,
 }
 
 impl RecordParameter {
@@ -20,6 +21,7 @@ impl RecordParameter {
             Self::Value => "value",
             Self::Formatter => "formatter",
             Self::Iterator => "iterator",
+            Self::Index => "index",
         }
     }
 }

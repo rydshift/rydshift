@@ -32,3 +32,4 @@ mod string;
 mod traits;
 pub(crate) mod vec;
 mod views;
+mod writes;

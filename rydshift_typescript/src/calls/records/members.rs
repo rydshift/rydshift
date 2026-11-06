@@ -89,13 +89,7 @@ impl TsCodegen<'_, '_> {
                 return Some(value_case(&symbol.name));
             }
             TraitId::Std(StdTrait::Fmt(formatting)) => fmt_record(formatting).as_str(),
-            TraitId::Std(StdTrait::FmtWrite) => {
-                self.error(
-                    span,
-                    "rydshift: the TypeScript back end does not translate a crate's `fmt::Write`",
-                );
-                return None;
-            }
+            TraitId::Std(StdTrait::FmtWrite) => TraitRecordMember::FmtWrite.as_str(),
             TraitId::Std(StdTrait::Error) => TraitRecordMember::Error.as_str(),
             TraitId::Std(StdTrait::Clone) => TraitRecordMember::Clone.as_str(),
             TraitId::Std(StdTrait::Copy) => TraitRecordMember::Copy.as_str(),
@@ -166,6 +160,7 @@ pub(crate) fn runtime_bound(trait_id: TraitId) -> bool {
         TraitId::User(_)
             | TraitId::Std(
                 StdTrait::Fmt(_)
+                    | StdTrait::FmtWrite
                     | StdTrait::Copy
                     | StdTrait::Clone
                     | StdTrait::PartialEq

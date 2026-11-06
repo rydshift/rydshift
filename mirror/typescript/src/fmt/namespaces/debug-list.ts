@@ -4,4 +4,4 @@ export {
 	entriesDebugList as entries,
 	finishNonExhaustiveDebugList as finishNonExhaustive,
 	finishDebugList as finish,
-} from "../fmt.ts";
+} from "../builders.ts";

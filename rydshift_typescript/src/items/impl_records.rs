@@ -1,6 +1,7 @@
 //! Runtime dictionary declarations for local trait implementations.
 
 mod value;
+mod writes;
 
 use oxc_ast::ast::Statement;
 use rydshift_ir::call::TraitId;

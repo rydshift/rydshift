@@ -17,11 +17,13 @@ import {
 import {
 	type FmtResult,
 	type Formatter,
+	writeStrFormatter,
+} from "../fmt/fmt.ts";
+import {
 	debugStruct,
 	fieldDebugStruct,
 	finishDebugStruct,
-	writeStrFormatter,
-} from "../fmt/fmt.ts";
+} from "../fmt/builders.ts";
 import { Debug as DebugI64 } from "../num/integer/namespaces/i64.ts";
 import { Debug as DebugU32 } from "../num/integer/namespaces/u32.ts";
 

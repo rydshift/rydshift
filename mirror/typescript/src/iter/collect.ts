@@ -139,11 +139,9 @@ export function collectBinaryHeap<T>(self: Iter<T>, order: PartialOrd<T>, dropVa
   return fromBinaryHeap(collectVec(self, dropValue), order, dropValue);
 }
 
+/** `impl FromIterator<()> for ()`: Rust's `for_each`, which folds, through an impl's own `fold`. */
 export function collectUnit<T>(self: Iter<T>): undefined {
-  while (isPresent(self.next())) {
-    // Consuming the iterator is the observable behavior.
-  }
-  return self.drop();
+  return self.fold(undefined, () => undefined);
 }
 
 /** An item's payload, or the residual that stops a collection: a `None`, an error. */

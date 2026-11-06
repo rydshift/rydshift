@@ -1,4 +1,5 @@
-import { debugTuple, fieldDebugTuple, finishDebugTuple, writeStrFormatter } from "../fmt/fmt.ts";
+import { writeStrFormatter } from "../fmt/fmt.ts";
+import { debugTuple, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
 import { type Hasher, writeIsize } from "../hash/hash.ts";
 import { lessOrEqual, lessThan } from "../cmp/cmp.ts";
 import type { Clone, Debug, Hash, PartialEq, PartialOrd } from "../lang/traits.ts";

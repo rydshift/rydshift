@@ -16,6 +16,8 @@ use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::{OptionResultMethod, RuntimeValue};
 use super::super::types::boxed_mutable_reference;
 
+/// `bool::then` in the runtime's `Option` namespace.
+const BOOL_THEN: &str = "boolThen";
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn option_result_std_call(
         &self,
@@ -152,14 +154,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     js.null(),
                 )
             }
+            // The runtime's, which drops a closure it does not call.
             OptionResultFunction::BoolThen => {
                 let (Some(condition), Some(operation)) = (values.next(), values.next()) else {
                     return self.rejected(span, "rydshift: bool::then without two operands");
                 };
-                js.conditional(
-                    condition,
-                    js.call(self.runtime(RuntimeValue::Some), [js.call(operation, [])]),
-                    js.null(),
+                js.call(
+                    self.runtime_member(RuntimeValue::Option, BOOL_THEN),
+                    [condition, operation],
                 )
             }
             OptionResultFunction::OptionUnwrap => self.js.call(

@@ -38,11 +38,8 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.rejected(span, "rydshift: standard trait method without its proof");
         };
         match method {
-            StdTraitMethodName::Write(_) => {
-                return self.rejected(
-                    span,
-                    "rydshift: the TypeScript back end does not translate a crate's `fmt::Write`",
-                );
+            StdTraitMethodName::Write(written) => {
+                return self.write_call(written, proof, arguments, span);
             }
             StdTraitMethodName::View(view) => return self.view_call(view, proof, arguments, span),
             StdTraitMethodName::ToString => return self.text_call(proof, arguments, span),
@@ -119,9 +116,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdTraitMethodName::Hasher(_) | StdTraitMethodName::RangeBounds(_) => {
                     return self.rejected(span, "rydshift: this method dispatches before its impl");
                 }
-                StdTraitMethodName::Write(_) => {
-                    return self.rejected(span, "rydshift: the TypeScript back end does not translate a crate's `fmt::Write`");
-                }
+                StdTraitMethodName::Write(written) => TraitMethod::of_written(written).as_str(),
             };
             return self
                 .js
@@ -283,7 +278,7 @@ fn bound_member(method: StdTraitMethodName) -> Option<TraitMethod> {
         | StdTraitMethodName::Source
         | StdTraitMethodName::Hasher(_)
         | StdTraitMethodName::RangeBounds(_) => None,
-        StdTraitMethodName::Write(_) => None,
+        StdTraitMethodName::Write(written) => Some(TraitMethod::of_written(written)),
     }
 }
 

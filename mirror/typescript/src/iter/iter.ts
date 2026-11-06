@@ -32,6 +32,14 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
   readonly nextBack?: ((iterator: I) => Option<T>) | undefined;
   /** An exact-size iterator that overrides `len` hands its own. */
   readonly len?: ((iterator: I) => P) | undefined;
+  /** An iterator whose impl writes its own `count`, `last` or `nth` hands it. */
+  readonly count?: ((iterator: I) => P) | undefined;
+  readonly last?: ((iterator: I) => Option<T>) | undefined;
+  readonly nth?: ((iterator: I, index: P) => Option<T>) | undefined;
+  /** An iterator whose impl writes its own `fold`, which Rust's other defaults run through, hands it. */
+  fold?<A>(iterator: I, initial: A, folder: (accumulated: A, value: T) => A): A;
+  /** The glue of its items, where they have some, which generic code drops them with. */
+  readonly Item_drop?: ((value: T) => void) | undefined;
 }
 
 /** How the runtime holds `usize::MAX`. */
@@ -591,6 +599,22 @@ export class RecordIter<I, T> extends Iter<T> {
   /** The iterator's own `len`, or Rust's: the hint, which must be exact. */
   override len(): number {
     return this.record.len === undefined ? super.len() : this.record.len(this.iterator);
+  }
+  /** The iterator's own `count`, which takes it, or Rust's. */
+  override count(dropItem?: (value: T) => void): number {
+    return this.record.count === undefined ? super.count(dropItem) : this.record.count(this.iterator);
+  }
+  /** The iterator's own `last`, which takes it, or Rust's. */
+  override last(dropItem?: (value: T) => void): Option<T> {
+    return this.record.last === undefined ? super.last(dropItem) : this.record.last(this.iterator);
+  }
+  /** The iterator's own `fold`, which takes it, or Rust's. */
+  override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
+    return this.record.fold === undefined ? super.fold(initial, folder) : this.record.fold(this.iterator, initial, folder);
+  }
+  /** The iterator's own `nth`, or Rust's. */
+  override nth(index: number, dropItem?: (value: T) => void): Option<T> {
+    return this.record.nth === undefined ? super.nth(index, dropItem) : this.record.nth(this.iterator, index);
   }
   override drop(): undefined {
     this.dropIterator?.(this.iterator);

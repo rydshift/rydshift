@@ -1,6 +1,7 @@
 import type { Debug, Display } from "../../lang/traits.ts";
 import type { Result } from "../../result/index.ts";
-import { debugStruct, fieldDebugStruct, finishDebugStruct, pad, writeStrFormatter } from "../../fmt/fmt.ts";
+import { pad, writeStrFormatter } from "../../fmt/fmt.ts";
+import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../../fmt/builders.ts";
 import { decimalSide, roundToF32 } from "./narrow.ts";
 
 /** Why text is no float: there is none, or it is not a float's. */

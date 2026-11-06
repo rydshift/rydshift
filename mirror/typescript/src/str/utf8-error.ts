@@ -1,6 +1,7 @@
 import type { Clone, Debug, Display, PartialEq } from "../lang/traits.ts";
 import type { Formatter } from "../fmt/fmt.ts";
-import { debugStruct, fieldDebugStruct, finishDebugStruct, writeStrFormatter } from "../fmt/fmt.ts";
+import { writeStrFormatter } from "../fmt/fmt.ts";
+import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../fmt/builders.ts";
 import type { Option } from "../option/index.ts";
 import { Debug as DebugOption } from "../option/option.ts";
 import { Debug as DebugVec } from "../vec/records.ts";

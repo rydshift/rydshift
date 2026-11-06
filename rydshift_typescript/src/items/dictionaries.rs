@@ -1,5 +1,6 @@
 //! TypeScript types for proof dictionaries passed to generic items.
 
+mod iterator_types;
 mod place_records;
 mod std_records;
 

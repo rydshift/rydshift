@@ -1,7 +1,7 @@
 import type { Clone, Debug, Default, Hash, Ord, PartialEq, PartialOrd } from "../../lang/traits.ts";
 import type { Formatter } from "../../fmt/fmt.ts";
 import type { Hasher } from "../../hash/hash.ts";
-import { debugMap as debugMapFormatter, entryDebugMap, finishDebugMap } from "../../fmt/fmt.ts";
+import { debugMap as debugMapFormatter, entryDebugMap, finishDebugMap } from "../../fmt/builders.ts";
 import { writeLengthPrefix as writeLengthPrefixHasher } from "../../hash/hash.ts";
 import { unwinding, withCleanup } from "../../lang/panic.ts";
 import { dropEach } from "../../vec/element.ts";

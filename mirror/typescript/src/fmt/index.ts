@@ -1,11 +1,13 @@
 import type {
+	FmtError as FmtErrorObject,
+	Formatter as FormatterObject,
+} from "./fmt.ts";
+import type {
 	DebugList as DebugListObject,
 	DebugMap as DebugMapObject,
 	DebugStruct as DebugStructObject,
 	DebugTuple as DebugTupleObject,
-	FmtError as FmtErrorObject,
-	Formatter as FormatterObject,
-} from "./fmt.ts";
+} from "./builders.ts";
 
 export * as Fmt from "./namespaces/fmt.ts";
 export * as Formatter from "./namespaces/formatter.ts";
@@ -21,6 +23,10 @@ export type DebugMap = DebugMapObject;
 export * as FmtError from "./namespaces/fmt-error.ts";
 export type FmtError = FmtErrorObject;
 
-export { arg, debugStructFieldsFinish, debugTupleFieldsFinish, writeStr } from "./fmt.ts";
+export { writeStr } from "./fmt.ts";
+export { arg } from "./arguments.ts";
+export { debugStructFieldsFinish, debugTupleFieldsFinish } from "./builders.ts";
 export { format } from "./text.ts";
-export type { Alignment, Argument, Arguments, FmtResult, FormatSpec, PlaceholderSpec } from "./fmt.ts";
+export type { Alignment, FmtResult, FormatSpec } from "./fmt.ts";
+export type { Argument, Arguments, PlaceholderSpec } from "./arguments.ts";
+export type { WriteRecord } from "./write.ts";

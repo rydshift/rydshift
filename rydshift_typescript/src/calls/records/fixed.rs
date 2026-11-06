@@ -138,6 +138,7 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitRecordMember::Default => (TraitMethod::Default, Vec::new(), js.undefined()),
             TraitRecordMember::Add
             | TraitRecordMember::Any
+            | TraitRecordMember::FmtWrite
             | TraitRecordMember::BuildHasher
             | TraitRecordMember::Sub
             | TraitRecordMember::Div

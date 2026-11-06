@@ -3,4 +3,4 @@ export {
 	fieldDebugStruct as field,
 	finishNonExhaustiveDebugStruct as finishNonExhaustive,
 	finishDebugStruct as finish,
-} from "../fmt.ts";
+} from "../builders.ts";

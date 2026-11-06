@@ -3,7 +3,7 @@
 
 import type { Hash } from "../lang/traits.ts";
 import type { Formatter } from "../fmt/fmt.ts";
-import { debugStruct, finishDebugStruct } from "../fmt/fmt.ts";
+import { debugStruct, finishDebugStruct } from "../fmt/builders.ts";
 import type { Hasher } from "./hash.ts";
 
 export interface BuildHasher<S> {

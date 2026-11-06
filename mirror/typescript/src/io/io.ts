@@ -1,4 +1,4 @@
-import type { Arguments } from "../fmt/fmt.ts";
+import type { Arguments } from "../fmt/arguments.ts";
 import { STREAM_DID_NOT, written } from "../fmt/text.ts";
 import { panic } from "../lang/panic.ts";
 

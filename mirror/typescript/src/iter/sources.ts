@@ -56,10 +56,17 @@ export function fromRecord<I, T>(iterator: I, record: IteratorRecord<I, T>, drop
  * `len` give is counted in numbers here.
  */
 export function fromRecordWide<I, T>(iterator: I, record: IteratorRecord<I, T, bigint>, dropIterator?: (iterator: I) => void): RecordIter<I, T> {
-  const { sizeHint, len } = record;
+  const { sizeHint, len, count, last, nth } = record;
+  const own = record.fold?.bind(record);
   const counted: IteratorRecord<I, T> = {
     next: (target) => record.next(target),
     nextBack: record.nextBack,
+    count: count === undefined ? undefined : (target) => narrow(count(target)),
+    last,
+    nth: nth === undefined ? undefined : (target, index) => nth(target, BigInt(index)),
+    ...(own === undefined
+      ? {}
+      : { fold: <A>(target: I, initial: A, folder: (accumulated: A, value: T) => A): A => own(target, initial, folder) }),
     sizeHint: sizeHint === undefined
       ? undefined
       : (target) => {

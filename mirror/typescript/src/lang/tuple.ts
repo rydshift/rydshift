@@ -3,7 +3,7 @@ import type { Hasher } from "../hash/hash.ts";
 import type { Clone, Debug, Default, Hash, Ord, PartialEq, PartialOrd } from "./traits.ts";
 import type { Ordering } from "../cmp/index.ts";
 import { greaterOrEqual, greaterThan, lessOrEqual, lessThan, notEqual } from "../cmp/cmp.ts";
-import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple } from "../fmt/fmt.ts";
+import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
 import { dropEach } from "../vec/element.ts";
 import { unwinding } from "./panic.ts";
 

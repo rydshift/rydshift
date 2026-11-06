@@ -4,7 +4,8 @@
 import { panic } from "../lang/panic.ts";
 import type { Ref } from "../lang/ref.ts";
 import type { Debug } from "../lang/traits.ts";
-import { type Arguments, failed, FmtError, type FmtResult, Formatter, OK_UNIT, toString, writeFmt } from "./fmt.ts";
+import { failed, FmtError, type FmtResult, Formatter, OK_UNIT, toString, writeFmt } from "./fmt.ts";
+import { type Arguments } from "./arguments.ts";
 
 /** What `format!` and printing panic with when an implementation fails on its own. */
 export const STREAM_DID_NOT = "a formatting trait implementation returned an error when the underlying stream did not";

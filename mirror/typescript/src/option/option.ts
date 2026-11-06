@@ -1,5 +1,7 @@
 import { Hasher, writeIsize as writeIsizeHasher } from "../hash/hash.ts";
-import { panic } from "../lang/panic.ts";
+import { panic, withCleanup } from "../lang/panic.ts";
+import { drop as dropClosure } from "../lang/closure.ts";
+import { calledOnce } from "../lang/called-once.ts";
 import { type Ref, ref } from "../lang/ref.ts";
 import type {
 	Clone,
@@ -14,7 +16,8 @@ import type { Ordering } from "../cmp/index.ts";
 import { type ArrayIter, Iter } from "../iter/iter.ts";
 import type { Option } from "./index.ts";
 import { empty, of, once } from "../iter/sources.ts";
-import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple, writeStrFormatter } from "../fmt/fmt.ts";
+import { writeStrFormatter } from "../fmt/fmt.ts";
+import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
 
 export type Payload<O> = O extends Some<infer T> ? T : Exclude<O, null>;
 /** `T` as a payload read out of an option. A bare `null` argument infers `T` as `null`, and has no payload. */
@@ -62,148 +65,6 @@ function payload(value: unknown): unknown {
 	return unwrapSome(value);
 }
 
-function mutablePayload<T>(place: Ref<Option<T>>, boxed: true): Ref<T>;
-function mutablePayload<T>(place: Ref<Option<T>>, boxed: false): T;
-function mutablePayload<T>(place: Ref<Option<T>>, boxed: boolean): T | Ref<T> {
-	const payload = unwrapSome(place.v);
-	if (!boxed) return payload;
-	return ref(
-		() => unwrapSome(place.v),
-		(value) => {
-			place.v = some(value);
-		},
-	);
-}
-
-export function optionAsMut<T>(place: Ref<Option<T>>, boxed: true): Option<Ref<T>>;
-export function optionAsMut<T>(place: Ref<Option<T>>, boxed: false): Option<T>;
-export function optionAsMut<T>(
-	place: Ref<Option<T>>,
-	boxed: boolean,
-): Option<T | Ref<T>> {
-	if (!present(place.v)) return null;
-	return boxed
-		? some(mutablePayload(place, true))
-		: some(mutablePayload(place, false));
-}
-
-export function optionTakeIf<T>(
-	place: Ref<Option<T>>,
-	predicate: (inner: Ref<T>) => boolean,
-	boxed: true,
-): Option<T>;
-export function optionTakeIf<T>(
-	place: Ref<Option<T>>,
-	predicate: (inner: T) => boolean,
-	boxed: false,
-): Option<T>;
-export function optionTakeIf<T>(
-	place: Ref<Option<T>>,
-	predicate: (inner: T | Ref<T>) => boolean,
-	boxed: boolean,
-): Option<T> {
-	if (!present(place.v)) return null;
-	const matches = boxed
-		? predicate(mutablePayload(place, true))
-		: predicate(mutablePayload(place, false));
-	if (!matches) return null;
-	const old = place.v;
-	place.v = null;
-	return old;
-}
-
-export function optionGetOrInsert<T>(
-	place: Ref<Option<T>>,
-	fallback: T,
-	boxed: true,
-): Ref<T>;
-export function optionGetOrInsert<T>(
-	place: Ref<Option<T>>,
-	fallback: T,
-	boxed: false,
-): T;
-export function optionGetOrInsert<T>(
-	place: Ref<Option<T>>,
-	fallback: T,
-	boxed: boolean,
-): T | Ref<T> {
-	if (!present(place.v)) place.v = some(fallback);
-	return boxed ? mutablePayload(place, true) : mutablePayload(place, false);
-}
-
-export function optionGetOrInsertWith<T>(
-	place: Ref<Option<T>>,
-	operation: () => T,
-	boxed: true,
-): Ref<T>;
-export function optionGetOrInsertWith<T>(
-	place: Ref<Option<T>>,
-	operation: () => T,
-	boxed: false,
-): T;
-export function optionGetOrInsertWith<T>(
-	place: Ref<Option<T>>,
-	operation: () => T,
-	boxed: boolean,
-): T | Ref<T> {
-	if (!present(place.v)) place.v = some(operation());
-	return boxed ? mutablePayload(place, true) : mutablePayload(place, false);
-}
-
-export function optionGetOrInsertDefault<T>(
-	place: Ref<Option<T>>,
-	defaultRecord: Default<T>,
-	boxed: true,
-): Ref<T>;
-export function optionGetOrInsertDefault<T>(
-	place: Ref<Option<T>>,
-	defaultRecord: Default<T>,
-	boxed: false,
-): T;
-export function optionGetOrInsertDefault<T>(
-	place: Ref<Option<T>>,
-	defaultRecord: Default<T>,
-	boxed: boolean,
-): T | Ref<T> {
-	if (!present(place.v)) place.v = some(defaultRecord.default());
-	return boxed ? mutablePayload(place, true) : mutablePayload(place, false);
-}
-
-export function optionInsert<T>(
-	place: Ref<Option<T>>,
-	value: T,
-	boxed: true,
-	dropValue?: (value: T) => void,
-): Ref<T>;
-export function optionInsert<T>(
-	place: Ref<Option<T>>,
-	value: T,
-	boxed: false,
-	dropValue?: (value: T) => void,
-): T;
-export function optionInsert<T>(
-	place: Ref<Option<T>>,
-	value: T,
-	boxed: boolean,
-	dropValue?: (value: T) => void,
-): T | Ref<T> {
-	if (present(place.v)) dropValue?.(unwrapSome(place.v));
-	place.v = some(value);
-	return boxed ? mutablePayload(place, true) : mutablePayload(place, false);
-}
-
-export function optionIterMut<T>(place: Ref<Option<T>>, boxed: true): ArrayIter<Ref<T>>;
-export function optionIterMut<T>(place: Ref<Option<T>>, boxed: false): ArrayIter<T>;
-export function optionIterMut<T>(
-	place: Ref<Option<T>>,
-	boxed: boolean,
-): ArrayIter<T | Ref<T>> {
-	if (!present(place.v)) return empty();
-	return once(
-		boxed ? mutablePayload(place, true) : mutablePayload(place, false),
-	);
-}
-
 export function isSome<O extends Option<unknown>>(value: O): boolean {
 		return present(value);
 	}
@@ -213,11 +74,15 @@ export function isNone<O extends Option<unknown>>(value: O): boolean {
 	}
 
 export function isSomeAnd<T>(value: Option<T>, predicate: (inner: T) => boolean): boolean {
-		return present(value) && predicate(unwrapSome<T>(value));
+		if (present(value)) return calledOnce(predicate, unwrapSome<T>(value));
+		dropClosure(predicate);
+		return false;
 	}
 
 export function isNoneOr<T>(value: Option<T>, predicate: (inner: T) => boolean): boolean {
-		return !present(value) || predicate(unwrapSome<T>(value));
+		if (present(value)) return calledOnce(predicate, unwrapSome<T>(value));
+		dropClosure(predicate);
+		return true;
 	}
 
 export function asRef<O extends Option<unknown>>(value: O): O {
@@ -229,11 +94,15 @@ export function asDeref<O extends Option<unknown>>(value: O): O {
 	}
 
 export function map<T, U>(value: Option<T>, operation: (inner: T) => U): Option<U> {
-		return present(value) ? some(operation(unwrapSome<T>(value))) : null;
+		if (present(value)) return some(calledOnce(operation, unwrapSome<T>(value)));
+		dropClosure(operation);
+		return null;
 	}
 
 export function mapOr<T, U>(value: Option<T>, fallback: U, operation: (inner: T) => U): U {
-		return present(value) ? operation(unwrapSome<T>(value)) : fallback;
+		if (present(value)) return calledOnce(operation, unwrapSome<T>(value));
+		dropClosure(operation);
+		return fallback;
 	}
 
 export function mapOrElse<T, U>(
@@ -241,11 +110,16 @@ export function mapOrElse<T, U>(
 		fallback: () => U,
 		operation: (inner: T) => U,
 	): U {
-		return present(value) ? operation(unwrapSome<T>(value)) : fallback();
+		// The closure not called is dropped as the method returns, or as a panic in the other leaves it.
+		return withCleanup(
+			() => (present(value) ? calledOnce(operation, unwrapSome<T>(value)) : calledOnce(fallback)),
+			() => dropClosure(present(value) ? fallback : operation),
+		);
 	}
 
 export function inspect<T>(value: Option<T>, operation: (inner: T) => void): Option<T> {
-		if (present(value)) operation(unwrapSome<T>(value));
+		if (present(value)) calledOnce(operation, unwrapSome<T>(value));
+		else dropClosure(operation);
 		return value;
 	}
 
@@ -253,15 +127,21 @@ export function andThen<T, U>(
 		value: Option<T>,
 		operation: (inner: T) => Option<U>,
 	): Option<U> {
-		return present(value) ? operation(unwrapSome<T>(value)) : null;
+		if (present(value)) return calledOnce(operation, unwrapSome<T>(value));
+		dropClosure(operation);
+		return null;
 	}
 
 export function orElse<O extends Option<unknown>>(value: O, operation: () => O): O {
-		return present(value) ? value : operation();
+		if (!present(value)) return calledOnce(operation);
+		dropClosure(operation);
+		return value;
 	}
 
 export function filter<T>(value: Option<T>, predicate: (inner: T) => boolean): Option<T> {
-		return present(value) && predicate(unwrapSome<T>(value)) ? value : null;
+		if (present(value)) return calledOnce(predicate, unwrapSome<T>(value)) ? value : null;
+		dropClosure(predicate);
+		return null;
 	}
 
 export function unwrap<T>(value: Option<T>): Present<T> {
@@ -288,7 +168,9 @@ export function unwrapOr<T, F>(value: Option<T>, fallback: F): Present<T> | F {
 	}
 
 export function unwrapOrElse<T, F>(value: Option<T>, operation: () => F): Present<T> | F {
-		return present(value) ? payload(value) : operation();
+		if (!present(value)) return calledOnce(operation);
+		dropClosure(operation);
+		return payload(value);
 	}
 
 export function unwrapOrDefault<T, F>(
@@ -311,21 +193,9 @@ export function okOrElse<T, E>(
 		value: Option<T>,
 		operation: () => E,
 	): { ok: true; value: Present<T> } | { ok: false; error: E } {
-		return present(value)
-			? { ok: true, value: payload(value) }
-			: { ok: false, error: operation() };
-	}
-
-export function take<T>(place: Ref<Option<T>>): Option<T> {
-		const old = place.v;
-		place.v = null;
-		return old;
-	}
-
-export function replace<T>(place: Ref<Option<T>>, value: NoInfer<T>): Option<T> {
-		const old = place.v;
-		place.v = some(value);
-		return old;
+		if (!present(value)) return { ok: false, error: calledOnce(operation) };
+		dropClosure(operation);
+		return { ok: true, value: payload(value) };
 	}
 
 export function zip<L, R>(
@@ -492,3 +362,10 @@ export function optionCmp<T>(
 export function intoIter<T>(value: Option<T>, dropValue?: (value: Present<T>) => void): ArrayIter<Present<T>> {
 		return of(present(value) ? [payload(value)] : [], dropValue);
 	}
+
+/** `bool::then`: what the closure gives where the condition holds, and the closure dropped where it does not. */
+export function boolThen<T>(condition: boolean, operation: () => T): Option<T> {
+	if (condition) return some(calledOnce(operation));
+	dropClosure(operation);
+	return null;
+}

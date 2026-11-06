@@ -12,7 +12,7 @@ import { some, unwrapSome } from "../../option/option.ts";
 import { REF_BRAND, type Ref } from "../../lang/ref.ts";
 import { type ArrayIter, Iter } from "../../iter/iter.ts";
 import { of } from "../../iter/sources.ts";
-import { debugList as debugListFormatter, debugTuple as debugTupleFormatter, entriesDebugList, fieldDebugTuple, finishDebugList, finishDebugTuple } from "../../fmt/fmt.ts";
+import { debugList as debugListFormatter, debugTuple as debugTupleFormatter, entriesDebugList, fieldDebugTuple, finishDebugList, finishDebugTuple } from "../../fmt/builders.ts";
 import { consume } from "../../iter/consume.ts";
 
 export class BinaryHeap<T> implements Iterable<T> {

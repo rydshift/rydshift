@@ -3,13 +3,20 @@ import { RustPanic } from "../src/lang/panic.ts";
 import type { Dyn as DynValue } from "../src/lang/index.ts";
 import type { Debug } from "../src/lang/traits.ts";
 import {
+	Formatter,
+	type FormatSpec,
+	debugHex as debugHexFormatter,
+	pad as padFormatter,
+	toString as toStringFormatter,
+	writeStrFormatter,
+} from "../src/fmt/fmt.ts";
+import {
 	arg,
 	compose,
 	count,
-	Formatter,
-	type FormatSpec,
 	type PlaceholderSpec,
-	debugHex as debugHexFormatter,
+} from "../src/fmt/arguments.ts";
+import {
 	debugList as debugListFormatter,
 	debugStruct as debugStructFormatter,
 	debugStructField1Finish as debugStructField1FinishFormatter,
@@ -17,10 +24,7 @@ import {
 	fieldDebugStruct,
 	finishDebugList,
 	finishDebugStruct,
-	pad as padFormatter,
-	toString as toStringFormatter,
-	writeStrFormatter,
-} from "../src/fmt/fmt.ts";
+} from "../src/fmt/builders.ts";
 import { assertFailed, format } from "../src/fmt/text.ts";
 import { Dyn, Str, I32 } from "../src/index.ts";
 

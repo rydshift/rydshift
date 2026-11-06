@@ -9,7 +9,7 @@ use oxc_ast::ast::{
 };
 use oxc_span::SPAN;
 
-use super::{Function, Js, Param, is_identifier_name};
+use super::{Function, Js, Param, TypeParam, is_identifier_name};
 
 impl<'a> Js<'a> {
     pub fn ident(&self, name: &str) -> Expression<'a> {
@@ -379,12 +379,28 @@ impl<'a> Js<'a> {
         return_type: Option<TSType<'a>>,
         body: Expression<'a>,
     ) -> Expression<'a> {
+        self.constrained_arrow_expr(
+            TypeParam::unconstrained(type_params),
+            params,
+            return_type,
+            body,
+        )
+    }
+
+    /// An arrow function that returns `body`, generic at `type_params`, each with its constraint.
+    pub fn constrained_arrow_expr(
+        &self,
+        type_params: Vec<TypeParam<'a>>,
+        params: Vec<Param<'a>>,
+        return_type: Option<TSType<'a>>,
+        body: Expression<'a>,
+    ) -> Expression<'a> {
         let body =
             ArrowFunctionBody::new_function_body(SPAN, [], self.vec([self.ret(Some(body))]), self);
         Expression::new_arrow_function_expression(
             SPAN,
             false,
-            self.type_parameters(type_params),
+            self.constrained_type_parameters(type_params),
             self.formal_parameters(params),
             return_type.map(|ty| TSTypeAnnotation::boxed(SPAN, ty, self)),
             body,

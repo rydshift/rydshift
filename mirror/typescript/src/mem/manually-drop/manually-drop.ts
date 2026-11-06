@@ -1,6 +1,6 @@
 import type { Debug } from "../../lang/traits.ts";
 import type { Formatter } from "../../fmt/fmt.ts";
-import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../../fmt/fmt.ts";
+import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../../fmt/builders.ts";
 
 /**
  * `Debug` for `ManuallyDrop<T>`, which is the value it holds: written as the struct that holds

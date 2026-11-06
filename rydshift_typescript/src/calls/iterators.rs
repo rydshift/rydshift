@@ -6,7 +6,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -256,13 +256,22 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             arguments.push(record);
         }
-        // The runtime drops the items a method consumes with the glue it is handed.
-        let item = source_arguments
+        // The runtime drops the items a method consumes with the glue it is handed: those of an
+        // iterator generic code holds are its bound's `Item`, whose glue the bound's record has,
+        // and those of the crate's the `Item` its impl names.
+        let item_type = source_arguments
             .first()
-            .and_then(|iterator| iterator.ty.iterator_item());
+            .and_then(|iterator| iterator.ty.iterator_item())
+            .cloned()
+            .or_else(|| self.iterated_item(impls));
+        let item = item_type.as_ref();
+        let item_glue = || {
+            self.bound_item_glue(impls, span)
+                .or_else(|| item.and_then(|item| self.drop_function(item, span)))
+        };
         if compares_iterators(function) {
             // Both sides are consumed, each with the glue of its own items.
-            let own = item.and_then(|item| self.drop_function(item, span));
+            let own = item_glue();
             let other = self.other_glue(source_arguments, span);
             if own.is_some() || other.is_some() {
                 arguments.push(own.unwrap_or_else(|| self.js.undefined()));
@@ -310,7 +319,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // Its items go to the key function; the keys are dropped as `is_sorted` drops items.
             arguments.extend(self.key_glue(impls, StdTrait::PartialOrd, span));
         } else if hands_item_glue(function) {
-            let item_glue = item.and_then(|item| self.drop_function(item, span));
+            let item_glue = item_glue();
             // A key a method makes of each item is dropped with the item, or once it is not
             // needed: the key is the type the method orders by.
             let key_glue = matches!(function, IterFunction::MaxByKey | IterFunction::MinByKey)
@@ -376,5 +385,59 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
             })
             .and_then(|item| self.drop_function(item, span))
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// The glue of the items of an iterator generic code holds: what the record of its bound
+    /// carries as its `Item`'s, which nothing about the type alone can name.
+    fn bound_item_glue(&self, impls: &[Proof], span: SpanId) -> Option<JsExpression<'a>> {
+        let bound = impls.iter().find(|bound| {
+            bound.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
+                && matches!(
+                    bound.trait_ref.self_ty.peel_references(),
+                    Type::Parameter(_) | Type::Projection { .. }
+                )
+        })?;
+        let member =
+            self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Item))?;
+        Some(self.js.member(self.trait_record(bound, span)?, &member))
+    }
+
+    /// What the iterator `impls` proves `Iterator` of yields, where it is no standard iterator:
+    /// the bound's `Item` of one generic code holds, and the `Item` the impl of one of the
+    /// crate's names.
+    fn iterated_item(&self, impls: &[Proof]) -> Option<Type> {
+        let bound = impls
+            .iter()
+            .find(|bound| bound.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator))?;
+        match bound.trait_ref.self_ty.peel_references() {
+            Type::Parameter(_) | Type::Projection { .. } => Some(Type::Projection {
+                trait_ref: Box::new(bound.trait_ref.clone()),
+                associated: AssociatedTypeId::Std(StdAssociatedType::Item),
+            }),
+            Type::Adt(symbol, _) => self
+                .index
+                .implementation(bound.trait_ref.trait_id, *symbol)?
+                .associated_types
+                .iter()
+                .find(|associated| associated.id == AssociatedTypeId::Std(StdAssociatedType::Item))
+                .map(|associated| associated.ty.clone()),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Std(_, _) => None,
+        }
     }
 }

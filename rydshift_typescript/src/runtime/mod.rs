@@ -219,6 +219,7 @@ runtime_names! {
         RangeToInclusive => "RangeToInclusive",
         Hasher => "Hasher",
         HasherRecord => "HasherRecord",
+        WriteRecord => "WriteRecord",
         DefaultHasher => "DefaultHasher",
         RandomState => "RandomState",
         BuildHasherDefault => "BuildHasherDefault",

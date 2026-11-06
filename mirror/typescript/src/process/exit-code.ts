@@ -1,4 +1,4 @@
-import { debugTuple, fieldDebugTuple, finishDebugTuple } from "../fmt/fmt.ts";
+import { debugTuple, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
 import type { Clone, Debug, Default, PartialEq } from "../lang/traits.ts";
 import { Debug as DebugU8 } from "../num/integer/namespaces/u8.ts";
 

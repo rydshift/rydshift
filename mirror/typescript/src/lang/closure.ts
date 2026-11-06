@@ -22,6 +22,11 @@ export function drop(call: unknown): undefined {
   return undefined;
 }
 
+/** Whether `call` is a closure that owns values it captured by move. */
+export function owns(call: object): boolean {
+  return owned.has(call);
+}
+
 /** Where a closure that holds values a clone copies keeps the function that makes it again. */
 export const REMAKE: unique symbol = Symbol("rydshift.closure.remake");
 

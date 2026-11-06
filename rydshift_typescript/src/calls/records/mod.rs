@@ -227,13 +227,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let member = match bound.trait_ref.trait_id {
             TraitId::Std(StdTrait::Fmt(_)) => return self.fmt_record_for_bound(bound, span),
-            TraitId::Std(StdTrait::FmtWrite) => {
-                self.error(
-                    span,
-                    "rydshift: the TypeScript back end does not translate a crate's `fmt::Write`",
-                );
-                return None;
-            }
+            TraitId::Std(StdTrait::FmtWrite) => TraitRecordMember::FmtWrite,
             TraitId::Std(StdTrait::Clone | StdTrait::Copy) => TraitRecordMember::Clone,
             TraitId::Std(StdTrait::PartialEq) => TraitRecordMember::PartialEq,
             TraitId::Std(StdTrait::PartialOrd) => TraitRecordMember::PartialOrd,

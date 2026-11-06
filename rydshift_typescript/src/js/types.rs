@@ -160,13 +160,35 @@ impl<'a> Js<'a> {
         params: Vec<Param<'a>>,
         return_type: TSType<'a>,
     ) -> TSSignature<'a> {
+        self.method_signature_of(name, false, type_params, params, return_type)
+    }
+
+    /// `name?<T>(params): return_type`: a method a record may leave out.
+    pub fn optional_method_signature(
+        &self,
+        name: &str,
+        type_params: Vec<TypeParam<'a>>,
+        params: Vec<Param<'a>>,
+        return_type: TSType<'a>,
+    ) -> TSSignature<'a> {
+        self.method_signature_of(name, true, type_params, params, return_type)
+    }
+
+    fn method_signature_of(
+        &self,
+        name: &str,
+        optional: bool,
+        type_params: Vec<TypeParam<'a>>,
+        params: Vec<Param<'a>>,
+        return_type: TSType<'a>,
+    ) -> TSSignature<'a> {
         // A quoted key also keeps `new(...)` a method rather than a construct signature.
         let key = PropertyKey::new_string_literal(SPAN, self.str(name), None, self);
         TSSignature::new_ts_method_signature(
             SPAN,
             key,
             false,
-            false,
+            optional,
             TSMethodSignatureKind::Method,
             self.constrained_type_parameters(type_params),
             None,

@@ -11,7 +11,7 @@ import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "./index.ts";
 import { panic, unwinding, withCleanup } from "../lang/panic.ts";
 import { dropEach } from "../vec/element.ts";
-import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple } from "../fmt/fmt.ts";
+import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
 
 export class Reverse<T> {
   0: T;

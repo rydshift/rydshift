@@ -5,6 +5,7 @@ mod dropping;
 use oxc_ast::ast::{AssignmentTarget, Expression as JsExpression};
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::operator::BinaryOp;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -35,6 +36,12 @@ impl<'a> TsCodegen<'_, 'a> {
             && std_field_member(*field).is_none()
         {
             return self.mutable_borrow(base, span);
+        }
+        // A box is the value it holds, so what it holds is borrowed where the box is.
+        if let ExpressionKind::Deref(boxed) = &place.kind
+            && matches!(boxed.ty, Type::Std(StdType::Box, _))
+        {
+            return self.mutable_borrow(boxed, span);
         }
         if !self.reference_is_boxed(&place.ty) {
             return self.compile_expr(place);

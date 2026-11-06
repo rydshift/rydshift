@@ -1,4 +1,4 @@
-import type { Formatter } from "../fmt/fmt.ts";
+import type { FmtResult, Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
@@ -29,7 +29,7 @@ import {
 	UPPERCASE,
 } from "./unicode.ts";
 import { of } from "../iter/sources.ts";
-import { pad as padFormatter, writeStrFormatter } from "../fmt/fmt.ts";
+import { failed, pad as padFormatter, writeChar as writeCharFormatter, writeStrFormatter } from "../fmt/fmt.ts";
 import { writeU32 as writeU32Hasher } from "../hash/hash.ts";
 
 export function codePoint(character: string): number {
@@ -173,7 +173,7 @@ export function escapeDebug(character: string): ArrayIter<string> {
 export const DisplayEscapeDebug = {
 	fmt: (escape: ArrayIter<string>, formatter: Formatter) => {
 		const [only] = escape.values;
-		if (escape.values.length === 1 && only !== undefined) return writeStrFormatter(formatter, only.value);
+		if (escape.values.length === 1 && only !== undefined) return writeCharFormatter(formatter, only.value);
 		return writeStrFormatter(
 			formatter,
 			escape.values.slice(escape.front, escape.back).map((entry) => entry.value).join(""),
@@ -196,8 +196,21 @@ export const CloneChar = { clone: (value: string) => value } satisfies Clone<str
 
 export const DefaultChar = { default: () => "\0" } satisfies Default<string>;
 
-export const DisplayChar = { fmt: (value: string, formatter: Formatter) => padFormatter(formatter, value) } satisfies Display<string>;
+/** Rust's: the `char` by `write_char` where nothing pads or cuts it, and padded otherwise. */
+export const DisplayChar = {
+		fmt: (value: string, formatter: Formatter) =>
+			formatter.spec.width === null && formatter.spec.precision === null
+				? writeCharFormatter(formatter, value)
+				: padFormatter(formatter, value),
+	} satisfies Display<string>;
 
+/** Between single quotes: the `char` by `write_char` where it needs no escape, its escape by `write_str` otherwise, as Rust's `EscapeDebug` writes them. */
 export const DebugChar = {
-		fmt: (value: string, formatter: Formatter) => writeStrFormatter(formatter, `'${escapeCharDebug(value, "'")}'`),
+		fmt: (value: string, formatter: Formatter): FmtResult => {
+			const opened = writeCharFormatter(formatter, "'");
+			if (failed(opened)) return opened;
+			const escaped = escapeCharDebug(value, "'");
+			const body = escaped === value ? writeCharFormatter(formatter, value) : writeStrFormatter(formatter, escaped);
+			return failed(body) ? body : writeCharFormatter(formatter, "'");
+		},
 	} satisfies Debug<string>;

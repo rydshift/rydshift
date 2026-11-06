@@ -1,6 +1,7 @@
 // `std::task::Poll`'s methods, and what `?` makes of a `Poll` of a `Result`.
 
-import { debugTuple, fieldDebugTuple, finishDebugTuple, writeStrFormatter } from "../fmt/fmt.ts";
+import { writeStrFormatter } from "../fmt/fmt.ts";
+import { debugTuple, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
 import { type Hasher, writeIsize } from "../hash/hash.ts";
 import { panic } from "../lang/panic.ts";
 import type { Clone, Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";

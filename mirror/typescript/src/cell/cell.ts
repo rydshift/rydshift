@@ -1,4 +1,5 @@
-import { type Formatter, placeholder, debugStruct as debugStructFormatter, fieldDebugStruct, finishDebugStruct, pad } from "../fmt/fmt.ts";
+import { type Formatter, placeholder, pad } from "../fmt/fmt.ts";
+import { debugStruct as debugStructFormatter, fieldDebugStruct, finishDebugStruct } from "../fmt/builders.ts";
 import { forwardPartialOrd } from "../cmp/cmp.ts";
 import { err, ok } from "../result/result.ts";
 import type { Result } from "../result/index.ts";

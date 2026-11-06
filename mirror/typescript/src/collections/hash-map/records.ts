@@ -2,7 +2,7 @@
 
 import type { Clone, Debug, Hash, PartialEq } from "../../lang/traits.ts";
 import type { Formatter } from "../../fmt/fmt.ts";
-import { debugMap as debugMapFormatter, entryDebugMap, finishDebugMap } from "../../fmt/fmt.ts";
+import { debugMap as debugMapFormatter, entryDebugMap, finishDebugMap } from "../../fmt/builders.ts";
 import { unwrapSome } from "../../option/option.ts";
 import { unwinding, withCleanup } from "../../lang/panic.ts";
 import type { BuildHasher } from "../../hash/build.ts";

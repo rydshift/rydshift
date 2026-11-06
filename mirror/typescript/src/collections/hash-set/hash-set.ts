@@ -41,7 +41,7 @@ import { chain, filter } from "../../iter/adapters.ts";
 import { all } from "../../iter/consumers.ts";
 import { cloneArray, cloneChain, cloneFilter } from "../../iter/clone.ts";
 import { cloneShared } from "../../lang/closure.ts";
-import { debugSet as debugSetFormatter, entriesDebugList, finishDebugList } from "../../fmt/fmt.ts";
+import { debugSet as debugSetFormatter, entriesDebugList, finishDebugList } from "../../fmt/builders.ts";
 
 export class HashSet<T, S> implements Iterable<T> {
   constructor(public readonly map: HashMap<T, true, S>) {}

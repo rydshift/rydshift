@@ -3,7 +3,7 @@
 // with SipHash-1-3 keyed as Rust's are, and a program's input cannot choose keys that collide.
 
 import type { Formatter } from "../fmt/fmt.ts";
-import { debugStruct, finishNonExhaustiveDebugStruct } from "../fmt/fmt.ts";
+import { debugStruct, finishNonExhaustiveDebugStruct } from "../fmt/builders.ts";
 import type { BuildHasher } from "./build.ts";
 import { keyedDefaultHasher } from "./sip.ts";
 

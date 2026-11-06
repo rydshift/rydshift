@@ -2,7 +2,9 @@ import type { Option as OptionType } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import { ref, type Ref } from "../lang/ref.ts";
 import { Hasher, writeIsize as writeIsizeHasher } from "../hash/hash.ts";
-import { panic } from "../lang/panic.ts";
+import { panic, withCleanup } from "../lang/panic.ts";
+import { drop as dropClosure } from "../lang/closure.ts";
+import { calledOnce } from "../lang/called-once.ts";
 import type { Clone, Debug, Default, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import { type ArrayIter, Iter } from "../iter/iter.ts";
 
@@ -13,11 +15,13 @@ export function err<E>(error: E): Result<never, E> { return { ok: false, error }
 
 import {
 	Formatter,
+	toString as toStringFormatter,
+} from "../fmt/fmt.ts";
+import {
 	debugTuple as debugTupleFormatter,
 	fieldDebugTuple,
 	finishDebugTuple,
-	toString as toStringFormatter,
-} from "../fmt/fmt.ts";
+} from "../fmt/builders.ts";
 import type { Result } from "./index.ts";
 import { empty, of, once } from "../iter/sources.ts";
 
@@ -71,27 +75,69 @@ export function isOk<T, E>(value: Result<T, E>): boolean { return value.ok; }
 
 export function isErr<T, E>(value: Result<T, E>): boolean { return !value.ok; }
 
-export function isOkAnd<T, E>(value: Result<T, E>, predicate: (inner: T) => boolean): boolean { return value.ok && predicate(value.value); }
+export function isOkAnd<T, E>(value: Result<T, E>, predicate: (inner: T) => boolean): boolean {
+  if (value.ok) return calledOnce(predicate, value.value);
+  dropClosure(predicate);
+  return false;
+}
 
-export function isErrAnd<T, E>(value: Result<T, E>, predicate: (errorValue: E) => boolean): boolean { return !value.ok && predicate(value.error); }
+export function isErrAnd<T, E>(value: Result<T, E>, predicate: (errorValue: E) => boolean): boolean {
+  if (!value.ok) return calledOnce(predicate, value.error);
+  dropClosure(predicate);
+  return false;
+}
 
 export function asRef<T, E>(value: Result<T, E>): Result<T, E> { return value; }
 
-export function map<T, E, U>(value: Result<T, E>, operation: (inner: T) => U): Result<U, E> { return value.ok ? { ok: true, value: operation(value.value) } : value; }
+export function map<T, E, U>(value: Result<T, E>, operation: (inner: T) => U): Result<U, E> {
+  if (value.ok) return { ok: true, value: calledOnce(operation, value.value) };
+  dropClosure(operation);
+  return value;
+}
 
-export function mapErr<T, E, F>(value: Result<T, E>, operation: (errorValue: E) => F): Result<T, F> { return value.ok ? value : { ok: false, error: operation(value.error) }; }
+export function mapErr<T, E, F>(value: Result<T, E>, operation: (errorValue: E) => F): Result<T, F> {
+  if (!value.ok) return { ok: false, error: calledOnce(operation, value.error) };
+  dropClosure(operation);
+  return value;
+}
 
-export function mapOr<T, E, U>(value: Result<T, E>, fallback: U, operation: (inner: T) => U): U { return value.ok ? operation(value.value) : fallback; }
+export function mapOr<T, E, U>(value: Result<T, E>, fallback: U, operation: (inner: T) => U): U {
+  if (value.ok) return calledOnce(operation, value.value);
+  dropClosure(operation);
+  return fallback;
+}
 
-export function mapOrElse<T, E, U>(value: Result<T, E>, fallback: (errorValue: E) => U, operation: (inner: T) => U): U { return value.ok ? operation(value.value) : fallback(value.error); }
+export function mapOrElse<T, E, U>(value: Result<T, E>, fallback: (errorValue: E) => U, operation: (inner: T) => U): U {
+  // The closure not called is dropped as the method returns, or as a panic in the other leaves it.
+  return withCleanup(
+    () => (value.ok ? calledOnce(operation, value.value) : calledOnce(fallback, value.error)),
+    () => dropClosure(value.ok ? fallback : operation),
+  );
+}
 
-export function inspect<T, E>(value: Result<T, E>, operation: (inner: T) => void): Result<T, E> { if (value.ok) operation(value.value); return value; }
+export function inspect<T, E>(value: Result<T, E>, operation: (inner: T) => void): Result<T, E> {
+  if (value.ok) calledOnce(operation, value.value);
+  else dropClosure(operation);
+  return value;
+}
 
-export function inspectErr<T, E>(value: Result<T, E>, operation: (errorValue: E) => void): Result<T, E> { if (!value.ok) operation(value.error); return value; }
+export function inspectErr<T, E>(value: Result<T, E>, operation: (errorValue: E) => void): Result<T, E> {
+  if (!value.ok) calledOnce(operation, value.error);
+  else dropClosure(operation);
+  return value;
+}
 
-export function andThen<T, E, U>(value: Result<T, E>, operation: (inner: T) => Result<U, E>): Result<U, E> { return value.ok ? operation(value.value) : value; }
+export function andThen<T, E, U>(value: Result<T, E>, operation: (inner: T) => Result<U, E>): Result<U, E> {
+  if (value.ok) return calledOnce(operation, value.value);
+  dropClosure(operation);
+  return value;
+}
 
-export function orElse<T, E, F>(value: Result<T, E>, operation: (errorValue: E) => Result<T, F>): Result<T, F> { return value.ok ? value : operation(value.error); }
+export function orElse<T, E, F>(value: Result<T, E>, operation: (errorValue: E) => Result<T, F>): Result<T, F> {
+  if (!value.ok) return calledOnce(operation, value.error);
+  dropClosure(operation);
+  return value;
+}
 
 export function and<T, E, U>(value: Result<T, E>, other: Result<U, E>): Result<U, E> { return value.ok ? other : value; }
 
@@ -121,7 +167,11 @@ export function expectErrUnchecked<T, E>(value: Result<T, E>, _message: string):
 
 export function unwrapOr<T, E>(value: Result<T, E>, fallback: T): T { return value.ok ? value.value : fallback; }
 
-export function unwrapOrElse<T, E>(value: Result<T, E>, operation: (errorValue: E) => T): T { return value.ok ? value.value : operation(value.error); }
+export function unwrapOrElse<T, E>(value: Result<T, E>, operation: (errorValue: E) => T): T {
+  if (!value.ok) return calledOnce(operation, value.error);
+  dropClosure(operation);
+  return value.value;
+}
 
 export function unwrapOrDefault<T, E>(value: Result<T, E>, defaultRecord: Default<T>): T { return value.ok ? value.value : defaultRecord.default(); }
 

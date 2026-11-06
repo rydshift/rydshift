@@ -1,6 +1,7 @@
 //! Ordering values and trait record members.
 
 use rydshift_ir::operator::{BinaryOp, UnaryOp};
+use rydshift_ir::std_item::fmt::Written;
 use rydshift_ir::std_item::traits::ViewTrait;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -88,6 +89,7 @@ pub enum TraitRecordMember {
     UpperExp,
     UpperHex,
     Default,
+    FmtWrite,
 }
 
 impl TraitRecordMember {
@@ -128,6 +130,7 @@ impl TraitRecordMember {
             Self::UpperExp => "UpperExp",
             Self::UpperHex => "UpperHex",
             Self::Default => "Default",
+            Self::FmtWrite => "FmtWrite",
         }
     }
 }
@@ -158,6 +161,9 @@ pub enum TraitMethod {
     TryFrom,
     TryInto,
     Source,
+    WriteStr,
+    WriteChar,
+    WriteFmt,
     StartBound,
     EndBound,
     Eq,
@@ -256,6 +262,9 @@ impl TraitMethod {
             Self::TryFrom => "tryFrom",
             Self::TryInto => "tryInto",
             Self::Source => "source",
+            Self::WriteStr => "writeStr",
+            Self::WriteChar => "writeChar",
+            Self::WriteFmt => "writeFmt",
             Self::StartBound => "startBound",
             Self::EndBound => "endBound",
             Self::Eq => "eq",
@@ -375,6 +384,15 @@ impl TraitMethod {
 
 impl TraitMethod {
     /// The method of a trait that borrows a value as another type.
+    /// The member of a record of `fmt::Write` that a write of `written` calls.
+    pub const fn of_written(written: Written) -> Self {
+        match written {
+            Written::Text => Self::WriteStr,
+            Written::Char => Self::WriteChar,
+            Written::Arguments => Self::WriteFmt,
+        }
+    }
+
     pub const fn of_view(view: ViewTrait) -> Self {
         match view {
             ViewTrait::AsRef => Self::AsRef,

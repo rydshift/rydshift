@@ -114,6 +114,31 @@ impl IteratorRecordMethod {
     }
 }
 
+/// A method of `Iterator` an impl may write its own of, which a record hands where it does: what
+/// takes the iterator, `count` and `last`, and `nth`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum IteratorOverride {
+    Count,
+    Last,
+    Nth,
+    /// `fold`, which Rust's other defaults run through.
+    Fold,
+}
+
+impl IteratorOverride {
+    pub const ALL: [Self; 4] = [Self::Count, Self::Last, Self::Nth, Self::Fold];
+
+    /// The member of the record, which is the method's name.
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Count => "count",
+            Self::Last => "last",
+            Self::Nth => "nth",
+            Self::Fold => "fold",
+        }
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum IterMethod {
     RepeatN,

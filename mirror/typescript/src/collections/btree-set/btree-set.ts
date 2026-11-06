@@ -38,7 +38,7 @@ import { CloneBTreeMap, PartialEqBTreeMap } from "../btree-map/records.ts";
 import { keyAt } from "../btree-map/tree/node.ts";
 import { map } from "../../iter/adapters.ts";
 import { of, uncounted } from "../../iter/sources.ts";
-import { debugSet as debugSetFormatter, entriesDebugList, finishDebugList } from "../../fmt/fmt.ts";
+import { debugSet as debugSetFormatter, entriesDebugList, finishDebugList } from "../../fmt/builders.ts";
 import { writeLengthPrefix as writeLengthPrefixHasher } from "../../hash/hash.ts";
 import { consume } from "../../iter/consume.ts";
 

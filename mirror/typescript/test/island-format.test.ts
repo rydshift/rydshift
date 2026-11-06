@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { type FormatSpec, Formatter, toString } from "../src/fmt/fmt.ts";
+import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../src/fmt/builders.ts";
 import { fmtError, formatted, formatter } from "../src/island/format.ts";
 import { begin, send } from "../src/island/island.ts";
 import { finish, result, text, unit } from "../src/island/wire.ts";
@@ -39,10 +40,12 @@ describe("a formatter lent to an island", () => {
 	});
 
 	it("writes what was formatted there as deep as pretty output here is", async () => {
-		const pretty = new Formatter({ ...PLAIN, alternate: true }, 2);
-		formatted(pretty, await corner(pretty));
-		expect(toString(pretty)).toBe("Corner {\n            x: 1,\n            y: -2,\n        }");
-		const inline = new Formatter(PLAIN, 2);
+		const pretty = new Formatter({ ...PLAIN, alternate: true });
+		const text = await corner(new Formatter({ ...PLAIN, alternate: true }));
+		const island = { fmt: (written: string, inner: Formatter) => formatted(inner, written) };
+		finishDebugStruct(fieldDebugStruct(debugStruct(pretty, "Outer"), "corner", text, island));
+		expect(toString(pretty)).toBe("Outer {\n    corner: Corner {\n        x: 1,\n        y: -2,\n    },\n}");
+		const inline = new Formatter(PLAIN);
 		formatted(inline, "one\ntwo");
 		expect(toString(inline)).toBe("one\ntwo");
 	});

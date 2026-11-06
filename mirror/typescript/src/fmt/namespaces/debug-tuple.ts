@@ -3,4 +3,4 @@ export {
 	fieldDebugTuple as field,
 	finishNonExhaustiveDebugTuple as finishNonExhaustive,
 	finishDebugTuple as finish,
-} from "../fmt.ts";
+} from "../builders.ts";

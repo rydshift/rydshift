@@ -1,4 +1,4 @@
-import { debugTupleFieldsFinish } from "../../fmt/fmt.ts";
+import { debugTupleFieldsFinish } from "../../fmt/builders.ts";
 import type { Debug } from "../../lang/traits.ts";
 
 /**

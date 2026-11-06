@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { arg, compose, type Formatter, type PlaceholderSpec } from "../src/fmt/fmt.ts";
+import { type Formatter } from "../src/fmt/fmt.ts";
+import { arg, compose, type PlaceholderSpec } from "../src/fmt/arguments.ts";
 import { format } from "../src/fmt/text.ts";
 import { DebugTryFromIntError, DisplayTryFromIntError, DebugParseIntError, DisplayParseIntError, ParseIntError, TryFromIntError } from "../src/num/integer/errors.ts";
 import { CharTryFromError, DebugCharTryFromError, DebugParseCharError, DisplayCharTryFromError, DisplayParseCharError, ParseCharError } from "../src/char/convert.ts";

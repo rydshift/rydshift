@@ -15,7 +15,7 @@ use crate::index::CrateIndex;
 use crate::items::substitutions::{
     mentions_self, substitute_self, substitute_trait_ref, substitute_trait_type,
 };
-use crate::js::Param as JsParam;
+use crate::js::{Param as JsParam, TypeParam};
 use crate::names::{Positional, value_case};
 use crate::runtime::ordering::TraitMethod;
 use crate::runtime::records::RecordParameter;
@@ -229,10 +229,30 @@ impl<'a> TsCodegen<'_, 'a> {
             // A member that declares type parameters says what it returns: its record is
             // often an argument of the call it makes, which leaves nothing to infer from.
             let output = (!own_type_params.is_empty()).then(|| self.compile_type(&function.output));
+            // A parameter that stands for a callable is one of its signature, as the function's.
+            let type_params = own_type_params
+                .iter()
+                .map(|name| TypeParam {
+                    name: name.clone(),
+                    constraint: function
+                        .generics
+                        .params
+                        .iter()
+                        .find(|param| self.generic_parameter(&param.id) == *name)
+                        .and_then(|param| {
+                            self.callable_parameter_type(
+                                &Type::Parameter(param.id.clone()),
+                                Some(&implementation.generics),
+                                &function.generics,
+                            )
+                        })
+                        .map(|callable| self.compile_type(&callable)),
+                })
+                .collect();
             properties.push((
                 value_case(&symbol.name),
                 self.js
-                    .typed_arrow_expr(&own_type_params, params, output, call),
+                    .constrained_arrow_expr(type_params, params, output, call),
             ));
             self.restore_projections(before);
         }
@@ -385,6 +405,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js
                     .typed_arrow_expr(&own_type_params, params, output, call),
             ));
+        }
+
+        if trait_ref.trait_id == TraitId::Std(StdTrait::FmtWrite) {
+            self.write_defaults(&implementation.self_ty, record_name, &mut properties);
         }
 
         // An error has no source where its impl of `Error` does not give one.

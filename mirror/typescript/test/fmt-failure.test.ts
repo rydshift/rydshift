@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { arg, compose, error, type FmtResult, Formatter, type PlaceholderSpec, writeStr } from "../src/fmt/fmt.ts";
+import { error, type FmtResult, Formatter, writeStr } from "../src/fmt/fmt.ts";
+import { arg, compose, type PlaceholderSpec } from "../src/fmt/arguments.ts";
 import { display, format, render, shown, text, writeString } from "../src/fmt/text.ts";
 import { print } from "../src/io/io.ts";
 import { cell } from "../src/lang/ref.ts";

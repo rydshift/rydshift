@@ -2,13 +2,14 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource};
-use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
-use super::super::js::Param as JsParam;
+use super::super::js::{Param as JsParam, TypeParam};
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::iterator::{IterMethod, IteratorRecordMethod};
+use super::super::runtime::iterator::{IterMethod, IteratorOverride, IteratorRecordMethod};
 use super::super::runtime::records::RecordParameter;
 use super::instantiate::instantiate_type;
 
@@ -35,28 +36,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 );
                 self.size_hint_held(hint, span)
             });
-            // A standard iterator's first type argument is its item.
-            let item = match bound.trait_ref.self_ty.peel_references() {
-                Type::Std(_, arguments) => arguments.first(),
-                Type::Unit
-                | Type::Never
-                | Type::Bool
-                | Type::Char
-                | Type::Str
-                | Type::Int(_)
-                | Type::Float(_)
-                | Type::Reference { .. }
-                | Type::Tuple(_)
-                | Type::Array { .. }
-                | Type::Slice(_)
-                | Type::Function { .. }
-                | Type::TraitObject(_)
-                | Type::Host(_)
-                | Type::Adt(_, _)
-                | Type::Parameter(_)
-                | Type::Projection { .. } => None,
-            };
-            return Some(self.iterator_record_value(next, Some(size_hint), item, span));
+            let item = owned_item(bound.trait_ref.self_ty.peel_references());
+            return Some(self.iterator_record_value(
+                next,
+                Some(size_hint),
+                Vec::new(),
+                item.as_ref(),
+                span,
+            ));
         };
         let Some(implementation) = self.index.implementation(bound.trait_ref.trait_id, *symbol)
         else {
@@ -93,8 +80,49 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.call(self.symbol(function.symbol, span), [iterator])
             })
         });
+        // Each of `count`, `last` and `nth` the impl writes its own of, which Rust's defaults
+        // never stand for.
+        let overrides = IteratorOverride::ALL
+            .into_iter()
+            .filter_map(|overridden| {
+                let function = method(overridden.as_str())?;
+                let iterator = RecordParameter::Iterator.as_str();
+                let index = RecordParameter::Index.as_str();
+                let mut params = vec![JsParam {
+                    name: iterator.to_string(),
+                    ty: Some(self.compile_type(&bound.trait_ref.self_ty)),
+                    optional: false,
+                }];
+                let mut arguments = vec![self.js.ident(iterator)];
+                match overridden {
+                    IteratorOverride::Nth => {
+                        params.push(JsParam {
+                            name: index.to_string(),
+                            ty: Some(self.compile_type(&Type::Int(IntType::Usize))),
+                            optional: false,
+                        });
+                        arguments.push(self.js.ident(index));
+                    }
+                    IteratorOverride::Fold => {
+                        return Some(self.own_fold_member(
+                            params,
+                            arguments,
+                            function.symbol,
+                            &instantiate_type(&item_type.ty, &bound.type_arguments),
+                            span,
+                        ));
+                    }
+                    IteratorOverride::Count | IteratorOverride::Last => {}
+                }
+                let call = self.js.call(self.symbol(function.symbol, span), arguments);
+                Some((
+                    overridden.as_str().to_string(),
+                    self.js.arrow_expr(params, call),
+                ))
+            })
+            .collect();
         let item = instantiate_type(&item_type.ty, &bound.type_arguments);
-        Some(self.iterator_record_value(next, size_hint, Some(&item), span))
+        Some(self.iterator_record_value(next, size_hint, overrides, Some(&item), span))
     }
 
     /// A member of an `Iterator` record: a function of the iterator.
@@ -144,6 +172,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         next: JsExpression<'a>,
         size_hint: Option<JsExpression<'a>>,
+        overrides: Vec<(String, JsExpression<'a>)>,
         item: Option<&Type>,
         span: SpanId,
     ) -> JsExpression<'a> {
@@ -154,6 +183,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 size_hint,
             ));
         }
+        members.extend(overrides);
         let glue = item.and_then(|item| self.drop_function(item, span));
         let member =
             self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Item));
@@ -161,5 +191,78 @@ impl<'a> TsCodegen<'_, 'a> {
             members.push((member, glue));
         }
         self.js.object(members)
+    }
+
+    /// `fold<A>(iterator, initial, folder)` of a record: the impl's own `fold`, `function`,
+    /// given the iterator `params` and `arguments` begin with.
+    fn own_fold_member(
+        &self,
+        mut params: Vec<JsParam<'a>>,
+        mut arguments: Vec<JsExpression<'a>>,
+        function: SymbolId,
+        item: &Type,
+        span: SpanId,
+    ) -> (String, JsExpression<'a>) {
+        let folded = "Folded";
+        let accumulated = || self.js.ty_ref(folded, Vec::new());
+        let folder = self.js.ty_function(
+            vec![
+                JsParam {
+                    name: "accumulated".to_string(),
+                    ty: Some(accumulated()),
+                    optional: false,
+                },
+                JsParam {
+                    name: RecordParameter::Value.as_str().to_string(),
+                    ty: Some(self.compile_type(item)),
+                    optional: false,
+                },
+            ],
+            accumulated(),
+        );
+        params.push(JsParam {
+            name: "initial".to_string(),
+            ty: Some(accumulated()),
+            optional: false,
+        });
+        params.push(JsParam {
+            name: "folder".to_string(),
+            ty: Some(folder),
+            optional: false,
+        });
+        arguments.push(self.js.ident("initial"));
+        arguments.push(self.js.ident("folder"));
+        let call = self.js.call(self.symbol(function, span), arguments);
+        (
+            IteratorOverride::Fold.as_str().to_string(),
+            self.js.constrained_arrow_expr(
+                vec![TypeParam {
+                    name: folded.to_string(),
+                    constraint: None,
+                }],
+                params,
+                Some(accumulated()),
+                call,
+            ),
+        )
+    }
+}
+
+/// What a standard iterator yields that it owns, whose glue generic code drops what it passes over
+/// with: its first type argument where that is its item, a map's entry where it gives one up, and
+/// none where it lends what it yields.
+fn owned_item(iterator: &Type) -> Option<Type> {
+    let Type::Std(std_type, arguments) = iterator else {
+        return None;
+    };
+    if matches!(
+        std_type,
+        StdType::Iterator | StdType::Peekable | StdType::VecSplice | StdType::Iterated(_)
+    ) {
+        arguments.first().cloned()
+    } else if *std_type == StdType::HashMapIntoIter {
+        Some(Type::Tuple(arguments.iter().take(2).cloned().collect()))
+    } else {
+        None
     }
 }

@@ -1,4 +1,4 @@
-import { FmtError, type FormatSpec, type Formatter, indentFormatter, pretty, writeStrFormatter } from "../fmt/fmt.ts";
+import { FmtError, type FmtResult, type FormatSpec, type Formatter, writeStrFormatter } from "../fmt/fmt.ts";
 import { char } from "./codec.ts";
 import { type Encoder, type Wire, type Writer, writeU16, writeU8 } from "./wire.ts";
 
@@ -60,13 +60,11 @@ export const formatter: Encoder<Formatter> = {
 };
 
 /**
- * Writes what an island formatted where `formatter` writes. In pretty output each line the
- * island wrote is indented as deep as the formatter's own, as Rust's padding writer does for
- * a value nested in another.
+ * Writes what an island formatted where `formatter` writes, which indents each line as deep as
+ * a value nested in pretty output is, as Rust's `PadAdapter` does.
  */
-export function formatted(formatter: Formatter, text: string): undefined {
-	const indent = indentFormatter(formatter);
-	writeStrFormatter(formatter, pretty(formatter) && indent !== "" ? text.replaceAll("\n", `\n${indent}`) : text);
+export function formatted(formatter: Formatter, text: string): FmtResult {
+	return writeStrFormatter(formatter, text);
 }
 
 /** `core::fmt::Error`, which carries nothing. */

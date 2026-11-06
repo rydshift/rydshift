@@ -1,6 +1,6 @@
 //! The record type of a bound on a standard trait.
 
-use oxc_ast::ast::{TSSignature, TSType};
+use oxc_ast::ast::TSType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::fmt::FmtTrait;
@@ -14,7 +14,6 @@ use crate::runtime::dynamic::AnyMember;
 use crate::runtime::iterator::IteratorRecordMethod;
 use crate::runtime::ordering::TraitMethod;
 use crate::runtime::records::RecordParameter;
-use crate::types::size_hint_type;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn std_record_type(&self, bound: &TraitRef) -> TSType<'a> {
@@ -200,6 +199,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.compile_type(self_ty),
                     self.compile_type(bound.arguments.first().unwrap_or(self_ty)),
                 ],
+            ),
+            // Its three methods, each taking the writer as its `&mut self` is held.
+            TraitId::Std(StdTrait::FmtWrite) => self.runtime_type_with_arguments(
+                RuntimeType::WriteRecord,
+                vec![self.mutable_target(self_ty)],
             ),
             // The methods its impl writes; the runtime's defaults stand for the rest.
             TraitId::Std(StdTrait::Hasher) => self.runtime_type_with_arguments(
@@ -408,63 +412,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce
-                | StdTrait::Destruct
-                | StdTrait::FmtWrite,
+                | StdTrait::Destruct,
             ) => self.js.ty_never(),
             // This function only types standard dictionaries.
             TraitId::User(_) => self.js.ty_never(),
         }
-    }
-
-    /// The members of the record of `Iterator` of `iterator`, which yields `item`: its `next`,
-    /// and its own `size_hint` where it overrides it.
-    fn iterator_record_members(&self, iterator: &Type, item: Type) -> Vec<TSSignature<'a>> {
-        let taking_iterator = |output: TSType<'a>| {
-            self.js.ty_function(
-                vec![JsParam {
-                    name: RecordParameter::Iterator.as_str().to_string(),
-                    ty: Some(self.compile_type(iterator)),
-                    optional: false,
-                }],
-                output,
-            )
-        };
-        vec![
-            self.js.property_signature(
-                IteratorRecordMethod::Next.as_str(),
-                taking_iterator(self.compile_type(&Type::Std(StdType::Option, vec![item]))),
-                true,
-            ),
-            self.js.optional_property_signature(
-                IteratorRecordMethod::SizeHint.as_str(),
-                taking_iterator(self.compile_type(&size_hint_type())),
-            ),
-        ]
-    }
-
-    /// The record of a trait an iterator has beside `Iterator`, of its one method. An exact
-    /// size iterator's `len` is Rust's where the impl does not write its own.
-    fn iterator_method_record(
-        &self,
-        method: IteratorRecordMethod,
-        iterator: &Type,
-        output: &Type,
-    ) -> TSType<'a> {
-        let stepping = self.js.ty_function(
-            vec![JsParam {
-                name: RecordParameter::Iterator.as_str().to_string(),
-                ty: Some(self.compile_type(iterator)),
-                optional: false,
-            }],
-            self.compile_type(output),
-        );
-        let member = method.as_str();
-        self.js.ty_literal(vec![match method {
-            IteratorRecordMethod::Len => self.js.optional_property_signature(member, stepping),
-            IteratorRecordMethod::Next
-            | IteratorRecordMethod::SizeHint
-            | IteratorRecordMethod::NextBack => self.js.property_signature(member, stepping, true),
-        }])
     }
 
     fn unary_record(&self, method: TraitMethod, input: &Type, output: &Type) -> TSType<'a> {

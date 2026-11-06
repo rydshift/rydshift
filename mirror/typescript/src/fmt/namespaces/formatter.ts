@@ -16,6 +16,10 @@ export {
 	signMinus,
 	signAwareZeroPad,
 	debugHex,
+	toString,
+	pretty,
+} from "../fmt.ts";
+export {
 	debugStruct,
 	debugTuple,
 	debugList,
@@ -33,9 +37,6 @@ export {
 	debugTupleField4Finish,
 	debugTupleField5Finish,
 	debugTupleFieldsFinishFormatter as debugTupleFieldsFinish,
-	toString,
-	pretty,
-	indentLevel,
-	childIndent,
-} from "../fmt.ts";
+} from "../builders.ts";
 export { debugCLikeEnumWriteStr } from "../c-like-enum.ts";
+export { WriteFormatter as FmtWrite } from "../write.ts";

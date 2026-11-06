@@ -12,7 +12,7 @@ import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "../cmp/index.ts";
 import { checked } from "./indexing.ts";
-import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../fmt/fmt.ts";
+import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../fmt/builders.ts";
 import { writeLengthPrefix as writeLengthPrefixHasher } from "../hash/hash.ts";
 
 function lexCmp<T>(

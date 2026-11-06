@@ -18,7 +18,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// A mutable borrow of `self_ty`, or what a method gives as one: a reference object for a
     /// value-like type and the object itself otherwise, and either for a type parameter, which
     /// a method signature checks both ways, so the record of either fits.
-    pub(super) fn mutable_target(&self, self_ty: &Type) -> TSType<'a> {
+    pub(crate) fn mutable_target(&self, self_ty: &Type) -> TSType<'a> {
         if matches!(self_ty, Type::Parameter(_) | Type::Projection { .. }) {
             self.js.ty_union(vec![
                 self.compile_type(self_ty),

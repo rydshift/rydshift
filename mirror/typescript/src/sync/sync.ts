@@ -1,11 +1,13 @@
 import {
-	type DebugStruct,
 	type Formatter,
 	placeholder,
+} from "../fmt/fmt.ts";
+import {
+	type DebugStruct,
 	debugStruct as debugStructFormatter,
 	fieldDebugStruct,
 	finishNonExhaustiveDebugStruct,
-} from "../fmt/fmt.ts";
+} from "../fmt/builders.ts";
 import { panic, panicking, withCleanup } from "../lang/panic.ts";
 import { type Ref, REF_BRAND } from "../lang/ref.ts";
 import { err, ok } from "../result/result.ts";

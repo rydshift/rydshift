@@ -3,7 +3,7 @@ import { flatMap } from "../iter/adapters.ts";
 import { cloneArray, cloneFlatMap, cloneText } from "../iter/clone.ts";
 import { cloneShared } from "../lang/closure.ts";
 import type { Clone, Display } from "../lang/traits.ts";
-import { type Formatter, writeStrFormatter } from "../fmt/fmt.ts";
+import { failed, type Formatter, OK_UNIT, writeChar } from "../fmt/fmt.ts";
 import { escapeDebug as escapeCharacterDebug } from "../char/char.ts";
 import { characterLength } from "./utf8.ts";
 
@@ -49,7 +49,9 @@ export const DisplayEscapeDebug = {
   fmt: (escape: FlatMapIter<string, Iterable<string>, string>, formatter: Formatter) => {
     const left = cloneEscapeDebug().clone(escape);
     for (let character = left.next(); character !== null; character = left.next()) {
-      writeStrFormatter(formatter, character);
+      const written = writeChar(formatter, character);
+      if (failed(written)) return written;
     }
+    return OK_UNIT;
   },
 } satisfies Display<FlatMapIter<string, Iterable<string>, string>>;

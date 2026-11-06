@@ -1,11 +1,11 @@
 // The records of `str` and `String`: how text compares, hashes, clones, parses and formats.
-import type { Formatter } from "../fmt/fmt.ts";
+import type { FmtResult, Formatter } from "../fmt/fmt.ts";
 import type { Clone, Debug, Default, Display, FromStr, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Result } from "../result/index.ts";
 import { ok } from "../result/result.ts";
 import { escapeCharDebug } from "../char/char.ts";
-import { pad as padFormatter, writeStrFormatter } from "../fmt/fmt.ts";
+import { failed, pad as padFormatter, writeChar as writeCharFormatter, writeStrFormatter } from "../fmt/fmt.ts";
 import { writeStr as writeStrHasher } from "../hash/hash.ts";
 import { compare } from "./str.ts";
 
@@ -30,4 +30,28 @@ export const FromStrStr: FromStr<string, never> = { fromStr };
 
 export const DisplayStr = { fmt: (value: string, formatter: Formatter) => padFormatter(formatter, value) } satisfies Display<string>;
 
-export const DebugStr = { fmt: (value: string, formatter: Formatter) => writeStrFormatter(formatter, `"${[...value].map((character) => escapeCharDebug(character, "\"")).join("")}"`) } satisfies Debug<string>;
+/**
+ * Between double quotes, each character as `char`'s `Debug` escapes it but for a single quote,
+ * written as Rust's: the plain run before each escape, then the escape, each by `write_str`.
+ */
+export const DebugStr = {
+  fmt: (value: string, formatter: Formatter): FmtResult => {
+    const opened = writeCharFormatter(formatter, "\"");
+    if (failed(opened)) return opened;
+    let plain = "";
+    for (const character of value) {
+      const escaped = escapeCharDebug(character, "\"");
+      if (escaped === character) {
+        plain += character;
+        continue;
+      }
+      const run = writeStrFormatter(formatter, plain);
+      if (failed(run)) return run;
+      plain = "";
+      const escape = writeStrFormatter(formatter, escaped);
+      if (failed(escape)) return escape;
+    }
+    const rest = writeStrFormatter(formatter, plain);
+    return failed(rest) ? rest : writeCharFormatter(formatter, "\"");
+  },
+} satisfies Debug<string>;
