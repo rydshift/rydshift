@@ -232,12 +232,11 @@ pub(super) fn compile_fixtures(
         modules, binaries, ..
     } = *targets;
     let package_directory = PathBuf::from(suite.directory);
-    // A back end still landing builds a package of only what it is held to: one module it
-    // cannot translate leaves the whole crate unwritten. Held to all of the suite, it builds
-    // the suite itself, whose own workspace may say how it is built.
-    let manifest = if tools.back_end.landed.is_listed()
-        && !holds_whole(&tools.root, suite, modules, binaries)?
-    {
+    // A build of less than the whole suite, the modules a run names or what a back end still
+    // landing is held to, is a package of only those: one module it cannot translate leaves the
+    // whole crate unwritten. The whole suite builds the suite itself, whose own workspace may
+    // say how it is built.
+    let manifest = if !holds_whole(&tools.root, suite, modules, binaries)? {
         landing_package(
             &tools.back_end.output(&tools.root, "landing"),
             &tools.root,

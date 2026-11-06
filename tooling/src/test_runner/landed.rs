@@ -35,14 +35,6 @@ impl Landed {
         ))
     }
 
-    /// Whether the back end is held to only what is listed.
-    pub(super) fn is_listed(&self) -> bool {
-        match self {
-            Landed::All => false,
-            Landed::Listed(_) => true,
-        }
-    }
-
     fn holds(&self, listed: &str) -> bool {
         match self {
             Landed::All => true,
