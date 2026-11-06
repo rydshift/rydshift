@@ -94,6 +94,13 @@ function anagram(left: string, right: string): boolean {
 	let right2: string[] = normalizedCharacters(right);
 	Vec.sortUnstable(left2, Char.PartialOrd, {
 		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
 		copy: true,
 		freeze: true,
 		name: "char",
@@ -101,6 +108,13 @@ function anagram(left: string, right: string): boolean {
 	});
 	Vec.sortUnstable(right2, Char.PartialOrd, {
 		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
 		copy: true,
 		freeze: true,
 		name: "char",
@@ -1192,6 +1206,7 @@ export function main(): undefined {
 	insertionSort(Vec.sliceMut(slice4, 0, Vec.len(slice4)));
 	const merged: number[] = mergeSort<number>(input, I32.Ord, I32.PartialOrd, I32.PartialEq, I32.Clone, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -1381,6 +1396,7 @@ export function main(): undefined {
 		return [size, nQueens(size)] satisfies [number, number];
 	}), Usize.Ord, Usize.PartialEq, {
 		size: 16,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "(usize, usize)",

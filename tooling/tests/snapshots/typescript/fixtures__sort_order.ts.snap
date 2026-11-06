@@ -246,6 +246,7 @@ export function main(): undefined {
 	}));
 	Vec.sort(louds, impl4, {
 		size: 4,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Loud",
@@ -271,6 +272,7 @@ export function main(): undefined {
 	}));
 	Vec.sortUnstable(louds2, impl4, {
 		size: 4,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Loud",
@@ -296,6 +298,13 @@ export function main(): undefined {
 		return pair[0];
 	}, U32.PartialOrd, {
 		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
 		copy: true,
 		freeze: true,
 		name: "(u32, char)",
@@ -321,6 +330,13 @@ export function main(): undefined {
 		return Ordering.then_(U32.Ord.cmp(right[0], left[0]), Char.Ord.cmp(left[1], right[1]));
 	}, {
 		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
 		copy: true,
 		freeze: true,
 		name: "(u32, char)",
@@ -346,6 +362,13 @@ export function main(): undefined {
 		return pair2[0];
 	}, U32.PartialOrd, {
 		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
 		copy: true,
 		freeze: true,
 		name: "(u32, char)",
@@ -373,6 +396,7 @@ export function main(): undefined {
 		return U32.Ord.cmp(left2, right2);
 	}, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
@@ -414,6 +438,7 @@ export function main(): undefined {
 		return U32.Ord.cmp(left3, right3);
 	}, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
@@ -460,6 +485,7 @@ export function main(): undefined {
 		return U64.Ord.cmp(Vec.index(left4, 0), Vec.index(right4, 0));
 	}, {
 		size: 104,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "[u64; 13]",
@@ -491,6 +517,7 @@ export function main(): undefined {
 		return U32.Ord.cmp(Cell.get(left5), Cell.get(right5));
 	}, {
 		size: 4,
+		align: 4,
 		copy: false,
 		freeze: false,
 		name: "core::cell::Cell<u32>",
@@ -533,6 +560,7 @@ export function main(): undefined {
 	const slice: Nothing[] = nothing;
 	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), impl16, {
 		size: 0,
+		align: 1,
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Nothing",
@@ -541,6 +569,7 @@ export function main(): undefined {
 	const slice2: Nothing[] = nothing;
 	Vec.sortUnstable(Vec.sliceMut(slice2, 0, Vec.len(slice2)), impl16, {
 		size: 0,
+		align: 1,
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Nothing",
@@ -556,6 +585,7 @@ export function main(): undefined {
 		return { 0: value3 } satisfies Key;
 	}, impl9, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
@@ -586,12 +616,14 @@ export function main(): undefined {
 		return { 0: value4 } satisfies Key;
 	}, impl9, {
 		size: 8,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "(fixtures::sort_order::Key, u32)",
 		identity: "59cba6803244f41033314105098fca99"
 	}, {
 		size: 16,
+		align: 8,
 		copy: false,
 		freeze: true,
 		name: "(fixtures::sort_order::Key, usize)",
@@ -618,6 +650,7 @@ export function main(): undefined {
 	let after!: number[] | SliceMut<number>;
 	const patternValue = Vec.selectNthUnstable(selected, 12, U32.PartialOrd, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
@@ -682,6 +715,13 @@ export function main(): undefined {
 		return pair3[0];
 	}, U32.PartialOrd, {
 		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
 		copy: true,
 		freeze: true,
 		name: "(u32, char)",
@@ -727,6 +767,7 @@ export function main(): undefined {
 		return U32.Ord.cmp(right6[0], left6[0]);
 	}, {
 		size: 4,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Loud",
@@ -904,6 +945,7 @@ export function panicCaseComparisonPanics(): undefined {
 				return U32.Ord.cmp(left[0], right[0]);
 			}, {
 				size: 4,
+				align: 4,
 				copy: false,
 				freeze: true,
 				name: "fixtures::sort_order::Noisy",
@@ -953,6 +995,7 @@ export function panicCaseUnstableComparisonPanics(): undefined {
 				return U32.Ord.cmp(left[0], right[0]);
 			}, {
 				size: 4,
+				align: 4,
 				copy: false,
 				freeze: true,
 				name: "fixtures::sort_order::Noisy",
@@ -984,6 +1027,7 @@ export function panicCaseNoTotalOrder(): undefined {
 		}
 	}, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
@@ -1015,6 +1059,7 @@ export function panicCaseSelectPastTheEnd(): undefined {
 	const slice: number[] = values;
 	Vec.selectNthUnstable(Vec.sliceMut(slice, 0, Vec.len(slice)), 5, I32.PartialOrd, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -1036,12 +1081,14 @@ export function panicCaseCachedKeyPanics(): undefined {
 		return { 0: value } satisfies Key;
 	}, impl9, {
 		size: 8,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "(fixtures::sort_order::Key, u32)",
 		identity: "59cba6803244f41033314105098fca99"
 	}, {
 		size: 16,
+		align: 8,
 		copy: false,
 		freeze: true,
 		name: "(fixtures::sort_order::Key, usize)",

@@ -677,6 +677,13 @@ export function main(): undefined {
 		[4, "d"] satisfies [number, string]
 	] satisfies [number, string][], void 0, "positional"), U8.Ord, U8.PartialEq, {
 		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
 		copy: true,
 		freeze: true,
 		name: "(u8, char)",
@@ -723,6 +730,7 @@ export function main(): undefined {
 	print(v17);
 	const set: BTreeSet<number> = Iter.collectBTreeSet(RangeInclusive.new(1, 6, U8), U8.Ord, U8.PartialOrd, U8.PartialEq, {
 		size: 1,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",
@@ -819,6 +827,7 @@ export function panicCasePairDrainStartPastLength(): undefined {
 export function panicCaseTreeEqualExcluded(): undefined {
 	const map: BTreeMap<number, number> = Iter.collectBTreeMap(Vec.intoIter([[1, 1] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), U8.Ord, U8.PartialEq, {
 		size: 2,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "(u8, u8)",
@@ -836,6 +845,7 @@ export function panicCaseTreeEqualExcluded(): undefined {
 export function panicCaseTreeStartPastEnd(): undefined {
 	const set: BTreeSet<number> = Iter.collectBTreeSet(Vec.intoIter([1] satisfies number[], void 0, "positional"), U8.Ord, U8.PartialOrd, U8.PartialEq, {
 		size: 1,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",

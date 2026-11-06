@@ -24,7 +24,7 @@ export { abortImmediatelyOnPanic, abortOnPanic, continued, continueUnwinding, LI
 export { asRef, assignInPlace, assignThrough, cell, deref, fieldRef, indexRef, isRef, ref, REF_BRAND } from "./ref.ts";
 export type { Ref } from "./ref.ts";
 export type { DynVtable, ErrorVtable } from "./dyn.ts";
-export type { Remade } from "./closure.ts";
+export type { Glue, Remade } from "./closure.ts";
 export type {
 	Binary,
 	Clone,

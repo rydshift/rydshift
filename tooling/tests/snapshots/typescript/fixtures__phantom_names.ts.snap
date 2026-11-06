@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I64, U8, Char, Str, Fmt, Formatter, format, print, Vec } from "@rydshift/mirror";
+import { I64, U8, Char, Str, Fmt, Formatter, format, print, Vec, Layouts } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, FmtError, SortLayout } from "@rydshift/mirror";
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -59,7 +59,20 @@ function tagged<T>(value: number, drop0?: (value: T) => void): Tagged<T> {
 	} satisfies Tagged<T>;
 }
 function nested<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
-	return marked<T[]>(void 0, layout0, (value: T[]): void => {
+	return marked<T[]>(void 0, Layouts.laid({
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		}
+	}, false, true, [
+		"alloc::vec::Vec<",
+		layout0,
+		">"
+	]), (value: T[]): void => {
 		dropGlue0(value, drop0);
 	});
 }
@@ -67,6 +80,7 @@ export function main(): undefined {
 	let v!: Arguments;
 	const args: [string] = [marked<number>(void 0, {
 		size: 1,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",
@@ -88,6 +102,13 @@ export function main(): undefined {
 	let v2!: Arguments;
 	const args3: [string] = [marked<string>(void 0, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
@@ -109,6 +130,7 @@ export function main(): undefined {
 	let v3!: Arguments;
 	const args5: [string] = [marked<Option<[number, string]>>(void 0, {
 		size: 24,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "core::option::Option<(u8, &str)>",
@@ -132,6 +154,7 @@ export function main(): undefined {
 	const args7: [number, Tagged<bigint>] = [three.value, three] satisfies [number, Tagged<bigint>];
 	const args8: Argument[] = [Fmt.arg(args7[1], impl0<bigint>(I64.Debug, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",
@@ -170,6 +193,13 @@ export function main(): undefined {
 	} satisfies Tagged<string>] satisfies [Tagged<string>];
 	const args10: Argument[] = [Fmt.arg(args9[0], impl0<string>(Char.Debug, {
 		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
 		copy: true,
 		freeze: true,
 		name: "char",
@@ -189,11 +219,12 @@ export function main(): undefined {
 	print(v5);
 	let v6!: Arguments;
 	const args11: [string] = [nested<number>({
-		size: 24,
-		copy: false,
+		size: 2,
+		align: 2,
+		copy: true,
 		freeze: true,
-		name: "alloc::vec::Vec<u16>",
-		identity: "f06af62fb683f192917bc3adbe475ed7"
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14"
 	})] satisfies [string];
 	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{

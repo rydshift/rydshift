@@ -201,24 +201,59 @@ impl VecMethod {
     }
 }
 
-/// A field of the runtime's `SortLayout`: what a sort reads of the type it sorts.
+/// A field of the runtime's `SortLayout`, what a sort reads of the type it sorts and what
+/// composing a type built of it reads, or of what composing one is handed: a `RustLayout`'s
+/// niche, a `LayoutRepr` and an aggregate's traits.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum SortLayoutField {
     Size,
+    Align,
+    Niche,
+    Uninhabited,
     Copy,
     Freeze,
     Name,
     Identity,
+    Offset,
+    Bytes,
+    Start,
+    End,
+    C,
+    Int,
+    Integer,
+    Signed,
+    Pack,
+    Repr,
+    HidesNiche,
 }
 
 impl SortLayoutField {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Size => "size",
+            Self::Align => "align",
+            Self::Niche => "niche",
+            Self::Uninhabited => "uninhabited",
             Self::Copy => "copy",
             Self::Freeze => "freeze",
             Self::Name => "name",
             Self::Identity => "identity",
+            Self::Offset => "offset",
+            Self::Bytes => "bytes",
+            Self::Start => "start",
+            Self::End => "end",
+            Self::C => "c",
+            Self::Int => "int",
+            Self::Integer => "integer",
+            Self::Signed => "signed",
+            Self::Pack => "pack",
+            Self::Repr => "repr",
+            Self::HidesNiche => "hidesNiche",
         }
+    }
+
+    /// The key of the field in an object literal.
+    pub fn key(self) -> String {
+        self.as_str().to_owned()
     }
 }

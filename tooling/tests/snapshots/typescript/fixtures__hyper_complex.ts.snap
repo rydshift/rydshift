@@ -1334,6 +1334,13 @@ export function collectionsLab(): [VecDeque<number>, HashSet<string, RandomState
 	VecDeque.pushBack(dq, 4);
 	let set: HashSet<string, RandomState> = HashSet.new(Str.Hash, Str.PartialEq, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
@@ -1350,6 +1357,13 @@ export function collectionsLab(): [VecDeque<number>, HashSet<string, RandomState
 	}
 	let map: HashMap<string, bigint, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i64)",
@@ -1529,6 +1543,13 @@ export function main(): undefined {
 		tags: ["dev", "rust"] satisfies string[],
 		prefs: BTreeMap.from([["theme", "dark"] satisfies [string, string]] satisfies [string, string][], Str.Ord, Str.PartialEq, {
 			size: 48,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
 			copy: false,
 			freeze: true,
 			name: "(alloc::string::String, alloc::string::String)",
@@ -2095,6 +2116,13 @@ export function main(): undefined {
 			print(v25);
 			let usersById: HashMap<bigint, User, RandomState> = HashMap.new(U128.Hash, U128.PartialEq, {
 				size: 128,
+				align: 16,
+				niche: {
+					offset: 32,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
 				copy: false,
 				freeze: true,
 				name: "(u128, fixtures::hyper_complex::User)",

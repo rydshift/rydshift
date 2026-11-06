@@ -1,12 +1,13 @@
+import type { RustLayout } from "./rust-layout.ts";
+
 /**
  * What Rust's sorts read of the element type, which decides how they compare: its size in
  * bytes, whether it is `Copy`, and whether it is `Freeze` (holds no interior mutability
- * outside a pointer); its name, as rustc writes it, which `PhantomData`'s `Debug` writes; and
- * the identity rustc's `TypeId` holds of it, which `Any` gives. The compiler writes it from the
- * type's layout in the program.
+ * outside a pointer); its name, as rustc writes it, which `PhantomData`'s `Debug` writes; the
+ * identity rustc's `TypeId` holds of it, which `Any` gives; and what composing a type built of
+ * it reads (`rust-layout.ts`). The compiler writes it from the type's layout in the program.
  */
-export interface SortLayout {
-  readonly size: number;
+export interface SortLayout extends RustLayout {
   readonly copy: boolean;
   readonly freeze: boolean;
   readonly name: string;

@@ -3,8 +3,8 @@ import { reserve as reserveText, withCapacity as textWithCapacity } from "../src
 import { reserve, reserveRing, withCapacity } from "../src/vec/room.ts";
 import { UNREAD_IDENTITY } from "./layouts.ts";
 
-const WORD = { size: 8, copy: true, freeze: true, name: "u64", identity: UNREAD_IDENTITY };
-const UNIT = { size: 0, copy: true, freeze: true, name: "()", identity: UNREAD_IDENTITY };
+const WORD = { size: 8, align: 8, copy: true, freeze: true, name: "u64", identity: UNREAD_IDENTITY };
+const UNIT = { size: 0, align: 1, copy: true, freeze: true, name: "()", identity: UNREAD_IDENTITY };
 /** `usize::MAX` as the runtime takes it: the power of two nearest it. */
 const USIZE_MAX = 2 ** 64;
 

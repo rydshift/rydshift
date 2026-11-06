@@ -774,6 +774,13 @@ export function main(): undefined {
 	] satisfies string[];
 	Vec.sortUnstable(sorted, Str.PartialOrd, {
 		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "&str",

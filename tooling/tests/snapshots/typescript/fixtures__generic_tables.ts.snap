@@ -1,0 +1,1324 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, U16, U64, Usize, Str, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Tuple, Unit, Range, HashMap, HashSet, Iter, Layouts, RandomState } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Ref, Formatter, OrderingType, Hasher, SortLayout, ArrayIter, EnumerateIter } from "@rydshift/mirror";
+function dropGlue0<V>(value: Option<V>, drop0?: (value: V) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as V);
+		}
+	}
+}
+function dropGlue1<K>(value: [K, number], drop0?: (value: K) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value[0]);
+	}
+}
+function dropGlue2<V>(value: Option<Option<V>>, drop0?: (value: V) => void): void {
+	if (value !== null) {
+		dropGlue0(unwrapSome(value) as Option<V>, drop0);
+	}
+}
+function dropGlue3<
+	K,
+	V
+>(value: HashMap<[K, number], Option<V>, RandomState>, drop0?: (value: K) => void, drop1?: (value: V) => void): void {
+	for (const entry of value) {
+		let failure!: unknown;
+		try {
+			dropGlue1(entry[0], drop0);
+		} catch (error) {
+			failure = continued(failure, error);
+		}
+		try {
+			dropGlue0(entry[1], drop1);
+		} catch (error2) {
+			failure = continued(failure, error2);
+		}
+		if (failure !== void 0) {
+			throw continueUnwinding(failure);
+		}
+	}
+}
+function dropGlue4<K>(value: HashSet<K, RandomState>, drop0?: (value: K) => void): void {
+	for (const entry of value) {
+		if (drop0 !== void 0) {
+			drop0(entry);
+		}
+	}
+}
+function dropGlue5<
+	K,
+	V
+>(value: HashMap<K, V, RandomState>, drop0?: (value: K) => void, drop1?: (value: V) => void): void {
+	for (const entry of value) {
+		let failure2!: unknown;
+		try {
+			if (drop0 !== void 0) {
+				drop0(entry[0]);
+			}
+		} catch (error3) {
+			failure2 = continued(failure2, error3);
+		}
+		try {
+			if (drop1 !== void 0) {
+				drop1(entry[1]);
+			}
+		} catch (error4) {
+			failure2 = continued(failure2, error4);
+		}
+		if (failure2 !== void 0) {
+			throw continueUnwinding(failure2);
+		}
+	}
+}
+function dropGlue7<K>(value: HashMap<K, undefined, RandomState>, drop0?: (value: K) => void): void {
+	for (const entry of value) {
+		if (drop0 !== void 0) {
+			drop0(entry[0]);
+		}
+	}
+}
+function dropGlue6<K>(value: Index<K>, drop0?: (value: K) => void): void {
+	dropGlue7(value.seen, drop0);
+}
+function dropGlue8<
+	Self,
+	Associated0
+>(value: HashMap<Associated0, number, RandomState>, drop0?: (value: Associated0) => void): void {
+	for (const entry of value) {
+		if (drop0 !== void 0) {
+			drop0(entry[0]);
+		}
+	}
+}
+function dropGlue9<
+	Self,
+	Associated0
+>(value: [number, Associated0], drop0?: (value: Associated0) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value[1]);
+	}
+}
+function dropGlue11<
+	Self,
+	Associated0
+>(value: [[number, Associated0], number], drop0?: (value: Associated0) => void): void {
+	dropGlue9(value[0], drop0);
+}
+function dropGlue10<
+	Self,
+	Associated0
+>(value: [[number, Associated0], number][], drop0?: (value: Associated0) => void): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue11(element, drop0);
+	});
+}
+function dropGlue12<
+	Self,
+	Associated0
+>(value: HashMap<[number, Associated0], number, RandomState>, drop0?: (value: Associated0) => void): void {
+	for (const entry of value) {
+		dropGlue9(entry[0], drop0);
+	}
+}
+function grown<
+	K,
+	V
+>(keys: K[], value: V, dictionary2: {
+	readonly hash: (value: K, right: Hasher) => undefined;
+}, dictionary4: {
+	readonly eq: (left: K, right: K) => boolean;
+}, dictionary5: {
+	readonly clone: (value: K) => K;
+}, dictionary6: {
+	readonly cmp: (left: K, right: K) => OrderingType;
+}, dictionary7: {
+	readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+}, dictionary8: {
+	readonly fmt: (value: K, formatter: Formatter) => unknown;
+}, dictionary9: {
+	readonly clone: (value: V) => V;
+}, dictionary10: {
+	readonly fmt: (value: V, formatter: Formatter) => unknown;
+}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: K) => void, drop1?: (value: V) => void): undefined {
+	{
+		let unwound8 = false;
+		try {
+			let map: HashMap<K, V, RandomState> = HashMap.new(dictionary2, dictionary4, Layouts.tuple([layout0, layout1]), HashMap.WIDE) satisfies HashMap<K, V, RandomState>;
+			{
+				let unwound7 = false;
+				try {
+					let set: HashSet<K, RandomState> = HashSet.withCapacity(1, dictionary2, dictionary4, layout0, HashMap.WIDE);
+					{
+						let unwound6 = false;
+						try {
+							let pairs: HashMap<[K, number], Option<V>, RandomState> = HashMap.Default<[K, number], Option<V>, RandomState>(RandomState.Default, Tuple.Hash<[K, number]>([dictionary2, U8.Hash]), Tuple.PartialEq<[K, number]>([dictionary4, U8.PartialEq]), RandomState.BuildHasher, Layouts.tuple([Layouts.tuple([layout0, {
+								size: 1,
+								align: 1,
+								copy: true,
+								freeze: true,
+								name: "u8",
+								identity: "cfb1622e7734f8af272d8d182905dc25"
+							}]), Layouts.enumeration([[], [layout1]], [0n, 1n], {
+								repr: {},
+								hidesNiche: false,
+								copy: [layout1],
+								freeze: [layout1],
+								name: [
+									"core::option::Option<",
+									layout1,
+									">"
+								]
+							})]), HashMap.WIDE).default() satisfies HashMap<[K, number], Option<V>, RandomState>;
+							{
+								let unwound5 = false;
+								try {
+									let capacities: [number, number, number][] = Vec.new() satisfies [number, number, number][];
+									loop: for (const item of keys) {
+										const key: K = item;
+										let tmp!: Option<V> | undefined;
+										{
+											let unwound2 = false;
+											try {
+												const s: HashMap<K, V, RandomState> = map;
+												const held: K = dictionary5.clone(key);
+												let s2!: V;
+												let live = true;
+												{
+													let unwound = false;
+													try {
+														s2 = dictionary9.clone(value);
+														live = false;
+													} catch (thrown) {
+														unwound = true;
+														unwinding(thrown, () => {
+															if (live) {
+																if (drop0 !== void 0) {
+																	drop0(held);
+																}
+															}
+														});
+														throw thrown;
+													} finally {
+														if (!unwound) {
+															if (live) {
+																if (drop0 !== void 0) {
+																	drop0(held);
+																}
+															}
+														}
+													}
+												}
+												const t: Option<V> = HashMap.insert(s, held, s2, {
+													key: drop0,
+													value: drop1
+												});
+												tmp = t;
+											} catch (thrown2) {
+												unwound2 = true;
+												unwinding(thrown2, () => {
+													if (tmp !== void 0) {
+														dropGlue0(tmp, drop1);
+													}
+												});
+												throw thrown2;
+											} finally {
+												if (!unwound2) {
+													if (tmp !== void 0) {
+														dropGlue0(tmp, drop1);
+													}
+												}
+											}
+										}
+										HashSet.insert(set, dictionary5.clone(key), drop0);
+										let tmp2!: Option<Option<V>> | undefined;
+										{
+											let unwound4 = false;
+											try {
+												const s3: HashMap<[K, number], Option<V>, RandomState> = pairs;
+												const held2: [K, number] = [dictionary5.clone(key), 1] satisfies [K, number];
+												let s4!: Option<V>;
+												let live2 = true;
+												{
+													let unwound3 = false;
+													try {
+														s4 = some(dictionary9.clone(value));
+														live2 = false;
+													} catch (thrown3) {
+														unwound3 = true;
+														unwinding(thrown3, () => {
+															if (live2) {
+																dropGlue1(held2, drop0);
+															}
+														});
+														throw thrown3;
+													} finally {
+														if (!unwound3) {
+															if (live2) {
+																dropGlue1(held2, drop0);
+															}
+														}
+													}
+												}
+												const t2: Option<Option<V>> = HashMap.insert(s3, held2, s4, {
+													key: (value: [K, number]): void => {
+														dropGlue1(value, drop0);
+													},
+													value: (value: Option<V>): void => {
+														dropGlue0(value, drop1);
+													}
+												});
+												tmp2 = t2;
+											} catch (thrown4) {
+												unwound4 = true;
+												unwinding(thrown4, () => {
+													if (tmp2 !== void 0) {
+														dropGlue2(tmp2, drop1);
+													}
+												});
+												throw thrown4;
+											} finally {
+												if (!unwound4) {
+													if (tmp2 !== void 0) {
+														dropGlue2(tmp2, drop1);
+													}
+												}
+											}
+										}
+										Vec.push(capacities, [
+											HashMap.capacity(map),
+											HashSet.capacity(set),
+											HashMap.capacity(pairs)
+										] satisfies [number, number, number]);
+									}
+									let entries: [K, V][] = Iter.collectVec(HashMap.iter(map));
+									Vec.sortBy(entries, (left: [K, V], right: [K, V]): OrderingType => {
+										return dictionary6.cmp(left[0], right[0]);
+									}, Layouts.laid({
+										size: 16,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 1n,
+											end: 18446744073709551615n
+										}
+									}, true, true, [
+										"(&",
+										layout0,
+										", &",
+										layout1,
+										")"
+									]));
+									let v!: Arguments;
+									const args: [[number, number, number][]] = [capacities] satisfies [[number, number, number][]];
+									const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[number, number, number]>([
+										Usize.Debug,
+										Usize.Debug,
+										Usize.Debug
+									])).fmt)] satisfies Argument[];
+									v = Fmt.compose(["", "\n"], args2, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v);
+									let v2!: Arguments;
+									const args3: [number, [K, V][]] = [HashMap.len(pairs), entries] satisfies [number, [K, V][]];
+									const args4: Argument[] = [Fmt.arg(args3[1], Vec.Debug(Tuple.Debug<[K, V]>([dictionary8, dictionary10])).fmt), Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+									v2 = Fmt.compose([
+										"",
+										" ",
+										"\n"
+									], args4, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v2);
+									return;
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										dropGlue3(pairs, drop0, drop1);
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										dropGlue3(pairs, drop0, drop1);
+									}
+								}
+							}
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								dropGlue4(set, drop0);
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								dropGlue4(set, drop0);
+							}
+						}
+					}
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						dropGlue5(map, drop0, drop1);
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						dropGlue5(map, drop0, drop1);
+					}
+				}
+			}
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				if (drop1 !== void 0) {
+					drop1(value);
+				}
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				if (drop1 !== void 0) {
+					drop1(value);
+				}
+			}
+		}
+	}
+}
+type Index<K> = {
+	seen: HashMap<K, undefined, RandomState>;
+};
+export function default_<K>(dictionary1: {
+	readonly hash: (value: K, right: Hasher) => undefined;
+}, dictionary3: {
+	readonly eq: (left: K, right: K) => boolean;
+}, layout0: SortLayout | undefined, drop0?: (value: K) => void): Index<K> {
+	return { seen: HashMap.Default<K, undefined, RandomState>(RandomState.Default, dictionary1, dictionary3, RandomState.BuildHasher, Layouts.tuple([layout0, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "()",
+		identity: "05fc01408e45e7cddf9e041e3391eafc"
+	}]), HashMap.WIDE).default() satisfies HashMap<K, undefined, RandomState> } satisfies Index<K>;
+}
+export function impl0<K>(dictionary1: {
+	readonly hash: (value: K, right: Hasher) => undefined;
+}, dictionary3: {
+	readonly eq: (left: K, right: K) => boolean;
+}, layout0: SortLayout | undefined, drop0?: (value: K) => void): {
+	readonly default: () => Index<K>;
+} {
+	const record = { default: () => {
+		return default_<K>(dictionary1, dictionary3, layout0, drop0);
+	} };
+	return record;
+}
+function indexed<K>(keys: K[], dictionary1: {
+	readonly hash: (value: K, right: Hasher) => undefined;
+}, dictionary3: {
+	readonly eq: (left: K, right: K) => boolean;
+}, dictionary4: {
+	readonly clone: (value: K) => K;
+}, layout0: SortLayout | undefined, drop0?: (value: K) => void): number[] {
+	let index: Index<K> = default_<K>(dictionary1, dictionary3, layout0, drop0);
+	{
+		let unwound = false;
+		try {
+			return Iter.collectVec(Iter.map(Vec.iter(keys), (key: K): number => {
+				HashMap.insert(index.seen, dictionary4.clone(key), void 0, { key: drop0 });
+				return HashMap.capacity(index.seen);
+			}));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue6(index, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue6(index, drop0);
+			}
+		}
+	}
+}
+export function distinct<
+	Self,
+	Associated0
+>(self: Self, dictionary1: {
+	readonly next: (iterator: Self) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: Self) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: Self) => number) | undefined;
+	readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: Self, index: number) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	"distinct"(arg0: Self, dictionary3: {
+		readonly hash: (value: Associated0, right: Hasher) => undefined;
+	}, dictionary5: {
+		readonly eq: (left: Associated0, right: Associated0) => boolean;
+	}): HashSet<Associated0, RandomState>;
+	"tallied"(arg0: Self, dictionary3: {
+		readonly hash: (value: Associated0, right: Hasher) => undefined;
+	}, dictionary5: {
+		readonly eq: (left: Associated0, right: Associated0) => boolean;
+	}): HashMap<Associated0, number, RandomState>;
+	"talliedPositions"(arg0: Self, dictionary3: {
+		readonly hash: (value: Associated0, right: Hasher) => undefined;
+	}, dictionary5: {
+		readonly eq: (left: Associated0, right: Associated0) => boolean;
+	}, dictionary6: {
+		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
+	}, dictionary7: {
+		readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+	}): [[number, Associated0], number][];
+	readonly Iterator: {
+		readonly next: (iterator: Self) => Option<Associated0>;
+		readonly sizeHint?: ((iterator: Self) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Self) => number) | undefined;
+		readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
+		readonly nth?: ((iterator: Self, index: number) => Option<Associated0>) | undefined;
+		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	} & {
+		readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	};
+}, dictionary3: {
+	readonly hash: (value: Associated0, right: Hasher) => undefined;
+}, dictionary5: {
+	readonly eq: (left: Associated0, right: Associated0) => boolean;
+}, layout0: SortLayout | undefined, drop0?: (value: Self) => void): HashSet<Associated0, RandomState> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Iter.collectHashSet(Iter.fromRecord(self, dictionary1, drop0), dictionary3, dictionary5, RandomState.Default, RandomState.BuildHasher, layout0, HashMap.WIDE, dictionary1.Item_drop);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(self);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(self);
+					}
+				}
+			}
+		}
+	}
+}
+export function tallied<
+	Self,
+	Associated0
+>(self: Self, dictionary1: {
+	readonly next: (iterator: Self) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: Self) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: Self) => number) | undefined;
+	readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: Self, index: number) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	"distinct"(arg0: Self, dictionary3: {
+		readonly hash: (value: Associated0, right: Hasher) => undefined;
+	}, dictionary5: {
+		readonly eq: (left: Associated0, right: Associated0) => boolean;
+	}): HashSet<Associated0, RandomState>;
+	"tallied"(arg0: Self, dictionary3: {
+		readonly hash: (value: Associated0, right: Hasher) => undefined;
+	}, dictionary5: {
+		readonly eq: (left: Associated0, right: Associated0) => boolean;
+	}): HashMap<Associated0, number, RandomState>;
+	"talliedPositions"(arg0: Self, dictionary3: {
+		readonly hash: (value: Associated0, right: Hasher) => undefined;
+	}, dictionary5: {
+		readonly eq: (left: Associated0, right: Associated0) => boolean;
+	}, dictionary6: {
+		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
+	}, dictionary7: {
+		readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+	}): [[number, Associated0], number][];
+	readonly Iterator: {
+		readonly next: (iterator: Self) => Option<Associated0>;
+		readonly sizeHint?: ((iterator: Self) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Self) => number) | undefined;
+		readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
+		readonly nth?: ((iterator: Self, index: number) => Option<Associated0>) | undefined;
+		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	} & {
+		readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	};
+}, dictionary3: {
+	readonly hash: (value: Associated0, right: Hasher) => undefined;
+}, dictionary5: {
+	readonly eq: (left: Associated0, right: Associated0) => boolean;
+}, layout0: SortLayout | undefined, drop0?: (value: Self) => void): HashMap<Associated0, number, RandomState> {
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			let tallies: HashMap<Associated0, number, RandomState> = HashMap.new(dictionary3, dictionary5, Layouts.tuple([layout0, {
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "usize",
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+			}]), HashMap.WIDE) satisfies HashMap<Associated0, number, RandomState>;
+			let live2 = true;
+			{
+				let unwound3 = false;
+				try {
+					live = false;
+					const iterator: Self = self;
+					{
+						let unwound2 = false;
+						try {
+							loop: for (const item of Iter.fromRecord(iterator, dictionary1)) {
+								const item2: Associated0 = item;
+								let live3 = true;
+								{
+									let unwound = false;
+									try {
+										const s: HashMap<Associated0, number, RandomState> = tallies;
+										live3 = false;
+										const place: Ref<number> = HashMap.orInsert(HashMap.entry(s, item2, { key: dictionary1.Item_drop }), 0);
+										place.v = Usize.add(place.v, 1);
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
+											if (live3) {
+												if (dictionary1.Item_drop !== void 0) {
+													dictionary1.Item_drop(item2);
+												}
+											}
+										});
+										throw thrown;
+									} finally {
+										if (!unwound) {
+											if (live3) {
+												if (dictionary1.Item_drop !== void 0) {
+													dictionary1.Item_drop(item2);
+												}
+											}
+										}
+									}
+								}
+							}
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (drop0 !== void 0) {
+									drop0(iterator);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (drop0 !== void 0) {
+									drop0(iterator);
+								}
+							}
+						}
+					}
+					live2 = false;
+					return tallies;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live2) {
+							dropGlue8(tallies, dictionary1.Item_drop);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live2) {
+							dropGlue8(tallies, dictionary1.Item_drop);
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(self);
+					}
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(self);
+					}
+				}
+			}
+		}
+	}
+}
+export function talliedPositions<
+	Self,
+	Associated0
+>(self: Self, dictionary1: {
+	readonly next: (iterator: Self) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: Self) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: Self) => number) | undefined;
+	readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: Self, index: number) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	"distinct"(arg0: Self, dictionary3: {
+		readonly hash: (value: Associated0, right: Hasher) => undefined;
+	}, dictionary5: {
+		readonly eq: (left: Associated0, right: Associated0) => boolean;
+	}): HashSet<Associated0, RandomState>;
+	"tallied"(arg0: Self, dictionary3: {
+		readonly hash: (value: Associated0, right: Hasher) => undefined;
+	}, dictionary5: {
+		readonly eq: (left: Associated0, right: Associated0) => boolean;
+	}): HashMap<Associated0, number, RandomState>;
+	"talliedPositions"(arg0: Self, dictionary3: {
+		readonly hash: (value: Associated0, right: Hasher) => undefined;
+	}, dictionary5: {
+		readonly eq: (left: Associated0, right: Associated0) => boolean;
+	}, dictionary6: {
+		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
+	}, dictionary7: {
+		readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+	}): [[number, Associated0], number][];
+	readonly Iterator: {
+		readonly next: (iterator: Self) => Option<Associated0>;
+		readonly sizeHint?: ((iterator: Self) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Self) => number) | undefined;
+		readonly last?: ((iterator: Self) => Option<Associated0>) | undefined;
+		readonly nth?: ((iterator: Self, index: number) => Option<Associated0>) | undefined;
+		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	} & {
+		readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	};
+}, dictionary3: {
+	readonly hash: (value: Associated0, right: Hasher) => undefined;
+}, dictionary5: {
+	readonly eq: (left: Associated0, right: Associated0) => boolean;
+}, dictionary6: {
+	readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
+}, dictionary7: {
+	readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+}, layout0: SortLayout, drop0?: (value: Self) => void): [[number, Associated0], number][] {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const tallies: HashMap<[number, Associated0], number, RandomState> = tallied(Iter.enumerate(Iter.fromRecord(self, dictionary1, drop0)), {
+				next: (iterator: EnumerateIter<Associated0>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: EnumerateIter<Associated0>) => {
+					return Iter.sizeHint(iterator);
+				},
+				Item_drop: (value: [number, Associated0]): void => {
+					dropGlue9(value, dictionary1.Item_drop);
+				}
+			}, impl1({
+				next: (iterator: EnumerateIter<Associated0>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: EnumerateIter<Associated0>) => {
+					return Iter.sizeHint(iterator);
+				},
+				Item_drop: (value: [number, Associated0]): void => {
+					dropGlue9(value, dictionary1.Item_drop);
+				}
+			}, {
+				next: (iterator: EnumerateIter<Associated0>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: EnumerateIter<Associated0>) => {
+					return Iter.sizeHint(iterator);
+				},
+				Item_drop: (value: [number, Associated0]): void => {
+					dropGlue9(value, dictionary1.Item_drop);
+				}
+			}, Layouts.tuple([{
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "usize",
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+			}, layout0]), (value: EnumerateIter<Associated0>): void => {
+				Iter.drop(value);
+			}), Tuple.Hash<[number, Associated0]>([Usize.Hash, dictionary3]), Tuple.PartialEq<[number, Associated0]>([Usize.PartialEq, dictionary5]), Layouts.tuple([{
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "usize",
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+			}, layout0]), (value: EnumerateIter<Associated0>): void => {
+				Iter.drop(value);
+			});
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					let v!: Arguments;
+					const args: [number] = [HashMap.capacity(tallies)] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["positions ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					live2 = false;
+					let entries: [[number, Associated0], number][] = Iter.collectVec(HashMap.intoIter(tallies, void 0, { key: (value: [number, Associated0]): void => {
+						dropGlue9(value, dictionary1.Item_drop);
+					} }));
+					let live3 = true;
+					{
+						let unwound = false;
+						try {
+							Vec.sort(entries, Tuple.PartialOrd<[[number, Associated0], number]>([Tuple.PartialOrd<[number, Associated0]>([Usize.PartialOrd, dictionary7]), Usize.PartialOrd]), Layouts.tuple([Layouts.tuple([{
+								size: 8,
+								align: 8,
+								copy: true,
+								freeze: true,
+								name: "usize",
+								identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+							}, layout0]), {
+								size: 8,
+								align: 8,
+								copy: true,
+								freeze: true,
+								name: "usize",
+								identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+							}]));
+							live3 = false;
+							return entries;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live3) {
+									dropGlue10(entries, dictionary1.Item_drop);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live3) {
+									dropGlue10(entries, dictionary1.Item_drop);
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue12(tallies, dictionary1.Item_drop);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue12(tallies, dictionary1.Item_drop);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(self);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(self);
+					}
+				}
+			}
+		}
+	}
+}
+export function impl1<
+	T,
+	Associated1
+>(dictionary1: {
+	readonly next: (iterator: T) => Option<Associated1>;
+	readonly sizeHint?: ((iterator: T) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: T) => number) | undefined;
+	readonly last?: ((iterator: T) => Option<Associated1>) | undefined;
+	readonly nth?: ((iterator: T, index: number) => Option<Associated1>) | undefined;
+	"fold"?<Folded>(iterator: T, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+}, supertrait0: {
+	readonly next: (iterator: T) => Option<Associated1>;
+	readonly sizeHint?: ((iterator: T) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: T) => number) | undefined;
+	readonly last?: ((iterator: T) => Option<Associated1>) | undefined;
+	readonly nth?: ((iterator: T, index: number) => Option<Associated1>) | undefined;
+	"fold"?<Folded>(iterator: T, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): {
+	"distinct"(arg0: T, dictionary3: {
+		readonly hash: (value: Associated1, right: Hasher) => undefined;
+	}, dictionary5: {
+		readonly eq: (left: Associated1, right: Associated1) => boolean;
+	}): HashSet<Associated1, RandomState>;
+	"tallied"(arg0: T, dictionary3: {
+		readonly hash: (value: Associated1, right: Hasher) => undefined;
+	}, dictionary5: {
+		readonly eq: (left: Associated1, right: Associated1) => boolean;
+	}): HashMap<Associated1, number, RandomState>;
+	"talliedPositions"(arg0: T, dictionary3: {
+		readonly hash: (value: Associated1, right: Hasher) => undefined;
+	}, dictionary5: {
+		readonly eq: (left: Associated1, right: Associated1) => boolean;
+	}, dictionary6: {
+		readonly cmp: (left: Associated1, right: Associated1) => OrderingType;
+	}, dictionary7: {
+		readonly partialCmp: (left: Associated1, right: Associated1) => Option<OrderingType>;
+	}): [[number, Associated1], number][];
+	readonly Iterator: {
+		readonly next: (iterator: T) => Option<Associated1>;
+		readonly sizeHint?: ((iterator: T) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: T) => number) | undefined;
+		readonly last?: ((iterator: T) => Option<Associated1>) | undefined;
+		readonly nth?: ((iterator: T, index: number) => Option<Associated1>) | undefined;
+		"fold"?<Folded>(iterator: T, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+	} & {
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	};
+} {
+	const record = {
+		distinct: (arg0: T, dictionary2: {
+			readonly hash: (value: Associated1, right: Hasher) => undefined;
+		}, dictionary4: {
+			readonly eq: (left: Associated1, right: Associated1) => boolean;
+		}) => {
+			return distinct<T, Associated1>(arg0, supertrait0, record, dictionary2, dictionary4, layout0, drop0);
+		},
+		tallied: (arg0: T, dictionary2: {
+			readonly hash: (value: Associated1, right: Hasher) => undefined;
+		}, dictionary4: {
+			readonly eq: (left: Associated1, right: Associated1) => boolean;
+		}) => {
+			return tallied<T, Associated1>(arg0, supertrait0, record, dictionary2, dictionary4, layout0, drop0);
+		},
+		talliedPositions: (arg0: T, dictionary2: {
+			readonly hash: (value: Associated1, right: Hasher) => undefined;
+		}, dictionary4: {
+			readonly eq: (left: Associated1, right: Associated1) => boolean;
+		}, dictionary5: {
+			readonly cmp: (left: Associated1, right: Associated1) => OrderingType;
+		}, dictionary6: {
+			readonly partialCmp: (left: Associated1, right: Associated1) => Option<OrderingType>;
+		}) => {
+			return talliedPositions<T, Associated1>(arg0, supertrait0, record, dictionary2, dictionary4, dictionary5, dictionary6, layout0, drop0);
+		},
+		Iterator: supertrait0
+	};
+	return record;
+}
+function talliedOne<T>(item: T, dictionary1: {
+	readonly hash: (value: T, right: Hasher) => undefined;
+}, dictionary3: {
+	readonly eq: (left: T, right: T) => boolean;
+}, dictionary4: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary5: {
+	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+}, dictionary6: {
+	readonly clone: (value: T) => T;
+}, dictionary7: {
+	readonly clone: (value: T) => T;
+}, dictionary8: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, layout0: SortLayout): undefined {
+	let v!: Arguments;
+	const args: [number, number] = [HashSet.capacity(distinct(Vec.intoIter([dictionary6.clone(item)] satisfies T[]), {
+		next: (iterator: ArrayIter<T>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<T>) => {
+			return Iter.sizeHint(iterator);
+		}
+	}, impl1({
+		next: (iterator: ArrayIter<T>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<T>) => {
+			return Iter.sizeHint(iterator);
+		}
+	}, {
+		next: (iterator: ArrayIter<T>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<T>) => {
+			return Iter.sizeHint(iterator);
+		}
+	}, layout0), dictionary1, dictionary3, layout0)), HashMap.capacity(tallied(Vec.intoIter([dictionary6.clone(item)] satisfies T[]), {
+		next: (iterator: ArrayIter<T>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<T>) => {
+			return Iter.sizeHint(iterator);
+		}
+	}, impl1({
+		next: (iterator: ArrayIter<T>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<T>) => {
+			return Iter.sizeHint(iterator);
+		}
+	}, {
+		next: (iterator: ArrayIter<T>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<T>) => {
+			return Iter.sizeHint(iterator);
+		}
+	}, layout0), dictionary1, dictionary3, layout0))] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[[number, T], number][]] = [talliedPositions(Vec.intoIter([dictionary6.clone(item), dictionary6.clone(item)] satisfies T[]), {
+		next: (iterator: ArrayIter<T>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<T>) => {
+			return Iter.sizeHint(iterator);
+		}
+	}, impl1({
+		next: (iterator: ArrayIter<T>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<T>) => {
+			return Iter.sizeHint(iterator);
+		}
+	}, {
+		next: (iterator: ArrayIter<T>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<T>) => {
+			return Iter.sizeHint(iterator);
+		}
+	}, layout0), dictionary1, dictionary3, dictionary4, dictionary5, layout0)] satisfies [[[number, T], number][]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Tuple.Debug<[[number, T], number]>([Tuple.Debug<[number, T]>([Usize.Debug, dictionary8]), Usize.Debug])).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export function main(): undefined {
+	const bytes: number[] = Iter.collectVec(Range.new(0, 20));
+	const pairs: number[] = Iter.collectVec(Range.new(0, 20));
+	const wide: bigint[] = Iter.collectVec(Range.new(0n, 20n));
+	grown<number, undefined>(bytes, void 0, U8.Hash, U8.PartialEq, U8.Clone, U8.Ord, U8.PartialOrd, U8.Debug, Unit.Clone, Unit.Debug, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25"
+	}, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "()",
+		identity: "05fc01408e45e7cddf9e041e3391eafc"
+	});
+	grown<number, number>(bytes, 7, U8.Hash, U8.PartialEq, U8.Clone, U8.Ord, U8.PartialOrd, U8.Debug, U8.Clone, U8.Debug, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25"
+	}, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25"
+	});
+	grown<number, undefined>(pairs, void 0, U16.Hash, U16.PartialEq, U16.Clone, U16.Ord, U16.PartialOrd, U16.Debug, Unit.Clone, Unit.Debug, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14"
+	}, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "()",
+		identity: "05fc01408e45e7cddf9e041e3391eafc"
+	});
+	const s: number[] = pairs;
+	const repeat: number = 0;
+	grown<number, number[]>(s, Array.from({ length: 2 }, () => {
+		return repeat;
+	}), U16.Hash, U16.PartialEq, U16.Clone, U16.Ord, U16.PartialOrd, U16.Debug, Vec.Clone(U8.Clone), Vec.Debug(U8.Debug), {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14"
+	}, {
+		size: 2,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "[u8; 2]",
+		identity: "3c1d7f9cf4f754f7d1856e02dc7dfee0"
+	});
+	grown<bigint, undefined>(wide, void 0, U64.Hash, U64.PartialEq, U64.Clone, U64.Ord, U64.PartialOrd, U64.Debug, Unit.Clone, Unit.Debug, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255"
+	}, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "()",
+		identity: "05fc01408e45e7cddf9e041e3391eafc"
+	});
+	grown<bigint, string>(wide, "value", U64.Hash, U64.PartialEq, U64.Clone, U64.Ord, U64.PartialOrd, U64.Debug, Str.Clone, Str.Debug, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255"
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff"
+	});
+	let v!: Arguments;
+	const args: [number[]] = [indexed<number>(bytes, U8.Hash, U8.PartialEq, U8.Clone, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25"
+	})] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number[]] = [indexed<number>(pairs, U16.Hash, U16.PartialEq, U16.Clone, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14"
+	})] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number[]] = [indexed<bigint>(wide, U64.Hash, U64.PartialEq, U64.Clone, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255"
+	})] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	talliedOne<undefined>(void 0, Unit.Hash, Unit.PartialEq, Unit.Ord, Unit.PartialOrd, Unit.Clone, Unit.Clone, Unit.Debug, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "()",
+		identity: "05fc01408e45e7cddf9e041e3391eafc"
+	});
+	talliedOne<number>(7, U8.Hash, U8.PartialEq, U8.Ord, U8.PartialOrd, U8.Clone, U8.Clone, U8.Debug, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25"
+	});
+	talliedOne<number>(7, U16.Hash, U16.PartialEq, U16.Ord, U16.PartialOrd, U16.Clone, U16.Clone, U16.Debug, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14"
+	});
+	const repeat2: number = 7;
+	talliedOne<number[]>(Array.from({ length: 3 }, () => {
+		return repeat2;
+	}), Vec.Hash(U8.Hash), Vec.PartialEq(U8.PartialEq), Vec.Ord(U8.Ord), Vec.PartialOrd(U8.PartialOrd), Vec.Clone(U8.Clone), Vec.Clone(U8.Clone), Vec.Debug(U8.Debug), {
+		size: 3,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "[u8; 3]",
+		identity: "377f00859cdfb335d8e1966bc636b945"
+	});
+	talliedOne<bigint>(7n, U64.Hash, U64.PartialEq, U64.Ord, U64.PartialOrd, U64.Clone, U64.Clone, U64.Debug, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255"
+	});
+	return;
+}

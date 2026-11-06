@@ -775,6 +775,7 @@ export function main(): undefined {
 	] satisfies Version[];
 	Vec.sort(versions, impl33, {
 		size: 3,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "fixtures::program_types::Version",
@@ -793,6 +794,13 @@ export function main(): undefined {
 		"next"
 	] satisfies string[], void 0, "positional"), impl34, impl31, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(fixtures::program_types::Version, &str)",
@@ -834,6 +842,13 @@ export function main(): undefined {
 	] satisfies Stability[];
 	Vec.sort(stability, impl43, {
 		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 2n
+		},
 		copy: true,
 		freeze: true,
 		name: "fixtures::program_types::Stability",
@@ -860,6 +875,13 @@ export function main(): undefined {
 	} satisfies UserKey;
 	let users: HashMap<UserKey, string, RandomState> = HashMap.new(impl50, impl48, {
 		size: 48,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(fixtures::program_types::UserKey, &str)",
@@ -871,6 +893,13 @@ export function main(): undefined {
 		id: 8
 	} satisfies UserKey] satisfies UserKey[], impl50, impl48, {
 		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "fixtures::program_types::UserKey",

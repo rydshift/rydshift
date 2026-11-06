@@ -10,7 +10,6 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::iterator::{FuseEnd, IterMethod};
 use super::super::runtime::javascript::ReferenceField;
 use super::iterator_functions::{
@@ -92,38 +91,8 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return receiver;
         }
-        if let Some(receiver_ty) = source_arguments.first().map(|iterator| &iterator.ty)
-            && let Some(bound) = self.program_iterator(impls, receiver_ty)
-            && let Some(record) = self.iterator_record(bound, span)
-        {
-            // What it is beside an iterator, a double-ended or an exact-size one, joins the
-            // record, so whatever wraps it steps it from the back and asks its length.
-            let extensions: Vec<_> = impls
-                .iter()
-                .filter(|proof| {
-                    matches!(
-                        proof.trait_ref.trait_id,
-                        TraitId::Std(StdTrait::DoubleEndedIterator | StdTrait::ExactSizeIterator)
-                    ) && proof.trait_ref.self_ty == bound.trait_ref.self_ty
-                })
-                .filter_map(|proof| self.trait_record(proof, span))
-                .collect();
-            let record = if extensions.is_empty() {
-                record
-            } else {
-                self.js.spread(std::iter::once(record).chain(extensions))
-            };
-            // An iterator that is taken by value is dropped by whatever it is wrapped in.
-            let glue = source_arguments
-                .first()
-                .and_then(|iterator| self.drop_function(&iterator.ty));
-            receiver = self.js.call(
-                self.runtime_member(
-                    RuntimeValue::Iter,
-                    IteratorMethod::from_record(self.program.integers).as_str(),
-                ),
-                [receiver, record].into_iter().chain(glue),
-            );
+        if let Some(receiver_ty) = source_arguments.first().map(|iterator| &iterator.ty) {
+            receiver = self.stepped_iterator(receiver, receiver_ty, impls, span);
         }
         if consumes_iterator(function)
             && matches!(

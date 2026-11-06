@@ -697,6 +697,13 @@ export function panicCaseTupleClone(): undefined {
 export function panicCaseHashMapClone(): undefined {
 	let map: HashMap<number, Fragile, RandomState> = HashMap.new(I32.Hash, I32.PartialEq, {
 		size: 12,
+		align: 4,
+		niche: {
+			offset: 8,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
 		copy: false,
 		freeze: true,
 		name: "(i32, fixtures::clone_panics::Fragile)",
@@ -763,6 +770,13 @@ export function panicCaseBtreeMapClone(): undefined {
 		return [id, fragile(U32.Add.add(id, 100))] satisfies [number, Fragile];
 	}), U32.Ord, U32.PartialEq, {
 		size: 12,
+		align: 4,
+		niche: {
+			offset: 8,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
 		copy: false,
 		freeze: true,
 		name: "(u32, fixtures::clone_panics::Fragile)",

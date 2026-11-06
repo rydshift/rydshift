@@ -364,7 +364,7 @@ describe("Iter consumers", () => {
   });
 
   it("collects ordered collections", () => {
-    const set = collectBTreeSet(of([3, 1, 2, 1]), NumberOrd, NumberOrd, NumberOrd, { size: 4, copy: true, freeze: true, name: "i32", identity: UNREAD_IDENTITY });
+    const set = collectBTreeSet(of([3, 1, 2, 1]), NumberOrd, NumberOrd, NumberOrd, { size: 4, align: 4, copy: true, freeze: true, name: "i32", identity: UNREAD_IDENTITY });
     expect(lenBTreeSet(set)).toBe(3);
     expect(collectVec(iterBTreeSet(set))).toEqual([1, 2, 3]);
   });

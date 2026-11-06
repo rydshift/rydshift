@@ -481,6 +481,7 @@ export function main(): undefined {
 		return Option.unwrapOr(argument0_18, 0);
 	}, {
 		size: 1,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",
@@ -503,6 +504,7 @@ export function main(): undefined {
 		return from(argument0_19);
 	}, {
 		size: 8,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::function_values::Point",
@@ -705,6 +707,7 @@ export function main(): undefined {
 			}
 			const kept: Option<Noisy>[] = apply<Noisy, Option<Noisy>, (arg0: Noisy) => Option<Noisy>>(held3, s4, {
 				size: 16,
+				align: 8,
 				copy: false,
 				freeze: true,
 				name: "core::option::Option<fixtures::function_values::Noisy>",

@@ -858,6 +858,13 @@ export function main(): undefined {
 	conditionThenMutate(items);
 	const cache: RefCell<HashMap<string, number, RandomState>> = RefCell.new(HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i32)",

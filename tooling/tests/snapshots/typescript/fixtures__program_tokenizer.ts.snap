@@ -999,6 +999,13 @@ export function main(): undefined {
 		["tax", 3n] satisfies [string, bigint]
 	] satisfies [string, bigint][], Str.Hash, Str.PartialEq, {
 		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i64)",
@@ -1085,6 +1092,13 @@ export function main(): undefined {
 export function panicCaseParseError(): undefined {
 	const environment: HashMap<string, bigint, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i64)",

@@ -82,6 +82,12 @@ impl<'ir> CrateIndex<'ir> {
         })
     }
 
+    /// The item that declares `symbol`: the item itself, or the impl or the trait of one of its
+    /// members.
+    pub fn item_of(&self, symbol: SymbolId) -> Option<&'ir Item> {
+        self.items.get(&symbol).copied()
+    }
+
     /// The impl that declares `symbol`: the impl itself, or one of its functions.
     pub fn implementation_of(&self, symbol: SymbolId) -> Option<&'ir Impl> {
         match self.items.get(&symbol).copied() {

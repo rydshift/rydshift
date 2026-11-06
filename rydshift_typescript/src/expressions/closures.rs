@@ -15,6 +15,7 @@ use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::ordering::TraitRecordMember;
 use super::super::runtime::{FutureMethod, RuntimeType, RuntimeValue};
 use super::super::{TsCodegen, index_number};
+use super::calls::OwnArguments;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn trait_function(
@@ -54,9 +55,12 @@ impl<'a> TsCodegen<'_, 'a> {
         arguments.extend(self.method_generic_arguments(
             proof.trait_ref.trait_id,
             method,
-            &own.const_arguments,
-            &own.proofs,
-            &own.type_arguments,
+            OwnArguments {
+                const_arguments: &own.const_arguments,
+                proofs: &own.proofs,
+                layouts: own.layouts,
+                type_arguments: &own.type_arguments,
+            },
             span,
         ));
         let value = self.js.call(self.js.member(record, &member), arguments);

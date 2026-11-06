@@ -197,6 +197,7 @@ const Memoizer = {
 					try {
 						s = HashMap.new(U64.Hash, U64.PartialEq, {
 							size: 16,
+							align: 8,
 							copy: true,
 							freeze: true,
 							name: "(u64, u64)",
@@ -482,6 +483,13 @@ export function main(): undefined {
 					print(v6);
 					let calculator: HashMap<string, (arg0: number, arg1: number) => number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 						size: 40,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 0n,
+							end: 9223372036854775807n
+						},
 						copy: false,
 						freeze: true,
 						name: "(alloc::string::String, alloc::boxed::Box<dyn core::ops::function::Fn(f64, f64) -> f64>)",
@@ -827,6 +835,13 @@ export function main(): undefined {
 										return Vec.index(comparators, 0)(left7, right7);
 									}, {
 										size: 16,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 1n,
+											end: 18446744073709551615n
+										},
 										copy: true,
 										freeze: true,
 										name: "&str",
@@ -851,6 +866,13 @@ export function main(): undefined {
 										return Vec.index(comparators, 1)(left8, right8);
 									}, {
 										size: 16,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 1n,
+											end: 18446744073709551615n
+										},
 										copy: true,
 										freeze: true,
 										name: "&str",
@@ -1135,6 +1157,13 @@ export function main(): undefined {
 export function panicCaseMissingOperation(): undefined {
 	const calculator: HashMap<string, (arg0: number, arg1: number) => number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 40,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::boxed::Box<dyn core::ops::function::Fn(f64, f64) -> f64>)",

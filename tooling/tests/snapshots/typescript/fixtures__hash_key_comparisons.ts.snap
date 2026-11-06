@@ -58,6 +58,13 @@ function key(label: string): Key {
 export function main(): undefined {
 	let map: HashMap<Key, number, RandomState> = HashMap.new(impl2, impl0, {
 		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hash_key_comparisons::Key, i32)",
@@ -133,6 +140,13 @@ export function main(): undefined {
 	print(v4);
 	let set: HashSet<Key, RandomState> = HashSet.new(impl2, impl0, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: false,
 		freeze: true,
 		name: "fixtures::hash_key_comparisons::Key",

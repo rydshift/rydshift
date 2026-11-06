@@ -53,16 +53,16 @@ export function swapCell<T>(left: Cell<T>, right: Cell<T>): undefined {
   right.value = value;
 }
 
-/** `impl<T: PartialEq + Copy>`: handed the records of both bounds, it compares by the first. */
-export function PartialEqCell<T>(inner: PartialEq<T>, _copy: Clone<T>, _clone: Clone<T>): PartialEq<Cell<T>> {
+/** `impl<T: PartialEq + Copy>`, which compares by the value's own: `Copy` needs no record. */
+export function PartialEqCell<T>(inner: PartialEq<T>): PartialEq<Cell<T>> {
   return { eq: (left, right) => inner.eq(left.value, right.value) };
 }
 
-export function PartialOrdCell<T>(inner: PartialOrd<T>, _copy: Clone<T>, _clone: Clone<T>): PartialOrd<Cell<T>> {
+export function PartialOrdCell<T>(inner: PartialOrd<T>): PartialOrd<Cell<T>> {
   return forwardPartialOrd(inner, (left, right, compare) => compare(left.value, right.value));
 }
 
-export function OrdCell<T>(inner: Ord<T>, _copy: Clone<T>, _clone: Clone<T>): Ord<Cell<T>> {
+export function OrdCell<T>(inner: Ord<T>): Ord<Cell<T>> {
   return { cmp: (left, right) => inner.cmp(left.value, right.value) };
 }
 

@@ -9,16 +9,18 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::names::Positional;
+use super::super::runtime::RuntimeType;
 
 /// The parameters a record's member takes for its method's own generics.
 pub(super) struct MemberGenerics<'a> {
     /// The method's own type parameters, which the member declares.
     pub type_params: Vec<String>,
     /// Its const parameters, then a dictionary for each of its bounds that has one, then the
-    /// glue of each type parameter that may have some. A method's function takes them in
-    /// that order.
+    /// layouts each call of the method hands what meets it, then the glue of each type
+    /// parameter that may have some. A method's function takes them in that order.
     pub consts: Vec<JsParam<'a>>,
     pub dictionaries: Vec<JsParam<'a>>,
+    pub required: Vec<JsParam<'a>>,
     pub glue: Vec<(GenericParamId, JsParam<'a>)>,
 }
 
@@ -47,6 +49,7 @@ impl<'a> MemberGenerics<'a> {
         self.consts
             .into_iter()
             .chain(self.dictionaries)
+            .chain(self.required)
             .chain(self.glue.into_iter().map(|(_, param)| param))
             .collect()
     }
@@ -64,13 +67,15 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The parameters for the own generics `own` of a method. `selected` puts the types of
     /// the impl in a bound that names the trait's parameters. A dictionary is named by the
     /// index of its bound from `first_dictionary` on, and a glue parameter from `first_glue`
-    /// on, so that neither takes a name of the item the member is written in.
+    /// on, so that neither takes a name of the item the member is written in. `required` are the
+    /// layouts each call of the method hands what meets it.
     pub(super) fn member_generics(
         &self,
         own: &Generics,
         selected: &dyn Fn(&TraitRef) -> TraitRef,
         first_dictionary: usize,
         first_glue: usize,
+        required: &[bool],
     ) -> MemberGenerics<'a> {
         let type_parameters = || {
             own.params
@@ -103,6 +108,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.bound_dictionary(first_dictionary.saturating_add(index), &selected(bound))
                 })
                 .collect(),
+            required: self.bind_required(required),
             glue: type_parameters()
                 .filter(|param| param.may_need_drop)
                 .enumerate()
@@ -114,6 +120,56 @@ impl<'a> TsCodegen<'_, 'a> {
                     )
                 })
                 .collect(),
+        }
+    }
+
+    /// Each own type parameter of a method that stands for a callable, with its signature. The
+    /// type of a trait's record writes such a parameter as its signature: TypeScript relates no
+    /// two generic signatures one of whose constraints names another of their type parameters,
+    /// and a member generic at the parameter meets the signature. One a record of another bound
+    /// names stays a parameter.
+    pub(super) fn own_callables(
+        &self,
+        parent: Option<&Generics>,
+        own: &Generics,
+    ) -> Vec<(GenericParamId, Type)> {
+        own.params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+            .filter_map(|param| {
+                let parameter = Type::Parameter(param.id.clone());
+                let recorded = own.bounds.iter().any(|bound| {
+                    bound.self_ty == parameter && self.bound_dictionary(0, bound).is_some()
+                });
+                if recorded {
+                    return None;
+                }
+                let callable = self.callable_parameter_type(&parameter, parent, own)?;
+                Some((param.id.clone(), callable))
+            })
+            .collect()
+    }
+
+    /// `own` with each of `callables` written as its signature: no type parameter of it, and its
+    /// glue the runtime's `Glue` of the signature, which takes the glue of any callable of it, as
+    /// generic code that is itself handed one hands it on.
+    pub(super) fn inline_callables(
+        &self,
+        own: &mut MemberGenerics<'a>,
+        callables: &[(GenericParamId, Type)],
+    ) {
+        let names: Vec<String> = callables
+            .iter()
+            .map(|(parameter, _)| self.generic_parameter(parameter))
+            .collect();
+        own.type_params.retain(|name| !names.contains(name));
+        for (parameter, param) in &mut own.glue {
+            if let Some((_, callable)) = callables.iter().find(|(id, _)| id == parameter) {
+                param.ty = Some(self.runtime_type_with_arguments(
+                    RuntimeType::Glue,
+                    vec![self.compile_type(callable)],
+                ));
+            }
         }
     }
 

@@ -6,7 +6,9 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::{OptionResultMethod, RuntimeValue};
+use rydshift_ir::symbol::SpanId;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The proof of `Iterator` of `ty`, an iterator of the program's, among `impls`.
@@ -15,6 +17,48 @@ impl<'a> TsCodegen<'_, 'a> {
             bound.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
                 && bound.trait_ref.self_ty == *ty.peel_references()
         })
+    }
+
+    /// `receiver`, an iterator of type `ty`, as the runtime steps it: one of the program's, or one
+    /// a bound names, wrapped by its record, which what it is beside an iterator joins, a
+    /// double-ended or an exact-size one, so whatever wraps it steps it from the back and asks
+    /// its length. An iterator taken by value is dropped by what wraps it.
+    pub(crate) fn stepped_iterator(
+        &self,
+        receiver: JsExpression<'a>,
+        ty: &Type,
+        impls: &[Proof],
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let Some(bound) = self.program_iterator(impls, ty) else {
+            return receiver;
+        };
+        let Some(record) = self.iterator_record(bound, span) else {
+            return receiver;
+        };
+        let extensions: Vec<_> = impls
+            .iter()
+            .filter(|proof| {
+                matches!(
+                    proof.trait_ref.trait_id,
+                    TraitId::Std(StdTrait::DoubleEndedIterator | StdTrait::ExactSizeIterator)
+                ) && proof.trait_ref.self_ty == bound.trait_ref.self_ty
+            })
+            .filter_map(|proof| self.trait_record(proof, span))
+            .collect();
+        let record = if extensions.is_empty() {
+            record
+        } else {
+            self.js.spread(std::iter::once(record).chain(extensions))
+        };
+        let glue = self.drop_function(ty);
+        self.js.call(
+            self.runtime_member(
+                RuntimeValue::Iter,
+                IteratorMethod::from_record(self.program.integers).as_str(),
+            ),
+            [receiver, record].into_iter().chain(glue),
+        )
     }
 
     /// `value`, of type `ty`, the second `IntoIterator` a method takes, as an `Iter`: an option

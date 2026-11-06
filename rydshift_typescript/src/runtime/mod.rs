@@ -142,6 +142,7 @@ runtime_names! {
         RangeToInclusive => "RangeToInclusive",
         Iter => "Iter",
         IterDebug => "IterDebug",
+        Layouts => "Layouts",
         Future => "Future",
         Waker => "Waker",
         Context => "Context",
@@ -281,6 +282,7 @@ runtime_names! {
         BTreeSetUnion => "BTreeSetUnion",
         BTreeSetSymmetricDifference => "BTreeSetSymmetricDifference",
         Remade => "Remade",
+        Glue => "Glue",
     }
 }
 

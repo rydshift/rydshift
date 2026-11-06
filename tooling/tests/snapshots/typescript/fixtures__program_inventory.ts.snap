@@ -443,6 +443,13 @@ const Inventory = {
 		return {
 			products: HashMap.new(Str.Hash, Str.PartialEq, {
 				size: 88,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
 				copy: false,
 				freeze: true,
 				name: "(alloc::string::String, fixtures::program_inventory::Product)",
@@ -520,6 +527,13 @@ const Inventory = {
 			});
 		}, {
 			size: 40,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
 			copy: false,
 			freeze: true,
 			name: "fixtures::program_inventory::ReceiptLine",
@@ -540,6 +554,13 @@ const Inventory = {
 			return [product.quantity, product.sku] satisfies [number, string];
 		}, Tuple.PartialOrd<[number, string]>([U32.PartialOrd, Str.PartialOrd]), {
 			size: 8,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
 			copy: true,
 			freeze: true,
 			name: "&fixtures::program_inventory::Product",
@@ -563,6 +584,13 @@ const Inventory = {
 			return [Reverse.new(quantity2), sku2] satisfies [Reverse<number>, string];
 		}, Tuple.PartialOrd<[Reverse<number>, string]>([Reverse.PartialOrd(U32.PartialOrd), Str.PartialOrd]), {
 			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
 			copy: true,
 			freeze: true,
 			name: "(&str, u32)",
@@ -1107,6 +1135,13 @@ export function main(): undefined {
 	let catalog: Product[] = Iter.collectVec(HashMap.values(inventory.products));
 	Vec.sortBy(catalog, byPrice, {
 		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "&fixtures::program_inventory::Product",

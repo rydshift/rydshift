@@ -30,6 +30,12 @@ export function owns(call: object): boolean {
 /** Where a closure that holds values a clone copies keeps the function that makes it again. */
 export const REMAKE: unique symbol = Symbol("rydshift.closure.remake");
 
+/**
+ * The glue of a `T`, which is only ever handed the value it was handed beside: a method's
+ * parameters are bivariant, so the glue of any `T` handed as one fits.
+ */
+export type Glue<T> = { drop(value: T): void }["drop"];
+
 /** A closure that holds values a clone copies, with the function that makes it again from clones of them. */
 export type Remade<F> = F & { readonly [REMAKE]: () => Remade<F> };
 

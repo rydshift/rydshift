@@ -119,6 +119,7 @@ function reversed(): undefined {
 	const slice: Reverse<number>[] = pairs;
 	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), Reverse.PartialOrd(I32.PartialOrd), {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "core::cmp::Reverse<i32>",

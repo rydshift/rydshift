@@ -27,9 +27,6 @@ pub(crate) enum Untranslated {
     Channels,
     PanicHooks,
     IoErrors,
-    /// A trait's method that sorts what its own type parameters build, which each call through
-    /// the trait hands the impl that meets it.
-    RequiredLayouts,
 }
 
 impl Untranslated {
@@ -43,9 +40,6 @@ impl Untranslated {
             Self::Channels => "the channels of `std::sync::mpsc`",
             Self::PanicHooks => "panic hooks",
             Self::IoErrors => "`io::Error`",
-            Self::RequiredLayouts => {
-                "a trait's method that sorts what its own type parameters build"
-            }
         }
     }
 

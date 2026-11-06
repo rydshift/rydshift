@@ -110,6 +110,13 @@ export function drop(self: Key): undefined {
 function tally(words: string[]): [string, number][] {
 	let counts: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, usize)",
@@ -137,6 +144,13 @@ function tally(words: string[]): [string, number][] {
 	let sorted: [string, number][] = Iter.collectVec(HashMap.intoIter(counts));
 	Vec.sort(sorted, Tuple.PartialOrd<[string, number]>([Str.PartialOrd, Usize.PartialOrd]), {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, usize)",
@@ -147,6 +161,13 @@ function tally(words: string[]): [string, number][] {
 function hashEntries(): undefined {
 	let map: HashMap<Key, string, RandomState> = HashMap.new(impl4, impl2, {
 		size: 40,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(fixtures::standard_patterns::Key, alloc::string::String)",
@@ -960,6 +981,7 @@ function sortedTail(held: number[]): number {
 			const slice: number[] = tail;
 			Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), I32.PartialOrd, {
 				size: 4,
+				align: 4,
 				copy: true,
 				freeze: true,
 				name: "i32",

@@ -125,6 +125,13 @@ export const impl17 = { cmp: (arg0: Card, arg1: Card) => {
 export function main(): undefined {
 	let grid: HashMap<[number, number], string, RandomState> = HashMap.new(Tuple.Hash<[number, number]>([I32.Hash, I32.Hash]), Tuple.PartialEq<[number, number]>([I32.PartialEq, I32.PartialEq]), {
 		size: 12,
+		align: 4,
+		niche: {
+			offset: 8,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
 		copy: true,
 		freeze: true,
 		name: "((i32, i32), char)",
@@ -208,6 +215,13 @@ export function main(): undefined {
 		return !Char.PartialEq.eq(letter, " ");
 	}), Char.Ord, Char.PartialOrd, Char.PartialEq, {
 		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
 		copy: true,
 		freeze: true,
 		name: "char",
@@ -258,6 +272,13 @@ export function main(): undefined {
 	print(v4);
 	const seen: HashSet<Card, RandomState> = Iter.collectHashSet(Iter.cloned(BTreeSet.iter(hand), impl11), impl15, impl13, RandomState.Default, RandomState.BuildHasher, {
 		size: 2,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
 		copy: false,
 		freeze: true,
 		name: "fixtures::collection_keys::Card",
@@ -320,6 +341,13 @@ export function main(): undefined {
 	print(v6);
 	let words: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, usize)",
@@ -333,6 +361,13 @@ export function main(): undefined {
 	let counted: [string, number][] = Iter.collectVec(HashMap.iter(words));
 	Vec.sort(counted, Tuple.PartialOrd<[string, number]>([Str.PartialOrd, Usize.PartialOrd]), {
 		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&alloc::string::String, &usize)",

@@ -309,6 +309,7 @@ function sorted(map: HashMap<Key, Value, RandomState>): number[] {
 	}));
 	Vec.sortUnstable(keys, U32.PartialOrd, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
@@ -320,6 +321,7 @@ export function main(): undefined {
 	reset();
 	let map: HashMap<Key, Value, RandomState> = HashMap.new(impl3, impl1, {
 		size: 12,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
@@ -629,6 +631,7 @@ export function main(): undefined {
 			counted<() => undefined>("small refill", (): undefined => {
 				let refilled: HashMap<Key, Value, RandomState> = HashMap.new(impl3, impl1, {
 					size: 12,
+					align: 4,
 					copy: false,
 					freeze: true,
 					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
@@ -846,6 +849,7 @@ export function main(): undefined {
 			counted<() => undefined>("clone and grow", (): undefined => {
 				let copy: HashMap<Key, Value, RandomState> = HashMap.new(impl3, impl1, {
 					size: 12,
+					align: 4,
 					copy: false,
 					freeze: true,
 					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
@@ -960,6 +964,7 @@ export function main(): undefined {
 			counted<() => undefined>("with capacity", (): undefined => {
 				let sized: HashMap<Key, Value, RandomState> = HashMap.withCapacity(50, impl3, impl1, {
 					size: 12,
+					align: 4,
 					copy: false,
 					freeze: true,
 					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
@@ -1085,6 +1090,7 @@ export function main(): undefined {
 					return [held8, s18] satisfies [Key, Value];
 				}), impl3, impl1, RandomState.Default, RandomState.BuildHasher, {
 					size: 12,
+					align: 4,
 					copy: false,
 					freeze: true,
 					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
@@ -1142,6 +1148,7 @@ export function main(): undefined {
 			counted<() => undefined>("small entries", (): undefined => {
 				let tiny: HashSet<Tiny, RandomState> = HashSet.new(impl9, impl7, {
 					size: 1,
+					align: 1,
 					copy: false,
 					freeze: true,
 					name: "fixtures::hash_growth::Tiny",
@@ -1173,6 +1180,7 @@ export function main(): undefined {
 					return { 0: argument0 };
 				}), impl9, impl7, RandomState.Default, RandomState.BuildHasher, {
 					size: 1,
+					align: 1,
 					copy: false,
 					freeze: true,
 					name: "fixtures::hash_growth::Tiny",
@@ -1182,6 +1190,7 @@ export function main(): undefined {
 					return { 0: argument0 };
 				}), impl9, impl7, RandomState.Default, RandomState.BuildHasher, {
 					size: 1,
+					align: 1,
 					copy: false,
 					freeze: true,
 					name: "fixtures::hash_growth::Tiny",
@@ -1191,6 +1200,7 @@ export function main(): undefined {
 					return { 0: argument0 };
 				}), impl9, impl7, RandomState.Default, RandomState.BuildHasher, {
 					size: 1,
+					align: 1,
 					copy: false,
 					freeze: true,
 					name: "fixtures::hash_growth::Tiny",
@@ -1258,6 +1268,7 @@ export function main(): undefined {
 			});
 			let small: HashMap<Key, Value, RandomState> = HashMap.new(impl3, impl1, {
 				size: 12,
+				align: 4,
 				copy: false,
 				freeze: true,
 				name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
@@ -1634,6 +1645,7 @@ export function panicCaseHashPanics(): undefined {
 	reset();
 	let map: HashMap<Key, Value, RandomState> = HashMap.new(impl3, impl1, {
 		size: 12,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
@@ -1767,6 +1779,7 @@ export function panicCaseRehashPanics(): undefined {
 	reset();
 	let map: HashMap<Key, Value, RandomState> = HashMap.new(impl3, impl1, {
 		size: 12,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",

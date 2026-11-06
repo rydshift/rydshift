@@ -914,6 +914,13 @@ function sources(): undefined {
 		[3, "c"] satisfies [number, string]
 	] satisfies [number, string][], void 0, "positional"), U32.Ord, U32.PartialEq, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(u32, &str)",
@@ -952,6 +959,7 @@ function sources(): undefined {
 	print(v5);
 	const hashed: HashMap<number, number, RandomState> = Iter.collectHashMap(Vec.intoIter([[1, 10] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), U32.Hash, U32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 8,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",

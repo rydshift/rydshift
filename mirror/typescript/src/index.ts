@@ -45,6 +45,7 @@ export type {
 	Ord,
 	PartialEq,
 	PartialOrd,
+	Glue,
 	Ref,
 	Remade,
 	UpperExp,
@@ -187,4 +188,5 @@ export { eprint, Io, print, ProcessExit, stderr, stdout } from "./io/index.ts";
 export { ExitCode, Process } from "./process/index.ts";
 export { Island } from "./island/index.ts";
 export type { Handle } from "./island/index.ts";
+export { Layouts } from "./slice/index.ts";
 export type { SortLayout } from "./slice/index.ts";

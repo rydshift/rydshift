@@ -277,10 +277,20 @@ impl<'a> TsCodegen<'_, 'a> {
         let methods = trait_item.methods.iter().filter_map(|method| {
             let symbol = self.krate.symbols.get(method.symbol)?;
             let (generics, renaming) = renamed_apart(&method.generics, &outer);
+            // Each parameter that stands for a callable is written as its signature.
+            let callables = self.own_callables(Some(&trait_item.generics), &generics);
+            let inlined = |ty: &Type| {
+                ty.with_parameters(&|parameter| {
+                    callables
+                        .iter()
+                        .find(|(id, _)| id == parameter)
+                        .map(|(_, callable)| callable.clone())
+                })
+            };
             let mut params: Vec<JsParam<'a>> = method
                 .params
                 .iter()
-                .map(|ty| renamed(ty, &renaming))
+                .map(|ty| inlined(&renamed(ty, &renaming)))
                 .enumerate()
                 .map(|(index, ty)| JsParam {
                     name: format!("arg{index}"),
@@ -291,13 +301,23 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
                 .collect();
             // What the method takes for the generics it declares itself.
-            let own = self.member_generics(
+            let mut own = self.member_generics(
                 &generics,
                 &|own_bound| substitute_trait_ref(own_bound, trait_item, bound),
                 trait_item.generics.bounds.len(),
                 Self::glue_parameter_count(&trait_item.generics),
+                &self.required_layouts(method.symbol),
             );
-            // A parameter that stands for a callable is one of its signature.
+            let selected_callables: Vec<_> = callables
+                .iter()
+                .map(|(parameter, callable)| {
+                    (
+                        parameter.clone(),
+                        substitute_trait_type(callable, trait_item, bound),
+                    )
+                })
+                .collect();
+            self.inline_callables(&mut own, &selected_callables);
             let type_params = self.callable_type_params(
                 &own.type_params,
                 Some(&trait_item.generics),
@@ -312,7 +332,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 type_params,
                 params,
                 self.compile_type(&substitute_trait_type(
-                    &renamed(&method.output, &renaming),
+                    &inlined(&renamed(&method.output, &renaming)),
                     trait_item,
                     bound,
                 )),

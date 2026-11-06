@@ -1,0 +1,160 @@
+// The layout of a type as rustc composes it of its parts' (`rustc_abi::layout`, at the pinned
+// toolchain): its size, which its sorts read, and what composing reads of it (its alignment, its
+// largest niche, whether it has a value). Generic code composes the layout of a type built of
+// those it is handed, as rustc would of the same parts, for a target whose integers align to
+// their size and whose aggregates align to a byte at least.
+
+/**
+ * A scalar's values that are no value of its type, which an enum around it may use as tags:
+ * rustc's `Niche`, its valid values `start..=end` wrapping within `bytes` bytes, at `offset`.
+ */
+export interface LayoutNiche {
+	readonly offset: number;
+	readonly bytes: number;
+	readonly start: bigint;
+	readonly end: bigint;
+}
+
+/** What composing reads of a type's layout: rustc's `LayoutData`, as far as its size, its alignment and its niche follow from it. */
+export interface RustLayout {
+	readonly size: number;
+	readonly align: number;
+	readonly niche?: LayoutNiche;
+	readonly uninhabited?: true;
+}
+
+/** The largest value of `bytes` bytes, unsigned. */
+export function nicheMax(bytes: number): bigint {
+	return (1n << BigInt(bytes * 8)) - 1n;
+}
+
+/** How many values of `niche`'s scalar are no value of its type. */
+export function nicheAvailable(niche: LayoutNiche): bigint {
+	return (niche.start - (niche.end + 1n)) & nicheMax(niche.bytes);
+}
+
+/** The niche of a scalar at `offset` with the valid values `start..=end`, where it has any. */
+export function nicheOf(offset: number, bytes: number, start: bigint, end: bigint): LayoutNiche | undefined {
+	const niche = { offset, bytes, start, end };
+	return nicheAvailable(niche) > 0n ? niche : undefined;
+}
+
+/** `value`, a value of `bytes` bytes, as the signed integer of that width it is. */
+export function signExtended(value: bigint, bytes: number): bigint {
+	return BigInt.asIntN(bytes * 8, value);
+}
+
+function magnitude(value: bigint): bigint {
+	return value < 0n ? -value : value;
+}
+
+/**
+ * `Niche::reserve`: the first of `count` values taken for tags, and the scalar's valid values
+ * with them, where it has that many.
+ */
+export function reserveNiche(niche: LayoutNiche, count: bigint): { readonly start: bigint; readonly niche: LayoutNiche } | undefined {
+	const max = nicheMax(niche.bytes);
+	const available = (niche.start - niche.end - 1n) & max;
+	if (count > available) return undefined;
+	const moveStart = () => {
+		const moved = (niche.start - count) & max;
+		return { start: moved, niche: { ...niche, start: moved } };
+	};
+	const moveEnd = () => {
+		const first = (niche.end + 1n) & max;
+		const moved = (niche.end + count) & max;
+		return { start: first, niche: { ...niche, end: moved } };
+	};
+	const distanceEndZero = max - niche.end;
+	if (count === 1n && !(niche.start === 0n && niche.end === 1n)) {
+		const nextUp = magnitude(signExtended((niche.end + 1n) & max, niche.bytes));
+		const nextDown = magnitude(signExtended((niche.start - 1n) & max, niche.bytes));
+		return nextDown <= nextUp ? moveStart() : moveEnd();
+	}
+	if (niche.start > niche.end) return moveEnd();
+	if (niche.start <= distanceEndZero) return count <= niche.start ? moveStart() : moveEnd();
+	const moved = (niche.end + count) & max;
+	const overshotZero = moved >= 1n && moved <= niche.end;
+	return overshotZero ? moveStart() : moveEnd();
+}
+
+/** A layout of `size` and `align`, with its niche and whether it has no value where it has either. */
+export function rustLayout(size: number, align: number, niche: LayoutNiche | undefined, uninhabited: boolean): RustLayout {
+	if (niche === undefined) return uninhabited ? { size, align, uninhabited } : { size, align };
+	return uninhabited ? { size, align, niche, uninhabited } : { size, align, niche };
+}
+
+/** `[element; count]`. */
+export function arrayLayout(element: RustLayout, count: number): RustLayout {
+	return rustLayout(
+		element.size * count,
+		element.align,
+		count === 0 ? undefined : element.niche,
+		element.uninhabited === true && count !== 0,
+	);
+}
+
+/**
+ * The same, its niche hidden: what an `UnsafeCell` holds, which may change behind a shared
+ * reference, so no enum may tag itself in it.
+ */
+export function withoutNiche(layout: RustLayout): RustLayout {
+	return rustLayout(layout.size, layout.align, undefined, layout.uninhabited === true);
+}
+
+/** An integer of the target as a tag or a discriminant, by its width in bytes: rustc's `Integer`. */
+export type LayoutInteger = 1 | 2 | 4 | 8 | 16;
+
+/** The smallest integer that holds `value`, unsigned. */
+export function fittingUnsigned(value: bigint): LayoutInteger {
+	if (value <= 0xffn) return 1;
+	if (value <= 0xffffn) return 2;
+	if (value <= 0xffff_ffffn) return 4;
+	if (value <= 0xffff_ffff_ffff_ffffn) return 8;
+	return 16;
+}
+
+/** The smallest integer that holds `value`, signed. */
+export function fittingSigned(value: bigint): LayoutInteger {
+	if (value >= -0x80n && value <= 0x7fn) return 1;
+	if (value >= -0x8000n && value <= 0x7fffn) return 2;
+	if (value >= -0x8000_0000n && value <= 0x7fff_ffffn) return 4;
+	if (value >= -0x8000_0000_0000_0000n && value <= 0x7fff_ffff_ffff_ffffn) return 8;
+	return 16;
+}
+
+/** The integer aligned to `align` and as wide, where there is one. */
+export function alignedInteger(align: number): LayoutInteger | undefined {
+	switch (align) {
+		case 1:
+		case 2:
+		case 4:
+		case 8:
+		case 16:
+			return align;
+		default:
+			return undefined;
+	}
+}
+
+/** A type's `#[repr]`, as far as its layout follows from it. */
+export interface LayoutRepr {
+	readonly c?: true;
+	/** The integer of an enum's discriminant a `repr` names, and whether it is signed. */
+	readonly int?: { readonly integer: LayoutInteger; readonly signed: boolean };
+	readonly pack?: number;
+	readonly align?: number;
+}
+
+/** `repr(Rust)`. */
+export const REPR_RUST: LayoutRepr = {};
+
+/** Whether a `repr` fixes the order of a struct's fields and an enum's layout. */
+export function fixesLayout(repr: LayoutRepr): boolean {
+	return repr.c === true || repr.int !== undefined;
+}
+
+/** Rounds `size` up to a multiple of `align`. */
+export function aligned(size: number, align: number): number {
+	return Math.ceil(size / align) * align;
+}

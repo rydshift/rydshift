@@ -275,6 +275,13 @@ function tree(): BTreeMap<Noisy, Noisy> {
 		s6
 	] satisfies [Noisy, Noisy][], impl5, impl2, {
 		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: false,
 		freeze: true,
 		name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
@@ -432,6 +439,13 @@ export function main(): undefined {
 			}
 			const hashed: ArrayIter<[Noisy, Noisy]> = HashMap.intoIter(HashMap.from([[held, s] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl6, impl2, {
 				size: 32,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
 				copy: false,
 				freeze: true,
 				name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
@@ -720,6 +734,13 @@ export function main(): undefined {
 											}
 											const hashed2: HashMap<Noisy, Noisy, RandomState> = HashMap.from([[held2, s2] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl6, impl2, {
 												size: 32,
+												align: 8,
+												niche: {
+													offset: 0,
+													bytes: 8,
+													start: 1n,
+													end: 18446744073709551615n
+												},
 												copy: false,
 												freeze: true,
 												name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
@@ -784,6 +805,13 @@ export function main(): undefined {
 															}
 															const hashed3: HashMap<Noisy, Noisy, RandomState> = HashMap.from([[held3, s3] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl6, impl2, {
 																size: 32,
+																align: 8,
+																niche: {
+																	offset: 0,
+																	bytes: 8,
+																	start: 1n,
+																	end: 18446744073709551615n
+																},
 																copy: false,
 																freeze: true,
 																name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
@@ -817,6 +845,13 @@ export function main(): undefined {
 																	print(v11);
 																	const lengths: number[] = Iter.collectVec(Iter.map(BTreeMap.intoValues(BTreeMap.from([[1, "one"] satisfies [number, string], [2, "three"] satisfies [number, string]] satisfies [number, string][], I32.Ord, I32.PartialEq, {
 																		size: 32,
+																		align: 8,
+																		niche: {
+																			offset: 8,
+																			bytes: 8,
+																			start: 0n,
+																			end: 9223372036854775807n
+																		},
 																		copy: false,
 																		freeze: true,
 																		name: "(i32, alloc::string::String)",
@@ -841,6 +876,13 @@ export function main(): undefined {
 																	print(v12);
 																	const sum: number = Iter.sum(BTreeMap.intoKeys(BTreeMap.from([[3, "c"] satisfies [number, string], [1, "a"] satisfies [number, string]] satisfies [number, string][], U32.Ord, U32.PartialEq, {
 																		size: 8,
+																		align: 4,
+																		niche: {
+																			offset: 4,
+																			bytes: 4,
+																			start: 0n,
+																			end: 1114111n
+																		},
 																		copy: true,
 																		freeze: true,
 																		name: "(u32, char)",
@@ -1095,6 +1137,13 @@ export function panicCaseOtherHalfPanics(): undefined {
 	}
 	const map: BTreeMap<Noisy, Loud> = BTreeMap.from([held3, s3] satisfies [Noisy, Loud][], impl5, impl2, {
 		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: false,
 		freeze: true,
 		name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Loud)",

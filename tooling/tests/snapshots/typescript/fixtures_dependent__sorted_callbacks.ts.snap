@@ -1,0 +1,460 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, U8, U32, U64, Char, Str, Fmt, Closure, print, Vec, unwinding, continued, continueUnwinding, Tuple, Range, RangeFrom, Iter } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Formatter, OrderingType, SortLayout, ArrayIter } from "@rydshift/mirror";
+import { byKey } from "./deps/fixtures_dependency_base-0.1.0/index.ts";
+function dropGlue0<T>(value: [T, () => number], drop0?: (value: T) => void): void {
+	let failure!: unknown;
+	try {
+		if (drop0 !== void 0) {
+			drop0(value[0]);
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		Closure.drop(value[1]);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue1<T>(value: [T, number], drop0?: (value: T) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value[0]);
+	}
+}
+function dropGlue2<T>(value: [T, number][], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element, drop0);
+	});
+}
+function dropGlue3(value: [number, () => number]): void {
+	Closure.drop(value[1]);
+}
+function dropGlue4(value: [number, () => number][]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue3(element);
+	});
+}
+function callbacks<T>(keys: T[], dictionary1: {
+	readonly clone: (value: T) => T;
+}, layout0: SortLayout | undefined, drop0?: (value: T) => void): [T, () => number][] {
+	return Iter.collectVec(Iter.map(Iter.zip(Vec.iter(keys), RangeFrom.new(0, U8.MAX)), (parameter: [T, number]): [T, () => number] => {
+		let key!: T;
+		let position!: number;
+		const patternValue = parameter;
+		true && (key = patternValue[0], true) && (position = patternValue[1], true);
+		const position2: number = position;
+		const callback: () => number = (): number => {
+			return U8.wrappingMul(position2, 10);
+		};
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				const s: T = dictionary1.clone(key);
+				live = false;
+				return [s, callback] satisfies [T, () => number];
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						Closure.drop(callback);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						Closure.drop(callback);
+					}
+				}
+			}
+		}
+	}), (value: [T, () => number]): void => {
+		dropGlue0(value, drop0);
+	});
+}
+function called<T>(keys: T[], dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T) => boolean;
+}, dictionary4: {
+	readonly clone: (value: T) => T;
+}, dictionary5: {
+	readonly fmt: (value: T, formatter: Formatter) => unknown;
+}, layout0: SortLayout, drop0?: (value: T) => void): undefined {
+	const held2: ArrayIter<[T, () => number]> = Vec.intoIter(byKey<T>(callbacks<T>(keys, dictionary4, layout0, drop0), dictionary1, dictionary2, dictionary3, layout0, drop0), (value: [T, () => number]): void => {
+		dropGlue0(value, drop0);
+	});
+	let s2!: (arg0: [T, () => number]) => [T, number];
+	let live3 = true;
+	{
+		let unwound4 = false;
+		try {
+			s2 = (parameter: [T, () => number]): [T, number] => {
+				let moved = false;
+				let moved2 = false;
+				moved = true;
+				moved2 = true;
+				let key!: T;
+				let live = false;
+				let callback!: () => number;
+				const patternValue = parameter;
+				true && (key = patternValue[0], live = true, true) && (callback = patternValue[1], true);
+				{
+					let unwound3 = false;
+					try {
+						{
+							let unwound2 = false;
+							try {
+								live = false;
+								const held: T = key;
+								let s!: number;
+								let live2 = true;
+								{
+									let unwound = false;
+									try {
+										s = callback();
+										live2 = false;
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
+											if (live2) {
+												if (drop0 !== void 0) {
+													drop0(held);
+												}
+											}
+										});
+										throw thrown;
+									} finally {
+										if (!unwound) {
+											if (live2) {
+												if (drop0 !== void 0) {
+													drop0(held);
+												}
+											}
+										}
+									}
+								}
+								return [held, s] satisfies [T, number];
+							} catch (thrown2) {
+								unwound2 = true;
+								unwinding(thrown2, () => {
+									let failure!: unknown;
+									try {
+										Closure.drop(callback);
+									} catch (error) {
+										failure = continued(failure, error);
+									}
+									try {
+										if (live) {
+											if (drop0 !== void 0) {
+												drop0(key);
+											}
+										}
+									} catch (error2) {
+										failure = continued(failure, error2);
+									}
+									if (failure !== void 0) {
+										throw continueUnwinding(failure);
+									}
+								});
+								throw thrown2;
+							} finally {
+								if (!unwound2) {
+									let failure!: unknown;
+									try {
+										Closure.drop(callback);
+									} catch (error) {
+										failure = continued(failure, error);
+									}
+									try {
+										if (live) {
+											if (drop0 !== void 0) {
+												drop0(key);
+											}
+										}
+									} catch (error2) {
+										failure = continued(failure, error2);
+									}
+									if (failure !== void 0) {
+										throw continueUnwinding(failure);
+									}
+								}
+							}
+						}
+					} catch (thrown3) {
+						unwound3 = true;
+						unwinding(thrown3, () => {
+							{
+								if (!moved) {
+									if (drop0 !== void 0) {
+										drop0(parameter[0]);
+									}
+								}
+								if (!moved2) {
+									Closure.drop(parameter[1]);
+								}
+							}
+						});
+						throw thrown3;
+					} finally {
+						if (!unwound3) {
+							{
+								if (!moved) {
+									if (drop0 !== void 0) {
+										drop0(parameter[0]);
+									}
+								}
+								if (!moved2) {
+									Closure.drop(parameter[1]);
+								}
+							}
+						}
+					}
+				}
+			};
+			live3 = false;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live3) {
+					Iter.drop(held2);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live3) {
+					Iter.drop(held2);
+				}
+			}
+		}
+	}
+	const shown: [T, number][] = Iter.collectVec(Iter.map(held2, s2), (value: [T, number]): void => {
+		dropGlue1(value, drop0);
+	});
+	{
+		let unwound5 = false;
+		try {
+			let v!: Arguments;
+			const args: [[T, number][]] = [shown] satisfies [[T, number][]];
+			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[T, number]>([dictionary5, U8.Debug])).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue2(shown, drop0);
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				dropGlue2(shown, drop0);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const first: () => number = (): number => {
+		return 1;
+	};
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			const second: () => number = (): number => {
+				return 2;
+			};
+			let live2 = true;
+			{
+				let unwound3 = false;
+				try {
+					const s2: [number, () => number][] = Vec.new() satisfies [number, () => number][];
+					live = false;
+					const held: [number, () => number] = [2, first] satisfies [number, () => number];
+					let s!: [number, () => number];
+					let live3 = true;
+					{
+						let unwound = false;
+						try {
+							live2 = false;
+							s = [1, second] satisfies [number, () => number];
+							live3 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live3) {
+									dropGlue3(held);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live3) {
+									dropGlue3(held);
+								}
+							}
+						}
+					}
+					const sorted: [number, () => number][] = byKey<number>([held, s] satisfies [number, () => number][], I32.Ord, I32.PartialOrd, I32.PartialEq, {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "i32",
+						identity: "a77070c6165673104bf2e9da707ee6e0"
+					});
+					{
+						let unwound2 = false;
+						try {
+							const shown: [number, number][] = Iter.collectVec(Iter.map(Vec.iter(sorted), (parameter: [number, () => number]): [number, number] => {
+								let key!: number;
+								let callback!: () => number;
+								const patternValue = parameter;
+								true && (key = patternValue[0], true) && (callback = patternValue[1], true);
+								return [key, callback()] satisfies [number, number];
+							}));
+							let v!: Arguments;
+							const args: [[number, number][]] = [shown] satisfies [[number, number][]];
+							const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, U8.Debug])).fmt)] satisfies Argument[];
+							v = Fmt.compose(["", "\n"], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v);
+							called<number>([
+								3,
+								1,
+								2,
+								1,
+								3
+							] satisfies number[], U8.Ord, U8.PartialOrd, U8.PartialEq, U8.Clone, U8.Debug, {
+								size: 1,
+								align: 1,
+								copy: true,
+								freeze: true,
+								name: "u8",
+								identity: "cfb1622e7734f8af272d8d182905dc25"
+							});
+							called<string>(Vec.map([
+								"pear",
+								"fig",
+								"pear",
+								"apple"
+							] satisfies string[], (argument0_: string): string => {
+								return argument0_;
+							}), Str.Ord, Str.PartialOrd, Str.PartialEq, Str.Clone, Str.Debug, {
+								size: 24,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 0n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								name: "alloc::string::String",
+								identity: "90c70f3e06d18d6052b04a255d7175ff"
+							});
+							called<[bigint, string]>([
+								[2n, "b"] satisfies [bigint, string],
+								[1n, "z"] satisfies [bigint, string],
+								[2n, "a"] satisfies [bigint, string]
+							] satisfies [bigint, string][], Tuple.Ord<[bigint, string]>([U64.Ord, Char.Ord]), Tuple.PartialOrd<[bigint, string]>([U64.PartialOrd, Char.PartialOrd]), Tuple.PartialEq<[bigint, string]>([U64.PartialEq, Char.PartialEq]), Tuple.Clone<[bigint, string]>([U64.Clone, Char.Clone]), Tuple.Debug<[bigint, string]>([U64.Debug, Char.Debug]), {
+								size: 16,
+								align: 8,
+								niche: {
+									offset: 8,
+									bytes: 4,
+									start: 0n,
+									end: 1114111n
+								},
+								copy: true,
+								freeze: true,
+								name: "(u64, char)",
+								identity: "4ade186365c0b8bd627fa59ee2a48e2d"
+							});
+							const many: number[] = Iter.collectVec(Iter.map(Range.new(0, 40), (value: number): number => {
+								return U32.rem(U32.wrappingMul(value, 7), 5);
+							}));
+							called<number>(many, U32.Ord, U32.PartialOrd, U32.PartialEq, U32.Clone, U32.Debug, {
+								size: 4,
+								align: 4,
+								copy: true,
+								freeze: true,
+								name: "u32",
+								identity: "79f19461b401588885a89e43144b08f1"
+							});
+							return;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								dropGlue4(sorted);
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								dropGlue4(sorted);
+							}
+						}
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live2) {
+							Closure.drop(second);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live2) {
+							Closure.drop(second);
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					Closure.drop(first);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					Closure.drop(first);
+				}
+			}
+		}
+	}
+}

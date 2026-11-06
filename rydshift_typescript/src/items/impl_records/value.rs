@@ -107,6 +107,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 &TraitRef::clone,
                 implementation.generics.bounds.len(),
                 impl_glue,
+                &self.met_required(function.symbol),
             );
             if declared.is_some_and(|method| {
                 self.member_shape(&method.generics) != self.member_shape(&function.generics)

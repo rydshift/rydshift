@@ -848,6 +848,13 @@ export function main(): undefined {
 																							marker("deque drain dropped");
 																							let map: HashMap<Noisy, Noisy, RandomState> = HashMap.new(impl3, impl6, {
 																								size: 32,
+																								align: 8,
+																								niche: {
+																									offset: 0,
+																									bytes: 8,
+																									start: 1n,
+																									end: 18446744073709551615n
+																								},
 																								copy: false,
 																								freeze: true,
 																								name: "(fixtures::collection_drops::Noisy, fixtures::collection_drops::Noisy)",
@@ -943,6 +950,13 @@ export function main(): undefined {
 																									marker("hash clear");
 																									let map2: HashMap<Noisy, Noisy, RandomState> = HashMap.new(impl3, impl6, {
 																										size: 32,
+																										align: 8,
+																										niche: {
+																											offset: 0,
+																											bytes: 8,
+																											start: 1n,
+																											end: 18446744073709551615n
+																										},
 																										copy: false,
 																										freeze: true,
 																										name: "(fixtures::collection_drops::Noisy, fixtures::collection_drops::Noisy)",
@@ -1245,6 +1259,13 @@ export function main(): undefined {
 																																			marker("btree key glue");
 																																			let hashSet: HashSet<Noisy, RandomState> = HashSet.new(impl3, impl6, {
 																																				size: 16,
+																																				align: 8,
+																																				niche: {
+																																					offset: 0,
+																																					bytes: 8,
+																																					start: 1n,
+																																					end: 18446744073709551615n
+																																				},
 																																				copy: false,
 																																				freeze: true,
 																																				name: "fixtures::collection_drops::Noisy",
@@ -1300,6 +1321,13 @@ export function main(): undefined {
 																																							marker("set clear");
 																																							let left: BTreeSet<Noisy> = BTreeSet.from([{ 0: "set-append-same" } satisfies Noisy] satisfies Noisy[], impl4, impl7, impl6, {
 																																								size: 16,
+																																								align: 8,
+																																								niche: {
+																																									offset: 0,
+																																									bytes: 8,
+																																									start: 1n,
+																																									end: 18446744073709551615n
+																																								},
 																																								copy: false,
 																																								freeze: true,
 																																								name: "fixtures::collection_drops::Noisy",
@@ -1310,6 +1338,13 @@ export function main(): undefined {
 																																								try {
 																																									let right: BTreeSet<Noisy> = BTreeSet.from([{ 0: "set-append-same" } satisfies Noisy] satisfies Noisy[], impl4, impl7, impl6, {
 																																										size: 16,
+																																										align: 8,
+																																										niche: {
+																																											offset: 0,
+																																											bytes: 8,
+																																											start: 1n,
+																																											end: 18446744073709551615n
+																																										},
 																																										copy: false,
 																																										freeze: true,
 																																										name: "fixtures::collection_drops::Noisy",

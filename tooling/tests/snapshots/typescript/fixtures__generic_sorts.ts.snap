@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, U64, Usize, Char, Fmt, Dyn, print, Vec, some, unwrapSome, unwinding, Option, Result, Tuple, Range, RangeFrom, ref, deref, BTreeSet, Reverse, RangeTo, Iter } from "@rydshift/mirror";
+import { I32, U8, U32, U64, Usize, Char, Fmt, Dyn, print, Vec, some, unwrapSome, unwinding, Option, Result, Tuple, Range, RangeFrom, ref, deref, BTreeSet, Reverse, RangeTo, Iter, Layouts } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -299,7 +299,7 @@ function sortedPairs<T>(values: T[], dictionary1: {
 	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
 }, dictionary3: {
 	readonly eq: (left: T, right: T) => boolean;
-}, layout0: SortLayout, layout1: SortLayout | undefined, drop0?: (value: T) => void): T[] {
+}, layout0: SortLayout, drop0?: (value: T) => void): T[] {
 	let live = true;
 	{
 		let unwound6 = false;
@@ -336,7 +336,14 @@ function sortedPairs<T>(values: T[], dictionary1: {
 			{
 				let unwound5 = false;
 				try {
-					Vec.sortUnstable(pairs, Tuple.PartialOrd<[T, number]>([dictionary2, U32.PartialOrd]), layout0);
+					Vec.sortUnstable(pairs, Tuple.PartialOrd<[T, number]>([dictionary2, U32.PartialOrd]), Layouts.tuple([layout0, {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "u32",
+						identity: "79f19461b401588885a89e43144b08f1"
+					}]));
 					live3 = false;
 					const held2: ArrayIter<[T, number]> = Vec.intoIter(pairs, (value: [T, number]): void => {
 						dropGlue1(value, drop0);
@@ -491,7 +498,14 @@ function sortedThrough<T>(values: T[], dictionary1: {
 			}
 			return sorted<[T, number]>(Iter.collectVec(Iter.zip(held, s), (value: [T, number]): void => {
 				dropGlue3(value, drop0);
-			}), Tuple.Ord<[T, number]>([dictionary1, Usize.Ord]), Tuple.PartialOrd<[T, number]>([dictionary2, Usize.PartialOrd]), Tuple.PartialEq<[T, number]>([dictionary3, Usize.PartialEq]), layout0, (value: [T, number]): void => {
+			}), Tuple.Ord<[T, number]>([dictionary1, Usize.Ord]), Tuple.PartialOrd<[T, number]>([dictionary2, Usize.PartialOrd]), Tuple.PartialEq<[T, number]>([dictionary3, Usize.PartialEq]), Layouts.tuple([layout0, {
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "usize",
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+			}]), (value: [T, number]): void => {
 				dropGlue3(value, drop0);
 			});
 		} catch (thrown2) {
@@ -528,8 +542,28 @@ function sortedOptions<T>(values: Option<T>[], dictionary1: {
 			{
 				let unwound = false;
 				try {
-					Vec.selectNthUnstable(values2, 0, Option.PartialOrd(dictionary2), layout0);
-					Vec.sort(values2, Option.PartialOrd(dictionary2), layout0);
+					Vec.selectNthUnstable(values2, 0, Option.PartialOrd(dictionary2), Layouts.enumeration([[], [layout0]], [0n, 1n], {
+						repr: {},
+						hidesNiche: false,
+						copy: [layout0],
+						freeze: [layout0],
+						name: [
+							"core::option::Option<",
+							layout0,
+							">"
+						]
+					}));
+					Vec.sort(values2, Option.PartialOrd(dictionary2), Layouts.enumeration([[], [layout0]], [0n, 1n], {
+						repr: {},
+						hidesNiche: false,
+						copy: [layout0],
+						freeze: [layout0],
+						name: [
+							"core::option::Option<",
+							layout0,
+							">"
+						]
+					}));
 					live2 = false;
 					return values2;
 				} catch (thrown) {
@@ -575,7 +609,16 @@ function sortedReferences<T>(values: T[], dictionary1: {
 	let references: T[] = Iter.collectVec(Vec.iter(values));
 	Vec.sortUnstableByKey(references, (value: T): Reverse<T> => {
 		return Reverse.new(value);
-	}, Reverse.PartialOrd(dictionary2), layout0);
+	}, Reverse.PartialOrd(dictionary2), Layouts.laid({
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		}
+	}, true, true, ["&", layout0]));
 	return references;
 }
 function cached<
@@ -588,14 +631,28 @@ function cached<
 	readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
 }, dictionary5: {
 	readonly eq: (left: K, right: K) => boolean;
-}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: K) => void, drop2?: (value: Parameter2) => void): undefined {
+}, layout0: SortLayout, drop0?: (value: T) => void, drop1?: (value: K) => void, drop2?: (value: Parameter2) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			const s: T[] | SliceMut<T> = values;
 			live = false;
-			Vec.sortByCachedKey(s, key, dictionary4, layout0, layout1, drop1);
+			Vec.sortByCachedKey(s, key, dictionary4, Layouts.tuple([layout0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1"
+			}]), Layouts.tuple([layout0, {
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "usize",
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+			}]), drop1);
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -704,7 +761,7 @@ export function arrange2<
 	readonly eq: (left: U, right: U) => boolean;
 }, layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): undefined {
 	Vec.sort(self.v[0], dictionary3, layout0);
-	Vec.sortUnstable(self.v[1], Tuple.PartialOrd<[U, T]>([dictionary6, dictionary3]), layout1);
+	Vec.sortUnstable(self.v[1], Tuple.PartialOrd<[U, T]>([dictionary6, dictionary3]), Layouts.tuple([layout1, layout0]));
 	return;
 }
 export function impl8<
@@ -785,6 +842,7 @@ export function impl9(supertrait0: {
 		ranked: (arg0: Loud[]) => {
 			return ranked<Loud>(arg0, supertrait0, impl4, impl2, record, {
 				size: 4,
+				align: 4,
 				copy: false,
 				freeze: true,
 				name: "fixtures::generic_sorts::Loud",
@@ -811,7 +869,17 @@ export function impl10<T>(dictionary1: {
 } {
 	const record2 = {
 		ranked: (arg0: Option<T>[]) => {
-			return ranked<Option<T>>(arg0, supertrait0, Option.PartialOrd(dictionary2), Option.PartialEq(dictionary3), record2, layout0, (value: Option<T>): void => {
+			return ranked<Option<T>>(arg0, supertrait0, Option.PartialOrd(dictionary2), Option.PartialEq(dictionary3), record2, Layouts.enumeration([[], [layout0]], [0n, 1n], {
+				repr: {},
+				hidesNiche: false,
+				copy: [layout0],
+				freeze: [layout0],
+				name: [
+					"core::option::Option<",
+					layout0,
+					">"
+				]
+			}), (value: Option<T>): void => {
 				dropGlue5(value, drop0);
 			});
 		},
@@ -857,6 +925,7 @@ export function main(): undefined {
 	let v!: Arguments;
 	const args: [number[]] = [sorted<number>(scrambled(30), U32.Ord, U32.PartialOrd, U32.PartialEq, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
@@ -880,6 +949,7 @@ export function main(): undefined {
 		return { 0: argument0 };
 	})), impl5, impl4, impl2, {
 		size: 4,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::generic_sorts::Loud",
@@ -905,6 +975,13 @@ export function main(): undefined {
 		return pair[0];
 	}, U32.Ord, U32.PartialOrd, U32.PartialEq, {
 		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
 		copy: true,
 		freeze: true,
 		name: "(u32, char)",
@@ -948,6 +1025,7 @@ export function main(): undefined {
 		return U64.Ord.cmp(Vec.index(left, 1), Vec.index(right, 1));
 	}, {
 		size: 104,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "[u64; 13]",
@@ -955,6 +1033,7 @@ export function main(): undefined {
 	});
 	unstable<bigint[]>(wide, Vec.Ord(U64.Ord), Vec.PartialOrd(U64.PartialOrd), Vec.PartialEq(U64.PartialEq), {
 		size: 104,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "[u64; 13]",
@@ -994,6 +1073,7 @@ export function main(): undefined {
 	let v5!: Arguments;
 	const args9: [number[]] = [throughClosure<number>(scrambled(25), U32.Ord, U32.PartialOrd, U32.PartialEq, U32.Clone, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
@@ -1017,6 +1097,7 @@ export function main(): undefined {
 	})) } satisfies Stack<Loud>;
 	Stack.arrange<Loud>(stack, impl5, impl4, impl2, {
 		size: 4,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::generic_sorts::Loud",
@@ -1044,13 +1125,8 @@ export function main(): undefined {
 	};
 	let v7!: Arguments;
 	const args13: [Loud[]] = [sortedPairs<Loud>(loud(6), impl5, impl4, impl2, {
-		size: 8,
-		copy: false,
-		freeze: true,
-		name: "(fixtures::generic_sorts::Loud, u32)",
-		identity: "958db4c1b1214f2528631b587c142437"
-	}, {
 		size: 4,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::generic_sorts::Loud",
@@ -1071,11 +1147,12 @@ export function main(): undefined {
 	print(v7);
 	let v8!: Arguments;
 	const args15: [[Loud, number][]] = [sortedThrough<Loud>(loud(5), impl5, impl4, impl2, {
-		size: 16,
+		size: 4,
+		align: 4,
 		copy: false,
 		freeze: true,
-		name: "(fixtures::generic_sorts::Loud, usize)",
-		identity: "6eec105057f768c4fec1d874e3e06f75"
+		name: "fixtures::generic_sorts::Loud",
+		identity: "386efe1307400b794c8af5ad67eb18eb"
 	})] satisfies [[Loud, number][]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Tuple.Debug<[Loud, number]>([impl0, Usize.Debug])).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
@@ -1094,11 +1171,12 @@ export function main(): undefined {
 	const args17: [Option<Loud>[]] = [sortedOptions<Loud>(Iter.collectVec(Iter.chain(Iter.map(Vec.intoIter(loud(5)), (value3: Loud): Option<Loud> => {
 		return some(value3);
 	}), [null] satisfies Option<Loud>[])), impl5, impl4, impl2, {
-		size: 8,
+		size: 4,
+		align: 4,
 		copy: false,
 		freeze: true,
-		name: "core::option::Option<fixtures::generic_sorts::Loud>",
-		identity: "ac25212c1b7a852a6de0cb4c0c4023b0"
+		name: "fixtures::generic_sorts::Loud",
+		identity: "386efe1307400b794c8af5ad67eb18eb"
 	})] satisfies [Option<Loud>[]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(Option.Debug(impl0)).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
@@ -1116,11 +1194,12 @@ export function main(): undefined {
 	const referenced: Loud[] = loud(6);
 	let v10!: Arguments;
 	const args19: [Loud[]] = [sortedReferences<Loud>(referenced, impl5, impl4, impl2, {
-		size: 8,
-		copy: true,
+		size: 4,
+		align: 4,
+		copy: false,
 		freeze: true,
-		name: "&fixtures::generic_sorts::Loud",
-		identity: "94828a1f7ee0cfacdb2c98d42d5c18f5"
+		name: "fixtures::generic_sorts::Loud",
+		identity: "386efe1307400b794c8af5ad67eb18eb"
 	})] satisfies [Loud[]];
 	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
@@ -1139,17 +1218,12 @@ export function main(): undefined {
 	cached<Loud, Reverse<number>, (arg0: Loud) => Reverse<number>>(keyed, (value4: Loud): Reverse<number> => {
 		return Reverse.new(U32.rem(value4[0], 7));
 	}, Reverse.Ord(U32.Ord), Reverse.PartialOrd(U32.PartialOrd), Reverse.PartialEq(U32.PartialEq), {
-		size: 8,
+		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
-		name: "(core::cmp::Reverse<u32>, u32)",
-		identity: "2b1e3042d5f6380c71d63585a55948a6"
-	}, {
-		size: 16,
-		copy: true,
-		freeze: true,
-		name: "(core::cmp::Reverse<u32>, usize)",
-		identity: "cc012a1026762ea51ea72067f139d22a"
+		name: "core::cmp::Reverse<u32>",
+		identity: "d7b5be1eb993546ddcc2343c1fc79520"
 	});
 	let v11!: Arguments;
 	const args21: [number[]] = [Iter.collectVec(Iter.map(Vec.iter(keyed), (value5: Loud): number => {
@@ -1171,6 +1245,7 @@ export function main(): undefined {
 	let v12!: Arguments;
 	const args23: [BTreeSet<Loud>] = [tree<Loud>(loud(5), impl5, impl4, impl2, {
 		size: 4,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::generic_sorts::Loud",
@@ -1192,6 +1267,7 @@ export function main(): undefined {
 	let halved: number[] = scrambled(40);
 	halves<number>(halved, 3, U32.Ord, U32.PartialOrd, U32.PartialEq, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
@@ -1215,6 +1291,7 @@ export function main(): undefined {
 	let arranged: Loud[] = loud(5);
 	arrangeTwice<Loud[]>(arranged, impl7<Loud>(impl5, impl4, impl2, {
 		size: 4,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::generic_sorts::Loud",
@@ -1244,16 +1321,18 @@ export function main(): undefined {
 		both = value7;
 	}), impl8<number, Loud>(U32.Ord, U32.PartialOrd, U32.PartialEq, impl5, impl4, impl2, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
 		identity: "79f19461b401588885a89e43144b08f1"
 	}, {
-		size: 8,
+		size: 4,
+		align: 4,
 		copy: false,
 		freeze: true,
-		name: "(fixtures::generic_sorts::Loud, u32)",
-		identity: "958db4c1b1214f2528631b587c142437"
+		name: "fixtures::generic_sorts::Loud",
+		identity: "386efe1307400b794c8af5ad67eb18eb"
 	}));
 	let v15!: Arguments;
 	const args29: [number[], [Loud, number][]] = [both[0], both[1]] satisfies [number[], [Loud, number][]];
@@ -1303,6 +1382,7 @@ export function main(): undefined {
 	}>[];
 	const vt = impl7<Loud>(impl5, impl4, impl2, {
 		size: 4,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::generic_sorts::Loud",
@@ -1338,6 +1418,7 @@ export function main(): undefined {
 		try {
 			const vt2 = impl7<number>(U32.Ord, U32.PartialOrd, U32.PartialEq, {
 				size: 4,
+				align: 4,
 				copy: true,
 				freeze: true,
 				name: "u32",
@@ -1429,11 +1510,12 @@ export function main(): undefined {
 				null,
 				some(1)
 			] satisfies Option<number>[], impl10<number>(I32.Ord, I32.PartialOrd, I32.PartialEq, Option.Ord(I32.Ord), {
-				size: 8,
+				size: 4,
+				align: 4,
 				copy: true,
 				freeze: true,
-				name: "core::option::Option<i32>",
-				identity: "58007e93074af5c9c2186a3e395e9fab"
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0"
 			}))] satisfies [Option<number>[]];
 			const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(Option.Debug(I32.Debug)).fmt)] satisfies Argument[];
 			v17 = Fmt.compose(["", "\n"], args34, [{
@@ -1451,6 +1533,7 @@ export function main(): undefined {
 			const sort: (arg0: [Loud, number][]) => [Loud, number][] = (argument0: [Loud, number][]): [Loud, number][] => {
 				return sorted<[Loud, number]>(argument0, Tuple.Ord<[Loud, number]>([impl5, U8.Ord]), Tuple.PartialOrd<[Loud, number]>([impl4, U8.PartialOrd]), Tuple.PartialEq<[Loud, number]>([impl2, U8.PartialEq]), {
 					size: 8,
+					align: 4,
 					copy: false,
 					freeze: true,
 					name: "(fixtures::generic_sorts::Loud, u8)",
@@ -1480,6 +1563,7 @@ export function main(): undefined {
 			const args37: [number[][]] = [Iter.collectVec(Iter.map(Vec.intoIter([scrambled(4), scrambled(6)] satisfies number[][]), (argument0: number[]): number[] => {
 				return sorted<number>(argument0, U32.Ord, U32.PartialOrd, U32.PartialEq, {
 					size: 4,
+					align: 4,
 					copy: true,
 					freeze: true,
 					name: "u32",

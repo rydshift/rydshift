@@ -301,6 +301,7 @@ function collections(): undefined {
 		return [key, key] satisfies [number, number];
 	}), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 8,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "(i32, i32)",
@@ -324,6 +325,7 @@ function collections(): undefined {
 	});
 	const set: HashSet<number, RandomState> = Iter.collectHashSet(Range.new(0, 5), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -331,6 +333,7 @@ function collections(): undefined {
 	}, HashMap.WIDE);
 	const other: HashSet<number, RandomState> = Iter.collectHashSet(Range.new(3, 9), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -380,6 +383,7 @@ function collections(): undefined {
 		return [key2, key2] satisfies [number, number];
 	}), I32.Ord, I32.PartialEq, {
 		size: 8,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "(i32, i32)",
@@ -403,6 +407,7 @@ function collections(): undefined {
 	});
 	const ordered: BTreeSet<number> = Iter.collectBTreeSet(Range.new(0, 8), I32.Ord, I32.PartialOrd, I32.PartialEq, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",

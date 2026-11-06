@@ -1197,7 +1197,7 @@ export function main(): undefined {
 	}]);
 	print(v22);
 	let v23!: Arguments;
-	const args45: [boolean] = [below<Cell<number>>(Cell.new(1), Cell.new(2), Cell.PartialOrd(I32.PartialOrd, I32.Clone, I32.Clone), Cell.PartialEq(I32.PartialEq, I32.Clone, I32.Clone))] satisfies [boolean];
+	const args45: [boolean] = [below<Cell<number>>(Cell.new(1), Cell.new(2), Cell.PartialOrd(I32.PartialOrd), Cell.PartialEq(I32.PartialEq))] satisfies [boolean];
 	const args46: Argument[] = [Fmt.arg(args45[0], Bool.Display.fmt)] satisfies Argument[];
 	v23 = Fmt.compose(["", "\n"], args46, [{
 		arg: 0,

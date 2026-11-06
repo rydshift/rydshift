@@ -127,6 +127,13 @@ export function panicCaseDequeIndex(): undefined {
 export function panicCaseMapIndex(): undefined {
 	let map: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, u32)",
@@ -155,6 +162,7 @@ export function panicCaseBtreeIndex(): undefined {
 		return [key, key] satisfies [number, number];
 	}), U32.Ord, U32.PartialEq, {
 		size: 8,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",

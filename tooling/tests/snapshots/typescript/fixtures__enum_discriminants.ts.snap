@@ -248,6 +248,13 @@ export function main(): undefined {
 	const slice: Level[] = sorted;
 	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), impl7, {
 		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 2n,
+			end: 10n
+		},
 		copy: true,
 		freeze: true,
 		name: "fixtures::enum_discriminants::Level",
@@ -557,6 +564,7 @@ export function main(): undefined {
 		return enum_16.tag === "Circle" ? 0 : enum_16.tag === "Square" ? 1 : 2;
 	}), Isize.Hash, Isize.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "core::mem::Discriminant<fixtures::enum_discriminants::Shape>",

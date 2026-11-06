@@ -1327,11 +1327,12 @@ export function main(): undefined {
 	print(v6);
 	let v7!: Arguments;
 	const args13: [number[]] = [SearchTree.values<number>(tree, I32.Ord, I32.PartialOrd, I32.PartialEq, {
-		size: 8,
+		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
-		name: "&i32",
-		identity: "bf167484bafeec4d8f7a3485d060b148"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	})] satisfies [number[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["tree ", "\n"], args14, [{
@@ -1438,11 +1439,12 @@ export function main(): undefined {
 		const args19: [boolean, number[], number] = [
 			SearchTree.remove<number>(tree, value6, I32.Ord, I32.PartialOrd, I32.PartialEq),
 			SearchTree.values<number>(tree, I32.Ord, I32.PartialOrd, I32.PartialEq, {
-				size: 8,
+				size: 4,
+				align: 4,
 				copy: true,
 				freeze: true,
-				name: "&i32",
-				identity: "bf167484bafeec4d8f7a3485d060b148"
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0"
 			}),
 			value6
 		] satisfies [boolean, number[], number];

@@ -6,6 +6,13 @@ import type { Arguments, Argument, Ref, RandomState } from "@rydshift/mirror";
 export function main(): undefined {
 	let scores: HashMap<string, Option<number>, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 4,
+			start: 0n,
+			end: 1n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, core::option::Option<u32>)",

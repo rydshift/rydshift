@@ -326,6 +326,13 @@ function sipped(): undefined {
 		return DefaultHasher.Default.default();
 	}), {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(u32, &str)",
@@ -367,6 +374,7 @@ function sipped(): undefined {
 			let v2!: Arguments;
 			const args3: [number, number[]] = [HashMap.capacity(map), order<number, string, BuildHasherDefault>(map, U32.Clone, U32.Clone, {
 				size: 4,
+				align: 4,
 				copy: true,
 				freeze: true,
 				name: "u32",
@@ -461,6 +469,7 @@ function sipped(): undefined {
 	let v5!: Arguments;
 	const args9: [number[], number] = [order<number, string, BuildHasherDefault>(map, U32.Clone, U32.Clone, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
@@ -553,12 +562,14 @@ function sipped(): undefined {
 		return DefaultHasher.Default.default();
 	})).eq(copy, map), Vec.PartialEq(U32.PartialEq).eq(order<number, string, BuildHasherDefault>(copy, U32.Clone, U32.Clone, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
 		identity: "79f19461b401588885a89e43144b08f1"
 	}), order<number, string, BuildHasherDefault>(map, U32.Clone, U32.Clone, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
@@ -597,6 +608,7 @@ function sipped(): undefined {
 		return DefaultHasher.Default.default();
 	}), {
 		size: 8,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",
@@ -621,6 +633,13 @@ function sipped(): undefined {
 		return DefaultHasher.Default.default();
 	}), {
 		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "&str",
@@ -672,6 +691,13 @@ function sipped(): undefined {
 		return DefaultHasher.Default.default();
 	}), {
 		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "&str",
@@ -711,6 +737,13 @@ function sipped(): undefined {
 function seeded(): undefined {
 	let map: HashMap<string, number, Seeded> = HashMap.withHasher({ seed: 7n } satisfies Seeded, Str.Hash, Str.PartialEq, impl4, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, usize)",
@@ -757,6 +790,7 @@ function seeded(): undefined {
 	print(v);
 	let sized: HashMap<number, undefined, Seeded> = HashMap.withCapacityAndHasher(40, { seed: 99n } satisfies Seeded, U16.Hash, U16.PartialEq, impl4, {
 		size: 2,
+		align: 2,
 		copy: true,
 		freeze: true,
 		name: "(u16, ())",
@@ -893,6 +927,7 @@ function tombstoned(id: number): HashMap<Placed, number, BuildHasherDefault> {
 		return Hasher.of(impl0.default(), impl1);
 	}), {
 		size: 24,
+		align: 8,
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hasher_maps::Placed, u32)",
@@ -1121,6 +1156,7 @@ function tombstones(): undefined {
 				return Hasher.of(impl0.default(), impl1);
 			}), {
 				size: 16,
+				align: 8,
 				copy: false,
 				freeze: true,
 				name: "(fixtures::hasher_maps::Placed, ())",
@@ -1246,6 +1282,7 @@ function tombstones(): undefined {
 function announced(): undefined {
 	let map: HashMap<Placed, undefined, Announced> = HashMap.withHasher({ 0: "dropped" } satisfies Announced, impl11, impl9, impl6, {
 		size: 16,
+		align: 8,
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hasher_maps::Placed, ())",
@@ -1296,6 +1333,7 @@ function announced(): undefined {
 	}
 	let set: HashSet<number, Announced> = HashSet.withHasher({ 0: "consumed" } satisfies Announced, U8.Hash, U8.PartialEq, impl6, {
 		size: 1,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",
@@ -1335,6 +1373,7 @@ function announced(): undefined {
 				return Hasher.of(impl0.default(), impl1);
 			}), {
 				size: 16,
+				align: 8,
 				copy: false,
 				freeze: true,
 				name: "(fixtures::hasher_maps::Placed, ())",
@@ -1463,6 +1502,7 @@ function emptyLookups(): undefined {
 		return Hasher.of(impl0.default(), impl1);
 	}), {
 		size: 24,
+		align: 8,
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hasher_maps::Placed, u32)",
@@ -1652,6 +1692,7 @@ function made<S>(dictionary1: BuildHasher<S>, dictionary2: {
 }, drop0?: (value: S) => void): HashMap<number, number, S> {
 	let map: HashMap<number, number, S> = HashMap.Default<number, number, S>(dictionary2, U32.Hash, U32.PartialEq, dictionary1, {
 		size: 8,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",
@@ -1689,6 +1730,7 @@ function longRun(): undefined {
 		return DefaultHasher.Default.default();
 	}), {
 		size: 8,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",
@@ -1698,6 +1740,7 @@ function longRun(): undefined {
 		return Hasher.of(impl0.default(), impl1);
 	}), {
 		size: 8,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",
@@ -1826,6 +1869,7 @@ export function main(): undefined {
 		return DefaultHasher.Default.default();
 	}), BuildHasherDefault.Default), U32.Clone, U32.Clone, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
@@ -1904,6 +1948,7 @@ export function panicCaseResize(): undefined {
 		return Hasher.of(impl0.default(), impl1);
 	}), {
 		size: 24,
+		align: 8,
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hasher_maps::Placed, u32)",
@@ -1945,6 +1990,7 @@ export function panicCaseClear(): undefined {
 		return DefaultHasher.Default.default();
 	}), {
 		size: 8,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "(u32, fixtures::hasher_maps::panic_case_clear::Loud)",
@@ -1981,6 +2027,7 @@ export function panicCaseClear(): undefined {
 			let v!: Arguments;
 			const args: [number[]] = [order<number, Loud, BuildHasherDefault>(map, U32.Clone, U32.Clone, {
 				size: 4,
+				align: 4,
 				copy: true,
 				freeze: true,
 				name: "u32",

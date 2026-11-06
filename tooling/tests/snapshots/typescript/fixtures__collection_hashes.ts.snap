@@ -23,6 +23,7 @@ export function main(): undefined {
 	let v2!: Arguments;
 	const args3: [[bigint, string[]]] = [recorded<BTreeSet<number>>(BTreeSet.from([2, 1] satisfies number[], U8.Ord, U8.PartialOrd, U8.PartialEq, {
 		size: 1,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",
@@ -44,6 +45,13 @@ export function main(): undefined {
 	let v3!: Arguments;
 	const args5: [[bigint, string[]]] = [recorded<BTreeMap<number, string>>(BTreeMap.from([[1, "a"] satisfies [number, string]] satisfies [number, string][], U8.Ord, U8.PartialEq, {
 		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
 		copy: true,
 		freeze: true,
 		name: "(u8, char)",

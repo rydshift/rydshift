@@ -212,6 +212,7 @@ function items(stop: number): MapIter<[number, number], Option<[number, Noisy]>>
 export function main(): undefined {
 	const found: Option<BTreeMap<number, Noisy>> = Iter.collectOptionBTreeMap(items(9), U32.Ord, U32.PartialEq, {
 		size: 8,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "(u32, fixtures::collect_fallible::Noisy)",
@@ -240,6 +241,7 @@ export function main(): undefined {
 			dropGlue1(found);
 			const stopped: Option<BTreeMap<number, Noisy>> = Iter.collectOptionBTreeMap(items(4), U32.Ord, U32.PartialEq, {
 				size: 8,
+				align: 4,
 				copy: false,
 				freeze: true,
 				name: "(u32, fixtures::collect_fallible::Noisy)",
@@ -265,6 +267,7 @@ export function main(): undefined {
 					print(v2);
 					const stopped2: Option<HashMap<number, Noisy, RandomState>> = Iter.collectOptionHashMap(items(1), U32.Hash, U32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 						size: 8,
+						align: 4,
 						copy: false,
 						freeze: true,
 						name: "(u32, fixtures::collect_fallible::Noisy)",
@@ -294,6 +297,7 @@ export function main(): undefined {
 								some(3)
 							] satisfies Option<number>[], void 0, "positional"), U32.Ord, U32.PartialOrd, U32.PartialEq, {
 								size: 4,
+								align: 4,
 								copy: true,
 								freeze: true,
 								name: "u32",
@@ -316,6 +320,7 @@ export function main(): undefined {
 							print(v4);
 							const hashed: Option<HashSet<number, RandomState>> = Iter.collectOptionHashSet(Vec.intoIter([some(3), null] satisfies Option<number>[], void 0, "positional"), U32.Hash, U32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 								size: 4,
+								align: 4,
 								copy: true,
 								freeze: true,
 								name: "u32",
@@ -435,6 +440,7 @@ export function main(): undefined {
 										ok(1)
 									] satisfies Result<number, string>[]), U32.Ord, U32.PartialOrd, U32.PartialEq, {
 										size: 4,
+										align: 4,
 										copy: true,
 										freeze: true,
 										name: "u32",
@@ -613,6 +619,7 @@ export function main(): undefined {
 												[{ 0: 2 } satisfies Loud, 3] satisfies [Loud, number]
 											] satisfies [Loud, number][]), impl6, impl3, {
 												size: 8,
+												align: 4,
 												copy: false,
 												freeze: true,
 												name: "(fixtures::collect_fallible::Loud, u32)",
@@ -635,6 +642,13 @@ export function main(): undefined {
 											print(v14);
 											const tree2: BTreeMap<Loud, string> = BTreeMap.from([[{ 0: 8 } satisfies Loud, "a"] satisfies [Loud, string], [{ 0: 8 } satisfies Loud, "b"] satisfies [Loud, string]] satisfies [Loud, string][], impl6, impl3, {
 												size: 8,
+												align: 4,
+												niche: {
+													offset: 4,
+													bytes: 4,
+													start: 0n,
+													end: 1114111n
+												},
 												copy: false,
 												freeze: true,
 												name: "(fixtures::collect_fallible::Loud, char)",
@@ -661,6 +675,7 @@ export function main(): undefined {
 												{ 0: 4 } satisfies Loud
 											] satisfies Loud[]), impl6, impl5, impl3, {
 												size: 4,
+												align: 4,
 												copy: false,
 												freeze: true,
 												name: "fixtures::collect_fallible::Loud",

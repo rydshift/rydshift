@@ -1807,6 +1807,7 @@ function collections(): undefined {
 				return [key, { 0: key } satisfies Noisy] satisfies [number, Noisy];
 			}), U8.Ord, U8.PartialEq, {
 				size: 2,
+				align: 1,
 				copy: false,
 				freeze: true,
 				name: "(u8, fixtures::iterator_adapter_drops::Noisy)",
@@ -1912,6 +1913,7 @@ function collections(): undefined {
 						return [key3, { 0: value } satisfies Noisy] satisfies [number, Noisy];
 					}), U8.Ord, U8.PartialEq, {
 						size: 2,
+						align: 1,
 						copy: false,
 						freeze: true,
 						name: "(u8, fixtures::iterator_adapter_drops::Noisy)",
@@ -1946,6 +1948,7 @@ function collections(): undefined {
 								return [key4, { 0: value2 } satisfies Noisy] satisfies [number, Noisy];
 							}), U8.Hash, U8.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 								size: 2,
+								align: 1,
 								copy: false,
 								freeze: true,
 								name: "(u8, fixtures::iterator_adapter_drops::Noisy)",
@@ -1974,6 +1977,7 @@ function collections(): undefined {
 									dropGlue6(hashed);
 									const items3: [number, Noisy][] = Array.from(HashMap.from([[1, { 0: 250 } satisfies Noisy] satisfies [number, Noisy]] satisfies [number, Noisy][], I32.Hash, I32.PartialEq, {
 										size: 8,
+										align: 4,
 										copy: false,
 										freeze: true,
 										name: "(i32, fixtures::iterator_adapter_drops::Noisy)",

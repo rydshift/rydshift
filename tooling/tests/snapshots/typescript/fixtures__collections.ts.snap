@@ -103,6 +103,13 @@ export function vectorEdits(): number[] {
 export function wordCounts(text: string): [string, number][] {
 	let counts: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i32)",
@@ -120,6 +127,13 @@ export function wordCounts(text: string): [string, number][] {
 	let pairs: [string, number][] = Iter.collectVec(HashMap.intoIter(counts));
 	Vec.sort(pairs, Tuple.PartialOrd<[string, number]>([Str.PartialOrd, I32.PartialOrd]), {
 		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i32)",
@@ -251,6 +265,7 @@ export function main(): undefined {
 	] satisfies number[];
 	Vec.sort(sorted, I32.PartialOrd, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -275,6 +290,7 @@ export function main(): undefined {
 		return I32.Ord.cmp(right, left);
 	}, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -304,6 +320,13 @@ export function main(): undefined {
 		return Str.len(text);
 	}, Usize.PartialOrd, {
 		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "&str",
@@ -332,6 +355,7 @@ export function main(): undefined {
 	] satisfies number[];
 	Vec.sortUnstable(unstable, I32.PartialOrd, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -596,6 +620,7 @@ export function main(): undefined {
 	] satisfies number[];
 	Vec.sort(Vec.indexMutRange(mutableSlice, RangeTo.new(2)), I32.PartialOrd, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -633,6 +658,13 @@ export function main(): undefined {
 	print(v22);
 	let map: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
@@ -709,6 +741,13 @@ export function main(): undefined {
 	print(v24);
 	let defaultMap: HashMap<string, number[], RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 40,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(&str, alloc::vec::Vec<i32>)",
@@ -732,6 +771,13 @@ export function main(): undefined {
 	print(v25);
 	let tupleMap: HashMap<[number, number], string, RandomState> = HashMap.new(Tuple.Hash<[number, number]>([I32.Hash, I32.Hash]), Tuple.PartialEq<[number, number]>([I32.PartialEq, I32.PartialEq]), {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "((i32, i32), &str)",
@@ -755,6 +801,13 @@ export function main(): undefined {
 	print(v26);
 	let structMap: HashMap<Key, string, RandomState> = HashMap.new(impl3, impl5, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: false,
 		freeze: true,
 		name: "(fixtures::collections::Key, &str)",
@@ -788,6 +841,7 @@ export function main(): undefined {
 		3
 	] satisfies number[], void 0, "positional"), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -795,6 +849,7 @@ export function main(): undefined {
 	}, HashMap.WIDE);
 	const right2: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter([3, 4] satisfies number[], void 0, "positional"), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -803,6 +858,7 @@ export function main(): undefined {
 	let union: number[] = Iter.collectVec(Iter.copied(HashSet.union(left2, right2)));
 	Vec.sort(union, I32.PartialOrd, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -826,6 +882,7 @@ export function main(): undefined {
 	let intersection: number[] = Iter.collectVec(Iter.copied(HashSet.intersection(left2, right2)));
 	Vec.sort(intersection, I32.PartialOrd, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -849,6 +906,7 @@ export function main(): undefined {
 	let difference: number[] = Iter.collectVec(Iter.copied(HashSet.difference(left2, right2)));
 	Vec.sort(difference, I32.PartialOrd, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -889,6 +947,7 @@ export function main(): undefined {
 	let v32!: Arguments;
 	const args63: [boolean] = [HashSet.isDisjoint(left2, HashSet.from([8, 9] satisfies number[], I32.Hash, I32.PartialEq, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -976,6 +1035,7 @@ export function main(): undefined {
 		2
 	] satisfies number[], void 0, "positional"), I32.Ord, I32.PartialOrd, I32.PartialEq, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -1128,6 +1188,7 @@ export function main(): undefined {
 	print(v39);
 	const debugSet: HashSet<number, RandomState> = HashSet.from([3] satisfies number[], I32.Hash, I32.PartialEq, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",

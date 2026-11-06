@@ -1,6 +1,7 @@
-/// Sorts pairs of a key and a callback by their keys. It is handed the layout of the pairs,
-/// which hold a trait object.
-pub fn by_key<T: Ord>(mut items: Vec<(T, Box<dyn Fn() -> u8>)>) -> Vec<(T, Box<dyn Fn() -> u8>)> {
-    items.sort_by(|left, right| left.0.cmp(&right.0));
-    items
+use std::any::TypeId;
+
+/// The identity of a pair of a key and a callback. A type's identity is no function of its
+/// parts', so callers hand it whole, and the pair holds a trait object.
+pub fn pair_identity<T: 'static>() -> TypeId {
+    TypeId::of::<(T, Box<dyn Fn() -> u8>)>()
 }

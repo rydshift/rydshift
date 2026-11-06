@@ -64,6 +64,13 @@ export const impl5 = { clone: (arg0: Reading) => {
 function groupedTotals(readings: Reading[]): [string, [number, number]][] {
 	const groups2: HashMap<string, [number, number], RandomState> = Iter.fold(Vec.iter(readings), HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, (i32, usize))",
@@ -86,6 +93,13 @@ function groupedTotals(readings: Reading[]): [string, [number, number]][] {
 		return station;
 	}, Str.PartialOrd, {
 		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, (i32, usize))",
@@ -193,6 +207,13 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 				try {
 					s2 = HashMap.new(Char.Hash, Char.PartialEq, {
 						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 4,
+							start: 0n,
+							end: 1114111n
+						},
 						copy: true,
 						freeze: true,
 						name: "(char, usize)",
@@ -229,6 +250,13 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 				return initial2;
 			}, Char.PartialOrd, {
 				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
 				copy: true,
 				freeze: true,
 				name: "(char, usize)",
@@ -476,6 +504,13 @@ export function main(): undefined {
 		return [color, Usize.Add.add(index, 1)] satisfies [string, number];
 	}), Str.Hash, Str.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, usize)",
@@ -489,6 +524,13 @@ export function main(): undefined {
 		return color2;
 	}, Str.PartialOrd, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, usize)",
@@ -617,11 +659,12 @@ export function main(): undefined {
 	print(v15);
 	let v16!: Arguments;
 	const args31: [[number, number][]] = [adjacentPairs<number>(temperatures, I32.Clone, I32.Clone, {
-		size: 8,
+		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
-		name: "(i32, i32)",
-		identity: "c58ea643119548ad963125981514395a"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	})] satisfies [[number, number][]];
 	const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["pairs ", "\n"], args32, [{

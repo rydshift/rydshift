@@ -561,6 +561,7 @@ export function main(): undefined {
 	] satisfies bigint[]);
 	const product: Matrix<bigint> = mul(impl1<bigint>(I64.Clone).clone(left), right, I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",
@@ -621,6 +622,7 @@ export function main(): undefined {
 	let v2!: Arguments;
 	const args3: [Matrix<bigint>] = [Matrix.transpose<bigint>(left, I64.Clone, I64.Clone, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",
@@ -672,6 +674,7 @@ export function main(): undefined {
 	let v5!: Arguments;
 	const args9: [bigint[]] = [rowSums(product, I64.Clone, I64.Clone, I64.Add, I64.Mul, I64.Default, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",
@@ -693,12 +696,14 @@ export function main(): undefined {
 	let v6!: Arguments;
 	const args11: [bigint] = [dot(Matrix.row<bigint>(left, 0, I64.Clone, I64.Clone, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",
 		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
 	}), Matrix.row<bigint>(left, 1, I64.Clone, I64.Clone, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",
@@ -720,6 +725,7 @@ export function main(): undefined {
 	let v7!: Arguments;
 	const args13: [bigint[]] = [Matrix.column<bigint>(left, 1, I64.Clone, I64.Clone, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",
@@ -742,6 +748,7 @@ export function main(): undefined {
 		return I64.cast(value, "u8");
 	} }, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",
@@ -765,6 +772,7 @@ export function main(): undefined {
 	let v9!: Arguments;
 	const args17: [Matrix<bigint>] = [mul(impl1<bigint>(I64.Clone).clone(product), impl1<bigint>(I64.Clone).clone(identity), I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",
@@ -786,6 +794,7 @@ export function main(): undefined {
 	let v10!: Arguments;
 	const args19: [Matrix<bigint>] = [add(product, identity, I64.Clone, I64.Clone, I64.Add, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",
@@ -818,6 +827,7 @@ export function main(): undefined {
 	] satisfies number[]);
 	const transformed: Matrix<number> = mul(impl1<number>(F64.Clone).clone(floats), scale, F64.Add, F64.Mul, F64.Clone, F64.Clone, F64.Default, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "f64",
@@ -873,6 +883,7 @@ export function main(): undefined {
 		return F64.round(argument0_);
 	}, F64.Clone, F64.Clone, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "f64",
@@ -895,6 +906,7 @@ export function main(): undefined {
 		return value;
 	} }, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "f64",
@@ -938,6 +950,7 @@ export function panicCaseShapeMismatch(): undefined {
 	const right: Matrix<bigint> = Matrix.make<bigint>(1, 2, [3n, 4n] satisfies bigint[]);
 	mul(left, right, I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",

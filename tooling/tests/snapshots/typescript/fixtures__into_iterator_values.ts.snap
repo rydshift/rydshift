@@ -587,6 +587,7 @@ function extended(): undefined {
 		return [value, value] satisfies [number, number];
 	}), U32.Hash, U32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 8,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",
@@ -826,6 +827,7 @@ export function main(): undefined {
 	print(v9);
 	const map: BTreeMap<number, number> = Iter.collectBTreeMap(Vec.intoIter([[1, 10] satisfies [number, number], [2, 20] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), U32.Ord, U32.PartialEq, {
 		size: 8,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",

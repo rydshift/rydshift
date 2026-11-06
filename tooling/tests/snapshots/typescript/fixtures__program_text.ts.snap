@@ -69,6 +69,13 @@ const TextStats = {
 			});
 		}, {
 			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
 			copy: true,
 			freeze: true,
 			name: "(&str, usize)",
@@ -198,6 +205,13 @@ export function default_(): TextStats {
 		punctuation: Usize.Default.default(),
 		frequencies: HashMap.Default<string, number, RandomState>(RandomState.Default, Str.Hash, Str.PartialEq, RandomState.BuildHasher, {
 			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
 			copy: false,
 			freeze: true,
 			name: "(alloc::string::String, usize)",
@@ -455,6 +469,13 @@ function initials(name: string): string {
 function concordance(text: string): [string, number[]][] {
 	let positions: HashMap<string, number[], RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 48,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<usize>)",
@@ -486,6 +507,13 @@ function concordance(text: string): [string, number[]][] {
 		return Str.Ord.cmp(left[0], right[0]);
 	}, {
 		size: 48,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<usize>)",

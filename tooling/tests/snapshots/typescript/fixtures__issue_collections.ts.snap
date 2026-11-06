@@ -446,6 +446,13 @@ export function main(): undefined {
 		["c", 3] satisfies [string, number]
 	] satisfies [string, number][], Str.Hash, Str.PartialEq, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
@@ -453,6 +460,13 @@ export function main(): undefined {
 	}, HashMap.WIDE);
 	const sortedMap: BTreeMap<string, number> = Iter.collectBTreeMap(HashMap.intoIter(fromMap), Str.Ord, Str.PartialEq, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
@@ -475,6 +489,13 @@ export function main(): undefined {
 	print(v24);
 	let vectorMap: HashMap<string, number[], RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 40,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(&str, alloc::vec::Vec<i32>)",
@@ -498,6 +519,13 @@ export function main(): undefined {
 	print(v25);
 	let stringMap: HashMap<string, string, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 40,
+		align: 8,
+		niche: {
+			offset: 16,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "(&str, alloc::string::String)",
@@ -522,6 +550,13 @@ export function main(): undefined {
 	print(v26);
 	let numberMap: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
@@ -546,6 +581,13 @@ export function main(): undefined {
 	print(v27);
 	const consumed: HashMap<string, number, RandomState> = HashMap.from([["b", 2] satisfies [string, number], ["a", 1] satisfies [string, number]] satisfies [string, number][], Str.Hash, Str.PartialEq, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
@@ -554,6 +596,13 @@ export function main(): undefined {
 	let consumedPairs: [string, number][] = Iter.collectVec(HashMap.intoIter(consumed));
 	Vec.sort(consumedPairs, Tuple.PartialOrd<[string, number]>([Str.PartialOrd, I32.PartialOrd]), {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",

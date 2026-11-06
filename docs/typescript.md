@@ -99,6 +99,12 @@ a `&'static str` where the message formats nothing, a `String` where it does, an
 A vector, a string, a deque or a heap keeps no capacity: room asked for is granted, as an
 allocation that succeeds, and refused with Rust's capacity overflow where its layout cannot
 hold it (`vec/room.ts`), and reading the capacity is rejected.
+Generic code is handed the layouts it sorts or grows by as `SortLayout` parameters after its
+bounds' records (`layouts/`), and a function that meets a trait's method also those each call
+of the method hands (`layouts/required.rs`). It composes the layout of a type it builds of
+those of its parts, as rustc lays the type out (`Layouts`, `slice/sort/compose.ts`, held to
+rustc's by `pixi run test:layouts`); a composed layout has no identity, since generic code that
+names a type is handed it whole.
 `kernels/` is the package's second entry (`@rydshift/mirror/kernels`): its `Kernels` are the
 float functions of `num/libm/` the port computes slowest, as Rust's own compiled to
 WebAssembly, carried as text in the generated `kernels/bytes.ts` and compiled as the entry loads,

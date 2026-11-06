@@ -930,6 +930,13 @@ export function main(): undefined {
 			live3 = false;
 			const args: [string[]] = [runAll<string>(countdowns, {
 				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
@@ -1180,6 +1187,13 @@ export function main(): undefined {
 					live6 = false;
 					const args5: [string[]] = [runAll<string>(programs, {
 						size: 24,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 0n,
+							end: 9223372036854775807n
+						},
 						copy: false,
 						freeze: true,
 						name: "alloc::string::String",
@@ -1310,6 +1324,7 @@ export function main(): undefined {
 							live8 = false;
 							const args7: [[number, number][]] = [runAll<[number, number]>(joined, {
 								size: 8,
+								align: 4,
 								copy: true,
 								freeze: true,
 								name: "(i32, i32)",
@@ -1413,6 +1428,13 @@ export function panicCaseAsyncAssertion(): undefined {
 		[Dyn.DROP_GLUE]?(value: never): void;
 	}>[], {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",

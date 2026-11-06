@@ -48,6 +48,7 @@ export function main(): undefined {
 	print(v);
 	let values: bigint[] = Vec.withCapacity(2, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "u64",
@@ -60,6 +61,7 @@ export function main(): undefined {
 	] satisfies bigint[]);
 	Vec.reserve(values, 8, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "u64",
@@ -67,6 +69,7 @@ export function main(): undefined {
 	});
 	Vec.reserve(values, 1, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "u64",
@@ -89,6 +92,7 @@ export function main(): undefined {
 	print(v2);
 	let deque: VecDeque<number> = VecDeque.withCapacity(1, {
 		size: 1,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",
@@ -97,6 +101,7 @@ export function main(): undefined {
 	VecDeque.extend(deque, [4, 5] satisfies number[]);
 	VecDeque.reserve(deque, 3, {
 		size: 1,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",
@@ -104,6 +109,7 @@ export function main(): undefined {
 	});
 	VecDeque.reserveExact(deque, 1, {
 		size: 1,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",
@@ -111,6 +117,7 @@ export function main(): undefined {
 	});
 	let heap: BinaryHeap<number> = BinaryHeap.withCapacity(1, I32.PartialOrd, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -123,6 +130,7 @@ export function main(): undefined {
 	] satisfies number[]);
 	BinaryHeap.reserve(heap, 2, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -159,6 +167,7 @@ export function main(): undefined {
 	print(v3);
 	let units: undefined[] = Vec.withCapacity(0x10000000000000000, {
 		size: 0,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "()",
@@ -167,6 +176,7 @@ export function main(): undefined {
 	Vec.push(units, void 0);
 	Vec.reserve(units, 1, {
 		size: 0,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "()",
@@ -235,6 +245,7 @@ export function panicCaseStringReserveOverflows(): undefined {
 export function panicCaseVectorPastIsize(): undefined {
 	const values: number[] = Vec.withCapacity(0x10000000000000000, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
@@ -261,6 +272,7 @@ export function panicCaseVectorReservePastIsize(): undefined {
 	let values: number[] = [1] satisfies number[];
 	Vec.reserve(values, 0x10000000000000000, {
 		size: 2,
+		align: 2,
 		copy: true,
 		freeze: true,
 		name: "u16",
@@ -287,6 +299,7 @@ export function panicCaseUnitsReserveOverflows(): undefined {
 	let units: undefined[] = [void 0, void 0] satisfies undefined[];
 	Vec.reserve(units, 0x10000000000000000, {
 		size: 0,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "()",
@@ -313,6 +326,7 @@ export function panicCaseDequeReserveOverflows(): undefined {
 	let deque: VecDeque<number> = VecDeque.from([1, 2] satisfies number[]);
 	VecDeque.reserve(deque, 0x10000000000000000, {
 		size: 1,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",
@@ -338,6 +352,7 @@ export function panicCaseDequeReserveOverflows(): undefined {
 export function panicCaseHeapPastIsize(): undefined {
 	const heap: BinaryHeap<bigint> = BinaryHeap.withCapacity(0x10000000000000000, U64.PartialOrd, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "u64",

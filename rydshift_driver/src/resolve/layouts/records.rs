@@ -202,7 +202,7 @@ impl<'tcx> Resolver<'tcx> {
                         member.function,
                         tcx.def_span(member.function),
                         format!(
-                            "rydshift: this method sorts values of `{}`, built from its impl's type parameters and its own both, whose layout neither its impl's record nor a call through its trait knows whole",
+                            "rydshift: this method is handed whole the layout of `{}`, built from its impl's type parameters and its own both, which neither its impl's record nor a call through its trait knows",
                             own.ty
                         ),
                     );

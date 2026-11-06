@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import { U8, U32, Usize, Str, Fmt, Closure, print, Vec, unwinding, Range, Iter } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, OrderingType, ArrayIter } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, OrderingType, ArrayIter, Glue } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -113,7 +113,7 @@ export function summed<
 	F extends (arg0: number) => number
 >(self: Self, function_: F, dictionary1: {
 	"values"(arg0: Self): number[];
-	"summed"<F extends (arg0: number) => number>(arg0: Self, arg1: F, drop1?: (value: F) => void): number;
+	"summed"(arg0: Self, arg1: (arg0: number) => number, drop1?: Glue<(arg0: number) => number>): number;
 }, drop0?: (value: Self) => void, drop1?: (value: F) => void): number {
 	let live = true;
 	{
@@ -200,7 +200,7 @@ function plusOne(value: number): number {
 }
 function throughBound<S>(summing: S, dictionary1: {
 	"values"(arg0: S): number[];
-	"summed"<F extends (arg0: number) => number>(arg0: S, arg1: F, drop1?: (value: F) => void): number;
+	"summed"(arg0: S, arg1: (arg0: number) => number, drop1?: Glue<(arg0: number) => number>): number;
 }, drop0?: (value: S) => void): number {
 	const taken: (arg0: S, arg1: (arg0: number) => number) => number = (argument0: S, argument1: (arg0: number) => number): number => {
 		return dictionary1.summed(argument0, argument1);

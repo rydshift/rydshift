@@ -215,6 +215,13 @@ export function main(): undefined {
 		["eli", 82] satisfies [string, number]
 	] satisfies [string, number][], Str.Ord, Str.PartialEq, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
@@ -308,6 +315,7 @@ export function main(): undefined {
 		11
 	] satisfies number[], void 0, "positional"), I32.Ord, I32.PartialOrd, I32.PartialEq, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -321,6 +329,7 @@ export function main(): undefined {
 		9
 	] satisfies number[], void 0, "positional"), I32.Ord, I32.PartialOrd, I32.PartialEq, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -389,6 +398,7 @@ export function main(): undefined {
 	let v10!: Arguments;
 	const args19: [boolean, boolean] = [BTreeSet.isSubset(BTreeSet.from([3, 5] satisfies number[], I32.Ord, I32.PartialOrd, I32.PartialEq, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -427,6 +437,13 @@ export function main(): undefined {
 		"blue"
 	] satisfies string[], void 0, "positional"), Str.Hash, Str.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "&str",
@@ -434,6 +451,13 @@ export function main(): undefined {
 	}, HashMap.WIDE);
 	const right: HashSet<string, RandomState> = Iter.collectHashSet(Vec.intoIter(["green", "yellow"] satisfies string[], void 0, "positional"), Str.Hash, Str.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "&str",
@@ -445,6 +469,13 @@ export function main(): undefined {
 	let hashSymmetric: string[] = Iter.collectVec(Iter.copied(HashSet.symmetricDifference(left, right)));
 	Vec.sortUnstable(hashUnion, Str.PartialOrd, {
 		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "&str",
@@ -452,6 +483,13 @@ export function main(): undefined {
 	});
 	Vec.sortUnstable(hashIntersection, Str.PartialOrd, {
 		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "&str",
@@ -459,6 +497,13 @@ export function main(): undefined {
 	});
 	Vec.sortUnstable(hashDifference, Str.PartialOrd, {
 		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "&str",
@@ -466,6 +511,13 @@ export function main(): undefined {
 	});
 	Vec.sortUnstable(hashSymmetric, Str.PartialOrd, {
 		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "&str",
@@ -540,6 +592,13 @@ export function main(): undefined {
 	let v12!: Arguments;
 	const args23: [boolean] = [HashSet.isSubset(HashSet.from(["green"] satisfies string[], Str.Hash, Str.PartialEq, {
 		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "&str",
@@ -614,6 +673,13 @@ export function main(): undefined {
 	print(v14);
 	let counts: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
@@ -648,6 +714,13 @@ export function main(): undefined {
 	}
 	const orderedCounts: BTreeMap<string, number> = Iter.collectBTreeMap(HashMap.intoIter(counts), Str.Ord, Str.PartialEq, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
@@ -700,6 +773,7 @@ export function main(): undefined {
 		return I32.Ord.cmp(right2, left2);
 	}, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
@@ -829,6 +903,7 @@ export function main(): undefined {
 		return I32.Ord.cmp(right3, left3);
 	}, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",

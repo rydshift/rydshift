@@ -544,6 +544,13 @@ function records(): undefined {
 	print(v2);
 	let ranges: HashMap<Range<number>, string, RandomState> = HashMap.new(Range.Hash(I32.Hash), Range.PartialEq(I32.PartialEq), {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: false,
 		freeze: true,
 		name: "(core::ops::range::Range<i32>, &str)",

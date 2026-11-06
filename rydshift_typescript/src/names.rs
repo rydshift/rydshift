@@ -110,6 +110,9 @@ pub enum Positional {
     Drop,
     /// A layout a generic item is handed, by its position among what the item needs.
     Layout,
+    /// A layout each call of a trait's method hands what meets it, by its position among what
+    /// the method requires.
+    Required,
     /// A type parameter standing for an associated type that is not known.
     Associated,
     /// A type parameter Rust gives no usable name.
@@ -117,13 +120,14 @@ pub enum Positional {
 }
 
 impl Positional {
-    const ALL: [Self; 8] = [
+    const ALL: [Self; 9] = [
         Self::Dictionary,
         Self::Supertrait,
         Self::Argument,
         Self::DropGlue,
         Self::Drop,
         Self::Layout,
+        Self::Required,
         Self::Associated,
         Self::Parameter,
     ];
@@ -136,6 +140,7 @@ impl Positional {
             Self::DropGlue => "dropGlue",
             Self::Drop => "drop",
             Self::Layout => "layout",
+            Self::Required => "required",
             Self::Associated => "Associated",
             Self::Parameter => "Parameter",
         }

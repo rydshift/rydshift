@@ -13,7 +13,7 @@ const NumberOrd: Ord<number> & PartialOrd<number> & PartialEq<number> = {
   partialCmp: order,
   eq: (left, right) => left === right,
 };
-const WORD = { size: 8, copy: true, freeze: true, name: "u64", identity: UNREAD_IDENTITY };
+const WORD = { size: 8, align: 8, copy: true, freeze: true, name: "u64", identity: UNREAD_IDENTITY };
 
 describe("sorts", () => {
   it("compare by a type's own lt", () => {
@@ -45,8 +45,8 @@ describe("sorts", () => {
 
   it("never compare values of a type with no size", () => {
     const values = [undefined, undefined, undefined];
-    Vec.sortBy(values, () => panic("compared"), { size: 0, copy: true, freeze: true, name: "()", identity: UNREAD_IDENTITY });
-    Vec.sortUnstableBy(values, () => panic("compared"), { size: 0, copy: true, freeze: true, name: "()", identity: UNREAD_IDENTITY });
+    Vec.sortBy(values, () => panic("compared"), { size: 0, align: 1, copy: true, freeze: true, name: "()", identity: UNREAD_IDENTITY });
+    Vec.sortUnstableBy(values, () => panic("compared"), { size: 0, align: 1, copy: true, freeze: true, name: "()", identity: UNREAD_IDENTITY });
     expect(values).toHaveLength(3);
   });
 

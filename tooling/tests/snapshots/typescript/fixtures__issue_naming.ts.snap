@@ -86,6 +86,13 @@ function precedence(c: boolean, option: Option<number>, a: number, b: boolean): 
 	print(v6);
 	const map: HashMap<string, number, RandomState> = HashMap.from([["a", 4] satisfies [string, number]] satisfies [string, number][], Str.Hash, Str.PartialEq, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",

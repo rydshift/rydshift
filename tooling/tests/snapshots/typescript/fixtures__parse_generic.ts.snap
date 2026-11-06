@@ -340,6 +340,7 @@ export function main(): undefined {
 		"3"
 	] satisfies string[], I64.FromStr, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",
@@ -361,6 +362,7 @@ export function main(): undefined {
 	let v9!: Arguments;
 	const args17: [Result<bigint[], ParseIntError>] = [readAll(["1", "two"] satisfies string[], I64.FromStr, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",
@@ -382,6 +384,7 @@ export function main(): undefined {
 	let v10!: Arguments;
 	const args19: [Result<Point[], string>] = [readAll(["1,2", "3"] satisfies string[], impl3, {
 		size: 8,
+		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::parse_generic::Point",

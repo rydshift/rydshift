@@ -1336,6 +1336,7 @@ export function main(): undefined {
 		}
 	}, U8.Clone, U8.Debug, {
 		size: 1,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",
@@ -1399,6 +1400,13 @@ export function main(): undefined {
 		}
 	}), Char.Clone, Char.Debug, {
 		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
 		copy: true,
 		freeze: true,
 		name: "char",
@@ -1470,11 +1478,18 @@ export function main(): undefined {
 				return Iter.sizeHint(iterator);
 			}
 		}, {
-			size: 8,
+			size: 4,
+			align: 4,
+			niche: {
+				offset: 0,
+				bytes: 4,
+				start: 0n,
+				end: 1114111n
+			},
 			copy: true,
 			freeze: true,
-			name: "&char",
-			identity: "cbe448f0618225835e4251a527f43736"
+			name: "char",
+			identity: "e866b71937db8ff78d5e938f3bd33ce0"
 		})] satisfies [string[]];
 		const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
 		v11 = Fmt.compose(["", "\n"], args22, [{

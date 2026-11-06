@@ -641,6 +641,13 @@ export function main(): undefined {
 	print(v34);
 	const map: HashMap<number, string, RandomState> = Iter.collectHashMap(Vec.intoIter([[2, "b"] satisfies [number, string], [1, "a"] satisfies [number, string]] satisfies [number, string][], void 0, "positional"), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(i32, &str)",
@@ -649,6 +656,13 @@ export function main(): undefined {
 	let pairs: [number, string][] = Iter.collectVec(HashMap.intoIter(map));
 	Vec.sort(pairs, Tuple.PartialOrd<[number, string]>([I32.PartialOrd, Str.PartialOrd]), {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(i32, &str)",

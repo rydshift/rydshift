@@ -368,6 +368,7 @@ function sets(): undefined {
 		} satisfies Tagged;
 	}), impl10, impl9, impl7, {
 		size: 2,
+		align: 1,
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Tagged",
@@ -405,6 +406,7 @@ function sets(): undefined {
 				} satisfies Tagged;
 			}), impl11, impl7, RandomState.Default, RandomState.BuildHasher, {
 				size: 2,
+				align: 1,
 				copy: false,
 				freeze: true,
 				name: "fixtures::closure_panic_drops::Tagged",
@@ -822,6 +824,7 @@ export function panicCaseBtreeMapRetainPanics(): undefined {
 		return [key, { 0: key } satisfies Noisy] satisfies [number, Noisy];
 	}), U8.Ord, U8.PartialEq, {
 		size: 2,
+		align: 1,
 		copy: false,
 		freeze: true,
 		name: "(u8, fixtures::closure_panic_drops::Noisy)",
@@ -882,6 +885,7 @@ export function panicCaseBtreeMapRetainPanics(): undefined {
 export function panicCaseHashMapRetainPanics(): undefined {
 	let values: HashMap<number, Noisy, RandomState> = HashMap.from([[50, { 0: 50 } satisfies Noisy] satisfies [number, Noisy]] satisfies [number, Noisy][], U8.Hash, U8.PartialEq, {
 		size: 2,
+		align: 1,
 		copy: false,
 		freeze: true,
 		name: "(u8, fixtures::closure_panic_drops::Noisy)",
@@ -948,6 +952,7 @@ export function panicCaseBtreeSetRetainPanics(): undefined {
 		} satisfies Tagged;
 	}), impl10, impl9, impl7, {
 		size: 2,
+		align: 1,
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Tagged",

@@ -154,7 +154,7 @@ impl<'tcx> Resolver<'tcx> {
                         demand.owner,
                         demand.span,
                         format!(
-                            "rydshift: what this calls sorts values of a type with `{written}` in it, which a crate that calls it cannot rebuild to hand on its layout"
+                            "rydshift: what this calls is handed whole the layout of a type with `{written}` in it, which a crate that calls it cannot rebuild to hand on"
                         ),
                     );
                     Vec::new()

@@ -822,6 +822,7 @@ export function main(): undefined {
 	const nothing: Option<string> = NOTHING<string>();
 	let first: number[] = EMPTY<number>({
 		size: 1,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",
@@ -829,6 +830,7 @@ export function main(): undefined {
 	});
 	const second: number[] = EMPTY<number>({
 		size: 1,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",

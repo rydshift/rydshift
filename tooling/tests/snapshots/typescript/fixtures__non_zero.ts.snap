@@ -1807,6 +1807,13 @@ function compared(): undefined {
 	}));
 	Vec.sort(values, U32.PartialOrd, {
 		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 1n,
+			end: 4294967295n
+		},
 		copy: true,
 		freeze: true,
 		name: "core::num::nonzero::NonZero<u32>",
@@ -1902,6 +1909,13 @@ function compared(): undefined {
 	] satisfies Ticket[];
 	Vec.sort(tickets, impl7, {
 		size: 8,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 1n,
+			end: 4294967295n
+		},
 		copy: true,
 		freeze: true,
 		name: "fixtures::non_zero::Ticket",
@@ -1996,6 +2010,13 @@ function hashes(): undefined {
 	print(v);
 	let seen: HashSet<number, RandomState> = HashSet.new(U16.Hash, U16.PartialEq, {
 		size: 2,
+		align: 2,
+		niche: {
+			offset: 0,
+			bytes: 2,
+			start: 1n,
+			end: 65535n
+		},
 		copy: true,
 		freeze: true,
 		name: "core::num::nonzero::NonZero<u16>",
@@ -2018,6 +2039,7 @@ function hashes(): undefined {
 	}));
 	Vec.sort(listed, U16.PartialOrd, {
 		size: 2,
+		align: 2,
 		copy: true,
 		freeze: true,
 		name: "u16",

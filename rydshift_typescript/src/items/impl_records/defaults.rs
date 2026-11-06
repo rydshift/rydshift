@@ -66,6 +66,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 &|own_bound| substitute_trait_ref(own_bound, declaration, trait_ref),
                 implementation.generics.bounds.len(),
                 Self::glue_parameter_count(&implementation.generics),
+                &self.required_layouts(method.symbol),
             );
             let own_dictionaries = own.dictionary_names();
             let own_glue = own.glue_names();

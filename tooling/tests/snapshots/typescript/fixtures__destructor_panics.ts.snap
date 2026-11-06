@@ -411,6 +411,13 @@ export function panicCaseEntryPanics(): undefined {
 		s3
 	] satisfies [number, Bomb][], I32.Ord, I32.PartialEq, {
 		size: 12,
+		align: 4,
+		niche: {
+			offset: 8,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
 		copy: false,
 		freeze: true,
 		name: "(i32, fixtures::destructor_panics::Bomb)",

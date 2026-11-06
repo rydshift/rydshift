@@ -749,6 +749,7 @@ export function main(): undefined {
 					return [held2, s8] satisfies [Key, Value];
 				}), impl5, impl2, {
 					size: 12,
+					align: 4,
 					copy: false,
 					freeze: true,
 					name: "(fixtures::btree_order::Key, fixtures::btree_order::Value)",
@@ -1186,6 +1187,7 @@ export function main(): undefined {
 						return Key.make(key6, key6);
 					}), impl5, impl4, impl2, {
 						size: 8,
+						align: 4,
 						copy: false,
 						freeze: true,
 						name: "fixtures::btree_order::Key",
@@ -1198,6 +1200,7 @@ export function main(): undefined {
 								return Key.make(U32.Add.add(key7, 5), key7);
 							}), impl5, impl4, impl2, {
 								size: 8,
+								align: 4,
 								copy: false,
 								freeze: true,
 								name: "fixtures::btree_order::Key",

@@ -1589,6 +1589,7 @@ function values(): undefined {
 	] satisfies number[];
 	Vec.sort(sorted, U8.PartialOrd, {
 		size: 1,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "core::num::wrapping::Wrapping<u8>",
@@ -1696,6 +1697,7 @@ function values(): undefined {
 		1
 	] satisfies number[]), U32.Hash, U32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
 		name: "core::num::wrapping::Wrapping<u32>",

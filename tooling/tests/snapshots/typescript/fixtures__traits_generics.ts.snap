@@ -1139,6 +1139,13 @@ export function main(): undefined {
 			] satisfies Ranked[];
 			Vec.sort(ranked, impl31, {
 				size: 32,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
 				copy: false,
 				freeze: true,
 				name: "fixtures::traits_generics::Ranked",

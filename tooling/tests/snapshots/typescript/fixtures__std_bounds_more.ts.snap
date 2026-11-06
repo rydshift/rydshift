@@ -725,6 +725,7 @@ export function main(): undefined {
 	}, dropTaken?: (value: Taken) => void): BTreeSet<number> => {
 		return Iter.collectBTreeSet(Iter.fromRecord(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), U8.Ord, U8.PartialOrd, U8.PartialEq, {
 			size: 1,
+			align: 1,
 			copy: true,
 			freeze: true,
 			name: "u8",
@@ -745,6 +746,7 @@ export function main(): undefined {
 	}, dropTaken?: (value: Taken) => void): HashSet<number, RandomState> => {
 		return Iter.collectHashSet(Iter.fromRecord(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), U8.Hash, U8.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 			size: 1,
+			align: 1,
 			copy: true,
 			freeze: true,
 			name: "u8",
@@ -753,6 +755,7 @@ export function main(): undefined {
 	} })));
 	Vec.sort(hashed, U8.PartialOrd, {
 		size: 1,
+		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",
@@ -866,6 +869,7 @@ export function main(): undefined {
 	}, dropTaken?: (value: Taken) => void): Option<BTreeSet<number>> => {
 		return Iter.collectOptionBTreeSet(Iter.fromRecord(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), U8.Ord, U8.PartialOrd, U8.PartialEq, {
 			size: 1,
+			align: 1,
 			copy: true,
 			freeze: true,
 			name: "u8",
@@ -1013,6 +1017,13 @@ export function main(): undefined {
 	}, dropTaken?: (value: Taken) => void): BTreeMap<number, string> => {
 		return Iter.collectBTreeMap(Iter.fromRecord(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), U8.Ord, U8.PartialEq, {
 			size: 8,
+			align: 4,
+			niche: {
+				offset: 4,
+				bytes: 4,
+				start: 0n,
+				end: 1114111n
+			},
 			copy: true,
 			freeze: true,
 			name: "(u8, char)",

@@ -1,0 +1,554 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, U32, Fmt, print, Vec, some, unwinding, Tuple, Iter, Layouts } from "@rydshift/mirror";
+import type { Option, Result, Arguments, Argument, Formatter, OrderingType, FmtError, SortLayout, Glue } from "@rydshift/mirror";
+type Logged = {
+	0: number;
+};
+export function fmt(self: Logged, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Logged", [self[0]], [U32.Debug]);
+}
+export const impl0 = { fmt: (arg0: Logged, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function clone(self: Logged): Logged {
+	const copy: Logged = self;
+	return { 0: copy[0] } satisfies Logged;
+}
+export const impl2 = { clone: (arg0: Logged) => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Logged): Logged => {
+	const copy2: Logged = value;
+	return { 0: copy2[0] } satisfies Logged;
+} };
+export function eq(self: Logged, other: Logged): boolean {
+	return U32.PartialEq.eq(self[0], other[0]);
+}
+export const impl5 = { eq: (arg0: Logged, arg1: Logged) => {
+	return eq(arg0, arg1);
+} };
+export function assertFieldsAreEq(self: Logged): undefined {
+	return;
+}
+export function partialCmp(self: Logged, other: Logged): Option<OrderingType> {
+	return some(cmp(self, other));
+}
+export const impl7 = { partialCmp: (arg0: Logged, arg1: Logged) => {
+	return partialCmp(arg0, arg1);
+} };
+export function cmp(self: Logged, other: Logged): OrderingType {
+	let v!: Arguments;
+	const args: [number, number] = [self[0], other[0]] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		"-",
+		" "
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return U32.Ord.cmp(self[0], other[0]);
+}
+export const impl8 = { cmp: (arg0: Logged, arg1: Logged) => {
+	return cmp(arg0, arg1);
+} };
+export function ranked<
+	Self,
+	K,
+	F extends (arg0: number) => K
+>(self: Self, key: F, dictionary1: {
+	"values"(arg0: Self): number[];
+	"ranked"<K>(arg0: Self, arg1: (arg0: number) => K, dictionary4: {
+		readonly cmp: (left: K, right: K) => OrderingType;
+	}, dictionary5: {
+		readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+	}, dictionary6: {
+		readonly eq: (left: K, right: K) => boolean;
+	}, dictionary7: {
+		readonly clone: (value: K) => K;
+	}, dictionary8: {
+		readonly clone: (value: K) => K;
+	}, dictionary9: {
+		readonly fmt: (value: K, formatter: Formatter) => unknown;
+	}, required0: SortLayout, drop1?: Glue<(arg0: number) => K>): [K, number][];
+}, dictionary4: {
+	readonly cmp: (left: K, right: K) => OrderingType;
+}, dictionary5: {
+	readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+}, dictionary6: {
+	readonly eq: (left: K, right: K) => boolean;
+}, dictionary7: {
+	readonly clone: (value: K) => K;
+}, dictionary8: {
+	readonly clone: (value: K) => K;
+}, dictionary9: {
+	readonly fmt: (value: K, formatter: Formatter) => unknown;
+}, layout0: SortLayout, drop0?: (value: Self) => void, drop1?: (value: F) => void): [K, number][] {
+	{
+		let unwound = false;
+		try {
+			let keys: K[] = Iter.collectVec(Iter.map(Vec.intoIter(dictionary1.values(self), void 0, "positional"), key));
+			Vec.sort(keys, dictionary5, layout0);
+			print(Fmt.compose(["\n"], [], []));
+			let v!: Arguments;
+			const args: [K[]] = [keys] satisfies [K[]];
+			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(dictionary9).fmt)] satisfies Argument[];
+			v = Fmt.compose(["keys ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let pairs: [K, number][] = Iter.collectVec(Iter.map(Vec.intoIter(dictionary1.values(self), void 0, "positional"), (value: number): [K, number] => {
+				return [key(value), value] satisfies [K, number];
+			}));
+			Vec.sortUnstable(pairs, Tuple.PartialOrd<[K, number]>([dictionary5, U32.PartialOrd]), Layouts.tuple([layout0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1"
+			}]));
+			print(Fmt.compose(["\n"], [], []));
+			return pairs;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop1 !== void 0) {
+					drop1(key);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop1 !== void 0) {
+					drop1(key);
+				}
+			}
+		}
+	}
+}
+type Plain = {
+	0: number[];
+};
+export function values(self: Plain): number[] {
+	return Vec.Clone(U32.Clone).clone(self[0]);
+}
+export const impl9 = {
+	values: (arg0: Plain) => {
+		return values(arg0);
+	},
+	ranked: <
+		K,
+		F extends (arg0: number) => K
+	>(arg0: Plain, arg1: F, dictionary2: {
+		readonly cmp: (left: K, right: K) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: K, right: K) => boolean;
+	}, dictionary5: {
+		readonly clone: (value: K) => K;
+	}, dictionary6: {
+		readonly clone: (value: K) => K;
+	}, dictionary7: {
+		readonly fmt: (value: K, formatter: Formatter) => unknown;
+	}, required0: SortLayout, drop0?: (value: F) => void): [K, number][] => {
+		return ranked<Plain, K, F>(arg0, arg1, impl9, dictionary2, dictionary3, dictionary4, dictionary5, dictionary6, dictionary7, required0, void 0, drop0);
+	}
+};
+type Overriding = {
+	0: number[];
+};
+export function values2(self: Overriding): number[] {
+	return Vec.Clone(U32.Clone).clone(self[0]);
+}
+export function ranked2<
+	K,
+	F extends (arg0: number) => K
+>(self: Overriding, key: F, dictionary2: {
+	readonly cmp: (left: K, right: K) => OrderingType;
+}, dictionary3: {
+	readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+}, dictionary4: {
+	readonly eq: (left: K, right: K) => boolean;
+}, dictionary5: {
+	readonly clone: (value: K) => K;
+}, dictionary6: {
+	readonly clone: (value: K) => K;
+}, dictionary7: {
+	readonly fmt: (value: K, formatter: Formatter) => unknown;
+}, layout0: SortLayout, drop0?: (value: F) => void): [K, number][] {
+	{
+		let unwound = false;
+		try {
+			let flipped: [number, K][] = Iter.collectVec(Iter.map(Vec.intoIter(values2(self), void 0, "positional"), (value: number): [number, K] => {
+				return [value, key(value)] satisfies [number, K];
+			}));
+			Vec.sortBy(flipped, (left: [number, K], right: [number, K]): OrderingType => {
+				return dictionary2.cmp(right[1], left[1]);
+			}, Layouts.tuple([{
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1"
+			}, layout0]));
+			print(Fmt.compose(["\n"], [], []));
+			let triples: K[][] = Iter.collectVec(Iter.map(Vec.iter(flipped), (parameter: [number, K]): K[] => {
+				let key2!: K;
+				const patternValue = parameter;
+				true && true && (key2 = patternValue[1], true);
+				const repeat: K = dictionary5.clone(key2);
+				return Array.from({ length: 3 }, () => {
+					return dictionary5.clone(repeat);
+				});
+			}));
+			Vec.sort(triples, Vec.PartialOrd(dictionary3), Layouts.array(layout0, 3));
+			print(Fmt.compose(["\n"], [], []));
+			return Iter.collectVec(Iter.map(Vec.intoIter(flipped), (parameter2: [number, K]): [K, number] => {
+				let value2!: number;
+				let key3!: K;
+				const patternValue2 = parameter2;
+				true && (value2 = patternValue2[0], true) && (key3 = dictionary5.clone(patternValue2[1]), true);
+				return [dictionary5.clone(key3), value2] satisfies [K, number];
+			}));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(key);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(key);
+				}
+			}
+		}
+	}
+}
+export const impl10 = {
+	values: (arg0: Overriding) => {
+		return values2(arg0);
+	},
+	ranked: <
+		K,
+		F extends (arg0: number) => K
+	>(arg0: Overriding, arg1: F, dictionary2: {
+		readonly cmp: (left: K, right: K) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: K, right: K) => boolean;
+	}, dictionary5: {
+		readonly clone: (value: K) => K;
+	}, dictionary6: {
+		readonly clone: (value: K) => K;
+	}, dictionary7: {
+		readonly fmt: (value: K, formatter: Formatter) => unknown;
+	}, required0: SortLayout, drop0?: (value: F) => void): [K, number][] => {
+		return ranked2(arg0, arg1, dictionary2, dictionary3, dictionary4, dictionary5, dictionary6, dictionary7, required0, drop0);
+	}
+};
+function throughBound<R>(ranking: R, dictionary1: {
+	"values"(arg0: R): number[];
+	"ranked"<K>(arg0: R, arg1: (arg0: number) => K, dictionary4: {
+		readonly cmp: (left: K, right: K) => OrderingType;
+	}, dictionary5: {
+		readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+	}, dictionary6: {
+		readonly eq: (left: K, right: K) => boolean;
+	}, dictionary7: {
+		readonly clone: (value: K) => K;
+	}, dictionary8: {
+		readonly clone: (value: K) => K;
+	}, dictionary9: {
+		readonly fmt: (value: K, formatter: Formatter) => unknown;
+	}, required0: SortLayout, drop1?: Glue<(arg0: number) => K>): [K, number][];
+}, drop0?: (value: R) => void): [Logged, number][] {
+	return dictionary1.ranked(ranking, (value: number): Logged => {
+		return { 0: U32.rem(value, 7) } satisfies Logged;
+	}, impl8, impl7, impl5, impl3, impl2, impl0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "fixtures::trait_own_layouts::Logged",
+		identity: "e245a96269a308003abf8cb1cf4111ae"
+	});
+}
+function handedOn<
+	R,
+	K,
+	Parameter2 extends (arg0: number) => K
+>(ranking: R, key: Parameter2, dictionary3: {
+	"values"(arg0: R): number[];
+	"ranked"<K>(arg0: R, arg1: (arg0: number) => K, dictionary4: {
+		readonly cmp: (left: K, right: K) => OrderingType;
+	}, dictionary5: {
+		readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+	}, dictionary6: {
+		readonly eq: (left: K, right: K) => boolean;
+	}, dictionary7: {
+		readonly clone: (value: K) => K;
+	}, dictionary8: {
+		readonly clone: (value: K) => K;
+	}, dictionary9: {
+		readonly fmt: (value: K, formatter: Formatter) => unknown;
+	}, required0: SortLayout, drop1?: Glue<(arg0: number) => K>): [K, number][];
+}, dictionary4: {
+	readonly cmp: (left: K, right: K) => OrderingType;
+}, dictionary5: {
+	readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+}, dictionary6: {
+	readonly eq: (left: K, right: K) => boolean;
+}, dictionary7: {
+	readonly clone: (value: K) => K;
+}, dictionary8: {
+	readonly clone: (value: K) => K;
+}, dictionary9: {
+	readonly fmt: (value: K, formatter: Formatter) => unknown;
+}, layout0: SortLayout, drop0?: (value: R) => void, drop1?: (value: Parameter2) => void): [K, number][] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: R = ranking;
+			live = false;
+			return dictionary3.ranked(s, key, dictionary4, dictionary5, dictionary6, dictionary7, dictionary8, dictionary9, layout0, drop1);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(key);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(key);
+					}
+				}
+			}
+		}
+	}
+}
+function bySix(value: number): Logged {
+	return { 0: U32.rem(value, 6) } satisfies Logged;
+}
+function values3(): number[] {
+	return [
+		17,
+		3,
+		25,
+		8,
+		11,
+		30,
+		2,
+		19,
+		6,
+		14,
+		27,
+		1,
+		22,
+		9,
+		16,
+		4,
+		28,
+		12,
+		20,
+		5
+	] satisfies number[];
+}
+export function main(): undefined {
+	const plain: Plain = { 0: values3() } satisfies Plain;
+	let v!: Arguments;
+	const args: [[Logged, number][]] = [ranked<Plain, Logged, (arg0: number) => Logged>(plain, (value: number): Logged => {
+		return { 0: U32.rem(value, 5) } satisfies Logged;
+	}, impl9, impl8, impl7, impl5, impl3, impl2, impl0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "fixtures::trait_own_layouts::Logged",
+		identity: "e245a96269a308003abf8cb1cf4111ae"
+	})] satisfies [[Logged, number][]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
+	v = Fmt.compose(["concrete ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[Logged, number][]] = [throughBound<Plain>(plain, impl9)] satisfies [[Logged, number][]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["bound ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [[[Logged, number], number][]] = [handedOn<Plain, [Logged, number], (arg0: number) => [Logged, number]>(plain, (value2: number): [Logged, number] => {
+		return [{ 0: U32.rem(value2, 3) } satisfies Logged, U8.cast(value2, "u32")] satisfies [Logged, number];
+	}, impl9, Tuple.Ord<[Logged, number]>([impl8, U8.Ord]), Tuple.PartialOrd<[Logged, number]>([impl7, U8.PartialOrd]), Tuple.PartialEq<[Logged, number]>([impl5, U8.PartialEq]), Tuple.Clone<[Logged, number]>([impl3, U8.Clone]), Tuple.Clone<[Logged, number]>([impl2, U8.Clone]), Tuple.Debug<[Logged, number]>([impl0, U8.Debug]), {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(fixtures::trait_own_layouts::Logged, u8)",
+		identity: "0f60672a01dc753c2e70f44f912e96d9"
+	})] satisfies [[[Logged, number], number][]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[[Logged, number], number]>([Tuple.Debug<[Logged, number]>([impl0, U8.Debug]), U32.Debug])).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["handed ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const overriding: Overriding = { 0: values3() } satisfies Overriding;
+	let v4!: Arguments;
+	const args7: [[Logged, number][]] = [ranked2<Logged, (arg0: number) => Logged>(overriding, (value3: number): Logged => {
+		return { 0: U32.rem(value3, 4) } satisfies Logged;
+	}, impl8, impl7, impl5, impl3, impl2, impl0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "fixtures::trait_own_layouts::Logged",
+		identity: "e245a96269a308003abf8cb1cf4111ae"
+	})] satisfies [[Logged, number][]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["overriding ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [[Logged, number][]] = [throughBound<Overriding>(overriding, impl10)] satisfies [[Logged, number][]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["overriding bound ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const taken: (arg0: Plain, arg1: (arg0: number) => Logged) => [Logged, number][] = (argument0: Plain, argument1: (arg0: number) => Logged): [Logged, number][] => {
+		return impl9.ranked(argument0, argument1, impl8, impl7, impl5, impl3, impl2, impl0, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "fixtures::trait_own_layouts::Logged",
+			identity: "e245a96269a308003abf8cb1cf4111ae"
+		});
+	};
+	let v6!: Arguments;
+	const args11: [[Logged, number][]] = [taken(plain, bySix)] satisfies [[Logged, number][]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["taken ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [[Logged, number][]] = [handedOn<Overriding, Logged, (arg0: number) => Logged>(overriding, (value4: number): Logged => {
+		return { 0: U32.div(value4, 3) } satisfies Logged;
+	}, impl10, impl8, impl7, impl5, impl3, impl2, impl0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "fixtures::trait_own_layouts::Logged",
+		identity: "e245a96269a308003abf8cb1cf4111ae"
+	})] satisfies [[Logged, number][]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["overriding handed ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}

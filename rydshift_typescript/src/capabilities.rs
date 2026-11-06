@@ -33,7 +33,7 @@ pub(super) fn capabilities(islands: Islands) -> Capabilities {
         conventions: CONVENTIONS,
         expresses: expressed(),
         // The TypeScript runtime composes no layout yet: each type is handed whole.
-        layouts: LayoutHanding::Whole,
+        layouts: LayoutHanding::Composed,
         islands: match islands {
             Islands::Enabled => IslandSupport::Enabled(Box::new(IslandHost {
                 target: wasm_target("wasm32-wasip1"),

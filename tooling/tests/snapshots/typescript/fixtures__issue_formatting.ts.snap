@@ -423,6 +423,13 @@ export function main(): undefined {
 		] satisfies State[],
 		labels: BTreeMap.from([[Fmt.display("a", Str.Display.fmt), 1] satisfies [string, number], [Fmt.display("b", Str.Display.fmt), 2] satisfies [string, number]] satisfies [string, number][], Str.Ord, Str.PartialEq, {
 			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
 			copy: false,
 			freeze: true,
 			name: "(alloc::string::String, i32)",

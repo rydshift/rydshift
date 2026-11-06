@@ -400,6 +400,13 @@ function textOrder(): undefined {
 	const slice: string[] = words;
 	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), Str.PartialOrd, {
 		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "&str",
@@ -1303,6 +1310,13 @@ function derivedOrder(): undefined {
 	const slice: Level[] = sorted;
 	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), impl16, {
 		size: 2,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 2n
+		},
 		copy: true,
 		freeze: true,
 		name: "fixtures::comparison_semantics::Level",

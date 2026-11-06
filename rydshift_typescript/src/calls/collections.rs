@@ -88,6 +88,20 @@ impl<'a> TsCodegen<'_, 'a> {
         built
     }
 
+    /// What a collection is collected from, the first of `arguments`, as the runtime steps it.
+    fn collected_iterator(
+        &self,
+        receiver: JsExpression<'a>,
+        arguments: &[&Expression],
+        impls: &[Proof],
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        match arguments.first() {
+            Some(iterator) => self.stepped_iterator(receiver, &iterator.ty, impls, span),
+            None => receiver,
+        }
+    }
+
     /// How the target's hash tables read their control bytes, which a hash map is built with.
     pub(crate) fn table_group(&self) -> JsExpression<'a> {
         self.runtime_member(
@@ -113,6 +127,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     return self
                         .rejected(span, "rydshift: collection conversion without a receiver");
                 };
+                let receiver = self.collected_iterator(receiver, arguments, impls, span);
                 let method = match collected {
                     CollectionKind::HashMap => IterMethod::CollectHashMap,
                     CollectionKind::HashSet => IterMethod::CollectHashSet,
@@ -141,6 +156,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     return self
                         .rejected(span, "rydshift: collection conversion without a receiver");
                 };
+                let receiver = self.collected_iterator(receiver, arguments, impls, span);
                 let option = matches!(function, CollectionFunction::CollectOption(_));
                 let records: Vec<_> =
                     collection_proofs(CollectionFunction::Collect(collected), impls)

@@ -28,6 +28,7 @@ const Graph = {
 				return [node, weight2] satisfies [number, bigint];
 			}, Tuple.PartialOrd<[number, bigint]>([Usize.PartialOrd, U64.PartialOrd]), {
 				size: 16,
+				align: 8,
 				copy: true,
 				freeze: true,
 				name: "(usize, u64)",
@@ -263,6 +264,13 @@ const UnionFind = {
 			return Vec.index(group2, 0);
 		}, Usize.PartialOrd, {
 			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
 			copy: false,
 			freeze: true,
 			name: "alloc::vec::Vec<usize>",
@@ -312,6 +320,7 @@ function minimumSpanningForest(nodeCount: number, edges: [number, number, bigint
 		Usize.PartialOrd
 	]), {
 		size: 24,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "(usize, usize, u64)",

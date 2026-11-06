@@ -52,11 +52,26 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         // A heap's guard is written by its element's `Debug` alone, though its impl bounds `Ord`.
         let guard = matches!(ty.peel_references(), Type::Std(StdType::PeekMut, _));
+        // `Cell`'s impls bound `Copy` beside their own trait, as reading it copies: its records
+        // are built of the trait's alone, and its `Clone` of the record `Copy` gives.
+        let cell = matches!(ty.peel_references(), Type::Std(StdType::Cell, _));
+        let copied = |proof: &&Proof| {
+            matches!(
+                proof.trait_ref.trait_id,
+                TraitId::Std(StdTrait::Copy | StdTrait::Clone)
+            )
+        };
         let records: Option<Vec<_>> = nested
             .iter()
             .filter(|proof| !(identity && proof.trait_ref.trait_id == TraitId::Std(StdTrait::Eq)))
             .filter(|proof| {
                 !guard || matches!(proof.trait_ref.trait_id, TraitId::Std(StdTrait::Fmt(_)))
+            })
+            .filter(|proof| !cell || member == TraitRecordMember::Clone || !copied(proof))
+            .take(if cell && member == TraitRecordMember::Clone {
+                1
+            } else {
+                usize::MAX
             })
             .map(|proof| match proof.trait_ref.trait_id {
                 TraitId::Std(StdTrait::Fmt(_)) => self.fmt_record_for_bound(proof, span),
