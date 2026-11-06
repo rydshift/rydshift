@@ -161,11 +161,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else if inferred {
                     self.js.call(record, arguments)
                 } else {
+                    // After its own type arguments, the types of the associated types the type it
+                    // is for names, which its factory declares.
+                    let projected = self
+                        .index
+                        .implementation_of(symbol)
+                        .map(|implementation| {
+                            self.factory_projections(implementation, &bound.trait_ref.self_ty)
+                        })
+                        .unwrap_or_default();
                     self.js.call_typed(
                         record,
                         bound
                             .type_arguments
                             .iter()
+                            .chain(&projected)
                             .map(|ty| self.compile_type(ty))
                             .collect(),
                         arguments,

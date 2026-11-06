@@ -2,16 +2,19 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource};
+use rydshift_ir::item::Function;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
 use super::super::js::{Param as JsParam, TypeParam};
+use super::super::names::value_case;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::iterator::{IterMethod, IteratorOverride, IteratorRecordMethod};
 use super::super::runtime::records::RecordParameter;
 use super::instantiate::instantiate_type;
+use super::records::members::runtime_bound;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn iterator_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
@@ -69,14 +72,39 @@ impl<'a> TsCodegen<'_, 'a> {
             self.error(span, "rydshift: iterator implementation has no next method");
             return None;
         };
+        // A generic impl's functions take what its bounds and parameters are handed, so each is
+        // called through the record its factory makes of them, made once.
+        let generic = !implementation.generics.params.is_empty()
+            || bound
+                .nested
+                .iter()
+                .any(|proof| runtime_bound(proof.trait_ref.trait_id));
+        let factory_record = if generic {
+            let record = self.trait_record(bound, span)?;
+            let name = self.temp("record");
+            self.push(self.js.let_decl(&name, None, Some(record), true));
+            Some(name)
+        } else {
+            None
+        };
+        let callee = |function: &Function| match &factory_record {
+            Some(record) => self.krate.symbols.get(function.symbol).map_or_else(
+                || self.symbol(function.symbol, span),
+                |symbol| {
+                    self.js
+                        .member(self.js.ident(record), &value_case(&symbol.name))
+                },
+            ),
+            None => self.symbol(function.symbol, span),
+        };
         let next = self.iterator_member(&bound.trait_ref.self_ty, |iterator| {
-            self.js.call(self.symbol(function.symbol, span), [iterator])
+            self.js.call(callee(function), [iterator])
         });
         // An iterator that does not override `size_hint` has the default, which the runtime
         // gives where the record has none.
         let size_hint = method("size_hint").map(|function| {
             self.iterator_member(&bound.trait_ref.self_ty, |iterator| {
-                self.js.call(self.symbol(function.symbol, span), [iterator])
+                self.js.call(callee(function), [iterator])
             })
         });
         // Each of `count`, `last` and `nth` the impl writes its own of, which Rust's defaults
@@ -106,14 +134,13 @@ impl<'a> TsCodegen<'_, 'a> {
                         return Some(self.own_fold_member(
                             params,
                             arguments,
-                            function.symbol,
+                            callee(function),
                             &instantiate_type(&item_type.ty, &bound.type_arguments),
-                            span,
                         ));
                     }
                     IteratorOverride::Count | IteratorOverride::Last => {}
                 }
-                let call = self.js.call(self.symbol(function.symbol, span), arguments);
+                let call = self.js.call(callee(function), arguments);
                 Some((
                     overridden.as_str().to_string(),
                     self.js.arrow_expr(params, call),
@@ -197,9 +224,8 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         mut params: Vec<JsParam<'a>>,
         mut arguments: Vec<JsExpression<'a>>,
-        function: SymbolId,
+        callee: JsExpression<'a>,
         item: &Type,
-        span: SpanId,
     ) -> (String, JsExpression<'a>) {
         let folded = "Folded";
         let accumulated = || self.js.ty_ref(folded, Vec::new());
@@ -230,7 +256,7 @@ impl<'a> TsCodegen<'_, 'a> {
         });
         arguments.push(self.js.ident("initial"));
         arguments.push(self.js.ident("folder"));
-        let call = self.js.call(self.symbol(function, span), arguments);
+        let call = self.js.call(callee, arguments);
         (
             IteratorOverride::Fold.as_str().to_string(),
             self.js.constrained_arrow_expr(

@@ -1,5 +1,6 @@
 //! Runtime dictionary declarations for local trait implementations.
 
+mod defaults;
 mod value;
 mod writes;
 
@@ -45,9 +46,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     associated.ty.clone(),
                 )
             }));
-        // Each associated type of its own parameters that the records of its bounds name is a
-        // type parameter of the record's factory, as of a generic function.
-        let (before, associated) = self.bind_own_projections(&implementation.generics, []);
+        // Each associated type of its own parameters that the records of its bounds or the type
+        // it is for name is a type parameter of the record's factory, as of a generic function.
+        let (before, associated) = self.bind_own_projections(
+            &implementation.generics,
+            std::iter::once(&implementation.self_ty).chain(&trait_ref.arguments),
+        );
         let statement = self.within_item(implementation.symbol, || {
             self.impl_record_statement(implementation, trait_ref, glue_params, &associated)
         });

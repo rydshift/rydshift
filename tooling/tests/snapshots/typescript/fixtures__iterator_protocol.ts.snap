@@ -40,9 +40,10 @@ export function main(): undefined {
 		print(v);
 	}
 	let manual: Countdown = { from: 5 } satisfies Countdown;
+	const record = impl0;
 	const iterator2: Countdown = manual;
 	loop2: for (const item2 of Iter.fromRecord(iterator2, { next: (iterator: Countdown) => {
-		return next(iterator);
+		return record.next(iterator);
 	} })) {
 		const value: number = item2;
 		if (U32.PartialEq.eq(value, 3)) {

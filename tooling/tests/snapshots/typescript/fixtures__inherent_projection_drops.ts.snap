@@ -1,0 +1,605 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, Bool, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SortLayout, ArrayIter } from "@rydshift/mirror";
+function dropGlue0<
+	I,
+	Associated0
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as Associated0);
+		}
+	}
+}
+function dropGlue1<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as T);
+		}
+	}
+}
+function dropGlue2<
+	T,
+	Associated0
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as Associated0);
+		}
+	}
+}
+function dropGlue3(value: Noisy): void {
+	drop(value);
+}
+function dropGlue4<
+	S,
+	Associated0
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as Associated0);
+		}
+	}
+}
+function dropGlue5(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue3(element);
+	});
+}
+function dropGlue7(value: Option<Noisy>): void {
+	if (value !== null) {
+		dropGlue3(value);
+	}
+}
+function dropGlue6(value: Pulled<Counter, Noisy>): void {
+	dropGlue7(value.last);
+}
+function dropGlue8(value: Holder<ArrayIter<Noisy>, Noisy>): void {
+	let failure!: unknown;
+	try {
+		Iter.drop(value.source);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue7(value.item);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue10(value: Option<ArrayIter<Noisy>>): void {
+	if (value !== null) {
+		Iter.drop(value);
+	}
+}
+function dropGlue9(value: Bare<Noisy[], ArrayIter<Noisy>>): void {
+	dropGlue10(value.iter);
+}
+export type Noisy = {
+	0: number;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type Holder<
+	I,
+	Associated0
+> = {
+	source: I;
+	item: Option<Associated0>;
+};
+export const Holder = {
+	step: function<
+		I,
+		Associated0
+	>(self: Holder<I, Associated0>, dictionary1: {
+		readonly next: (iterator: I) => Option<Associated0>;
+		readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: I) => number) | undefined;
+		readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+		readonly nth?: ((iterator: I, index: number) => Option<Associated0>) | undefined;
+		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	} & {
+		readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	}, drop0?: (value: I) => void): undefined {
+		const value: Option<Associated0> = Iter.next(Iter.fromRecord(self.source, dictionary1));
+		const old: Option<Associated0> = self.item;
+		self.item = value;
+		dropGlue0(old, dictionary1.Item_drop);
+		return;
+	},
+	clear: function<
+		I,
+		Associated0
+	>(self: Holder<I, Associated0>, dictionary1: {
+		readonly next: (iterator: I) => Option<Associated0>;
+		readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: I) => number) | undefined;
+		readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+		readonly nth?: ((iterator: I, index: number) => Option<Associated0>) | undefined;
+		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	} & {
+		readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	}, drop0?: (value: I) => void): undefined {
+		const old: Option<Associated0> = self.item;
+		self.item = null;
+		dropGlue0(old, dictionary1.Item_drop);
+		return;
+	},
+	swapped: function<
+		I,
+		Associated0
+	>(self: Holder<I, Associated0>, replacement: Associated0, dictionary1: {
+		readonly next: (iterator: I) => Option<Associated0>;
+		readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: I) => number) | undefined;
+		readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+		readonly nth?: ((iterator: I, index: number) => Option<Associated0>) | undefined;
+		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	} & {
+		readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	}, drop0?: (value: I) => void): Option<Associated0> {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				const place: Holder<I, Associated0> = self;
+				const s: Ref<Option<Associated0>> = ref(() => {
+					return place.item;
+				}, (value: Option<Associated0>) => {
+					place.item = value;
+				});
+				live = false;
+				return Option.replace(s, replacement);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (dictionary1.Item_drop !== void 0) {
+							dictionary1.Item_drop(replacement);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (dictionary1.Item_drop !== void 0) {
+							dictionary1.Item_drop(replacement);
+						}
+					}
+				}
+			}
+		}
+	},
+	drained: function<T>(self: Holder<ArrayIter<T>, T>, layout0: SortLayout | undefined, drop0?: (value: T) => void): undefined {
+		const old: Option<T> = self.item;
+		self.item = null;
+		dropGlue1(old, drop0);
+		const value: ArrayIter<T> = Vec.intoIter(Vec.new() satisfies T[], drop0);
+		const old2: ArrayIter<T> = self.source;
+		self.source = value;
+		Iter.drop(old2);
+		return;
+	}
+};
+export type Bare<
+	T,
+	Associated0
+> = {
+	iter: Option<Associated0>;
+};
+export const Bare = { reset: function<
+	T,
+	Associated0,
+	Associated1
+>(self: Bare<T, Associated0>, dictionary1: {
+	readonly intoIter: (value: T) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<Associated1>;
+		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number) => Option<Associated1>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: T) => void): undefined {
+	const old: Option<Associated0> = self.iter;
+	self.iter = null;
+	dropGlue2(old, dictionary1.IntoIter_drop);
+	return;
+} };
+export type Counter = {
+	0: number;
+};
+export function out(self: Counter): Option<Noisy> {
+	const try_: Option<number> = U8.checkedSub(self[0], 1);
+	if (try_ === null) {
+		return null;
+	}
+	const value: number = unwrapSome<number>(try_);
+	self[0] = value;
+	return some({ 0: U8.Add.add(20, self[0]) } satisfies Noisy);
+}
+export const impl4 = {
+	out: (arg0: Counter | Ref<Counter>) => {
+		return out(deref(arg0));
+	},
+	Out_drop: dropGlue3
+};
+export type Pulled<
+	S,
+	Associated0
+> = {
+	source: S;
+	last: Option<Associated0>;
+};
+export const Pulled = { pull: function<
+	S,
+	Associated0
+>(self: Pulled<S, Associated0>, dictionary1: {
+	"out"(arg0: S | Ref<S>): Option<Associated0>;
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: S) => void): undefined {
+	const place: Pulled<S, Associated0> = self;
+	const value2: Option<Associated0> = dictionary1.out(ref(() => {
+		return place.source;
+	}, (value: S) => {
+		place.source = value;
+	}));
+	const old: Option<Associated0> = self.last;
+	self.last = value2;
+	dropGlue4(old, dictionary1.Out_drop);
+	return;
+} };
+function cleared<
+	I,
+	Associated0
+>(holder: Holder<I, Associated0>, dictionary1: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: I) => number) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): undefined {
+	Holder.step(holder, dictionary1, drop0);
+	print(Fmt.compose(["stepped\n"], [], []));
+	Holder.clear(holder, dictionary1, drop0);
+	print(Fmt.compose(["cleared\n"], [], []));
+	return;
+}
+export function main(): undefined {
+	const s4: Noisy[] = Vec.new() satisfies Noisy[];
+	const held2: Noisy = { 0: 1 } satisfies Noisy;
+	let s2!: Noisy;
+	let s3!: Noisy;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Noisy = { 0: 2 } satisfies Noisy;
+			let s!: Noisy;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = { 0: 3 } satisfies Noisy;
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue3(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue3(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue3(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue3(held2);
+				}
+			}
+		}
+	}
+	let holder: Holder<ArrayIter<Noisy>, Noisy> = {
+		source: Vec.intoIter([
+			held2,
+			s2,
+			s3
+		] satisfies Noisy[], dropGlue3),
+		item: null
+	} satisfies Holder<ArrayIter<Noisy>, Noisy>;
+	{
+		let unwound9 = false;
+		try {
+			Holder.step(holder, {
+				next: (iterator: ArrayIter<Noisy>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<Noisy>) => {
+					return Iter.sizeHint(iterator);
+				},
+				Item_drop: dropGlue3
+			}, (value: ArrayIter<Noisy>): void => {
+				Iter.drop(value);
+			});
+			Holder.step(holder, {
+				next: (iterator: ArrayIter<Noisy>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<Noisy>) => {
+					return Iter.sizeHint(iterator);
+				},
+				Item_drop: dropGlue3
+			}, (value: ArrayIter<Noisy>): void => {
+				Iter.drop(value);
+			});
+			print(Fmt.compose(["before clear\n"], [], []));
+			Holder.clear(holder, {
+				next: (iterator: ArrayIter<Noisy>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<Noisy>) => {
+					return Iter.sizeHint(iterator);
+				},
+				Item_drop: dropGlue3
+			}, (value: ArrayIter<Noisy>): void => {
+				Iter.drop(value);
+			});
+			const old: Option<Noisy> = Holder.swapped(holder, { 0: 9 } satisfies Noisy, {
+				next: (iterator: ArrayIter<Noisy>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<Noisy>) => {
+					return Iter.sizeHint(iterator);
+				},
+				Item_drop: dropGlue3
+			}, (value: ArrayIter<Noisy>): void => {
+				Iter.drop(value);
+			});
+			{
+				let unwound8 = false;
+				try {
+					let v!: Arguments;
+					const args: [boolean] = [Option.isNone(old)] satisfies [boolean];
+					const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["swapped ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					cleared(holder, {
+						next: (iterator: ArrayIter<Noisy>) => {
+							return Iter.next(iterator);
+						},
+						sizeHint: (iterator: ArrayIter<Noisy>) => {
+							return Iter.sizeHint(iterator);
+						},
+						Item_drop: dropGlue3
+					}, (value: ArrayIter<Noisy>): void => {
+						Iter.drop(value);
+					});
+					const s6: Noisy[] = Vec.new() satisfies Noisy[];
+					const held3: Noisy = { 0: 4 } satisfies Noisy;
+					let s5!: Noisy;
+					let live3 = true;
+					{
+						let unwound3 = false;
+						try {
+							s5 = { 0: 5 } satisfies Noisy;
+							live3 = false;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live3) {
+									dropGlue3(held3);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live3) {
+									dropGlue3(held3);
+								}
+							}
+						}
+					}
+					let bare: Bare<Noisy[], ArrayIter<Noisy>> = { iter: some(Vec.intoIter([held3, s5] satisfies Noisy[], dropGlue3)) } satisfies Bare<Noisy[], ArrayIter<Noisy>>;
+					{
+						let unwound7 = false;
+						try {
+							Bare.reset(bare, {
+								intoIter: (value: Noisy[]) => {
+									return Vec.intoIter(value, dropGlue3);
+								},
+								intoIter_0: {
+									next: (iterator: ArrayIter<Noisy>) => {
+										return Iter.next(iterator);
+									},
+									sizeHint: (iterator: ArrayIter<Noisy>) => {
+										return Iter.sizeHint(iterator);
+									},
+									Item_drop: dropGlue3
+								},
+								IntoIter_drop: (value: ArrayIter<Noisy>): void => {
+									Iter.drop(value);
+								},
+								Item_drop: dropGlue3
+							}, dropGlue5);
+							const s8: Noisy[] = Vec.new() satisfies Noisy[];
+							const held4: Noisy = { 0: 6 } satisfies Noisy;
+							let s7!: Noisy;
+							let live4 = true;
+							{
+								let unwound4 = false;
+								try {
+									s7 = { 0: 7 } satisfies Noisy;
+									live4 = false;
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (live4) {
+											dropGlue3(held4);
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (live4) {
+											dropGlue3(held4);
+										}
+									}
+								}
+							}
+							let drained: Holder<ArrayIter<Noisy>, Noisy> = {
+								source: Vec.intoIter([held4, s7] satisfies Noisy[], dropGlue3),
+								item: null
+							} satisfies Holder<ArrayIter<Noisy>, Noisy>;
+							{
+								let unwound6 = false;
+								try {
+									Holder.step(drained, {
+										next: (iterator: ArrayIter<Noisy>) => {
+											return Iter.next(iterator);
+										},
+										sizeHint: (iterator: ArrayIter<Noisy>) => {
+											return Iter.sizeHint(iterator);
+										},
+										Item_drop: dropGlue3
+									}, (value: ArrayIter<Noisy>): void => {
+										Iter.drop(value);
+									});
+									Holder.drained<Noisy>(drained, {
+										size: 1,
+										copy: false,
+										freeze: true,
+										name: "fixtures::inherent_projection_drops::Noisy",
+										identity: "c883cd835486c4f8c73cd1d242a0798e"
+									}, dropGlue3);
+									print(Fmt.compose(["drained\n"], [], []));
+									let pulled: Pulled<Counter, Noisy> = {
+										source: { 0: 3 } satisfies Counter,
+										last: null
+									} satisfies Pulled<Counter, Noisy>;
+									{
+										let unwound5 = false;
+										try {
+											Pulled.pull(pulled, impl4);
+											Pulled.pull(pulled, impl4);
+											print(Fmt.compose(["pulled\n"], [], []));
+											print(Fmt.compose(["end\n"], [], []));
+											return;
+										} catch (thrown5) {
+											unwound5 = true;
+											unwinding(thrown5, () => {
+												dropGlue6(pulled);
+											});
+											throw thrown5;
+										} finally {
+											if (!unwound5) {
+												dropGlue6(pulled);
+											}
+										}
+									}
+								} catch (thrown6) {
+									unwound6 = true;
+									unwinding(thrown6, () => {
+										dropGlue8(drained);
+									});
+									throw thrown6;
+								} finally {
+									if (!unwound6) {
+										dropGlue8(drained);
+									}
+								}
+							}
+						} catch (thrown7) {
+							unwound7 = true;
+							unwinding(thrown7, () => {
+								dropGlue9(bare);
+							});
+							throw thrown7;
+						} finally {
+							if (!unwound7) {
+								dropGlue9(bare);
+							}
+						}
+					}
+				} catch (thrown8) {
+					unwound8 = true;
+					unwinding(thrown8, () => {
+						dropGlue7(old);
+					});
+					throw thrown8;
+				} finally {
+					if (!unwound8) {
+						dropGlue7(old);
+					}
+				}
+			}
+		} catch (thrown9) {
+			unwound9 = true;
+			unwinding(thrown9, () => {
+				dropGlue8(holder);
+			});
+			throw thrown9;
+		} finally {
+			if (!unwound9) {
+				dropGlue8(holder);
+			}
+		}
+	}
+}

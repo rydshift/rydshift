@@ -2,8 +2,10 @@
 
 use std::collections::HashMap;
 
+use rydshift_ir::adt::Adt;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{Generics, TraitRef};
+use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::traits::place_projection;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -113,6 +115,44 @@ impl TsCodegen<'_, '_> {
             .borrow_mut()
             .extend(unresolved.into_iter().zip(names.iter().cloned()));
         (before, names)
+    }
+
+    /// What the record factory of `implementation` declares a type parameter for of the
+    /// associated types the type it is for names, as that type is at `selected`: each its
+    /// argument there, in the order the factory declares them (`bind_own_projections`).
+    pub(crate) fn factory_projections(&self, implementation: &Impl, selected: &Type) -> Vec<Type> {
+        let (Type::Adt(host, declared), Type::Adt(_, given)) = (&implementation.self_ty, selected)
+        else {
+            return Vec::new();
+        };
+        let count = self
+            .index
+            .adt(*host)
+            .map_or(declared.len(), Adt::type_argument_count);
+        let own = &implementation.generics;
+        let mut projected: Vec<(&Type, &Type)> = declared
+            .iter()
+            .zip(given)
+            .skip(count)
+            .filter(|(projection, _)| {
+                let mut mentioned = Vec::new();
+                projection.collect_parameters(&mut mentioned);
+                matches!(projection, Type::Projection { .. })
+                    && !own
+                        .projections
+                        .iter()
+                        .any(|equality| equality.projection == **projection)
+                    && mentioned
+                        .iter()
+                        .any(|parameter| own.params.iter().any(|param| param.id == *parameter))
+            })
+            .collect();
+        projected.sort_by_key(|(projection, _)| format!("{projection:?}"));
+        projected.dedup_by(|later, earlier| later.0 == earlier.0);
+        projected
+            .into_iter()
+            .map(|(_, value)| value.clone())
+            .collect()
     }
 
     /// What the bounds of a crate's traits among `bounds` fix their associated types' own

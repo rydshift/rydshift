@@ -377,9 +377,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(span) = self.symbol_span(*symbol) else {
                     return js.ty_never();
                 };
+                // Its type arguments, then the types of the associated types its fields name.
                 js.ty_ref(
                     &self.type_name(*symbol, span),
-                    self.adt_type_arguments(*symbol, arguments)
+                    arguments
                         .iter()
                         .map(|argument| self.compile_type(argument))
                         .collect(),

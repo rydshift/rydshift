@@ -83,6 +83,15 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(mut receiver) = values.next() else {
             return self.rejected(span, "rydshift: iterator call without a receiver");
         };
+        // `by_ref` of an iterator of the crate's, or of one a bound names, is that iterator: a
+        // mutable borrow of one is the object, which what steps it next wraps.
+        if function == IterFunction::ByRef
+            && source_arguments
+                .first()
+                .is_some_and(|iterator| self.program_iterator(impls, &iterator.ty).is_some())
+        {
+            return receiver;
+        }
         if let Some(receiver_ty) = source_arguments.first().map(|iterator| &iterator.ty)
             && let Some(bound) = self.program_iterator(impls, receiver_ty)
             && let Some(record) = self.iterator_record(bound, span)

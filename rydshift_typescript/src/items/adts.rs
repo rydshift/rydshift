@@ -8,6 +8,7 @@ use rydshift_ir::item::{Function, Item};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::names::Positional;
 use super::super::runtime::dynamic::DestructorMember;
 use super::super::runtime::javascript::AdtField;
 use super::super::runtime::{RuntimeType, RuntimeValue};
@@ -108,11 +109,27 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let Some(name) = self.naming.symbols.get(&adt.symbol) else {
             return Vec::new();
         };
+        // Each associated type of its own parameters a field names is a type parameter of its
+        // own after theirs, which a `Type::Adt` gives after its type arguments.
+        let projected: Vec<String> = (0..adt.projections.len())
+            .map(|index| Positional::Associated.name(index))
+            .collect();
+        let values_before = std::mem::take(&mut *self.projections.borrow_mut());
+        let before = std::mem::replace(
+            &mut *self.projection_names.borrow_mut(),
+            adt.projections
+                .iter()
+                .cloned()
+                .zip(projected.iter().cloned())
+                .collect(),
+        );
         let ty = match &adt.representation {
             Representation::Fields(fields) => self.fields_type(adt, fields),
             // A value that stays in an island is the handle generated code holds it by.
             Representation::Opaque(_) => self.runtime_type(RuntimeType::Handle),
         };
+        *self.projection_names.borrow_mut() = before;
+        *self.projections.borrow_mut() = values_before;
         let exported = self.naming.exports.contains(&adt.symbol);
         let type_params: Vec<String> = adt
             .generics
@@ -122,6 +139,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 GenericParamKind::Type => Some(self.generic_parameter(&param.id)),
                 GenericParamKind::Const(_) => None,
             })
+            .chain(projected)
             .collect();
         let mut statements = vec![
             self.js
