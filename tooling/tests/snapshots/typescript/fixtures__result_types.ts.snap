@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, format, print, Vec, some, ok, err, panicLiteral, Result, Tuple, Iter } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, ok, err, panicLiteral, Result, Tuple, Iter, Location } from "@rydshift/mirror";
+import type { Option, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/result_types.rs", 81, 22);
+const panicSite1 = Location.at("fixtures/src/result_types.rs", 157, 8);
 export function testBasicIfLetOk(result: Result<number, string>): string {
 	let value!: number;
 	if (true && result.ok && (value = result.value, true)) {
@@ -101,16 +104,14 @@ export function testMatchResultWithGuards(result: Result<number, string>): strin
 	let matched: boolean = false;
 	let n!: number;
 	if (!matched && true && result.ok && (n = result.value, true)) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(n, 100);
-		if (false || ordering === "Greater") {
+		if (Cmp.gt(I32.PartialOrd, n, 100)) {
 			matched = true;
 			return Fmt.display("Large success", Str.Display.fmt);
 		}
 	}
 	let n2!: number;
 	if (!matched && true && result.ok && (n2 = result.value, true)) {
-		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(n2, 0);
-		if (false || ordering2 === "Greater") {
+		if (Cmp.gt(I32.PartialOrd, n2, 0)) {
 			matched = true;
 			return Fmt.display("Small success", Str.Display.fmt);
 		}
@@ -423,7 +424,7 @@ export function testResultParameterDestructuringOk(result: Result<number, string
 	let value!: number;
 	if (!matched && true && result.ok && (value = result.value, true)) {
 		matched = true;
-		return I32.Mul.mul(value, 2);
+		return I32.Mul.mul(value, 2, panicSite0);
 	}
 	if (!matched && true && !result.ok && true) {
 		matched = true;
@@ -481,8 +482,7 @@ export function testResultAndThenLike(result: Result<number, string>): Result<st
 	let matched: boolean = false;
 	let n!: number;
 	if (!matched && true && result.ok && (n = result.value, true)) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(n, 0);
-		if (false || ordering === "Greater") {
+		if (Cmp.gt(I32.PartialOrd, n, 0)) {
 			matched = true;
 			let v!: string;
 			let v2!: Arguments;
@@ -721,8 +721,7 @@ export function testResultIsOkErr(result: Result<number, string>): [boolean, boo
 export function testResultEarlyReturn(values: number[]): Result<number, string> {
 	loop: for (const item of values) {
 		const value: number = item;
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value, 0);
-		if (false || ordering === "Less") {
+		if (Cmp.lt(I32.PartialOrd, value, 0)) {
 			return err(Fmt.display("Negative value found", Str.Display.fmt));
 		}
 	}
@@ -739,7 +738,7 @@ export function testResultQuestionMarkLike(first: Result<number, string>, second
 		return err(try_2.error);
 	}
 	const b: number = try_2.value;
-	return ok(I32.Add.add(a, b));
+	return ok(I32.Add.add(a, b, panicSite1));
 }
 export function testResultWithCustomTypes(result: Result<SuccessData, ErrorData>): string {
 	let matched: boolean = false;

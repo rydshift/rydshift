@@ -1,8 +1,39 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, F64, Bool, Fmt, print, unwinding, Tuple, ref, deref } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, U32, F64, Bool, Fmt, print, unwinding, Tuple, ref, deref, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/operator_traits.rs", 16, 16);
+const panicSite1 = Location.at("fixtures/src/operator_traits.rs", 17, 16);
+const panicSite2 = Location.at("fixtures/src/operator_traits.rs", 26, 16);
+const panicSite3 = Location.at("fixtures/src/operator_traits.rs", 27, 16);
+const panicSite4 = Location.at("fixtures/src/operator_traits.rs", 36, 16);
+const panicSite5 = Location.at("fixtures/src/operator_traits.rs", 37, 16);
+const panicSite6 = Location.at("fixtures/src/operator_traits.rs", 46, 16);
+const panicSite7 = Location.at("fixtures/src/operator_traits.rs", 47, 16);
+const panicSite8 = Location.at("fixtures/src/operator_traits.rs", 56, 16);
+const panicSite9 = Location.at("fixtures/src/operator_traits.rs", 57, 16);
+const panicSite10 = Location.at("fixtures/src/operator_traits.rs", 66, 16);
+const panicSite11 = Location.at("fixtures/src/operator_traits.rs", 67, 16);
+const panicSite12 = Location.at("fixtures/src/operator_traits.rs", 74, 9);
+const panicSite13 = Location.at("fixtures/src/operator_traits.rs", 75, 9);
+const panicSite14 = Location.at("fixtures/src/operator_traits.rs", 81, 9);
+const panicSite15 = Location.at("fixtures/src/operator_traits.rs", 82, 9);
+const panicSite16 = Location.at("fixtures/src/operator_traits.rs", 88, 9);
+const panicSite17 = Location.at("fixtures/src/operator_traits.rs", 89, 9);
+const panicSite18 = Location.at("fixtures/src/operator_traits.rs", 127, 15);
+const panicSite19 = Location.at("fixtures/src/operator_traits.rs", 134, 15);
+const panicSite20 = Location.at("fixtures/src/operator_traits.rs", 145, 5);
+const panicSite21 = Location.at("fixtures/src/operator_traits.rs", 149, 6);
+const panicSite22 = Location.at("fixtures/src/operator_traits.rs", 149, 20);
+const panicSite23 = Location.at("fixtures/src/operator_traits.rs", 156, 6);
+const panicSite24 = Location.at("fixtures/src/operator_traits.rs", 156, 20);
+const panicSite25 = Location.at("fixtures/src/operator_traits.rs", 156, 34);
+const panicSite26 = Location.at("fixtures/src/operator_traits.rs", 160, 6);
+const panicSite27 = Location.at("fixtures/src/operator_traits.rs", 160, 18);
+const panicSite28 = Location.at("fixtures/src/operator_traits.rs", 164, 5);
+const panicSite29 = Location.at("fixtures/src/operator_traits.rs", 168, 5);
 type Vector = {
 	x: number;
 	y: number;
@@ -38,8 +69,8 @@ export const impl5 = { eq: (arg0: Vector, arg1: Vector) => {
 } };
 export function add(self: Vector, other: Vector): Vector {
 	return {
-		x: I32.Add.add(self.x, other.x),
-		y: I32.Add.add(self.y, other.y)
+		x: I32.Add.add(self.x, other.x, panicSite0),
+		y: I32.Add.add(self.y, other.y, panicSite1)
 	} satisfies Vector;
 }
 export const impl6 = { add: (arg0: Vector, arg1: Vector) => {
@@ -47,8 +78,8 @@ export const impl6 = { add: (arg0: Vector, arg1: Vector) => {
 } };
 export function sub(self: Vector, other: Vector): Vector {
 	return {
-		x: I32.sub(self.x, other.x),
-		y: I32.sub(self.y, other.y)
+		x: I32.sub(self.x, other.x, panicSite2),
+		y: I32.sub(self.y, other.y, panicSite3)
 	} satisfies Vector;
 }
 export const impl7 = { sub: (arg0: Vector, arg1: Vector) => {
@@ -56,8 +87,8 @@ export const impl7 = { sub: (arg0: Vector, arg1: Vector) => {
 } };
 export function mul(self: Vector, scale: number): Vector {
 	return {
-		x: I32.Mul.mul(self.x, scale),
-		y: I32.Mul.mul(self.y, scale)
+		x: I32.Mul.mul(self.x, scale, panicSite4),
+		y: I32.Mul.mul(self.y, scale, panicSite5)
 	} satisfies Vector;
 }
 export const impl8 = { mul: (arg0: Vector, arg1: number) => {
@@ -65,8 +96,8 @@ export const impl8 = { mul: (arg0: Vector, arg1: number) => {
 } };
 export function div(self: Vector, scale: number): Vector {
 	return {
-		x: I32.div(self.x, scale),
-		y: I32.div(self.y, scale)
+		x: I32.div(self.x, scale, panicSite6),
+		y: I32.div(self.y, scale, panicSite7)
 	} satisfies Vector;
 }
 export const impl9 = { div: (arg0: Vector, arg1: number) => {
@@ -74,8 +105,8 @@ export const impl9 = { div: (arg0: Vector, arg1: number) => {
 } };
 export function rem(self: Vector, modulus: number): Vector {
 	return {
-		x: I32.rem(self.x, modulus),
-		y: I32.rem(self.y, modulus)
+		x: I32.rem(self.x, modulus, panicSite8),
+		y: I32.rem(self.y, modulus, panicSite9)
 	} satisfies Vector;
 }
 export const impl10 = { rem: (arg0: Vector, arg1: number) => {
@@ -83,32 +114,32 @@ export const impl10 = { rem: (arg0: Vector, arg1: number) => {
 } };
 export function neg(self: Vector): Vector {
 	return {
-		x: I32.neg(self.x),
-		y: I32.neg(self.y)
+		x: I32.neg(self.x, panicSite10),
+		y: I32.neg(self.y, panicSite11)
 	} satisfies Vector;
 }
 export const impl11 = { neg: (arg0: Vector) => {
 	return neg(arg0);
 } };
 export function subAssign(self: Vector, other: Vector): undefined {
-	self.x = I32.sub(self.x, other.x);
-	self.y = I32.sub(self.y, other.y);
+	self.x = I32.sub(self.x, other.x, panicSite12);
+	self.y = I32.sub(self.y, other.y, panicSite13);
 	return;
 }
 export const impl12 = { subAssign: (arg0: Vector | Ref<Vector>, arg1: Vector) => {
 	return subAssign(deref(arg0), arg1);
 } };
 export function mulAssign(self: Vector, scale: number): undefined {
-	self.x = I32.mul(self.x, scale);
-	self.y = I32.mul(self.y, scale);
+	self.x = I32.mul(self.x, scale, panicSite14);
+	self.y = I32.mul(self.y, scale, panicSite15);
 	return;
 }
 export const impl13 = { mulAssign: (arg0: Vector | Ref<Vector>, arg1: number) => {
 	return mulAssign(deref(arg0), arg1);
 } };
 export function divAssign(self: Vector, scale: number): undefined {
-	self.x = I32.div(self.x, scale);
-	self.y = I32.div(self.y, scale);
+	self.x = I32.div(self.x, scale, panicSite16);
+	self.y = I32.div(self.y, scale, panicSite17);
 	return;
 }
 export const impl14 = { divAssign: (arg0: Vector | Ref<Vector>, arg1: number) => {
@@ -165,13 +196,13 @@ export const impl24 = { not: (arg0: Flags) => {
 	return not(arg0);
 } };
 export function shl(self: Flags, amount: number): Flags {
-	return { 0: U8.shl(self[0], amount) } satisfies Flags;
+	return { 0: U8.shl(self[0], amount, panicSite18) } satisfies Flags;
 }
 export const impl25 = { shl: (arg0: Flags, arg1: number) => {
 	return shl(arg0, arg1);
 } };
 export function shr(self: Flags, amount: number): Flags {
-	return { 0: U8.shr(self[0], amount) } satisfies Flags;
+	return { 0: U8.shr(self[0], amount, panicSite19) } satisfies Flags;
 }
 export const impl26 = { shr: (arg0: Flags, arg1: number) => {
 	return shr(arg0, arg1);
@@ -185,7 +216,7 @@ export const impl27 = { bitxorAssign: (arg0: Flags | Ref<Flags>, arg1: Flags) =>
 	return bitxorAssign(deref(arg0), arg1);
 } };
 function difference<T>(left: T, right: T, dictionary1: {
-	readonly sub: (left: T, right: T) => T;
+	readonly sub: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -200,7 +231,7 @@ function difference<T>(left: T, right: T, dictionary1: {
 					live = false;
 					const s: T = left;
 					live2 = false;
-					return dictionary1.sub(s, right);
+					return dictionary1.sub(s, right, panicSite20);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -243,60 +274,60 @@ function difference<T>(left: T, right: T, dictionary1: {
 	}
 }
 function quotient<T>(left: T, right: T, dictionary1: {
-	readonly div: (left: T, right: T) => T;
+	readonly div: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
-	readonly rem: (left: T, right: T) => T;
+	readonly rem: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary3: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): [T, T] {
-	return [dictionary1.div(dictionary3.clone(left), dictionary3.clone(right)), dictionary2.rem(dictionary3.clone(left), dictionary3.clone(right))] satisfies [T, T];
+	return [dictionary1.div(dictionary3.clone(left), dictionary3.clone(right), panicSite21), dictionary2.rem(dictionary3.clone(left), dictionary3.clone(right), panicSite22)] satisfies [T, T];
 }
 function masked<T>(left: T, right: T, dictionary1: {
-	readonly bitand: (left: T, right: T) => T;
+	readonly bitand: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
-	readonly bitor: (left: T, right: T) => T;
+	readonly bitor: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary3: {
-	readonly bitxor: (left: T, right: T) => T;
+	readonly bitxor: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary4: {
 	readonly clone: (value: T) => T;
 }, dictionary5: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): [T, T, T] {
 	return [
-		dictionary1.bitand(dictionary4.clone(left), dictionary4.clone(right)),
-		dictionary2.bitor(dictionary4.clone(left), dictionary4.clone(right)),
-		dictionary3.bitxor(dictionary4.clone(left), dictionary4.clone(right))
+		dictionary1.bitand(dictionary4.clone(left), dictionary4.clone(right), panicSite23),
+		dictionary2.bitor(dictionary4.clone(left), dictionary4.clone(right), panicSite24),
+		dictionary3.bitxor(dictionary4.clone(left), dictionary4.clone(right), panicSite25)
 	] satisfies [T, T, T];
 }
 function shifted<T>(value: T, dictionary1: {
-	readonly shl: (left: T, right: number) => T;
+	readonly shl: (left: T, right: number, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
-	readonly shr: (left: T, right: number) => T;
+	readonly shr: (left: T, right: number, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary3: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): [T, T] {
-	return [dictionary1.shl(dictionary3.clone(value), 2), dictionary2.shr(dictionary3.clone(value), 1)] satisfies [T, T];
+	return [dictionary1.shl(dictionary3.clone(value), 2, panicSite26), dictionary2.shr(dictionary3.clone(value), 1, panicSite27)] satisfies [T, T];
 }
 function inverted<T>(value: T, dictionary1: {
-	readonly not: (value: T) => T;
+	readonly not: (value: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -305,7 +336,7 @@ function inverted<T>(value: T, dictionary1: {
 		let unwound = false;
 		try {
 			live = false;
-			return dictionary1.not(value);
+			return dictionary1.not(value, panicSite28);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -328,7 +359,7 @@ function inverted<T>(value: T, dictionary1: {
 	}
 }
 function negated<T>(value: T, dictionary1: {
-	readonly neg: (value: T) => T;
+	readonly neg: (value: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -337,7 +368,7 @@ function negated<T>(value: T, dictionary1: {
 		let unwound = false;
 		try {
 			live = false;
-			return dictionary1.neg(value);
+			return dictionary1.neg(value, panicSite29);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -360,15 +391,15 @@ function negated<T>(value: T, dictionary1: {
 	}
 }
 function accumulate<T>(start: T, step: T, dictionary1: {
-	"addAssign"(left: T | Ref<T>, right: T): undefined;
+	"addAssign"(left: T | Ref<T>, right: T, at?: Location): undefined;
 }, dictionary2: {
-	"subAssign"(left: T | Ref<T>, right: T): undefined;
+	"subAssign"(left: T | Ref<T>, right: T, at?: Location): undefined;
 }, dictionary3: {
-	"mulAssign"(left: T | Ref<T>, right: T): undefined;
+	"mulAssign"(left: T | Ref<T>, right: T, at?: Location): undefined;
 }, dictionary4: {
 	readonly clone: (value: T) => T;
 }, dictionary5: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): T {
 	let total: T = dictionary4.clone(start);
 	dictionary1.addAssign(ref(() => {

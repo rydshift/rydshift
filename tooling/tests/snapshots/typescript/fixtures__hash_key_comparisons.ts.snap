@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Bool, Str, Fmt, print, Option, HashMap, HashSet } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, Bool, Str, Fmt, print, Option, HashMap, HashSet, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Hasher, RandomState } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/hash_key_comparisons.rs", 41, 5);
 type Key = {
 	value: number;
 	label: string;
@@ -121,7 +123,7 @@ export function main(): undefined {
 	print(v3);
 	print(Fmt.compose(["entry\n"], [], []));
 	const place: Ref<number> = HashMap.orInsert(HashMap.entry(map, key("entered")), 0);
-	place.v = I32.add(place.v, 1);
+	place.v = I32.add(place.v, 1, panicSite0);
 	print(Fmt.compose(["remove\n"], [], []));
 	let v4!: Arguments;
 	const args7: [Option<number>] = [HashMap.remove(map, key("removed"))] satisfies [Option<number>];

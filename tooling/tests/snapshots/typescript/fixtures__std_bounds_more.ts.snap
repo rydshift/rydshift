@@ -1,8 +1,15 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I16, I32, U8, U32, Usize, Bool, Char, Str, Fmt, Formatter, Dyn, print, Vec, some, unwrapSome, unwinding, Option, Result, RangeInclusive, deref as mirrorDeref, Rc, ParseIntError, TryFromIntError, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, RandomState } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I16, I32, U8, U32, Usize, Bool, Char, Str, Fmt, Formatter, Dyn, print, Vec, some, unwrapSome, unwinding, Option, Result, RangeInclusive, deref as mirrorDeref, Rc, ParseIntError, TryFromIntError, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { ErrorVtable, Arguments, Argument, Ref, FmtError, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_bounds_more.rs", 44, 33);
+const panicSite1 = Location.at("fixtures/src/std_bounds_more.rs", 53, 11);
+const panicSite2 = Location.at("fixtures/src/std_bounds_more.rs", 90, 13);
+const panicSite3 = Location.at("fixtures/src/std_bounds_more.rs", 91, 13);
+const panicSite4 = Location.at("fixtures/src/std_bounds_more.rs", 142, 9);
+const panicSite5 = Location.at("fixtures/src/std_bounds_more.rs", 198, 36);
 function dropGlue0<T>(value: Option<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
 		if (drop0 !== void 0) {
@@ -62,7 +69,7 @@ function doubled<T>(value: Option<T>, dictionary1: {
 			return Option.map(Option.map(value, (held: T) => {
 				return dictionary1.deref(held);
 			}), (byte: number): number => {
-				return U8.mul(byte, 2);
+				return U8.mul(byte, 2, panicSite0);
 			});
 		} catch (thrown) {
 			unwound = true;
@@ -86,13 +93,13 @@ function bump<T>(target: T | Ref<T>, dictionary1: {
 	return Vec.len(dictionary2.deref(mirrorDeref(target)));
 }
 function zeroed<C>(values: C | Ref<C>, at: number, dictionary1: {
-	"indexMut"(left: C | Ref<C>, right: number): Ref<number>;
+	"indexMut"(left: C | Ref<C>, right: number, at?: Location): Ref<number>;
 }, dictionary2: {
-	readonly index: (left: C, right: number) => number;
+	readonly index: (left: C, right: number, at?: Location) => number;
 } & {
 	readonly Output_drop?: ((value: number) => void) | undefined;
 }, drop0?: (value: C) => void): undefined {
-	dictionary1.indexMut(values, at).v = 0;
+	dictionary1.indexMut(values, at, panicSite1).v = 0;
 	return;
 }
 function narrowed<
@@ -302,8 +309,8 @@ export function fromIter<
 					loop: for (const item of Iter.fromRecord(iterator, dictionary1.intoIter_0)) {
 						const value: number = item;
 						const value2: number = U32.cast(value, "u8");
-						tally.total = U32.add(tally.total, value2);
-						tally.seen = Usize.add(tally.seen, 1);
+						tally.total = U32.add(tally.total, value2, panicSite2);
+						tally.seen = Usize.add(tally.seen, 1, panicSite3);
 					}
 				} catch (thrown) {
 					unwound = true;
@@ -457,7 +464,7 @@ function depth(error: Dyn<ErrorVtable>): number {
 	loop: while (true) {
 		let next!: Dyn<ErrorVtable>;
 		if (true && current !== null && (next = current, true)) {
-			depth2 = Usize.add(depth2, 1);
+			depth2 = Usize.add(depth2, 1, panicSite4);
 			current = { source: (value: Dyn<ErrorVtable>) => {
 				return value.vtable.Error.source(value.data);
 			} }.source(next);
@@ -1148,7 +1155,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
-	const parsed: ParseIntError = Result.unwrapErr(U8.fromStr("x"), U8.Debug);
+	const parsed: ParseIntError = Result.unwrapErr(U8.fromStr("x"), U8.Debug, panicSite5);
 	let v15!: Arguments;
 	const args29: [string[], boolean] = [chain<ParseIntError>(parsed, { source: (value: ParseIntError) => {
 		return null;

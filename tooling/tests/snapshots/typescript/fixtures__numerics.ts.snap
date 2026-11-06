@@ -1,19 +1,33 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, F32, F64, Bool, Char, Fmt, print, Vec, Option, Result, Tuple, ParseIntError, ParseFloatError, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, F32, F64, Bool, Char, Fmt, print, Vec, Option, Result, Tuple, ParseIntError, ParseFloatError, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/numerics.rs", 2, 6);
+const panicSite1 = Location.at("fixtures/src/numerics.rs", 2, 20);
+const panicSite2 = Location.at("fixtures/src/numerics.rs", 2, 39);
+const panicSite3 = Location.at("fixtures/src/numerics.rs", 7, 20);
+const panicSite4 = Location.at("fixtures/src/numerics.rs", 11, 20);
+const panicSite5 = Location.at("fixtures/src/numerics.rs", 18, 30);
+const panicSite6 = Location.at("fixtures/src/numerics.rs", 19, 31);
+const panicSite7 = Location.at("fixtures/src/numerics.rs", 20, 31);
+const panicSite8 = Location.at("fixtures/src/numerics.rs", 21, 48);
+const panicSite9 = Location.at("fixtures/src/numerics.rs", 22, 48);
+const panicSite10 = Location.at("fixtures/src/numerics.rs", 126, 37);
+const panicSite11 = Location.at("fixtures/src/numerics.rs", 127, 35);
+const panicSite12 = Location.at("fixtures/src/numerics.rs", 128, 35);
 export function arithmetic(left: number, right: number): [number, number, number] {
 	return [
-		I32.div(left, right),
-		I32.rem(left, right),
-		I32.remEuclid(left, right)
+		I32.div(left, right, panicSite0),
+		I32.rem(left, right, panicSite1),
+		I32.remEuclid(left, right, panicSite2)
 	] satisfies [number, number, number];
 }
 export function panicCaseAddOverflow(): undefined {
 	const maximum: number = 255;
 	let v!: Arguments;
-	const args: [number] = [U8.Add.add(maximum, 1)] satisfies [number];
+	const args: [number] = [U8.Add.add(maximum, 1, panicSite3)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -32,7 +46,7 @@ export function panicCaseAddOverflow(): undefined {
 export function panicCaseDivisionByZero(): undefined {
 	const zero: number = 0;
 	let v!: Arguments;
-	const args: [number] = [I32.div(1, zero)] satisfies [number];
+	const args: [number] = [I32.div(1, zero, panicSite4)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -90,7 +104,7 @@ export function main(): undefined {
 		print(v);
 	}
 	let v2!: Arguments;
-	const args3: [number] = [I32.div(7, 2)] satisfies [number];
+	const args3: [number] = [I32.div(7, 2, panicSite5)] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["7 / 2 = ", "\n"], args4, [{
 		arg: 0,
@@ -105,7 +119,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number] = [I32.div(-7, 2)] satisfies [number];
+	const args5: [number] = [I32.div(-7, 2, panicSite6)] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["-7 / 2 = ", "\n"], args6, [{
 		arg: 0,
@@ -120,7 +134,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [number] = [I32.rem(-7, 2)] satisfies [number];
+	const args7: [number] = [I32.rem(-7, 2, panicSite7)] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], I32.Debug.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["-7 % 2 = ", "\n"], args8, [{
 		arg: 0,
@@ -135,7 +149,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [number] = [I32.remEuclid(-7, 2)] satisfies [number];
+	const args9: [number] = [I32.remEuclid(-7, 2, panicSite8)] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], I32.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["-7 rem_euclid 2 = ", "\n"], args10, [{
 		arg: 0,
@@ -150,7 +164,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [number] = [I32.divEuclid(-7, 2)] satisfies [number];
+	const args11: [number] = [I32.divEuclid(-7, 2, panicSite9)] satisfies [number];
 	const args12: Argument[] = [Fmt.arg(args11[0], I32.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["-7 div_euclid 2 = ", "\n"], args12, [{
 		arg: 0,
@@ -500,7 +514,7 @@ export function main(): undefined {
 	}]);
 	print(v21);
 	let v22!: Arguments;
-	const args43: [number] = [U32.shr(4294967295, 1)] satisfies [number];
+	const args43: [number] = [U32.shr(4294967295, 1, panicSite10)] satisfies [number];
 	const args44: Argument[] = [Fmt.arg(args43[0], U32.Debug.fmt)] satisfies Argument[];
 	v22 = Fmt.compose(["u32 max >> 1 = ", "\n"], args44, [{
 		arg: 0,
@@ -515,7 +529,7 @@ export function main(): undefined {
 	}]);
 	print(v22);
 	let v23!: Arguments;
-	const args45: [number] = [I32.shr(-1, 1)] satisfies [number];
+	const args45: [number] = [I32.shr(-1, 1, panicSite11)] satisfies [number];
 	const args46: Argument[] = [Fmt.arg(args45[0], I32.Debug.fmt)] satisfies Argument[];
 	v23 = Fmt.compose(["-1i32 >> 1 = ", "\n"], args46, [{
 		arg: 0,
@@ -530,7 +544,7 @@ export function main(): undefined {
 	}]);
 	print(v23);
 	let v24!: Arguments;
-	const args47: [number] = [U32.shl(1, 31)] satisfies [number];
+	const args47: [number] = [U32.shl(1, 31, panicSite12)] satisfies [number];
 	const args48: Argument[] = [Fmt.arg(args47[0], U32.Debug.fmt)] satisfies Argument[];
 	v24 = Fmt.compose(["1u32 << 31 = ", "\n"], args48, [{
 		arg: 0,

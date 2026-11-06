@@ -1,7 +1,7 @@
 //! The future and task operations async code is lowered to, and `future::ready`.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
-use rydshift_ir::call::{Proof, ProofSource};
+use rydshift_ir::call::ProofSource;
 use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
@@ -15,17 +15,21 @@ use super::super::runtime::javascript::AdtField;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::poll::PollMethod;
 use super::super::runtime::{FutureMethod, RuntimeValue};
+use super::StdCall;
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// A future's function. A poll hands where it is called to the runtime's future, whose
+    /// `#[track_caller]` async body reports it; an impl of the crate's takes none.
     pub(super) fn future_call(
         &self,
         function: FutureFunction,
-        impls: &[Proof],
+        call: StdCall<'_>,
         arguments: &[&Expression],
         mut values: std::vec::IntoIter<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
+        let StdCall { impls, caller, .. } = call;
         match function {
             FutureFunction::IntoFuture => match values.next() {
                 Some(value) => value,
@@ -39,6 +43,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let (Some(future), Some(receiver)) = (values.next(), arguments.first()) else {
                     return self.rejected(span, "rydshift: Future::poll without a future");
                 };
+                self.caller_consumed.set(true);
                 let object = self.spill("dyn", future, &receiver.ty);
                 let poll = js.member(
                     js.member(js.ident(&object), DynField::Vtable.as_str()),
@@ -76,7 +81,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 });
                 js.call(
                     js.member(record, TraitMethod::Poll.as_str()),
-                    std::iter::once(js.member(pinned, "0")).chain(values),
+                    std::iter::once(js.member(pinned, "0"))
+                        .chain(values)
+                        .chain(self.handed_caller(caller, span)),
                 )
             }
             FutureFunction::Poll => {
@@ -89,8 +96,19 @@ impl<'a> TsCodegen<'_, 'a> {
                         self.runtime_member(RuntimeValue::Future, FutureMethod::Record.as_str())
                     }
                 };
-                self.js
-                    .call(self.js.member(record, TraitMethod::Poll.as_str()), values)
+                let own_impl = impls
+                    .first()
+                    .is_some_and(|proof| matches!(proof.source, ProofSource::Local(_)));
+                let location = if own_impl {
+                    self.caller_consumed.set(true);
+                    None
+                } else {
+                    self.handed_caller(caller, span)
+                };
+                self.js.call(
+                    self.js.member(record, TraitMethod::Poll.as_str()),
+                    values.chain(location),
+                )
             }
             FutureFunction::PinNewUnchecked | FutureFunction::GetContext => {
                 match values.next_back() {

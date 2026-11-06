@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Fmt, print, Vec, some, Option, deref, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, Fmt, print, Vec, some, Option, deref, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/iterator_protocol.rs", 15, 13);
+const panicSite1 = Location.at("fixtures/src/iterator_protocol.rs", 33, 63);
 type Countdown = {
 	from: number;
 };
@@ -10,7 +13,7 @@ export function next(self: Countdown): Option<number> {
 	if (U32.PartialEq.eq(self.from, 0)) {
 		return null;
 	} else {
-		self.from = U32.sub(self.from, 1);
+		self.from = U32.sub(self.from, 1, panicSite0);
 		return some(self.from);
 	}
 }
@@ -83,7 +86,7 @@ export function main(): undefined {
 	const doubled: number[] = Iter.collectVec(Iter.map(Iter.fromRecord({ from: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
 		return next(iterator);
 	} }), (value2: number): number => {
-		return U32.Mul.mul(value2, 2);
+		return U32.Mul.mul(value2, 2, panicSite1);
 	}));
 	let v4!: Arguments;
 	const args7: [number[]] = [doubled] satisfies [number[]];

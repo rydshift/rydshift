@@ -1,8 +1,19 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, Bool, Str, Fmt, print, Vec, some, panicLiteral, Option, Result, Tuple, RangeInclusive, Range, Ordering, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, RandomState } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, Bool, Str, Fmt, print, Vec, Cmp, some, panicLiteral, Option, Result, Tuple, RangeInclusive, Range, RefRecord, Ordering, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/collections.rs", 13, 20);
+const panicSite1 = Location.at("fixtures/src/collections.rs", 19, 12);
+const panicSite2 = Location.at("fixtures/src/collections.rs", 20, 12);
+const panicSite3 = Location.at("fixtures/src/collections.rs", 32, 9);
+const panicSite4 = Location.at("fixtures/src/collections.rs", 36, 29);
+const panicSite5 = Location.at("fixtures/src/collections.rs", 53, 23);
+const panicSite6 = Location.at("fixtures/src/collections.rs", 72, 41);
+const panicSite7 = Location.at("fixtures/src/collections.rs", 73, 40);
+const panicSite8 = Location.at("fixtures/src/collections.rs", 88, 50);
+const panicSite9 = Location.at("fixtures/src/collections.rs", 90, 18);
 export type Key = {
 	group: number;
 	item: number;
@@ -69,7 +80,7 @@ export function panicCaseIndexOutOfBounds(): undefined {
 	] satisfies number[];
 	const index: number = 5;
 	let v!: Arguments;
-	const args: [number] = [Vec.index(values, index)] satisfies [number];
+	const args: [number] = [Vec.index(values, index, panicSite0)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -88,15 +99,14 @@ export function panicCaseIndexOutOfBounds(): undefined {
 export function vectorEdits(): number[] {
 	let values: number[] = [1, 2] satisfies number[];
 	Vec.push(values, 3);
-	Vec.insert(values, 1, 9);
-	Vec.remove(values, 0);
+	Vec.insert(values, 1, 9, panicSite1);
+	Vec.remove(values, 0, panicSite2);
 	Vec.swapRemove(values, 1);
 	Vec.push(values, 9);
 	Vec.push(values, 9);
 	Vec.dedup(values, I32.PartialEq);
 	Vec.retain(values, (value: number): boolean => {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value, 2);
-		return false || ordering === "Greater";
+		return Cmp.gt(I32.PartialOrd, value, 2);
 	});
 	return values;
 }
@@ -118,10 +128,10 @@ export function wordCounts(text: string): [string, number][] {
 	loop: for (const item of Str.splitWhitespace(text)) {
 		const word: string = item;
 		const place: Ref<number> = HashMap.orInsert(HashMap.entry(counts, Fmt.display(word, Str.Display.fmt)), 0);
-		place.v = I32.add(place.v, 1);
+		place.v = I32.add(place.v, 1, panicSite3);
 	}
 	HashMap.orInsert(HashMap.andModify(HashMap.entry(counts, Fmt.display("missing", Str.Display.fmt)), (count: Ref<number>): undefined => {
-		count.v = I32.add(count.v, 1);
+		count.v = I32.add(count.v, 1, panicSite4);
 		return;
 	}), 0);
 	let pairs: [string, number][] = Iter.collectVec(HashMap.intoIter(counts));
@@ -227,7 +237,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	Vec.extend(values, [8, 7] satisfies number[]);
-	const tail: number[] = Vec.splitOff(values, 2);
+	const tail: number[] = Vec.splitOff(values, 2, panicSite5);
 	let v5!: Arguments;
 	const args9: [number[], number[]] = [values, tail] satisfies [number[], number[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args9[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -421,7 +431,7 @@ export function main(): undefined {
 	}]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [number[][]] = [Iter.collectVec(Vec.windows(unstable, 2))] satisfies [number[][]];
+	const args23: [number[][]] = [Iter.collectVec(Vec.windows(unstable, 2, panicSite6))] satisfies [number[][]];
 	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["windows = ", "\n"], args24, [{
 		arg: 0,
@@ -436,7 +446,7 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [number[][]] = [Iter.collectVec(Vec.chunks(unstable, 3))] satisfies [number[][]];
+	const args25: [number[][]] = [Iter.collectVec(Vec.chunks(unstable, 3, panicSite7))] satisfies [number[][]];
 	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["chunks = ", "\n"], args26, [{
 		arg: 0,
@@ -599,7 +609,7 @@ export function main(): undefined {
 		3
 	] satisfies number[];
 	let v20!: Arguments;
-	const args39: [number[]] = [Vec.indexRange(sliceSource, Range.new(1, 3))] satisfies [number[]];
+	const args39: [number[]] = [Vec.indexRange(sliceSource, Range.new(1, 3), panicSite8)] satisfies [number[]];
 	const args40: Argument[] = [Fmt.arg(args39[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v20 = Fmt.compose(["shared slice = ", "\n"], args40, [{
 		arg: 0,
@@ -618,7 +628,7 @@ export function main(): undefined {
 		2,
 		1
 	] satisfies number[];
-	Vec.sort(Vec.indexMutRange(mutableSlice, RangeTo.new(2)), I32.PartialOrd, {
+	Vec.sort(Vec.indexMutRange(mutableSlice, RangeTo.new(2), panicSite9), I32.PartialOrd, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -656,7 +666,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v22);
-	let map: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+	let map: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, RefRecord.sharedPartialEq(Str.PartialEq), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -739,7 +749,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v24);
-	let defaultMap: HashMap<string, number[], RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+	let defaultMap: HashMap<string, number[], RandomState> = HashMap.new(Str.Hash, RefRecord.sharedPartialEq(Str.PartialEq), {
 		size: 40,
 		align: 8,
 		niche: {

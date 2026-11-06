@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, F32, F64, Fmt, Formatter, format, print, panicArguments, Result, ref, Cell } from "@rydshift/mirror";
+import "./fixtures_decided.std-locations.ts";
+import { U32, F32, F64, Fmt, Formatter, format, print, panicArguments, Result, ref, Cell, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/decided/src/template.rs", 24, 20);
+const panicSite1 = Location.at("fixtures/decided/src/template.rs", 60, 5);
 type Point = {
 	x: number;
 	y: number;
@@ -22,7 +25,7 @@ type Counted = {
 	1: string;
 };
 export function fmt2(self: Counted, f: Formatter): Result<undefined, FmtError> {
-	Cell.set(self[0], U32.Add.add(Cell.get(self[0]), 1));
+	Cell.set(self[0], U32.Add.add(Cell.get(self[0]), 1, panicSite0));
 	const s: Formatter = f;
 	let v!: Arguments;
 	const args: [string, number] = [self[1], Cell.get(self[0])] satisfies [string, number];
@@ -169,5 +172,5 @@ export function panicCaseMessage(): undefined {
 		y: .5
 	} satisfies Point, limit] satisfies [Point, number];
 	v = Fmt.text(`the limit ${args[1]} is ${Fmt.shown(args[0], impl0.fmt)} short`);
-	panicArguments(v);
+	panicArguments(v, panicSite1);
 }

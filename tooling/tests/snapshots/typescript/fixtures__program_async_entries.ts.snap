@@ -1,9 +1,15 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, Usize, Str, Fmt, print, panicArguments, panicLiteral, unwinding, Result, ref, deref, Location, Future, Waker } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, Ref, OrderingType, Context, Poll } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_async_entries.rs", 73, 5);
+import "./fixtures.std-locations.ts";
+import { U8, Usize, Str, Fmt, print, Cmp, panicArguments, panicLiteral, unwinding, Result, ref, deref, Location, Future, Waker } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Context, Poll } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_async_entries.rs", 27, 9);
+const panicSite1 = Location.at("fixtures/src/program_async_entries.rs", 31, 13);
+const panicSite2 = Location.at("fixtures/src/program_async_entries.rs", 49, 5);
+const panicSite3 = Location.at("fixtures/src/program_async_entries.rs", 57, 29);
+const panicSite4 = Location.at("fixtures/src/program_async_entries.rs", 64, 32);
+const panicSite5 = Location.at("fixtures/src/program_async_entries.rs", 73, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -33,14 +39,14 @@ type Later = {
 	polls: number;
 };
 export function poll(self: Later, context: Context): Poll<number> {
-	self.polls = U8.add(self.polls, 1);
+	self.polls = U8.add(self.polls, 1, panicSite0);
 	if (U8.PartialEq.eq(self.remaining, 0)) {
 		return {
 			tag: "Ready",
 			0: self.polls
 		};
 	} else {
-		self.remaining = U8.sub(self.remaining, 1);
+		self.remaining = U8.sub(self.remaining, 1, panicSite1);
 		Waker.wake(deref(deref(context).waker));
 		return { tag: "Pending" };
 	}
@@ -111,7 +117,7 @@ function doubled(value: number): Future<number> {
 					debugHex: null
 				}]);
 				print(v2);
-				return U8.Mul.mul(value3, 2);
+				return U8.Mul.mul(value3, 2, panicSite2);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -180,13 +186,13 @@ export function mainFuture(): Future<undefined> {
 							matched2 = true;
 							let polled2!: Poll<number>;
 							while (true) {
-								polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-									return Future.Future.poll(value, deref(right));
+								polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+									return Future.Future.poll(value, deref(right), at);
 								} }.poll(ref(() => {
 									return __awaitee2;
 								}, (value: Future<number>) => {
 									__awaitee2 = value;
-								}), _taskContext);
+								}), _taskContext, panicSite3);
 								if (polled2.tag !== "Pending") {
 									break;
 								}
@@ -279,13 +285,13 @@ export function mainFuture(): Future<undefined> {
 									matched4 = true;
 									let polled4!: Poll<number>;
 									while (true) {
-										polled4 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-											return Future.Future.poll(value, deref(right));
+										polled4 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+											return Future.Future.poll(value, deref(right), at);
 										} }.poll(ref(() => {
 											return __awaitee4;
 										}, (value3: Future<number>) => {
 											__awaitee4 = value3;
-										}), _taskContext);
+										}), _taskContext, panicSite4);
 										if (polled4.tag !== "Pending") {
 											break;
 										}
@@ -390,8 +396,7 @@ export function panicCaseAfterAnAwaitFuture(): Future<undefined> {
 				}
 				const polls: number = v;
 				const limit: number = Result.unwrapOr(U8.fromStr("1"), 0);
-				const ordering: Option<OrderingType> = U8.PartialOrd.partialCmp(polls, limit);
-				if (!(false || ordering === "Less" || ordering === "Equal")) {
+				if (!Cmp.le(U8.PartialOrd, polls, limit)) {
 					let v2!: Arguments;
 					const args: [number] = [polls] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -406,7 +411,7 @@ export function panicCaseAfterAnAwaitFuture(): Future<undefined> {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v2, panicSite0);
+					panicArguments(v2, panicSite5);
 				}
 				return;
 			} catch (thrown) {

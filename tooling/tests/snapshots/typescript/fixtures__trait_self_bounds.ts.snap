@@ -1,20 +1,23 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Str, Fmt, format, print } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, Formatter, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, Str, Fmt, format, print, Cmp, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/trait_self_bounds.rs", 33, 9);
+const panicSite1 = Location.at("fixtures/src/trait_self_bounds.rs", 43, 9);
 export function compare<
 	Self,
 	Other
 >(self: Self, other: Other, dictionary1: {
-	readonly clone: (value: Self) => Self;
+	readonly clone: (value: Self, at?: Location) => Self;
 }, dictionary2: {
 	"area"(arg0: Self): number;
 	"name"(arg0: Self): string;
 	"compare"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
 	"twice"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
 	readonly Clone: {
-		readonly clone: (value: Self) => Self;
+		readonly clone: (value: Self, at?: Location) => Self;
 	};
 }, dictionary4: {
 	"area"(arg0: Other): number;
@@ -22,11 +25,10 @@ export function compare<
 	"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
 	"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
 	readonly Clone: {
-		readonly clone: (value: Other) => Other;
+		readonly clone: (value: Other, at?: Location) => Other;
 	};
 }, drop0?: (value: Self) => void, drop1?: (value: Other) => void): string {
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(dictionary2.area(self), dictionary4.area(other));
-	const c: boolean = false || ordering === "Greater" || ordering === "Equal";
+	const c: boolean = Cmp.ge(U32.PartialOrd, dictionary2.area(self), dictionary4.area(other));
 	let v3!: string;
 	if (c) {
 		v3 = ">=";
@@ -95,14 +97,14 @@ export function twice<
 	Self,
 	Other
 >(self: Self, other: Other, dictionary1: {
-	readonly clone: (value: Self) => Self;
+	readonly clone: (value: Self, at?: Location) => Self;
 }, dictionary2: {
 	"area"(arg0: Self): number;
 	"name"(arg0: Self): string;
 	"compare"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
 	"twice"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
 	readonly Clone: {
-		readonly clone: (value: Self) => Self;
+		readonly clone: (value: Self, at?: Location) => Self;
 	};
 }, dictionary4: {
 	"area"(arg0: Other): number;
@@ -110,7 +112,7 @@ export function twice<
 	"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
 	"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
 	readonly Clone: {
-		readonly clone: (value: Other) => Other;
+		readonly clone: (value: Other, at?: Location) => Other;
 	};
 }, drop0?: (value: Self) => void, drop1?: (value: Other) => void): string {
 	let v!: string;
@@ -168,7 +170,7 @@ export const impl1 = { clone: (arg0: Rectangle) => {
 	return clone2(arg0);
 } };
 export function area(self: Square): number {
-	return U32.Mul.mul(self[0], self[0]);
+	return U32.Mul.mul(self[0], self[0], panicSite0);
 }
 export function name(self: Square): string {
 	let v!: string;
@@ -190,14 +192,14 @@ export function name(self: Square): string {
 	return v;
 }
 export function impl2(supertrait0: {
-	readonly clone: (value: Square) => Square;
+	readonly clone: (value: Square, at?: Location) => Square;
 }): {
 	"area"(arg0: Square): number;
 	"name"(arg0: Square): string;
 	"compare"<Other>(arg0: Square, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
 	"twice"<Other>(arg0: Square, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
 	readonly Clone: {
-		readonly clone: (value: Square) => Square;
+		readonly clone: (value: Square, at?: Location) => Square;
 	};
 } {
 	const record = {
@@ -213,7 +215,7 @@ export function impl2(supertrait0: {
 			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
 			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
 			readonly Clone: {
-				readonly clone: (value: Other) => Other;
+				readonly clone: (value: Other, at?: Location) => Other;
 			};
 		}, drop0?: (value: Other) => void): string => {
 			return compare<Square, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
@@ -224,7 +226,7 @@ export function impl2(supertrait0: {
 			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
 			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
 			readonly Clone: {
-				readonly clone: (value: Other) => Other;
+				readonly clone: (value: Other, at?: Location) => Other;
 			};
 		}, drop0?: (value: Other) => void): string => {
 			return twice<Square, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
@@ -234,7 +236,7 @@ export function impl2(supertrait0: {
 	return record;
 }
 export function area2(self: Rectangle): number {
-	return U32.Mul.mul(self[0], self[1]);
+	return U32.Mul.mul(self[0], self[1], panicSite1);
 }
 export function name2(self: Rectangle): string {
 	let v!: string;
@@ -270,14 +272,14 @@ export function name2(self: Rectangle): string {
 	return v;
 }
 export function impl3(supertrait0: {
-	readonly clone: (value: Rectangle) => Rectangle;
+	readonly clone: (value: Rectangle, at?: Location) => Rectangle;
 }): {
 	"area"(arg0: Rectangle): number;
 	"name"(arg0: Rectangle): string;
 	"compare"<Other>(arg0: Rectangle, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
 	"twice"<Other>(arg0: Rectangle, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
 	readonly Clone: {
-		readonly clone: (value: Rectangle) => Rectangle;
+		readonly clone: (value: Rectangle, at?: Location) => Rectangle;
 	};
 } {
 	const record = {
@@ -293,7 +295,7 @@ export function impl3(supertrait0: {
 			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
 			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
 			readonly Clone: {
-				readonly clone: (value: Other) => Other;
+				readonly clone: (value: Other, at?: Location) => Other;
 			};
 		}, drop0?: (value: Other) => void): string => {
 			return compare<Rectangle, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
@@ -304,7 +306,7 @@ export function impl3(supertrait0: {
 			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
 			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): string;
 			readonly Clone: {
-				readonly clone: (value: Other) => Other;
+				readonly clone: (value: Other, at?: Location) => Other;
 			};
 		}, drop0?: (value: Other) => void): string => {
 			return twice<Rectangle, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
@@ -365,7 +367,7 @@ function describe<
 	"compare"<Other>(arg0: First, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
 	"twice"<Other>(arg0: First, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
 	readonly Clone: {
-		readonly clone: (value: First) => First;
+		readonly clone: (value: First, at?: Location) => First;
 	};
 }, dictionary3: {
 	"area"(arg0: Second): number;
@@ -373,7 +375,7 @@ function describe<
 	"compare"<Other>(arg0: Second, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
 	"twice"<Other>(arg0: Second, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): string;
 	readonly Clone: {
-		readonly clone: (value: Second) => Second;
+		readonly clone: (value: Second, at?: Location) => Second;
 	};
 }, drop0?: (value: First) => void, drop1?: (value: Second) => void): string {
 	return dictionary2.twice(first, second, dictionary3, drop1);

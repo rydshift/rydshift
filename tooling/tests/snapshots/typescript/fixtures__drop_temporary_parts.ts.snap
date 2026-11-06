@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, Fmt, print, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, Fmt, print, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Poll } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/drop_temporary_parts.rs", 19, 32);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -135,7 +137,7 @@ function maybe(value: number): [Option<Noisy>, Noisy] {
 	{
 		let unwound = false;
 		try {
-			s = { 0: U8.Add.add(value, 1) } satisfies Noisy;
+			s = { 0: U8.Add.add(value, 1, panicSite0) } satisfies Noisy;
 			live = false;
 		} catch (thrown) {
 			unwound = true;

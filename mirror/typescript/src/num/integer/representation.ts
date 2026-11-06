@@ -16,7 +16,7 @@ import {
 	writeUsize as writeUsizeHasher,
 } from "../../hash/hash.ts";
 import type { Ordering } from "../../cmp/index.ts";
-import { LITERAL, panic } from "../../lang/panic.ts";
+import { FORMATTED, LITERAL, panic } from "../../lang/panic.ts";
 import type { Result } from "../../result/index.ts";
 import type {
   Binary,
@@ -30,6 +30,8 @@ import type {
 import { ParseIntError } from "./errors.ts";
 import type { Integer } from "./spec.ts";
 import type { IntegerState } from "./state.ts";
+import { fromStrRadixAt } from "./sites.ts";
+import type { Location } from "../../lang/location.ts";
 
 export function ordering(left: bigint, right: bigint): Ordering {
   return left < right ? "Less" : left > right ? "Greater" : "Equal";
@@ -106,8 +108,8 @@ export function checked<T extends Integer>(spec: IntegerState<T>, value: bigint)
   return inRange(spec, value) ? represented(spec, value) : null;
 }
 
-export function panicking<T extends Integer>(spec: IntegerState<T>, value: bigint, operation: string): T {
-  return checked(spec, value) ?? panic(`attempt to ${operation} with overflow`, LITERAL);
+export function panicking<T extends Integer>(spec: IntegerState<T>, value: bigint, operation: string, at?: Location): T {
+  return checked(spec, value) ?? panic(`attempt to ${operation} with overflow`, LITERAL, "report", at);
 }
 
 export function wrapped<T extends Integer>(spec: IntegerState<T>, value: bigint): T {
@@ -148,9 +150,9 @@ export function numberChecked<T extends Integer>(spec: IntegerState<T>, value: n
   return numberInRange(spec, value) ? spec.convertNumber(value) : null;
 }
 
-export function numberPanicking<T extends Integer>(spec: IntegerState<T>, value: number, operation: string, exact: () => bigint): T {
+export function numberPanicking<T extends Integer>(spec: IntegerState<T>, value: number, operation: string, exact: () => bigint, at?: Location): T {
   return numberChecked(spec, value, exact) ??
-    panic(`attempt to ${operation} with overflow`, LITERAL);
+    panic(`attempt to ${operation} with overflow`, LITERAL, "report", at);
 }
 
 export function exactNumberProduct<T extends Integer>(spec: IntegerState<T>, left: T, right: T): number | null {
@@ -235,25 +237,25 @@ export function truncDiv(left: bigint, right: bigint): bigint {
   return left / right;
 }
 
-export function divGuard<T extends Integer>(spec: IntegerState<T>, left: bigint, right: bigint): undefined {
-  if (right === 0n) panic("attempt to divide by zero", LITERAL);
+export function divGuard<T extends Integer>(spec: IntegerState<T>, left: bigint, right: bigint, at?: Location): undefined {
+  if (right === 0n) panic("attempt to divide by zero", LITERAL, "report", at);
   if (spec.signed && left === spec.minimum && right === -1n) {
-    panic("attempt to divide with overflow", LITERAL);
+    panic("attempt to divide with overflow", LITERAL, "report", at);
   }
 }
 
-export function remGuard<T extends Integer>(spec: IntegerState<T>, left: bigint, right: bigint): undefined {
+export function remGuard<T extends Integer>(spec: IntegerState<T>, left: bigint, right: bigint, at?: Location): undefined {
   if (right === 0n) {
-    panic("attempt to calculate the remainder with a divisor of zero", LITERAL);
+    panic("attempt to calculate the remainder with a divisor of zero", LITERAL, "report", at);
   }
   if (spec.signed && left === spec.minimum && right === -1n) {
-    panic("attempt to calculate the remainder with overflow", LITERAL);
+    panic("attempt to calculate the remainder with overflow", LITERAL, "report", at);
   }
 }
 
 export function parse<T extends Integer>(spec: IntegerState<T>, value: string, radix: number): Result<T, ParseIntError> {
   if (!Number.isInteger(radix) || radix < 2 || radix > 36) {
-    panic(`from_ascii_bytes_radix: radix must lie in the range \`[2, 36]\` - found ${radix}`);
+    panic(`from_ascii_bytes_radix: radix must lie in the range \`[2, 36]\` - found ${radix}`, FORMATTED, "report", fromStrRadixAt(spec.kind));
   }
   if (value.length === 0) {
     return { ok: false, error: new ParseIntError("Empty") };

@@ -1,6 +1,7 @@
 //! The entry of a binary's root file, `@main`, and how what `main` gives ends the process.
 
-use rydshift_ir::symbol::{SpanId, StdPanicSite};
+use rydshift_ir::std_sites::SiteFamily;
+use rydshift_ir::symbol::SpanId;
 use rydshift_ir::translation::Panics;
 use rydshift_ir::{CrateKind, Termination};
 
@@ -14,26 +15,6 @@ use crate::witnesses::names::type_id_value;
 /// The static of a crate's root module that holds its table of the standard library's panic
 /// locations.
 pub(crate) const STD_LOCATIONS: &str = "_stdLocations";
-
-/// The field of the runtime's `StdLocations` that holds `site`: its name in lower camel case.
-fn site_field(site: impl std::fmt::Debug) -> String {
-    let name = format!("{site:?}");
-    let mut letters = name.chars();
-    letters.next().map_or_else(String::new, |first| {
-        first.to_lowercase().chain(letters).collect()
-    })
-}
-
-/// The family of the runtime's `StdLocations` that holds `site`, and its field there.
-pub(crate) fn std_site_member(site: StdPanicSite) -> (&'static str, String) {
-    match site {
-        StdPanicSite::Collections(site) => ("collections", site_field(site)),
-        StdPanicSite::Slices(site) => ("slices", site_field(site)),
-        StdPanicSite::Iterators(site) => ("iterators", site_field(site)),
-        StdPanicSite::Text(site) => ("text", site_field(site)),
-        StdPanicSite::Library(site) => ("library", site_field(site)),
-    }
-}
 
 impl SwiftCodegen<'_> {
     /// The entry of the root module of a binary, which runs its `main` through the runtime's
@@ -119,12 +100,13 @@ impl SwiftCodegen<'_> {
                 self.error_unplaced("rydshift: a panic location names no source file");
                 return None;
             };
-            let (field, fields) = match site {
-                StdPanicSite::Collections(site) => (site_field(site), &mut collections),
-                StdPanicSite::Slices(site) => (site_field(site), &mut slices),
-                StdPanicSite::Iterators(site) => (site_field(site), &mut iterators),
-                StdPanicSite::Text(site) => (site_field(site), &mut text),
-                StdPanicSite::Library(site) => (site_field(site), &mut library),
+            let (family, field) = site.member();
+            let fields = match family {
+                SiteFamily::Collections => &mut collections,
+                SiteFamily::Slices => &mut slices,
+                SiteFamily::Iterators => &mut iterators,
+                SiteFamily::Text => &mut text,
+                SiteFamily::Library => &mut library,
             };
             fields.push(Argument {
                 label: Some(field),

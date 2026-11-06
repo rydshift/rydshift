@@ -1,7 +1,8 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U8, U32, Bool, Str, Fmt, Formatter, format, print, Vec, panicLiteral, Tuple, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Isize, U8, U32, Bool, Str, Fmt, Formatter, format, print, Vec, panicLiteral, Tuple, RefRecord, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 export type Mode = {
 	readonly tag: "Fast";
@@ -22,7 +23,7 @@ export function eq(self: Mode, other: Mode): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Careful" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Careful" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = U8.PartialEq.eq(__self0, __arg10);
+			v = RefRecord.sharedPartialEq(U8.PartialEq).eq(__self0, __arg10);
 		}
 		if (!matched && true) {
 			matched = true;

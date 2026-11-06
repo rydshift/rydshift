@@ -1,10 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, U8, U32, Usize, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Unit, HashMap, BTreeMap, VecDeque, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I8, U8, U32, Usize, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Unit, RefRecord, HashMap, BTreeMap, VecDeque, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, RandomState } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/collection_option_values.rs", 28, 65);
+const panicSite1 = Location.at("fixtures/src/collection_option_values.rs", 32, 52);
 export function main(): undefined {
-	let scores: HashMap<string, Option<number>, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+	let scores: HashMap<string, Option<number>, RandomState> = HashMap.new(Str.Hash, RefRecord.sharedPartialEq(Str.PartialEq), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -133,7 +136,7 @@ export function main(): undefined {
 		}
 	}
 	let v4!: Arguments;
-	const args7: [number, Option<Option<number>>[]] = [Iter.count(Iter.flattenInto<Option<number>, number>(Iter.flattenInto<Option<Option<number>>, Option<number>>(Vec.iter(nested), "keeps", Option.iter, { kind: "atMostOne" }), "keeps", Option.iter, { kind: "atMostOne" })), nested] satisfies [number, Option<Option<number>>[]];
+	const args7: [number, Option<Option<number>>[]] = [Iter.count(Iter.flattenInto<Option<number>, number>(Iter.flattenInto<Option<Option<number>>, Option<number>>(Vec.iter(nested), "keeps", Option.iter, { kind: "atMostOne" }), "keeps", Option.iter, { kind: "atMostOne" }), void 0, panicSite0), nested] satisfies [number, Option<Option<number>>[]];
 	const args8: Argument[] = [Fmt.arg(args7[1], Vec.Debug(Option.Debug(Option.Debug(U8.Debug))).fmt), Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -169,7 +172,7 @@ export function main(): undefined {
 	let v5!: Arguments;
 	const args9: [number, Option<undefined>[]] = [Iter.count(Iter.filter(Vec.iter(units), (unit: Option<undefined>): boolean => {
 		return Option.isSome(unit);
-	})), units] satisfies [number, Option<undefined>[]];
+	}), void 0, panicSite1), units] satisfies [number, Option<undefined>[]];
 	const args10: Argument[] = [Fmt.arg(args9[1], Vec.Debug(Option.Debug(Unit.Debug)).fmt), Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",

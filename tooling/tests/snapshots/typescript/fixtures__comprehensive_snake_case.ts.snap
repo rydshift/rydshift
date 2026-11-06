@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, F64, Str, Fmt, format, print, Vec, some, ok, Result, Tuple } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, F64, Str, Fmt, format, print, Vec, some, ok, Result, Tuple, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/comprehensive_snake_case.rs", 47, 13);
+const panicSite1 = Location.at("fixtures/src/comprehensive_snake_case.rs", 100, 82);
 export function calculateTotalPrice(basePrice: number, taxRate: number): number {
 	return F64.Add.add(basePrice, F64.Mul.mul(basePrice, taxRate));
 }
@@ -70,7 +73,7 @@ export const UserProfile = {
 	calculateLoyaltyPoints: function(self: UserProfile, purchaseAmount: number): number {
 		const basePoints: number = U32.cast(purchaseAmount / 10, "f64");
 		if (self.isActive) {
-			return U32.Mul.mul(basePoints, 2);
+			return U32.Mul.mul(basePoints, 2, panicSite0);
 		} else {
 			return basePoints;
 		}
@@ -189,7 +192,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let connection: DatabaseConnection = Result.unwrap(DatabaseConnection.establishConnection(Fmt.display("database://local", Str.Display.fmt)), Str.Debug);
+	let connection: DatabaseConnection = Result.unwrap(DatabaseConnection.establishConnection(Fmt.display("database://local", Str.Display.fmt)), Str.Debug, panicSite1);
 	let v4!: Arguments;
 	const args7: [number] = [connection.maxPoolSize] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], U32.Debug.fmt)] satisfies Argument[];

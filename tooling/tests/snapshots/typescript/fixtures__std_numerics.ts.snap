@@ -1,8 +1,17 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U16, U32, U64, U128, Usize, F32, F64, Bool, Ascii, Fmt, print, Vec, Cmp, some, Option, Result, Tuple, ParseIntError, TryFromIntError, Ordering, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, U16, U32, U64, U128, Usize, F32, F64, Bool, Ascii, Fmt, print, Vec, Cmp, some, Option, Result, Tuple, ParseIntError, TryFromIntError, Ordering, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_numerics.rs", 31, 11);
+const panicSite1 = Location.at("fixtures/src/std_numerics.rs", 32, 11);
+const panicSite2 = Location.at("fixtures/src/std_numerics.rs", 43, 18);
+const panicSite3 = Location.at("fixtures/src/std_numerics.rs", 49, 18);
+const panicSite4 = Location.at("fixtures/src/std_numerics.rs", 50, 11);
+const panicSite5 = Location.at("fixtures/src/std_numerics.rs", 79, 16);
+const panicSite6 = Location.at("fixtures/src/std_numerics.rs", 80, 16);
+const panicSite7 = Location.at("fixtures/src/std_numerics.rs", 81, 16);
 export function main(): undefined {
 	const a: number = -17;
 	const b: number = 5;
@@ -251,8 +260,8 @@ export function main(): undefined {
 	print(v6);
 	let v7!: Arguments;
 	const args13: [number, number, number] = [
-		I32.wrappingDiv(a, b),
-		I32.wrappingRem(a, b),
+		I32.wrappingDiv(a, b, panicSite0),
+		I32.wrappingRem(a, b, panicSite1),
 		I32.wrappingNeg(-2147483648)
 	] satisfies [number, number, number];
 	const args14: Argument[] = [
@@ -355,7 +364,7 @@ export function main(): undefined {
 	print(v8);
 	let v9!: Arguments;
 	const args17: [number, number, number] = [
-		I32.saturatingDiv(-2147483648, -1),
+		I32.saturatingDiv(-2147483648, -1, panicSite2),
 		I32.saturatingNeg(a),
 		I32.saturatingPow(3, 40)
 	] satisfies [number, number, number];
@@ -407,8 +416,8 @@ export function main(): undefined {
 	print(v9);
 	let v10!: Arguments;
 	const args19: [[number, boolean], [number, boolean], [number, boolean]] = [
-		I32.overflowingDiv(-2147483648, -1),
-		I32.overflowingRem(a, b),
+		I32.overflowingDiv(-2147483648, -1, panicSite3),
+		I32.overflowingRem(a, b, panicSite4),
 		I32.overflowingNeg(a)
 	] satisfies [[number, boolean], [number, boolean], [number, boolean]];
 	const args20: Argument[] = [
@@ -698,9 +707,9 @@ export function main(): undefined {
 	const args29: [number, Option<number>, number, number, number] = [
 		U32.isqrt(50),
 		I32.checkedIsqrt(50),
-		U32.ilog(100, 3),
-		U32.ilog2(100),
-		U32.ilog10(100)
+		U32.ilog(100, 3, panicSite5),
+		U32.ilog2(100, panicSite6),
+		U32.ilog10(100, panicSite7)
 	] satisfies [number, Option<number>, number, number, number];
 	const args30: Argument[] = [
 		Fmt.arg(args29[0], U32.Display.fmt),

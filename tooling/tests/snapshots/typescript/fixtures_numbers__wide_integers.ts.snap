@@ -1,6 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures_numbers.std-locations.ts";
 import { I32, I64, I64Number, I128Number, U8, U32, U64, U64Number, U128, U128Number, IntegerCrossing, F64, Bool, Fmt, print, Option, Result, Tuple, ParseIntError } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function arithmetic(left: number, right: number): [number, number, number, number, number] {

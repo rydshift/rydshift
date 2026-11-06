@@ -1,7 +1,8 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, U8, Usize, F64, Str, Fmt, print, Vec, some, ok, err, unwrapSome, unwinding, Option, Result, Duration, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, I64, U8, Usize, F64, Str, Fmt, print, Vec, some, ok, err, unwrapSome, unwinding, Option, Result, RefRecord, Duration, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError, ArrayIter } from "@rydshift/mirror";
 function dropGlue0(value: Money): void {
 	drop(value);
@@ -1182,7 +1183,7 @@ export function panicCaseOverflowDropsWhatTheIteratorHolds(): undefined {
 				{
 					let unwound = false;
 					try {
-						const c: boolean = Str.PartialEq.eq(name[0], "y");
+						const c: boolean = RefRecord.sharedPartialEq(Str.PartialEq).eq(name[0], "y");
 						let v3!: number;
 						if (c) {
 							v3 = 250;

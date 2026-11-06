@@ -1,9 +1,33 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Str, Fmt, Dyn, print, Vec, Mem, panicArguments, unwinding, ref, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, Ref, OrderingType, SliceMut } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/inout_places.rs", 28, 9);
+import "./fixtures.std-locations.ts";
+import { I32, U32, Str, Fmt, Dyn, print, Vec, Mem, Cmp, panicArguments, unwinding, ref, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/inout_places.rs", 18, 5);
+const panicSite1 = Location.at("fixtures/src/inout_places.rs", 26, 5);
+const panicSite2 = Location.at("fixtures/src/inout_places.rs", 28, 9);
+const panicSite3 = Location.at("fixtures/src/inout_places.rs", 30, 5);
+const panicSite4 = Location.at("fixtures/src/inout_places.rs", 37, 5);
+const panicSite5 = Location.at("fixtures/src/inout_places.rs", 38, 29);
+const panicSite6 = Location.at("fixtures/src/inout_places.rs", 43, 5);
+const panicSite7 = Location.at("fixtures/src/inout_places.rs", 53, 5);
+const panicSite8 = Location.at("fixtures/src/inout_places.rs", 57, 5);
+const panicSite9 = Location.at("fixtures/src/inout_places.rs", 74, 9);
+const panicSite10 = Location.at("fixtures/src/inout_places.rs", 89, 9);
+const panicSite11 = Location.at("fixtures/src/inout_places.rs", 101, 28);
+const panicSite12 = Location.at("fixtures/src/inout_places.rs", 105, 40);
+const panicSite13 = Location.at("fixtures/src/inout_places.rs", 123, 5);
+const panicSite14 = Location.at("fixtures/src/inout_places.rs", 124, 43);
+const panicSite15 = Location.at("fixtures/src/inout_places.rs", 125, 5);
+const panicSite16 = Location.at("fixtures/src/inout_places.rs", 127, 5);
+const panicSite17 = Location.at("fixtures/src/inout_places.rs", 131, 40);
+const panicSite18 = Location.at("fixtures/src/inout_places.rs", 136, 5);
+const panicSite19 = Location.at("fixtures/src/inout_places.rs", 138, 5);
+const panicSite20 = Location.at("fixtures/src/inout_places.rs", 142, 59);
+const panicSite21 = Location.at("fixtures/src/inout_places.rs", 152, 22);
+const panicSite22 = Location.at("fixtures/src/inout_places.rs", 154, 9);
+const panicSite23 = Location.at("fixtures/src/inout_places.rs", 161, 5);
 function dropGlue0(value: Counted): void {
 	drop(value);
 }
@@ -17,7 +41,7 @@ type Holder = {
 	boxed: number;
 };
 function bump(value: Ref<number>): undefined {
-	value.v = I32.add(value.v, 1);
+	value.v = I32.add(value.v, 1, panicSite0);
 	return;
 }
 function swapValues(left: Ref<number>, right: Ref<number>): undefined {
@@ -25,9 +49,8 @@ function swapValues(left: Ref<number>, right: Ref<number>): undefined {
 	return;
 }
 function addThenPanic(value: Ref<number>, by: number): undefined {
-	value.v = I32.add(value.v, by);
-	const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(by, 10);
-	if (false || ordering === "Greater") {
+	value.v = I32.add(value.v, by, panicSite1);
+	if (Cmp.gt(I32.PartialOrd, by, 10)) {
 		let v!: Arguments;
 		const args: [number] = [by] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -42,22 +65,22 @@ function addThenPanic(value: Ref<number>, by: number): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v, panicSite0);
+		panicArguments(v, panicSite2);
 	}
-	value.v = I32.add(value.v, by);
+	value.v = I32.add(value.v, by, panicSite3);
 	return;
 }
 function countDown(value: Ref<number>, steps: number): undefined {
 	if (U32.PartialEq.eq(steps, 0)) {
 		return;
 	}
-	value.v = I32.sub(value.v, 1);
-	countDown(value, U32.sub(steps, 1));
+	value.v = I32.sub(value.v, 1, panicSite4);
+	countDown(value, U32.sub(steps, 1, panicSite5));
 	return;
 }
 function aliasParameter(value: Ref<number>): undefined {
 	const alias: Ref<number> = value;
-	alias.v = I32.add(alias.v, 3);
+	alias.v = I32.add(alias.v, 3, panicSite6);
 	return;
 }
 function memoryParameter(value: Ref<number>): [number, number] {
@@ -68,13 +91,13 @@ function memoryParameter(value: Ref<number>): [number, number] {
 function firstOf<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): T {
-	return dictionary1.clone(Vec.index(values, 0));
+	return dictionary1.clone(Vec.index(values, 0, panicSite7));
 }
 function kept(value: Ref<number>): Ref<number> {
 	let v!: Ref<number>;
-	value.v = I32.add(value.v, 100);
+	value.v = I32.add(value.v, 100, panicSite8);
 	v = value;
 	return v;
 }
@@ -88,7 +111,7 @@ export function adjustTwice<Self>(self: Self, value: Ref<number>, dictionary1: {
 }
 type Doubling = {};
 export function adjust(self: Doubling, value: Ref<number>): undefined {
-	value.v = I32.mul(value.v, 2);
+	value.v = I32.mul(value.v, 2, panicSite9);
 	return;
 }
 export const impl0 = {
@@ -111,7 +134,7 @@ type Counted = {
 	drops: number;
 };
 export function drop(self: Counted): undefined {
-	self.drops = I32.add(self.drops, 1);
+	self.drops = I32.add(self.drops, 1, panicSite10);
 	let v!: Arguments;
 	const args: [string, number] = [self.name, self.drops] satisfies [string, number];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -162,7 +185,7 @@ export function main(): undefined {
 	}, (value: number) => {
 		place.left = value;
 	}));
-	bump(Vec.indexMut(holder.values, 1));
+	bump(Vec.indexMut(holder.values, 1, panicSite11));
 	const place2: Holder = holder;
 	bump(ref(() => {
 		return place2.boxed;
@@ -172,7 +195,7 @@ export function main(): undefined {
 	let v!: Arguments;
 	const args: [number, number, number] = [
 		holder.pair.left,
-		Vec.index(holder.values, 1),
+		Vec.index(holder.values, 1, panicSite12),
 		holder.boxed
 	] satisfies [number, number, number];
 	const args2: Argument[] = [
@@ -339,16 +362,16 @@ export function main(): undefined {
 	}, (value8: number) => {
 		place7.left = value8;
 	});
-	fieldAlias.v = I32.add(fieldAlias.v, 10);
-	const elementAlias: Ref<number> = Vec.indexMut(holder.values, 2);
-	elementAlias.v = I32.add(elementAlias.v, 20);
+	fieldAlias.v = I32.add(fieldAlias.v, 10, panicSite13);
+	const elementAlias: Ref<number> = Vec.indexMut(holder.values, 2, panicSite14);
+	elementAlias.v = I32.add(elementAlias.v, 20, panicSite15);
 	const place8: Holder = holder;
 	const boxAlias: Ref<number> = ref(() => {
 		return place8.boxed;
 	}, (value9: number) => {
 		place8.boxed = value9;
 	});
-	boxAlias.v = I32.add(boxAlias.v, 30);
+	boxAlias.v = I32.add(boxAlias.v, 30, panicSite16);
 	aliasParameter(ref(() => {
 		return counter;
 	}, (value10: number) => {
@@ -357,7 +380,7 @@ export function main(): undefined {
 	let v5!: Arguments;
 	const args9: [number, number, number, number] = [
 		holder.pair.left,
-		Vec.index(holder.values, 2),
+		Vec.index(holder.values, 2, panicSite17),
 		holder.boxed,
 		counter
 	] satisfies [number, number, number, number];
@@ -426,9 +449,9 @@ export function main(): undefined {
 	}, (value11: number) => {
 		retained = value11;
 	});
-	retainedAlias.v = I32.add(retainedAlias.v, 1);
+	retainedAlias.v = I32.add(retainedAlias.v, 1, panicSite18);
 	const stored: Ref<number> = retainedAlias;
-	stored.v = I32.add(stored.v, 1);
+	stored.v = I32.add(stored.v, 1, panicSite19);
 	let v6!: Arguments;
 	const args11: [number] = [retained] satisfies [number];
 	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt)] satisfies Argument[];
@@ -456,7 +479,7 @@ export function main(): undefined {
 	}, (value13: number) => {
 		place10.right = value13;
 	}));
-	const oldElement: number = Mem.replace(Vec.indexMut(holder.values, 0), 77);
+	const oldElement: number = Mem.replace(Vec.indexMut(holder.values, 0, panicSite20), 77);
 	const place11: Holder = holder;
 	const takenBox: number = Mem.replace(ref(() => {
 		return place11.boxed;
@@ -479,9 +502,9 @@ export function main(): undefined {
 		holder.pair.left,
 		holder.pair.right,
 		oldElement,
-		Vec.index(holder.values, 0),
+		Vec.index(holder.values, 0, panicSite21),
 		takenBox,
-		I32.Add.add(I32.Add.add(I32.Add.add(oldParameter, placeParameter), parameterResults[0]), parameterResults[1])
+		I32.Add.add(I32.Add.add(I32.Add.add(oldParameter, placeParameter, panicSite22), parameterResults[0], panicSite22), parameterResults[1], panicSite22)
 	] satisfies [number, number, number, number, number, number];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], I32.Display.fmt),
@@ -589,7 +612,7 @@ export function main(): undefined {
 	}, (value17: number) => {
 		held = value17;
 	}));
-	through.v = I32.add(through.v, 1);
+	through.v = I32.add(through.v, 1, panicSite23);
 	let v9!: Arguments;
 	const args17: [number] = [held] satisfies [number];
 	const args18: Argument[] = [Fmt.arg(args17[0], I32.Display.fmt)] satisfies Argument[];

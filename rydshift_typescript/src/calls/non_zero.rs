@@ -80,7 +80,11 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         };
         match function {
-            NonZeroFunction::Get | NonZeroFunction::Proven => value,
+            // The integer itself, which cannot panic, so its location goes to nothing.
+            NonZeroFunction::Get | NonZeroFunction::Proven => {
+                self.caller_consumed.set(true);
+                value
+            }
             NonZeroFunction::New => {
                 self.checked_non_zero(Checked::New, value, &argument.ty, output, span)
             }

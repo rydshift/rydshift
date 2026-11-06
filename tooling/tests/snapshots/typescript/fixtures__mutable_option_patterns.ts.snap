@@ -1,8 +1,22 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Tuple, ref, fieldRef } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Tuple, ref, fieldRef, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/mutable_option_patterns.rs", 18, 9);
+const panicSite1 = Location.at("fixtures/src/mutable_option_patterns.rs", 19, 9);
+const panicSite2 = Location.at("fixtures/src/mutable_option_patterns.rs", 25, 9);
+const panicSite3 = Location.at("fixtures/src/mutable_option_patterns.rs", 26, 9);
+const panicSite4 = Location.at("fixtures/src/mutable_option_patterns.rs", 32, 9);
+const panicSite5 = Location.at("fixtures/src/mutable_option_patterns.rs", 33, 9);
+const panicSite6 = Location.at("fixtures/src/mutable_option_patterns.rs", 40, 13);
+const panicSite7 = Location.at("fixtures/src/mutable_option_patterns.rs", 50, 9);
+const panicSite8 = Location.at("fixtures/src/mutable_option_patterns.rs", 51, 9);
+const panicSite9 = Location.at("fixtures/src/mutable_option_patterns.rs", 57, 36);
+const panicSite10 = Location.at("fixtures/src/mutable_option_patterns.rs", 59, 13);
+const panicSite11 = Location.at("fixtures/src/mutable_option_patterns.rs", 60, 13);
+const panicSite12 = Location.at("fixtures/src/mutable_option_patterns.rs", 68, 9);
 type Point = {
 	across: number;
 	down: number;
@@ -51,8 +65,8 @@ function bumpTuple(held: Ref<Option<[number, number]>>): undefined {
 	}, (value2: number) => {
 		return unwrapSome<[number, number]>(held.v)[1] = value2;
 	}), true)) {
-		left.v = I32.add(left.v, 1);
-		right.v = I32.mul(right.v, 2);
+		left.v = I32.add(left.v, 1, panicSite0);
+		right.v = I32.mul(right.v, 2, panicSite1);
 		return;
 	}
 }
@@ -60,8 +74,8 @@ function bumpStruct(held: Ref<Option<Point>>): undefined {
 	let across!: Ref<number>;
 	let down!: Ref<number>;
 	if (true && held.v !== null && true && (across = fieldRef(held.v, "across"), true) && (down = fieldRef(held.v, "down"), true)) {
-		across.v = I32.add(across.v, 10);
-		down.v = I32.sub(down.v, 1);
+		across.v = I32.add(across.v, 10, panicSite2);
+		down.v = I32.sub(down.v, 1, panicSite3);
 		return;
 	}
 }
@@ -77,8 +91,8 @@ function bumpArray(held: Ref<Option<number[]>>): undefined {
 	}, (value2: number) => {
 		return Vec.setIndex(unwrapSome<number[]>(held.v), unwrapSome<number[]>(held.v).length - 1, value2);
 	}), true)) {
-		first.v = I32.add(first.v, 100);
-		last.v = I32.add(last.v, 200);
+		first.v = I32.add(first.v, 100, panicSite4);
+		last.v = I32.add(last.v, 200, panicSite5);
 		return;
 	}
 }
@@ -91,7 +105,7 @@ function bumpNested(held: Ref<Option<Option<number>>>): string {
 		return held.v = some(some(value));
 	}), true)) {
 		matched = true;
-		inner.v = I32.add(inner.v, 1);
+		inner.v = I32.add(inner.v, 1, panicSite6);
 		return "inner";
 	}
 	if (!matched && true && held.v !== null && true && unwrapSome<Option<number>>(held.v) === null) {
@@ -116,8 +130,8 @@ function bumpMixed(held: Ref<Option<[number, Option<number>]>>): undefined {
 	}, (value2: number) => {
 		return unwrapSome<[number, Option<number>]>(held.v)[1] = some(value2);
 	}), true)) {
-		count.v = I32.add(count.v, 1);
-		inner.v = I32.add(inner.v, count.v);
+		count.v = I32.add(count.v, 1, panicSite7);
+		inner.v = I32.add(inner.v, count.v, panicSite8);
 		return;
 	}
 }
@@ -126,15 +140,15 @@ function bumpShape(held: Ref<Option<Shape>>): undefined {
 	let point!: Point;
 	if (!matched && true && held.v !== null && true && held.v.tag === "Dot" && (point = held.v[0], true)) {
 		matched = true;
-		point.across = I32.add(point.across, 1);
+		point.across = I32.add(point.across, 1, panicSite9);
 		return;
 	}
 	let start!: Point;
 	let down!: Ref<number>;
 	if (!matched && true && held.v !== null && true && held.v.tag === "Line" && (start = held.v[0], true) && true && (down = fieldRef(held.v[1], "down"), true)) {
 		matched = true;
-		start.down = I32.add(start.down, 1);
-		down.v = I32.add(down.v, 5);
+		start.down = I32.add(start.down, 1, panicSite10);
+		down.v = I32.add(down.v, 5, panicSite11);
 		return;
 	}
 	if (!matched && true && held.v === null) {
@@ -151,7 +165,7 @@ function bumpWhole(held: Ref<Option<[number, number]>>): undefined {
 		return held.v = some(value);
 	}), true)) {
 		const place: [number, number] = pair.v;
-		place[0] = I32.add(place[0], 1);
+		place[0] = I32.add(place[0], 1, panicSite12);
 		const value2: [number, number] = [pair.v[1], pair.v[0]] satisfies [number, number];
 		pair.v = value2;
 		return;

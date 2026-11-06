@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, print, Vec, unwinding, Rc, RefCell, BorrowRef, BorrowRefMut } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Bool, Str, Fmt, print, Vec, unwinding, Rc, RefCell, BorrowRef, BorrowRefMut, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/pointer_identity.rs", 19, 11);
+const panicSite1 = Location.at("fixtures/src/pointer_identity.rs", 22, 14);
 function dropGlue0(value: Rc<string>): void {
 	Rc.drop(value);
 }
@@ -89,7 +92,7 @@ export function main(): undefined {
 											{
 												let unwound = false;
 												try {
-													const t: BorrowRefMut<number[]> = RefCell.borrowMut(other.value);
+													const t: BorrowRefMut<number[]> = RefCell.borrowMut(other.value, panicSite0);
 													tmp = t;
 													Vec.push(t.v, 2);
 												} catch (thrown) {
@@ -113,7 +116,7 @@ export function main(): undefined {
 												let unwound2 = false;
 												try {
 													let v2!: Arguments;
-													const t2: BorrowRef<number[]> = RefCell.borrow(cell.value);
+													const t2: BorrowRef<number[]> = RefCell.borrow(cell.value, panicSite1);
 													tmp2 = t2;
 													const args3: [BorrowRef<number[]>, boolean, number] = [
 														t2,

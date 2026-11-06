@@ -12,14 +12,33 @@ use super::super::TsCodegen;
 use super::super::calls::option_result::option_result_method;
 use super::super::js::Param as JsParam;
 use super::super::place::may_be_nullish;
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::option_result::OptionResultMethod;
 use super::super::runtime::ordering::TraitMethod;
-use super::super::runtime::{OptionResultMethod, RuntimeValue};
 use super::super::types::boxed_mutable_reference;
 
 /// `bool::then` in the runtime's `Option` namespace.
 const BOOL_THEN: &str = "boolThen";
 impl<'a> TsCodegen<'_, 'a> {
+    /// A call of an option's or a result's method. One that panics, `unwrap` and `expect` and
+    /// their `_err` kin, is handed the location of its call after it; their unchecked forms panic
+    /// nowhere and take none.
     pub(super) fn option_result_std_call(
+        &self,
+        function: OptionResultFunction,
+        impls: &[Proof],
+        arguments: &[&Expression],
+        output: &Type,
+        span: SpanId,
+        values: std::vec::IntoIter<JsExpression<'a>>,
+    ) -> JsExpression<'a> {
+        if self.unchecked() {
+            self.caller_consumed.set(true);
+        }
+        self.option_result_call(function, impls, arguments, output, span, values)
+    }
+
+    fn option_result_call(
         &self,
         function: OptionResultFunction,
         impls: &[Proof],

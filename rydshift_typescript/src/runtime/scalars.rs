@@ -2,61 +2,8 @@
 
 use rydshift_ir::std_item::char::CharFunction;
 
-use super::{CharMethod, OptionResultMethod, RangeMethod};
+use super::{CharMethod, RangeMethod};
 
-impl OptionResultMethod {
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Self::Unwrap => "unwrap",
-            Self::Expect => "expect",
-            Self::UnwrapErr => "unwrapErr",
-            Self::UnwrapOr => "unwrapOr",
-            Self::IsSome => "isSome",
-            Self::IsNone => "isNone",
-            Self::IsOk => "isOk",
-            Self::IsErr => "isErr",
-            Self::Map => "map",
-            Self::MapErr => "mapErr",
-            Self::AndThen => "andThen",
-            Self::OrElse => "orElse",
-            Self::Or => "or",
-            Self::Filter => "filter",
-            Self::UnwrapOrElse => "unwrapOrElse",
-            Self::OkOr => "okOr",
-            Self::OkOrElse => "okOrElse",
-            Self::Take => "take",
-            Self::Replace => "replace",
-            Self::AsRef => "asRef",
-            Self::AsMut => "asMut",
-            Self::AsDeref => "asDeref",
-            Self::GetOrInsertWith => "getOrInsertWith",
-            Self::Zip => "zip",
-            Self::Xor => "xor",
-            Self::Flatten => "flatten",
-            Self::IsSomeAnd => "isSomeAnd",
-            Self::IsNoneOr => "isNoneOr",
-            Self::MapOr => "mapOr",
-            Self::MapOrElse => "mapOrElse",
-            Self::Ok => "ok",
-            Self::Err => "err",
-            Self::Copied => "copied",
-            Self::Cloned => "cloned",
-            Self::Iter => "iter",
-            Self::Insert => "insert",
-            Self::GetOrInsert => "getOrInsert",
-            Self::GetOrInsertDefault => "getOrInsertDefault",
-            Self::IterMut => "iterMut",
-            Self::IntoIter => "intoIter",
-            Self::TakeIf => "takeIf",
-            Self::Unzip => "unzip",
-            Self::ExpectErr => "expectErr",
-            Self::UnwrapUnchecked => "unwrapUnchecked",
-            Self::ExpectUnchecked => "expectUnchecked",
-            Self::UnwrapErrUnchecked => "unwrapErrUnchecked",
-            Self::ExpectErrUnchecked => "expectErrUnchecked",
-        }
-    }
-}
 impl CharMethod {
     /// The runtime function a method of `char` is.
     pub const fn of(function: CharFunction) -> Self {

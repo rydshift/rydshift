@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Bool, Str, Fmt, format, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Range, Ordering, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, Usize, Bool, Str, Fmt, format, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Range, Ordering, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/iterator_consumers.rs", 11, 35);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -65,7 +67,7 @@ export function drop(self: Noisy): undefined {
 }
 function items(base: number, count: number): Noisy[] {
 	return Iter.collectVec(Iter.map(Range.new(0, count), (offset: number): Noisy => {
-		return { 0: U32.Add.add(base, offset) } satisfies Noisy;
+		return { 0: U32.Add.add(base, offset, panicSite0) } satisfies Noisy;
 	}), dropGlue0);
 }
 export function main(): undefined {

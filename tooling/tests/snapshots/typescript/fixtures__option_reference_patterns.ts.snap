@@ -1,8 +1,17 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Tuple, ref } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Tuple, ref, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/option_reference_patterns.rs", 6, 9);
+const panicSite1 = Location.at("fixtures/src/option_reference_patterns.rs", 7, 9);
+const panicSite2 = Location.at("fixtures/src/option_reference_patterns.rs", 13, 32);
+const panicSite3 = Location.at("fixtures/src/option_reference_patterns.rs", 25, 9);
+const panicSite4 = Location.at("fixtures/src/option_reference_patterns.rs", 26, 9);
+const panicSite5 = Location.at("fixtures/src/option_reference_patterns.rs", 33, 9);
+const panicSite6 = Location.at("fixtures/src/option_reference_patterns.rs", 34, 9);
+const panicSite7 = Location.at("fixtures/src/option_reference_patterns.rs", 43, 13);
 function bumpFirst(pairs: [number, number][] | SliceMut<[number, number]>): undefined {
 	let left!: Ref<number>;
 	let right!: Ref<number>;
@@ -16,8 +25,8 @@ function bumpFirst(pairs: [number, number][] | SliceMut<[number, number]>): unde
 	}, (value2: number) => {
 		return unwrapSome<Ref<[number, number]>>(patternValue).v[1] = value2;
 	}), true)) {
-		left.v = I32.add(left.v, 7);
-		right.v = I32.add(right.v, 8);
+		left.v = I32.add(left.v, 7, panicSite0);
+		right.v = I32.add(right.v, 8, panicSite1);
 		return;
 	}
 }
@@ -28,7 +37,7 @@ function readFirst(pairs: [number, number][]): number {
 	let right!: number;
 	if (!matched && true && patternValue !== null && true && (left = patternValue[0], true) && (right = patternValue[1], true)) {
 		matched = true;
-		return I32.add(left, right);
+		return I32.add(left, right, panicSite2);
 	}
 	if (!matched && true && patternValue === null) {
 		matched = true;
@@ -55,8 +64,8 @@ function drainStack(stack: [number, number][]): number {
 				Vec.pop(stack);
 				continue loop;
 			}
-			remaining.v = I32.sub(remaining.v, 1);
-			total = I32.add(total, weight.v);
+			remaining.v = I32.sub(remaining.v, 1, panicSite3);
+			total = I32.add(total, weight.v, panicSite4);
 		} else {
 			break loop;
 		}
@@ -75,8 +84,8 @@ function bumpPair(held: Ref<Option<[number, number]>>): boolean {
 	}, (value2: number) => {
 		return unwrapSome<[number, number]>(held.v)[1] = value2;
 	}), true)) {
-		left.v = I32.add(left.v, 1);
-		right.v = I32.mul(right.v, 2);
+		left.v = I32.add(left.v, 1, panicSite5);
+		right.v = I32.mul(right.v, 2, panicSite6);
 		return true;
 	}
 	return false;
@@ -90,7 +99,7 @@ function bumpInner(held: Ref<Option<Option<number>>>): string {
 		return held.v = some(some(value));
 	}), true)) {
 		matched = true;
-		inner.v = I32.add(inner.v, 1);
+		inner.v = I32.add(inner.v, 1, panicSite7);
 		return "inner";
 	}
 	if (!matched && true && held.v !== null && true && unwrapSome<Option<number>>(held.v) === null) {

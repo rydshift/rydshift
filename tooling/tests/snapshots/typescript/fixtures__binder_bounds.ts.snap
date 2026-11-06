@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U16, Usize, Str, Fmt, format, print, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, U16, Usize, Str, Fmt, format, print, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, MapIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/binder_bounds.rs", 26, 9);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -163,7 +165,7 @@ function withShape<
 	}
 }
 export function shape(self: number): number {
-	return U16.Mul.mul(U16.cast(self, "u8"), 2);
+	return U16.Mul.mul(U16.cast(self, "u8"), 2, panicSite0);
 }
 export function described(self: number): string {
 	let v!: string;

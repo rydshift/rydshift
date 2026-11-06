@@ -1,6 +1,6 @@
 //! Composite expressions and operators.
 
-mod binary;
+pub(crate) mod binary;
 mod unchecked;
 
 use oxc_ast::ast::{Expression as JsExpression, UnaryOperator};
@@ -9,7 +9,7 @@ use rydshift_ir::call::Proof;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::operator::{Overflow, UnaryOp};
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
@@ -157,6 +157,7 @@ impl<'a> TsCodegen<'_, 'a> {
         op: UnaryOp,
         operand: JsExpression<'a>,
         ty: &Type,
+        caller: Option<CallerLocation>,
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
@@ -178,7 +179,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     Overflow::Wrapping => IntMethod::WrappingNeg,
                     Overflow::Unchecked => return js.unary(UnaryOperator::UnaryNegation, operand),
                 };
-                js.call(self.int_method(*int, method), [operand])
+                js.call(
+                    self.int_method(*int, method),
+                    std::iter::once(operand).chain(self.handed_caller(caller, span)),
+                )
             }
             (
                 UnaryOp::Not,

@@ -1,8 +1,19 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, Bool, Char, Str, Fmt, format, print, Vec, unwinding, Option, Result, Tuple, Range, RangeFrom, Rc, Ordering, HashMap, BTreeMap, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, Bool, Char, Str, Fmt, format, print, Vec, unwinding, Option, Result, Tuple, Range, RangeFrom, RefRecord, Rc, Ordering, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, FmtError, RandomState } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/issue_collections.rs", 16, 31);
+const panicSite1 = Location.at("fixtures/src/issue_collections.rs", 23, 35);
+const panicSite2 = Location.at("fixtures/src/issue_collections.rs", 26, 26);
+const panicSite3 = Location.at("fixtures/src/issue_collections.rs", 31, 36);
+const panicSite4 = Location.at("fixtures/src/issue_collections.rs", 35, 51);
+const panicSite5 = Location.at("fixtures/src/issue_collections.rs", 46, 49);
+const panicSite6 = Location.at("fixtures/src/issue_collections.rs", 59, 39);
+const panicSite7 = Location.at("fixtures/src/issue_collections.rs", 60, 38);
+const panicSite8 = Location.at("fixtures/src/issue_collections.rs", 68, 40);
+const panicSite9 = Location.at("fixtures/src/issue_collections.rs", 81, 5);
 function dropGlue0(value: Rc<Greeter>): void {
 	Rc.drop(value);
 }
@@ -50,7 +61,7 @@ export const impl0 = { fmt: (arg0: Greeter, arg1: Formatter) => {
 } };
 function doubleSlice(values: number[]): number[] {
 	return Iter.collectVec(Iter.map(Vec.iter(values), (value: number): number => {
-		return I32.mul(value, 2);
+		return I32.mul(value, 2, panicSite0);
 	}));
 }
 export function main(): undefined {
@@ -63,9 +74,9 @@ export function main(): undefined {
 	] satisfies number[];
 	let v!: Arguments;
 	const args: [number[], number] = [Iter.collectVec(Iter.map(Vec.iter(values), (value: number): number => {
-		return I32.mul(value, 2);
+		return I32.mul(value, 2, panicSite1);
 	})), Vec.len(Iter.collectVec(Iter.map(Vec.iter(values), (value2: number): number => {
-		return I32.mul(value2, 2);
+		return I32.mul(value2, 2, panicSite2);
 	})))] satisfies [number[], number];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args[1], Usize.Debug.fmt)] satisfies Argument[];
 	v = Fmt.compose([
@@ -110,7 +121,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number] = [Vec.index(values, 0)] satisfies [number];
+	const args5: [number] = [Vec.index(values, 0, panicSite3)] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["slice index = ", "\n"], args6, [{
 		arg: 0,
@@ -141,7 +152,7 @@ export function main(): undefined {
 	print(v4);
 	const source: string = "a🦀é";
 	let v5!: Arguments;
-	const args9: [number] = [Iter.count(Str.chars(source))] satisfies [number];
+	const args9: [number] = [Iter.count(Str.chars(source), void 0, panicSite4)] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], Usize.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["chars count = ", "\n"], args10, [{
 		arg: 0,
@@ -216,7 +227,7 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [string] = [Str.sliceRange(source, Range.new(1, 5))] satisfies [string];
+	const args19: [string] = [Str.sliceRange(source, Range.new(1, 5), panicSite5)] satisfies [string];
 	const args20: Argument[] = [Fmt.arg(args19[0], Str.Debug.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["string byte slice = ", "\n"], args20, [{
 		arg: 0,
@@ -322,7 +333,7 @@ export function main(): undefined {
 	}]);
 	print(v16);
 	let v17!: Arguments;
-	const args33: [number[][]] = [Iter.collectVec(Vec.windows(values, 3))] satisfies [number[][]];
+	const args33: [number[][]] = [Iter.collectVec(Vec.windows(values, 3, panicSite6))] satisfies [number[][]];
 	const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v17 = Fmt.compose(["windows = ", "\n"], args34, [{
 		arg: 0,
@@ -337,7 +348,7 @@ export function main(): undefined {
 	}]);
 	print(v17);
 	let v18!: Arguments;
-	const args35: [number[][]] = [Iter.collectVec(Vec.chunks(values, 2))] satisfies [number[][]];
+	const args35: [number[][]] = [Iter.collectVec(Vec.chunks(values, 2, panicSite7))] satisfies [number[][]];
 	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["chunks = ", "\n"], args36, [{
 		arg: 0,
@@ -426,7 +437,7 @@ export function main(): undefined {
 	}]);
 	print(v22);
 	let v23!: Arguments;
-	const args45: [[number[], number[]]] = [Vec.splitAt(values, 2)] satisfies [[number[], number[]]];
+	const args45: [[number[], number[]]] = [Vec.splitAt(values, 2, panicSite8)] satisfies [[number[], number[]]];
 	const args46: Argument[] = [Fmt.arg(args45[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
 	v23 = Fmt.compose(["split at = ", "\n"], args46, [{
 		arg: 0,
@@ -444,7 +455,7 @@ export function main(): undefined {
 		["b", 2] satisfies [string, number],
 		["a", 1] satisfies [string, number],
 		["c", 3] satisfies [string, number]
-	] satisfies [string, number][], Str.Hash, Str.PartialEq, {
+	] satisfies [string, number][], Str.Hash, RefRecord.sharedPartialEq(Str.PartialEq), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -458,7 +469,7 @@ export function main(): undefined {
 		name: "(&str, i32)",
 		identity: "fabdb402c1ddb6548c0b3dee8f42afb0"
 	}, HashMap.WIDE);
-	const sortedMap: BTreeMap<string, number> = Iter.collectBTreeMap(HashMap.intoIter(fromMap), Str.Ord, Str.PartialEq, {
+	const sortedMap: BTreeMap<string, number> = Iter.collectBTreeMap(HashMap.intoIter(fromMap), Str.Ord, RefRecord.sharedPartialEq(Str.PartialEq), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -487,7 +498,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v24);
-	let vectorMap: HashMap<string, number[], RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+	let vectorMap: HashMap<string, number[], RandomState> = HashMap.new(Str.Hash, RefRecord.sharedPartialEq(Str.PartialEq), {
 		size: 40,
 		align: 8,
 		niche: {
@@ -517,7 +528,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v25);
-	let stringMap: HashMap<string, string, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+	let stringMap: HashMap<string, string, RandomState> = HashMap.new(Str.Hash, RefRecord.sharedPartialEq(Str.PartialEq), {
 		size: 40,
 		align: 8,
 		niche: {
@@ -548,7 +559,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v26);
-	let numberMap: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+	let numberMap: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, RefRecord.sharedPartialEq(Str.PartialEq), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -563,7 +574,7 @@ export function main(): undefined {
 		identity: "fabdb402c1ddb6548c0b3dee8f42afb0"
 	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
 	const place: Ref<number> = HashMap.orDefault(HashMap.entry(numberMap, "count"), I32.Default);
-	place.v = I32.add(place.v, 2);
+	place.v = I32.add(place.v, 2, panicSite9);
 	let v27!: Arguments;
 	const args53: [Option<number>] = [HashMap.get(numberMap, "count")] satisfies [Option<number>];
 	const args54: Argument[] = [Fmt.arg(args53[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -579,7 +590,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v27);
-	const consumed: HashMap<string, number, RandomState> = HashMap.from([["b", 2] satisfies [string, number], ["a", 1] satisfies [string, number]] satisfies [string, number][], Str.Hash, Str.PartialEq, {
+	const consumed: HashMap<string, number, RandomState> = HashMap.from([["b", 2] satisfies [string, number], ["a", 1] satisfies [string, number]] satisfies [string, number][], Str.Hash, RefRecord.sharedPartialEq(Str.PartialEq), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -594,7 +605,7 @@ export function main(): undefined {
 		identity: "fabdb402c1ddb6548c0b3dee8f42afb0"
 	}, HashMap.WIDE);
 	let consumedPairs: [string, number][] = Iter.collectVec(HashMap.intoIter(consumed));
-	Vec.sort(consumedPairs, Tuple.PartialOrd<[string, number]>([Str.PartialOrd, I32.PartialOrd]), {
+	Vec.sort(consumedPairs, Tuple.PartialOrd<[string, number]>([RefRecord.sharedPartialOrd(Str.PartialOrd), I32.PartialOrd]), {
 		size: 24,
 		align: 8,
 		niche: {

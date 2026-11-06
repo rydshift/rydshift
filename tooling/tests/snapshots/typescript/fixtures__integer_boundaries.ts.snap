@@ -1,14 +1,36 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, Bool, Fmt, format, print, Vec, Option, Result, Tuple, ParseIntError } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, Bool, Fmt, format, print, Vec, Option, Result, Tuple, ParseIntError, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/integer_boundaries.rs", 7, 6);
+const panicSite1 = Location.at("fixtures/src/integer_boundaries.rs", 7, 17);
+const panicSite2 = Location.at("fixtures/src/integer_boundaries.rs", 116, 5);
+const panicSite3 = Location.at("fixtures/src/integer_boundaries.rs", 117, 5);
+const panicSite4 = Location.at("fixtures/src/integer_boundaries.rs", 118, 5);
+const panicSite5 = Location.at("fixtures/src/integer_boundaries.rs", 119, 5);
+const panicSite6 = Location.at("fixtures/src/integer_boundaries.rs", 120, 5);
+const panicSite7 = Location.at("fixtures/src/integer_boundaries.rs", 121, 5);
+const panicSite8 = Location.at("fixtures/src/integer_boundaries.rs", 122, 5);
+const panicSite9 = Location.at("fixtures/src/integer_boundaries.rs", 123, 5);
+const panicSite10 = Location.at("fixtures/src/integer_boundaries.rs", 124, 5);
+const panicSite11 = Location.at("fixtures/src/integer_boundaries.rs", 125, 5);
+const panicSite12 = Location.at("fixtures/src/integer_boundaries.rs", 126, 5);
+const panicSite13 = Location.at("fixtures/src/integer_boundaries.rs", 127, 5);
+const panicSite14 = Location.at("fixtures/src/integer_boundaries.rs", 128, 5);
+const panicSite15 = Location.at("fixtures/src/integer_boundaries.rs", 129, 5);
+const panicSite16 = Location.at("fixtures/src/integer_boundaries.rs", 130, 5);
+const panicSite17 = Location.at("fixtures/src/integer_boundaries.rs", 136, 20);
+const panicSite18 = Location.at("fixtures/src/integer_boundaries.rs", 142, 20);
+const panicSite19 = Location.at("fixtures/src/integer_boundaries.rs", 147, 25);
+const panicSite20 = Location.at("fixtures/src/integer_boundaries.rs", 152, 26);
 function edges<T>(values: T[], dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): [T, T] {
-	return [dictionary1.clone(Vec.index(values, 0)), dictionary1.clone(Vec.index(values, 1))] satisfies [T, T];
+	return [dictionary1.clone(Vec.index(values, 0, panicSite0)), dictionary1.clone(Vec.index(values, 1, panicSite1))] satisfies [T, T];
 }
 export function main(): undefined {
 	let low!: number;
@@ -458,8 +480,8 @@ export function main(): undefined {
 	print(v8);
 	let v9!: Arguments;
 	const args17: [number, number, Option<number>, Option<number>] = [
-		I8.remEuclid(high, 7),
-		I8.divEuclid(low, 3),
+		I8.remEuclid(high, 7, panicSite2),
+		I8.divEuclid(low, 3, panicSite2),
 		I8.checkedRemEuclid(low, 0),
 		I8.checkedDivEuclid(high, one)
 	] satisfies [number, number, Option<number>, Option<number>];
@@ -524,8 +546,8 @@ export function main(): undefined {
 	print(v9);
 	let v10!: Arguments;
 	const args19: [number, number, Option<number>] = [
-		I8.ilog2(high),
-		I8.ilog10(high),
+		I8.ilog2(high, panicSite2),
+		I8.ilog10(high, panicSite2),
 		I8.checkedIlog2(low)
 	] satisfies [number, number, Option<number>];
 	const args20: Argument[] = [
@@ -576,7 +598,7 @@ export function main(): undefined {
 	print(v10);
 	let v11!: Arguments;
 	const args21: [Option<number>, number, [number, boolean]] = [
-		I8.checkedPow(2, U32.sub(8, 1)),
+		I8.checkedPow(2, U32.sub(8, 1, panicSite2)),
 		I8.wrappingPow(2, 8),
 		I8.overflowingPow(3, 8)
 	] satisfies [Option<number>, number, [number, boolean]];
@@ -960,7 +982,7 @@ export function main(): undefined {
 	const args37: [[number, boolean], [number, boolean], [number, boolean]] = [
 		I8.overflowingNeg(low2),
 		I8.overflowingAbs(low2),
-		I8.overflowingDiv(low2, -1)
+		I8.overflowingDiv(low2, -1, panicSite3)
 	] satisfies [[number, boolean], [number, boolean], [number, boolean]];
 	const args38: Argument[] = [
 		Fmt.arg(args37[0], Tuple.Debug<[number, boolean]>([I8.Debug, Bool.Debug]).fmt),
@@ -1012,7 +1034,7 @@ export function main(): undefined {
 	const args39: [Option<number>, Option<number>, number] = [
 		I8.checkedDiv(low2, -1),
 		I8.checkedRem(low2, -1),
-		I8.wrappingRem(low2, -1)
+		I8.wrappingRem(low2, -1, panicSite3)
 	] satisfies [Option<number>, Option<number>, number];
 	const args40: Argument[] = [
 		Fmt.arg(args39[0], Option.Debug(I8.Debug).fmt),
@@ -1507,8 +1529,8 @@ export function main(): undefined {
 	print(v31);
 	let v32!: Arguments;
 	const args57: [number, number, Option<number>, Option<number>] = [
-		U8.remEuclid(high3, 7),
-		U8.divEuclid(low3, 3),
+		U8.remEuclid(high3, 7, panicSite4),
+		U8.divEuclid(low3, 3, panicSite4),
 		U8.checkedRemEuclid(low3, 0),
 		U8.checkedDivEuclid(high3, one2)
 	] satisfies [number, number, Option<number>, Option<number>];
@@ -1573,8 +1595,8 @@ export function main(): undefined {
 	print(v32);
 	let v33!: Arguments;
 	const args59: [number, number, Option<number>] = [
-		U8.ilog2(high3),
-		U8.ilog10(high3),
+		U8.ilog2(high3, panicSite4),
+		U8.ilog10(high3, panicSite4),
 		U8.checkedIlog2(low3)
 	] satisfies [number, number, Option<number>];
 	const args60: Argument[] = [
@@ -1625,7 +1647,7 @@ export function main(): undefined {
 	print(v33);
 	let v34!: Arguments;
 	const args61: [Option<number>, number, [number, boolean]] = [
-		U8.checkedPow(2, U32.sub(8, 1)),
+		U8.checkedPow(2, U32.sub(8, 1, panicSite4)),
 		U8.wrappingPow(2, 8),
 		U8.overflowingPow(3, 8)
 	] satisfies [Option<number>, number, [number, boolean]];
@@ -2354,8 +2376,8 @@ export function main(): undefined {
 	print(v51);
 	let v52!: Arguments;
 	const args91: [number, number, Option<number>, Option<number>] = [
-		I16.remEuclid(high4, 7),
-		I16.divEuclid(low4, 3),
+		I16.remEuclid(high4, 7, panicSite5),
+		I16.divEuclid(low4, 3, panicSite5),
 		I16.checkedRemEuclid(low4, 0),
 		I16.checkedDivEuclid(high4, one3)
 	] satisfies [number, number, Option<number>, Option<number>];
@@ -2420,8 +2442,8 @@ export function main(): undefined {
 	print(v52);
 	let v53!: Arguments;
 	const args93: [number, number, Option<number>] = [
-		I16.ilog2(high4),
-		I16.ilog10(high4),
+		I16.ilog2(high4, panicSite5),
+		I16.ilog10(high4, panicSite5),
 		I16.checkedIlog2(low4)
 	] satisfies [number, number, Option<number>];
 	const args94: Argument[] = [
@@ -2472,7 +2494,7 @@ export function main(): undefined {
 	print(v53);
 	let v54!: Arguments;
 	const args95: [Option<number>, number, [number, boolean]] = [
-		I16.checkedPow(2, U32.sub(16, 1)),
+		I16.checkedPow(2, U32.sub(16, 1, panicSite5)),
 		I16.wrappingPow(2, 16),
 		I16.overflowingPow(3, 16)
 	] satisfies [Option<number>, number, [number, boolean]];
@@ -2856,7 +2878,7 @@ export function main(): undefined {
 	const args111: [[number, boolean], [number, boolean], [number, boolean]] = [
 		I16.overflowingNeg(low5),
 		I16.overflowingAbs(low5),
-		I16.overflowingDiv(low5, -1)
+		I16.overflowingDiv(low5, -1, panicSite6)
 	] satisfies [[number, boolean], [number, boolean], [number, boolean]];
 	const args112: Argument[] = [
 		Fmt.arg(args111[0], Tuple.Debug<[number, boolean]>([I16.Debug, Bool.Debug]).fmt),
@@ -2908,7 +2930,7 @@ export function main(): undefined {
 	const args113: [Option<number>, Option<number>, number] = [
 		I16.checkedDiv(low5, -1),
 		I16.checkedRem(low5, -1),
-		I16.wrappingRem(low5, -1)
+		I16.wrappingRem(low5, -1, panicSite6)
 	] satisfies [Option<number>, Option<number>, number];
 	const args114: Argument[] = [
 		Fmt.arg(args113[0], Option.Debug(I16.Debug).fmt),
@@ -3403,8 +3425,8 @@ export function main(): undefined {
 	print(v74);
 	let v75!: Arguments;
 	const args131: [number, number, Option<number>, Option<number>] = [
-		U16.remEuclid(high6, 7),
-		U16.divEuclid(low6, 3),
+		U16.remEuclid(high6, 7, panicSite7),
+		U16.divEuclid(low6, 3, panicSite7),
 		U16.checkedRemEuclid(low6, 0),
 		U16.checkedDivEuclid(high6, one4)
 	] satisfies [number, number, Option<number>, Option<number>];
@@ -3469,8 +3491,8 @@ export function main(): undefined {
 	print(v75);
 	let v76!: Arguments;
 	const args133: [number, number, Option<number>] = [
-		U16.ilog2(high6),
-		U16.ilog10(high6),
+		U16.ilog2(high6, panicSite7),
+		U16.ilog10(high6, panicSite7),
 		U16.checkedIlog2(low6)
 	] satisfies [number, number, Option<number>];
 	const args134: Argument[] = [
@@ -3521,7 +3543,7 @@ export function main(): undefined {
 	print(v76);
 	let v77!: Arguments;
 	const args135: [Option<number>, number, [number, boolean]] = [
-		U16.checkedPow(2, U32.sub(16, 1)),
+		U16.checkedPow(2, U32.sub(16, 1, panicSite7)),
 		U16.wrappingPow(2, 16),
 		U16.overflowingPow(3, 16)
 	] satisfies [Option<number>, number, [number, boolean]];
@@ -4250,8 +4272,8 @@ export function main(): undefined {
 	print(v94);
 	let v95!: Arguments;
 	const args165: [number, number, Option<number>, Option<number>] = [
-		I32.remEuclid(high7, 7),
-		I32.divEuclid(low7, 3),
+		I32.remEuclid(high7, 7, panicSite8),
+		I32.divEuclid(low7, 3, panicSite8),
 		I32.checkedRemEuclid(low7, 0),
 		I32.checkedDivEuclid(high7, one5)
 	] satisfies [number, number, Option<number>, Option<number>];
@@ -4316,8 +4338,8 @@ export function main(): undefined {
 	print(v95);
 	let v96!: Arguments;
 	const args167: [number, number, Option<number>] = [
-		I32.ilog2(high7),
-		I32.ilog10(high7),
+		I32.ilog2(high7, panicSite8),
+		I32.ilog10(high7, panicSite8),
 		I32.checkedIlog2(low7)
 	] satisfies [number, number, Option<number>];
 	const args168: Argument[] = [
@@ -4368,7 +4390,7 @@ export function main(): undefined {
 	print(v96);
 	let v97!: Arguments;
 	const args169: [Option<number>, number, [number, boolean]] = [
-		I32.checkedPow(2, U32.sub(32, 1)),
+		I32.checkedPow(2, U32.sub(32, 1, panicSite8)),
 		I32.wrappingPow(2, 32),
 		I32.overflowingPow(3, 32)
 	] satisfies [Option<number>, number, [number, boolean]];
@@ -4752,7 +4774,7 @@ export function main(): undefined {
 	const args185: [[number, boolean], [number, boolean], [number, boolean]] = [
 		I32.overflowingNeg(low8),
 		I32.overflowingAbs(low8),
-		I32.overflowingDiv(low8, -1)
+		I32.overflowingDiv(low8, -1, panicSite9)
 	] satisfies [[number, boolean], [number, boolean], [number, boolean]];
 	const args186: Argument[] = [
 		Fmt.arg(args185[0], Tuple.Debug<[number, boolean]>([I32.Debug, Bool.Debug]).fmt),
@@ -4804,7 +4826,7 @@ export function main(): undefined {
 	const args187: [Option<number>, Option<number>, number] = [
 		I32.checkedDiv(low8, -1),
 		I32.checkedRem(low8, -1),
-		I32.wrappingRem(low8, -1)
+		I32.wrappingRem(low8, -1, panicSite9)
 	] satisfies [Option<number>, Option<number>, number];
 	const args188: Argument[] = [
 		Fmt.arg(args187[0], Option.Debug(I32.Debug).fmt),
@@ -5299,8 +5321,8 @@ export function main(): undefined {
 	print(v117);
 	let v118!: Arguments;
 	const args205: [number, number, Option<number>, Option<number>] = [
-		U32.remEuclid(high9, 7),
-		U32.divEuclid(low9, 3),
+		U32.remEuclid(high9, 7, panicSite10),
+		U32.divEuclid(low9, 3, panicSite10),
 		U32.checkedRemEuclid(low9, 0),
 		U32.checkedDivEuclid(high9, one6)
 	] satisfies [number, number, Option<number>, Option<number>];
@@ -5365,8 +5387,8 @@ export function main(): undefined {
 	print(v118);
 	let v119!: Arguments;
 	const args207: [number, number, Option<number>] = [
-		U32.ilog2(high9),
-		U32.ilog10(high9),
+		U32.ilog2(high9, panicSite10),
+		U32.ilog10(high9, panicSite10),
 		U32.checkedIlog2(low9)
 	] satisfies [number, number, Option<number>];
 	const args208: Argument[] = [
@@ -5417,7 +5439,7 @@ export function main(): undefined {
 	print(v119);
 	let v120!: Arguments;
 	const args209: [Option<number>, number, [number, boolean]] = [
-		U32.checkedPow(2, U32.sub(32, 1)),
+		U32.checkedPow(2, U32.sub(32, 1, panicSite10)),
 		U32.wrappingPow(2, 32),
 		U32.overflowingPow(3, 32)
 	] satisfies [Option<number>, number, [number, boolean]];
@@ -6146,8 +6168,8 @@ export function main(): undefined {
 	print(v137);
 	let v138!: Arguments;
 	const args239: [bigint, bigint, Option<bigint>, Option<bigint>] = [
-		I64.remEuclid(high10, 7n),
-		I64.divEuclid(low10, 3n),
+		I64.remEuclid(high10, 7n, panicSite11),
+		I64.divEuclid(low10, 3n, panicSite11),
 		I64.checkedRemEuclid(low10, 0n),
 		I64.checkedDivEuclid(high10, one7)
 	] satisfies [bigint, bigint, Option<bigint>, Option<bigint>];
@@ -6212,8 +6234,8 @@ export function main(): undefined {
 	print(v138);
 	let v139!: Arguments;
 	const args241: [number, number, Option<number>] = [
-		I64.ilog2(high10),
-		I64.ilog10(high10),
+		I64.ilog2(high10, panicSite11),
+		I64.ilog10(high10, panicSite11),
 		I64.checkedIlog2(low10)
 	] satisfies [number, number, Option<number>];
 	const args242: Argument[] = [
@@ -6264,7 +6286,7 @@ export function main(): undefined {
 	print(v139);
 	let v140!: Arguments;
 	const args243: [Option<bigint>, bigint, [bigint, boolean]] = [
-		I64.checkedPow(2n, U32.sub(64, 1)),
+		I64.checkedPow(2n, U32.sub(64, 1, panicSite11)),
 		I64.wrappingPow(2n, 64),
 		I64.overflowingPow(3n, 64)
 	] satisfies [Option<bigint>, bigint, [bigint, boolean]];
@@ -6648,7 +6670,7 @@ export function main(): undefined {
 	const args259: [[bigint, boolean], [bigint, boolean], [bigint, boolean]] = [
 		I64.overflowingNeg(low11),
 		I64.overflowingAbs(low11),
-		I64.overflowingDiv(low11, -1n)
+		I64.overflowingDiv(low11, -1n, panicSite12)
 	] satisfies [[bigint, boolean], [bigint, boolean], [bigint, boolean]];
 	const args260: Argument[] = [
 		Fmt.arg(args259[0], Tuple.Debug<[bigint, boolean]>([I64.Debug, Bool.Debug]).fmt),
@@ -6700,7 +6722,7 @@ export function main(): undefined {
 	const args261: [Option<bigint>, Option<bigint>, bigint] = [
 		I64.checkedDiv(low11, -1n),
 		I64.checkedRem(low11, -1n),
-		I64.wrappingRem(low11, -1n)
+		I64.wrappingRem(low11, -1n, panicSite12)
 	] satisfies [Option<bigint>, Option<bigint>, bigint];
 	const args262: Argument[] = [
 		Fmt.arg(args261[0], Option.Debug(I64.Debug).fmt),
@@ -7195,8 +7217,8 @@ export function main(): undefined {
 	print(v160);
 	let v161!: Arguments;
 	const args279: [bigint, bigint, Option<bigint>, Option<bigint>] = [
-		U64.remEuclid(high12, 7n),
-		U64.divEuclid(low12, 3n),
+		U64.remEuclid(high12, 7n, panicSite13),
+		U64.divEuclid(low12, 3n, panicSite13),
 		U64.checkedRemEuclid(low12, 0n),
 		U64.checkedDivEuclid(high12, one8)
 	] satisfies [bigint, bigint, Option<bigint>, Option<bigint>];
@@ -7261,8 +7283,8 @@ export function main(): undefined {
 	print(v161);
 	let v162!: Arguments;
 	const args281: [number, number, Option<number>] = [
-		U64.ilog2(high12),
-		U64.ilog10(high12),
+		U64.ilog2(high12, panicSite13),
+		U64.ilog10(high12, panicSite13),
 		U64.checkedIlog2(low12)
 	] satisfies [number, number, Option<number>];
 	const args282: Argument[] = [
@@ -7313,7 +7335,7 @@ export function main(): undefined {
 	print(v162);
 	let v163!: Arguments;
 	const args283: [Option<bigint>, bigint, [bigint, boolean]] = [
-		U64.checkedPow(2n, U32.sub(64, 1)),
+		U64.checkedPow(2n, U32.sub(64, 1, panicSite13)),
 		U64.wrappingPow(2n, 64),
 		U64.overflowingPow(3n, 64)
 	] satisfies [Option<bigint>, bigint, [bigint, boolean]];
@@ -8042,8 +8064,8 @@ export function main(): undefined {
 	print(v180);
 	let v181!: Arguments;
 	const args313: [bigint, bigint, Option<bigint>, Option<bigint>] = [
-		I128.remEuclid(high13, 7n),
-		I128.divEuclid(low13, 3n),
+		I128.remEuclid(high13, 7n, panicSite14),
+		I128.divEuclid(low13, 3n, panicSite14),
 		I128.checkedRemEuclid(low13, 0n),
 		I128.checkedDivEuclid(high13, one9)
 	] satisfies [bigint, bigint, Option<bigint>, Option<bigint>];
@@ -8108,8 +8130,8 @@ export function main(): undefined {
 	print(v181);
 	let v182!: Arguments;
 	const args315: [number, number, Option<number>] = [
-		I128.ilog2(high13),
-		I128.ilog10(high13),
+		I128.ilog2(high13, panicSite14),
+		I128.ilog10(high13, panicSite14),
 		I128.checkedIlog2(low13)
 	] satisfies [number, number, Option<number>];
 	const args316: Argument[] = [
@@ -8160,7 +8182,7 @@ export function main(): undefined {
 	print(v182);
 	let v183!: Arguments;
 	const args317: [Option<bigint>, bigint, [bigint, boolean]] = [
-		I128.checkedPow(2n, U32.sub(128, 1)),
+		I128.checkedPow(2n, U32.sub(128, 1, panicSite14)),
 		I128.wrappingPow(2n, 128),
 		I128.overflowingPow(3n, 128)
 	] satisfies [Option<bigint>, bigint, [bigint, boolean]];
@@ -8544,7 +8566,7 @@ export function main(): undefined {
 	const args333: [[bigint, boolean], [bigint, boolean], [bigint, boolean]] = [
 		I128.overflowingNeg(low14),
 		I128.overflowingAbs(low14),
-		I128.overflowingDiv(low14, -1n)
+		I128.overflowingDiv(low14, -1n, panicSite15)
 	] satisfies [[bigint, boolean], [bigint, boolean], [bigint, boolean]];
 	const args334: Argument[] = [
 		Fmt.arg(args333[0], Tuple.Debug<[bigint, boolean]>([I128.Debug, Bool.Debug]).fmt),
@@ -8596,7 +8618,7 @@ export function main(): undefined {
 	const args335: [Option<bigint>, Option<bigint>, bigint] = [
 		I128.checkedDiv(low14, -1n),
 		I128.checkedRem(low14, -1n),
-		I128.wrappingRem(low14, -1n)
+		I128.wrappingRem(low14, -1n, panicSite15)
 	] satisfies [Option<bigint>, Option<bigint>, bigint];
 	const args336: Argument[] = [
 		Fmt.arg(args335[0], Option.Debug(I128.Debug).fmt),
@@ -9091,8 +9113,8 @@ export function main(): undefined {
 	print(v203);
 	let v204!: Arguments;
 	const args353: [bigint, bigint, Option<bigint>, Option<bigint>] = [
-		U128.remEuclid(high15, 7n),
-		U128.divEuclid(low15, 3n),
+		U128.remEuclid(high15, 7n, panicSite16),
+		U128.divEuclid(low15, 3n, panicSite16),
 		U128.checkedRemEuclid(low15, 0n),
 		U128.checkedDivEuclid(high15, one10)
 	] satisfies [bigint, bigint, Option<bigint>, Option<bigint>];
@@ -9157,8 +9179,8 @@ export function main(): undefined {
 	print(v204);
 	let v205!: Arguments;
 	const args355: [number, number, Option<number>] = [
-		U128.ilog2(high15),
-		U128.ilog10(high15),
+		U128.ilog2(high15, panicSite16),
+		U128.ilog10(high15, panicSite16),
 		U128.checkedIlog2(low15)
 	] satisfies [number, number, Option<number>];
 	const args356: Argument[] = [
@@ -9209,7 +9231,7 @@ export function main(): undefined {
 	print(v205);
 	let v206!: Arguments;
 	const args357: [Option<bigint>, bigint, [bigint, boolean]] = [
-		U128.checkedPow(2n, U32.sub(128, 1)),
+		U128.checkedPow(2n, U32.sub(128, 1, panicSite16)),
 		U128.wrappingPow(2n, 128),
 		U128.overflowingPow(3n, 128)
 	] satisfies [Option<bigint>, bigint, [bigint, boolean]];
@@ -9499,7 +9521,7 @@ export function panicCaseI8MinDividedByMinusOne(): undefined {
 	true && (low = patternValue[0], true) && true;
 	const minusOne: number = edges<number>([-1, 0] satisfies number[], I8.Clone, I8.Clone)[0];
 	let v!: Arguments;
-	const args: [number] = [I8.div(low, minusOne)] satisfies [number];
+	const args: [number] = [I8.div(low, minusOne, panicSite17)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -9521,7 +9543,7 @@ export function panicCaseI32MinRemainderByMinusOne(): undefined {
 	true && (low = patternValue[0], true) && true;
 	const minusOne: number = edges<number>([-1, 0] satisfies number[], I32.Clone, I32.Clone)[0];
 	let v!: Arguments;
-	const args: [number] = [I32.rem(low, minusOne)] satisfies [number];
+	const args: [number] = [I32.rem(low, minusOne, panicSite18)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -9542,7 +9564,7 @@ export function panicCaseU64IlogOfZero(): undefined {
 	let patternValue: [bigint, bigint] = edges<bigint>([0n, 0n] satisfies bigint[], U64.Clone, U64.Clone);
 	true && (zero = patternValue[0], true) && true;
 	let v!: Arguments;
-	const args: [number] = [U64.ilog2(zero)] satisfies [number];
+	const args: [number] = [U64.ilog2(zero, panicSite19)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -9564,7 +9586,7 @@ export function panicCaseU128RemEuclidByZero(): undefined {
 	let patternValue: [bigint, bigint] = edges<bigint>([340282366920938463463374607431768211455n, 0n] satisfies bigint[], U128.Clone, U128.Clone);
 	true && (value = patternValue[0], true) && (zero = patternValue[1], true);
 	let v!: Arguments;
-	const args: [bigint] = [U128.remEuclid(value, zero)] satisfies [bigint];
+	const args: [bigint] = [U128.remEuclid(value, zero, panicSite20)] satisfies [bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], U128.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

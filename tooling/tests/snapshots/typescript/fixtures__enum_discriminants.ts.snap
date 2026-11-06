@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I32, I64, Isize, U8, U16, U64, Usize, F64, Bool, Fmt, Formatter, print, Vec, Cmp, some, panicLiteral, Ordering, Discriminant, HashMap, HashSet, Iter, RandomState } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I8, I32, I64, Isize, U8, U16, U64, Usize, F64, Bool, Fmt, Formatter, print, Vec, Cmp, some, panicLiteral, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/enum_discriminants.rs", 102, 28);
+const panicSite1 = Location.at("fixtures/src/enum_discriminants.rs", 102, 61);
 type Shape = {
 	readonly tag: "Circle";
 	0: number;
@@ -573,9 +576,9 @@ export function main(): undefined {
 	let v9!: Arguments;
 	const s13: number = HashSet.len(kinds);
 	const s14: number = Iter.sum(Iter.map(Vec.iter(shapes), size), F64);
-	const enum_17: Shape = Vec.index(shapes, 0);
+	const enum_17: Shape = Vec.index(shapes, 0, panicSite0);
 	const s12: number = enum_17.tag === "Circle" ? 0 : enum_17.tag === "Square" ? 1 : 2;
-	const enum_18: Shape = Vec.index(shapes, 1);
+	const enum_18: Shape = Vec.index(shapes, 1, panicSite1);
 	const s15: number = s13;
 	const s16: number = s14;
 	const s17: boolean = Isize.PartialEq.eq(s12, enum_18.tag === "Circle" ? 0 : enum_18.tag === "Square" ? 1 : 2);

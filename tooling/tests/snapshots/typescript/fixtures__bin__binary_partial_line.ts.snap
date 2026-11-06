@@ -1,6 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./binary_partial_line.std-locations.ts";
 import { Fmt, print, eprint, Io, Process } from "@rydshift/mirror";
 function main(): undefined {
 	print(Fmt.compose(["first line\nno newline yet"], [], []));

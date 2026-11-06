@@ -1,12 +1,17 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, Usize, Bool, Char, Str, Fmt, format, print, Vec, Cmp, Option, Result, Tuple, Range, ref, ParseIntError, Ordering, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, U32, Usize, Bool, Char, Str, Fmt, format, print, Vec, Cmp, Option, Result, Tuple, Range, ref, RefRecord, ParseIntError, Ordering, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/strings.rs", 5, 25);
+const panicSite1 = Location.at("fixtures/src/strings.rs", 14, 49);
+const panicSite2 = Location.at("fixtures/src/strings.rs", 24, 44);
+const panicSite3 = Location.at("fixtures/src/strings.rs", 95, 35);
 export function panicCaseSliceCharBoundary(): undefined {
 	const text: string = "é";
 	let v!: Arguments;
-	const args: [string] = [Str.sliceRange(text, Range.new(0, 1))] satisfies [string];
+	const args: [string] = [Str.sliceRange(text, Range.new(0, 1), panicSite0)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -43,7 +48,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number] = [Iter.count(Str.chars(text))] satisfies [number];
+	const args3: [number] = [Iter.count(Str.chars(text), void 0, panicSite1)] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["chars count = ", "\n"], args4, [{
 		arg: 0,
@@ -103,7 +108,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [string] = [Str.sliceRange("hello", Range.new(0, 2))] satisfies [string];
+	const args11: [string] = [Str.sliceRange("hello", Range.new(0, 2), panicSite2)] satisfies [string];
 	const args12: Argument[] = [Fmt.arg(args11[0], Str.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["ascii slice = ", "\n"], args12, [{
 		arg: 0,
@@ -466,7 +471,7 @@ export function main(): undefined {
 	}]);
 	print(v28);
 	let v29!: Arguments;
-	const args57: [boolean] = [Cmp.lt(Str.PartialOrd, "a", "b")] satisfies [boolean];
+	const args57: [boolean] = [Cmp.lt(RefRecord.sharedPartialOrd(Str.PartialOrd), "a", "b")] satisfies [boolean];
 	const args58: Argument[] = [Fmt.arg(args57[0], Bool.Debug.fmt)] satisfies Argument[];
 	v29 = Fmt.compose(["ascii comparison = ", "\n"], args58, [{
 		arg: 0,
@@ -756,7 +761,7 @@ export function main(): undefined {
 	}]);
 	print(v43);
 	let v44!: Arguments;
-	const args85: [number] = [Vec.index(Str.asBytes("é"), 0)] satisfies [number];
+	const args85: [number] = [Vec.index(Str.asBytes("é"), 0, panicSite3)] satisfies [number];
 	const args86: Argument[] = [Fmt.arg(args85[0], U8.Debug.fmt)] satisfies Argument[];
 	v44 = Fmt.compose(["first byte = ", "\n"], args86, [{
 		arg: 0,

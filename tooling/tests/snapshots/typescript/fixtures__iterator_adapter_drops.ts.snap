@@ -1,8 +1,28 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, Bool, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Range, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, Bool, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Range, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, VecDeque, Peekable, ArrayIter, MapIter, FilterIter, ZipIter, ChainIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, InspectIter, FuseIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/iterator_adapter_drops.rs", 40, 12);
+const panicSite1 = Location.at("fixtures/src/iterator_adapter_drops.rs", 85, 55);
+const panicSite2 = Location.at("fixtures/src/iterator_adapter_drops.rs", 85, 74);
+const panicSite3 = Location.at("fixtures/src/iterator_adapter_drops.rs", 140, 9);
+const panicSite4 = Location.at("fixtures/src/iterator_adapter_drops.rs", 304, 24);
+const panicSite5 = Location.at("fixtures/src/iterator_adapter_drops.rs", 311, 13);
+const panicSite6 = Location.at("fixtures/src/iterator_adapter_drops.rs", 323, 53);
+const panicSite7 = Location.at("fixtures/src/iterator_adapter_drops.rs", 332, 57);
+const panicSite8 = Location.at("fixtures/src/iterator_adapter_drops.rs", 341, 57);
+const panicSite9 = Location.at("fixtures/src/iterator_adapter_drops.rs", 350, 13);
+const panicSite10 = Location.at("fixtures/src/iterator_adapter_drops.rs", 360, 51);
+const panicSite11 = Location.at("fixtures/src/iterator_adapter_drops.rs", 367, 13);
+const panicSite12 = Location.at("fixtures/src/iterator_adapter_drops.rs", 375, 13);
+const panicSite13 = Location.at("fixtures/src/iterator_adapter_drops.rs", 377, 9);
+const panicSite14 = Location.at("fixtures/src/iterator_adapter_drops.rs", 385, 13);
+const panicSite15 = Location.at("fixtures/src/iterator_adapter_drops.rs", 395, 13);
+const panicSite16 = Location.at("fixtures/src/iterator_adapter_drops.rs", 405, 13);
+const panicSite17 = Location.at("fixtures/src/iterator_adapter_drops.rs", 407, 9);
+const panicSite18 = Location.at("fixtures/src/iterator_adapter_drops.rs", 417, 70);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -178,7 +198,7 @@ function mappedUntil(stop: number): undefined {
 }
 function filterMapped(): undefined {
 	loop: for (const item of Iter.filterMap(Range.new(20, 26), (value: number): Option<Noisy> => {
-		if (U8.PartialEq.eq(U8.rem(value, 2), 0)) {
+		if (U8.PartialEq.eq(U8.rem(value, 2, panicSite0), 0)) {
 			return some({ 0: value } satisfies Noisy);
 		} else {
 			return null;
@@ -637,13 +657,13 @@ function peekedAndDropped(): undefined {
 function flatMapped(): undefined {
 	const iterator: FlatMapIter<number, Noisy[], Noisy> = Iter.flatMap<number, Noisy[], Noisy>(Range.new(0, 3), (value: number): Noisy[] => {
 		const s2: Noisy[] = Vec.new() satisfies Noisy[];
-		const held: Noisy = { 0: U8.Add.add(90, value) } satisfies Noisy;
+		const held: Noisy = { 0: U8.Add.add(90, value, panicSite1) } satisfies Noisy;
 		let s!: Noisy;
 		let live = true;
 		{
 			let unwound = false;
 			try {
-				s = { 0: U8.Add.add(100, value) } satisfies Noisy;
+				s = { 0: U8.Add.add(100, value, panicSite2) } satisfies Noisy;
 				live = false;
 			} catch (thrown) {
 				unwound = true;
@@ -1087,9 +1107,8 @@ function stepped(): undefined {
 }
 function scanned(): undefined {
 	const scanned2: ScanIter<number, number, Noisy> = Iter.scan<number, number, Noisy>(Range.new(170, 175), 0, (count: Ref<number>, value: number): Option<Noisy> => {
-		count.v = U8.add(count.v, 1);
-		const ordering: Option<OrderingType> = U8.PartialOrd.partialCmp(count.v, 3);
-		return Option.boolThen(false || ordering === "Less", (): Noisy => {
+		count.v = U8.add(count.v, 1, panicSite3);
+		return Option.boolThen(Cmp.lt(U8.PartialOrd, count.v, 3), (): Noisy => {
 			return { 0: value } satisfies Noisy;
 		});
 	});
@@ -1232,8 +1251,7 @@ function takenWhile(): undefined {
 		let unwound = false;
 		try {
 			s = (noisy2: Noisy): boolean => {
-				const ordering: Option<OrderingType> = U8.PartialOrd.partialCmp(noisy2[0], 192);
-				return false || ordering === "Less";
+				return Cmp.lt(U8.PartialOrd, noisy2[0], 192);
 			};
 			live = false;
 		} catch (thrown) {
@@ -1312,8 +1330,7 @@ function skippedWhile(): undefined {
 		let unwound = false;
 		try {
 			s = (noisy2: Noisy): boolean => {
-				const ordering: Option<OrderingType> = U8.PartialOrd.partialCmp(noisy2[0], 202);
-				return false || ordering === "Less";
+				return Cmp.lt(U8.PartialOrd, noisy2[0], 202);
 			};
 			live = false;
 		} catch (thrown) {
@@ -1413,8 +1430,7 @@ function mappedWhile(): undefined {
 				{
 					let unwound2 = false;
 					try {
-						const ordering: Option<OrderingType> = U8.PartialOrd.partialCmp(noisy2[0], 212);
-						const s: boolean = false || ordering === "Less";
+						const s: boolean = Cmp.lt(U8.PartialOrd, noisy2[0], 212);
 						live = false;
 						const operand: boolean = s;
 						const operand2: Noisy = noisy2;
@@ -2247,7 +2263,7 @@ export function panicCaseLoopBodyPanics(): undefined {
 			let unwound = false;
 			try {
 				let v!: Arguments;
-				const args: [number] = [Vec.index(values, Usize.cast(noisy2[0], "u8"))] satisfies [number];
+				const args: [number] = [Vec.index(values, Usize.cast(noisy2[0], "u8"), panicSite4)] satisfies [number];
 				const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 				v = Fmt.compose(["", "\n"], args2, [{
 					arg: 0,
@@ -2303,7 +2319,7 @@ export function panicCaseAdapterClosurePanics(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							panicArguments(v, Location.at("fixtures/src/iterator_adapter_drops.rs", 311, 13));
+							panicArguments(v, panicSite5);
 						}
 						const s: number = noisy2[0];
 						live = false;
@@ -2462,7 +2478,7 @@ export function panicCaseFilterClosurePanics(): undefined {
 		let unwound = false;
 		try {
 			s = (noisy2: Noisy): boolean => {
-				let b: boolean = !U8.PartialEq.eq(noisy2[0], 12);
+				let b: boolean = Cmp.ne(U8.PartialEq, noisy2[0], 12);
 				let v!: Arguments;
 				if (!b) {
 					const args: [number] = [noisy2[0]] satisfies [number];
@@ -2478,7 +2494,7 @@ export function panicCaseFilterClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/iterator_adapter_drops.rs", 323, 53));
+					panicArguments(v, panicSite6);
 				}
 				return b;
 			};
@@ -2558,7 +2574,7 @@ export function panicCaseTakeWhileClosurePanics(): undefined {
 		let unwound = false;
 		try {
 			s = (noisy2: Noisy): boolean => {
-				let b: boolean = !U8.PartialEq.eq(noisy2[0], 21);
+				let b: boolean = Cmp.ne(U8.PartialEq, noisy2[0], 21);
 				let v!: Arguments;
 				if (!b) {
 					const args: [number] = [noisy2[0]] satisfies [number];
@@ -2574,7 +2590,7 @@ export function panicCaseTakeWhileClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/iterator_adapter_drops.rs", 332, 57));
+					panicArguments(v, panicSite7);
 				}
 				return b;
 			};
@@ -2654,7 +2670,7 @@ export function panicCaseSkipWhileClosurePanics(): undefined {
 		let unwound = false;
 		try {
 			s = (noisy2: Noisy): boolean => {
-				let b: boolean = !U8.PartialEq.eq(noisy2[0], 31);
+				let b: boolean = Cmp.ne(U8.PartialEq, noisy2[0], 31);
 				let v!: Arguments;
 				if (!b) {
 					const args: [number] = [noisy2[0]] satisfies [number];
@@ -2670,7 +2686,7 @@ export function panicCaseSkipWhileClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/iterator_adapter_drops.rs", 341, 57));
+					panicArguments(v, panicSite8);
 				}
 				return b;
 			};
@@ -2765,7 +2781,7 @@ export function panicCaseInspectClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/iterator_adapter_drops.rs", 350, 13));
+					panicArguments(v, panicSite9);
 				}
 			};
 			live = false;
@@ -2861,7 +2877,7 @@ export function panicCaseFindClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/iterator_adapter_drops.rs", 360, 51));
+					panicArguments(v, panicSite10);
 				}
 				return b;
 			}, dropGlue0);
@@ -2940,7 +2956,7 @@ export function panicCaseForEachClosurePanics(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							panicArguments(v, Location.at("fixtures/src/iterator_adapter_drops.rs", 367, 13));
+							panicArguments(v, panicSite11);
 						}
 					} catch (thrown) {
 						unwound = true;
@@ -3001,9 +3017,9 @@ export function panicCaseFoldClosurePanics(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							panicArguments(v, Location.at("fixtures/src/iterator_adapter_drops.rs", 375, 13));
+							panicArguments(v, panicSite12);
 						}
-						return U8.Add.add(total, noisy2[0]);
+						return U8.Add.add(total, noisy2[0], panicSite13);
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -3089,7 +3105,7 @@ export function panicCaseMaxByClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/iterator_adapter_drops.rs", 385, 13));
+					panicArguments(v, panicSite14);
 				}
 				return U8.Ord.cmp(left[0], right[0]);
 			};
@@ -3166,7 +3182,7 @@ export function panicCaseMaxByKeyClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/iterator_adapter_drops.rs", 395, 13));
+					panicArguments(v, panicSite15);
 				}
 				return noisy2[0];
 			};
@@ -3243,9 +3259,9 @@ export function panicCasePartitionClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/iterator_adapter_drops.rs", 405, 13));
+					panicArguments(v, panicSite16);
 				}
-				return U8.PartialEq.eq(U8.rem(noisy2[0], 2), 0);
+				return U8.PartialEq.eq(U8.rem(noisy2[0], 2, panicSite17), 0);
 			};
 			live = false;
 		} catch (thrown) {
@@ -3386,7 +3402,7 @@ export function panicCaseNextIfClosurePanics(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							panicArguments(v2, Location.at("fixtures/src/iterator_adapter_drops.rs", 417, 70));
+							panicArguments(v2, panicSite18);
 						}
 						return b;
 					});

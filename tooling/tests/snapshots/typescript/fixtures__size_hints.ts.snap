@@ -1,8 +1,18 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Str, Fmt, print, Vec, some, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, Peekable, ArrayIter, UncountedIter, TextIter, FromFnIter, RepeatIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, FilterMapIter, EnumerateIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, InspectIter, FuseIter, CycleIter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U32, Usize, Str, Fmt, print, Vec, Cmp, some, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Peekable, ArrayIter, UncountedIter, TextIter, FromFnIter, RepeatIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, FilterMapIter, EnumerateIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, InspectIter, FuseIter, CycleIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/size_hints.rs", 24, 54);
+const panicSite1 = Location.at("fixtures/src/size_hints.rs", 28, 29);
+const panicSite2 = Location.at("fixtures/src/size_hints.rs", 29, 28);
+const panicSite3 = Location.at("fixtures/src/size_hints.rs", 30, 47);
+const panicSite4 = Location.at("fixtures/src/size_hints.rs", 30, 34);
+const panicSite5 = Location.at("fixtures/src/size_hints.rs", 52, 26);
+const panicSite6 = Location.at("fixtures/src/size_hints.rs", 77, 44);
+const panicSite7 = Location.at("fixtures/src/size_hints.rs", 86, 43);
+const panicSite8 = Location.at("fixtures/src/size_hints.rs", 89, 43);
 function show<
 	I,
 	Associated0
@@ -139,7 +149,7 @@ function sources(): undefined {
 		}
 	});
 	show("successors", Iter.successors(some(1), (value: number): Option<number> => {
-		return some(I32.add(value, 1));
+		return some(I32.add(value, 1, panicSite0));
 	}), {
 		next: (iterator: SuccessorsIter<number>) => {
 			return Iter.next(iterator);
@@ -164,7 +174,7 @@ function sources(): undefined {
 			return Iter.sizeHint(iterator);
 		}
 	});
-	show("windows", Vec.windows(values, 2), {
+	show("windows", Vec.windows(values, 2, panicSite1), {
 		next: (iterator: ArrayIter<number[]>) => {
 			return Iter.next(iterator);
 		},
@@ -172,7 +182,7 @@ function sources(): undefined {
 			return Iter.sizeHint(iterator);
 		}
 	});
-	show("chunks", Vec.chunks(values, 4), {
+	show("chunks", Vec.chunks(values, 4, panicSite2), {
 		next: (iterator: ArrayIter<number[]>) => {
 			return Iter.next(iterator);
 		},
@@ -180,7 +190,7 @@ function sources(): undefined {
 			return Iter.sizeHint(iterator);
 		}
 	});
-	show("chunks exact", Vec.chunksExact(values, Usize.sub(Vec.len(values), 2)), {
+	show("chunks exact", Vec.chunksExact(values, Usize.sub(Vec.len(values), 2, panicSite3), panicSite4), {
 		next: (iterator: ArrayIter<number[]>) => {
 			return Iter.next(iterator);
 		},
@@ -284,7 +294,7 @@ function text(): undefined {
 	}, (value: string) => {
 		owned = value;
 	});
-	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 4));
+	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 4), panicSite5);
 	string_.v = stringMutation[0];
 	show("drain", stringMutation[1], {
 		next: (iterator: Iter<string>) => {
@@ -444,7 +454,7 @@ function adapters(): undefined {
 		8
 	] satisfies number[];
 	show("map", Iter.map(Vec.iter(values), (value: number): number => {
-		return I32.mul(value, 2);
+		return I32.mul(value, 2, panicSite6);
 	}), {
 		next: (iterator: MapIter<number, number>) => {
 			return Iter.next(iterator);
@@ -454,8 +464,7 @@ function adapters(): undefined {
 		}
 	});
 	show("filter", Iter.filter(Vec.iter(values), (value2: number): boolean => {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value2, 2);
-		return false || ordering === "Greater";
+		return Cmp.gt(I32.PartialOrd, value2, 2);
 	}), {
 		next: (iterator: FilterIter<number>) => {
 			return Iter.next(iterator);
@@ -482,7 +491,7 @@ function adapters(): undefined {
 			return Iter.sizeHint(iterator);
 		}
 	});
-	show("take past", Iter.take(Vec.iter(values), Usize.Mul.mul(Vec.len(values), 4)), {
+	show("take past", Iter.take(Vec.iter(values), Usize.Mul.mul(Vec.len(values), 4, panicSite7)), {
 		next: (iterator: TakeIter<number>) => {
 			return Iter.next(iterator);
 		},
@@ -506,7 +515,7 @@ function adapters(): undefined {
 			return Iter.sizeHint(iterator);
 		}
 	});
-	show("skip past", Iter.skip(Vec.iter(values), Usize.Mul.mul(Vec.len(values), 4)), {
+	show("skip past", Iter.skip(Vec.iter(values), Usize.Mul.mul(Vec.len(values), 4, panicSite8)), {
 		next: (iterator: SkipIter<number>) => {
 			return Iter.next(iterator);
 		},
@@ -563,8 +572,7 @@ function adapters(): undefined {
 		}
 	});
 	show("take while", Iter.takeWhile(Vec.iter(values), (value4: number): boolean => {
-		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(value4, 4);
-		return false || ordering2 === "Less";
+		return Cmp.lt(I32.PartialOrd, value4, 4);
 	}), {
 		next: (iterator: TakeWhileIter<number>) => {
 			return Iter.next(iterator);
@@ -574,8 +582,7 @@ function adapters(): undefined {
 		}
 	});
 	show("skip while", Iter.skipWhile(Vec.iter(values), (value5: number): boolean => {
-		const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(value5, 4);
-		return false || ordering3 === "Less";
+		return Cmp.lt(I32.PartialOrd, value5, 4);
 	}), {
 		next: (iterator: SkipWhileIter<number>) => {
 			return Iter.next(iterator);
@@ -694,8 +701,7 @@ function adapters(): undefined {
 		}
 	});
 	let taken: TakeWhileIter<number> = Iter.takeWhile(Vec.iter(values), (value9: number): boolean => {
-		const ordering4: Option<OrderingType> = I32.PartialOrd.partialCmp(value9, 2);
-		return false || ordering4 === "Less";
+		return Cmp.lt(I32.PartialOrd, value9, 2);
 	});
 	Iter.next(taken);
 	Iter.next(taken);

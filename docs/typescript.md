@@ -99,8 +99,9 @@ a `&'static str` where the message formats nothing, a `String` where it does, an
 each panic as it begins, with where it began (`PanicHookInfo`, `lang/panic.ts`): the program's
 own `panic!`, `panic_any` and assertions hand their location, a `#[track_caller]` function or
 closure takes its caller's as its last parameter before its glue (`caller0`, `locations.rs`),
-and `Location::caller` is that location. The runtime's own panics carry none yet, and the
-conformance description omits panic locations (`docs/panic-locations.md`).
+and `Location::caller` is that location. The runtime's own panics carry the location their
+call was handed, or their site in the program's table of the standard library's
+(`docs/panic-locations.md`).
 A vector, a string, a deque or a heap keeps no capacity: room asked for is granted, as an
 allocation that succeeds, and refused with Rust's capacity overflow where its layout cannot
 hold it (`vec/room.ts`), and reading the capacity is rejected.

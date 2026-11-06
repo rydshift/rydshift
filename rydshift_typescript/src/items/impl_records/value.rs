@@ -108,7 +108,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 implementation.generics.bounds.len(),
                 impl_glue,
                 &self.met_required(function.symbol),
-                declared.map_or(RequirementCaller::Own, |method| method.caller),
+                // A method of a standard trait's impl that tracks its caller takes the location
+                // a call through a bound hands; a call through a known impl may hand none.
+                declared.map_or_else(
+                    || {
+                        if function.caller.tracks() {
+                            RequirementCaller::ImplTracked
+                        } else {
+                            RequirementCaller::Own
+                        }
+                    },
+                    |method| method.caller,
+                ),
             );
             let own_caller = own.caller.is_some();
             if declared.is_some_and(|method| {

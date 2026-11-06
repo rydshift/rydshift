@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, Bool, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, Bool, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SortLayout, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/inherent_projection_drops.rs", 61, 20);
 function dropGlue0<
 	I,
 	Associated0
@@ -243,7 +245,7 @@ export function out(self: Counter): Option<Noisy> {
 	}
 	const value: number = unwrapSome<number>(try_);
 	self[0] = value;
-	return some({ 0: U8.Add.add(20, self[0]) } satisfies Noisy);
+	return some({ 0: U8.Add.add(20, self[0], panicSite0) } satisfies Noisy);
 }
 export const impl4 = {
 	out: (arg0: Counter | Ref<Counter>) => {

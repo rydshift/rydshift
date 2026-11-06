@@ -1,8 +1,16 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Isize, U32, Usize, Str, Fmt, Formatter, Dyn, format, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, ref, deref, Rc, RefCell, BorrowRef, BorrowRefMut } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { Isize, U32, Usize, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_state_machine.rs", 27, 9);
+const panicSite1 = Location.at("fixtures/src/program_state_machine.rs", 95, 22);
+const panicSite2 = Location.at("fixtures/src/program_state_machine.rs", 160, 42);
+const panicSite3 = Location.at("fixtures/src/program_state_machine.rs", 172, 33);
+const panicSite4 = Location.at("fixtures/src/program_state_machine.rs", 197, 22);
+const panicSite5 = Location.at("fixtures/src/program_state_machine.rs", 257, 44);
+const panicSite6 = Location.at("fixtures/src/program_state_machine.rs", 258, 30);
 function dropGlue1(value: Dyn<{
 	"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 } & {
@@ -127,7 +135,7 @@ export const impl4 = { default: () => {
 	return default_2();
 } };
 export function update2(self: EventCounter, _machine: string, _transition: string): undefined {
-	self.count = Usize.add(self.count, 1);
+	self.count = Usize.add(self.count, 1, panicSite0);
 	return;
 }
 export const impl5 = { update: (arg0: EventCounter | Ref<EventCounter>, arg1: string, arg2: string) => {
@@ -474,7 +482,7 @@ const TrafficLight = {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 					}, BorrowRefMut<unknown>> = {
-						data: RefCell.borrowMut(fat2.data),
+						data: RefCell.borrowMut(fat2.data, panicSite1),
 						vtable: fat2.vtable
 					};
 					tmp = t;
@@ -655,11 +663,11 @@ export function eq2(self: VendingState, other: VendingState): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "HasCredit" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "HasCredit" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = U32.PartialEq.eq(__self0, __arg10);
+			v = RefRecord.sharedPartialEq(U32.PartialEq).eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Dispensing" && (__self0_2 = patternValue[0].item, true) && (__self1 = patternValue[0].change, true) && true && patternValue[1].tag === "Dispensing" && (__arg10_2 = patternValue[1].item, true) && (__arg11 = patternValue[1].change, true)) {
 			matched = true;
-			v = U32.PartialEq.eq(__self1, __arg11) && Str.PartialEq.eq(__self0_2, __arg10_2);
+			v = RefRecord.sharedPartialEq(U32.PartialEq).eq(__self1, __arg11) && RefRecord.sharedPartialEq(Str.PartialEq).eq(__self0_2, __arg10_2);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -779,7 +787,7 @@ export function eq3(self: VendingError, other: VendingError): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "NotEnough" && (__self0 = patternValue[0].price, true) && (__self1 = patternValue[0].credit, true) && true && patternValue[1].tag === "NotEnough" && (__arg10 = patternValue[1].price, true) && (__arg11 = patternValue[1].credit, true)) {
 			matched = true;
-			v = U32.PartialEq.eq(__self0, __arg10) && U32.PartialEq.eq(__self1, __arg11);
+			v = RefRecord.sharedPartialEq(U32.PartialEq).eq(__self0, __arg10) && RefRecord.sharedPartialEq(U32.PartialEq).eq(__self1, __arg11);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -873,7 +881,7 @@ const VendingMachine = {
 			matched = true;
 			v = [({
 				tag: "HasCredit",
-				0: U32.add(credit, amount2)
+				0: U32.add(credit, amount2, panicSite2)
 			} satisfies VendingState) as VendingState, 0] satisfies [VendingState, number];
 		}
 		if (!matched && true && true && patternValue[0].tag === "Idle" && true && patternValue[1].tag === "Select") {
@@ -884,14 +892,13 @@ const VendingMachine = {
 		let item!: string;
 		let price!: number;
 		if (!matched && true && true && patternValue[0].tag === "HasCredit" && (credit2 = patternValue[0][0], true) && true && patternValue[1].tag === "Select" && (item = patternValue[1].item, true) && (price = patternValue[1].price, true)) {
-			const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(credit2, price);
-			if (false || ordering === "Greater" || ordering === "Equal") {
+			if (Cmp.ge(U32.PartialOrd, credit2, price)) {
 				matched = true;
 				Vec.push(self.sales, [Str.Clone.clone(item), price] satisfies [string, number]);
 				v = [({
 					tag: "Dispensing",
 					item,
-					change: U32.sub(credit2, price)
+					change: U32.sub(credit2, price, panicSite3)
 				} satisfies VendingState) as VendingState, 0] satisfies [VendingState, number];
 			}
 		}
@@ -1022,7 +1029,7 @@ const VendingMachine = {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 					}, BorrowRefMut<unknown>> = {
-						data: RefCell.borrowMut(fat2.data),
+						data: RefCell.borrowMut(fat2.data, panicSite4),
 						vtable: fat2.vtable
 					};
 					tmp = t;
@@ -1396,7 +1403,7 @@ export function main(): undefined {
 										let unwound = false;
 										try {
 											let v15!: Arguments;
-											const t: BorrowRef<EventCounter> = RefCell.borrow(counter.value);
+											const t: BorrowRef<EventCounter> = RefCell.borrow(counter.value, panicSite5);
 											tmp = t;
 											const args29: [number] = [t.v.count] satisfies [number];
 											const args30: Argument[] = [Fmt.arg(args29[0], Usize.Display.fmt)] satisfies Argument[];
@@ -1433,7 +1440,7 @@ export function main(): undefined {
 										let unwound2 = false;
 										try {
 											let v16!: Arguments;
-											const t2: BorrowRef<EventLog> = RefCell.borrow(log.value);
+											const t2: BorrowRef<EventLog> = RefCell.borrow(log.value, panicSite6);
 											tmp2 = t2;
 											const args31: [string[]] = [t2.v.messages] satisfies [string[]];
 											const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];

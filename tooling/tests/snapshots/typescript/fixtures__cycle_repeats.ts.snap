@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Char, Str, Fmt, print, Vec, Option, Tuple, Range, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Char, Str, Fmt, print, Vec, Option, Tuple, Range, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError, CycleIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/cycle_repeats.rs", 35, 10);
 type Player = {
 	name: string;
 };
@@ -71,7 +73,7 @@ export function main(): undefined {
 	print(v2);
 	const points: Point[] = [{ x: 1 } satisfies Point, { x: 2 } satisfies Point] satisfies Point[];
 	let moved: Point[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter(points, void 0, "positional"), Iter.cloneArray<Point>(impl3)), 3));
-	Vec.index(moved, 0).x = 9;
+	Vec.index(moved, 0, panicSite0).x = 9;
 	let v3!: Arguments;
 	const args5: [Point[]] = [moved] satisfies [Point[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(impl1).fmt)] satisfies Argument[];

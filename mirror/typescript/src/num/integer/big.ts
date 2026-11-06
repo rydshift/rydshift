@@ -4,8 +4,9 @@
 import { add, bitAnd, bitOr, bitXor, div, mul, neg, not, rem, shl, shr, sub } from "./basic.ts";
 import { checkedAdd, checkedMul, checkedSub, overflowingAdd, overflowingSub, saturatingAdd, saturatingSub, wrappingAdd, wrappingMul, wrappingSub } from "./variants.ts";
 import type { IntegerState } from "./state.ts";
+import type { Location } from "../../lang/location.ts";
 
-export function addBig(spec: IntegerState<bigint>, minimum: bigint, maximum: bigint, left: bigint, right: bigint): bigint {
+export function addBig(spec: IntegerState<bigint>, minimum: bigint, maximum: bigint, left: bigint, right: bigint, at?: Location): bigint {
   if (
     typeof left === "bigint" && left >= minimum && left <= maximum &&
     typeof right === "bigint" && right >= minimum && right <= maximum
@@ -13,10 +14,10 @@ export function addBig(spec: IntegerState<bigint>, minimum: bigint, maximum: big
     const result = left + right;
     if (result >= minimum && result <= maximum) return result;
   }
-  return add(spec, left, right);
+  return add(spec, left, right, at);
 }
 
-export function subBig(spec: IntegerState<bigint>, minimum: bigint, maximum: bigint, left: bigint, right: bigint): bigint {
+export function subBig(spec: IntegerState<bigint>, minimum: bigint, maximum: bigint, left: bigint, right: bigint, at?: Location): bigint {
   if (
     typeof left === "bigint" && left >= minimum && left <= maximum &&
     typeof right === "bigint" && right >= minimum && right <= maximum
@@ -24,10 +25,10 @@ export function subBig(spec: IntegerState<bigint>, minimum: bigint, maximum: big
     const result = left - right;
     if (result >= minimum && result <= maximum) return result;
   }
-  return sub(spec, left, right);
+  return sub(spec, left, right, at);
 }
 
-export function mulBig(spec: IntegerState<bigint>, minimum: bigint, maximum: bigint, left: bigint, right: bigint): bigint {
+export function mulBig(spec: IntegerState<bigint>, minimum: bigint, maximum: bigint, left: bigint, right: bigint, at?: Location): bigint {
   if (
     typeof left === "bigint" && left >= minimum && left <= maximum &&
     typeof right === "bigint" && right >= minimum && right <= maximum
@@ -35,33 +36,33 @@ export function mulBig(spec: IntegerState<bigint>, minimum: bigint, maximum: big
     const result = left * right;
     if (result >= minimum && result <= maximum) return result;
   }
-  return mul(spec, left, right);
+  return mul(spec, left, right, at);
 }
 
-export function divBig(spec: IntegerState<bigint>, signed: boolean, minimum: bigint, maximum: bigint, left: bigint, right: bigint): bigint {
+export function divBig(spec: IntegerState<bigint>, signed: boolean, minimum: bigint, maximum: bigint, left: bigint, right: bigint, at?: Location): bigint {
   if (
     typeof left === "bigint" && left >= minimum && left <= maximum &&
     typeof right === "bigint" && right >= minimum && right <= maximum &&
     right !== 0n && !(signed && left === minimum && right === -1n)
   ) return left / right;
-  return div(spec, left, right);
+  return div(spec, left, right, at);
 }
 
-export function remBig(spec: IntegerState<bigint>, signed: boolean, minimum: bigint, maximum: bigint, left: bigint, right: bigint): bigint {
+export function remBig(spec: IntegerState<bigint>, signed: boolean, minimum: bigint, maximum: bigint, left: bigint, right: bigint, at?: Location): bigint {
   if (
     typeof left === "bigint" && left >= minimum && left <= maximum &&
     typeof right === "bigint" && right >= minimum && right <= maximum &&
     right !== 0n && !(signed && left === minimum && right === -1n)
   ) return left % right;
-  return rem(spec, left, right);
+  return rem(spec, left, right, at);
 }
 
-export function negBig(spec: IntegerState<bigint>, minimum: bigint, maximum: bigint, value: bigint): bigint {
+export function negBig(spec: IntegerState<bigint>, minimum: bigint, maximum: bigint, value: bigint, at?: Location): bigint {
   if (typeof value === "bigint" && value >= minimum && value <= maximum) {
     const result = -value;
     if (result >= minimum && result <= maximum) return result;
   }
-  return neg(spec, value);
+  return neg(spec, value, at);
 }
 
 export function checkedAddBig(spec: IntegerState<bigint>, minimum: bigint, maximum: bigint, left: bigint, right: bigint): bigint | null {
@@ -271,42 +272,42 @@ export function notBigUnsigned(spec: IntegerState<bigint>, bits: number, minimum
     : not(spec, value);
 }
 
-export function shlBigSigned(spec: IntegerState<bigint>, bits: number, bitsWide: bigint, minimum: bigint, maximum: bigint, value: bigint, amount: number | bigint): bigint {
+export function shlBigSigned(spec: IntegerState<bigint>, bits: number, bitsWide: bigint, minimum: bigint, maximum: bigint, value: bigint, amount: number | bigint, at?: Location): bigint {
   if (
     typeof value === "bigint" && value >= minimum && value <= maximum &&
     (typeof amount === "bigint" && amount >= 0n && amount < bitsWide ||
       typeof amount === "number" && Number.isInteger(amount) &&
         amount >= 0 && amount < bits)
   ) return BigInt.asIntN(bits, value << BigInt(amount));
-  return shl(spec, value, amount);
+  return shl(spec, value, amount, at);
 }
 
-export function shlBigUnsigned(spec: IntegerState<bigint>, bits: number, bitsWide: bigint, minimum: bigint, maximum: bigint, value: bigint, amount: number | bigint): bigint {
+export function shlBigUnsigned(spec: IntegerState<bigint>, bits: number, bitsWide: bigint, minimum: bigint, maximum: bigint, value: bigint, amount: number | bigint, at?: Location): bigint {
   if (
     typeof value === "bigint" && value >= minimum && value <= maximum &&
     (typeof amount === "bigint" && amount >= 0n && amount < bitsWide ||
       typeof amount === "number" && Number.isInteger(amount) &&
         amount >= 0 && amount < bits)
   ) return BigInt.asUintN(bits, value << BigInt(amount));
-  return shl(spec, value, amount);
+  return shl(spec, value, amount, at);
 }
 
-export function shrBigSigned(spec: IntegerState<bigint>, bits: number, bitsWide: bigint, minimum: bigint, maximum: bigint, value: bigint, amount: number | bigint): bigint {
+export function shrBigSigned(spec: IntegerState<bigint>, bits: number, bitsWide: bigint, minimum: bigint, maximum: bigint, value: bigint, amount: number | bigint, at?: Location): bigint {
   if (
     typeof value === "bigint" && value >= minimum && value <= maximum &&
     (typeof amount === "bigint" && amount >= 0n && amount < bitsWide ||
       typeof amount === "number" && Number.isInteger(amount) &&
         amount >= 0 && amount < bits)
   ) return value >> BigInt(amount);
-  return shr(spec, value, amount);
+  return shr(spec, value, amount, at);
 }
 
-export function shrBigUnsigned(spec: IntegerState<bigint>, bits: number, bitsWide: bigint, minimum: bigint, maximum: bigint, value: bigint, amount: number | bigint): bigint {
+export function shrBigUnsigned(spec: IntegerState<bigint>, bits: number, bitsWide: bigint, minimum: bigint, maximum: bigint, value: bigint, amount: number | bigint, at?: Location): bigint {
   if (
     typeof value === "bigint" && value >= minimum && value <= maximum &&
     (typeof amount === "bigint" && amount >= 0n && amount < bitsWide ||
       typeof amount === "number" && Number.isInteger(amount) &&
         amount >= 0 && amount < bits)
   ) return value >> BigInt(amount);
-  return shr(spec, value, amount);
+  return shr(spec, value, amount, at);
 }

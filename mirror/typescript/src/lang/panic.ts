@@ -1,6 +1,7 @@
 import { abort, ProcessAbort, ProcessExit, writeStderr } from "../io/io.ts";
 import { drop as dropClosure } from "./closure.ts";
 import type { Location } from "./location.ts";
+import { stdLocations } from "./std-locations.ts";
 
 /**
  * What a panic carries, as Rust's payload is chosen: the message of a `panic!` that formats
@@ -33,6 +34,8 @@ export class RustPanic extends Error {
 	constructor(
 		message: string,
 		readonly payload: PanicPayload = FORMATTED,
+		/** Where the panic began, where it is known. */
+		readonly location?: Location,
 	) {
 		super(message);
 	}
@@ -63,7 +66,7 @@ export function panic(message: string, payload: PanicPayload = FORMATTED, hook: 
 	switch (strategy) {
 		case "unwind":
 			if (reports) runHook(new PanicHookInfo(message, payload, location), reporting);
-			throw new RustPanic(message, payload);
+			throw new RustPanic(message, payload, location);
 		case "abort":
 			if (reports) runHook(new PanicHookInfo(message, payload, location), true);
 			return abort();
@@ -102,7 +105,7 @@ let hooking = false;
 
 /** Rust's default hook: the report of a panic, where the program's main thread reports them. */
 const defaultHook: PanicHook = (info) => {
-	if (reporting) writeStderr(panicReport(info.message));
+	if (reporting) writeStderr(panicReport(info.message, info.location));
 	return undefined;
 };
 
@@ -113,7 +116,7 @@ function runHook(info: PanicHookInfo, reports: boolean): undefined {
 		abort();
 	}
 	if (installed === null) {
-		if (reports) writeStderr(panicReport(info.message));
+		if (reports) writeStderr(panicReport(info.message, info.location));
 		return undefined;
 	}
 	hooking = true;
@@ -126,8 +129,8 @@ function runHook(info: PanicHookInfo, reports: boolean): undefined {
 }
 
 /** `panic::set_hook`, which a thread that is panicking may not call: drops the hook it replaces. */
-export function setHook(hook: PanicHook, location?: Location): undefined {
-	if (panicking()) panic("cannot modify the panic hook from a panicking thread", LITERAL, "report", location);
+export function setHook(hook: PanicHook): undefined {
+	if (panicking()) panic("cannot modify the panic hook from a panicking thread", LITERAL, "report", stdLocations().library.panicSetHook);
 	const replaced = installed;
 	installed = hook === defaultHook ? null : hook;
 	dropClosure(replaced);
@@ -135,8 +138,8 @@ export function setHook(hook: PanicHook, location?: Location): undefined {
 }
 
 /** `panic::take_hook`: the installed hook, or the default one, leaving the default installed. */
-export function takeHook(location?: Location): PanicHook {
-	if (panicking()) panic("cannot modify the panic hook from a panicking thread", LITERAL, "report", location);
+export function takeHook(): PanicHook {
+	if (panicking()) panic("cannot modify the panic hook from a panicking thread", LITERAL, "report", stdLocations().library.panicTakeHook);
 	const taken = installed ?? defaultHook;
 	installed = null;
 	return taken;
@@ -166,9 +169,10 @@ export function reportsPanics(): boolean {
 	return reporting;
 }
 
-/** The report of a panic, as the program's main thread writes it. */
-export function panicReport(message: string): string {
-	return `\nthread 'main' panicked:\n${message}\n`;
+/** The report of a panic, as the program's main thread writes it, at where it began. */
+export function panicReport(message: string, location?: Location): string {
+	const at = location === undefined ? "" : ` at ${location.file}:${location.line}:${location.column}`;
+	return `\nthread 'main' panicked${at}:\n${message}\n`;
 }
 
 /**
@@ -192,7 +196,7 @@ export function withCleanup<R>(body: () => R, finalizer: () => void): R {
  * reported as they began.
  */
 function abortInCleanup(): never {
-	if (reporting) writeStderr(panicReport("panic in a destructor during cleanup"));
+	if (reporting) writeStderr(panicReport("panic in a destructor during cleanup", stdLocations().library.panicInCleanup));
 	writeStderr("thread caused non-unwinding panic. aborting.\n");
 	return abort();
 }

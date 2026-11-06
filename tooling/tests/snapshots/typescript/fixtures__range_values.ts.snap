@@ -1,8 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I128, U8, U64, Usize, Bool, Char, Str, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, RangeFrom, RangeFull, HashMap, RangeTo, RangeToInclusive, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, I128, U8, U64, Usize, Bool, Char, Str, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, RangeFull, HashMap, RangeTo, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError, Hasher, RandomState } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/range_values.rs", 15, 9);
+const panicSite1 = Location.at("fixtures/src/range_values.rs", 18, 5);
+const panicSite2 = Location.at("fixtures/src/range_values.rs", 158, 21);
 type Span = {
 	range: Range<number>;
 };
@@ -45,7 +49,7 @@ function fields(): undefined {
 	const args: [number, number, number] = [
 		span.start,
 		span.end,
-		I32.sub(span.end, span.start)
+		I32.sub(span.end, span.start, panicSite0)
 	] satisfies [number, number, number];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], I32.Display.fmt),
@@ -94,7 +98,7 @@ function fields(): undefined {
 	]);
 	print(v);
 	let cursor: Range<number> = Range.new(0, 4);
-	cursor.start = I32.add(cursor.start, 1);
+	cursor.start = I32.add(cursor.start, 1, panicSite1);
 	cursor.end = 3;
 	let v2!: Arguments;
 	const args3: [Range<number>, number[]] = [cursor, Iter.collectVec(Range.Clone(I32.Clone).clone(cursor))] satisfies [Range<number>, number[]];
@@ -832,7 +836,7 @@ function elementKinds(): undefined {
 	const args7: [string, string, boolean] = [
 		words.start,
 		words.end,
-		Range.containsWith(words, "c", Str.PartialOrd)
+		Range.containsWith(words, "c", RefRecord.sharedPartialOrd(Str.PartialOrd))
 	] satisfies [string, string, boolean];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Str.Display.fmt),
@@ -1043,7 +1047,7 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseRangeFromOverflow(): undefined {
-	let range: RangeFrom<number> = RangeFrom.new(U8.sub(255, 1), U8.MAX);
+	let range: RangeFrom<number> = RangeFrom.new(U8.sub(255, 1, panicSite2), U8.MAX);
 	Iter.next(range);
 	Iter.next(range);
 	return;

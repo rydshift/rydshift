@@ -6,7 +6,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::string::StringFunction;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
@@ -16,6 +16,7 @@ use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::{FloatMethod, RuntimeValue, StrMethod};
 use super::records::fixed::fixed_namespace;
 use crate::decisions::IntegerHolding;
+use crate::expressions::construction::binary::OperatorDispatch;
 
 /// How a string function reaches the runtime.
 enum StrCall {
@@ -93,16 +94,25 @@ fn str_call(function: StringFunction) -> StrCall {
     }
 }
 
+/// The proofs a string function is handed, and the location of its call, which one Rust tracks
+/// the caller of is handed.
+#[derive(Clone, Copy)]
+pub(crate) struct StringCall<'c> {
+    pub impls: &'c [Proof],
+    pub caller: Option<CallerLocation>,
+}
+
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn string_call(
         &self,
         function: StringFunction,
-        impls: &[Proof],
+        call: StringCall<'_>,
         arguments: &[&Expression],
         output: &Type,
         span: SpanId,
         mut values: std::vec::IntoIter<JsExpression<'a>>,
     ) -> JsExpression<'a> {
+        let StringCall { impls, caller } = call;
         let js = &self.js;
         let call = match (str_call(function), self.program.integers) {
             (StrCall::Value(StrMethod::CharIndices), IntegerHolding::Bigint) => {
@@ -139,7 +149,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 values,
             ),
             StrCall::Update(method) => {
-                let Some((text, updated)) = self.string_update(method, arguments, values) else {
+                let Some((text, updated)) =
+                    self.string_update(method, arguments, values, caller, span)
+                else {
                     return self.rejected(span, "rydshift: a string mutation without a receiver");
                 };
                 let target = js.target_member(js.ident(&text), ReferenceField::Value.as_str());
@@ -147,7 +159,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.undefined()
             }
             StrCall::UpdateWithResult(method) => {
-                let Some((text, updated)) = self.string_update(method, arguments, values) else {
+                let Some((text, updated)) =
+                    self.string_update(method, arguments, values, caller, span)
+                else {
                     return self.rejected(span, "rydshift: a string mutation without a receiver");
                 };
                 let pair = self.spill(
@@ -172,17 +186,21 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The receiver of a mutating `String` method, held in a binding, and the runtime call
     /// that computes the text it holds afterwards.
+    /// One Rust tracks the caller of is handed the location of its call last.
     fn string_update(
         &self,
         method: StrMethod,
         arguments: &[&Expression],
         mut values: std::vec::IntoIter<JsExpression<'a>>,
+        caller: Option<CallerLocation>,
+        span: SpanId,
     ) -> Option<(String, JsExpression<'a>)> {
         let js = &self.js;
         let (receiver, argument) = (values.next()?, arguments.first()?);
         let text = self.spill("string", receiver, &argument.ty);
         let mut operands = vec![js.member(js.ident(&text), ReferenceField::Value.as_str())];
         operands.extend(values);
+        operands.extend(self.handed_caller(caller, span));
         let updated = js.call(
             self.runtime_member(RuntimeValue::Str, method.as_str()),
             operands,
@@ -291,9 +309,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::Str, StrMethod::PushStr.as_str()),
                 [current, operand],
             ),
-            (_, Type::Int(_) | Type::Float(_) | Type::Bool) => {
-                self.binary(op, current, operand, target_ty, None, span)
-            }
+            (_, Type::Int(_) | Type::Float(_) | Type::Bool) => self.binary(
+                op,
+                current,
+                operand,
+                target_ty,
+                OperatorDispatch::default(),
+                span,
+            ),
             (_, Type::Std(StdType::Duration | StdType::Instant | StdType::SystemTime, _)) => {
                 let (Some(namespace), Some(record), Some(method)) = (
                     fixed_namespace(target_ty, self.program.integers),

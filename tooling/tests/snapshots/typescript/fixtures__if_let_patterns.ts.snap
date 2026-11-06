@@ -1,8 +1,9 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Bool, Str, Fmt, format, print, Vec, some, ok, err, Option, Tuple } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, Bool, Str, Fmt, format, print, Vec, Cmp, some, ok, err, Option, Tuple } from "@rydshift/mirror";
+import type { Result, Arguments, Argument } from "@rydshift/mirror";
 export type Color = {
 	readonly tag: "Red";
 } | {
@@ -356,8 +357,7 @@ export function testComplexIfLet(result: Result<Option<Point>, string>): string 
 export function testIfLetWithAdditionalConditions(maybeValue: Option<number>): string {
 	let value!: number;
 	if (true && maybeValue !== null && (value = maybeValue, true)) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value, 10);
-		if (false || ordering === "Greater") {
+		if (Cmp.gt(I32.PartialOrd, value, 10)) {
 			let v!: string;
 			let v2!: Arguments;
 			const args: [number] = [value] satisfies [number];
@@ -518,8 +518,7 @@ export function testMultipleIfLetChains(first: Option<number>, second: Option<st
 export function testIfLetWithGuardLikeLogic(maybeUser: Option<User>): string {
 	let user!: User;
 	if (true && maybeUser !== null && (user = maybeUser, true)) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(user.age, 18);
-		if (false || ordering === "Greater" || ordering === "Equal") {
+		if (Cmp.ge(I32.PartialOrd, user.age, 18)) {
 			let v!: string;
 			let v2!: Arguments;
 			const args: [string] = [user.name] satisfies [string];

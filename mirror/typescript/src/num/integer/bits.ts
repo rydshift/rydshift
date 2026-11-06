@@ -1,21 +1,22 @@
 import { panic } from "../../lang/panic.ts";
+import type { Location } from "../../lang/location.ts";
 import type { Integer } from "./spec.ts";
 import { bigintValue, divGuard, namespaceCountOnes, numberUnsigned, numberWrapped, remGuard, represented, wrapped } from "./representation.ts";
 import type { IntegerState } from "./state.ts";
 
-export function divEuclid<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
+export function divEuclid<T extends Integer>(spec: IntegerState<T>, left: T, right: T, at?: Location): T {
   const first = bigintValue(spec, left);
   const second = bigintValue(spec, right);
-  divGuard(spec, first, second);
+  divGuard(spec, first, second, at);
   let quotient = first / second;
   if (first % second < 0n) quotient += second > 0n ? -1n : 1n;
   return represented(spec, quotient);
 }
 
-export function remEuclid<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
+export function remEuclid<T extends Integer>(spec: IntegerState<T>, left: T, right: T, at?: Location): T {
   const first = bigintValue(spec, left);
   const second = bigintValue(spec, right);
-  remGuard(spec, first, second);
+  remGuard(spec, first, second, at);
   const remainder = first % second;
   return represented(spec,
     remainder < 0n

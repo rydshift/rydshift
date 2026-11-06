@@ -1,8 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I16, I32, I64, U8, U16, U32, U64, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, panicLiteral, unwinding, Option, ref, Ordering, HashMap, HashSet, Iter, RandomState } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I8, I16, I32, I64, U8, U16, U32, U64, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, panicLiteral, unwinding, Option, ref, Ordering, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/wrapping_saturating.rs", 18, 5);
+const panicSite1 = Location.at("fixtures/src/wrapping_saturating.rs", 22, 5);
+const panicSite2 = Location.at("fixtures/src/wrapping_saturating.rs", 77, 5);
+const panicSite3 = Location.at("fixtures/src/wrapping_saturating.rs", 79, 5);
 type Counters = {
 	turns: number;
 	level: number;
@@ -79,18 +84,18 @@ export const impl10 = { default: () => {
 	return default_();
 } };
 function doubled<T>(value: T, dictionary1: {
-	readonly add: (left: T, right: T) => T;
+	readonly add: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
 	readonly clone: (value: T) => T;
 }, dictionary3: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): T {
-	return dictionary1.add(dictionary2.clone(value), dictionary2.clone(value));
+	return dictionary1.add(dictionary2.clone(value), dictionary2.clone(value), panicSite0);
 }
 function negated<T>(value: T, dictionary1: {
-	readonly neg: (value: T) => T;
+	readonly neg: (value: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -99,7 +104,7 @@ function negated<T>(value: T, dictionary1: {
 		let unwound = false;
 		try {
 			live = false;
-			return dictionary1.neg(value);
+			return dictionary1.neg(value, panicSite1);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -217,7 +222,11 @@ function wrapping(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number, number] = [{ div: U8.wrappingDiv }.div(big, small), { rem: U8.wrappingRem }.rem(big, 7)] satisfies [number, number];
+	const args3: [number, number] = [{ div: (left: number, right: number) => {
+		return U8.wrappingDiv(left, right, Location.std().library.wrappingDiv);
+	} }.div(big, small), { rem: (left: number, right: number) => {
+		return U8.wrappingRem(left, right, Location.std().library.wrappingRem);
+	} }.rem(big, 7)] satisfies [number, number];
 	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt), Fmt.arg(args3[1], U8.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"div ",
@@ -246,7 +255,9 @@ function wrapping(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number] = [{ div: I8.wrappingDiv }.div(-128, -1)] satisfies [number];
+	const args5: [number] = [{ div: (left: number, right: number) => {
+		return I8.wrappingDiv(left, right, Location.std().library.wrappingDiv);
+	} }.div(-128, -1)] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], I8.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["min div ", "\n"], args6, [{
 		arg: 0,
@@ -261,7 +272,9 @@ function wrapping(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [number] = [{ rem: I8.wrappingRem }.rem(-128, -1)] satisfies [number];
+	const args7: [number] = [{ rem: (left: number, right: number) => {
+		return I8.wrappingRem(left, right, Location.std().library.wrappingRem);
+	} }.rem(-128, -1)] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], I8.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["min rem ", "\n"], args8, [{
 		arg: 0,
@@ -510,14 +523,14 @@ function wrapping(): undefined {
 		counted = value4;
 	}), 3);
 	({ divAssign: (left: Ref<number>, right: number): undefined => {
-		left.v = U8.wrappingDiv(left.v, right);
+		left.v = U8.wrappingDiv(left.v, right, Location.std().library.wrappingDiv);
 	} }).divAssign(ref(() => {
 		return counted;
 	}, (value5: number) => {
 		counted = value5;
 	}), 2);
 	({ remAssign: (left: Ref<number>, right: number): undefined => {
-		left.v = U8.wrappingRem(left.v, right);
+		left.v = U8.wrappingRem(left.v, right, Location.std().library.wrappingRem);
 	} }).remAssign(ref(() => {
 		return counted;
 	}, (value6: number) => {
@@ -574,13 +587,13 @@ function wrapping(): undefined {
 	}]);
 	print(v10);
 	counted = 255;
-	counted = U8.add(counted, 0);
+	counted = U8.add(counted, 0, panicSite2);
 	const field: Ref<number> = ref(() => {
 		return counted;
 	}, (value12: number) => {
 		counted = value12;
 	});
-	field.v = U8.sub(field.v, 5);
+	field.v = U8.sub(field.v, 5, panicSite3);
 	let v11!: Arguments;
 	const args21: [number] = [counted] satisfies [number];
 	const args22: Argument[] = [Fmt.arg(args21[0], U8.Display.fmt)] satisfies Argument[];
@@ -698,7 +711,11 @@ function saturating(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number, number] = [{ div: I8.saturatingDiv }.div(-128, -1), I8.Rem.rem(big, 7)] satisfies [number, number];
+	const args3: [number, number] = [{ div: (left: number, right: number) => {
+		return I8.saturatingDiv(left, right, Location.std().library.saturatingDiv);
+	} }.div(-128, -1), { rem: (left: number, right: number) => {
+		return I8.rem(left, right, Location.std().library.saturatingRem);
+	} }.rem(big, 7)] satisfies [number, number];
 	const args4: Argument[] = [Fmt.arg(args3[0], I8.Display.fmt), Fmt.arg(args3[1], I8.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"div ",
@@ -888,14 +905,14 @@ function saturating(): undefined {
 		level = value3;
 	}), 2);
 	({ divAssign: (left: Ref<number>, right: number): undefined => {
-		left.v = U8.saturatingDiv(left.v, right);
+		left.v = U8.saturatingDiv(left.v, right, Location.std().library.saturatingDiv);
 	} }).divAssign(ref(() => {
 		return level;
 	}, (value4: number) => {
 		level = value4;
 	}), 3);
 	({ remAssign: (left: Ref<number>, right: number): undefined => {
-		left.v = U8.Rem.rem(left.v, right);
+		left.v = U8.rem(left.v, right, Location.std().library.saturatingRem);
 	} }).remAssign(ref(() => {
 		return level;
 	}, (value5: number) => {
@@ -1946,7 +1963,9 @@ export function main(): undefined {
 export function panicCaseWrappingDividesByZero(): undefined {
 	const zero: number = 0;
 	let v!: Arguments;
-	const args: [number] = [{ div: U32.wrappingDiv }.div(1, zero)] satisfies [number];
+	const args: [number] = [{ div: (left: number, right: number) => {
+		return U32.wrappingDiv(left, right, Location.std().library.wrappingDiv);
+	} }.div(1, zero)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["unreached ", "\n"], args2, [{
 		arg: 0,
@@ -1965,7 +1984,7 @@ export function panicCaseWrappingDividesByZero(): undefined {
 export function panicCaseWrappingRemainderByZero(): undefined {
 	let value: bigint = 9n;
 	({ remAssign: (left: Ref<bigint>, right: bigint): undefined => {
-		left.v = I64.wrappingRem(left.v, right);
+		left.v = I64.wrappingRem(left.v, right, Location.std().library.wrappingRem);
 	} }).remAssign(ref(() => {
 		return value;
 	}, (value2: bigint) => {
@@ -1991,7 +2010,9 @@ export function panicCaseWrappingRemainderByZero(): undefined {
 export function panicCaseSaturatingDividesByZero(): undefined {
 	const zero: number = 0;
 	let v!: Arguments;
-	const args: [number] = [{ div: U8.saturatingDiv }.div(1, zero)] satisfies [number];
+	const args: [number] = [{ div: (left: number, right: number) => {
+		return U8.saturatingDiv(left, right, Location.std().library.saturatingDiv);
+	} }.div(1, zero)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["unreached ", "\n"], args2, [{
 		arg: 0,
@@ -2010,7 +2031,9 @@ export function panicCaseSaturatingDividesByZero(): undefined {
 export function panicCaseSaturatingRemainderOverflows(): undefined {
 	const minusOne: number = -1;
 	let v!: Arguments;
-	const args: [number] = [I8.Rem.rem(-128, minusOne)] satisfies [number];
+	const args: [number] = [{ rem: (left: number, right: number) => {
+		return I8.rem(left, right, Location.std().library.saturatingRem);
+	} }.rem(-128, minusOne)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["unreached ", "\n"], args2, [{
 		arg: 0,

@@ -1,8 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Bool, Char, Str, Fmt, print, Vec, Mem, some, ok, err, Option, Result, Unit, ref, RefRecord, HashMap, BTreeMap, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, OrderingType, FmtError, RandomState, Peekable, ArrayIter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U32, Usize, Bool, Char, Str, Fmt, print, Vec, Mem, Cmp, some, ok, err, Option, Result, Unit, ref, RefRecord, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, FmtError, RandomState, Peekable, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_sources.rs", 16, 9);
+const panicSite1 = Location.at("fixtures/src/std_sources.rs", 17, 31);
+const panicSite2 = Location.at("fixtures/src/std_sources.rs", 70, 5);
+const panicSite3 = Location.at("fixtures/src/std_sources.rs", 71, 5);
 type Label = {
 	0: string;
 };
@@ -37,9 +42,8 @@ export function main(): undefined {
 	print(v);
 	let count: number = 0;
 	const generated: number[] = Iter.collectVec(Iter.fromFn((): Option<number> => {
-		count = I32.add(count, 1);
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(count, 4);
-		return false || ordering === "Less" ? some(I32.Mul.mul(count, count)) : null;
+		count = I32.add(count, 1, panicSite0);
+		return Cmp.lt(I32.PartialOrd, count, 4) ? some(I32.Mul.mul(count, count, panicSite1)) : null;
 	}));
 	let v2!: Arguments;
 	const args3: [number[]] = [generated] satisfies [number[]];
@@ -117,8 +121,7 @@ export function main(): undefined {
 	loop: while (true) {
 		let value2!: number;
 		let patternValue: Option<number> = Iter.nextIf(peekable, (value3: number): boolean => {
-			const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(value3, 5);
-			return false || ordering2 === "Less";
+			return Cmp.lt(I32.PartialOrd, value3, 5);
 		});
 		if (true && patternValue !== null && (value2 = patternValue, true)) {
 			Vec.push(small, value2);
@@ -184,8 +187,7 @@ export function main(): undefined {
 		3,
 		4
 	] satisfies number[]), (value4: number): Result<undefined, number> => {
-		const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(value4, 3);
-		if (false || ordering3 === "Less") {
+		if (Cmp.lt(I32.PartialOrd, value4, 3)) {
 			return ok(void 0);
 		} else {
 			return err(value4);
@@ -229,7 +231,7 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [boolean] = [Iter.isSorted(Vec.iter([3, 1] satisfies number[]), I32.PartialOrd)] satisfies [boolean];
+	const args17: [boolean] = [Iter.isSorted(Vec.iter([3, 1] satisfies number[]), RefRecord.sharedPartialOrd(I32.PartialOrd))] satisfies [boolean];
 	const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
@@ -390,8 +392,8 @@ export function main(): undefined {
 	}, (value7: number) => {
 		pinnedValue = value7;
 	});
-	pinned.v = I32.add(pinned.v, 1);
-	pinned.v = I32.add(pinned.v, 1);
+	pinned.v = I32.add(pinned.v, 1, panicSite2);
+	pinned.v = I32.add(pinned.v, 1, panicSite3);
 	let v15!: Arguments;
 	const args29: [number] = [pinned.v] satisfies [number];
 	const args30: Argument[] = [Fmt.arg(args29[0], I32.Display.fmt)] satisfies Argument[];

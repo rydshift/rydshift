@@ -1,8 +1,18 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, Usize, F64, Bool, Char, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, unwinding, Option, Tuple, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, U32, Usize, F64, Bool, Char, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, unwinding, Option, Tuple, RefRecord, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, OrderingType, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/generic_items.rs", 42, 22);
+const panicSite1 = Location.at("fixtures/src/generic_items.rs", 68, 21);
+const panicSite2 = Location.at("fixtures/src/generic_items.rs", 73, 41);
+const panicSite3 = Location.at("fixtures/src/generic_items.rs", 92, 72);
+const panicSite4 = Location.at("fixtures/src/generic_items.rs", 106, 21);
+const panicSite5 = Location.at("fixtures/src/generic_items.rs", 106, 33);
+const panicSite6 = Location.at("fixtures/src/generic_items.rs", 120, 9);
+const panicSite7 = Location.at("fixtures/src/generic_items.rs", 126, 9);
+const panicSite8 = Location.at("fixtures/src/generic_items.rs", 139, 9);
 type Crab = {
 	legs: number;
 };
@@ -94,9 +104,9 @@ function shown<T>(value: T, dictionary2: {
 function twice<T>(value: T, dictionary2: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }, dictionary3: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): string {
-	const copy: T = dictionary3.clone(value);
+	const copy: T = dictionary3.clone(value, panicSite0);
 	{
 		let unwound = false;
 		try {
@@ -216,11 +226,11 @@ function total<Parameter0>(bytes: Parameter0, dictionary2: {
 	}
 }
 function between<T>(value: T, low: T, high: T, dictionary2: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, dictionary3: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, drop0?: (value: T) => void): boolean {
-	return Cmp.ge(dictionary3, value, low) && Cmp.lt(dictionary3, value, high) && Cmp.ne(dictionary2, value, low);
+	return Cmp.ge(RefRecord.sharedPartialOrd(dictionary3), value, low) && Cmp.lt(RefRecord.sharedPartialOrd(dictionary3), value, high) && Cmp.ne(RefRecord.sharedPartialEq(dictionary2), value, low);
 }
 function labelled<T>(value: T, dictionary3: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
@@ -286,9 +296,9 @@ type Wrapper<T> = {
 const Wrapper = { copied: function<T>(self: Wrapper<T>, dictionary2: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }, dictionary3: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): [T, string] {
-	const held: T = dictionary3.clone(self.inner);
+	const held: T = dictionary3.clone(self.inner, panicSite1);
 	let s!: string;
 	let live = true;
 	{
@@ -340,7 +350,7 @@ export function NOTHING<T>(drop0?: (value: T) => void): Option<T> {
 export function DOUBLE_WIDTH<T>(dictionary1: {
 	readonly BITS: () => number;
 }, drop0?: (value: T) => void): number {
-	return U32.Mul.mul(dictionary1.BITS(), 2);
+	return U32.Mul.mul(dictionary1.BITS(), 2, panicSite2);
 }
 var BITSCell: {
 	v: number;
@@ -384,9 +394,9 @@ export function FILLED(N: number): number[] {
 export function PAIRED<T>(N: number, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): [Option<T>, number] {
-	return [null, Usize.Mul.mul(N, 2)] satisfies [Option<T>, number];
+	return [null, Usize.Mul.mul(N, 2, panicSite3)] satisfies [Option<T>, number];
 }
 function filledSum(N: number): number {
 	return Iter.sum(Iter.map(Vec.iter(FILLED(N)), (byte: number): number => {
@@ -403,7 +413,7 @@ function blockTotal(block: number[], N: number): number {
 function gridCorners(grid: string[][]): string {
 	let v!: string;
 	let v2!: Arguments;
-	const args: [string, string] = [Vec.index(Vec.index(grid, 0), 0), Vec.index(Vec.index(grid, 1), 2)] satisfies [string, string];
+	const args: [string, string] = [Vec.index(Vec.index(grid, 0, panicSite4), 0, panicSite4), Vec.index(Vec.index(grid, 1, panicSite5), 2, panicSite5)] satisfies [string, string];
 	const args2: Argument[] = [Fmt.arg(args[0], Char.Display.fmt), Fmt.arg(args[1], Char.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -447,7 +457,7 @@ export function doubled<Self>(self: Self, N: number, dictionary1: {
 	"size"(arg0: Self): number;
 	"doubled"(arg0: Self): number;
 }, drop0?: (value: Self) => void): number {
-	return Usize.Mul.mul(dictionary1.size(self), 2);
+	return Usize.Mul.mul(dictionary1.size(self), 2, panicSite6);
 }
 export function scale<Self>(self: Self, value: number, FACTOR: number, dictionary1: {
 	readonly fmt: (value: Self, formatter: Formatter) => unknown;
@@ -457,7 +467,7 @@ export function scale<Self>(self: Self, value: number, FACTOR: number, dictionar
 		readonly fmt: (value: Self, formatter: Formatter) => unknown;
 	};
 }, drop0?: (value: Self) => void): number {
-	return U32.Mul.mul(value, FACTOR);
+	return U32.Mul.mul(value, FACTOR, panicSite7);
 }
 type Small = {};
 export function fmt3(self: Small, f: Formatter): Result<undefined, FmtError> {
@@ -484,7 +494,7 @@ export const impl11 = {
 	}
 };
 export function size2(self: Large): number {
-	return Usize.Add.add(16, Usize.cast(self[0], "u8"));
+	return Usize.Add.add(16, Usize.cast(self[0], "u8"), panicSite8);
 }
 export const impl12 = {
 	size: (arg0: Large) => {
@@ -678,7 +688,7 @@ export function main(): undefined {
 	const args7: [boolean, boolean, boolean] = [
 		between<number>(5, 1, 9, I32.PartialEq, I32.PartialOrd),
 		between<number>(1, 1, 9, I32.PartialEq, I32.PartialOrd),
-		between<string>("m", "a", "z", Str.PartialEq, Str.PartialOrd)
+		between<string>("m", "a", "z", RefRecord.sharedPartialEq(Str.PartialEq), RefRecord.sharedPartialOrd(Str.PartialOrd))
 	] satisfies [boolean, boolean, boolean];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Bool.Display.fmt),

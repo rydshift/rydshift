@@ -27,7 +27,7 @@ export {
 	newVecDeque as new,
 	withCapacity,
 	reserve,
-	reserve as reserveExact,
+	reserveExact,
 	from,
 	iterMutValue,
 	PartialEqVecDeque as PartialEq,

@@ -1,9 +1,14 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { I32, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, Ordering, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/boxes.rs", 141, 9);
+const panicSite0 = Location.at("fixtures/src/boxes.rs", 21, 36);
+const panicSite1 = Location.at("fixtures/src/boxes.rs", 100, 5);
+const panicSite2 = Location.at("fixtures/src/boxes.rs", 101, 16);
+const panicSite3 = Location.at("fixtures/src/boxes.rs", 122, 38);
+const panicSite4 = Location.at("fixtures/src/boxes.rs", 141, 9);
 function dropGlue1(value: Noisy): void {
 	drop(value);
 }
@@ -68,7 +73,7 @@ function sum(list2: List): number {
 	let rest!: List;
 	if (!matched && true && list2.tag === "Cons" && (value = list2[0], true) && (rest = list2[1], true)) {
 		matched = true;
-		return I32.add(value, sum(rest));
+		return I32.add(value, sum(rest), panicSite0);
 	}
 	if (!matched && true && list2.tag === "Nil") {
 		matched = true;
@@ -133,8 +138,7 @@ function insert(tree: Option<Tree>, value: number): Option<Tree> {
 		let right!: Option<Tree>;
 		const patternValue = node;
 		true && (here = patternValue.value, true) && (left = patternValue.left, true) && (right = patternValue.right, true);
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value, here);
-		const c: boolean = false || ordering === "Less";
+		const c: boolean = Cmp.lt(I32.PartialOrd, value, here);
 		let v3!: [Option<Tree>, Option<Tree>];
 		if (c) {
 			v3 = [insert(left, value), right] satisfies [Option<Tree>, Option<Tree>];
@@ -302,8 +306,8 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let counter: number = 5;
-	counter = I32.add(counter, 10);
-	const value2: number = I32.neg(counter);
+	counter = I32.add(counter, 10, panicSite1);
+	const value2: number = I32.neg(counter, panicSite2);
 	counter = value2;
 	let v5!: Arguments;
 	const args9: [number] = [counter] satisfies [number];
@@ -450,7 +454,7 @@ export function main(): undefined {
 	print(v9);
 	const nested: number = -1;
 	let v10!: Arguments;
-	const args19: [number, number] = [nested, I32.Add.add(nested, 1)] satisfies [number, number];
+	const args19: [number, number] = [nested, I32.Add.add(nested, 1, panicSite3)] satisfies [number, number];
 	const args20: Argument[] = [Fmt.arg(args19[0], I32.Display.fmt), Fmt.arg(args19[1], I32.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"nested ",
@@ -628,7 +632,7 @@ export function panicCaseBoxedValueDroppedWhileUnwinding(): undefined {
 					precision: null,
 					debugHex: null
 				}]);
-				panicArguments(v, panicSite0);
+				panicArguments(v, panicSite4);
 			}
 		} catch (thrown) {
 			unwound = true;

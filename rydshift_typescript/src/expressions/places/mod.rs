@@ -55,7 +55,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 index,
                 proof: _,
                 mutable,
-                ..
+                caller,
             } => {
                 if let Some(proof) = mutable.as_deref()
                     && matches!(
@@ -66,7 +66,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     )
                 {
                     let reference =
-                        self.mutable_index_reference(Some(proof), base, index, place.span);
+                        self.mutable_index_reference(Some(proof), base, index, *caller, place.span);
                     return self.js.member(reference, ReferenceField::Value.as_str());
                 }
                 if matches!(index.ty.peel_references(), Type::Int(IntType::Usize))
@@ -90,7 +90,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                     let reference = self.js.call(
                         self.runtime_member(RuntimeValue::Vec, VecMethod::IndexMut.as_str()),
-                        operands,
+                        operands
+                            .into_iter()
+                            .chain(self.handed_caller(*caller, place.span)),
                     );
                     self.js.member(reference, ReferenceField::Value.as_str())
                 } else {
@@ -183,7 +185,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 index,
                 proof: _,
                 mutable,
-                ..
+                caller,
             } => {
                 if let Some(proof) = mutable.as_deref()
                     && matches!(
@@ -193,7 +195,8 @@ impl<'a> TsCodegen<'_, 'a> {
                             | ProofSource::AssociatedTypeBound { .. }
                     )
                 {
-                    let reference = self.mutable_index_reference(Some(proof), base, index, span);
+                    let reference =
+                        self.mutable_index_reference(Some(proof), base, index, *caller, span);
                     return Some(
                         self.js
                             .target_member(reference, ReferenceField::Value.as_str()),
@@ -212,17 +215,19 @@ impl<'a> TsCodegen<'_, 'a> {
                         Type::Array { .. } | Type::Slice(_) | Type::Std(StdType::Vec, _)
                     )
                 {
-                    let method = if self.unchecked() {
-                        VecMethod::IndexMutUnchecked
+                    let (method, location) = if self.unchecked() {
+                        (VecMethod::IndexMutUnchecked, None)
                     } else {
-                        VecMethod::IndexMut
+                        (VecMethod::IndexMut, self.handed_caller(*caller, span))
                     };
                     let reference = self.js.call(
                         self.runtime_member(RuntimeValue::Vec, method.as_str()),
                         [
                             self.compile_place(base),
                             self.runtime_index(self.compile_expr(index), &index.ty),
-                        ],
+                        ]
+                        .into_iter()
+                        .chain(location),
                     );
                     Some(
                         self.js

@@ -4,7 +4,9 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::operator::{BinaryOp, Overflow, UnaryOp};
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::{FloatType, Type};
+use rydshift_ir::std_sites::LibrarySite;
+use rydshift_ir::symbol::StdPanicSite;
+use rydshift_ir::types::{FloatType, IntType, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
@@ -51,6 +53,41 @@ const fn wrapper_function(held: Held, op: BinaryOp) -> Option<IntMethod> {
         | (
             Held::Wrapping | Held::Saturating,
             BinaryOp::Rem
+            | BinaryOp::Shl
+            | BinaryOp::Shr
+            | BinaryOp::BitAnd
+            | BinaryOp::BitOr
+            | BinaryOp::BitXor
+            | BinaryOp::Eq
+            | BinaryOp::Ne
+            | BinaryOp::Lt
+            | BinaryOp::Le
+            | BinaryOp::Gt
+            | BinaryOp::Ge,
+        ) => None,
+    }
+}
+
+/// The function of the integer's namespace a wrapper's `op` calls inside the library, and the
+/// library's site its panic is reported at: `Wrapping`'s division and remainder, and
+/// `Saturating`'s.
+fn wrapper_site(held: Held, op: BinaryOp) -> Option<(IntMethod, LibrarySite)> {
+    match (held, op) {
+        (Held::Wrapping, BinaryOp::Div) => Some((IntMethod::WrappingDiv, LibrarySite::WrappingDiv)),
+        (Held::Wrapping, BinaryOp::Rem) => Some((IntMethod::WrappingRem, LibrarySite::WrappingRem)),
+        (Held::Saturating, BinaryOp::Div) => {
+            Some((IntMethod::SaturatingDiv, LibrarySite::SaturatingDiv))
+        }
+        (Held::Saturating, BinaryOp::Rem) => Some((
+            IntMethod::of_operator(BinaryOp::Rem, Overflow::Checked)?,
+            LibrarySite::SaturatingRem,
+        )),
+        (Held::Plain, _)
+        | (
+            Held::Wrapping | Held::Saturating,
+            BinaryOp::Add
+            | BinaryOp::Sub
+            | BinaryOp::Mul
             | BinaryOp::Shl
             | BinaryOp::Shr
             | BinaryOp::BitAnd
@@ -115,12 +152,75 @@ impl<'a> TsCodegen<'_, 'a> {
         let function_of = |op: BinaryOp| {
             wrapper_function(held, op).or_else(|| wrapping.then(|| wrapping_function(op)).flatten())
         };
+        let self_ty = bound.trait_ref.self_ty.peel_references();
+        let operand_ty = bound.trait_ref.arguments.first().unwrap_or(self_ty);
+        if let TraitId::Std(StdTrait::Binary(op)) = trait_id
+            && let (Some((function, site)), Some(method)) =
+                (wrapper_site(held, op), TraitMethod::of_binary(op))
+        {
+            let left = RecordParameter::Left.as_str();
+            let right = RecordParameter::Right.as_str();
+            let called = js.call(
+                self.runtime_member(namespace, function.as_str()),
+                [
+                    js.ident(left),
+                    js.ident(right),
+                    self.std_location(StdPanicSite::Library(site)),
+                ],
+            );
+            let parameter = |name: &str, ty: &Type| JsParam {
+                name: name.to_string(),
+                ty: Some(self.compile_type(ty)),
+                optional: false,
+            };
+            return Some(js.object([(
+                method.as_str().to_string(),
+                js.arrow_expr(
+                    vec![parameter(left, self_ty), parameter(right, operand_ty)],
+                    called,
+                ),
+            )]));
+        }
         if let TraitId::Std(StdTrait::Binary(op)) = trait_id
             && let (Some(function), Some(method)) = (function_of(op), TraitMethod::of_binary(op))
         {
             return Some(js.object([(
                 method.as_str().to_string(),
                 self.runtime_member(namespace, function.as_str()),
+            )]));
+        }
+        // A `NonZero`'s negation is its integer's, which overflows at the library's site of
+        // `NonZero`'s impl, as through a bound Rust calls that impl.
+        if trait_id == TraitId::Std(StdTrait::Unary(UnaryOp::Neg))
+            && !wrapping
+            && let Type::Std(StdType::NonZero, _) = bound.trait_ref.self_ty.peel_references()
+            && let Type::Int(int) = operand
+            && let Some(site) = non_zero_negation(*int)
+        {
+            let value = RecordParameter::Value.as_str();
+            let negated = js.call(
+                js.member(
+                    self.runtime_member(
+                        namespace,
+                        TraitRecordMember::of_unary(UnaryOp::Neg).as_str(),
+                    ),
+                    TraitMethod::Neg.as_str(),
+                ),
+                [
+                    js.ident(value),
+                    self.std_location(StdPanicSite::Library(site)),
+                ],
+            );
+            return Some(js.object([(
+                TraitMethod::Neg.as_str().to_string(),
+                js.arrow_expr(
+                    vec![JsParam {
+                        name: value.to_string(),
+                        ty: Some(self.compile_type(operand)),
+                        optional: false,
+                    }],
+                    negated,
+                ),
             )]));
         }
         let negation = match held {
@@ -157,10 +257,12 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         let target = RecordParameter::Left.as_str();
         let operand = RecordParameter::Right.as_str();
-        let self_ty = bound.trait_ref.self_ty.peel_references();
-        let combine_function = match function_of(op) {
-            Some(function) => self.runtime_member(namespace, function.as_str()),
-            None => js.member(
+        let site = wrapper_site(held, op);
+        let combine_function = match (site, function_of(op)) {
+            (Some((function, _)), _) | (None, Some(function)) => {
+                self.runtime_member(namespace, function.as_str())
+            }
+            (None, None) => js.member(
                 self.runtime_member(namespace, record.as_str()),
                 combine.as_str(),
             ),
@@ -170,7 +272,9 @@ impl<'a> TsCodegen<'_, 'a> {
             [
                 js.member(js.ident(target), ReferenceField::Value.as_str()),
                 js.ident(operand),
-            ],
+            ]
+            .into_iter()
+            .chain(site.map(|(_, site)| self.std_location(StdPanicSite::Library(site)))),
         );
         let store = js.assign(
             js.target_member(js.ident(target), ReferenceField::Value.as_str()),
@@ -188,9 +292,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 },
                 JsParam {
                     name: operand.to_string(),
-                    ty: Some(
-                        self.compile_type(bound.trait_ref.arguments.first().unwrap_or(self_ty)),
-                    ),
+                    ty: Some(self.compile_type(operand_ty)),
                     optional: false,
                 },
             ],
@@ -198,5 +300,23 @@ impl<'a> TsCodegen<'_, 'a> {
             vec![js.expr_stmt(store)],
         );
         Some(js.object([(assign.as_str().to_string(), function)]))
+    }
+}
+
+/// The library's site where a signed `NonZero`'s negation overflows; an unsigned one has none.
+const fn non_zero_negation(int: IntType) -> Option<LibrarySite> {
+    match int {
+        IntType::I8 => Some(LibrarySite::NonZeroNegI8Overflow),
+        IntType::I16 => Some(LibrarySite::NonZeroNegI16Overflow),
+        IntType::I32 => Some(LibrarySite::NonZeroNegI32Overflow),
+        IntType::I64 => Some(LibrarySite::NonZeroNegI64Overflow),
+        IntType::I128 => Some(LibrarySite::NonZeroNegI128Overflow),
+        IntType::Isize => Some(LibrarySite::NonZeroNegIsizeOverflow),
+        IntType::U8
+        | IntType::U16
+        | IntType::U32
+        | IntType::U64
+        | IntType::U128
+        | IntType::Usize => None,
     }
 }

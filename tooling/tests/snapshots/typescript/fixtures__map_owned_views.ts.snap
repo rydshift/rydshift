@@ -1,9 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Str, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U32, Usize, Str, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Hasher, RandomState, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/map_owned_views.rs", 85, 13);
+const panicSite0 = Location.at("fixtures/src/map_owned_views.rs", 30, 11);
+const panicSite1 = Location.at("fixtures/src/map_owned_views.rs", 65, 53);
+const panicSite2 = Location.at("fixtures/src/map_owned_views.rs", 85, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -103,7 +106,7 @@ export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
 	return fmt(arg0, arg1);
 } };
 export function eq(self: Noisy, other: Noisy): boolean {
-	return Str.PartialEq.eq(self[0], other[0]);
+	return RefRecord.sharedPartialEq(Str.PartialEq).eq(self[0], other[0]);
 }
 export const impl2 = { eq: (arg0: Noisy, arg1: Noisy) => {
 	return eq(arg0, arg1);
@@ -344,7 +347,7 @@ function counted<
 		let unwound = false;
 		try {
 			live = false;
-			return Iter.count(Iter.fromRecord(items, dictionary1, drop0), dictionary1.Item_drop);
+			return Iter.count(Iter.fromRecord(items, dictionary1, drop0), dictionary1.Item_drop, panicSite0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -830,7 +833,7 @@ export function main(): undefined {
 																	const args21: [number] = [Iter.count(HashMap.intoValues(hashed3, void 0, {
 																		key: dropGlue0,
 																		value: dropGlue0
-																	}))] satisfies [number];
+																	}), void 0, panicSite1)] satisfies [number];
 																	const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
 																	v11 = Fmt.compose(["hash values ", "\n"], args22, [{
 																		arg: 0,
@@ -1059,8 +1062,8 @@ export function drop_2(self: Loud): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	if (Str.PartialEq.eq(self[0], "explodes")) {
-		panicArguments(Fmt.compose(["a value's drop panicked"], [], []), panicSite0);
+	if (RefRecord.sharedPartialEq(Str.PartialEq).eq(self[0], "explodes")) {
+		panicArguments(Fmt.compose(["a value's drop panicked"], [], []), panicSite2);
 	}
 }
 export function panicCaseOtherHalfPanics(): undefined {

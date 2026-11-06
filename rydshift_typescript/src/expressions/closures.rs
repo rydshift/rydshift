@@ -384,7 +384,12 @@ impl<'a> TsCodegen<'_, 'a> {
         if tracks {
             emitted.push(self.caller_param());
         }
+        // A `#[track_caller]` async body's caller is where the poll resuming it was called; a
+        // closure's is its own.
+        let resumed = matches!(kind, ClosureKind::Coroutine { caller } if caller.tracks());
+        let outer = self.resumed_caller.replace(resumed);
         let statements = self.bind_parameters(params, || self.expression_into(body, &Dest::Return));
+        self.resumed_caller.set(outer);
         let statements = if finally.is_empty() {
             statements
         } else {

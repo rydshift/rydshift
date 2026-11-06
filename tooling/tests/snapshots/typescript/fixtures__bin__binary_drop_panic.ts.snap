@@ -1,6 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./binary_drop_panic.std-locations.ts";
 import { Str, Fmt, print, Process, panicArguments, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/bin/binary_drop_panic.rs", 13, 13);

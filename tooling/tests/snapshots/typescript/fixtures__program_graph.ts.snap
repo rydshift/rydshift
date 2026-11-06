@@ -1,8 +1,43 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U64, Usize, Bool, Fmt, print, Vec, Mem, some, Option, Tuple, Range, ref, VecDeque, BinaryHeap, Reverse, Iter } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U64, Usize, Bool, Fmt, print, Vec, Mem, Cmp, some, Option, Tuple, Range, ref, VecDeque, BinaryHeap, Reverse, Iter, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_graph.rs", 13, 22);
+const panicSite1 = Location.at("fixtures/src/program_graph.rs", 34, 16);
+const panicSite2 = Location.at("fixtures/src/program_graph.rs", 37, 50);
+const panicSite3 = Location.at("fixtures/src/program_graph.rs", 38, 28);
+const panicSite4 = Location.at("fixtures/src/program_graph.rs", 39, 28);
+const panicSite5 = Location.at("fixtures/src/program_graph.rs", 69, 25);
+const panicSite6 = Location.at("fixtures/src/program_graph.rs", 69, 17);
+const panicSite7 = Location.at("fixtures/src/program_graph.rs", 81, 50);
+const panicSite8 = Location.at("fixtures/src/program_graph.rs", 82, 25);
+const panicSite9 = Location.at("fixtures/src/program_graph.rs", 82, 17);
+const panicSite10 = Location.at("fixtures/src/program_graph.rs", 83, 28);
+const panicSite11 = Location.at("fixtures/src/program_graph.rs", 94, 18);
+const panicSite12 = Location.at("fixtures/src/program_graph.rs", 97, 25);
+const panicSite13 = Location.at("fixtures/src/program_graph.rs", 100, 55);
+const panicSite14 = Location.at("fixtures/src/program_graph.rs", 101, 33);
+const panicSite15 = Location.at("fixtures/src/program_graph.rs", 102, 29);
+const panicSite16 = Location.at("fixtures/src/program_graph.rs", 103, 30);
+const panicSite17 = Location.at("fixtures/src/program_graph.rs", 49, 16);
+const panicSite18 = Location.at("fixtures/src/program_graph.rs", 52, 13);
+const panicSite19 = Location.at("fixtures/src/program_graph.rs", 54, 51);
+const panicSite20 = Location.at("fixtures/src/program_graph.rs", 129, 23);
+const panicSite21 = Location.at("fixtures/src/program_graph.rs", 130, 54);
+const panicSite22 = Location.at("fixtures/src/program_graph.rs", 130, 24);
+const panicSite23 = Location.at("fixtures/src/program_graph.rs", 132, 20);
+const panicSite24 = Location.at("fixtures/src/program_graph.rs", 141, 21);
+const panicSite25 = Location.at("fixtures/src/program_graph.rs", 141, 44);
+const panicSite26 = Location.at("fixtures/src/program_graph.rs", 144, 20);
+const panicSite27 = Location.at("fixtures/src/program_graph.rs", 145, 42);
+const panicSite28 = Location.at("fixtures/src/program_graph.rs", 145, 18);
+const panicSite29 = Location.at("fixtures/src/program_graph.rs", 145, 9);
+const panicSite30 = Location.at("fixtures/src/program_graph.rs", 146, 9);
+const panicSite31 = Location.at("fixtures/src/program_graph.rs", 154, 19);
+const panicSite32 = Location.at("fixtures/src/program_graph.rs", 157, 41);
+const panicSite33 = Location.at("fixtures/src/program_graph.rs", 173, 13);
 type Graph = {
 	adjacency: [number, bigint][][];
 };
@@ -16,7 +51,7 @@ const Graph = {
 			let weight!: bigint;
 			const patternValue = item2;
 			true && (from = patternValue[0], true) && (to = patternValue[1], true) && (weight = patternValue[2], true);
-			Vec.push(Vec.index(adjacency, from), [to, weight] satisfies [number, bigint]);
+			Vec.push(Vec.index(adjacency, from, panicSite0), [to, weight] satisfies [number, bigint]);
 		}
 		loop2: for (const item3 of adjacency) {
 			const neighbors: [number, bigint][] = item3;
@@ -63,19 +98,19 @@ const Graph = {
 		let visited: boolean[] = Vec.fromElem(false, Vec.len(self.adjacency), Bool.Clone);
 		let queue: VecDeque<number> = VecDeque.from([start] satisfies number[]);
 		let order: number[] = Vec.new() satisfies number[];
-		Vec.indexMut(visited, start).v = true;
+		Vec.indexMut(visited, start, panicSite1).v = true;
 		loop: while (true) {
 			let node!: number;
 			let patternValue: Option<number> = VecDeque.popFront(queue);
 			if (true && patternValue !== null && (node = patternValue, true)) {
 				Vec.push(order, node);
-				loop2: for (const item of Vec.index(self.adjacency, node)) {
+				loop2: for (const item of Vec.index(self.adjacency, node, panicSite2)) {
 					const item2: [number, bigint] = item;
 					let neighbor!: number;
 					const patternValue2 = item2;
 					true && (neighbor = patternValue2[0], true) && true;
-					if (!Vec.index(visited, neighbor)) {
-						Vec.indexMut(visited, neighbor).v = true;
+					if (!Vec.index(visited, neighbor, panicSite3)) {
+						Vec.indexMut(visited, neighbor, panicSite4).v = true;
 						VecDeque.pushBack(queue, neighbor);
 					}
 				}
@@ -100,8 +135,8 @@ const Graph = {
 				let neighbor!: number;
 				const patternValue = item3;
 				true && (neighbor = patternValue[0], true) && true;
-				const place: Ref<number> = Vec.indexMut(incoming, neighbor);
-				place.v = I32.add(place.v, 1);
+				const place: Ref<number> = Vec.indexMut(incoming, neighbor, panicSite5);
+				place.v = I32.add(place.v, 1, panicSite6);
 			}
 		}
 		let ready: BinaryHeap<Reverse<number>> = BinaryHeap.new(Reverse.PartialOrd(Usize.PartialOrd)) satisfies BinaryHeap<Reverse<number>>;
@@ -121,14 +156,14 @@ const Graph = {
 			let patternValue3: Option<Reverse<number>> = BinaryHeap.pop(ready);
 			if (true && patternValue3 !== null && true && true && (node2 = patternValue3[0], true)) {
 				Vec.push(order, node2);
-				loop5: for (const item6 of Vec.index(self.adjacency, node2)) {
+				loop5: for (const item6 of Vec.index(self.adjacency, node2, panicSite7)) {
 					const item7: [number, bigint] = item6;
 					let neighbor2!: number;
 					const patternValue4 = item7;
 					true && (neighbor2 = patternValue4[0], true) && true;
-					const place2: Ref<number> = Vec.indexMut(incoming, neighbor2);
-					place2.v = I32.sub(place2.v, 1);
-					if (I32.PartialEq.eq(Vec.index(incoming, neighbor2), 0)) {
+					const place2: Ref<number> = Vec.indexMut(incoming, neighbor2, panicSite8);
+					place2.v = I32.sub(place2.v, 1, panicSite9);
+					if (I32.PartialEq.eq(Vec.index(incoming, neighbor2, panicSite10), 0)) {
 						BinaryHeap.push(ready, Reverse.new(neighbor2));
 					}
 				}
@@ -142,32 +177,30 @@ const Graph = {
 		let distances: Option<bigint>[] = Vec.fromElem(null, Vec.len(self.adjacency), Option.Clone(U64.Clone));
 		let queue: BinaryHeap<Reverse<[bigint, number]>> = BinaryHeap.new(Reverse.PartialOrd(Tuple.PartialOrd<[bigint, number]>([U64.PartialOrd, Usize.PartialOrd]))) satisfies BinaryHeap<Reverse<[bigint, number]>>;
 		const value: Option<bigint> = some(0n);
-		Vec.indexMut(distances, start).v = value;
+		Vec.indexMut(distances, start, panicSite11).v = value;
 		BinaryHeap.push(queue, Reverse.new([0n, start] satisfies [bigint, number]));
 		loop: while (true) {
 			let distance!: bigint;
 			let node!: number;
 			let patternValue: Option<Reverse<[bigint, number]>> = BinaryHeap.pop(queue);
 			if (true && patternValue !== null && true && true && true && (distance = patternValue[0][0], true) && (node = patternValue[0][1], true)) {
-				if (Option.isSomeAnd(Vec.index(distances, node), (known: bigint): boolean => {
-					const ordering: Option<OrderingType> = U64.PartialOrd.partialCmp(distance, known);
-					return false || ordering === "Greater";
+				if (Option.isSomeAnd(Vec.index(distances, node, panicSite12), (known: bigint): boolean => {
+					return Cmp.gt(U64.PartialOrd, distance, known);
 				})) {
 					continue loop;
 				}
-				loop2: for (const item of Vec.index(self.adjacency, node)) {
+				loop2: for (const item of Vec.index(self.adjacency, node, panicSite13)) {
 					const item2: [number, bigint] = item;
 					let neighbor!: number;
 					let weight!: bigint;
 					const patternValue2 = item2;
 					true && (neighbor = patternValue2[0], true) && (weight = patternValue2[1], true);
-					const candidate: bigint = U64.Add.add(distance, weight);
-					if (Option.isNoneOr(Vec.index(distances, neighbor), (known2: bigint): boolean => {
-						const ordering2: Option<OrderingType> = U64.PartialOrd.partialCmp(candidate, known2);
-						return false || ordering2 === "Less";
+					const candidate: bigint = U64.Add.add(distance, weight, panicSite14);
+					if (Option.isNoneOr(Vec.index(distances, neighbor, panicSite15), (known2: bigint): boolean => {
+						return Cmp.lt(U64.PartialOrd, candidate, known2);
 					})) {
 						const value2: Option<bigint> = some(candidate);
-						Vec.indexMut(distances, neighbor).v = value2;
+						Vec.indexMut(distances, neighbor, panicSite16).v = value2;
 						BinaryHeap.push(queue, Reverse.new([candidate, neighbor] satisfies [bigint, number]));
 					}
 				}
@@ -191,12 +224,12 @@ export const impl1 = { clone: (arg0: Graph) => {
 	return clone(arg0);
 } };
 function visit(graph: Graph, node: number, visited: boolean[] | SliceMut<boolean>, order: number[]): undefined {
-	if (Vec.index(visited, node)) {
+	if (Vec.index(visited, node, panicSite17)) {
 		return;
 	}
-	Vec.indexMut(visited, node).v = true;
+	Vec.indexMut(visited, node, panicSite18).v = true;
 	Vec.push(order, node);
-	loop: for (const item of Vec.index(graph.adjacency, node)) {
+	loop: for (const item of Vec.index(graph.adjacency, node, panicSite19)) {
 		const item2: [number, bigint] = item;
 		let neighbor!: number;
 		const patternValue = item2;
@@ -219,11 +252,11 @@ const UnionFind = {
 		} satisfies UnionFind;
 	},
 	find: function(self: UnionFind, node: number): number {
-		if (!Usize.PartialEq.eq(Vec.index(self.parent, node), node)) {
-			const value: number = UnionFind.find(self, Vec.index(self.parent, node));
-			Vec.indexMut(self.parent, node).v = value;
+		if (Cmp.ne(Usize.PartialEq, Vec.index(self.parent, node, panicSite20), node)) {
+			const value: number = UnionFind.find(self, Vec.index(self.parent, node, panicSite21));
+			Vec.indexMut(self.parent, node, panicSite22).v = value;
 		}
-		return Vec.index(self.parent, node);
+		return Vec.index(self.parent, node, panicSite23);
 	},
 	union: function(self: UnionFind, left: number, right: number): boolean {
 		let leftRoot: number = UnionFind.find(self, left);
@@ -231,8 +264,7 @@ const UnionFind = {
 		if (Usize.PartialEq.eq(leftRoot, rightRoot)) {
 			return false;
 		}
-		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Vec.index(self.size, leftRoot), Vec.index(self.size, rightRoot));
-		if (false || ordering === "Less") {
+		if (Cmp.lt(Usize.PartialOrd, Vec.index(self.size, leftRoot, panicSite24), Vec.index(self.size, rightRoot, panicSite25))) {
 			Mem.swap(ref(() => {
 				return leftRoot;
 			}, (value: number) => {
@@ -243,11 +275,11 @@ const UnionFind = {
 				rightRoot = value2;
 			}));
 		}
-		Vec.indexMut(self.parent, rightRoot).v = leftRoot;
-		const value3: number = Vec.index(self.size, rightRoot);
-		const place: Ref<number> = Vec.indexMut(self.size, leftRoot);
-		place.v = Usize.add(place.v, value3);
-		self.components = Usize.sub(self.components, 1);
+		Vec.indexMut(self.parent, rightRoot, panicSite26).v = leftRoot;
+		const value3: number = Vec.index(self.size, rightRoot, panicSite27);
+		const place: Ref<number> = Vec.indexMut(self.size, leftRoot, panicSite28);
+		place.v = Usize.add(place.v, value3, panicSite29);
+		self.components = Usize.sub(self.components, 1, panicSite30);
 		return true;
 	},
 	groups: function(self: UnionFind): number[][] {
@@ -255,13 +287,13 @@ const UnionFind = {
 		loop: for (const item of Range.new(0, Vec.len(self.parent))) {
 			const node: number = item;
 			const root: number = UnionFind.find(self, node);
-			Vec.push(Vec.index(groups, root), node);
+			Vec.push(Vec.index(groups, root, panicSite31), node);
 		}
 		Vec.retain(groups, (group: number[]): boolean => {
 			return !Vec.isEmpty(group);
 		});
 		Vec.sortByKey(groups, (group2: number[]): number => {
-			return Vec.index(group2, 0);
+			return Vec.index(group2, 0, panicSite32);
 		}, Usize.PartialOrd, {
 			size: 24,
 			align: 8,
@@ -337,7 +369,7 @@ function minimumSpanningForest(nodeCount: number, edges: [number, number, bigint
 		const patternValue2 = item2;
 		true && (left2 = patternValue2[0], true) && (right2 = patternValue2[1], true) && (weight2 = patternValue2[2], true);
 		if (UnionFind.union(sets, left2, right2)) {
-			total = U64.add(total, weight2);
+			total = U64.add(total, weight2, panicSite33);
 			Vec.push(chosen, [
 				left2,
 				right2,

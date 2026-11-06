@@ -10,7 +10,9 @@ import { ref } from "../../lang/ref.ts";
 import type { ArrayIter, UncountedIter } from "../../iter/iter.ts";
 import type { RangeBounds } from "../../ops/range.ts";
 import { type Bound, endOf, startOf } from "../../ops/bound.ts";
-import { panic, unwinding, withCleanup } from "../../lang/panic.ts";
+import { FORMATTED, LITERAL, panic, unwinding, withCleanup } from "../../lang/panic.ts";
+import type { Location } from "../../lang/location.ts";
+import { stdLocations } from "../../lang/std-locations.ts";
 import { greaterThan } from "../../cmp/cmp.ts";
 import { of, uncounted } from "../../iter/sources.ts";
 import { dropEach } from "../../vec/element.ts";
@@ -196,9 +198,9 @@ export function remove<K, V>(self: BTreeMap<K, V>, key: K, drops?: EntryDrops<K,
   return some(removed.value);
 }
 
-export function indexBTreeMap<K, V>(self: BTreeMap<K, V>, key: K): V {
+export function indexBTreeMap<K, V>(self: BTreeMap<K, V>, key: K, at?: Location): V {
   const result = search(self, key);
-  if (!result.found) panic("no entry found for key");
+  if (!result.found) panic("no entry found for key", LITERAL, "report", at);
   return valueAt(result.kv);
 }
 
@@ -354,11 +356,13 @@ export function rangeIn<K, V>(
   if (self.root === null) return uncounted<[K, V]>([]);
   const start = startOf(bounds);
   const end = endOf(bounds);
-  if (start.tag === "Excluded" && end.tag === "Excluded" && equal.eq(start[0], end[0])) {
-    panic(`range start and end are equal and excluded in ${collectionName}`);
+  const sites = stdLocations().collections;
+  const map = collectionName === "BTreeMap";
+  if (start.tag === "Excluded" && end.tag === "Excluded" && equal.eq(start[0], end[0], sites.btreeRangeEqualCompare)) {
+    panic(`range start and end are equal and excluded in ${collectionName}`, FORMATTED, "report", map ? sites.btreeRangeEqualExcluded : sites.btreeSetRangeEqualExcluded);
   }
-  if (start.tag !== "Unbounded" && end.tag !== "Unbounded" && greaterThan(order, start[0], end[0])) {
-    panic(`range start is greater than range end in ${collectionName}`);
+  if (start.tag !== "Unbounded" && end.tag !== "Unbounded" && greaterThan(order, start[0], end[0], sites.btreeRangeGreaterCompare)) {
+    panic(`range start is greater than range end in ${collectionName}`, FORMATTED, "report", map ? sites.btreeRangeReversed : sites.btreeSetRangeReversed);
   }
   const edges = leafEdgesSpanning(self.root, searchBound(start), searchBound(end), compareOf(self));
   if (edges === null) return uncounted<[K, V]>([]);

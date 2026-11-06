@@ -1,6 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { I64, U8, Char, Str, Fmt, Formatter, format, print, Vec, Layouts } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, FmtError, SortLayout } from "@rydshift/mirror";
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {

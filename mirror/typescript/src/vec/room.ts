@@ -4,6 +4,8 @@
 // hand on the elements' layout, as through a function pointer, room is granted unchecked, as the
 // Swift runtime grants it.
 import { LITERAL, panic } from "../lang/panic.ts";
+import type { Location } from "../lang/location.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 import { wide } from "../num/integer/crossing.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 
@@ -15,7 +17,7 @@ const USIZE_MAX = (1n << 64n) - 1n;
  * `isize`, or, zero-sized, where they do not fit a `usize`.
  */
 export function room(count: bigint, size: number): undefined {
-  if (size === 0 ? count > USIZE_MAX : count * BigInt(size) > ISIZE_MAX) panic("capacity overflow", LITERAL);
+  if (size === 0 ? count > USIZE_MAX : count * BigInt(size) > ISIZE_MAX) panic("capacity overflow", LITERAL, "report", stdLocations().collections.capacityOverflow);
   return undefined;
 }
 
@@ -36,10 +38,10 @@ export function reserve<T>(values: readonly T[], additional: number, layout: Sor
 
 /**
  * `VecDeque::reserve` and `reserve_exact`: its length and `additional` must fit a `usize`, as
- * its `expect` says, then room as a vector's.
+ * its `expect` at `site` says, then room as a vector's.
  */
-export function reserveRing(length: number, additional: number, layout: SortLayout | undefined): undefined {
+export function reserveRing(length: number, additional: number, layout: SortLayout | undefined, site: Location): undefined {
   const wanted = BigInt(length) + wide(additional);
-  if (wanted > USIZE_MAX) panic("capacity overflow");
+  if (wanted > USIZE_MAX) panic("capacity overflow", LITERAL, "report", site);
   return layout === undefined ? undefined : room(wanted, layout.size);
 }

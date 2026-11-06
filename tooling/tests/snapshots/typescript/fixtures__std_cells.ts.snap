@@ -1,8 +1,27 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Bool, Str, Fmt, print, Vec, unwinding, continued, continueUnwinding, Option, Result, ref, Rc, Cell, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, PoisonError, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U32, Usize, Bool, Str, Fmt, print, Vec, unwinding, continued, continueUnwinding, Option, Result, ref, Rc, Cell, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, PoisonError, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_cells.rs", 20, 9);
+const panicSite1 = Location.at("fixtures/src/std_cells.rs", 25, 5);
+const panicSite2 = Location.at("fixtures/src/std_cells.rs", 52, 76);
+const panicSite3 = Location.at("fixtures/src/std_cells.rs", 52, 28);
+const panicSite4 = Location.at("fixtures/src/std_cells.rs", 53, 43);
+const panicSite5 = Location.at("fixtures/src/std_cells.rs", 54, 51);
+const panicSite6 = Location.at("fixtures/src/std_cells.rs", 58, 38);
+const panicSite7 = Location.at("fixtures/src/std_cells.rs", 58, 17);
+const panicSite8 = Location.at("fixtures/src/std_cells.rs", 59, 17);
+const panicSite9 = Location.at("fixtures/src/std_cells.rs", 66, 49);
+const panicSite10 = Location.at("fixtures/src/std_cells.rs", 67, 9);
+const panicSite11 = Location.at("fixtures/src/std_cells.rs", 70, 48);
+const panicSite12 = Location.at("fixtures/src/std_cells.rs", 73, 34);
+const panicSite13 = Location.at("fixtures/src/std_cells.rs", 75, 22);
+const panicSite14 = Location.at("fixtures/src/std_cells.rs", 75, 5);
+const panicSite15 = Location.at("fixtures/src/std_cells.rs", 77, 23);
+const panicSite16 = Location.at("fixtures/src/std_cells.rs", 78, 38);
+const panicSite17 = Location.at("fixtures/src/std_cells.rs", 78, 63);
 function dropGlue0(value: Rc<number>): void {
 	Rc.drop(value);
 }
@@ -75,7 +94,7 @@ export function main(): undefined {
 			let value!: Ref<number>;
 			let patternValue: Option<Ref<number>> = Rc.getMutRef(shared);
 			if (true && patternValue !== null && (value = patternValue, true)) {
-				value.v = I32.add(value.v, 1);
+				value.v = I32.add(value.v, 1, panicSite0);
 			}
 			const other: Rc<number> = Rc.Clone<number>().clone(shared);
 			let live2 = true;
@@ -113,7 +132,7 @@ export function main(): undefined {
 					}]);
 					print(v2);
 					const place: Ref<number> = Rc.makeMutRef(shared, I32.Clone);
-					place.v = I32.add(place.v, 10);
+					place.v = I32.add(place.v, 10, panicSite1);
 					let v3!: Arguments;
 					const args5: [Rc<number>, Rc<number>] = [shared, other] satisfies [Rc<number>, Rc<number>];
 					const args6: Argument[] = [Fmt.arg(args5[0], Rc.Display(I32.Display).fmt), Fmt.arg(args5[1], Rc.Display(I32.Display).fmt)] satisfies Argument[];
@@ -353,15 +372,15 @@ export function main(): undefined {
 											] satisfies number[]);
 											const previous: number[] = RefCell.replaceWith(refcell, (values: number[]): number[] => {
 												return Iter.collectVec(Iter.map(Vec.iter(values), (value3: number): number => {
-													return I32.mul(value3, 2);
+													return I32.mul(value3, 2, panicSite2);
 												}));
-											});
+											}, panicSite3);
 											let tmp!: BorrowRef<number[]> | undefined;
 											{
 												let unwound = false;
 												try {
 													let v11!: Arguments;
-													const t: BorrowRef<number[]> = RefCell.borrow(refcell);
+													const t: BorrowRef<number[]> = RefCell.borrow(refcell, panicSite4);
 													tmp = t;
 													const args21: [BorrowRef<number[]>, number[]] = [t, previous] satisfies [BorrowRef<number[]>, number[]];
 													const args22: Argument[] = [Fmt.arg(args21[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args21[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -413,7 +432,7 @@ export function main(): undefined {
 												try {
 													let v12!: Arguments;
 													const s: number[] = RefCell.take(refcell, Vec.Default<number>());
-													const t2: BorrowRef<number[]> = RefCell.borrow(refcell);
+													const t2: BorrowRef<number[]> = RefCell.borrow(refcell, panicSite5);
 													tmp2 = t2;
 													const args23: [number[], BorrowRef<number[]>] = [s, t2] satisfies [number[], BorrowRef<number[]>];
 													const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args23[1], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -466,9 +485,9 @@ export function main(): undefined {
 												try {
 													let v13!: Arguments;
 													const s2: number = RefCell.replaceWithRef(counter, (value4: Ref<number>): number => {
-														return I32.Add.add(value4.v, 4);
-													});
-													const t3: BorrowRef<number> = RefCell.borrow(counter);
+														return I32.Add.add(value4.v, 4, panicSite6);
+													}, panicSite7);
+													const t3: BorrowRef<number> = RefCell.borrow(counter, panicSite8);
 													tmp3 = t3;
 													const args25: [number, BorrowRef<number>] = [s2, t3] satisfies [number, BorrowRef<number>];
 													const args26: Argument[] = [Fmt.arg(args25[0], I32.Display.fmt), Fmt.arg(args25[1], BorrowRef.Display(I32.Display).fmt)] satisfies Argument[];
@@ -518,7 +537,7 @@ export function main(): undefined {
 												name: Fmt.display("cell", Str.Display.fmt),
 												level: 3
 											} satisfies Config);
-											const held: BorrowRefMut<Config> = RefCell.borrowMut(configCell);
+											const held: BorrowRefMut<Config> = RefCell.borrowMut(configCell, panicSite9);
 											let s3!: (arg0: Config) => Ref<number>;
 											let live5 = true;
 											{
@@ -553,7 +572,7 @@ export function main(): undefined {
 											{
 												let unwound5 = false;
 												try {
-													level.v = U32.add(level.v, 1);
+													level.v = U32.add(level.v, 1, panicSite10);
 												} catch (thrown5) {
 													unwound5 = true;
 													unwinding(thrown5, () => {
@@ -566,7 +585,7 @@ export function main(): undefined {
 													}
 												}
 											}
-											const held2: BorrowRefMut<Config> = RefCell.borrowMut(configCell);
+											const held2: BorrowRefMut<Config> = RefCell.borrowMut(configCell, panicSite11);
 											let s4!: (arg0: Config) => Ref<string>;
 											let live6 = true;
 											{
@@ -620,7 +639,7 @@ export function main(): undefined {
 												let unwound8 = false;
 												try {
 													let v14!: Arguments;
-													const t4: BorrowRef<Config> = RefCell.borrow(configCell);
+													const t4: BorrowRef<Config> = RefCell.borrow(configCell, panicSite12);
 													tmp4 = t4;
 													const args27: [BorrowRef<Config>] = [t4] satisfies [BorrowRef<Config>];
 													const args28: Argument[] = [Fmt.arg(args27[0], BorrowRef.Debug(impl1).fmt)] satisfies Argument[];
@@ -653,10 +672,10 @@ export function main(): undefined {
 												}
 											}
 											let mutex: Mutex<number> = Mutex.new(3);
-											const place5: Ref<number> = Result.unwrap(Mutex.getMutRef(mutex), PoisonError.Debug);
-											place5.v = I32.add(place5.v, 1);
+											const place5: Ref<number> = Result.unwrap(Mutex.getMutRef(mutex), PoisonError.Debug, panicSite13);
+											place5.v = I32.add(place5.v, 1, panicSite14);
 											let guarded: Mutex<Config> = Mutex.new(impl2.default());
-											const place6: Config = Result.unwrap(Mutex.getMut(guarded), PoisonError.Debug);
+											const place6: Config = Result.unwrap(Mutex.getMut(guarded), PoisonError.Debug, panicSite15);
 											const string_4: Ref<string> = ref(() => {
 												return place6.name;
 											}, (value7: string) => {
@@ -674,7 +693,7 @@ export function main(): undefined {
 													{
 														let unwound9 = false;
 														try {
-															v16 = Result.unwrap(operand, PoisonError.Debug);
+															v16 = Result.unwrap(operand, PoisonError.Debug, panicSite16);
 														} catch (thrown9) {
 															unwound9 = true;
 															unwinding(thrown9, () => {
@@ -699,7 +718,7 @@ export function main(): undefined {
 													{
 														let unwound10 = false;
 														try {
-															v17 = Result.unwrap(operand2, PoisonError.Debug);
+															v17 = Result.unwrap(operand2, PoisonError.Debug, panicSite17);
 														} catch (thrown10) {
 															unwound10 = true;
 															unwinding(thrown10, () => {

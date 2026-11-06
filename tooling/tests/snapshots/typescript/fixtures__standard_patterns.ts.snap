@@ -1,8 +1,24 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, Usize, Str, Fmt, print, Vec, some, panicLiteral, unwinding, Option, Tuple, ref, RefRecord, deref as mirrorDeref, Rc, HashMap, BTreeMap, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, U32, Usize, Str, Fmt, print, Vec, some, panicLiteral, unwinding, Option, Tuple, ref, RefRecord, deref as mirrorDeref, Rc, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Entry, BTreeEntry, Hasher, RandomState } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/standard_patterns.rs", 24, 46);
+const panicSite1 = Location.at("fixtures/src/standard_patterns.rs", 84, 17);
+const panicSite2 = Location.at("fixtures/src/standard_patterns.rs", 88, 17);
+const panicSite3 = Location.at("fixtures/src/standard_patterns.rs", 106, 5);
+const panicSite4 = Location.at("fixtures/src/standard_patterns.rs", 107, 5);
+const panicSite5 = Location.at("fixtures/src/standard_patterns.rs", 114, 9);
+const panicSite6 = Location.at("fixtures/src/standard_patterns.rs", 116, 12);
+const panicSite7 = Location.at("fixtures/src/standard_patterns.rs", 125, 21);
+const panicSite8 = Location.at("fixtures/src/standard_patterns.rs", 125, 13);
+const panicSite9 = Location.at("fixtures/src/standard_patterns.rs", 132, 40);
+const panicSite10 = Location.at("fixtures/src/standard_patterns.rs", 146, 5);
+const panicSite11 = Location.at("fixtures/src/standard_patterns.rs", 147, 5);
+const panicSite12 = Location.at("fixtures/src/standard_patterns.rs", 153, 5);
+const panicSite13 = Location.at("fixtures/src/standard_patterns.rs", 161, 5);
+const panicSite14 = Location.at("fixtures/src/standard_patterns.rs", 214, 38);
 function dropGlue0(value: Key): void {
 	drop(value);
 }
@@ -57,7 +73,7 @@ export const impl0 = { fmt: (arg0: Key, arg1: Formatter) => {
 	return fmt(arg0, arg1);
 } };
 export function eq(self: Key, other: Key): boolean {
-	return Str.PartialEq.eq(self[0], other[0]);
+	return RefRecord.sharedPartialEq(Str.PartialEq).eq(self[0], other[0]);
 }
 export const impl2 = { eq: (arg0: Key, arg1: Key) => {
 	return eq(arg0, arg1);
@@ -108,7 +124,7 @@ export function drop(self: Key): undefined {
 	return;
 }
 function tally(words: string[]): [string, number][] {
-	let counts: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
+	let counts: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, RefRecord.sharedPartialEq(Str.PartialEq), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -130,7 +146,7 @@ function tally(words: string[]): [string, number][] {
 		if (!matched && true && HashMap.isOccupied(patternValue) && (occupied = patternValue, true)) {
 			matched = true;
 			const place: Ref<number> = HashMap.occupiedGetMut(occupied);
-			place.v = Usize.add(place.v, 1);
+			place.v = Usize.add(place.v, 1, panicSite0);
 		}
 		let vacant!: Entry<string, number>;
 		if (!matched && true && !HashMap.isOccupied(patternValue) && (vacant = patternValue, true)) {
@@ -142,7 +158,7 @@ function tally(words: string[]): [string, number][] {
 		}
 	}
 	let sorted: [string, number][] = Iter.collectVec(HashMap.intoIter(counts));
-	Vec.sort(sorted, Tuple.PartialOrd<[string, number]>([Str.PartialOrd, Usize.PartialOrd]), {
+	Vec.sort(sorted, Tuple.PartialOrd<[string, number]>([RefRecord.sharedPartialOrd(Str.PartialOrd), Usize.PartialOrd]), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -694,7 +710,7 @@ function treeEntries(): undefined {
 						try {
 							matched = true;
 							const place: Ref<number> = BTreeMap.occupiedGetMut(occupied);
-							place.v = U32.add(place.v, 1);
+							place.v = U32.add(place.v, 1, panicSite1);
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {
@@ -717,7 +733,7 @@ function treeEntries(): undefined {
 							matched = true;
 							live = false;
 							const value: Ref<number> = BTreeMap.orInsert(vacant, 1);
-							value.v = U32.add(value.v, 10);
+							value.v = U32.add(value.v, 10, panicSite2);
 						} catch (thrown2) {
 							unwound2 = true;
 							unwinding(thrown2, () => {
@@ -942,9 +958,9 @@ function bumpRest(held: number[]): number {
 	}, (value: number) => {
 		return Vec.setIndex(held, 0, value);
 	}), true) && (rest2 = Vec.arrayViewMut(held, 1, held.length - 0), true) && true && (rest = rest2, true) && true;
-	first.v = I32.add(first.v, 1);
-	const index = Vec.indexMut(rest, 0);
-	index.v = I32.add(index.v, 10);
+	first.v = I32.add(first.v, 1, panicSite3);
+	const index = Vec.indexMut(rest, 0, panicSite4);
+	index.v = I32.add(index.v, 10, panicSite4);
 	return Vec.len(rest);
 }
 function doubledMiddle(held: number[]): undefined {
@@ -959,10 +975,10 @@ function doubledMiddle(held: number[]): undefined {
 	const slice: number[] = middle;
 	loop: for (const item of Vec.iterMut(Vec.sliceMut(slice, 0, Vec.len(slice)))) {
 		const value2: Ref<number> = item;
-		value2.v = I32.mul(value2.v, 2);
+		value2.v = I32.mul(value2.v, 2, panicSite5);
 	}
 	const slice2: number[] = middle;
-	Vec.swap(Vec.sliceMut(slice2, 0, Vec.len(slice2)), 0, 2);
+	Vec.swap(Vec.sliceMut(slice2, 0, Vec.len(slice2)), 0, 2, panicSite6);
 	last.v = 0;
 	return;
 }
@@ -989,7 +1005,7 @@ function sortedTail(held: number[]): number {
 			});
 			const slice2: number[] = tail;
 			Vec.reverse(Vec.sliceMut(slice2, 0, Vec.len(slice2)));
-			return I32.Add.add(head.v, Vec.index(tail, 0));
+			return I32.Add.add(head.v, Vec.index(tail, 0, panicSite7), panicSite8);
 		}
 	}
 	if (!matched && true && held.length >= 0) {
@@ -1000,7 +1016,7 @@ function sortedTail(held: number[]): number {
 }
 function summed(values: number[] | SliceMut<number>): number {
 	Iter.forEach(Vec.iterMut(values), (value: Ref<number>): undefined => {
-		value.v = I32.add(value.v, 1);
+		value.v = I32.add(value.v, 1, panicSite9);
 		return;
 	});
 	return Iter.sum(Vec.iter(values), I32);
@@ -1113,8 +1129,8 @@ function restArrays(): undefined {
 	}, (value: number) => {
 		return Vec.setIndex(owned, 0, value);
 	}), true) && (rest = Vec.arrayViewMut(owned, 1, owned.length - 0), true) && true && (tail = rest, true) && true;
-	head.v = I32.add(head.v, 1);
-	Vec.indexMut(tail, 1).v = 99;
+	head.v = I32.add(head.v, 1, panicSite10);
+	Vec.indexMut(tail, 1, panicSite11).v = 99;
 	const slice: number[] = tail;
 	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
 	const total: number = summed(Vec.sliceMut(slice2, 0, Vec.len(slice2)));
@@ -1155,7 +1171,7 @@ function restArrays(): undefined {
 	}, (value2: number) => {
 		return pair[0] = value2;
 	}), true) && (second = pair[1], true);
-	first.v = I32.add(first.v, second);
+	first.v = I32.add(first.v, second, panicSite12);
 	let v5!: Arguments;
 	const args9: [[number, number]] = [pair] satisfies [[number, number]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
@@ -1249,7 +1265,7 @@ function restArrays(): undefined {
 				return Vec.setIndex(Vec.index(patternValue, 0), 0, value3);
 			}), true) && (rest2 = Vec.arrayViewMut(Vec.index(patternValue, 0), 1, Vec.index(patternValue, 0).length - 0), true) && true && (row = rest2, true) && true;
 			corner.v = 0;
-			Vec.indexMut(row, 1).v = 7;
+			Vec.indexMut(row, 1, panicSite13).v = 7;
 			let v7!: Arguments;
 			const args13: [number[][]] = [grid] satisfies [number[][]];
 			const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -1366,7 +1382,7 @@ function shared(value: Rc<[number, string]>): number {
 			let derefed4!: [number, string];
 			if (!matched && true && (derefed3 = value, derefed4 = derefed3.value, true) && true && (count = derefed4[0], true) && (text = derefed4[1], true)) {
 				matched = true;
-				return Usize.Add.add(Usize.cast(count, "u8"), Str.len(text));
+				return Usize.Add.add(Usize.cast(count, "u8"), Str.len(text), panicSite14);
 			}
 			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		} catch (thrown) {

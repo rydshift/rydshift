@@ -1,8 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Bool, Str, Fmt, Closure, format, print, Vec, Mem, some, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, Rc, Iter, Future, Waker, Context } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U32, Usize, Bool, Str, Fmt, Closure, format, print, Vec, Mem, some, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, Rc, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, Poll, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/generic_drops.rs", 250, 9);
+const panicSite1 = Location.at("fixtures/src/generic_drops.rs", 272, 9);
+const panicSite2 = Location.at("fixtures/src/generic_drops.rs", 289, 16);
+const panicSite3 = Location.at("fixtures/src/generic_drops.rs", 297, 53);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -514,7 +519,7 @@ function pairFirst<
 function copies<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): [T, T] {
 	return [dictionary1.clone(value), dictionary1.clone(value)] satisfies [T, T];
 }
@@ -1453,7 +1458,7 @@ function drain<
 						{
 							let unwound = false;
 							try {
-								count = Usize.add(count, 1);
+								count = Usize.add(count, 1, panicSite0);
 								let v!: Arguments;
 								const args: [number] = [count] satisfies [number];
 								const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -1604,7 +1609,7 @@ export function next(self: Countdown): Option<Noisy> {
 	if (U32.PartialEq.eq(self[0], 0)) {
 		return null;
 	}
-	self[0] = U32.sub(self[0], 1);
+	self[0] = U32.sub(self[0], 1, panicSite1);
 	const c: boolean = U32.PartialEq.eq(self[0], 0);
 	let v3!: string;
 	if (c) {
@@ -1665,7 +1670,7 @@ function addAndDrop<
 	T,
 	Associated0
 >(left: T, right: T, dictionary1: {
-	readonly add: (left: T, right: T) => Associated0;
+	readonly add: (left: T, right: T, at?: Location) => Associated0;
 } & {
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: T) => void): undefined {
@@ -1680,7 +1685,7 @@ function addAndDrop<
 					live = false;
 					const s: T = left;
 					live2 = false;
-					const _sum: Associated0 = dictionary1.add(s, right);
+					const _sum: Associated0 = dictionary1.add(s, right, panicSite2);
 					{
 						let unwound = false;
 						try {
@@ -1747,7 +1752,7 @@ function blockOn<
 	F,
 	Associated0
 >(future: F, dictionary1: {
-	readonly poll: (value: F | (F | Ref<F>), right: Context) => Poll<Associated0>;
+	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
 } & {
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: F) => void): Associated0 {
@@ -1774,7 +1779,7 @@ function blockOn<
 					loop: while (true) {
 						let value2!: Associated0;
 						let live3 = false;
-						let patternValue: Poll<Associated0> = dictionary1.poll(future2, context);
+						let patternValue: Poll<Associated0> = dictionary1.poll(future2, context, panicSite3);
 						if (true && patternValue.tag === "Ready" && (value2 = patternValue[0], live3 = true, true)) {
 							{
 								let unwound = false;
@@ -1848,7 +1853,7 @@ function runAndDrop<
 	F,
 	Associated0
 >(future: F, dictionary1: {
-	readonly poll: (value: F | (F | Ref<F>), right: Context) => Poll<Associated0>;
+	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
 } & {
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: F) => void): undefined {
@@ -2948,15 +2953,15 @@ export function main(): undefined {
 																																					runAndDrop(Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, Noisy, Context> {
 																																						return { 0: "output" } satisfies Noisy;
 																																					}), {
-																																						...{ poll: (value: Future<Noisy> | Ref<Future<Noisy>>, right: Context) => {
-																																							return Future.Future.poll(value, deref(right));
+																																						...{ poll: (value: Future<Noisy> | Ref<Future<Noisy>>, right: Context, at?: Location) => {
+																																							return Future.Future.poll(value, deref(right), at);
 																																						} },
 																																						Output_drop: dropGlue4
 																																					});
 																																					runAndDrop(Future.fromCoroutine(function* (_taskContext2: Context): Generator<undefined, number, Context> {
 																																						return 5;
-																																					}), { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-																																						return Future.Future.poll(value, deref(right));
+																																					}), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+																																						return Future.Future.poll(value, deref(right), at);
 																																					} });
 																																					throughFactory({} satisfies NoisyFactory, impl10);
 																																					print(Fmt.compose(["end of main\n"], [], []));

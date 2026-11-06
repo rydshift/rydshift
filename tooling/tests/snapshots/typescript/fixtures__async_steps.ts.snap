@@ -1,8 +1,22 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Bool, Str, Fmt, print, some, panicLiteral, unwinding, Range, ref, deref, Future, Waker, Context } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, Bool, Str, Fmt, print, some, panicLiteral, unwinding, Range, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/async_steps.rs", 43, 5);
+const panicSite1 = Location.at("fixtures/src/async_steps.rs", 54, 35);
+const panicSite2 = Location.at("fixtures/src/async_steps.rs", 55, 9);
+const panicSite3 = Location.at("fixtures/src/async_steps.rs", 63, 19);
+const panicSite4 = Location.at("fixtures/src/async_steps.rs", 74, 39);
+const panicSite5 = Location.at("fixtures/src/async_steps.rs", 80, 34);
+const panicSite6 = Location.at("fixtures/src/async_steps.rs", 81, 36);
+const panicSite7 = Location.at("fixtures/src/async_steps.rs", 81, 57);
+const panicSite8 = Location.at("fixtures/src/async_steps.rs", 82, 48);
+const panicSite9 = Location.at("fixtures/src/async_steps.rs", 82, 69);
+const panicSite10 = Location.at("fixtures/src/async_steps.rs", 84, 50);
+const panicSite11 = Location.at("fixtures/src/async_steps.rs", 86, 51);
+const panicSite12 = Location.at("fixtures/src/async_steps.rs", 89, 34);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -125,7 +139,7 @@ function add(left: number, right: number): Future<number> {
 		{
 			let unwound = false;
 			try {
-				return U32.Add.add(left3, right3);
+				return U32.Add.add(left3, right3, panicSite0);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -162,13 +176,13 @@ function sumTo(limit: number): Future<number> {
 						matched2 = true;
 						let polled!: Poll<number>;
 						while (true) {
-							polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-								return Future.Future.poll(value, deref(right));
+							polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+								return Future.Future.poll(value, deref(right), at);
 							} }.poll(ref(() => {
 								return __awaitee;
 							}, (value: Future<number>) => {
 								__awaitee = value;
-							}), _taskContext);
+							}), _taskContext, panicSite1);
 							if (polled.tag !== "Pending") {
 								break;
 							}
@@ -180,7 +194,7 @@ function sumTo(limit: number): Future<number> {
 						v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
 					total = v;
-					index = U32.add(index, 1);
+					index = U32.add(index, 1, panicSite2);
 				}
 				return total;
 			} catch (thrown) {
@@ -215,13 +229,13 @@ function chosen(flag: boolean): Future<string> {
 						matched3 = true;
 						let polled2!: Poll<number>;
 						while (true) {
-							polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-								return Future.Future.poll(value, deref(right));
+							polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+								return Future.Future.poll(value, deref(right), at);
 							} }.poll(ref(() => {
 								return __awaitee2;
 							}, (value2: Future<number>) => {
 								__awaitee2 = value2;
-							}), _taskContext);
+							}), _taskContext, panicSite3);
 							if (polled2.tag !== "Pending") {
 								break;
 							}
@@ -298,13 +312,13 @@ function matched(value: Option<number>): Future<number> {
 				matched3 = true;
 				let polled!: Poll<number>;
 				while (true) {
-					polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-						return Future.Future.poll(value, deref(right));
+					polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+						return Future.Future.poll(value, deref(right), at);
 					} }.poll(ref(() => {
 						return __awaitee;
 					}, (value4: Future<number>) => {
 						__awaitee = value4;
-					}), _taskContext);
+					}), _taskContext, panicSite4);
 					if (polled.tag !== "Pending") {
 						break;
 					}
@@ -335,13 +349,13 @@ export function mainFuture(): Future<undefined> {
 					matched2 = true;
 					let polled!: Poll<number>;
 					while (true) {
-						polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-							return Future.Future.poll(value, deref(right));
+						polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+							return Future.Future.poll(value, deref(right), at);
 						} }.poll(ref(() => {
 							return __awaitee;
 						}, (value: Future<number>) => {
 							__awaitee = value;
-						}), _taskContext);
+						}), _taskContext, panicSite5);
 						if (polled.tag !== "Pending") {
 							break;
 						}
@@ -390,13 +404,13 @@ export function mainFuture(): Future<undefined> {
 					matched3 = true;
 					let polled2!: Poll<string>;
 					while (true) {
-						polled2 = { poll: (value: Future<string> | Ref<Future<string>>, right: Context) => {
-							return Future.Future.poll(value, deref(right));
+						polled2 = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+							return Future.Future.poll(value, deref(right), at);
 						} }.poll(ref(() => {
 							return __awaitee2;
 						}, (value2: Future<string>) => {
 							__awaitee2 = value2;
-						}), _taskContext);
+						}), _taskContext, panicSite6);
 						if (polled2.tag !== "Pending") {
 							break;
 						}
@@ -431,13 +445,13 @@ export function mainFuture(): Future<undefined> {
 					matched4 = true;
 					let polled3!: Poll<string>;
 					while (true) {
-						polled3 = { poll: (value: Future<string> | Ref<Future<string>>, right: Context) => {
-							return Future.Future.poll(value, deref(right));
+						polled3 = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+							return Future.Future.poll(value, deref(right), at);
 						} }.poll(ref(() => {
 							return __awaitee3;
 						}, (value3: Future<string>) => {
 							__awaitee3 = value3;
-						}), _taskContext);
+						}), _taskContext, panicSite7);
 						if (polled3.tag !== "Pending") {
 							break;
 						}
@@ -497,13 +511,13 @@ export function mainFuture(): Future<undefined> {
 			matched5 = true;
 			let polled4!: Poll<number>;
 			while (true) {
-				polled4 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-					return Future.Future.poll(value, deref(right));
+				polled4 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee4;
 				}, (value4: Future<number>) => {
 					__awaitee4 = value4;
-				}), _taskContext);
+				}), _taskContext, panicSite8);
 				if (polled4.tag !== "Pending") {
 					break;
 				}
@@ -523,13 +537,13 @@ export function mainFuture(): Future<undefined> {
 			matched6 = true;
 			let polled5!: Poll<number>;
 			while (true) {
-				polled5 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-					return Future.Future.poll(value, deref(right));
+				polled5 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee5;
 				}, (value5: Future<number>) => {
 					__awaitee5 = value5;
-				}), _taskContext);
+				}), _taskContext, panicSite9);
 				if (polled5.tag !== "Pending") {
 					break;
 				}
@@ -582,13 +596,13 @@ export function mainFuture(): Future<undefined> {
 						matched7 = true;
 						let polled6!: Poll<number>;
 						while (true) {
-							polled6 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-								return Future.Future.poll(value, deref(right));
+							polled6 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+								return Future.Future.poll(value, deref(right), at);
 							} }.poll(ref(() => {
 								return __awaitee6;
 							}, (value6: Future<number>) => {
 								__awaitee6 = value6;
-							}), _taskContext);
+							}), _taskContext, panicSite10);
 							if (polled6.tag !== "Pending") {
 								break;
 							}
@@ -652,13 +666,13 @@ export function mainFuture(): Future<undefined> {
 					matched8 = true;
 					let polled7!: Poll<number>;
 					while (true) {
-						polled7 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-							return Future.Future.poll(value, deref(right));
+						polled7 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+							return Future.Future.poll(value, deref(right), at);
 						} }.poll(ref(() => {
 							return __awaitee7;
 						}, (value7: Future<number>) => {
 							__awaitee7 = value7;
-						}), _taskContext);
+						}), _taskContext, panicSite11);
 						if (polled7.tag !== "Pending") {
 							break;
 						}
@@ -701,9 +715,9 @@ export function mainFuture(): Future<undefined> {
 			let unwound6 = false;
 			try {
 				let context: Context = Context.fromWaker(Waker.noop());
-				const polled8: Poll<number> = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-					return Future.Future.poll(value, deref(right));
-				} }.poll(future, context);
+				const polled8: Poll<number> = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+					return Future.Future.poll(value, deref(right), at);
+				} }.poll(future, context, panicSite12);
 				let v13!: Arguments;
 				const args11: [boolean] = [deref(polled8).tag === "Pending"] satisfies [boolean];
 				const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];

@@ -1,8 +1,36 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, format, print, Vec, some, unwrapSome, panicLiteral, unwinding, Option, Range, RefCell, BorrowRef, BorrowRefMut, HashMap, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, OrderingType, RandomState } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, Range, RefCell, BorrowRef, BorrowRefMut, HashMap, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, RandomState } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/temporary_scopes.rs", 19, 14);
+const panicSite1 = Location.at("fixtures/src/temporary_scopes.rs", 20, 15);
+const panicSite2 = Location.at("fixtures/src/temporary_scopes.rs", 22, 17);
+const panicSite3 = Location.at("fixtures/src/temporary_scopes.rs", 23, 26);
+const panicSite4 = Location.at("fixtures/src/temporary_scopes.rs", 23, 20);
+const panicSite5 = Location.at("fixtures/src/temporary_scopes.rs", 24, 15);
+const panicSite6 = Location.at("fixtures/src/temporary_scopes.rs", 26, 40);
+const panicSite7 = Location.at("fixtures/src/temporary_scopes.rs", 30, 23);
+const panicSite8 = Location.at("fixtures/src/temporary_scopes.rs", 31, 11);
+const panicSite9 = Location.at("fixtures/src/temporary_scopes.rs", 31, 50);
+const panicSite10 = Location.at("fixtures/src/temporary_scopes.rs", 37, 18);
+const panicSite11 = Location.at("fixtures/src/temporary_scopes.rs", 41, 11);
+const panicSite12 = Location.at("fixtures/src/temporary_scopes.rs", 46, 35);
+const panicSite13 = Location.at("fixtures/src/temporary_scopes.rs", 49, 27);
+const panicSite14 = Location.at("fixtures/src/temporary_scopes.rs", 50, 51);
+const panicSite15 = Location.at("fixtures/src/temporary_scopes.rs", 55, 20);
+const panicSite16 = Location.at("fixtures/src/temporary_scopes.rs", 56, 20);
+const panicSite17 = Location.at("fixtures/src/temporary_scopes.rs", 58, 19);
+const panicSite18 = Location.at("fixtures/src/temporary_scopes.rs", 66, 17);
+const panicSite19 = Location.at("fixtures/src/temporary_scopes.rs", 73, 5);
+const panicSite20 = Location.at("fixtures/src/temporary_scopes.rs", 79, 9);
+const panicSite21 = Location.at("fixtures/src/temporary_scopes.rs", 80, 18);
+const panicSite22 = Location.at("fixtures/src/temporary_scopes.rs", 83, 15);
+const panicSite23 = Location.at("fixtures/src/temporary_scopes.rs", 114, 11);
+const panicSite24 = Location.at("fixtures/src/temporary_scopes.rs", 123, 15);
+const panicSite25 = Location.at("fixtures/src/temporary_scopes.rs", 131, 36);
+const panicSite26 = Location.at("fixtures/src/temporary_scopes.rs", 144, 15);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -36,7 +64,7 @@ function conditionThenMutate(items: RefCell<number[]>): undefined {
 	{
 		let unwound = false;
 		try {
-			const t: BorrowRef<number[]> = RefCell.borrow(items);
+			const t: BorrowRef<number[]> = RefCell.borrow(items, panicSite0);
 			tmp = t;
 			v = Vec.isEmpty(t.v);
 		} catch (thrown) {
@@ -60,7 +88,7 @@ function conditionThenMutate(items: RefCell<number[]>): undefined {
 		{
 			let unwound2 = false;
 			try {
-				const t2: BorrowRefMut<number[]> = RefCell.borrowMut(items);
+				const t2: BorrowRefMut<number[]> = RefCell.borrowMut(items, panicSite1);
 				tmp2 = t2;
 				Vec.push(t2.v, 1);
 			} catch (thrown2) {
@@ -86,10 +114,9 @@ function conditionThenMutate(items: RefCell<number[]>): undefined {
 		{
 			let unwound3 = false;
 			try {
-				const t3: BorrowRef<number[]> = RefCell.borrow(items);
+				const t3: BorrowRef<number[]> = RefCell.borrow(items, panicSite2);
 				tmp3 = t3;
-				const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Vec.len(t3.v), 3);
-				v2 = false || ordering === "Less";
+				v2 = Cmp.lt(Usize.PartialOrd, Vec.len(t3.v), 3);
 			} catch (thrown3) {
 				unwound3 = true;
 				unwinding(thrown3, () => {
@@ -112,9 +139,9 @@ function conditionThenMutate(items: RefCell<number[]>): undefined {
 			{
 				let unwound4 = false;
 				try {
-					const t4: BorrowRef<number[]> = RefCell.borrow(items);
+					const t4: BorrowRef<number[]> = RefCell.borrow(items, panicSite3);
 					tmp4 = t4;
-					v3 = I32.Add.add(I32.cast(Vec.len(t4.v), "usize"), 1);
+					v3 = I32.Add.add(I32.cast(Vec.len(t4.v), "usize"), 1, panicSite4);
 				} catch (thrown4) {
 					unwound4 = true;
 					unwinding(thrown4, () => {
@@ -136,7 +163,7 @@ function conditionThenMutate(items: RefCell<number[]>): undefined {
 			{
 				let unwound5 = false;
 				try {
-					const t5: BorrowRefMut<number[]> = RefCell.borrowMut(items);
+					const t5: BorrowRefMut<number[]> = RefCell.borrowMut(items, panicSite5);
 					tmp5 = t5;
 					Vec.push(t5.v, next);
 				} catch (thrown5) {
@@ -164,7 +191,7 @@ function conditionThenMutate(items: RefCell<number[]>): undefined {
 		let unwound6 = false;
 		try {
 			let v4!: Arguments;
-			const t6: BorrowRef<number[]> = RefCell.borrow(items);
+			const t6: BorrowRef<number[]> = RefCell.borrow(items, panicSite6);
 			tmp6 = t6;
 			const args: [BorrowRef<number[]>] = [t6] satisfies [BorrowRef<number[]>];
 			const args2: Argument[] = [Fmt.arg(args[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -204,7 +231,7 @@ function earlyReturn(cache: RefCell<HashMap<string, number, RandomState>>, key: 
 	{
 		let unwound = false;
 		try {
-			const t: BorrowRef<HashMap<string, number, RandomState>> = RefCell.borrow(cache);
+			const t: BorrowRef<HashMap<string, number, RandomState>> = RefCell.borrow(cache, panicSite7);
 			tmp = t;
 			const try_: Option<number> = Option.copied(HashMap.get(t.v, key));
 			if (try_ === null) {
@@ -232,7 +259,7 @@ function earlyReturn(cache: RefCell<HashMap<string, number, RandomState>>, key: 
 	{
 		let unwound2 = false;
 		try {
-			const t2: BorrowRefMut<HashMap<string, number, RandomState>> = RefCell.borrowMut(cache);
+			const t2: BorrowRefMut<HashMap<string, number, RandomState>> = RefCell.borrowMut(cache, panicSite8);
 			tmp2 = t2;
 			const s: HashMap<string, number, RandomState> = t2.v;
 			let v2!: string;
@@ -251,7 +278,7 @@ function earlyReturn(cache: RefCell<HashMap<string, number, RandomState>>, key: 
 				debugHex: null
 			}]);
 			v2 = format(v3);
-			HashMap.insert(s, v2, I32.Add.add(found, 1));
+			HashMap.insert(s, v2, I32.Add.add(found, 1, panicSite9));
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -278,7 +305,7 @@ function returnInsideStatement(items: RefCell<number[]>, wanted: number): boolea
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRef<number[]> = RefCell.borrow(items);
+				const t: BorrowRef<number[]> = RefCell.borrow(items, panicSite10);
 				tmp = t;
 				v = Option.PartialEq(I32.PartialEq).eq(Option.copied(Vec.get(t.v, index)), some(wanted));
 			} catch (thrown) {
@@ -305,7 +332,7 @@ function returnInsideStatement(items: RefCell<number[]>, wanted: number): boolea
 	{
 		let unwound2 = false;
 		try {
-			const t2: BorrowRefMut<number[]> = RefCell.borrowMut(items);
+			const t2: BorrowRefMut<number[]> = RefCell.borrowMut(items, panicSite11);
 			tmp2 = t2;
 			Vec.push(t2.v, wanted);
 		} catch (thrown2) {
@@ -332,7 +359,7 @@ function closureTail(items: RefCell<number[]>): undefined {
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRefMut<number[]> = RefCell.borrowMut(items);
+				const t: BorrowRefMut<number[]> = RefCell.borrowMut(items, panicSite12);
 				tmp = t;
 				return Vec.push(t.v, value);
 			} catch (thrown) {
@@ -359,7 +386,7 @@ function closureTail(items: RefCell<number[]>): undefined {
 		{
 			let unwound2 = false;
 			try {
-				const t2: BorrowRef<number[]> = RefCell.borrow(items);
+				const t2: BorrowRef<number[]> = RefCell.borrow(items, panicSite13);
 				tmp2 = t2;
 				return Vec.len(t2.v);
 			} catch (thrown2) {
@@ -385,7 +412,7 @@ function closureTail(items: RefCell<number[]>): undefined {
 		try {
 			let v!: Arguments;
 			const s: number = length();
-			const t3: BorrowRef<number[]> = RefCell.borrow(items);
+			const t3: BorrowRef<number[]> = RefCell.borrow(items, panicSite14);
 			tmp3 = t3;
 			const args: [number, BorrowRef<number[]>] = [s, t3] satisfies [number, BorrowRef<number[]>];
 			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -441,7 +468,7 @@ function matchArms(items: RefCell<number[]>, pick2: number): number {
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRef<number[]> = RefCell.borrow(items);
+				const t: BorrowRef<number[]> = RefCell.borrow(items, panicSite15);
 				tmp = t;
 				return I32.cast(Vec.len(t.v), "usize");
 			} catch (thrown) {
@@ -467,7 +494,7 @@ function matchArms(items: RefCell<number[]>, pick2: number): number {
 		{
 			let unwound2 = false;
 			try {
-				const t2: BorrowRef<number[]> = RefCell.borrow(items);
+				const t2: BorrowRef<number[]> = RefCell.borrow(items, panicSite16);
 				tmp2 = t2;
 				return Iter.sum(Vec.iter(t2.v), I32);
 			} catch (thrown2) {
@@ -493,7 +520,7 @@ function matchArms(items: RefCell<number[]>, pick2: number): number {
 		{
 			let unwound3 = false;
 			try {
-				const t3: BorrowRefMut<number[]> = RefCell.borrowMut(items);
+				const t3: BorrowRefMut<number[]> = RefCell.borrowMut(items, panicSite17);
 				tmp3 = t3;
 				Vec.clear(t3.v);
 			} catch (thrown3) {
@@ -528,7 +555,7 @@ function dropOrder(): number {
 				try {
 					const t: Noisy = { 0: "temporary" } satisfies Noisy;
 					tmp = t;
-					v = I32.Add.add(Noisy.value(t), Noisy.value(kept));
+					v = I32.Add.add(Noisy.value(t), Noisy.value(kept), panicSite18);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -554,8 +581,7 @@ function dropOrder(): number {
 				try {
 					const t2: Noisy = { 0: "condition" } satisfies Noisy;
 					tmp2 = t2;
-					const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(Noisy.value(t2), 3);
-					v2 = false || ordering === "Greater";
+					v2 = Cmp.gt(I32.PartialOrd, Noisy.value(t2), 3);
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -605,10 +631,10 @@ function dropOrder(): number {
 			{
 				let unwound4 = false;
 				try {
-					const s: number = I32.Add.add(total, tail);
+					const s: number = I32.Add.add(total, tail, panicSite19);
 					const t4: Noisy = { 0: "returned" } satisfies Noisy;
 					tmp4 = t4;
-					return I32.Add.add(s, Noisy.value(t4));
+					return I32.Add.add(s, Noisy.value(t4), panicSite19);
 				} catch (thrown4) {
 					unwound4 = true;
 					unwinding(thrown4, () => {
@@ -641,16 +667,15 @@ function dropOrder(): number {
 function breakWithTemporary(items: RefCell<number[]>): number {
 	let rounds: number = 0;
 	loop: while (true) {
-		rounds = Usize.add(rounds, 1);
+		rounds = Usize.add(rounds, 1, panicSite20);
 		let v!: boolean;
 		let tmp!: BorrowRef<number[]> | undefined;
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRef<number[]> = RefCell.borrow(items);
+				const t: BorrowRef<number[]> = RefCell.borrow(items, panicSite21);
 				tmp = t;
-				const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Vec.len(t.v), 4);
-				v = false || ordering === "Greater";
+				v = Cmp.gt(Usize.PartialOrd, Vec.len(t.v), 4);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -667,19 +692,14 @@ function breakWithTemporary(items: RefCell<number[]>): number {
 				}
 			}
 		}
-		let b: boolean = v;
-		if (!b) {
-			const ordering2: Option<OrderingType> = Usize.PartialOrd.partialCmp(rounds, 10);
-			b = false || ordering2 === "Greater";
-		}
-		if (b) {
+		if (v || Cmp.gt(Usize.PartialOrd, rounds, 10)) {
 			break loop;
 		}
 		let tmp2!: BorrowRefMut<number[]> | undefined;
 		{
 			let unwound2 = false;
 			try {
-				const t2: BorrowRefMut<number[]> = RefCell.borrowMut(items);
+				const t2: BorrowRefMut<number[]> = RefCell.borrowMut(items, panicSite22);
 				tmp2 = t2;
 				Vec.push(t2.v, I32.cast(rounds, "usize"));
 			} catch (thrown2) {
@@ -874,7 +894,7 @@ export function main(): undefined {
 	{
 		let unwound = false;
 		try {
-			const t: BorrowRefMut<HashMap<string, number, RandomState>> = RefCell.borrowMut(cache);
+			const t: BorrowRefMut<HashMap<string, number, RandomState>> = RefCell.borrowMut(cache, panicSite23);
 			tmp = t;
 			HashMap.insert(t.v, Fmt.display("a", Str.Display.fmt), 1);
 		} catch (thrown) {
@@ -928,7 +948,7 @@ export function main(): undefined {
 		try {
 			let v2!: Arguments;
 			const s: Option<number> = earlyReturn(cache, "a!");
-			const t2: BorrowRef<HashMap<string, number, RandomState>> = RefCell.borrow(cache);
+			const t2: BorrowRef<HashMap<string, number, RandomState>> = RefCell.borrow(cache, panicSite24);
 			tmp2 = t2;
 			const args3: [Option<number>, number] = [s, HashMap.len(t2.v)] satisfies [Option<number>, number];
 			const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
@@ -1008,7 +1028,7 @@ export function main(): undefined {
 		let unwound3 = false;
 		try {
 			let v4!: Arguments;
-			const t3: BorrowRef<number[]> = RefCell.borrow(items);
+			const t3: BorrowRef<number[]> = RefCell.borrow(items, panicSite25);
 			tmp3 = t3;
 			const args7: [BorrowRef<number[]>] = [t3] satisfies [BorrowRef<number[]>];
 			const args8: Argument[] = [Fmt.arg(args7[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -1129,7 +1149,7 @@ export function main(): undefined {
 		try {
 			let v8!: Arguments;
 			const s2: number = breakWithTemporary(items);
-			const t4: BorrowRef<number[]> = RefCell.borrow(items);
+			const t4: BorrowRef<number[]> = RefCell.borrow(items, panicSite26);
 			tmp4 = t4;
 			const args15: [number, BorrowRef<number[]>] = [s2, t4] satisfies [number, BorrowRef<number[]>];
 			const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt), Fmt.arg(args15[1], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];

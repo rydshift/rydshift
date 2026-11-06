@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U64, Bool, Fmt, print, Vec, Cmp, Option, Result, ref, SystemTime, Duration } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U64, Bool, Fmt, print, Vec, Cmp, Option, Result, ref, SystemTime, Duration, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_times.rs", 27, 63);
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [Duration, Duration, boolean] = [
@@ -156,7 +158,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Duration, Duration] = [Duration.Sub.sub(total, Duration.fromMillis(500n)), Duration.Div.div(total, 4)] satisfies [Duration, Duration];
+	const args11: [Duration, Duration] = [Duration.Sub.sub(total, Duration.fromMillis(500n)), Duration.Div.div(total, 4, panicSite0)] satisfies [Duration, Duration];
 	const args12: Argument[] = [Fmt.arg(args11[0], Duration.Debug.fmt), Fmt.arg(args11[1], Duration.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",

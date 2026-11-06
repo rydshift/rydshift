@@ -1,9 +1,18 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { I32, U32, Usize, Bool, Str, Fmt, print, panicArguments, panicLiteral, unwinding, RangeInclusive, ref, RefRecord, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/async_borrows.rs", 118, 5);
+const panicSite0 = Location.at("fixtures/src/async_borrows.rs", 45, 53);
+const panicSite1 = Location.at("fixtures/src/async_borrows.rs", 55, 5);
+const panicSite2 = Location.at("fixtures/src/async_borrows.rs", 63, 5);
+const panicSite3 = Location.at("fixtures/src/async_borrows.rs", 83, 5);
+const panicSite4 = Location.at("fixtures/src/async_borrows.rs", 92, 9);
+const panicSite5 = Location.at("fixtures/src/async_borrows.rs", 105, 5);
+const panicSite6 = Location.at("fixtures/src/async_borrows.rs", 116, 5);
+const panicSite7 = Location.at("fixtures/src/async_borrows.rs", 118, 5);
+const panicSite8 = Location.at("fixtures/src/async_borrows.rs", 132, 25);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -56,7 +65,7 @@ function blockOn<
 	F,
 	Associated0
 >(future: F, dictionary1: {
-	readonly poll: (value: F | (F | Ref<F>), right: Context) => Poll<Associated0>;
+	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
 } & {
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: F) => void): Associated0 {
@@ -83,7 +92,7 @@ function blockOn<
 					loop: while (true) {
 						let value2!: Associated0;
 						let live3 = false;
-						let patternValue: Poll<Associated0> = dictionary1.poll(future2, context);
+						let patternValue: Poll<Associated0> = dictionary1.poll(future2, context, panicSite0);
 						if (true && patternValue.tag === "Ready" && (value2 = patternValue[0], live3 = true, true)) {
 							{
 								let unwound = false;
@@ -179,7 +188,7 @@ function mutableLocal(): Future<undefined> {
 		if (!matched) {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		borrowed.v = I32.add(borrowed.v, 4);
+		borrowed.v = I32.add(borrowed.v, 4, panicSite1);
 		let v!: Arguments;
 		const args: [number] = [value] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -228,7 +237,7 @@ function mutableField(): Future<undefined> {
 		if (!matched) {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		borrowed.v = U32.mul(borrowed.v, 2);
+		borrowed.v = U32.mul(borrowed.v, 2, panicSite2);
 		let v!: Arguments;
 		const args: [number, number] = [record.value, record.other] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -380,7 +389,7 @@ function borrowInStruct(): Future<undefined> {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const place: Ref<number> = held.value;
-		place.v = U32.add(place.v, 6);
+		place.v = U32.add(place.v, 6, panicSite3);
 		let v!: Arguments;
 		const args: [number] = [value] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -427,7 +436,7 @@ function borrowedLoop(): Future<undefined> {
 			if (!matched) {
 				panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
-			borrowed.v = I32.add(borrowed.v, amount);
+			borrowed.v = I32.add(borrowed.v, amount, panicSite4);
 			let v!: Arguments;
 			const args: [number, Ref<number>] = [amount, borrowed] satisfies [number, Ref<number>];
 			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], RefRecord.fmt(I32.Display).fmt)] satisfies Argument[];
@@ -539,7 +548,7 @@ function droppedSuspended(): Future<undefined> {
 						if (!matched) {
 							panicLiteral("internal error: entered unreachable code: no match arm matched");
 						}
-						borrowed.v = I32.add(borrowed.v, 1);
+						borrowed.v = I32.add(borrowed.v, 1, panicSite5);
 						let v2!: Arguments;
 						const args3: [string, Ref<number>] = [inner[0], borrowed] satisfies [string, Ref<number>];
 						const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], RefRecord.fmt(I32.Display).fmt)] satisfies Argument[];
@@ -659,7 +668,7 @@ function panicsWithBorrow(): Future<undefined> {
 						if (!matched) {
 							panicLiteral("internal error: entered unreachable code: no match arm matched");
 						}
-						borrowed.v = I32.add(borrowed.v, 2);
+						borrowed.v = I32.add(borrowed.v, 2, panicSite6);
 						let v2!: Arguments;
 						const args3: [string, Ref<number>] = [inner[0], borrowed] satisfies [string, Ref<number>];
 						const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], RefRecord.fmt(I32.Display).fmt)] satisfies Argument[];
@@ -689,7 +698,7 @@ function panicsWithBorrow(): Future<undefined> {
 							debugHex: null
 						}]);
 						print(v2);
-						panicArguments(Fmt.compose(["panic with async borrow"], [], []), panicSite0);
+						panicArguments(Fmt.compose(["panic with async borrow"], [], []), panicSite7);
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -717,20 +726,20 @@ function panicsWithBorrow(): Future<undefined> {
 	});
 }
 export function main(): undefined {
-	blockOn(mutableLocal(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
-		return Future.Future.poll(value, deref(right));
+	blockOn(mutableLocal(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+		return Future.Future.poll(value, deref(right), at);
 	} });
-	blockOn(mutableField(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
-		return Future.Future.poll(value, deref(right));
+	blockOn(mutableField(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+		return Future.Future.poll(value, deref(right), at);
 	} });
-	blockOn(sharedLocal(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
-		return Future.Future.poll(value, deref(right));
+	blockOn(sharedLocal(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+		return Future.Future.poll(value, deref(right), at);
 	} });
-	blockOn(borrowInStruct(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
-		return Future.Future.poll(value, deref(right));
+	blockOn(borrowInStruct(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+		return Future.Future.poll(value, deref(right), at);
 	} });
-	blockOn(borrowedLoop(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
-		return Future.Future.poll(value, deref(right));
+	blockOn(borrowedLoop(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+		return Future.Future.poll(value, deref(right), at);
 	} });
 	let future: Future<undefined> = droppedSuspended();
 	let live = true;
@@ -739,9 +748,9 @@ export function main(): undefined {
 		try {
 			let context: Context = Context.fromWaker(Waker.noop());
 			let v!: Arguments;
-			const args: [boolean] = [deref({ poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
-				return Future.Future.poll(value, deref(right));
-			} }.poll(future, context)).tag === "Pending"] satisfies [boolean];
+			const args: [boolean] = [deref({ poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+				return Future.Future.poll(value, deref(right), at);
+			} }.poll(future, context, panicSite8)).tag === "Pending"] satisfies [boolean];
 			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["suspended pending ", "\n"], args2, [{
 				arg: 0,
@@ -777,8 +786,8 @@ export function main(): undefined {
 	}
 }
 export function panicCaseBorrowLiveAfterSuspension(): undefined {
-	blockOn(panicsWithBorrow(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
-		return Future.Future.poll(value, deref(right));
+	blockOn(panicsWithBorrow(), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+		return Future.Future.poll(value, deref(right), at);
 	} }, (value: Future<undefined>): void => {
 		Future.drop(value);
 	});

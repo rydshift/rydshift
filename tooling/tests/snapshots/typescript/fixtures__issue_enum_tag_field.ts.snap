@@ -1,8 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U32, Bool, Str, Fmt, Formatter, format, print, Vec, panicLiteral, fieldRef } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Isize, U32, Bool, Str, Fmt, Formatter, format, print, Vec, panicLiteral, fieldRef, RefRecord, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/issue_enum_tag_field.rs", 29, 29);
+const panicSite1 = Location.at("fixtures/src/issue_enum_tag_field.rs", 31, 9);
+const panicSite2 = Location.at("fixtures/src/issue_enum_tag_field.rs", 33, 51);
 type Event = {
 	readonly tag: "Click";
 	tag2: number;
@@ -81,11 +85,11 @@ export function eq(self: Event, other: Event): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Click" && (__self0 = patternValue[0].tag2, true) && (__self1 = patternValue[0].x, true) && true && patternValue[1].tag === "Click" && (__arg10 = patternValue[1].tag2, true) && (__arg11 = patternValue[1].x, true)) {
 			matched = true;
-			v = U32.PartialEq.eq(__self0, __arg10) && I32.PartialEq.eq(__self1, __arg11);
+			v = RefRecord.sharedPartialEq(U32.PartialEq).eq(__self0, __arg10) && RefRecord.sharedPartialEq(I32.PartialEq).eq(__self1, __arg11);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Key" && (__self0_2 = patternValue[0].tag2, true) && true && patternValue[1].tag === "Key" && (__arg10_2 = patternValue[1].tag2, true)) {
 			matched = true;
-			v = Str.PartialEq.eq(__self0_2, __arg10_2);
+			v = RefRecord.sharedPartialEq(Str.PartialEq).eq(__self0_2, __arg10_2);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -211,14 +215,14 @@ export function main(): undefined {
 		}]);
 		print(v);
 	}
-	let changed: Event = impl1.clone(Vec.index(events, 0));
+	let changed: Event = impl1.clone(Vec.index(events, 0, panicSite0));
 	let tag!: Ref<number>;
 	let patternValue: Event = changed;
 	if (true && patternValue.tag === "Click" && (tag = fieldRef(patternValue, "tag2"), true)) {
-		tag.v = U32.add(tag.v, 1);
+		tag.v = U32.add(tag.v, 1, panicSite1);
 	}
 	let v2!: Arguments;
-	const args3: [Event, boolean] = [changed, eq(changed, Vec.index(events, 0))] satisfies [Event, boolean];
+	const args3: [Event, boolean] = [changed, eq(changed, Vec.index(events, 0, panicSite2))] satisfies [Event, boolean];
 	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",

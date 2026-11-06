@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Str, Fmt, format, print, Tuple } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Str, Fmt, format, print, Tuple, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/supertrait_paths.rs", 50, 9);
+const panicSite1 = Location.at("fixtures/src/supertrait_paths.rs", 63, 11);
 export function tag<Self>(self: Self, dictionary1: {
 	"name"(arg0: Self): string;
 }, dictionary2: {
@@ -36,7 +39,7 @@ export function describe<Self>(self: Self, dictionary1: {
 }, dictionary3: {
 	readonly clone: (value: Self) => Self;
 }, dictionary4: {
-	readonly clone: (value: Self) => Self;
+	readonly clone: (value: Self, at?: Location) => Self;
 }, dictionary5: {
 	readonly fmt: (value: Self, formatter: Formatter) => unknown;
 }, dictionary6: {
@@ -48,10 +51,10 @@ export function describe<Self>(self: Self, dictionary1: {
 		"size"(arg0: Self): number;
 	};
 	readonly Copy: {
-		readonly clone: (value: Self) => Self;
+		readonly clone: (value: Self, at?: Location) => Self;
 	};
 	readonly Clone: {
-		readonly clone: (value: Self) => Self;
+		readonly clone: (value: Self, at?: Location) => Self;
 	};
 	readonly Debug: {
 		readonly fmt: (value: Self, formatter: Formatter) => unknown;
@@ -148,9 +151,9 @@ export function impl9(supertrait0: {
 }, supertrait1: {
 	"size"(arg0: Cube): number;
 }, supertrait2: {
-	readonly clone: (value: Cube) => Cube;
+	readonly clone: (value: Cube, at?: Location) => Cube;
 }, supertrait3: {
-	readonly clone: (value: Cube) => Cube;
+	readonly clone: (value: Cube, at?: Location) => Cube;
 }, supertrait4: {
 	readonly fmt: (value: Cube, formatter: Formatter) => unknown;
 }): {
@@ -162,10 +165,10 @@ export function impl9(supertrait0: {
 		"size"(arg0: Cube): number;
 	};
 	readonly Copy: {
-		readonly clone: (value: Cube) => Cube;
+		readonly clone: (value: Cube, at?: Location) => Cube;
 	};
 	readonly Clone: {
-		readonly clone: (value: Cube) => Cube;
+		readonly clone: (value: Cube, at?: Location) => Cube;
 	};
 	readonly Debug: {
 		readonly fmt: (value: Cube, formatter: Formatter) => unknown;
@@ -184,7 +187,7 @@ export function impl9(supertrait0: {
 	return record2;
 }
 export function volume(self: Cube): number {
-	return I32.Mul.mul(I32.Mul.mul(self[0], self[0]), self[0]);
+	return I32.Mul.mul(I32.Mul.mul(self[0], self[0], panicSite0), self[0], panicSite0);
 }
 export function impl10(supertrait0: {
 	"describe"(arg0: Cube): string;
@@ -195,10 +198,10 @@ export function impl10(supertrait0: {
 		"size"(arg0: Cube): number;
 	};
 	readonly Copy: {
-		readonly clone: (value: Cube) => Cube;
+		readonly clone: (value: Cube, at?: Location) => Cube;
 	};
 	readonly Clone: {
-		readonly clone: (value: Cube) => Cube;
+		readonly clone: (value: Cube, at?: Location) => Cube;
 	};
 	readonly Debug: {
 		readonly fmt: (value: Cube, formatter: Formatter) => unknown;
@@ -219,10 +222,10 @@ export function impl10(supertrait0: {
 			"size"(arg0: Cube): number;
 		};
 		readonly Copy: {
-			readonly clone: (value: Cube) => Cube;
+			readonly clone: (value: Cube, at?: Location) => Cube;
 		};
 		readonly Clone: {
-			readonly clone: (value: Cube) => Cube;
+			readonly clone: (value: Cube, at?: Location) => Cube;
 		};
 		readonly Debug: {
 			readonly fmt: (value: Cube, formatter: Formatter) => unknown;
@@ -253,10 +256,10 @@ function secondSupertrait<T>(shape: T, dictionary1: {
 		"size"(arg0: T): number;
 	};
 	readonly Copy: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	};
 	readonly Clone: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	};
 	readonly Debug: {
 		readonly fmt: (value: T, formatter: Formatter) => unknown;
@@ -273,10 +276,10 @@ function firstSupertrait<T>(shape: T, dictionary1: {
 		"size"(arg0: T): number;
 	};
 	readonly Copy: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	};
 	readonly Clone: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	};
 	readonly Debug: {
 		readonly fmt: (value: T, formatter: Formatter) => unknown;
@@ -285,9 +288,9 @@ function firstSupertrait<T>(shape: T, dictionary1: {
 	return dictionary1.named.name(shape);
 }
 function duplicate<T>(value: T, dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): T {
-	return dictionary1.clone(value);
+	return dictionary1.clone(value, panicSite1);
 }
 function copiedThrough<T>(shape: T, dictionary1: {
 	"describe"(arg0: T): string;
@@ -298,10 +301,10 @@ function copiedThrough<T>(shape: T, dictionary1: {
 		"size"(arg0: T): number;
 	};
 	readonly Copy: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	};
 	readonly Clone: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	};
 	readonly Debug: {
 		readonly fmt: (value: T, formatter: Formatter) => unknown;
@@ -321,10 +324,10 @@ function twoSteps<T>(solid: T, dictionary1: {
 			"size"(arg0: T): number;
 		};
 		readonly Copy: {
-			readonly clone: (value: T) => T;
+			readonly clone: (value: T, at?: Location) => T;
 		};
 		readonly Clone: {
-			readonly clone: (value: T) => T;
+			readonly clone: (value: T, at?: Location) => T;
 		};
 		readonly Debug: {
 			readonly fmt: (value: T, formatter: Formatter) => unknown;

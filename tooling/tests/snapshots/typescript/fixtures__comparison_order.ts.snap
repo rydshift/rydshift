@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, F64, Bool, Char, Fmt, print, Vec, Cmp, some, unwinding, continued, continueUnwinding, Option, Tuple, Rc, Cell, RefCell, RangeFull, Reverse } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U32, F64, Bool, Char, Fmt, print, Vec, Cmp, some, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, Rc, Cell, RefCell, RangeFull, Reverse, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/comparison_order.rs", 117, 15);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -164,8 +166,7 @@ export function lt(self: Loud, other: Loud): boolean {
 		}
 	]);
 	print(v);
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self[0], other[0]);
-	return false || ordering === "Less";
+	return Cmp.lt(U32.PartialOrd, self[0], other[0]);
 }
 export function gt(self: Loud, other: Loud): boolean {
 	let v!: Arguments;
@@ -234,8 +235,7 @@ export function gt(self: Loud, other: Loud): boolean {
 		}
 	]);
 	print(v);
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self[0], other[0]);
-	return false || ordering === "Greater";
+	return Cmp.gt(U32.PartialOrd, self[0], other[0]);
 }
 export const impl3 = {
 	partialCmp: (arg0: Loud, arg1: Loud) => {
@@ -412,23 +412,23 @@ export const impl17 = {
 	}
 };
 function below<T>(left: T, right: T, dictionary1: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary2: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): boolean {
-	return Cmp.lt(dictionary1, left, right);
+	return Cmp.lt(RefRecord.sharedPartialOrd(dictionary1), left, right);
 }
 function differ<T>(left: T, right: T, dictionary1: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): boolean {
-	return Cmp.ne(dictionary1, left, right);
+	return Cmp.ne(RefRecord.sharedPartialEq(dictionary1), left, right);
 }
 function largest<T>(left: T, right: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): T {
 	let live = true;
 	let live2 = true;
@@ -954,7 +954,7 @@ export function main(): undefined {
 	}]);
 	print(v14);
 	let v15!: Arguments;
-	const args29: [boolean] = [Vec.PartialEq(impl1).eq(Vec.indexRange(values, RangeFull.new()), [
+	const args29: [boolean] = [Vec.PartialEq(impl1).eq(Vec.indexRange(values, RangeFull.new(), panicSite0), [
 		{
 			0: 1,
 			1: "x"

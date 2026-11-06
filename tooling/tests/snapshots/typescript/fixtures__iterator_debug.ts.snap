@@ -1,8 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Str, Fmt, print, Vec, some, Option, Range, Iter, IterDebug } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Peekable, ArrayIter, TextIter, RepeatIter, RepeatNIter, MapIter, FilterIter, FilterMapIter, EnumerateIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, StepByIter, RevIter, InspectIter, FuseIter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Str, Fmt, print, Vec, Cmp, some, Option, Range, Iter, IterDebug, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, FmtError, Peekable, ArrayIter, TextIter, RepeatIter, RepeatNIter, MapIter, FilterIter, FilterMapIter, EnumerateIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, StepByIter, RevIter, InspectIter, FuseIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/iterator_debug.rs", 42, 51);
+const panicSite1 = Location.at("fixtures/src/iterator_debug.rs", 55, 30);
+const panicSite2 = Location.at("fixtures/src/iterator_debug.rs", 81, 36);
+const panicSite3 = Location.at("fixtures/src/iterator_debug.rs", 139, 36);
 export type Holder<I> = {
 	items: I;
 };
@@ -143,7 +148,7 @@ export function main(): undefined {
 		2,
 		3
 	] satisfies number[]), (value: number): number => {
-		return I32.mul(value, 2);
+		return I32.mul(value, 2, panicSite0);
 	});
 	show<MapIter<number, number>>("map", mapped, IterDebug.map(IterDebug.sliceIter(I32.Debug)));
 	Iter.next(mapped);
@@ -156,8 +161,7 @@ export function main(): undefined {
 		2,
 		3
 	] satisfies number[]), (value2: number): boolean => {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value2, 1);
-		return false || ordering === "Greater";
+		return Cmp.gt(I32.PartialOrd, value2, 1);
 	});
 	show<FilterIter<number>>("filter", filtered, IterDebug.filter(IterDebug.sliceIter(I32.Debug)));
 	Iter.next(filtered);
@@ -167,7 +171,7 @@ export function main(): undefined {
 		2,
 		3
 	] satisfies number[]), (value3: number): Option<number> => {
-		return I32.PartialEq.eq(I32.rem(value3, 2), 0) ? some(value3) : null;
+		return I32.PartialEq.eq(I32.rem(value3, 2, panicSite1), 0) ? some(value3) : null;
 	});
 	show<FilterMapIter<number, number>>("filter_map", filteredMap, IterDebug.filterMap(IterDebug.sliceIter(I32.Debug)));
 	Iter.next(filteredMap);
@@ -189,7 +193,7 @@ export function main(): undefined {
 	Iter.next(enumerated);
 	show<EnumerateIter<string>>("enumerate stepped", enumerated, IterDebug.enumerate(IterDebug.chars));
 	show<EnumerateIter<number>>("enumerate map", Iter.enumerate(Iter.map(Vec.iter([1, 2] satisfies number[]), (value4: number): number => {
-		return I32.mul(value4, 2);
+		return I32.mul(value4, 2, panicSite2);
 	})), IterDebug.enumerate(IterDebug.map(IterDebug.sliceIter(I32.Debug))));
 	show<ArrayIter<number>>("array", Vec.intoIter([1, 2] satisfies number[], void 0, "positional"), IterDebug.arrayIntoIter(I32.Debug));
 	show<ArrayIter<number>>("option", Option.intoIter<number>(some(4)), IterDebug.optionIntoIter(I32.Debug));
@@ -217,8 +221,7 @@ export function main(): undefined {
 		2,
 		3
 	] satisfies number[]), (value5: number): boolean => {
-		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(value5, 2);
-		return false || ordering2 === "Less";
+		return Cmp.lt(I32.PartialOrd, value5, 2);
 	});
 	show<TakeWhileIter<number>>("take_while", takeWhile, IterDebug.takeWhile(IterDebug.sliceIter(I32.Debug)));
 	Iter.next(takeWhile);
@@ -229,8 +232,7 @@ export function main(): undefined {
 		2,
 		3
 	] satisfies number[]), (value6: number): boolean => {
-		const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(value6, 2);
-		return false || ordering3 === "Less";
+		return Cmp.lt(I32.PartialOrd, value6, 2);
 	});
 	show<SkipWhileIter<number>>("skip_while", skipWhile, IterDebug.skipWhile(IterDebug.sliceIter(I32.Debug)));
 	Iter.next(skipWhile);
@@ -269,7 +271,7 @@ export function main(): undefined {
 	Iter.next(zippedChars);
 	show<ZipIter<string, number>>("zip of chars stepped", zippedChars, IterDebug.zip(IterDebug.chars, IterDebug.sliceIter(I32.Debug)));
 	show<ZipIter<number, number>>("zip of maps", Iter.zip(Iter.map(Vec.iter([1, 2] satisfies number[]), (value7: number): number => {
-		return I32.add(value7, 1);
+		return I32.add(value7, 1, panicSite3);
 	}), Range.new(0, 2)), IterDebug.opaqueZip);
 	let chained: ChainIter<number> = Iter.chain(Vec.iter([1] satisfies number[]), Vec.iter([2] satisfies number[]));
 	show<ChainIter<number>>("chain", chained, IterDebug.chain(IterDebug.sliceIter(I32.Debug), IterDebug.sliceIter(I32.Debug)));

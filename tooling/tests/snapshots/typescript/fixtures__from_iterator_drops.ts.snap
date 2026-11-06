@@ -1,9 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { Usize, Str, Fmt, print, Vec, some, panicArguments, unwinding, Option, deref, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter, MapIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/from_iterator_drops.rs", 58, 17);
+const panicSite1 = Location.at("fixtures/src/from_iterator_drops.rs", 60, 13);
+const panicSite2 = Location.at("fixtures/src/from_iterator_drops.rs", 71, 9);
+const panicSite3 = Location.at("fixtures/src/from_iterator_drops.rs", 98, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -344,7 +348,7 @@ export function fromIter5<
 						if (Usize.PartialEq.eq(item2, 0)) {
 							panicArguments(Fmt.compose(["a zero"], [], []), panicSite0);
 						}
-						total = Usize.add(total, item2);
+						total = Usize.add(total, item2, panicSite1);
 					}
 				} catch (thrown) {
 					unwound = true;
@@ -428,7 +432,7 @@ export function extend<
 	{
 		let unwound = false;
 		try {
-			self[0] = Usize.add(self[0], 1);
+			self[0] = Usize.add(self[0], 1, panicSite2);
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -520,7 +524,7 @@ export function next(self: Countdown): Option<number> {
 	if (Usize.PartialEq.eq(self[0], 0)) {
 		return null;
 	} else {
-		self[0] = Usize.sub(self[0], 1);
+		self[0] = Usize.sub(self[0], 1, panicSite3);
 		return some(self[0]);
 	}
 }

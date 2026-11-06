@@ -1,13 +1,17 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Str, Fmt, print } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, Usize, Str, Fmt, print, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/issue_global_names.rs", 8, 5);
+const panicSite1 = Location.at("fixtures/src/issue_global_names.rs", 20, 16);
+const panicSite2 = Location.at("fixtures/src/issue_global_names.rs", 24, 19);
 type Generator = {
 	value: number;
 };
 function console(value: number): number {
-	return U32.Add.add(value, 1);
+	return U32.Add.add(value, 1, panicSite0);
 }
 function require(name: string): number {
 	return Str.len(name);
@@ -16,10 +20,10 @@ export function main(): undefined {
 	const eval_: number = 2;
 	const arguments_: number = 3;
 	const undefined_: number = 5;
-	const window: Generator = { value: U32.Add.add(eval_, arguments_) } satisfies Generator;
+	const window: Generator = { value: U32.Add.add(eval_, arguments_, panicSite1) } satisfies Generator;
 	const process: number = console(undefined_);
 	const module: number = require("module");
-	const exports: number = U32.Mul.mul(window.value, 2);
+	const exports: number = U32.Mul.mul(window.value, 2, panicSite2);
 	let v!: Arguments;
 	const args: [number, number, number, number, number, number, number] = [
 		window.value,

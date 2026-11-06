@@ -1,8 +1,29 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, F64, Str, Fmt, Dyn, Closure, format, print, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Result, Tuple, ref, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Iter, Future, Waker, Context } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Poll, FilterIter, Remade } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, F64, Str, Fmt, Dyn, Closure, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Result, Tuple, ref, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Ref, Formatter, FmtError, Poll, FilterIter, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/ultra_complex.rs", 7, 10);
+const panicSite1 = Location.at("fixtures/src/ultra_complex.rs", 143, 9);
+const panicSite2 = Location.at("fixtures/src/ultra_complex.rs", 151, 21);
+const panicSite3 = Location.at("fixtures/src/ultra_complex.rs", 153, 5);
+const panicSite4 = Location.at("fixtures/src/ultra_complex.rs", 171, 21);
+const panicSite5 = Location.at("fixtures/src/ultra_complex.rs", 171, 9);
+const panicSite6 = Location.at("fixtures/src/ultra_complex.rs", 175, 21);
+const panicSite7 = Location.at("fixtures/src/ultra_complex.rs", 189, 14);
+const panicSite8 = Location.at("fixtures/src/ultra_complex.rs", 217, 5);
+const panicSite9 = Location.at("fixtures/src/ultra_complex.rs", 221, 47);
+const panicSite10 = Location.at("fixtures/src/ultra_complex.rs", 223, 38);
+const panicSite11 = Location.at("fixtures/src/ultra_complex.rs", 248, 1);
+const panicSite12 = Location.at("fixtures/src/ultra_complex.rs", 249, 1);
+const panicSite13 = Location.at("fixtures/src/ultra_complex.rs", 263, 13);
+const panicSite14 = Location.at("fixtures/src/ultra_complex.rs", 278, 41);
+const panicSite15 = Location.at("fixtures/src/ultra_complex.rs", 284, 38);
+const panicSite16 = Location.at("fixtures/src/ultra_complex.rs", 287, 31);
+const panicSite17 = Location.at("fixtures/src/ultra_complex.rs", 297, 38);
+const panicSite18 = Location.at("fixtures/src/ultra_complex.rs", 313, 45);
+const panicSite19 = Location.at("fixtures/src/ultra_complex.rs", 347, 36);
 function dropGlue0<U>(value: Expr<U>, drop0?: (value: U) => void): void {
 	let failure3!: unknown;
 	try {
@@ -194,7 +215,7 @@ const Expr = {
 	>(self: Expr<T>, f: F, dictionary1: {
 		readonly clone: (value: T) => T;
 	}, dictionary2: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	}, dictionary3: {
 		readonly default: () => T;
 	}, drop0?: (value: U) => void, drop1?: (value: F) => void): Expr<U> {
@@ -226,7 +247,7 @@ const Expr = {
 	>(self: Expr<T>, f: F, dictionary1: {
 		readonly clone: (value: T) => T;
 	}, dictionary2: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	}, dictionary3: {
 		readonly default: () => T;
 	}, drop0?: (value: U) => void, drop1?: (value: F) => void): Expr<U> {
@@ -327,7 +348,7 @@ const Expr = {
 	}
 };
 export function clone<T>(self: Expr<T>, dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): Expr<T> {
 	let matched: boolean = false;
 	let __self0!: T;
@@ -335,7 +356,7 @@ export function clone<T>(self: Expr<T>, dictionary1: {
 		matched = true;
 		return ({
 			tag: "Number",
-			0: dictionary1.clone(__self0)
+			0: dictionary1.clone(__self0, panicSite0)
 		} satisfies Expr<T>) as Expr<T>;
 	}
 	let __self0_2!: Expr<T>;
@@ -425,9 +446,9 @@ export function clone<T>(self: Expr<T>, dictionary1: {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function impl0<T>(dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): {
-	readonly clone: (value: Expr<T>) => Expr<T>;
+	readonly clone: (value: Expr<T>, at?: Location) => Expr<T>;
 } {
 	const record = { clone: (arg0: Expr<T>) => {
 		return clone<T>(arg0, dictionary1, drop0);
@@ -728,7 +749,7 @@ function totalArea(shapes: Dyn<{
 function closureWeirdness(): number {
 	let counter: number = 0;
 	let f: () => number = (): number => {
-		counter = Usize.add(counter, 1);
+		counter = Usize.add(counter, 1, panicSite1);
 		return counter;
 	};
 	const a: number = f();
@@ -736,14 +757,14 @@ function closureWeirdness(): number {
 	const captured: string = "move me";
 	const make = (captured2: string, counter2: number): Remade<() => number> => {
 		return Closure.remade((): number => {
-			return Usize.Add.add(Str.len(captured2), counter2);
+			return Usize.Add.add(Str.len(captured2), counter2, panicSite2);
 		}, (): Remade<() => number> => {
 			const made: [string, number] = Tuple.Clone<[string, number]>([Str.Clone, Usize.Clone], [void 0, void 0]).clone([captured2, counter2]);
 			return make(made[0], made[1]);
 		});
 	};
 	const g: Remade<() => number> = make(captured, counter);
-	return Usize.Add.add(Usize.Add.add(a, b), g());
+	return Usize.Add.add(Usize.Add.add(a, b, panicSite3), g(), panicSite3);
 }
 type SharedState = {
 	inner: Rc<RefCell<number>>;
@@ -757,9 +778,9 @@ const SharedState = {
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRefMut<number> = RefCell.borrowMut(self.inner.value);
+				const t: BorrowRefMut<number> = RefCell.borrowMut(self.inner.value, panicSite4);
 				tmp = t;
-				t.v = I32.add(t.v, 1);
+				t.v = I32.add(t.v, 1, panicSite5);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -783,7 +804,7 @@ const SharedState = {
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRef<number> = RefCell.borrow(self.inner.value);
+				const t: BorrowRef<number> = RefCell.borrow(self.inner.value, panicSite6);
 				tmp = t;
 				return t.v;
 			} catch (thrown) {
@@ -819,7 +840,7 @@ export function drop(self: Tracker): undefined {
 	{
 		let unwound = false;
 		try {
-			const t: BorrowRefMut<string[]> = RefCell.borrowMut(self.log.value);
+			const t: BorrowRefMut<string[]> = RefCell.borrowMut(self.log.value, panicSite7);
 			tmp = t;
 			const s: string[] = t.v;
 			let v!: string;
@@ -943,7 +964,7 @@ function asyncAdd(x: number, y: number): Future<number> {
 	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
 		const x3: number = x2;
 		const y3: number = y2;
-		return I32.Add.add(x3, y3);
+		return I32.Add.add(x3, y3, panicSite8);
 	});
 }
 function asyncChain(xs: number[]): Future<number> {
@@ -958,13 +979,13 @@ function asyncChain(xs: number[]): Future<number> {
 			matched = true;
 			let polled!: Poll<number>;
 			while (true) {
-				polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-					return Future.Future.poll(value, deref(right));
+				polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee;
 				}, (value: Future<number>) => {
 					__awaitee = value;
-				}), _taskContext);
+				}), _taskContext, panicSite9);
 				if (polled.tag !== "Pending") {
 					break;
 				}
@@ -983,13 +1004,13 @@ function asyncChain(xs: number[]): Future<number> {
 			matched2 = true;
 			let polled2!: Poll<number>;
 			while (true) {
-				polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-					return Future.Future.poll(value, deref(right));
+				polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee2;
 				}, (value2: Future<number>) => {
 					__awaitee2 = value2;
-				}), _taskContext);
+				}), _taskContext, panicSite10);
 				if (polled2.tag !== "Pending") {
 					break;
 				}
@@ -1002,12 +1023,12 @@ function asyncChain(xs: number[]): Future<number> {
 }
 function evenLenStrings(v: string[]): FilterIter<string> {
 	return Iter.filter(Vec.intoIter(v), (x: string): boolean => {
-		return Usize.PartialEq.eq(Usize.rem(Str.len(Fmt.display(x, Str.Display.fmt)), 2), 0);
+		return Usize.PartialEq.eq(Usize.rem(Str.len(Fmt.display(x, Str.Display.fmt)), 2, panicSite11), 0);
 	});
 }
 function evenLenInts(v: number[]): FilterIter<number> {
 	return Iter.filter(Vec.intoIter(v, void 0, "positional"), (x: number): boolean => {
-		return Usize.PartialEq.eq(Usize.rem(Str.len(Fmt.display(x, I32.Display.fmt)), 2), 0);
+		return Usize.PartialEq.eq(Usize.rem(Str.len(Fmt.display(x, I32.Display.fmt)), 2, panicSite12), 0);
 	});
 }
 function labelledLoops(xs: number[]): number {
@@ -1025,7 +1046,7 @@ function labelledLoops(xs: number[]): number {
 			if (I32.PartialEq.eq(y, 1)) {
 				break loop2;
 			}
-			y = I32.sub(y, 1);
+			y = I32.sub(y, 1, panicSite13);
 		}
 		if (Usize.PartialEq.eq(i, 2)) {
 			break loop;
@@ -1040,7 +1061,7 @@ function parseAndSum(xs: string[]): Result<number, string> {
 		});
 	})), (nums: number[]): number => {
 		return Iter.sum(Iter.map(Vec.iter(nums), (x: number): number => {
-			return I32.mul(x, 2);
+			return I32.mul(x, 2, panicSite14);
 		}), I32);
 	});
 }
@@ -1051,17 +1072,17 @@ function inferenceFun(): undefined {
 		3
 	] satisfies number[];
 	Iter.collectVec(Iter.map(Vec.iter(v), (x: number): number => {
-		return I32.mul(x, 2);
+		return I32.mul(x, 2, panicSite15);
 	}));
 	const s: string = "42";
-	const _n: number = Result.unwrap(I32.fromStr(s), ParseIntError.Debug);
+	const _n: number = Result.unwrap(I32.fromStr(s), ParseIntError.Debug, panicSite16);
 	return;
 }
 export function blockOn<
 	F,
 	Associated0
 >(future: F, dictionary1: {
-	readonly poll: (value: F | (F | Ref<F>), right: Context) => Poll<Associated0>;
+	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
 } & {
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: F) => void): Associated0 {
@@ -1087,7 +1108,7 @@ export function blockOn<
 					});
 					let pinnedFuture: F | Ref<F> = v;
 					loop: while (true) {
-						let patternValue: Poll<Associated0> = dictionary1.poll(pinnedFuture, context);
+						let patternValue: Poll<Associated0> = dictionary1.poll(pinnedFuture, context, panicSite17);
 						let matched: boolean = false;
 						let output!: Associated0;
 						let live3 = false;
@@ -1187,7 +1208,7 @@ export function main(): undefined {
 		} satisfies Expr<number>) as Expr<number>
 	} satisfies Expr<number>) as Expr<number>;
 	const exprDoubled: Expr<number> = Expr.map<number, number, (arg0: number) => number>(impl0<number>(I32.Clone).clone(expr), (x: number): number => {
-		return I32.Mul.mul(x, 2);
+		return I32.Mul.mul(x, 2, panicSite18);
 	}, I32.Clone, I32.Clone, I32.Default);
 	let v!: Arguments;
 	const args: [Expr<number>, Expr<number>] = [expr, exprDoubled] satisfies [Expr<number>, Expr<number>];
@@ -1486,7 +1507,7 @@ export function main(): undefined {
 										let unwound2 = false;
 										try {
 											let v10!: Arguments;
-											const t: BorrowRef<string[]> = RefCell.borrow(log.value);
+											const t: BorrowRef<string[]> = RefCell.borrow(log.value, panicSite19);
 											tmp = t;
 											const args19: [BorrowRef<string[]>] = [t] satisfies [BorrowRef<string[]>];
 											const args20: Argument[] = [Fmt.arg(args19[0], BorrowRef.Debug(Vec.Debug(Str.Debug)).fmt)] satisfies Argument[];
@@ -1519,8 +1540,8 @@ export function main(): undefined {
 										}
 									}
 									let v11!: Arguments;
-									const args21: [number] = [blockOn(asyncAdd(2, 3), { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-										return Future.Future.poll(value, deref(right));
+									const args21: [number] = [blockOn(asyncAdd(2, 3), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+										return Future.Future.poll(value, deref(right), at);
 									} })] satisfies [number];
 									const args22: Argument[] = [Fmt.arg(args21[0], I32.Debug.fmt)] satisfies Argument[];
 									v11 = Fmt.compose(["block_on(async_add(2, 3)) = ", "\n"], args22, [{
@@ -1541,8 +1562,8 @@ export function main(): undefined {
 										2,
 										3,
 										4
-									] satisfies number[]), { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-										return Future.Future.poll(value, deref(right));
+									] satisfies number[]), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+										return Future.Future.poll(value, deref(right), at);
 									} })] satisfies [number];
 									const args24: Argument[] = [Fmt.arg(args23[0], I32.Debug.fmt)] satisfies Argument[];
 									v12 = Fmt.compose(["block_on(async_chain(...)) = ", "\n"], args24, [{
@@ -1563,8 +1584,7 @@ export function main(): undefined {
 									let matched: boolean = false;
 									let x2!: number;
 									if (!matched && true && value !== null && (x2 = value, true)) {
-										const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(x2, 10);
-										if (false || ordering === "Greater") {
+										if (Cmp.gt(I32.PartialOrd, x2, 10)) {
 											matched = true;
 											let v15!: string;
 											let v16!: Arguments;
@@ -1637,8 +1657,7 @@ export function main(): undefined {
 									let matched2: boolean = false;
 									let x4!: number;
 									if (!matched2 && true && value2 !== null && (x4 = value2, true)) {
-										const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(x4, 10);
-										if (false || ordering2 === "Greater") {
+										if (Cmp.gt(I32.PartialOrd, x4, 10)) {
 											matched2 = true;
 											let v21!: string;
 											let v22!: Arguments;
@@ -1711,8 +1730,7 @@ export function main(): undefined {
 									let matched3: boolean = false;
 									let x6!: number;
 									if (!matched3 && true && value3 !== null && (x6 = value3, true)) {
-										const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(x6, 10);
-										if (false || ordering3 === "Greater") {
+										if (Cmp.gt(I32.PartialOrd, x6, 10)) {
 											matched3 = true;
 											let v27!: string;
 											let v28!: Arguments;

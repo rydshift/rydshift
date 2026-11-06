@@ -1,5 +1,6 @@
 import { Hasher, writeIsize as writeIsizeHasher } from "../hash/hash.ts";
-import { LITERAL, panic, withCleanup } from "../lang/panic.ts";
+import { FORMATTED, LITERAL, panic, withCleanup } from "../lang/panic.ts";
+import type { Location } from "../lang/location.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
 import { calledOnce } from "../lang/called-once.ts";
 import { type Ref, ref } from "../lang/ref.ts";
@@ -144,13 +145,13 @@ export function filter<T>(value: Option<T>, predicate: (inner: T) => boolean): O
 		return null;
 	}
 
-export function unwrap<T>(value: Option<T>): Present<T> {
-		return payload(value);
+export function unwrap<T>(value: Option<T>, at?: Location): Present<T> {
+		return present(value) ? payload(value) : panic("called `Option::unwrap()` on a `None` value", LITERAL, "report", at);
 	}
 
 /** The payload, on the author's word that there is one: `None` is not checked for. */
-export function unwrapUnchecked<T>(value: Option<T>): Present<T>;
-export function unwrapUnchecked(value: unknown): unknown {
+export function unwrapUnchecked<T>(value: Option<T>, _at?: Location): Present<T>;
+export function unwrapUnchecked(value: unknown, _at?: Location): unknown {
 	return value instanceof Some ? value.value : value;
 }
 
@@ -159,15 +160,15 @@ export function expectUnchecked<T>(value: Option<T>, _message: string): Present<
 	return unwrapUnchecked(value);
 }
 
-export function expect<T>(value: Option<T>, message: string): Present<T> {
-		return present(value) ? payload(value) : panic(message);
+export function expect<T>(value: Option<T>, message: string, at?: Location): Present<T> {
+		return present(value) ? payload(value) : panic(message, FORMATTED, "report", at);
 	}
 
 export function unwrapOr<T, F>(value: Option<T>, fallback: F): Present<T> | F {
 		return present(value) ? payload(value) : fallback;
 	}
 
-export function unwrapOrElse<T, F>(value: Option<T>, operation: () => F): Present<T> | F {
+export function unwrapOrElse<T, F>(value: Option<T>, operation: () => F, _at?: Location): Present<T> | F {
 		if (!present(value)) return calledOnce(operation);
 		dropClosure(operation);
 		return payload(value);

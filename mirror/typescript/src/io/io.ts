@@ -1,6 +1,7 @@
 import type { Arguments } from "../fmt/arguments.ts";
 import { STREAM_DID_NOT, written } from "../fmt/text.ts";
-import { panic } from "../lang/panic.ts";
+import { LITERAL, panic } from "../lang/panic.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 
 interface SyncWriter { writeSync(data: Uint8Array): number }
 interface DenoRuntime { stdout: SyncWriter; stderr: SyncWriter; exit(code: number): never; pid: number; kill(pid: number, signal: "SIGABRT"): void }
@@ -145,7 +146,7 @@ export function eprint(argumentsValue: Arguments): undefined { printed(arguments
 function printed(argumentsValue: Arguments, error: boolean): undefined {
 	const { text, failed } = written(argumentsValue);
 	output(text, error);
-	if (failed) panic(STREAM_DID_NOT);
+	if (failed) panic(STREAM_DID_NOT, LITERAL, "report", stdLocations().text.printFormatterError);
 }
 export function stdout(): { write: (argumentsValue: Arguments) => void } { return { write: print }; }
 export function stderr(): { write: (argumentsValue: Arguments) => void } { return { write: eprint }; }

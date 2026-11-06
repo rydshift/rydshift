@@ -1,9 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, U8, F64, Bool, Str, Fmt, format, print, Vec, panicLiteral, unwinding, ref, deref, Future, Waker, Context } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, I64, U8, F64, Bool, Str, Fmt, format, print, Vec, panicLiteral, unwinding, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
 import { add, multiply, isEven } from "./advanced_features/math_utils.ts";
+const panicSite0 = Location.at("fixtures/src/advanced_features.rs", 29, 5);
+const panicSite1 = Location.at("fixtures/src/advanced_features.rs", 304, 35);
+const panicSite2 = Location.at("fixtures/src/advanced_features.rs", 313, 38);
 export function testBigintLiterals(): bigint {
 	const bigI64: bigint = 9007199254740993n;
 	const bigU64: bigint = 18446744073709551615n;
@@ -19,7 +23,7 @@ export function testBigintLiterals(): bigint {
 export function testBigintArithmetic(): bigint {
 	const a: bigint = 1000000000000n;
 	const b: bigint = 2000000000000n;
-	return I64.Add.add(a, b);
+	return I64.Add.add(a, b, panicSite0);
 }
 var STATIC_NUMBERCell: {
 	v: number;
@@ -653,13 +657,13 @@ export function asyncProcessFuture(): Future<number> {
 			matched = true;
 			let polled!: Poll<string>;
 			while (true) {
-				polled = { poll: (value: Future<string> | Ref<Future<string>>, right: Context) => {
-					return Future.Future.poll(value, deref(right));
+				polled = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee;
 				}, (value: Future<string>) => {
 					__awaitee = value;
-				}), _taskContext);
+				}), _taskContext, panicSite1);
 				if (polled.tag !== "Pending") {
 					break;
 				}
@@ -681,7 +685,7 @@ export function blockOn<
 	F,
 	Associated0
 >(future: F, dictionary1: {
-	readonly poll: (value: F | (F | Ref<F>), right: Context) => Poll<Associated0>;
+	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
 } & {
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: F) => void): Associated0 {
@@ -707,7 +711,7 @@ export function blockOn<
 					});
 					let pinnedFuture: F | Ref<F> = v;
 					loop: while (true) {
-						let patternValue: Poll<Associated0> = dictionary1.poll(pinnedFuture, context);
+						let patternValue: Poll<Associated0> = dictionary1.poll(pinnedFuture, context, panicSite2);
 						let matched: boolean = false;
 						let output!: Associated0;
 						let live3 = false;
@@ -1249,8 +1253,8 @@ export function main(): undefined {
 		print(v27);
 	}
 	let v28!: Arguments;
-	const args55: [string] = [blockOn(asyncFetchDataFuture(), { poll: (value: Future<string> | Ref<Future<string>>, right: Context) => {
-		return Future.Future.poll(value, deref(right));
+	const args55: [string] = [blockOn(asyncFetchDataFuture(), { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+		return Future.Future.poll(value, deref(right), at);
 	} })] satisfies [string];
 	const args56: Argument[] = [Fmt.arg(args55[0], Str.Debug.fmt)] satisfies Argument[];
 	v28 = Fmt.compose(["block_on(async_fetch_data()) = ", "\n"], args56, [{
@@ -1266,8 +1270,8 @@ export function main(): undefined {
 	}]);
 	print(v28);
 	let v29!: Arguments;
-	const args57: [number] = [blockOn(asyncProcessFuture(), { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-		return Future.Future.poll(value, deref(right));
+	const args57: [number] = [blockOn(asyncProcessFuture(), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+		return Future.Future.poll(value, deref(right), at);
 	} })] satisfies [number];
 	const args58: Argument[] = [Fmt.arg(args57[0], I32.Debug.fmt)] satisfies Argument[];
 	v29 = Fmt.compose(["block_on(async_process()) = ", "\n"], args58, [{

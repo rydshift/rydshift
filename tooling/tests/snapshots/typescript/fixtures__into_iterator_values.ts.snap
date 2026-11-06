@@ -1,9 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { I32, U32, Usize, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Tuple, Range, deref, HashMap, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter, MapIter, ChainIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/into_iterator_values.rs", 165, 9);
+const panicSite0 = Location.at("fixtures/src/into_iterator_values.rs", 63, 18);
+const panicSite1 = Location.at("fixtures/src/into_iterator_values.rs", 63, 9);
+const panicSite2 = Location.at("fixtures/src/into_iterator_values.rs", 69, 36);
+const panicSite3 = Location.at("fixtures/src/into_iterator_values.rs", 165, 9);
 function dropGlue0(value: Books): void {
 	drop_2(value);
 }
@@ -134,7 +138,7 @@ function looped<
 				try {
 					loop: for (const item of Iter.fromRecord(iterator, dictionary1.intoIter_0)) {
 						const value: number = item;
-						total = U32.add(total, U32.Mul.mul(value, 10));
+						total = U32.add(total, U32.Mul.mul(value, 10, panicSite0), panicSite1);
 					}
 				} catch (thrown) {
 					unwound = true;
@@ -204,7 +208,7 @@ function gathered<
 				let unwound = false;
 				try {
 					s = (value: number): number => {
-						return U32.Add.add(value, 1);
+						return U32.Add.add(value, 1, panicSite2);
 					};
 					live2 = false;
 				} catch (thrown) {
@@ -1284,7 +1288,7 @@ type Failing = {
 };
 export function next3(self: Failing): Option<number> {
 	if (!!self.given) {
-		panicArguments(Fmt.compose(["no second value"], [], []), panicSite0);
+		panicArguments(Fmt.compose(["no second value"], [], []), panicSite3);
 	}
 	self.given = true;
 	return some(1);

@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, Bool, Char, Str, Fmt, Formatter, print, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, deref, Iter } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, SortLayout, ArrayIter, TextIter, FuseIter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, deref, Iter, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, FmtError, SortLayout, ArrayIter, TextIter, FuseIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/projected_fields.rs", 81, 31);
+const panicSite1 = Location.at("fixtures/src/projected_fields.rs", 82, 9);
 function dropGlue0<
 	I,
 	Associated0
@@ -101,9 +104,9 @@ export function clone<
 	Associated0,
 	Associated1
 >(self: Interleave<I, J, Associated0, Associated1>, dictionary2: {
-	readonly clone: (value: I) => I;
+	readonly clone: (value: I, at?: Location) => I;
 }, dictionary3: {
-	readonly clone: (value: J) => J;
+	readonly clone: (value: J, at?: Location) => J;
 }, drop0?: (value: I) => void, drop1?: (value: J) => void): Interleave<I, J, Associated0, Associated1> {
 	const held2: FuseIter<Associated0> = Iter.cloneFuse<Associated0>(Iter.cloneRecord(dictionary2)).clone(self.left);
 	let s2!: FuseIter<Associated1>;
@@ -167,11 +170,11 @@ export function impl0<
 	Associated2,
 	Associated3
 >(dictionary2: {
-	readonly clone: (value: I) => I;
+	readonly clone: (value: I, at?: Location) => I;
 }, dictionary3: {
-	readonly clone: (value: J) => J;
+	readonly clone: (value: J, at?: Location) => J;
 }, drop0?: (value: I) => void, drop1?: (value: J) => void): {
-	readonly clone: (value: Interleave<I, J, Associated2, Associated3>) => Interleave<I, J, Associated2, Associated3>;
+	readonly clone: (value: Interleave<I, J, Associated2, Associated3>, at?: Location) => Interleave<I, J, Associated2, Associated3>;
 } {
 	const record = { clone: (arg0: Interleave<I, J, Associated2, Associated3>) => {
 		return clone<I, J, Associated2, Associated3>(arg0, dictionary2, dictionary3, drop0, drop1);
@@ -450,7 +453,7 @@ const Remembering = {
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	}, dictionary2: {
-		readonly clone: (value: Associated0) => Associated0;
+		readonly clone: (value: Associated0, at?: Location) => Associated0;
 	}, drop0?: (value: I) => void): Remembering<I, Associated0> {
 		let live = true;
 		{
@@ -496,7 +499,7 @@ const Remembering = {
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	}, dictionary2: {
-		readonly clone: (value: Associated0) => Associated0;
+		readonly clone: (value: Associated0, at?: Location) => Associated0;
 	}, drop0?: (value: I) => void): Option<Associated0> {
 		return Option.asRef(self.last);
 	}
@@ -569,7 +572,7 @@ export function next2<
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
-	readonly clone: (value: Associated0) => Associated0;
+	readonly clone: (value: Associated0, at?: Location) => Associated0;
 }, drop0?: (value: I) => void): Option<Associated0> {
 	const try_: Option<Associated0> = Iter.next(Iter.fromRecord(self.inner, dictionary1));
 	if (try_ === null) {
@@ -580,11 +583,11 @@ export function next2<
 	{
 		let unwound = false;
 		try {
-			const value: Option<Associated0> = some(dictionary2.clone(item));
+			const value: Option<Associated0> = some(dictionary2.clone(item, panicSite0));
 			const old: Option<Associated0> = self.last;
 			self.last = value;
 			dropGlue0(old, dictionary1.Item_drop);
-			self.taken = Usize.add(self.taken, 1);
+			self.taken = Usize.add(self.taken, 1, panicSite1);
 			live = false;
 			return some(item);
 		} catch (thrown) {
@@ -621,7 +624,7 @@ export function impl4<
 } & {
 	readonly Item_drop?: ((value: Associated1) => void) | undefined;
 }, dictionary2: {
-	readonly clone: (value: Associated1) => Associated1;
+	readonly clone: (value: Associated1, at?: Location) => Associated1;
 }, drop0?: (value: I) => void): {
 	readonly next: (iterator: Remembering<I, Associated1>) => Option<Associated1>;
 	readonly sizeHint?: ((iterator: Remembering<I, Associated1>) => [number, Option<number>]) | undefined;
@@ -657,8 +660,7 @@ export function next3(self: Countdown): Option<number> {
 	}
 	const value: number = unwrapSome<number>(try_);
 	self[0] = value;
-	const ordering: Option<OrderingType> = U8.PartialOrd.partialCmp(current, 0);
-	return false || ordering === "Greater" ? some(current) : null;
+	return Cmp.gt(U8.PartialOrd, current, 0) ? some(current) : null;
 }
 export const impl6 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	return next3(deref(arg0));
@@ -992,7 +994,7 @@ function remembered<
 } & {
 	readonly Item_drop?: ((value: T) => void) | undefined;
 }, dictionary3: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, dictionary4: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }, layout0: SortLayout | undefined, drop0?: (value: I) => void, drop1?: (value: T) => void): [T[], Option<T>, number] {

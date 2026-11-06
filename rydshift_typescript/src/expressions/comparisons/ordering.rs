@@ -12,6 +12,7 @@ use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::integer::IntMethod;
 use super::super::super::runtime::ordering::{CmpChoice, OrderingMethod, TraitMethod};
+use super::ComparisonCall;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn ordering_then(
@@ -61,11 +62,12 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn ord_choice(
         &self,
         function: CmpFunction,
-        impls: &[Proof],
+        call: ComparisonCall<'_>,
         arguments: &[&Expression],
         values: std::vec::IntoIter<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
+        let impls = call.impls;
         let js = &self.js;
         let Some(receiver) = arguments.first() else {
             return self.rejected(span, "rydshift: an ordered choice without a value");
@@ -110,9 +112,20 @@ impl<'a> TsCodegen<'_, 'a> {
             return js.undefined();
         };
         let glue = self.drop_function(&receiver.ty);
+        // `clamp` hands its location to an impl's own, which may track its caller.
+        let location = if choice == CmpChoice::Clamp {
+            self.comparison_location(call, TraitId::Std(StdTrait::Ord), span)
+        } else {
+            None
+        };
+        let glue = match (glue, &location) {
+            (Some(glue), _) => Some(glue),
+            (None, Some(_)) => Some(js.undefined()),
+            (None, None) => None,
+        };
         js.call(
             self.runtime_member(RuntimeValue::Cmp, choice.as_str()),
-            values.chain([ord, order]).chain(glue),
+            values.chain([ord, order]).chain(glue).chain(location),
         )
     }
 

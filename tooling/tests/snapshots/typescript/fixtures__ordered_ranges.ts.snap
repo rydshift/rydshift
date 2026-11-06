@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Bool, Char, Str, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, RangeFrom, BTreeMap, RangeToInclusive, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U32, Usize, Bool, Char, Str, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, BTreeMap, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/ordered_ranges.rs", 31, 55);
+const panicSite1 = Location.at("fixtures/src/ordered_ranges.rs", 44, 52);
 function charRanges(): undefined {
 	const letters: string = Iter.collectString(RangeInclusive.chars("a", "e"));
 	const backwards: string[] = Iter.collectVec(Iter.rev(Range.chars("a", "e")));
@@ -121,7 +124,7 @@ function charRanges(): undefined {
 		BTreeMap.insert(ages, name, age);
 	}
 	let v4!: Arguments;
-	const args7: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, Range.bounds("b", "d"), Str.PartialOrd, Str.PartialEq))] satisfies [[string, number][]];
+	const args7: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, Range.bounds("b", "d"), RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialEq(Str.PartialEq)))] satisfies [[string, number][]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, I32.Debug])).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["range = ", "\n"], args8, [{
 		arg: 0,
@@ -136,7 +139,7 @@ function charRanges(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, RangeFrom.bounds("cy"), Str.PartialOrd, Str.PartialEq))] satisfies [[string, number][]];
+	const args9: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, RangeFrom.bounds("cy"), RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialEq(Str.PartialEq)))] satisfies [[string, number][]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, I32.Debug])).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["from = ", "\n"], args10, [{
 		arg: 0,
@@ -151,7 +154,7 @@ function charRanges(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, RangeToInclusive.new("bob"), Str.PartialOrd, Str.PartialEq))] satisfies [[string, number][]];
+	const args11: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, RangeToInclusive.new("bob"), RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialEq(Str.PartialEq)))] satisfies [[string, number][]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, I32.Debug])).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["to = ", "\n"], args12, [{
 		arg: 0,
@@ -166,7 +169,7 @@ function charRanges(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [boolean] = [Range.containsWith(Range.bounds("apple", "melon"), "kiwi", Str.PartialOrd)] satisfies [boolean];
+	const args13: [boolean] = [Range.containsWith(Range.bounds("apple", "melon"), "kiwi", RefRecord.sharedPartialOrd(Str.PartialOrd))] satisfies [boolean];
 	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["words = ", "\n"], args14, [{
 		arg: 0,
@@ -215,7 +218,7 @@ function bounds(): undefined {
 	print(v);
 	const empty: Range<string> = Range.chars("z", "a");
 	let v2!: Arguments;
-	const args3: [boolean, number] = [Range.isEmptyWith(empty, Char.PartialOrd), Iter.count(empty)] satisfies [boolean, number];
+	const args3: [boolean, number] = [Range.isEmptyWith(empty, Char.PartialOrd), Iter.count(empty, void 0, panicSite0)] satisfies [boolean, number];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"empty = ",
@@ -323,7 +326,7 @@ function bounds(): undefined {
 	print(v5);
 	const stepped: string = Iter.collectString(Iter.stepBy(RangeInclusive.chars("a", "z"), 5));
 	let v6!: Arguments;
-	const args11: [number, string] = [Iter.count(RangeInclusive.chars("a", "z")), stepped] satisfies [number, string];
+	const args11: [number, string] = [Iter.count(RangeInclusive.chars("a", "z"), void 0, panicSite1), stepped] satisfies [number, string];
 	const args12: Argument[] = [Fmt.arg(args11[1], Str.Display.fmt), Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"stepped = ",

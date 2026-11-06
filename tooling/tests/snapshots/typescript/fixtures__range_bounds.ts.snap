@@ -1,8 +1,15 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, Usize, Bool, Char, Str, Fmt, format, print, Vec, panicLiteral, unwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, BTreeMap, BTreeSet, VecDeque, RangeToInclusive, Iter, Bound } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, Usize, Bool, Char, Str, Fmt, format, print, Vec, panicLiteral, unwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, BTreeMap, BTreeSet, VecDeque, RangeToInclusive, Iter, Location, Bound } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, RangeBoundsRecord } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/range_bounds.rs", 56, 27);
+const panicSite1 = Location.at("fixtures/src/range_bounds.rs", 72, 31);
+const panicSite2 = Location.at("fixtures/src/range_bounds.rs", 100, 30);
+const panicSite3 = Location.at("fixtures/src/range_bounds.rs", 103, 17);
+const panicSite4 = Location.at("fixtures/src/range_bounds.rs", 141, 22);
+const panicSite5 = Location.at("fixtures/src/range_bounds.rs", 145, 22);
 function described(bound: Bound<number>): string {
 	let matched: boolean = false;
 	let value!: number;
@@ -232,7 +239,7 @@ export function main(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [Bound<number>, Bound<number>] = [Bound.map(start, (value: number): number => {
-		return U8.Mul.mul(value, 10);
+		return U8.Mul.mul(value, 10, panicSite0);
 	}), Bound.cloned(Bound.asRef(start), U8.Clone)] satisfies [Bound<number>, Bound<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Bound.Debug(U8.Debug).fmt), Fmt.arg(args5[1], Bound.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
@@ -423,7 +430,7 @@ export function main(): undefined {
 	}, {
 		tag: "Included",
 		0: 2
-	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()))] satisfies [number[]];
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), panicSite1)] satisfies [number[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -609,7 +616,7 @@ export function main(): undefined {
 	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Bound.range([{
 		tag: "Excluded",
 		0: 2
-	}, { tag: "Unbounded" }] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()));
+	}, { tag: "Unbounded" }] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), panicSite2);
 	string_.v = stringMutation[0];
 	const taken: string = Iter.collectString(stringMutation[1]);
 	let v15!: Arguments;
@@ -620,7 +627,7 @@ export function main(): undefined {
 		}, {
 			tag: "Excluded",
 			0: 3
-		}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds())),
+		}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), panicSite3),
 		taken,
 		text
 	] satisfies [string, string, string];
@@ -801,7 +808,7 @@ export function panicCasePairEndPastLength(): undefined {
 	}, {
 		tag: "Excluded",
 		0: 9
-	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()));
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), panicSite4);
 	return;
 }
 export function panicCasePairStartPastEnd(): undefined {
@@ -811,7 +818,7 @@ export function panicCasePairStartPastEnd(): undefined {
 	}, {
 		tag: "Excluded",
 		0: 3
-	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()));
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), panicSite5);
 	return;
 }
 export function panicCasePairDrainStartPastLength(): undefined {

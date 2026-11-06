@@ -1,9 +1,15 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Usize, Str, Fmt, print, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/temporary_drops.rs", 101, 5);
+import "./fixtures.std-locations.ts";
+import { Usize, Str, Fmt, print, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, Location } from "@rydshift/mirror";
+import type { Option, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/temporary_drops.rs", 52, 34);
+const panicSite1 = Location.at("fixtures/src/temporary_drops.rs", 79, 17);
+const panicSite2 = Location.at("fixtures/src/temporary_drops.rs", 89, 32);
+const panicSite3 = Location.at("fixtures/src/temporary_drops.rs", 90, 9);
+const panicSite4 = Location.at("fixtures/src/temporary_drops.rs", 101, 5);
+const panicSite5 = Location.at("fixtures/src/temporary_drops.rs", 123, 20);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -52,8 +58,7 @@ const Noisy = {
 			debugHex: null
 		}]);
 		print(v);
-		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Str.len(self[0]), than);
-		return false || ordering === "Greater";
+		return Cmp.gt(Usize.PartialOrd, Str.len(self[0]), than);
 	}
 };
 export function drop(self: Noisy): undefined {
@@ -214,7 +219,7 @@ function inLoop(): undefined {
 			try {
 				const t: Noisy = make("looped");
 				tmp = t;
-				v = Noisy.longer(t, Usize.Add.add(round, 4));
+				v = Noisy.longer(t, Usize.Add.add(round, 4, panicSite0));
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -404,7 +409,7 @@ function nestedCalls(): undefined {
 			const s: number = Str.len(Noisy.name(t));
 			const t2: Noisy = make("inner");
 			tmp2 = t2;
-			v = Usize.Add.add(s, Str.len(Noisy.name(t2)));
+			v = Usize.Add.add(s, Str.len(Noisy.name(t2)), panicSite1);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -633,7 +638,7 @@ function conditionChain(limit: number): undefined {
 			try {
 				const t3: Noisy = make("while");
 				tmp3 = t3;
-				v4 = Noisy.longer(t3, Usize.Add.add(limit, rounds));
+				v4 = Noisy.longer(t3, Usize.Add.add(limit, rounds, panicSite2));
 			} catch (thrown3) {
 				unwound3 = true;
 				unwinding(thrown3, () => {
@@ -651,7 +656,7 @@ function conditionChain(limit: number): undefined {
 			}
 		}
 		if (v4) {
-			rounds = Usize.add(rounds, 3);
+			rounds = Usize.add(rounds, 3, panicSite3);
 			print(Fmt.compose(["looping\n"], [], []));
 		} else {
 			break loop;
@@ -695,7 +700,7 @@ function conditionChain(limit: number): undefined {
 }
 function boom(): number {
 	print(Fmt.compose(["boom\n"], [], []));
-	panicArguments(Fmt.compose(["boom"], [], []), panicSite0);
+	panicArguments(Fmt.compose(["boom"], [], []), panicSite4);
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -810,7 +815,7 @@ export function panicCaseLaterOperand(): undefined {
 					let v!: Arguments;
 					const t: Noisy = make("panics");
 					tmp = t;
-					const args: [number] = [Usize.Add.add(Usize.Add.add(Str.len(Noisy.name(t)), boom()), Str.len(held[0]))] satisfies [number];
+					const args: [number] = [Usize.Add.add(Usize.Add.add(Str.len(Noisy.name(t)), boom(), panicSite5), Str.len(held[0]), panicSite5)] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose(["", "\n"], args2, [{
 						arg: 0,

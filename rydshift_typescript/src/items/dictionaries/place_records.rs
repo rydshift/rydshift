@@ -80,6 +80,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     ty: Some(self.compile_type(bound.arguments.first().unwrap_or(self_ty))),
                     optional: false,
                 },
+                self.location_param(),
             ],
             &supertrait_projection(bound, StdTrait::Index, StdAssociatedType::Output),
             true,

@@ -1,30 +1,31 @@
-//! The location a call hands the Swift it lowers to.
+//! The location a call hands what a back end lowers it to: the runtime of each back end models a
+//! trait whose standard impls track their caller as one whose methods take a location.
 
-use rydshift_ir::call::{Call, CallItem, StdTraitMethodName, TraitMethodId};
-use rydshift_ir::operator::{BinaryOp, UnaryOp};
-use rydshift_ir::std_item::StdItem;
-use rydshift_ir::std_item::clone::CloneFunction;
-use rydshift_ir::std_item::cmp::CmpFunction;
-use rydshift_ir::std_item::ops::OpsFunction;
-use rydshift_ir::symbol::CallerLocation;
+use crate::call::{Call, CallItem, StdTraitMethodName, TraitMethodId};
+use crate::operator::{BinaryOp, UnaryOp};
+use crate::std_item::StdItem;
+use crate::std_item::clone::CloneFunction;
+use crate::std_item::cmp::CmpFunction;
+use crate::std_item::ops::OpsFunction;
+use crate::symbol::CallerLocation;
 
 /// What a call reaches in the runtime.
-#[derive(Clone, Copy)]
-enum Reached {
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Reached {
     /// A function, or an item of the crate's: handed what Rust hands it.
     Function,
-    /// A protocol requirement that takes a location whichever impl meets it, because an impl of
-    /// the standard library's tracks its caller.
+    /// A trait's method the runtime takes a location for whichever impl meets it, because an
+    /// impl of the standard library's tracks its caller.
     Located,
-    /// A protocol requirement that takes none. An impl of the crate's that tracks its caller is
-    /// refused (`items/mod.rs`), and the runtime's own report where Rust's do without one.
+    /// A trait's method the runtime takes no location for: the runtime's own impls report where
+    /// Rust's do without one.
     Unlocated,
 }
 
 /// What `call` hands: the location Rust hands the function it reaches; for a requirement that
 /// takes one, the call's own site where Rust hands none, which an impl that tracks no caller
 /// ignores; and nothing for a requirement that takes none.
-pub(crate) fn handed_location(call: &Call) -> Option<CallerLocation> {
+pub fn handed_location(call: &Call) -> Option<CallerLocation> {
     match reached(&call.item) {
         Reached::Function => call.caller,
         Reached::Located => call.caller.or(call.site),
@@ -32,7 +33,8 @@ pub(crate) fn handed_location(call: &Call) -> Option<CallerLocation> {
     }
 }
 
-fn reached(item: &CallItem) -> Reached {
+/// What a call of `item` reaches in the runtime.
+pub fn reached(item: &CallItem) -> Reached {
     match item {
         CallItem::Std(StdItem::Ops(function)) => ops_reached(*function),
         CallItem::Std(StdItem::Clone(function)) => match function {

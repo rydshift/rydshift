@@ -1,5 +1,6 @@
 import type { Clone, Debug, Display } from "../lang/traits.ts";
-import { panic } from "../lang/panic.ts";
+import { LITERAL, panic } from "../lang/panic.ts";
+import type { Location } from "../lang/location.ts";
 import { err, ok } from "../result/result.ts";
 import type { Result } from "../result/index.ts";
 import {
@@ -92,23 +93,23 @@ export function checkedSubInstant(value: Instant, duration: Duration): Instant |
   return ticks < I64_MIN_NANOS ? null : new Instant(ticks);
 }
 
-export function addInstant(value: Instant, duration: Duration): Instant {
+export function addInstant(value: Instant, duration: Duration, at?: Location): Instant {
   return checkedAddInstant(value, duration) ??
-    panic("overflow when adding duration to instant");
+    panic("overflow when adding duration to instant", LITERAL, "report", at);
 }
 
-export function subDuration(value: Instant, duration: Duration): Instant {
+export function subDuration(value: Instant, duration: Duration, at?: Location): Instant {
   return checkedSubInstant(value, duration) ??
-    panic("overflow when subtracting duration from instant");
+    panic("overflow when subtracting duration from instant", LITERAL, "report", at);
 }
 
-export function subInstant(value: Instant, other: Duration): Instant;
+export function subInstant(value: Instant, other: Duration, at?: Location): Instant;
 
-export function subInstant(value: Instant, other: Instant): Duration;
+export function subInstant(value: Instant, other: Instant, at?: Location): Duration;
 
-export function subInstant(value: Instant, other: Duration | Instant): Instant | Duration {
+export function subInstant(value: Instant, other: Duration | Instant, at?: Location): Instant | Duration {
   return other instanceof Duration
-    ? subDuration(value, other)
+    ? subDuration(value, other, at)
     : durationSinceInstant(value, other);
 }
 
@@ -201,14 +202,14 @@ export function checkedSubSystemTime(value: SystemTime, duration: Duration): Sys
   return nanos < I64_MIN_NANOS ? null : new SystemTime(nanos);
 }
 
-export function addSystemTime(value: SystemTime, duration: Duration): SystemTime {
+export function addSystemTime(value: SystemTime, duration: Duration, at?: Location): SystemTime {
   return checkedAddSystemTime(value, duration) ??
-    panic("overflow when adding duration to `SystemTime`");
+    panic("overflow when adding duration to `SystemTime`", LITERAL, "report", at);
 }
 
-export function subSystemTime(value: SystemTime, duration: Duration): SystemTime {
+export function subSystemTime(value: SystemTime, duration: Duration, at?: Location): SystemTime {
   return checkedSubSystemTime(value, duration) ??
-    panic("overflow when subtracting duration from `SystemTime`");
+    panic("overflow when subtracting duration from `SystemTime`", LITERAL, "report", at);
 }
 
 /** A struct of the seconds of `total` nanoseconds and the nanoseconds of the second, as the platform's `Instant` and `SystemTime` write theirs. */

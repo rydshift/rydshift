@@ -367,7 +367,6 @@ internal: rydshift: no implementation satisfies `{selected}`
 internal: rydshift: no layout of `{ty}` to hand on
 internal: rydshift: non-Ordering constructor used as Ordering
 internal: rydshift: non-ordering comparison used as PartialOrd
-internal: rydshift: non-ordering operation in comparison
 internal: rydshift: non-range item used as a range comparison
 internal: rydshift: non-range item used as a range edge
 internal: rydshift: operand value is missing
@@ -699,4 +698,4 @@ internal: rydshift: a reservation without its operands
 internal: rydshift: a `panic_any` without its caller location
 internal: rydshift: a call of a `#[track_caller]` function without its caller location
 internal: rydshift: a call of a trait's method whose calls hand their caller's location, without it
-internal: rydshift: a site of the standard library's handed where the TypeScript back end reads only the program's locations
+internal: rydshift: a `#[track_caller]` call whose TypeScript lowering does not hand on its caller location

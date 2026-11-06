@@ -1,7 +1,8 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I32, Isize, U8, U32, Usize, F64, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, panicLiteral, Option, Tuple, Ordering, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I8, I32, Isize, U8, U32, Usize, F64, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, panicLiteral, Option, Tuple, RefRecord, Ordering, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
 var BELOWCell: {
 	v: string;
@@ -74,7 +75,7 @@ export const impl8 = { fmt: (arg0: Version, arg1: Formatter) => {
 	return fmt3(arg0, arg1);
 } };
 export function eq3(self: Version, other: Version): boolean {
-	return U32.PartialEq.eq(self.major, other.major) && Str.PartialEq.eq(self.name, other.name);
+	return U32.PartialEq.eq(self.major, other.major) && RefRecord.sharedPartialEq(Str.PartialEq).eq(self.name, other.name);
 }
 export const impl10 = { eq: (arg0: Version, arg1: Version) => {
 	return eq3(arg0, arg1);
@@ -84,7 +85,7 @@ export function partialCmp(self: Version, other: Version): Option<OrderingType> 
 	let matched: boolean = false;
 	if (!matched && true && patternValue !== null && true && patternValue === Ordering.Equal) {
 		matched = true;
-		return Str.PartialOrd.partialCmp(self.name, other.name);
+		return RefRecord.sharedPartialOrd(Str.PartialOrd).partialCmp(self.name, other.name);
 	}
 	let cmp2!: Option<OrderingType>;
 	if (!matched && (cmp2 = patternValue, true)) {
@@ -141,11 +142,11 @@ export function eq4(self: Level, other: Level): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Mid" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Mid" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = U8.PartialEq.eq(__self0, __arg10);
+			v = RefRecord.sharedPartialEq(U8.PartialEq).eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "High" && (__self0_2 = patternValue[0].boost, true) && true && patternValue[1].tag === "High" && (__arg10_2 = patternValue[1].boost, true)) {
 			matched = true;
-			v = I8.PartialEq.eq(__self0_2, __arg10_2);
+			v = RefRecord.sharedPartialEq(I8.PartialEq).eq(__self0_2, __arg10_2);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -230,7 +231,7 @@ export const impl20 = { clone: (value: Level): Level => {
 } };
 function textOrder(): undefined {
 	let v!: Arguments;
-	const args: [boolean, boolean] = [Cmp.lt(Str.PartialOrd, BELOW(), ABOVE()), Cmp.lt(Str.PartialOrd, ABOVE(), BELOW())] satisfies [boolean, boolean];
+	const args: [boolean, boolean] = [Cmp.lt(RefRecord.sharedPartialOrd(Str.PartialOrd), BELOW(), ABOVE()), Cmp.lt(RefRecord.sharedPartialOrd(Str.PartialOrd), ABOVE(), BELOW())] satisfies [boolean, boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"text lt = ",
@@ -259,7 +260,7 @@ function textOrder(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number, number] = [Str.len(Cmp.max(BELOW(), ABOVE(), Str.Ord, Str.PartialOrd)), Str.len(Cmp.max(BELOW(), ABOVE(), Str.Ord, Str.PartialOrd))] satisfies [number, number];
+	const args3: [number, number] = [Str.len(Cmp.max(BELOW(), ABOVE(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd))), Str.len(Cmp.max(BELOW(), ABOVE(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd)))] satisfies [number, number];
 	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"text max = ",
@@ -288,7 +289,7 @@ function textOrder(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number, number] = [Str.len(Cmp.min(BELOW(), ABOVE(), Str.Ord, Str.PartialOrd)), Str.len(Cmp.min(ABOVE(), BELOW(), Str.Ord, Str.PartialOrd))] satisfies [number, number];
+	const args5: [number, number] = [Str.len(Cmp.min(BELOW(), ABOVE(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd))), Str.len(Cmp.min(ABOVE(), BELOW(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd)))] satisfies [number, number];
 	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"text min = ",
@@ -398,7 +399,7 @@ function textOrder(): undefined {
 		"a"
 	] satisfies string[];
 	const slice: string[] = words;
-	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), Str.PartialOrd, {
+	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), RefRecord.sharedPartialOrd(Str.PartialOrd), {
 		size: 16,
 		align: 8,
 		niche: {
@@ -439,9 +440,9 @@ function optionOrder(): undefined {
 	const above: Option<string> = some(ABOVE());
 	let v!: Arguments;
 	const args: [boolean, boolean, boolean] = [
-		Cmp.lt(Option.PartialOrd(Str.PartialOrd), below, above),
-		Cmp.lt(Option.PartialOrd(Str.PartialOrd), none, below),
-		Cmp.lt(Option.PartialOrd(Str.PartialOrd), below, none)
+		Cmp.lt(Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd)), below, above),
+		Cmp.lt(Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd)), none, below),
+		Cmp.lt(Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd)), below, none)
 	] satisfies [boolean, boolean, boolean];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Bool.Display.fmt),
@@ -491,9 +492,9 @@ function optionOrder(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [boolean, boolean, boolean] = [
-		Cmp.le(Option.PartialOrd(Str.PartialOrd), below, above),
-		Cmp.le(Option.PartialOrd(Str.PartialOrd), none, otherNone),
-		Cmp.le(Option.PartialOrd(Str.PartialOrd), below, none)
+		Cmp.le(Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd)), below, above),
+		Cmp.le(Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd)), none, otherNone),
+		Cmp.le(Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd)), below, none)
 	] satisfies [boolean, boolean, boolean];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Bool.Display.fmt),
@@ -543,9 +544,9 @@ function optionOrder(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [boolean, boolean, boolean] = [
-		Cmp.gt(Option.PartialOrd(Str.PartialOrd), below, above),
-		Cmp.gt(Option.PartialOrd(Str.PartialOrd), none, below),
-		Cmp.gt(Option.PartialOrd(Str.PartialOrd), below, none)
+		Cmp.gt(Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd)), below, above),
+		Cmp.gt(Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd)), none, below),
+		Cmp.gt(Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd)), below, none)
 	] satisfies [boolean, boolean, boolean];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Bool.Display.fmt),
@@ -595,9 +596,9 @@ function optionOrder(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const args7: [boolean, boolean, boolean] = [
-		Cmp.ge(Option.PartialOrd(Str.PartialOrd), below, above),
-		Cmp.ge(Option.PartialOrd(Str.PartialOrd), none, otherNone),
-		Cmp.ge(Option.PartialOrd(Str.PartialOrd), none, below)
+		Cmp.ge(Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd)), below, above),
+		Cmp.ge(Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd)), none, otherNone),
+		Cmp.ge(Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd)), none, below)
 	] satisfies [boolean, boolean, boolean];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Bool.Display.fmt),
@@ -675,7 +676,7 @@ function optionOrder(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Option<number>] = [Option.map(Cmp.max(below, above, Option.Ord(Str.Ord), Option.PartialOrd(Str.PartialOrd)), (argument0_: string): number => {
+	const args11: [Option<number>] = [Option.map(Cmp.max(below, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), (argument0_: string): number => {
 		return Str.len(argument0_);
 	})] satisfies [Option<number>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
@@ -737,9 +738,9 @@ function optionOrder(): undefined {
 	const missing: Option<[number, string]> = null;
 	let v8!: Arguments;
 	const args15: [boolean, boolean, boolean] = [
-		Cmp.gt(Option.PartialOrd(Tuple.PartialOrd<[number, string]>([I32.PartialOrd, Str.PartialOrd])), first, second),
-		Cmp.lt(Option.PartialOrd(Tuple.PartialOrd<[number, string]>([I32.PartialOrd, Str.PartialOrd])), missing, second),
-		Option.PartialEq(Tuple.PartialEq<[number, string]>([I32.PartialEq, Str.PartialEq])).eq(Cmp.max(first, second, Option.Ord(Tuple.Ord<[number, string]>([I32.Ord, Str.Ord])), Option.PartialOrd(Tuple.PartialOrd<[number, string]>([I32.PartialOrd, Str.PartialOrd]))), first)
+		Cmp.gt(Option.PartialOrd(Tuple.PartialOrd<[number, string]>([I32.PartialOrd, RefRecord.sharedPartialOrd(Str.PartialOrd)])), first, second),
+		Cmp.lt(Option.PartialOrd(Tuple.PartialOrd<[number, string]>([I32.PartialOrd, RefRecord.sharedPartialOrd(Str.PartialOrd)])), missing, second),
+		Option.PartialEq(Tuple.PartialEq<[number, string]>([I32.PartialEq, RefRecord.sharedPartialEq(Str.PartialEq)])).eq(Cmp.max(first, second, Option.Ord(Tuple.Ord<[number, string]>([I32.Ord, Str.Ord])), Option.PartialOrd(Tuple.PartialOrd<[number, string]>([I32.PartialOrd, RefRecord.sharedPartialOrd(Str.PartialOrd)]))), first)
 	] satisfies [boolean, boolean, boolean];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], Bool.Display.fmt),
@@ -928,13 +929,10 @@ function floatOrder(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const ordering: Option<OrderingType> = F64.PartialOrd.partialCmp(nan, 1);
-	const s: boolean = false || ordering === "Less";
-	const ordering2: Option<OrderingType> = F64.PartialOrd.partialCmp(nan, 1);
 	const args5: [boolean, boolean, boolean] = [
-		s,
-		false || ordering2 === "Greater" || ordering2 === "Equal",
-		!F64.PartialEq.eq(nan, otherNan)
+		Cmp.lt(F64.PartialOrd, nan, 1),
+		Cmp.ge(F64.PartialOrd, nan, 1),
+		Cmp.ne(F64.PartialEq, nan, otherNan)
 	] satisfies [boolean, boolean, boolean];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Bool.Display.fmt),
@@ -1405,7 +1403,7 @@ function derivedOrder(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<Level>, Level] = [Iter.max(Vec.iter(levels), impl17, impl16), Cmp.max(({
+	const args7: [Option<Level>, Level] = [Iter.max(Vec.iter(levels), impl17, RefRecord.sharedPartialOrd(impl16)), Cmp.max(({
 		tag: "Mid",
 		0: 1
 	} satisfies Level) as Level, ({ tag: "Low" } satisfies Level) as Level, impl17, impl16)] satisfies [Option<Level>, Level];

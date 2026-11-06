@@ -10,6 +10,8 @@ import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "./index.ts";
 import { LITERAL, panic, unwinding, withCleanup } from "../lang/panic.ts";
+import type { Location } from "../lang/location.ts";
+import { type LibraryLocations, stdLocations } from "../lang/std-locations.ts";
 import { dropEach } from "../vec/element.ts";
 import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
 
@@ -25,12 +27,12 @@ export function newReverse<T>(value: T): Reverse<T> {
 }
 
 export function PartialEqReverse<T>(inner: PartialEq<T>): PartialEq<Reverse<T>> {
-  return { eq: (left, right) => inner.eq(left[0], right[0]) };
+  return { eq: (left, right) => inner.eq(left[0], right[0], stdLocations().library.reverseEqValue) };
 }
 
 /** `Reverse` compares the other way, each method by the wrapped type's own. */
 export function PartialOrdReverse<T>(inner: PartialOrd<T>): PartialOrd<Reverse<T>> {
-  return forwardPartialOrd(inner, (left, right, compare) => compare(right[0], left[0]));
+  return forwardPartialOrd(inner, (left, right, compare) => compare(right[0], left[0]), "reverse");
 }
 
 export function OrdReverse<T>(inner: Ord<T>): Ord<Reverse<T>> {
@@ -42,7 +44,7 @@ export function HashReverse<T>(inner: Hash<T>): Hash<Reverse<T>> {
 }
 
 export function CloneReverse<T>(inner: Clone<T>): Clone<Reverse<T>> {
-  return { clone: (value) => new Reverse(inner.clone(value[0])) };
+  return { clone: (value) => new Reverse(inner.clone(value[0], stdLocations().library.reverseCloneValue)) };
 }
 
 export function DebugReverse<T>(inner: Debug<T>): Debug<Reverse<T>> {
@@ -55,47 +57,116 @@ export function DebugReverse<T>(inner: Debug<T>): Debug<Reverse<T>> {
   };
 }
 
-/** `PartialEq::ne` of the record's type: its own, or `!eq`. */
-export function notEqual<T>(record: PartialEq<T>, left: T, right: T): boolean {
-  return record.ne !== undefined ? record.ne(left, right) : !record.eq(left, right);
+/** A wrapper whose comparisons call the wrapped type's inside the library, each at a site of its own. */
+export type Wrapper = "ref" | "mutRef" | "rc" | "cell" | "box" | "reverse";
+
+const EQ: Record<Wrapper, keyof LibraryLocations> = {
+  ref: "refEqValue",
+  mutRef: "mutRefEqValue",
+  rc: "rcEqValue",
+  cell: "cellEqValue",
+  box: "boxEqValue",
+  reverse: "reverseEqValue",
+};
+const PARTIAL_CMP: Record<Wrapper, keyof LibraryLocations> = {
+  ref: "refPartialCmpValue",
+  mutRef: "mutRefPartialCmpValue",
+  rc: "rcPartialCmpValue",
+  cell: "cellPartialCmpValue",
+  box: "boxPartialCmpValue",
+  reverse: "reversePartialCmpValue",
+};
+const LT: Record<Wrapper, keyof LibraryLocations> = {
+  ref: "refLtValue",
+  mutRef: "mutRefLtValue",
+  rc: "rcLtValue",
+  cell: "cellLtValue",
+  box: "boxLtValue",
+  reverse: "reverseLtValue",
+};
+const LE: Record<Wrapper, keyof LibraryLocations> = {
+  ref: "refLeValue",
+  mutRef: "mutRefLeValue",
+  rc: "rcLeValue",
+  cell: "cellLeValue",
+  box: "boxLeValue",
+  reverse: "reverseLeValue",
+};
+const GT: Record<Wrapper, keyof LibraryLocations> = {
+  ref: "refGtValue",
+  mutRef: "mutRefGtValue",
+  rc: "rcGtValue",
+  cell: "cellGtValue",
+  box: "boxGtValue",
+  reverse: "reverseGtValue",
+};
+const GE: Record<Wrapper, keyof LibraryLocations> = {
+  ref: "refGeValue",
+  mutRef: "mutRefGeValue",
+  rc: "rcGeValue",
+  cell: "cellGeValue",
+  box: "boxGeValue",
+  reverse: "reverseGeValue",
+};
+
+/** Where `wrapper`'s `eq` calls the wrapped type's. */
+export function wrappedEqAt(wrapper: Wrapper): Location {
+  return stdLocations().library[EQ[wrapper]];
+}
+
+/** `PartialEq::ne` of the record's type: its own, or `!eq`, which the library's default calls. */
+export function notEqual<T>(record: PartialEq<T>, left: T, right: T, at?: Location): boolean {
+  return record.ne !== undefined
+    ? record.ne(left, right, at)
+    : !record.eq(left, right, stdLocations().library.partialEqNeEq);
 }
 
 /** `PartialOrd::lt` of the record's type: its own, or `partial_cmp` giving `Less`. */
-export function lessThan<T>(record: PartialOrd<T>, left: T, right: T): boolean {
-  return record.lt !== undefined ? record.lt(left, right) : record.partialCmp(left, right) === "Less";
+export function lessThan<T>(record: PartialOrd<T>, left: T, right: T, at?: Location): boolean {
+  return record.lt !== undefined
+    ? record.lt(left, right, at)
+    : record.partialCmp(left, right, stdLocations().library.partialOrdLtPartialCmp) === "Less";
 }
 
 /** `PartialOrd::le`: its own, or `partial_cmp` giving `Less` or `Equal`. */
-export function lessOrEqual<T>(record: PartialOrd<T>, left: T, right: T): boolean {
-  if (record.le !== undefined) return record.le(left, right);
-  const ordering = record.partialCmp(left, right);
+export function lessOrEqual<T>(record: PartialOrd<T>, left: T, right: T, at?: Location): boolean {
+  if (record.le !== undefined) return record.le(left, right, at);
+  const ordering = record.partialCmp(left, right, stdLocations().library.partialOrdLePartialCmp);
   return ordering === "Less" || ordering === "Equal";
 }
 
 /** `PartialOrd::gt`: its own, or `partial_cmp` giving `Greater`. */
-export function greaterThan<T>(record: PartialOrd<T>, left: T, right: T): boolean {
-  return record.gt !== undefined ? record.gt(left, right) : record.partialCmp(left, right) === "Greater";
+export function greaterThan<T>(record: PartialOrd<T>, left: T, right: T, at?: Location): boolean {
+  return record.gt !== undefined
+    ? record.gt(left, right, at)
+    : record.partialCmp(left, right, stdLocations().library.partialOrdGtPartialCmp) === "Greater";
 }
 
 /** `PartialOrd::ge`: its own, or `partial_cmp` giving `Greater` or `Equal`. */
-export function greaterOrEqual<T>(record: PartialOrd<T>, left: T, right: T): boolean {
-  if (record.ge !== undefined) return record.ge(left, right);
-  const ordering = record.partialCmp(left, right);
+export function greaterOrEqual<T>(record: PartialOrd<T>, left: T, right: T, at?: Location): boolean {
+  if (record.ge !== undefined) return record.ge(left, right, at);
+  const ordering = record.partialCmp(left, right, stdLocations().library.partialOrdGePartialCmp);
   return ordering === "Greater" || ordering === "Equal";
 }
 
 /**
  * The `PartialOrd` record of a wrapper that compares as what `read` gives of it, as `Rc`,
  * `Cell` and references do: every method forwards, so the wrapped type's own `lt` is the
- * wrapper's.
+ * wrapper's, called at the wrapper's site in the library where it has one.
  */
-export function forwardPartialOrd<W, T>(inner: PartialOrd<T>, read: <R>(left: W, right: W, compare: (left: T, right: T) => R) => R): PartialOrd<W> {
+export function forwardPartialOrd<W, T>(
+  inner: PartialOrd<T>,
+  read: <R>(left: W, right: W, compare: (left: T, right: T) => R) => R,
+  wrapper?: Wrapper,
+): PartialOrd<W> {
+  const site = (sites: Record<Wrapper, keyof LibraryLocations>): Location | undefined =>
+    wrapper === undefined ? undefined : stdLocations().library[sites[wrapper]];
   return {
-    partialCmp: (left, right) => read(left, right, inner.partialCmp),
-    lt: (left, right) => read(left, right, (leftValue, rightValue) => lessThan(inner, leftValue, rightValue)),
-    le: (left, right) => read(left, right, (leftValue, rightValue) => lessOrEqual(inner, leftValue, rightValue)),
-    gt: (left, right) => read(left, right, (leftValue, rightValue) => greaterThan(inner, leftValue, rightValue)),
-    ge: (left, right) => read(left, right, (leftValue, rightValue) => greaterOrEqual(inner, leftValue, rightValue)),
+    partialCmp: (left, right) => read(left, right, (leftValue, rightValue) => inner.partialCmp(leftValue, rightValue, site(PARTIAL_CMP))),
+    lt: (left, right) => read(left, right, (leftValue, rightValue) => lessThan(inner, leftValue, rightValue, site(LT))),
+    le: (left, right) => read(left, right, (leftValue, rightValue) => lessOrEqual(inner, leftValue, rightValue, site(LE))),
+    gt: (left, right) => read(left, right, (leftValue, rightValue) => greaterThan(inner, leftValue, rightValue, site(GT))),
+    ge: (left, right) => read(left, right, (leftValue, rightValue) => greaterOrEqual(inner, leftValue, rightValue, site(GE))),
   };
 }
 
@@ -120,7 +191,7 @@ function holding<T, R>(held: readonly T[], decide: () => R, dropValue?: (value: 
 /** `Ord::max`: the type's own, or `other < self` keeping `self`, so of equal values the second. */
 export function max<T>(left: T, right: T, ord: Ord<T>, order: PartialOrd<T>, dropValue?: (value: T) => void): T {
   if (ord.max !== undefined) return ord.max(left, right);
-  const keepLeft = holding([right, left], () => lessThan(order, right, left), dropValue);
+  const keepLeft = holding([right, left], () => lessThan(order, right, left, stdLocations().library.ordMaxCompare), dropValue);
   dropRest([keepLeft ? right : left], dropValue);
   return keepLeft ? left : right;
 }
@@ -128,23 +199,24 @@ export function max<T>(left: T, right: T, ord: Ord<T>, order: PartialOrd<T>, dro
 /** `Ord::min`: the type's own, or `other < self` keeping `other`, so of equal values the first. */
 export function min<T>(left: T, right: T, ord: Ord<T>, order: PartialOrd<T>, dropValue?: (value: T) => void): T {
   if (ord.min !== undefined) return ord.min(left, right);
-  const keepRight = holding([right, left], () => lessThan(order, right, left), dropValue);
+  const keepRight = holding([right, left], () => lessThan(order, right, left, stdLocations().library.ordMinCompare), dropValue);
   dropRest([keepRight ? left : right], dropValue);
   return keepRight ? right : left;
 }
 
 /** `Ord::clamp`: the type's own, or `min <= max` asserted, then `self < min` and `self > max`. */
-export function clamp<T>(value: T, low: T, high: T, ord: Ord<T>, order: PartialOrd<T>, dropValue?: (value: T) => void): T {
-  if (ord.clamp !== undefined) return ord.clamp(value, low, high);
+export function clamp<T>(value: T, low: T, high: T, ord: Ord<T>, order: PartialOrd<T>, dropValue?: (value: T) => void, at?: Location): T {
+  if (ord.clamp !== undefined) return ord.clamp(value, low, high, at);
   const all = [high, low, value];
-  if (!holding(all, () => lessOrEqual(order, low, high), dropValue)) {
-    holding(all, () => panic("assertion failed: min <= max", LITERAL), dropValue);
+  const sites = stdLocations().library;
+  if (!holding(all, () => lessOrEqual(order, low, high, sites.ordClampBounds), dropValue)) {
+    holding(all, () => panic("assertion failed: min <= max", LITERAL, "report", sites.ordClampDefault), dropValue);
   }
-  if (holding(all, () => lessThan(order, value, low), dropValue)) {
+  if (holding(all, () => lessThan(order, value, low, sites.ordClampBelow), dropValue)) {
     dropRest([high, value], dropValue);
     return low;
   }
-  if (holding(all, () => greaterThan(order, value, high), dropValue)) {
+  if (holding(all, () => greaterThan(order, value, high, sites.ordClampAbove), dropValue)) {
     dropRest([low, value], dropValue);
     return high;
   }

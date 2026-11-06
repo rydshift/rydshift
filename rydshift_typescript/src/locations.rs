@@ -6,13 +6,14 @@ use oxc_ast::ast::Expression as JsExpression;
 use std::collections::BTreeMap;
 
 use oxc_ast::ast::{LogicalOperator, Statement};
+use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::item::{CallerKind, Function};
-use rydshift_ir::symbol::{CallerLocation, PanicLocation, SpanId};
+use rydshift_ir::symbol::{CallerLocation, PanicLocation, SpanId, StdPanicSite};
 
 use super::TsCodegen;
 use super::js::Param as JsParam;
 use super::names::Positional;
-use super::runtime::{RuntimeType, RuntimeValue};
+use super::runtime::{FutureMethod, RuntimeType, RuntimeValue};
 
 /// A member of the runtime's `Location` namespace.
 #[derive(Clone, Copy)]
@@ -21,6 +22,10 @@ pub(crate) enum LocationMember {
     File,
     Line,
     Column,
+    /// The program's table of the standard library's own panic locations.
+    Std,
+    /// Sets that table.
+    SetStd,
 }
 
 impl LocationMember {
@@ -30,6 +35,8 @@ impl LocationMember {
             Self::File => "file",
             Self::Line => "line",
             Self::Column => "column",
+            Self::Std => "std",
+            Self::SetStd => "setStd",
         }
     }
 }
@@ -41,6 +48,9 @@ pub(crate) struct ModuleLocations<'a> {
     names: BTreeMap<(u32, u32, u32), String>,
     pub(crate) statements: Vec<Statement<'a>>,
 }
+
+/// The name of a record method's optional location parameter.
+const LOCATION_PARAMETER: &str = "at";
 
 /// The parameter a `#[track_caller]` function or closure is handed its caller's location by.
 pub(crate) fn caller_parameter() -> String {
@@ -57,22 +67,55 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
+    /// The optional last parameter of a record's method an impl may track its caller by: where
+    /// the method is called.
+    pub(crate) fn location_param(&self) -> JsParam<'a> {
+        JsParam {
+            name: LOCATION_PARAMETER.to_string(),
+            ty: Some(self.runtime_type(RuntimeType::Location)),
+            optional: true,
+        }
+    }
+
+    /// The location a record's method is handed: through a bound, where it is called, which an
+    /// impl that tracks its caller reports; through a known impl, only where that impl tracks.
+    pub(crate) fn record_caller(
+        &self,
+        proof: &Proof,
+        caller: Option<CallerLocation>,
+        site: Option<CallerLocation>,
+    ) -> Option<CallerLocation> {
+        match proof.source {
+            ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. } => {
+                caller.or(site)
+            }
+            ProofSource::Local(_)
+            | ProofSource::Standard
+            | ProofSource::Builtin
+            | ProofSource::Vtable { .. }
+            | ProofSource::TypeName(_)
+            | ProofSource::HandedTypeName(_)
+            | ProofSource::TypeIdentity(_)
+            | ProofSource::OpaqueZip
+            | ProofSource::HandedTypeIdentity(_) => caller,
+        }
+    }
+
     /// The location a site hands what may panic there.
     pub(crate) fn caller_location(
         &self,
         caller: CallerLocation,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        self.caller_consumed.set(true);
         match caller {
             CallerLocation::At(location) => self.location_value(location, span),
+            CallerLocation::Inherited if self.resumed_caller.get() => Some(self.js.call(
+                self.runtime_member(RuntimeValue::Future, FutureMethod::Caller.as_str()),
+                [],
+            )),
             CallerLocation::Inherited => Some(self.js.ident(&caller_parameter())),
-            CallerLocation::Std(_) => {
-                self.error(
-                    span,
-                    "rydshift: a site of the standard library's handed where the TypeScript back end reads only the program's locations",
-                );
-                None
-            }
+            CallerLocation::Std(site) => Some(self.std_location(site)),
             CallerLocation::Unlocated => {
                 self.error(
                     span,
@@ -83,6 +126,17 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
+    /// Where the program's table places `site`, a panic of the standard library's own.
+    pub(crate) fn std_location(&self, site: StdPanicSite) -> JsExpression<'a> {
+        let (family, field) = site.member();
+        let table = self.js.call(
+            self.runtime_member(RuntimeValue::Location, LocationMember::Std.as_str()),
+            [],
+        );
+        self.js
+            .member(self.js.member(table, family.as_str()), &field)
+    }
+
     /// The location a call hands what it calls, where it hands one.
     pub(crate) fn handed_caller(
         &self,
@@ -90,6 +144,26 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         caller.and_then(|caller| self.caller_location(caller, span))
+    }
+
+    /// `made`, the runtime call a standard function's lowering made, handed the location Rust
+    /// hands what it calls last, where the lowering did not hand it.
+    pub(crate) fn hand_runtime_caller(
+        &self,
+        made: JsExpression<'a>,
+        caller: CallerLocation,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let Some(location) = self.caller_location(caller, span) else {
+            return made;
+        };
+        self.js.with_last_argument(made, location).unwrap_or_else(|made| {
+            self.error(
+                span,
+                "rydshift: a `#[track_caller]` call whose TypeScript lowering does not hand on its caller location",
+            );
+            made
+        })
     }
 
     /// The caller's location a record's member hands `function`, which it forwards to, where

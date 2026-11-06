@@ -1,6 +1,7 @@
 // Rust's selection (`core::slice::sort::select`): the element that belongs at an index, put
 // there, with the lesser ones before it and the greater after.
-import { panic } from "../../lang/panic.ts";
+import { FORMATTED, panic } from "../../lang/panic.ts";
+import { stdLocations } from "../../lang/std-locations.ts";
 import type { SortLayout } from "./layout.ts";
 import {
   at,
@@ -24,7 +25,7 @@ export function partitionAtIndex<T>(
   layout: SortLayout,
 ): void {
   if (index >= length) {
-    panic(`partition_at_index index ${index} greater than length of slice ${length}`);
+    panic(`partition_at_index index ${index} greater than length of slice ${length}`, FORMATTED, "report", stdLocations().slices.selectNthUnstableIndex);
   }
   if (layout.size === 0) return;
   if (index === length - 1) {

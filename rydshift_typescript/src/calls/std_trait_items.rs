@@ -1,0 +1,197 @@
+//! The standard function a standard trait's method is for a type.
+
+use super::super::types::boxed_mutable_reference;
+use crate::index::CrateIndex;
+use rydshift_ir::std_item::cell::CellFunction;
+use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
+use rydshift_ir::std_item::iter::IterFunction;
+use rydshift_ir::std_item::library::LibraryFunction;
+use rydshift_ir::std_item::num::NumFunction;
+use rydshift_ir::std_item::ops::OpsFunction;
+use rydshift_ir::std_item::option_result::OptionResultFunction;
+use rydshift_ir::std_item::string::StringFunction;
+use rydshift_ir::std_item::vec::VecFunction;
+use rydshift_ir::std_item::{StdItem, StdType};
+use rydshift_ir::types::Type;
+
+pub(super) fn from_item(ty: &Type) -> Option<StdItem> {
+    CollectionKind::of(ty)
+        .map(|kind| StdItem::Collection(CollectionFunction::From(kind)))
+        .or(Some(StdItem::Num(NumFunction::From)))
+}
+
+pub(super) fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
+    Some(match ty.peel_references() {
+        Type::Std(StdType::Rc, _) => StdItem::Cell(CellFunction::RcDeref),
+        Type::Std(StdType::Ref | StdType::RwLockReadGuard | StdType::PeekMut, _) => {
+            StdItem::Cell(CellFunction::RefDeref)
+        }
+        Type::Std(StdType::RefMut | StdType::MutexGuard | StdType::RwLockWriteGuard, _) => {
+            StdItem::Cell(CellFunction::RefMutDeref)
+        }
+        // A pinned mutable borrow of a value-like type is the reference object.
+        Type::Std(StdType::Pin, pinned)
+            if matches!(
+                pinned.first(),
+                Some(Type::Reference { mutable: true, pointee })
+                    if boxed_mutable_reference(pointee, index)
+            ) =>
+        {
+            StdItem::Cell(CellFunction::RefMutDeref)
+        }
+        // A string, a vector, a box and what a `Cow` or a pinned value holds share their
+        // representation with what they dereference to.
+        Type::Std(
+            StdType::String | StdType::Vec | StdType::Box | StdType::ManuallyDrop | StdType::Pin,
+            _,
+        )
+        | Type::Str
+        | Type::Slice(_) => StdItem::String(StringFunction::Deref),
+        // Nothing else has a standard impl: a type parameter's is the record its bound hands.
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Host(_)
+        | Type::Adt(_, _)
+        | Type::Std(_, _)
+        | Type::Parameter(_)
+        | Type::Projection { .. } => return None,
+    })
+}
+
+pub(super) fn into_iterator_item(ty: &Type) -> Option<StdItem> {
+    if let Some(kind) = CollectionKind::of(ty) {
+        return Some(StdItem::Collection(CollectionFunction::IntoIter(kind)));
+    }
+    // An option or a result is iterated as its payload: owned by value, borrowed through a
+    // reference.
+    let (borrowed, mutable, held) = match ty {
+        Type::Reference { mutable, pointee } => (true, *mutable, pointee.as_ref()),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Host(_)
+        | Type::Adt(_, _)
+        | Type::Std(_, _)
+        | Type::Parameter(_)
+        | Type::Projection { .. } => (false, false, ty),
+    };
+    let is_option = matches!(held, Type::Std(StdType::Option, _));
+    let is_result = matches!(held, Type::Std(StdType::Result, _));
+    let option_result = match (is_option, is_result, borrowed, mutable) {
+        (true, _, false, _) => Some(OptionResultFunction::OptionIntoIter),
+        (true, _, true, false) => Some(OptionResultFunction::OptionIter),
+        (true, _, true, true) => Some(OptionResultFunction::OptionIterMut),
+        (false, true, false, _) => Some(OptionResultFunction::ResultIntoIter),
+        (false, true, true, false) => return Some(StdItem::Library(LibraryFunction::ResultIter)),
+        (false, true, true, true) => Some(OptionResultFunction::ResultIterMut),
+        (false, false, _, _) => None,
+    };
+    Some(match option_result {
+        Some(function) => StdItem::OptionResult(function),
+        None => StdItem::Vec(VecFunction::IntoIter),
+    })
+}
+
+pub(super) fn from_iterator_item(ty: &Type) -> Option<StdItem> {
+    if let Some(kind) = CollectionKind::of(ty) {
+        return Some(StdItem::Collection(CollectionFunction::Collect(kind)));
+    }
+    let gathered = match ty.peel_references() {
+        Type::Std(residual @ (StdType::Option | StdType::Result), parts) => {
+            return fallible_collect_item(*residual == StdType::Option, parts.first()?);
+        }
+        Type::Std(StdType::String, _) => IterFunction::CollectString,
+        Type::Std(StdType::Vec, _) => IterFunction::CollectVec,
+        Type::Unit => IterFunction::CollectUnit,
+        Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Host(_)
+        | Type::Adt(_, _)
+        | Type::Std(_, _)
+        | Type::Parameter(_)
+        | Type::Projection { .. } => return None,
+    };
+    Some(StdItem::Iter(gathered))
+}
+
+/// `FromIterator` of `Option<C>` (`option`) or `Result<C, E>`, by what `C` is.
+pub(super) fn fallible_collect_item(option: bool, gathered: &Type) -> Option<StdItem> {
+    if let Some(kind) = CollectionKind::of(gathered) {
+        return Some(StdItem::Collection(if option {
+            CollectionFunction::CollectOption(kind)
+        } else {
+            CollectionFunction::CollectResult(kind)
+        }));
+    }
+    let function = match (gathered.peel_references(), option) {
+        (Type::Std(StdType::Vec, _), true) => IterFunction::CollectOptionVec,
+        (Type::Std(StdType::Vec, _), false) => IterFunction::CollectResultVec,
+        (Type::Std(StdType::String, _), true) => IterFunction::CollectOptionString,
+        (Type::Std(StdType::String, _), false) => IterFunction::CollectResultString,
+        (Type::Unit, true) => IterFunction::CollectOptionUnit,
+        (Type::Unit, false) => IterFunction::CollectResultUnit,
+        (
+            Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Adt(_, _)
+            | Type::Std(_, _)
+            | Type::Parameter(_)
+            | Type::Projection { .. },
+            _,
+        ) => return None,
+    };
+    Some(StdItem::Iter(function))
+}
+
+pub(super) fn index_item(ty: &Type) -> Option<StdItem> {
+    if let Some(kind) = CollectionKind::of(ty) {
+        return Some(StdItem::Collection(CollectionFunction::Index(kind)));
+    }
+    if matches!(
+        ty.peel_references(),
+        Type::Str | Type::Std(StdType::String, _)
+    ) {
+        Some(StdItem::String(StringFunction::Index))
+    } else {
+        Some(StdItem::Ops(OpsFunction::Index))
+    }
+}

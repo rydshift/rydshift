@@ -1,8 +1,9 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, F64, Bool, Str, Fmt, format, print } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U32, F64, Bool, Str, Fmt, format, print, Cmp } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
 export type TestUser = {
 	userName: string;
 	userId: number;
@@ -47,8 +48,7 @@ export const TestUser = {
 		return;
 	},
 	isPremiumUser: function(self: TestUser): boolean {
-		const ordering: Option<OrderingType> = F64.PartialOrd.partialCmp(self.accountBalance, 100);
-		return false || ordering === "Greater";
+		return Cmp.gt(F64.PartialOrd, self.accountBalance, 100);
 	}
 };
 export function testTemplateLiteralIssues(): undefined {

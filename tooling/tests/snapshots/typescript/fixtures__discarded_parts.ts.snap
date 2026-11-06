@@ -1,8 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Bool, Str, Fmt, print, some as mirrorSome, ok as mirrorOk, err as mirrorErr, unwinding, continued, continueUnwinding, Option, Result } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { Bool, Str, Fmt, print, some as mirrorSome, ok as mirrorOk, err as mirrorErr, unwinding, continued, continueUnwinding, Option, Result, RefRecord, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/discarded_parts.rs", 31, 35);
+const panicSite1 = Location.at("fixtures/src/discarded_parts.rs", 32, 40);
+const panicSite2 = Location.at("fixtures/src/discarded_parts.rs", 33, 35);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -325,7 +329,7 @@ export function main(): undefined {
 			{
 				let unwound9 = false;
 				try {
-					v10 = Result.unwrap(operand5, impl0);
+					v10 = Result.unwrap(operand5, impl0, panicSite0);
 				} catch (thrown9) {
 					unwound9 = true;
 					unwinding(thrown9, () => {
@@ -384,7 +388,7 @@ export function main(): undefined {
 			{
 				let unwound11 = false;
 				try {
-					v12 = Result.unwrapErr(operand6, impl0);
+					v12 = Result.unwrapErr(operand6, impl0, panicSite1);
 				} catch (thrown11) {
 					unwound11 = true;
 					unwinding(thrown11, () => {
@@ -444,7 +448,7 @@ export function main(): undefined {
 			{
 				let unwound13 = false;
 				try {
-					v14 = Result.expect(operand7, operand8, impl0);
+					v14 = Result.expect(operand7, operand8, impl0, panicSite2);
 				} catch (thrown13) {
 					unwound13 = true;
 					unwinding(thrown13, () => {
@@ -1364,7 +1368,7 @@ export function main(): undefined {
 						let unwound45 = false;
 						try {
 							s14 = (inner2: Noisy): boolean => {
-								return Str.PartialEq.eq(inner2[0], "q");
+								return RefRecord.sharedPartialEq(Str.PartialEq).eq(inner2[0], "q");
 							};
 							live15 = false;
 						} catch (thrown45) {
@@ -1452,7 +1456,7 @@ export function main(): undefined {
 						let unwound48 = false;
 						try {
 							s15 = (inner3: Noisy): boolean => {
-								return Str.PartialEq.eq(inner3[0], "x");
+								return RefRecord.sharedPartialEq(Str.PartialEq).eq(inner3[0], "x");
 							};
 							live16 = false;
 						} catch (thrown48) {

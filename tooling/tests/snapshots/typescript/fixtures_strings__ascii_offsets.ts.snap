@@ -1,9 +1,18 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Usize, Bool, Char, Str, Fmt, print, Vec, measureInUtf16, Option, Tuple, Range, ref, Iter } from "@rydshift/mirror";
+import "./fixtures_strings.std-locations.ts";
+import { Usize, Bool, Char, Str, Fmt, print, Vec, measureInUtf16, Option, Tuple, Range, ref, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 measureInUtf16();
+const panicSite0 = Location.at("fixtures/strings/src/ascii_offsets.rs", 12, 32);
+const panicSite1 = Location.at("fixtures/strings/src/ascii_offsets.rs", 20, 11);
+const panicSite2 = Location.at("fixtures/strings/src/ascii_offsets.rs", 21, 11);
+const panicSite3 = Location.at("fixtures/strings/src/ascii_offsets.rs", 22, 34);
+const panicSite4 = Location.at("fixtures/strings/src/ascii_offsets.rs", 23, 11);
+const panicSite5 = Location.at("fixtures/strings/src/ascii_offsets.rs", 24, 33);
+const panicSite6 = Location.at("fixtures/strings/src/ascii_offsets.rs", 25, 50);
+const panicSite7 = Location.at("fixtures/strings/src/ascii_offsets.rs", 35, 25);
 export function main(): undefined {
 	const text: string = "the quick brown fox";
 	let v!: Arguments;
@@ -59,7 +68,7 @@ export function main(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string, Option<string>] = [Str.sliceRange(text, Range.new(4, 9)), Str.getRange(text, Range.new(10, 15))] satisfies [string, Option<string>];
+	const args3: [string, Option<string>] = [Str.sliceRange(text, Range.new(4, 9), panicSite0), Str.getRange(text, Range.new(10, 15))] satisfies [string, Option<string>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Str.Debug.fmt), Fmt.arg(args3[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -188,20 +197,20 @@ export function main(): undefined {
 	}, (value: string) => {
 		owned = value;
 	});
-	string_.v = Str.insert(string_.v, 3, ",");
+	string_.v = Str.insert(string_.v, 3, ",", panicSite1);
 	const string_2: Ref<string> = ref(() => {
 		return owned;
 	}, (value2: string) => {
 		owned = value2;
 	});
-	string_2.v = Str.insertStr(string_2.v, 0, ">> ");
+	string_2.v = Str.insertStr(string_2.v, 0, ">> ", panicSite2);
 	let v7!: Arguments;
 	const string_3: Ref<string> = ref(() => {
 		return owned;
 	}, (value3: string) => {
 		owned = value3;
 	});
-	const stringMutation: [string, string] = Str.remove(string_3.v, 5);
+	const stringMutation: [string, string] = Str.remove(string_3.v, 5, panicSite3);
 	string_3.v = stringMutation[0];
 	const args13: [string, string] = [stringMutation[1], owned] satisfies [string, string];
 	const args14: Argument[] = [Fmt.arg(args13[1], Str.Display.fmt), Fmt.arg(args13[0], Char.Display.fmt)] satisfies Argument[];
@@ -236,13 +245,13 @@ export function main(): undefined {
 	}, (value4: string) => {
 		owned = value4;
 	});
-	string_4.v = Str.truncate(string_4.v, 10);
+	string_4.v = Str.truncate(string_4.v, 10, panicSite4);
 	const string_5: Ref<string> = ref(() => {
 		return owned;
 	}, (value5: string) => {
 		owned = value5;
 	});
-	const stringMutation2: [string, Iter<string>] = Str.drainIterRange(string_5.v, Range.new(3, 6));
+	const stringMutation2: [string, Iter<string>] = Str.drainIterRange(string_5.v, Range.new(3, 6), panicSite5);
 	string_5.v = stringMutation2[0];
 	const drained: string = Iter.collectString(stringMutation2[1]);
 	let v8!: Arguments;
@@ -251,7 +260,7 @@ export function main(): undefined {
 	}, (value6: string) => {
 		owned = value6;
 	});
-	const stringMutation3: [string, string] = Str.splitOff(string_6.v, 4);
+	const stringMutation3: [string, string] = Str.splitOff(string_6.v, 4, panicSite6);
 	string_6.v = stringMutation3[0];
 	const args15: [string, string, string] = [
 		stringMutation3[1],
@@ -338,7 +347,7 @@ export function main(): undefined {
 export function panicCasePastTheEnd(): undefined {
 	const text: string = "short";
 	let v!: Arguments;
-	const args: [string] = [Str.sliceRange(text, Range.new(2, 9))] satisfies [string];
+	const args: [string] = [Str.sliceRange(text, Range.new(2, 9), panicSite7)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

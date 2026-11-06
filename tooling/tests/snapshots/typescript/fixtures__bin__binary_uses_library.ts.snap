@@ -1,10 +1,16 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Bool, Str, Fmt, print, Process, Vec, panicLiteral, unwinding, Mutex, MutexGuard, Iter } from "@rydshift/mirror";
+import "./binary_uses_library.std-locations.ts";
+import { I32, U32, Usize, Bool, Str, Fmt, print, Process, Vec, panicLiteral, unwinding, Mutex, MutexGuard, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, PoisonError } from "@rydshift/mirror";
 import { LIMIT, GREETINGS, Point, impl0 as impl0_2, impl1 as impl1_2, eq, impl5, impl6, describe, impl12, area as area2, totalArea, drop, open, clampToLimit, VISITS, visit, produceAll, applyTwice, next } from "../library_api.ts";
 import type { Shape, Logger, Countdown } from "../library_api.ts";
+const panicSite0 = Location.at("fixtures/src/bin/binary_uses_library.rs", 17, 9);
+const panicSite1 = Location.at("fixtures/src/bin/binary_uses_library.rs", 45, 49);
+const panicSite2 = Location.at("fixtures/src/bin/binary_uses_library.rs", 49, 9);
+const panicSite3 = Location.at("fixtures/src/bin/binary_uses_library.rs", 53, 48);
+const panicSite4 = Location.at("fixtures/src/bin/binary_uses_library.rs", 59, 9);
 function dropGlue0(value: Logger): void {
 	drop(value);
 }
@@ -13,7 +19,7 @@ type Plot = {
 	depth: number;
 };
 export function area(self: Plot): number {
-	return U32.Mul.mul(self.width, self.depth);
+	return U32.Mul.mul(self.width, self.depth, panicSite0);
 }
 const impl0 = {
 	area: (arg0: Plot) => {
@@ -239,7 +245,7 @@ function main(): undefined {
 		depth: 1
 	} satisfies Plot] satisfies Plot[];
 	let v6!: Arguments;
-	const args11: [number, string] = [totalArea<Plot>(plots, impl0), describe<Plot>(Vec.index(plots, 0), impl0)] satisfies [number, string];
+	const args11: [number, string] = [totalArea<Plot>(plots, impl0), describe<Plot>(Vec.index(plots, 0, panicSite1), impl0)] satisfies [number, string];
 	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], Str.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"plots ",
@@ -270,7 +276,7 @@ function main(): undefined {
 	let v7!: Arguments;
 	const args13: [number, string, number] = [
 		clampToLimit(10),
-		Vec.index(GREETINGS(), 1),
+		Vec.index(GREETINGS(), 1, panicSite2),
 		LIMIT()
 	] satisfies [number, string, number];
 	const args14: Argument[] = [
@@ -344,7 +350,7 @@ function main(): undefined {
 	const offset: number = 5;
 	let v9!: Arguments;
 	const args17: [number] = [applyTwice<(arg0: number) => number>((value: number): number => {
-		return U32.Add.add(value, offset);
+		return U32.Add.add(value, offset, panicSite3);
 	}, 1)] satisfies [number];
 	const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["applied ", "\n"], args18, [{
@@ -415,7 +421,7 @@ function main(): undefined {
 		{
 			let unwound = false;
 			try {
-				visits.v = U32.add(visits.v, 10);
+				visits.v = U32.add(visits.v, 10, panicSite4);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {

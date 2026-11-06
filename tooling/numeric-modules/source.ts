@@ -126,6 +126,7 @@ const SIGNATURE_TYPES = new Map(Object.entries({
 	ParseFloatError: "../parse.ts",
 	Integer: "../spec.ts",
 	CastSourceKind: "../types.ts",
+	Location: "../../../lang/location.ts",
 }));
 
 /** A member as a function of the module: `call` is the expression it returns. */

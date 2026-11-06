@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I16, U8, U32, Fmt, print, Vec, Range, Iter } from "@rydshift/mirror";
+import "./fixtures_translation.std-locations.ts";
+import { I16, U8, U32, Fmt, print, Vec, Range, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/translation/src/by_item.rs", 22, 13);
 export function power(base: number, exponent: number): number {
 	return U32.pow(base, exponent);
 }
@@ -13,7 +15,7 @@ export function stepped(start: number, step: number, count: number): number[] {
 	let current: number = start;
 	return Iter.collectVec(Iter.map(Range.new(0, count), (_: number): number => {
 		const value: number = current;
-		current = I16.add(current, step);
+		current = I16.add(current, step, panicSite0);
 		return value;
 	}));
 }

@@ -1,31 +1,33 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I64, I64Number, I128Number, U32, U64, U64Number, U128Number, IntegerCrossing, F64, Str, Fmt, print, Vec, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, Duration, HashMap, BTreeMap, Iter } from "@rydshift/mirror";
+import "./fixtures_numbers.std-locations.ts";
+import { I64, I64Number, I128Number, U32, U64, U64Number, U128Number, IntegerCrossing, F64, Str, Fmt, print, Vec, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, Duration, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, RandomState } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/numbers/src/standard_library.rs", 9, 44);
 function total<T>(values: T[], start: T, dictionary1: {
-	readonly add: (left: T, right: T) => T;
+	readonly add: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
 	readonly clone: (value: T) => T;
 }, dictionary3: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): T {
 	return Iter.fold(Vec.iter(values), dictionary2.clone(start), (sum: T, value: T): T => {
-		return dictionary1.add(dictionary2.clone(sum), dictionary2.clone(value));
+		return dictionary1.add(dictionary2.clone(sum), dictionary2.clone(value), panicSite0);
 	});
 }
 function largest<T>(values: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, dictionary4: {
 	readonly clone: (value: T) => T;
 }, dictionary5: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): Option<T> {
 	return Iter.max(Iter.copied(Vec.iter(values), (value: T): T => {
 		return dictionary4.clone(value);
@@ -34,6 +36,7 @@ function largest<T>(values: T[], dictionary1: {
 export function main(): undefined {
 	let balances: HashMap<number, number, RandomState> = HashMap.new(U64Number.Hash, U64Number.PartialEq, {
 		size: 16,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "(u64, i64)",
@@ -53,8 +56,15 @@ export function main(): undefined {
 		place.v = place.v + change;
 	}
 	let accounts: [number, number][] = Iter.collectVec(HashMap.iter(balances));
-	Vec.sort(accounts, Tuple.PartialOrd<[number, number]>([U64Number.PartialOrd, I64Number.PartialOrd]), {
+	Vec.sort(accounts, Tuple.PartialOrd<[number, number]>([RefRecord.sharedPartialOrd(U64Number.PartialOrd), RefRecord.sharedPartialOrd(I64Number.PartialOrd)]), {
 		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(&u64, &i64)",

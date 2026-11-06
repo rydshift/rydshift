@@ -1,8 +1,33 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Usize, Char, Str, Fmt, Formatter, print, Vec, Mem, Cmp, some, Option, Result, Tuple, ref, Ordering, FmtError, HashMap, Iter, RandomState } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { Usize, Char, Str, Fmt, Formatter, print, Vec, Mem, Cmp, some, Option, Result, Tuple, ref, RefRecord, Ordering, FmtError, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, ToLowercase, ToUppercase } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_text.rs", 19, 33);
+const panicSite1 = Location.at("fixtures/src/program_text.rs", 20, 38);
+const panicSite2 = Location.at("fixtures/src/program_text.rs", 25, 17);
+const panicSite3 = Location.at("fixtures/src/program_text.rs", 27, 17);
+const panicSite4 = Location.at("fixtures/src/program_text.rs", 29, 17);
+const panicSite5 = Location.at("fixtures/src/program_text.rs", 31, 17);
+const panicSite6 = Location.at("fixtures/src/program_text.rs", 41, 17);
+const panicSite7 = Location.at("fixtures/src/program_text.rs", 42, 17);
+const panicSite8 = Location.at("fixtures/src/program_text.rs", 66, 21);
+const panicSite9 = Location.at("fixtures/src/program_text.rs", 68, 48);
+const panicSite10 = Location.at("fixtures/src/program_text.rs", 79, 39);
+const panicSite11 = Location.at("fixtures/src/program_text.rs", 84, 5);
+const panicSite12 = Location.at("fixtures/src/program_text.rs", 84, 66);
+const panicSite13 = Location.at("fixtures/src/program_text.rs", 85, 5);
+const panicSite14 = Location.at("fixtures/src/program_text.rs", 85, 59);
+const panicSite15 = Location.at("fixtures/src/program_text.rs", 87, 9);
+const panicSite16 = Location.at("fixtures/src/program_text.rs", 87, 62);
+const panicSite17 = Location.at("fixtures/src/program_text.rs", 94, 6);
+const panicSite18 = Location.at("fixtures/src/program_text.rs", 117, 49);
+const panicSite19 = Location.at("fixtures/src/program_text.rs", 118, 39);
+const panicSite20 = Location.at("fixtures/src/program_text.rs", 133, 51);
+const panicSite21 = Location.at("fixtures/src/program_text.rs", 133, 35);
+const panicSite22 = Location.at("fixtures/src/program_text.rs", 133, 86);
+const panicSite23 = Location.at("fixtures/src/program_text.rs", 193, 25);
 type TextStats = {
 	lines: number;
 	words: number;
@@ -15,8 +40,8 @@ type TextStats = {
 };
 const TextStats = {
 	analyze: function(text: string): TextStats {
-		const field: number = Iter.count(Str.lines(text));
-		const field2: number = Iter.count(Str.chars(text));
+		const field: number = Iter.count(Str.lines(text), void 0, panicSite0);
+		const field2: number = Iter.count(Str.chars(text), void 0, panicSite1);
 		const base: TextStats = impl1.default();
 		let stats: TextStats = {
 			lines: field,
@@ -31,13 +56,13 @@ const TextStats = {
 		loop: for (const item of Str.chars(text)) {
 			const ch: string = item;
 			if (Char.isAlphabetic(ch)) {
-				stats.letters = Usize.add(stats.letters, 1);
+				stats.letters = Usize.add(stats.letters, 1, panicSite2);
 			} else if (Char.isNumeric(ch)) {
-				stats.digits = Usize.add(stats.digits, 1);
+				stats.digits = Usize.add(stats.digits, 1, panicSite3);
 			} else if (Char.isWhitespace(ch)) {
-				stats.whitespace = Usize.add(stats.whitespace, 1);
+				stats.whitespace = Usize.add(stats.whitespace, 1, panicSite4);
 			} else {
-				stats.punctuation = Usize.add(stats.punctuation, 1);
+				stats.punctuation = Usize.add(stats.punctuation, 1, panicSite5);
 			}
 		}
 		loop2: for (const item2 of Str.splitWhitespace(text)) {
@@ -48,9 +73,9 @@ const TextStats = {
 				return Char.toLowercase(argument0_);
 			}, "keeps"));
 			if (!Str.isEmpty(word)) {
-				stats.words = Usize.add(stats.words, 1);
+				stats.words = Usize.add(stats.words, 1, panicSite6);
 				const place: Ref<number> = HashMap.orDefault(HashMap.entry(stats.frequencies, word), Usize.Default);
-				place.v = Usize.add(place.v, 1);
+				place.v = Usize.add(place.v, 1, panicSite7);
 			}
 		}
 		return stats;
@@ -231,9 +256,9 @@ function lineSummary(text: string): [number, string, number][] {
 		const trimmed: string = Str.trim(line);
 		return Option.boolThen(!Str.isEmpty(trimmed), (): [number, string, number] => {
 			return [
-				Usize.Add.add(index, 1),
+				Usize.Add.add(index, 1, panicSite8),
 				trimmed,
-				Iter.count(Str.splitWhitespace(trimmed))
+				Iter.count(Str.splitWhitespace(trimmed), void 0, panicSite9)
 			] satisfies [number, string, number];
 		});
 	}));
@@ -244,7 +269,7 @@ function renderReport(stats: TextStats): string {
 		let word!: string;
 		const patternValue = parameter;
 		true && (word = patternValue[0], true) && true;
-		return Iter.count(Str.chars(word));
+		return Iter.count(Str.chars(word), void 0, panicSite10);
 	}), Usize.Ord, Usize.PartialOrd), 4), 4);
 	let output: string = "";
 	const s: Ref<string> = ref(() => {
@@ -260,7 +285,7 @@ function renderReport(stats: TextStats): string {
 	] satisfies [string, string, number];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Str.Display.fmt),
-		Fmt.count(args[2]),
+		Fmt.count(args[2], panicSite11),
 		Fmt.arg(args[1], Str.Display.fmt)
 	] satisfies Argument[];
 	v = Fmt.compose([
@@ -288,7 +313,7 @@ function renderReport(stats: TextStats): string {
 		precision: null,
 		debugHex: null
 	}]);
-	Result.unwrap(Fmt.writeString(s, v), FmtError.Debug);
+	Result.unwrap(Fmt.writeString(s, v), FmtError.Debug, panicSite12);
 	const s2: Ref<string> = ref(() => {
 		return output;
 	}, (value2: string) => {
@@ -302,7 +327,7 @@ function renderReport(stats: TextStats): string {
 	] satisfies [string, string, number];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Str.Display.fmt),
-		Fmt.count(args3[2]),
+		Fmt.count(args3[2], panicSite13),
 		Fmt.arg(args3[1], Str.Display.fmt)
 	] satisfies Argument[];
 	v2 = Fmt.compose([
@@ -330,7 +355,7 @@ function renderReport(stats: TextStats): string {
 		precision: null,
 		debugHex: null
 	}]);
-	Result.unwrap(Fmt.writeString(s2, v2), FmtError.Debug);
+	Result.unwrap(Fmt.writeString(s2, v2), FmtError.Debug, panicSite14);
 	loop: for (const item of rows) {
 		const item2: [string, number] = item;
 		let word2!: string;
@@ -350,7 +375,7 @@ function renderReport(stats: TextStats): string {
 		] satisfies [string, number, number];
 		const args6: Argument[] = [
 			Fmt.arg(args5[0], Str.Display.fmt),
-			Fmt.count(args5[1]),
+			Fmt.count(args5[1], panicSite15),
 			Fmt.arg(args5[2], Usize.Display.fmt)
 		] satisfies Argument[];
 		v3 = Fmt.compose([
@@ -378,7 +403,7 @@ function renderReport(stats: TextStats): string {
 			precision: null,
 			debugHex: null
 		}]);
-		Result.unwrap(Fmt.writeString(s3, v3), FmtError.Debug);
+		Result.unwrap(Fmt.writeString(s3, v3), FmtError.Debug, panicSite16);
 	}
 	const s4: Ref<string> = ref(() => {
 		return output;
@@ -450,7 +475,7 @@ function renderReport(stats: TextStats): string {
 			debugHex: null
 		}
 	]);
-	Result.unwrap(Fmt.writeString(s4, v4), FmtError.Debug);
+	Result.unwrap(Fmt.writeString(s4, v4), FmtError.Debug, panicSite17);
 	return output;
 }
 function initials(name: string): string {
@@ -496,8 +521,8 @@ function concordance(text: string): [string, number[]][] {
 			}, "keeps"));
 			if (!Str.isEmpty(word)) {
 				const lineNumbers: number[] = HashMap.orDefaultValue(HashMap.entry(positions, word), Vec.Default<number>());
-				if (Cmp.ne(Option.PartialEq(Usize.PartialEq), Vec.last(lineNumbers), some(Usize.Add.add(lineNumber, 1)))) {
-					Vec.push(lineNumbers, Usize.Add.add(lineNumber, 1));
+				if (Cmp.ne(Option.PartialEq(RefRecord.sharedPartialEq(Usize.PartialEq)), Vec.last(lineNumbers), some(Usize.Add.add(lineNumber, 1, panicSite18)))) {
+					Vec.push(lineNumbers, Usize.Add.add(lineNumber, 1, panicSite19));
 				}
 			}
 		}
@@ -527,12 +552,7 @@ function wrapWords(text: string, width: number): string[] {
 	loop: for (const item of Str.splitWhitespace(text)) {
 		const word: string = item;
 		const separator: number = Usize.cast(!Str.isEmpty(current), "bool");
-		let b: boolean = !Str.isEmpty(current);
-		if (b) {
-			const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Usize.Add.add(Usize.Add.add(Iter.count(Str.chars(current)), separator), Iter.count(Str.chars(word))), width);
-			b = false || ordering === "Greater";
-		}
-		if (b) {
+		if (!Str.isEmpty(current) && Cmp.gt(Usize.PartialOrd, Usize.Add.add(Usize.Add.add(Iter.count(Str.chars(current), void 0, panicSite20), separator, panicSite21), Iter.count(Str.chars(word), void 0, panicSite22), panicSite21), width)) {
 			Vec.push(lines, Mem.replace(ref(() => {
 				return current;
 			}, (value: string) => {
@@ -827,7 +847,7 @@ export function main(): undefined {
 	let v6!: Arguments;
 	const args11: [number, number, string[]] = [
 		Str.len(unicode),
-		Iter.count(Str.chars(unicode)),
+		Iter.count(Str.chars(unicode), void 0, panicSite23),
 		Iter.collectVec(Str.splitWhitespace(unicode))
 	] satisfies [number, number, string[]];
 	const args12: Argument[] = [
@@ -899,8 +919,7 @@ export function main(): undefined {
 		let lines!: number[];
 		const patternValue2 = parameter;
 		true && true && (lines = patternValue2[1], true);
-		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Vec.len(lines), 1);
-		return false || ordering === "Greater";
+		return Cmp.gt(Usize.PartialOrd, Vec.len(lines), 1);
 	}));
 	let v8!: Arguments;
 	const args15: [[string, number[]][]] = [repeated] satisfies [[string, number[]][]];

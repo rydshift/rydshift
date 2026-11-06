@@ -54,6 +54,9 @@ pub enum RefRecordMethod {
     Hash,
     /// `Clone` of a shared borrow, which is the borrow itself.
     CloneShared,
+    /// `PartialEq` and `PartialOrd` of a shared borrow: the value's, called at the borrow's site.
+    SharedPartialEq,
+    SharedPartialOrd,
 }
 
 impl RefRecordMethod {
@@ -82,6 +85,8 @@ impl RefRecordMethod {
             Self::Ord => "ord",
             Self::Hash => "hash",
             Self::CloneShared => "cloneShared",
+            Self::SharedPartialEq => "sharedPartialEq",
+            Self::SharedPartialOrd => "sharedPartialOrd",
         }
     }
 }

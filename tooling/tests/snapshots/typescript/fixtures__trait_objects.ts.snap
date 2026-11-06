@@ -1,8 +1,15 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Str, Fmt, Formatter, Dyn, format, print, Vec, ok, err, panicLiteral, unwinding, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Iter } from "@rydshift/mirror";
-import type { ErrorVtable, Option, Result, Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U32, Usize, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, ok, err, panicLiteral, unwinding, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Iter, Location } from "@rydshift/mirror";
+import type { ErrorVtable, Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/trait_objects.rs", 62, 9);
+const panicSite1 = Location.at("fixtures/src/trait_objects.rs", 84, 34);
+const panicSite2 = Location.at("fixtures/src/trait_objects.rs", 85, 33);
+const panicSite3 = Location.at("fixtures/src/trait_objects.rs", 88, 18);
+const panicSite4 = Location.at("fixtures/src/trait_objects.rs", 91, 49);
+const panicSite5 = Location.at("fixtures/src/trait_objects.rs", 95, 35);
 function dropGlue0(value: Person): void {
 	drop(value);
 }
@@ -430,7 +437,7 @@ export const impl4 = { fmt: (arg0: Steps, arg1: Formatter) => {
 	return fmt2(arg0, arg1);
 } };
 export function bump(self: Steps): number {
-	self.count = U32.add(self.count, 1);
+	self.count = U32.add(self.count, 1, panicSite0);
 	return self.count;
 }
 export function total(self: Steps): number {
@@ -621,7 +628,7 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: never): void;
 									}, BorrowRefMut<unknown>> = {
-										data: RefCell.borrowMut(fat3.data),
+										data: RefCell.borrowMut(fat3.data, panicSite1),
 										vtable: fat3.vtable
 									};
 									tmp = t;
@@ -749,7 +756,7 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: never): void;
 									}, BorrowRefMut<unknown>> = {
-										data: RefCell.borrowMut(fat6.data),
+										data: RefCell.borrowMut(fat6.data, panicSite2),
 										vtable: fat6.vtable
 									};
 									tmp2 = t2;
@@ -819,7 +826,7 @@ function sharedTraitObjects(): undefined {
 								let unwound3 = false;
 								try {
 									let v3!: Arguments;
-									const t3: BorrowRef<Steps> = RefCell.borrow(concrete.value);
+									const t3: BorrowRef<Steps> = RefCell.borrow(concrete.value, panicSite3);
 									tmp3 = t3;
 									const args5: [number, number] = [t3.v.count, Rc.strongCount(concrete)] satisfies [number, number];
 									const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
@@ -928,7 +935,7 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: never): void;
 									}, BorrowRef<unknown>> = {
-										data: RefCell.borrow(fat9.data),
+										data: RefCell.borrow(fat9.data, panicSite4),
 										vtable: fat9.vtable
 									};
 									tmp4 = t4;
@@ -1086,7 +1093,7 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: never): void;
 									}, BorrowRef<unknown>> = {
-										data: RefCell.borrow(fat12.data),
+										data: RefCell.borrow(fat12.data, panicSite5),
 										vtable: fat12.vtable
 									};
 									tmp5 = t5;
@@ -1422,8 +1429,7 @@ export const impl9 = { source: (value: Rejected) => {
 	return null;
 } };
 function check(value: number): Result<number, Dyn<ErrorVtable>> {
-	const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value, 0);
-	if (false || ordering === "Less") {
+	if (Cmp.lt(I32.PartialOrd, value, 0)) {
 		const vt = impl9;
 		return err({
 			data: { 0: value } satisfies Rejected,

@@ -2,7 +2,7 @@
 
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 
-use super::super::runtime::OptionResultMethod;
+use super::super::runtime::option_result::OptionResultMethod;
 
 pub(crate) fn option_result_method(function: OptionResultFunction) -> OptionResultMethod {
     match function {

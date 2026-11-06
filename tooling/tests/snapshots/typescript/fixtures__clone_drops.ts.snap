@@ -1,8 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { U32, Usize, Fmt, print, Vec, panicArguments, unwinding, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, StepByIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/clone_drops.rs", 15, 13);
+const panicSite1 = Location.at("fixtures/src/clone_drops.rs", 18, 15);
+const panicSite2 = Location.at("fixtures/src/clone_drops.rs", 53, 36);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -39,7 +43,7 @@ export function drop(self: Noisy): undefined {
 }
 export function clone(self: Noisy): Noisy {
 	if (U32.PartialEq.eq(self[0], 0)) {
-		panicArguments(Fmt.compose(["no clone of 0"], [], []), Location.at("fixtures/src/clone_drops.rs", 15, 13));
+		panicArguments(Fmt.compose(["no clone of 0"], [], []), panicSite0);
 	}
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
@@ -56,7 +60,7 @@ export function clone(self: Noisy): Noisy {
 		debugHex: null
 	}]);
 	print(v);
-	return { 0: U32.Add.add(self[0], 100) } satisfies Noisy;
+	return { 0: U32.Add.add(self[0], 100, panicSite1) } satisfies Noisy;
 }
 export const impl1 = { clone: (arg0: Noisy) => {
 	return clone(arg0);
@@ -430,7 +434,7 @@ export function panicCaseStepByZero(): undefined {
 		try {
 			let v!: Arguments;
 			live = false;
-			const args: [number] = [Iter.count(stepped, dropGlue0)] satisfies [number];
+			const args: [number] = [Iter.count(stepped, dropGlue0, panicSite2)] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["stepped ", "\n"], args2, [{
 				arg: 0,

@@ -1,8 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, U8, U32, Usize, F64, Bool, Char, Str, Fmt, print, Vec, some, ok, err, panicLiteral, Option, Result, Range, ParseIntError, TryFromIntError, CharTryFromError, Reverse, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, I64, U8, U32, Usize, F64, Bool, Char, Str, Fmt, print, Vec, Cmp, some, ok, err, panicLiteral, Option, Result, Range, ParseIntError, TryFromIntError, CharTryFromError, Reverse, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Poll, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_values_rest.rs", 21, 5);
+const panicSite1 = Location.at("fixtures/src/std_values_rest.rs", 27, 5);
+const panicSite2 = Location.at("fixtures/src/std_values_rest.rs", 102, 13);
 type Name = {
 	0: string;
 };
@@ -13,7 +17,7 @@ export const impl0 = { deref: (arg0: Name) => {
 	return deref(arg0);
 } };
 function doubled(value: number): number {
-	return U32.Mul.mul(value, 2);
+	return U32.Mul.mul(value, 2, panicSite0);
 }
 function reversed(): undefined {
 	let ranked: Reverse<number> = Reverse.new(3);
@@ -32,7 +36,7 @@ function reversed(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	ranked[0] = U8.add(ranked[0], 4);
+	ranked[0] = U8.add(ranked[0], 4, panicSite1);
 	let v2!: Arguments;
 	const args3: [number, Reverse<number>] = [ranked[0], ranked] satisfies [number, Reverse<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt), Fmt.arg(args3[1], Reverse.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -493,8 +497,8 @@ function sums(): undefined {
 	print(v5);
 	let taken: number = 0;
 	const counted: Option<number> = Iter.sumOptions(Iter.map(Range.new(1, 10), (value4: number): Option<number> => {
-		taken = I32.add(taken, 1);
-		return !U32.PartialEq.eq(value4, 3) ? some(value4) : null;
+		taken = I32.add(taken, 1, panicSite2);
+		return Cmp.ne(U32.PartialEq, value4, 3) ? some(value4) : null;
 	}), U32);
 	let v6!: Arguments;
 	const args11: [Option<number>, number] = [counted, taken] satisfies [Option<number>, number];

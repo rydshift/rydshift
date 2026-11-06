@@ -1,0 +1,56 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_dependent.std-locations.ts";
+import { U32, Fmt, print, panicLiteral, ref, deref, Location, Future } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Context, Poll } from "@rydshift/mirror";
+import { doubledFuture } from "./deps/fixtures_dependency_base-0.1.0/index.ts";
+const panicSite0 = Location.at("fixtures/dependent/src/awaited.rs", 6, 40);
+export function mainFuture(): Future<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+		let v!: Arguments;
+		let v2!: number;
+		let patternValue: Future<number> = doubledFuture(21);
+		let matched: boolean = false;
+		let __awaitee!: Future<number>;
+		if (!matched && (__awaitee = patternValue, true)) {
+			matched = true;
+			let polled!: Poll<number>;
+			while (true) {
+				polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+					return Future.Future.poll(value, deref(right), at);
+				} }.poll(ref(() => {
+					return __awaitee;
+				}, (value: Future<number>) => {
+					__awaitee = value;
+				}), _taskContext, panicSite0);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v2 = polled[0];
+		}
+		if (!matched) {
+			v2 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		const args: [number] = [v2] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["doubled ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	});
+}
+export function main(): Promise<undefined> {
+	return Future.promise(mainFuture());
+}

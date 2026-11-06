@@ -1,8 +1,25 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, Bool, Char, Str, Fmt, print, Vec, some, ok, err, unwinding, continued, continueUnwinding, Option, Result, Tuple, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, BorrowError, BorrowMutError, Iter, RandomState, BuildHasherDefault } from "@rydshift/mirror";
-import type { Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, Bool, Char, Str, Fmt, print, Vec, Cmp, some, ok, err, unwinding, continued, continueUnwinding, Option, Result, Tuple, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, BorrowError, BorrowMutError, Iter, Location, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/library_rest.rs", 33, 25);
+const panicSite1 = Location.at("fixtures/src/library_rest.rs", 45, 13);
+const panicSite2 = Location.at("fixtures/src/library_rest.rs", 51, 28);
+const panicSite3 = Location.at("fixtures/src/library_rest.rs", 51, 44);
+const panicSite4 = Location.at("fixtures/src/library_rest.rs", 61, 34);
+const panicSite5 = Location.at("fixtures/src/library_rest.rs", 73, 38);
+const panicSite6 = Location.at("fixtures/src/library_rest.rs", 74, 39);
+const panicSite7 = Location.at("fixtures/src/library_rest.rs", 79, 48);
+const panicSite8 = Location.at("fixtures/src/library_rest.rs", 80, 49);
+const panicSite9 = Location.at("fixtures/src/library_rest.rs", 98, 43);
+const panicSite10 = Location.at("fixtures/src/library_rest.rs", 99, 21);
+const panicSite11 = Location.at("fixtures/src/library_rest.rs", 143, 12);
+const panicSite12 = Location.at("fixtures/src/library_rest.rs", 154, 9);
+const panicSite13 = Location.at("fixtures/src/library_rest.rs", 209, 9);
+const panicSite14 = Location.at("fixtures/src/library_rest.rs", 212, 30);
+const panicSite15 = Location.at("fixtures/src/library_rest.rs", 212, 42);
 function dropGlue0(value: Rc<string>): void {
 	Rc.drop(value);
 }
@@ -404,7 +421,7 @@ function shared(): undefined {
 }
 function cells(): undefined {
 	const cell: RefCell<number> = RefCell.new(1);
-	const held: BorrowRefMut<number> = RefCell.borrowMut(cell);
+	const held: BorrowRefMut<number> = RefCell.borrowMut(cell, panicSite0);
 	let live = true;
 	{
 		let unwound2 = false;
@@ -579,7 +596,7 @@ function cells(): undefined {
 				{
 					let unwound5 = false;
 					try {
-						value2.v = U8.add(value2.v, 1);
+						value2.v = U8.add(value2.v, 1, panicSite1);
 						return value2.v;
 					} catch (thrown5) {
 						unwound5 = true;
@@ -633,10 +650,10 @@ function cells(): undefined {
 		let unwound7 = false;
 		try {
 			let v4!: Arguments;
-			const t3: BorrowRef<number> = RefCell.borrow(cell);
+			const t3: BorrowRef<number> = RefCell.borrow(cell, panicSite2);
 			tmp3 = t3;
 			const s4: BorrowRef<number> = t3;
-			const t4: BorrowRef<number> = RefCell.borrow(other);
+			const t4: BorrowRef<number> = RefCell.borrow(other, panicSite3);
 			tmp4 = t4;
 			const args7: [BorrowRef<number>, BorrowRef<number>] = [s4, t4] satisfies [BorrowRef<number>, BorrowRef<number>];
 			const args8: Argument[] = [Fmt.arg(args7[0], BorrowRef.Display(U8.Display).fmt), Fmt.arg(args7[1], BorrowRef.Display(U8.Display).fmt)] satisfies Argument[];
@@ -718,7 +735,7 @@ function optionsAndResults(): undefined {
 	const some2: Option<number> = some(4);
 	let v!: Arguments;
 	let v2!: number;
-	v2 = Option.unwrapUnchecked(some2);
+	v2 = Option.unwrapUnchecked(some2, panicSite4);
 	const args: [number] = [v2] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
@@ -798,8 +815,7 @@ function optionsAndResults(): undefined {
 	const err2: Result<number, string> = err("no");
 	let v6!: Arguments;
 	const args9: [boolean, boolean] = [Result.isOkAnd(Result.Clone(U8.Clone, Str.Clone).clone(ok2), (value2: number): boolean => {
-		const ordering: Option<OrderingType> = U8.PartialOrd.partialCmp(value2, 2);
-		return false || ordering === "Greater";
+		return Cmp.gt(U8.PartialOrd, value2, 2);
 	}), Result.isErrAnd(Result.Clone(U8.Clone, Str.Clone).clone(err2), (error: string): boolean => {
 		return Usize.PartialEq.eq(Str.len(error), 2);
 	})] satisfies [boolean, boolean];
@@ -832,9 +848,9 @@ function optionsAndResults(): undefined {
 	print(v6);
 	let v7!: Arguments;
 	const args11: [number, number] = [Result.mapOr(Result.Clone(U8.Clone, Str.Clone).clone(ok2), 0, (value3: number): number => {
-		return U8.Mul.mul(value3, 2);
+		return U8.Mul.mul(value3, 2, panicSite5);
 	}), Result.mapOr(Result.Clone(U8.Clone, Str.Clone).clone(err2), 0, (value4: number): number => {
-		return U8.Mul.mul(value4, 2);
+		return U8.Mul.mul(value4, 2, panicSite6);
 	})] satisfies [number, number];
 	const args12: Argument[] = [Fmt.arg(args11[0], U8.Display.fmt), Fmt.arg(args11[1], U8.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
@@ -868,9 +884,9 @@ function optionsAndResults(): undefined {
 	};
 	let v8!: Arguments;
 	const args13: [number, number] = [Result.mapOrElse(Result.Clone(U8.Clone, Str.Clone).clone(ok2), length, (value5: number): number => {
-		return U8.Add.add(value5, 1);
+		return U8.Add.add(value5, 1, panicSite7);
 	}), Result.mapOrElse(Result.Clone(U8.Clone, Str.Clone).clone(err2), length, (value6: number): number => {
-		return U8.Add.add(value6, 1);
+		return U8.Add.add(value6, 1, panicSite8);
 	})] satisfies [number, number];
 	const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt), Fmt.arg(args13[1], U8.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
@@ -1011,10 +1027,10 @@ function optionsAndResults(): undefined {
 	print(v14);
 	let v15!: Arguments;
 	let v16!: number;
-	v16 = Result.unwrapUnchecked(Result.Clone(U8.Clone, Str.Clone).clone(ok2));
+	v16 = Result.unwrapUnchecked(Result.Clone(U8.Clone, Str.Clone).clone(ok2), panicSite9);
 	const s: number = v16;
 	let v17!: string;
-	v17 = Result.unwrapErrUnchecked(Result.Clone(U8.Clone, Str.Clone).clone(err2));
+	v17 = Result.unwrapErrUnchecked(Result.Clone(U8.Clone, Str.Clone).clone(err2), panicSite10);
 	const args27: [number, string] = [s, v17] satisfies [number, string];
 	const args28: Argument[] = [Fmt.arg(args27[0], U8.Display.fmt), Fmt.arg(args27[1], Str.Display.fmt)] satisfies Argument[];
 	v15 = Fmt.compose([
@@ -1250,7 +1266,7 @@ function slices(): undefined {
 		1,
 		2,
 		3
-	] satisfies number[]);
+	] satisfies number[], panicSite11);
 	let v!: Arguments;
 	const args: [number[]] = [target] satisfies [number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -1376,7 +1392,7 @@ function slices(): undefined {
 	});
 	const slice2: number[] = filled;
 	Vec.fillWith(Vec.sliceMut(slice2, 0, Vec.len(slice2)), (): number => {
-		counter = I32.add(counter, 1);
+		counter = I32.add(counter, 1, panicSite12);
 		return counter;
 	});
 	let v4!: Arguments;
@@ -2575,7 +2591,7 @@ function dropping(): undefined {
 																			let made: number = 0;
 																			const slice: Loud[] = louds;
 																			Vec.fillWith(Vec.sliceMut(slice, 0, Vec.len(slice)), (): Loud => {
-																				made = I32.add(made, 1);
+																				made = I32.add(made, 1, panicSite13);
 																				if (I32.PartialEq.eq(made, 1)) {
 																					return { 0: "p" } satisfies Loud;
 																				} else {
@@ -2583,7 +2599,7 @@ function dropping(): undefined {
 																				}
 																			}, dropGlue7);
 																			let v21!: Arguments;
-																			const args21: [string, string] = [Vec.index(louds, 0)[0], Vec.index(louds, 1)[0]] satisfies [string, string];
+																			const args21: [string, string] = [Vec.index(louds, 0, panicSite14)[0], Vec.index(louds, 1, panicSite15)[0]] satisfies [string, string];
 																			const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt), Fmt.arg(args21[1], Str.Display.fmt)] satisfies Argument[];
 																			v21 = Fmt.compose([
 																				"filled ",

@@ -1,0 +1,829 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_dependent.std-locations.ts";
+import { U8, U32, U64, Usize, F64, Bool, Str, Fmt, Dyn, format, print, Vec, panicLiteral, unwinding, Option, RefRecord, BTreeSet, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, MapIter } from "@rydshift/mirror";
+import { Either } from "./deps/either-1.19.0/index.ts";
+import { drop, shout, Counter, built, widened, total } from "./deps/fixtures_dependency_base-0.1.0/index.ts";
+import { Shape } from "./deps/fixtures_dependency_base-0.1.0/shapes.ts";
+import { impl3, impl4, impl6, eq, impl8, impl9, add, impl12, from, next } from "./deps/fixtures_dependency_base-0.1.0/values.ts";
+import { Either as Either2 } from "./deps/either-2.0.0/index.ts";
+import { impl0 as impl0_2, describeAll, impl1 as impl1_2, boxedNamed } from "./deps/fixtures_dependency-0.1.0/index.ts";
+import type { Loud } from "./deps/fixtures_dependency_base-0.1.0/index.ts";
+import type { Point, Countdown } from "./deps/fixtures_dependency_base-0.1.0/values.ts";
+import type { Named, Tagged } from "./deps/fixtures_dependency-0.1.0/index.ts";
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function dropGlue1(value: Dyn<{
+	"describe"(arg0: unknown): string;
+	"shout"(arg0: unknown): string;
+} & {
+	readonly Describe: {
+		"describe"(arg0: unknown): string;
+		"shout"(arg0: unknown): string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+type Plain = {};
+export function describe(self: Plain): string {
+	return "derived Plain";
+}
+export const impl0 = {
+	describe: (arg0: Plain) => {
+		return describe(arg0);
+	},
+	shout: (arg0: Plain) => {
+		return shout<Plain>(arg0, impl0);
+	}
+};
+type Choice = "Only";
+export function describe2(self: Choice): string {
+	return "derived Choice";
+}
+export const impl1 = {
+	describe: (arg0: Choice) => {
+		return describe2(arg0);
+	},
+	shout: (arg0: Choice) => {
+		return shout<Choice>(arg0, impl1);
+	}
+};
+function sided(value: number): Either<number, string> {
+	if (U8.isMultipleOf(value, 2)) {
+		return ({
+			tag: "Left",
+			0: value
+		} satisfies Either<number, string>) as Either<number, string>;
+	} else {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number] = [value] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["odd ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return ({
+			tag: "Right",
+			0: v
+		} satisfies Either<number, string>) as Either<number, string>;
+	}
+}
+export function main(): undefined {
+	let counter: Counter = Counter.make();
+	let v!: Arguments;
+	const args: [number] = [Counter.bump(counter)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["re-exported ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [Shape.area(({
+		tag: "Square",
+		side: 3
+	} satisfies Shape) as Shape)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], F64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["re-exported ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: 1,
+		debugHex: null
+	}]);
+	print(v2);
+	const loud: Loud = { 0: widened<number>(7, { into: (value: number) => {
+		return U64.cast(value, "u8");
+	} }) } satisfies Loud;
+	{
+		let unwound = false;
+		try {
+			let v3!: Arguments;
+			const args5: [number] = [loud[0]] satisfies [number];
+			const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["macro ", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(loud);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(loud);
+			}
+		}
+	}
+	let v4!: Arguments;
+	const args7: [string] = [built()] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["built ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [string, string] = [describe({} satisfies Plain), shout<Plain>({} satisfies Plain, impl0)] satisfies [string, string];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt), Fmt.arg(args9[1], Str.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"derived ",
+		" / ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let patternValue: Choice = "Only" satisfies Choice;
+	patternValue === "Only";
+	let v6!: Arguments;
+	const args11: [string] = [describe2("Only" satisfies Choice)] satisfies [string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["derived ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [bigint] = [total<number>([
+		1,
+		2,
+		3
+	] satisfies number[], U8.Clone, U8.Clone, { into: (value: number) => {
+		return U64.cast(value, "u8");
+	} })] satisfies [bigint];
+	const args14: Argument[] = [Fmt.arg(args13[0], U64.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["total ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [bigint] = [total<number>([7e4, 1] satisfies number[], U32.Clone, U32.Clone, { into: (value: number) => {
+		return U64.cast(value, "u32");
+	} })] satisfies [bigint];
+	const args16: Argument[] = [Fmt.arg(args15[0], U64.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["total ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	loop: for (const item of [4, 5] satisfies number[]) {
+		const value: number = item;
+		let patternValue2: Either<number, string> = sided(value);
+		let matched: boolean = false;
+		let even!: number;
+		if (!matched && true && patternValue2.tag === "Left" && (even = patternValue2[0], true)) {
+			matched = true;
+			let v9!: Arguments;
+			const args17: [number] = [even] satisfies [number];
+			const args18: Argument[] = [Fmt.arg(args17[0], U8.Display.fmt)] satisfies Argument[];
+			v9 = Fmt.compose(["left ", "\n"], args18, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v9);
+		}
+		let odd!: string;
+		if (!matched && true && patternValue2.tag === "Right" && (odd = patternValue2[0], true)) {
+			matched = true;
+			let v10!: Arguments;
+			const args19: [string] = [odd] satisfies [string];
+			const args20: Argument[] = [Fmt.arg(args19[0], Str.Display.fmt)] satisfies Argument[];
+			v10 = Fmt.compose(["right ", "\n"], args20, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v10);
+		}
+		if (!matched) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	let v11!: Arguments;
+	const args21: [Option<string>] = [Either.left<string, number>(Either.flip<number, string>(sided(6)))] satisfies [Option<string>];
+	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["flipped ", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	const later: Either2<number, undefined> = ({
+		tag: "Left",
+		0: 1
+	} satisfies Either2<number, undefined>) as Either2<number, undefined>;
+	let v12!: Arguments;
+	const args23: [string] = [Either2.side<number, undefined>(later)] satisfies [string];
+	const args24: Argument[] = [Fmt.arg(args23[0], Str.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [string] = [Either2.side<undefined, number>(({
+		tag: "Right",
+		0: 2
+	} satisfies Either2<undefined, number>) as Either2<undefined, number>)] satisfies [string];
+	const args26: Argument[] = [Fmt.arg(args25[0], Str.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	const moved: Point = add(from([1, 2] satisfies [number, number]), {
+		x: 3,
+		y: 4
+	} satisfies Point);
+	let v14!: Arguments;
+	const args27: [boolean, Point, Point] = [
+		eq(moved, {
+			x: 4,
+			y: 6
+		} satisfies Point),
+		impl4.default(),
+		moved
+	] satisfies [boolean, Point, Point];
+	const args28: Argument[] = [
+		Fmt.arg(args27[2], impl3.fmt),
+		Fmt.arg(args27[0], Bool.Display.fmt),
+		Fmt.arg(args27[1], impl3.fmt)
+	] satisfies Argument[];
+	v14 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args28, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v14);
+	const s3: Point[] = Vec.new() satisfies Point[];
+	const s: Point = {
+		x: 2,
+		y: 0
+	} satisfies Point;
+	const s2: Point = {
+		x: 1,
+		y: 5
+	} satisfies Point;
+	const copy: Point = moved;
+	let points: Point[] = [
+		s,
+		s2,
+		{
+			x: copy.x,
+			y: copy.y
+		} satisfies Point
+	] satisfies Point[];
+	Vec.sort(points, impl8, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "fixtures_dependency_base::values::Point",
+		identity: "d7e3c28b265d8a958054013aef8fc594"
+	});
+	let v15!: Arguments;
+	const args29: [Option<Point>, Point[]] = [Iter.max(Vec.iter(points), impl9, RefRecord.sharedPartialOrd(impl8)), points] satisfies [Option<Point>, Point[]];
+	const args30: Argument[] = [Fmt.arg(args29[1], Vec.Debug(impl3).fmt), Fmt.arg(args29[0], Option.Debug(impl3).fmt)] satisfies Argument[];
+	v15 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	const s4: MapIter<Point, Point> = Iter.copied(Vec.iter(points), (value2: Point): Point => {
+		const copy2: Point = value2;
+		return {
+			x: copy2.x,
+			y: copy2.y
+		} satisfies Point;
+	});
+	const copy3: Point = moved;
+	const unique: BTreeSet<Point> = Iter.collectBTreeSet(Iter.chain(s4, [{
+		x: copy3.x,
+		y: copy3.y
+	} satisfies Point] satisfies Point[], void 0, "positional"), impl9, impl8, impl6, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "fixtures_dependency_base::values::Point",
+		identity: "d7e3c28b265d8a958054013aef8fc594"
+	});
+	let v16!: Arguments;
+	const args31: [number] = [BTreeSet.len(unique)] satisfies [number];
+	const args32: Argument[] = [Fmt.arg(args31[0], Usize.Display.fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["unique ", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	const converted: Point = impl12.from([7, 8] satisfies [number, number]);
+	let v17!: Arguments;
+	const args33: [Point] = [converted] satisfies [Point];
+	const args34: Argument[] = [Fmt.arg(args33[0], impl3.fmt)] satisfies Argument[];
+	v17 = Fmt.compose(["", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let v18!: Arguments;
+	const args35: [number[]] = [Iter.collectVec(Iter.fromRecord({ 0: 3 } satisfies Countdown, { next: (iterator: Countdown) => {
+		return next(iterator);
+	} }))] satisfies [number[]];
+	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	const iterator: Countdown = { 0: 2 } satisfies Countdown;
+	loop2: for (const item2 of Iter.fromRecord(iterator, { next: (iterator: Countdown) => {
+		return next(iterator);
+	} })) {
+		const value3: number = item2;
+		let v19!: Arguments;
+		const args37: [number] = [value3] satisfies [number];
+		const args38: Argument[] = [Fmt.arg(args37[0], U8.Display.fmt)] satisfies Argument[];
+		v19 = Fmt.compose(["countdown ", "\n"], args38, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v19);
+	}
+	let v20!: Arguments;
+	const args39: [number] = [Iter.sum(Iter.map(Iter.fromRecord({ 0: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
+		return next(iterator);
+	} }), (argument0_: number): number => {
+		return U32.cast(argument0_, "u8");
+	}), U32)] satisfies [number];
+	const args40: Argument[] = [Fmt.arg(args39[0], U32.Display.fmt)] satisfies Argument[];
+	v20 = Fmt.compose(["", "\n"], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v20);
+	const s8: Dyn<{
+		"describe"(arg0: unknown): string;
+		"shout"(arg0: unknown): string;
+	} & {
+		readonly Describe: {
+			"describe"(arg0: unknown): string;
+			"shout"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>[] = Vec.new() satisfies Dyn<{
+		"describe"(arg0: unknown): string;
+		"shout"(arg0: unknown): string;
+	} & {
+		readonly Describe: {
+			"describe"(arg0: unknown): string;
+			"shout"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>[];
+	const held2: Dyn<{
+		"describe"(arg0: unknown): string;
+		"shout"(arg0: unknown): string;
+	} & {
+		readonly Describe: {
+			"describe"(arg0: unknown): string;
+			"shout"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}> = boxedNamed("bo");
+	let s6!: Dyn<{
+		"describe"(arg0: unknown): string;
+		"shout"(arg0: unknown): string;
+	} & {
+		readonly Describe: {
+			"describe"(arg0: unknown): string;
+			"shout"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>;
+	let s7!: Dyn<{
+		"describe"(arg0: unknown): string;
+		"shout"(arg0: unknown): string;
+	} & {
+		readonly Describe: {
+			"describe"(arg0: unknown): string;
+			"shout"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>;
+	let live2 = true;
+	{
+		let unwound3 = false;
+		try {
+			const vt = impl0;
+			const held: Dyn<{
+				"describe"(arg0: unknown): string;
+				"shout"(arg0: unknown): string;
+			} & {
+				readonly Describe: {
+					"describe"(arg0: unknown): string;
+					"shout"(arg0: unknown): string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}> = {
+				data: {} satisfies Plain,
+				vtable: {
+					...vt,
+					Describe: vt
+				}
+			};
+			let s5!: Dyn<{
+				"describe"(arg0: unknown): string;
+				"shout"(arg0: unknown): string;
+			} & {
+				readonly Describe: {
+					"describe"(arg0: unknown): string;
+					"shout"(arg0: unknown): string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}>;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					const vt2 = impl1_2;
+					s5 = {
+						data: {} satisfies Tagged,
+						vtable: {
+							...vt2,
+							Describe: vt2
+						}
+					};
+					live = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							Dyn.drop(held);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							Dyn.drop(held);
+						}
+					}
+				}
+			}
+			s6 = held;
+			s7 = s5;
+			live2 = false;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live2) {
+					Dyn.drop(held2);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live2) {
+					Dyn.drop(held2);
+				}
+			}
+		}
+	}
+	const described: Dyn<{
+		"describe"(arg0: unknown): string;
+		"shout"(arg0: unknown): string;
+	} & {
+		readonly Describe: {
+			"describe"(arg0: unknown): string;
+			"shout"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>[] = [
+		held2,
+		s6,
+		s7
+	] satisfies Dyn<{
+		"describe"(arg0: unknown): string;
+		"shout"(arg0: unknown): string;
+	} & {
+		readonly Describe: {
+			"describe"(arg0: unknown): string;
+			"shout"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>[];
+	{
+		let unwound4 = false;
+		try {
+			loop3: for (const item3 of described) {
+				const item4: Dyn<{
+					"describe"(arg0: unknown): string;
+					"shout"(arg0: unknown): string;
+				} & {
+					readonly Describe: {
+						"describe"(arg0: unknown): string;
+						"shout"(arg0: unknown): string;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: never): void;
+				}> = item3;
+				let v21!: Arguments;
+				const dyn: Dyn<{
+					"describe"(arg0: unknown): string;
+					"shout"(arg0: unknown): string;
+				} & {
+					readonly Describe: {
+						"describe"(arg0: unknown): string;
+						"shout"(arg0: unknown): string;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: never): void;
+				}> = item4;
+				const s9: string = dyn.vtable.describe(dyn.data);
+				const dyn2: Dyn<{
+					"describe"(arg0: unknown): string;
+					"shout"(arg0: unknown): string;
+				} & {
+					readonly Describe: {
+						"describe"(arg0: unknown): string;
+						"shout"(arg0: unknown): string;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: never): void;
+				}> = item4;
+				const args41: [string, string] = [s9, dyn2.vtable.shout(dyn2.data)] satisfies [string, string];
+				const args42: Argument[] = [Fmt.arg(args41[0], Str.Display.fmt), Fmt.arg(args41[1], Str.Display.fmt)] satisfies Argument[];
+				v21 = Fmt.compose([
+					"",
+					" / ",
+					"\n"
+				], args42, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}, {
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v21);
+			}
+			let v22!: Arguments;
+			const args43: [string[]] = [describeAll<Named>([{ name: "cy" } satisfies Named] satisfies Named[], impl0_2)] satisfies [string[]];
+			const args44: Argument[] = [Fmt.arg(args43[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+			v22 = Fmt.compose(["", "\n"], args44, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v22);
+			return;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue1(described);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue1(described);
+			}
+		}
+	}
+}

@@ -1,9 +1,21 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { U32, Usize, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Unit, deref, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/iterator_default_drops.rs", 78, 13);
+const panicSite0 = Location.at("fixtures/src/iterator_default_drops.rs", 32, 9);
+const panicSite1 = Location.at("fixtures/src/iterator_default_drops.rs", 55, 9);
+const panicSite2 = Location.at("fixtures/src/iterator_default_drops.rs", 78, 13);
+const panicSite3 = Location.at("fixtures/src/iterator_default_drops.rs", 100, 9);
+const panicSite4 = Location.at("fixtures/src/iterator_default_drops.rs", 147, 9);
+const panicSite5 = Location.at("fixtures/src/iterator_default_drops.rs", 165, 9);
+const panicSite6 = Location.at("fixtures/src/iterator_default_drops.rs", 177, 11);
+const panicSite7 = Location.at("fixtures/src/iterator_default_drops.rs", 181, 11);
+const panicSite8 = Location.at("fixtures/src/iterator_default_drops.rs", 191, 23);
+const panicSite9 = Location.at("fixtures/src/iterator_default_drops.rs", 195, 23);
+const panicSite10 = Location.at("fixtures/src/iterator_default_drops.rs", 248, 42);
+const panicSite11 = Location.at("fixtures/src/iterator_default_drops.rs", 250, 30);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
@@ -93,7 +105,7 @@ export function next(self: Louds): Option<Loud> {
 	if (U32.PartialEq.eq(self.given, self.end)) {
 		return null;
 	}
-	self.given = U32.add(self.given, 1);
+	self.given = U32.add(self.given, 1, panicSite0);
 	return some({ 0: self.given } satisfies Loud);
 }
 export const impl2 = {
@@ -127,7 +139,7 @@ export function next2(self: Tally): Option<Loud> {
 	if (Usize.PartialEq.eq(self.left, 0)) {
 		return null;
 	}
-	self.left = Usize.sub(self.left, 1);
+	self.left = Usize.sub(self.left, 1, panicSite1);
 	return some({ 0: 70 } satisfies Loud);
 }
 export function count(self: Tally): number {
@@ -210,7 +222,7 @@ export function drop_4(self: Fragile): undefined {
 	}]);
 	print(v);
 	if (U32.PartialEq.eq(self[0], 2)) {
-		panicArguments(Fmt.compose(["fragile 2 broke"], [], []), panicSite0);
+		panicArguments(Fmt.compose(["fragile 2 broke"], [], []), panicSite2);
 	}
 }
 type Fragiles = {
@@ -223,7 +235,7 @@ export function next3(self: Folded): Option<undefined> {
 	if (U32.PartialEq.eq(self.left, 0)) {
 		return null;
 	}
-	self.left = U32.sub(self.left, 1);
+	self.left = U32.sub(self.left, 1, panicSite3);
 	return some(void 0);
 }
 export function fold<
@@ -408,7 +420,7 @@ export function next4(self: Fallings): Option<Falling> {
 	if (U32.PartialEq.eq(self.given, self.end)) {
 		return null;
 	}
-	self.given = U32.add(self.given, 1);
+	self.given = U32.add(self.given, 1, panicSite4);
 	return some({ 0: self.given } satisfies Falling);
 }
 export const impl10 = {
@@ -439,7 +451,7 @@ export function next5(self: Fragiles): Option<Fragile> {
 	if (U32.PartialEq.eq(self.given, 4)) {
 		return null;
 	}
-	self.given = U32.add(self.given, 1);
+	self.given = U32.add(self.given, 1, panicSite5);
 	return some({ 0: self.given } satisfies Fragile);
 }
 export const impl12 = {
@@ -484,7 +496,7 @@ function counted<
 		let unwound = false;
 		try {
 			live = false;
-			return Iter.count(Iter.fromRecord(items, dictionary1, drop0), dictionary1.Item_drop);
+			return Iter.count(Iter.fromRecord(items, dictionary1, drop0), dictionary1.Item_drop, panicSite6);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -524,7 +536,7 @@ function lasted<
 		let unwound = false;
 		try {
 			live = false;
-			return Iter.last(Iter.fromRecord(items, dictionary1, drop0), dictionary1.Item_drop);
+			return Iter.last(Iter.fromRecord(items, dictionary1, drop0), dictionary1.Item_drop, panicSite7);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -627,7 +639,7 @@ function countedAll<
 		let unwound = false;
 		try {
 			live = false;
-			return Iter.count(Iter.fromRecord(dictionary1.intoIter(items), dictionary1.intoIter_0, dictionary1.IntoIter_drop), dictionary1.intoIter_0.Item_drop);
+			return Iter.count(Iter.fromRecord(dictionary1.intoIter(items), dictionary1.intoIter_0, dictionary1.IntoIter_drop), dictionary1.intoIter_0.Item_drop, panicSite8);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -673,7 +685,7 @@ function lastedAll<
 		let unwound = false;
 		try {
 			live = false;
-			return Iter.last(Iter.fromRecord(dictionary1.intoIter(items), dictionary1.intoIter_0, dictionary1.IntoIter_drop), dictionary1.intoIter_0.Item_drop);
+			return Iter.last(Iter.fromRecord(dictionary1.intoIter(items), dictionary1.intoIter_0, dictionary1.IntoIter_drop), dictionary1.intoIter_0.Item_drop, panicSite9);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -1221,7 +1233,7 @@ export function main(): undefined {
 									return next(iterator);
 								},
 								Item_drop: dropGlue0
-							}, dropGlue7), dropGlue0)] satisfies [number];
+							}, dropGlue7), dropGlue0, panicSite10)] satisfies [number];
 							const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
 							v5 = Fmt.compose(["counted ", "\n"], args10, [{
 								arg: 0,
@@ -1241,7 +1253,7 @@ export function main(): undefined {
 									return next(iterator);
 								},
 								Item_drop: dropGlue0
-							}, dropGlue7), dropGlue0);
+							}, dropGlue7), dropGlue0, panicSite11);
 							let live3 = true;
 							{
 								let unwound11 = false;

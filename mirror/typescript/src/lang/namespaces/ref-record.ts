@@ -6,4 +6,6 @@ export {
 	ord,
 	hash,
 	cloneShared,
+	sharedPartialEq,
+	sharedPartialOrd,
 } from "../ref-record.ts";

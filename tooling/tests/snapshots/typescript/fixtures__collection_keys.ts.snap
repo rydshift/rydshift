@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U8, U32, Usize, Bool, Char, Str, Fmt, Formatter, print, Vec, some, panicLiteral, Option, Tuple, RangeFrom, Ordering, HashMap, HashSet, BTreeMap, BTreeSet, Iter, RandomState } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Isize, U8, U32, Usize, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, panicLiteral, Option, Tuple, RangeFrom, RefRecord, Ordering, HashMap, HashSet, BTreeMap, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/collection_keys.rs", 72, 9);
 type Suit = "Clubs" | "Hearts";
 export function fmt(self: Suit, f: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = f;
@@ -212,7 +214,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	const letters: BTreeSet<string> = Iter.collectBTreeSet(Iter.filter(Str.chars("hello world"), (letter: string): boolean => {
-		return !Char.PartialEq.eq(letter, " ");
+		return Cmp.ne(Char.PartialEq, letter, " ");
 	}), Char.Ord, Char.PartialOrd, Char.PartialEq, {
 		size: 4,
 		align: 4,
@@ -356,10 +358,10 @@ export function main(): undefined {
 	loop2: for (const item2 of Str.split("a b a c b a", " ")) {
 		const word: string = item2;
 		const place: Ref<number> = HashMap.orInsert(HashMap.entry(words, Fmt.display(word, Str.Display.fmt)), 0);
-		place.v = Usize.add(place.v, 1);
+		place.v = Usize.add(place.v, 1, panicSite0);
 	}
 	let counted: [string, number][] = Iter.collectVec(HashMap.iter(words));
-	Vec.sort(counted, Tuple.PartialOrd<[string, number]>([Str.PartialOrd, Usize.PartialOrd]), {
+	Vec.sort(counted, Tuple.PartialOrd<[string, number]>([RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialOrd(Usize.PartialOrd)]), {
 		size: 16,
 		align: 8,
 		niche: {

@@ -1,8 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I64, U64, Usize, Bool, Char, Str, Fmt, Formatter, print, err, panicLiteral, Option, Result, ref, FmtError } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, Alignment } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I64, U64, Usize, Bool, Char, Str, Fmt, Formatter, print, Cmp, err, panicLiteral, Option, Result, ref, FmtError, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Alignment } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_formatters.rs", 60, 33);
+const panicSite1 = Location.at("fixtures/src/std_formatters.rs", 61, 25);
+const panicSite2 = Location.at("fixtures/src/std_formatters.rs", 62, 26);
+const panicSite3 = Location.at("fixtures/src/std_formatters.rs", 63, 29);
 type Flags = {};
 export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtError> {
 	const s2: Formatter = formatter;
@@ -177,9 +182,7 @@ type Number_ = {
 };
 export function fmt3(self: Number_, formatter: Formatter): Result<undefined, FmtError> {
 	const digits: string = Fmt.display(I64.unsignedAbs(self[0]), U64.Display.fmt);
-	const s: Formatter = formatter;
-	const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(self[0], 0n);
-	return Formatter.padIntegral(s, false || ordering === "Greater" || ordering === "Equal", "0x", digits);
+	return Formatter.padIntegral(formatter, Cmp.ge(I64.PartialOrd, self[0], 0n), "0x", digits);
 }
 export const impl2 = { fmt: (arg0: Number_, arg1: Formatter) => {
 	return fmt3(arg0, arg1);
@@ -344,26 +347,26 @@ export function main(): undefined {
 		return text;
 	}, (value: string) => {
 		text = value;
-	}), Fmt.compose(["1-2"], [], [])), FmtError.Debug);
+	}), Fmt.compose(["1-2"], [], [])), FmtError.Debug, panicSite0);
 	const stringWriter: Ref<string> = ref(() => {
 		return text;
 	}, (value2: string) => {
 		text = value2;
 	});
 	stringWriter.v = stringWriter.v + "!";
-	Result.unwrap(Fmt.OK_UNIT, FmtError.Debug);
+	Result.unwrap(Fmt.OK_UNIT, FmtError.Debug, panicSite1);
 	const stringWriter2: Ref<string> = ref(() => {
 		return text;
 	}, (value3: string) => {
 		text = value3;
 	});
 	stringWriter2.v = stringWriter2.v + "?";
-	Result.unwrap(Fmt.OK_UNIT, FmtError.Debug);
+	Result.unwrap(Fmt.OK_UNIT, FmtError.Debug, panicSite2);
 	Result.unwrap(Fmt.writeString(ref(() => {
 		return text;
 	}, (value4: string) => {
 		text = value4;
-	}), Fmt.compose([" done\n"], [], [])), FmtError.Debug);
+	}), Fmt.compose([" done\n"], [], [])), FmtError.Debug, panicSite3);
 	let v6!: Arguments;
 	const args11: [string] = [text] satisfies [string];
 	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];

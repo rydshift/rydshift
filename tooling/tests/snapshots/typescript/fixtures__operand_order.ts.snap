@@ -1,8 +1,16 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Str, Fmt, print, ref } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Str, Fmt, print, ref, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/operand_order.rs", 11, 5);
+const panicSite1 = Location.at("fixtures/src/operand_order.rs", 16, 5);
+const panicSite2 = Location.at("fixtures/src/operand_order.rs", 20, 5);
+const panicSite3 = Location.at("fixtures/src/operand_order.rs", 27, 9);
+const panicSite4 = Location.at("fixtures/src/operand_order.rs", 44, 13);
+const panicSite5 = Location.at("fixtures/src/operand_order.rs", 50, 9);
+const panicSite6 = Location.at("fixtures/src/operand_order.rs", 54, 15);
 type Reading = {
 	before: number;
 	after: number;
@@ -37,7 +45,7 @@ function pair(left: number, right: number): number {
 		debugHex: null
 	}]);
 	print(v);
-	return I32.Add.add(I32.Mul.mul(left, 10), right);
+	return I32.Add.add(I32.Mul.mul(left, 10, panicSite0), right, panicSite0);
 }
 function lengths(before: number, after: number): number {
 	let v!: Arguments;
@@ -69,17 +77,17 @@ function lengths(before: number, after: number): number {
 		debugHex: null
 	}]);
 	print(v);
-	return Usize.sub(after, before);
+	return Usize.sub(after, before, panicSite1);
 }
 function bump(value: Ref<number>): number {
-	value.v = I32.add(value.v, 1);
+	value.v = I32.add(value.v, 1, panicSite2);
 	return value.v;
 }
 export function main(): undefined {
 	let count: number = 1;
 	const s: number = count;
 	let v!: number;
-	count = I32.add(count, 1);
+	count = I32.add(count, 1, panicSite3);
 	v = count;
 	const result: number = pair(s, v);
 	let v2!: Arguments;
@@ -189,7 +197,7 @@ export function main(): undefined {
 	let step: number = 3;
 	const s3: number = step;
 	let v6!: number;
-	step = I32.mul(step, 2);
+	step = I32.mul(step, 2, panicSite4);
 	v6 = step;
 	const reading: Reading = {
 		before: s3,
@@ -226,7 +234,7 @@ export function main(): undefined {
 	print(v7);
 	const s4: number = step;
 	let v8!: number;
-	step = I32.add(step, 1);
+	step = I32.add(step, 1, panicSite5);
 	v8 = step;
 	const tuple: [number, number] = [s4, v8] satisfies [number, number];
 	let v9!: Arguments;
@@ -262,7 +270,7 @@ export function main(): undefined {
 	let v10!: number;
 	step = 100;
 	v10 = step;
-	const sum: number = I32.Add.add(s5, v10);
+	const sum: number = I32.Add.add(s5, v10, panicSite6);
 	let v11!: Arguments;
 	const args11: [number, number] = [sum, step] satisfies [number, number];
 	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt), Fmt.arg(args11[1], I32.Display.fmt)] satisfies Argument[];

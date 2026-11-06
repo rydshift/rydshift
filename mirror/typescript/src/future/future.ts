@@ -1,4 +1,6 @@
-import { panic } from "../lang/panic.ts";
+import { LITERAL, panic } from "../lang/panic.ts";
+import type { Location } from "../lang/location.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 import { deref, type Ref } from "../lang/ref.ts";
 
 /** `std::task::Poll<T>`, shaped like any other Rust enum with a payload. */
@@ -96,8 +98,9 @@ export function ready<T>(value: T, dropValue?: (value: T) => void): Future<T> {
 	);
 }
 
-export function poll<T>(future: Future<T>, context: Context): Poll<T> {
-	return stepFuture(future, context);
+/** `Future::poll`, called at `at`, which a `#[track_caller]` body reports. */
+export function poll<T>(future: Future<T>, context: Context, at?: Location): Poll<T> {
+	return stepFuture(future, context, at);
 }
 
 /**
@@ -115,8 +118,8 @@ export function drive(value: unknown): unknown {
 
 /** The `Future` record, for generic code bounded by `F: Future`, which pins through a `Ref`. */
 export const FutureFuture = {
-	poll<T>(future: Future<T> | Ref<Future<T>>, context: Context): Poll<T> {
-		return poll(deref(future), context);
+	poll<T>(future: Future<T> | Ref<Future<T>>, context: Context, at?: Location): Poll<T> {
+		return poll(deref(future), context, at);
 	},
 };
 
@@ -150,11 +153,11 @@ export function drop<T>(self: Future<T>): undefined {
  * that panicked has unwound and is poisoned, as Rust's is: a poll after it panics. Only an
  * async body's coroutine can panic, as `ready`'s gives its value.
  */
-export function stepFuture<T>(self: Future<T>, context: Context): Poll<T> {
+export function stepFuture<T>(self: Future<T>, context: Context, at?: Location): Poll<T> {
 	const stage = self.stage;
 	switch (stage.kind) {
 		case "ended":
-			return panic(stage.message);
+			return panic(stage.message, LITERAL, "report", stdLocations().library.futurePollAfterEnd);
 		case "dropped":
 			return panic("internal error: a future polled after it was dropped");
 		case "unstarted":
@@ -162,18 +165,36 @@ export function stepFuture<T>(self: Future<T>, context: Context): Poll<T> {
 			break;
 	}
 	let step: IteratorResult<undefined, T>;
+	const outer = resumedAt;
+	resumedAt = at;
 	try {
 		step = stage.kind === "unstarted" ? start(self, context) : stage.running.next(context);
 	} catch (error) {
 		// A body that panicked has unwound: nothing of it is left to drop.
 		self.stage = { kind: "ended", message: RESUMED_AFTER_PANICKING };
 		throw error;
+	} finally {
+		resumedAt = outer;
 	}
 	if (step.done === true) {
 		self.stage = { kind: "ended", message: self.afterCompletion };
 		return { tag: "Ready", 0: step.value };
 	}
 	return { tag: "Pending" };
+}
+
+/** Where the poll that is resuming a body was called, which a `#[track_caller]` body reports. */
+let resumedAt: Location | undefined;
+
+/**
+ * The caller's location of a `#[track_caller]` async body: where the poll resuming it was
+ * called. The platform's executors stand for no Rust code and hand none.
+ */
+export function caller(): Location {
+	if (resumedAt === undefined) {
+		throw new Error("rydshift: a `#[track_caller]` async body was polled by the platform, which hands no caller location");
+	}
+	return resumedAt;
 }
 
 export function start<T>(self: Future<T>, context: Context): IteratorResult<undefined, T> {

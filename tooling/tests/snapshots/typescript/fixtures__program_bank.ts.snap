@@ -1,9 +1,23 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I64, Isize, U64, Usize, F64, Bool, Str, Fmt, Formatter, Dyn, Closure, format, print, Vec, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, deref, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_bank.rs", 329, 5);
+import "./fixtures.std-locations.ts";
+import { I64, Isize, U64, Usize, F64, Bool, Str, Fmt, Formatter, Dyn, Closure, format, print, Vec, Cmp, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, deref, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_bank.rs", 16, 73);
+const panicSite1 = Location.at("fixtures/src/program_bank.rs", 178, 9);
+const panicSite2 = Location.at("fixtures/src/program_bank.rs", 266, 32);
+const panicSite3 = Location.at("fixtures/src/program_bank.rs", 266, 48);
+const panicSite4 = Location.at("fixtures/src/program_bank.rs", 270, 65);
+const panicSite5 = Location.at("fixtures/src/program_bank.rs", 271, 41);
+const panicSite6 = Location.at("fixtures/src/program_bank.rs", 272, 40);
+const panicSite7 = Location.at("fixtures/src/program_bank.rs", 273, 40);
+const panicSite8 = Location.at("fixtures/src/program_bank.rs", 276, 68);
+const panicSite9 = Location.at("fixtures/src/program_bank.rs", 277, 41);
+const panicSite10 = Location.at("fixtures/src/program_bank.rs", 278, 53);
+const panicSite11 = Location.at("fixtures/src/program_bank.rs", 327, 61);
+const panicSite12 = Location.at("fixtures/src/program_bank.rs", 328, 47);
+const panicSite13 = Location.at("fixtures/src/program_bank.rs", 329, 5);
 function dropGlue0(value: AccountRule): void {
 	Closure.drop(value.check);
 }
@@ -69,7 +83,7 @@ const Transaction = {
 		let cents2!: bigint;
 		if (!matched && (false || true && self.tag === "Withdrawal" && (cents2 = self.cents, true) || true && self.tag === "Fee" && (cents2 = self.cents, true))) {
 			matched = true;
-			return I64.neg(cents2);
+			return I64.neg(cents2, panicSite0);
 		}
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	},
@@ -252,11 +266,11 @@ export function eq(self: BankError, other: BankError): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "InvalidAmount" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "InvalidAmount" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = I64.PartialEq.eq(__self0, __arg10);
+			v = RefRecord.sharedPartialEq(I64.PartialEq).eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "InsufficientFunds" && (__self0_2 = patternValue[0].available, true) && (__self1 = patternValue[0].requested, true) && true && patternValue[1].tag === "InsufficientFunds" && (__arg10_2 = patternValue[1].available, true) && (__arg11 = patternValue[1].requested, true)) {
 			matched = true;
-			v = I64.PartialEq.eq(__self0_2, __arg10_2) && I64.PartialEq.eq(__self1, __arg11);
+			v = RefRecord.sharedPartialEq(I64.PartialEq).eq(__self0_2, __arg10_2) && RefRecord.sharedPartialEq(I64.PartialEq).eq(__self1, __arg11);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -351,8 +365,7 @@ type Ledger = {
 };
 const Ledger = {
 	make: function(owner2: string, openingCents: bigint): Result<Ledger, BankError> {
-		const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(openingCents, 0n);
-		if (false || ordering === "Less") {
+		if (Cmp.lt(I64.PartialOrd, openingCents, 0n)) {
 			return err(({
 				tag: "InvalidAmount",
 				0: openingCents
@@ -369,8 +382,7 @@ const Ledger = {
 		} satisfies Ledger);
 	},
 	credit: function(self: Ledger, cents: bigint, transaction: Transaction): Result<undefined, BankError> {
-		const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(cents, 0n);
-		if (false || ordering === "Less" || ordering === "Equal") {
+		if (Cmp.le(I64.PartialOrd, cents, 0n)) {
 			return err(({
 				tag: "InvalidAmount",
 				0: cents
@@ -385,8 +397,7 @@ const Ledger = {
 		return ok(void 0);
 	},
 	debit: function(self: Ledger, cents: bigint, transaction: Transaction): Result<undefined, BankError> {
-		const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(cents, 0n);
-		if (false || ordering === "Less" || ordering === "Equal") {
+		if (Cmp.le(I64.PartialOrd, cents, 0n)) {
 			return err(({
 				tag: "InvalidAmount",
 				0: cents
@@ -397,8 +408,7 @@ const Ledger = {
 			return err(try_.error);
 		}
 		const newBalance: bigint = try_.value;
-		const ordering2: Option<OrderingType> = I64.PartialOrd.partialCmp(newBalance, 0n);
-		if (false || ordering2 === "Less") {
+		if (Cmp.lt(I64.PartialOrd, newBalance, 0n)) {
 			return err(({
 				tag: "InsufficientFunds",
 				available: self.balanceCents,
@@ -500,7 +510,7 @@ export function transactionTotal<Self>(self: Self, dictionary1: {
 	"summary"(arg0: Self): string;
 }, drop0?: (value: Self) => void): bigint {
 	return Iter.sum(Iter.map(Iter.filter(Vec.iter(dictionary1.ledger(self).transactions), (transaction: Transaction): boolean => {
-		return !I64.PartialEq.eq(Transaction.signedCents(transaction), 0n);
+		return Cmp.ne(I64.PartialEq, Transaction.signedCents(transaction), 0n);
 	}), Transaction.signedCents), I64);
 }
 export function summary<Self>(self: Self, dictionary1: {
@@ -592,9 +602,8 @@ const CheckingAccount = {
 			return err(try_.error);
 		}
 		try_.value;
-		self.withdrawals = Usize.add(self.withdrawals, 1);
-		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(self.withdrawals, self.freeWithdrawals);
-		if (false || ordering === "Greater") {
+		self.withdrawals = Usize.add(self.withdrawals, 1, panicSite1);
+		if (Cmp.gt(Usize.PartialOrd, self.withdrawals, self.freeWithdrawals)) {
 			const try_2: Result<undefined, BankError> = Ledger.debit(self.ledger, 75n, ({
 				tag: "Fee",
 				cents: 75n,
@@ -683,8 +692,7 @@ const SavingsAccount = {
 	},
 	applyMonthlyInterest: function(self: SavingsAccount): Result<bigint, BankError> {
 		const interest: bigint = I64.cast(F64.round(F64.Mul.mul(F64.fromBigInt(self.ledger.balanceCents), self.annualRate) / 12), "f64");
-		const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(interest, 0n);
-		if (false || ordering === "Greater") {
+		if (Cmp.gt(I64.PartialOrd, interest, 0n)) {
 			const try_: Result<undefined, BankError> = Ledger.credit(self.ledger, interest, ({
 				tag: "Interest",
 				cents: interest,
@@ -825,8 +833,7 @@ const AccountRule = { evaluate: function(self: AccountRule, account: Dyn<{
 	return self.check(account);
 } };
 function money(cents: bigint): string {
-	const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(cents, 0n);
-	const c: boolean = false || ordering === "Less";
+	const c: boolean = Cmp.lt(I64.PartialOrd, cents, 0n);
 	let v3!: string;
 	if (c) {
 		v3 = "-";
@@ -840,8 +847,8 @@ function money(cents: bigint): string {
 	let v5!: string;
 	let v6!: Arguments;
 	const args: [bigint, bigint, string] = [
-		U64.div(absolute, 100n),
-		U64.rem(absolute, 100n),
+		U64.div(absolute, 100n, panicSite2),
+		U64.rem(absolute, 100n, panicSite3),
 		sign
 	] satisfies [bigint, bigint, string];
 	const args2: Argument[] = [
@@ -893,10 +900,10 @@ function money(cents: bigint): string {
 	return v5;
 }
 export function main(): undefined {
-	let checking: CheckingAccount = Result.unwrap(CheckingAccount.make("Avery", 25000n, 1), impl3);
-	Result.unwrap(deposit<CheckingAccount>(checking, 2500n, "paycheck", impl14), impl3);
-	Result.unwrap(CheckingAccount.purchase(checking, 3499n, "grocer"), impl3);
-	Result.unwrap(CheckingAccount.purchase(checking, 850n, "bookshop"), impl3);
+	let checking: CheckingAccount = Result.unwrap(CheckingAccount.make("Avery", 25000n, 1), impl3, panicSite4);
+	Result.unwrap(deposit<CheckingAccount>(checking, 2500n, "paycheck", impl14), impl3, panicSite5);
+	Result.unwrap(CheckingAccount.purchase(checking, 3499n, "grocer"), impl3, panicSite6);
+	Result.unwrap(CheckingAccount.purchase(checking, 850n, "bookshop"), impl3, panicSite7);
 	let v!: Arguments;
 	const args: [Result<undefined, BankError>] = [CheckingAccount.purchase(checking, 99999n, "spaceship")] satisfies [Result<undefined, BankError>];
 	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(Unit.Debug, impl3).fmt)] satisfies Argument[];
@@ -912,9 +919,9 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let savings: SavingsAccount = Result.unwrap(SavingsAccount.make("Blair", 100000n, .048), impl3);
-	Result.unwrap(deposit<SavingsAccount>(savings, 10000n, "transfer", impl17), impl3);
-	const interest: bigint = Result.unwrap(SavingsAccount.applyMonthlyInterest(savings), impl3);
+	let savings: SavingsAccount = Result.unwrap(SavingsAccount.make("Blair", 100000n, .048), impl3, panicSite8);
+	Result.unwrap(deposit<SavingsAccount>(savings, 10000n, "transfer", impl17), impl3, panicSite9);
+	const interest: bigint = Result.unwrap(SavingsAccount.applyMonthlyInterest(savings), impl3, panicSite10);
 	let v2!: Arguments;
 	const args3: [string] = [money(interest)] satisfies [string];
 	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
@@ -1169,8 +1176,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 					}> = account;
-					const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(dyn.vtable.balanceCents(dyn.data), 0n);
-					return false || ordering === "Greater";
+					return Cmp.gt(I64.PartialOrd, dyn.vtable.balanceCents(dyn.data), 0n);
 				}
 			} satisfies AccountRule;
 			let s3!: AccountRule;
@@ -1230,8 +1236,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: never): void;
 							}> = account2;
-							const ordering2: Option<OrderingType> = I64.PartialOrd.partialCmp(dyn2.vtable.balanceCents(dyn2.data), 50000n);
-							return false || ordering2 === "Greater" || ordering2 === "Equal";
+							return Cmp.ge(I64.PartialOrd, dyn2.vtable.balanceCents(dyn2.data), 50000n);
 						}
 					} satisfies AccountRule;
 					live2 = false;
@@ -1550,8 +1555,7 @@ export function main(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: never): void;
 						}> = account4;
-						const ordering3: Option<OrderingType> = I64.PartialOrd.partialCmp(dyn6.vtable.balanceCents(dyn6.data), 0n);
-						return false || ordering3 === "Greater";
+						return Cmp.gt(I64.PartialOrd, dyn6.vtable.balanceCents(dyn6.data), 0n);
 					}), (account5: Dyn<{
 						"ledger"(arg0: unknown): Ledger;
 						"ledgerMut"(arg0: unknown): Ledger;
@@ -1646,8 +1650,8 @@ export function main(): undefined {
 	}
 }
 export function panicCaseOverdraw(): undefined {
-	let account: CheckingAccount = Result.unwrap(CheckingAccount.make("Casey", 500n, 2), impl3);
-	const error: BankError = Result.unwrapErr(withdraw<CheckingAccount>(account, 700n, "rent", impl14), Unit.Debug);
+	let account: CheckingAccount = Result.unwrap(CheckingAccount.make("Casey", 500n, 2), impl3, panicSite11);
+	const error: BankError = Result.unwrapErr(withdraw<CheckingAccount>(account, 700n, "rent", impl14), Unit.Debug, panicSite12);
 	let v!: Arguments;
 	const args: [BankError] = [error] satisfies [BankError];
 	const args2: Argument[] = [Fmt.arg(args[0], impl8.fmt)] satisfies Argument[];
@@ -1662,5 +1666,5 @@ export function panicCaseOverdraw(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, panicSite0);
+	panicArguments(v, panicSite13);
 }

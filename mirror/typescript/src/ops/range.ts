@@ -2,7 +2,8 @@ import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
-import { panic } from "../lang/panic.ts";
+import { LITERAL, panic } from "../lang/panic.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 import type { Clone, Debug, Default, Hash, PartialEq, PartialOrd } from "../lang/traits.ts";
 import { type Access, type ControlFlow, type DoubleEndedIter, Iter, USIZE_MAX, proceed } from "../iter/iter.ts";
 import type { Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, RangeToInclusive } from "./index.ts";
@@ -175,7 +176,7 @@ class RangeFromImpl<T> extends Iter<T> implements RangeFrom<T> {
   }
   next(): Option<T> {
     if (this.forward === null) throw new TypeError("this range is not an iterator");
-    if (this.maximum !== undefined && this.start === this.maximum) panic(this.overflowMessage);
+    if (this.maximum !== undefined && this.start === this.maximum) panic(this.overflowMessage, LITERAL, "report", stdLocations().iterators.stepForward);
     const value = this.start;
     this.start = this.forward(this.start);
     return some(value);

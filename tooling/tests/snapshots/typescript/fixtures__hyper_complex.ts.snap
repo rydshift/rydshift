@@ -1,13 +1,28 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, I128, Isize, U8, U32, U64, U128, Usize, F64, Bool, Char, Str, Fmt, Formatter, format, print, eprint, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, RefRecord, deref as mirrorDeref, asRef, Rc, HashMap, HashSet, BTreeMap, VecDeque, Iter, Location } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, I64, I128, Isize, U8, U32, U64, U128, Usize, F64, Bool, Char, Str, Fmt, Formatter, format, print, eprint, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, RefRecord, deref as mirrorDeref, asRef, Rc, HashMap, HashSet, BTreeMap, VecDeque, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ParseIntError, OrderingType, FmtError, Hasher, RandomState } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/hyper_complex.rs", 79, 5);
-const panicSite1 = Location.at("fixtures/src/hyper_complex.rs", 85, 5);
-const panicSite2 = Location.at("fixtures/src/hyper_complex.rs", 302, 6);
-const panicSite3 = Location.at("fixtures/src/hyper_complex.rs", 336, 5);
-const panicSite4 = Location.at("fixtures/src/hyper_complex.rs", 448, 5);
+const panicSite0 = Location.at("fixtures/src/hyper_complex.rs", 33, 15);
+const panicSite1 = Location.at("fixtures/src/hyper_complex.rs", 37, 10);
+const panicSite2 = Location.at("fixtures/src/hyper_complex.rs", 37, 24);
+const panicSite3 = Location.at("fixtures/src/hyper_complex.rs", 59, 14);
+const panicSite4 = Location.at("fixtures/src/hyper_complex.rs", 79, 5);
+const panicSite5 = Location.at("fixtures/src/hyper_complex.rs", 85, 5);
+const panicSite6 = Location.at("fixtures/src/hyper_complex.rs", 188, 10);
+const panicSite7 = Location.at("fixtures/src/hyper_complex.rs", 196, 9);
+const panicSite8 = Location.at("fixtures/src/hyper_complex.rs", 204, 26);
+const panicSite9 = Location.at("fixtures/src/hyper_complex.rs", 205, 23);
+const panicSite10 = Location.at("fixtures/src/hyper_complex.rs", 250, 35);
+const panicSite11 = Location.at("fixtures/src/hyper_complex.rs", 256, 9);
+const panicSite12 = Location.at("fixtures/src/hyper_complex.rs", 256, 5);
+const panicSite13 = Location.at("fixtures/src/hyper_complex.rs", 302, 6);
+const panicSite14 = Location.at("fixtures/src/hyper_complex.rs", 302, 5);
+const panicSite15 = Location.at("fixtures/src/hyper_complex.rs", 336, 5);
+const panicSite16 = Location.at("fixtures/src/hyper_complex.rs", 431, 29);
+const panicSite17 = Location.at("fixtures/src/hyper_complex.rs", 431, 42);
+const panicSite18 = Location.at("fixtures/src/hyper_complex.rs", 448, 5);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -109,7 +124,7 @@ export const impl10 = { default: () => {
 	return default_();
 } };
 export function add(self: Cents, rhs: Cents): Cents {
-	return { 0: U64.Add.add(self[0], rhs[0]) } satisfies Cents;
+	return { 0: U64.Add.add(self[0], rhs[0], panicSite0) } satisfies Cents;
 }
 export const impl11 = { add: (arg0: Cents, arg1: Cents) => {
 	return add(arg0, arg1);
@@ -119,9 +134,9 @@ export type Tagged<T> = {
 	1: string;
 };
 export function clone2<T>(self: Tagged<T>, dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): Tagged<T> {
-	const held: T = dictionary1.clone(self[0]);
+	const held: T = dictionary1.clone(self[0], panicSite1);
 	let s!: string;
 	let live = true;
 	{
@@ -155,9 +170,9 @@ export function clone2<T>(self: Tagged<T>, dictionary1: {
 	} satisfies Tagged<T>;
 }
 export function impl12<T>(dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): {
-	readonly clone: (value: Tagged<T>) => Tagged<T>;
+	readonly clone: (value: Tagged<T>, at?: Location) => Tagged<T>;
 } {
 	const record = { clone: (arg0: Tagged<T>) => {
 		return clone2<T>(arg0, dictionary1, drop0);
@@ -180,14 +195,14 @@ export function impl13<T>(dictionary1: {
 	return record;
 }
 export function eq2<T>(self: Tagged<T>, other: Tagged<T>, dictionary1: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): boolean {
-	return dictionary1.eq(self[0], other[0]) && Str.PartialEq.eq(self[1], other[1]);
+	return dictionary1.eq(self[0], other[0], panicSite2) && RefRecord.sharedPartialEq(Str.PartialEq).eq(self[1], other[1]);
 }
 export function impl15<T>(dictionary1: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): {
-	readonly eq: (left: Tagged<T>, right: Tagged<T>) => boolean;
+	readonly eq: (left: Tagged<T>, right: Tagged<T>, at?: Location) => boolean;
 } {
 	const record = { eq: (arg0: Tagged<T>, arg1: Tagged<T>) => {
 		return eq2<T>(arg0, arg1, dictionary1, drop0);
@@ -195,7 +210,7 @@ export function impl15<T>(dictionary1: {
 	return record;
 }
 export function assertFieldsAreEq2<T>(self: Tagged<T>, dictionary2: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): undefined {
 	return;
 }
@@ -222,19 +237,19 @@ export function addThree<
 	Self,
 	T
 >(a: T, b: T, c: T, dictionary2: {
-	readonly add: (left: T, right: T) => T;
+	readonly add: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary3: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, dictionary5: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }, dictionary6: {
 	"addThree"(arg0: T, arg1: T, arg2: T): T;
 }, drop0?: (value: Self) => void): T {
-	let patternValue: T = dictionary2.add(dictionary2.add(dictionary3.clone(a), dictionary3.clone(b)), dictionary3.clone(c));
+	let patternValue: T = dictionary2.add(dictionary2.add(dictionary3.clone(a), dictionary3.clone(b), panicSite3), dictionary3.clone(c), panicSite3);
 	let matched: boolean = false;
 	let tmp!: T;
 	if (!matched && (tmp = dictionary3.clone(patternValue), true)) {
@@ -267,7 +282,7 @@ export const Matrix = {
 	}, dictionary2: {
 		readonly clone: (value: T) => T;
 	}, dictionary3: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	}): Matrix<T> {
 		const repeat: T = dictionary1.default();
 		const repeat2: T[] = Array.from({ length: C }, () => {
@@ -284,7 +299,7 @@ export const Matrix = {
 	}, dictionary2: {
 		readonly clone: (value: T) => T;
 	}, dictionary3: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	}): Option<T> {
 		return Option.andThen(Vec.get(self[0], r), (row: T[]): Option<T> => {
 			return Vec.get(row, c);
@@ -292,16 +307,16 @@ export const Matrix = {
 	}
 };
 export function clone3<T>(self: Matrix<T>, R: number, C: number, dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): Matrix<T> {
 	return { 0: Vec.Clone(Vec.Clone(dictionary1, drop0), (value: T[]): void => {
 		dropGlue0(value, drop0);
 	}).clone(self[0]) } satisfies Matrix<T>;
 }
 export function impl18<T>(R: number, C: number, dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): {
-	readonly clone: (value: Matrix<T>) => Matrix<T>;
+	readonly clone: (value: Matrix<T>, at?: Location) => Matrix<T>;
 } {
 	const record = { clone: (arg0: Matrix<T>) => {
 		return clone3<T>(arg0, R, C, dictionary1, drop0);
@@ -324,14 +339,14 @@ export function impl19<T>(R: number, C: number, dictionary1: {
 	return record;
 }
 export function eq3<T>(self: Matrix<T>, other: Matrix<T>, R: number, C: number, dictionary1: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): boolean {
 	return Vec.PartialEq(Vec.PartialEq(dictionary1)).eq(self[0], other[0]);
 }
 export function impl21<T>(R: number, C: number, dictionary1: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): {
-	readonly eq: (left: Matrix<T>, right: Matrix<T>) => boolean;
+	readonly eq: (left: Matrix<T>, right: Matrix<T>, at?: Location) => boolean;
 } {
 	const record = { eq: (arg0: Matrix<T>, arg1: Matrix<T>) => {
 		return eq3<T>(arg0, arg1, R, C, dictionary1, drop0);
@@ -339,16 +354,16 @@ export function impl21<T>(R: number, C: number, dictionary1: {
 	return record;
 }
 export function index<T>(self: Matrix<T>, idx: [number, number], R: number, C: number, caller0: Location, drop0?: (value: T) => void): T {
-	return Vec.index(Vec.index(self[0], idx[0]), idx[1]);
+	return Vec.index(Vec.index(self[0], idx[0], caller0), idx[1], caller0);
 }
 export function impl23<T>(R: number, C: number, drop0?: (value: T) => void): {
-	readonly index: (left: Matrix<T>, right: [number, number]) => T;
+	readonly index: (left: Matrix<T>, right: [number, number], at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 } {
 	const record = {
-		index: (arg0: Matrix<T>, arg1: [number, number]) => {
-			return index<T>(arg0, arg1, R, C, panicSite0, drop0);
+		index: (arg0: Matrix<T>, arg1: [number, number], caller0?: Location) => {
+			return index<T>(arg0, arg1, R, C, caller0 ?? panicSite4, drop0);
 		},
 		Output_drop: drop0
 	};
@@ -356,14 +371,14 @@ export function impl23<T>(R: number, C: number, drop0?: (value: T) => void): {
 }
 export function indexMut<T>(self: Matrix<T>, idx: [number, number], R: number, C: number, caller0: Location, drop0?: (value: T) => void): T | Ref<T> {
 	let v!: T | Ref<T>;
-	v = Vec.indexMut(Vec.indexMut(self[0], idx[0]).v, idx[1]);
+	v = Vec.indexMut(Vec.indexMut(self[0], idx[0], caller0).v, idx[1], caller0);
 	return v;
 }
 export function impl24<T>(R: number, C: number, drop0?: (value: T) => void): {
-	"indexMut"(left: Matrix<T>, right: [number, number]): T | Ref<T>;
+	"indexMut"(left: Matrix<T>, right: [number, number], at?: Location): T | Ref<T>;
 } {
-	const record = { indexMut: (arg0: Matrix<T> | Ref<Matrix<T>>, arg1: [number, number]) => {
-		return indexMut<T>(mirrorDeref(arg0), arg1, R, C, panicSite1, drop0);
+	const record = { indexMut: (arg0: Matrix<T> | Ref<Matrix<T>>, arg1: [number, number], caller0?: Location) => {
+		return indexMut<T>(mirrorDeref(arg0), arg1, R, C, caller0 ?? panicSite5, drop0);
 	} };
 	return record;
 }
@@ -593,13 +608,13 @@ export const impl41 = {
 	}
 };
 export function impl42<T>(dictionary0: {
-	readonly add: (left: T, right: T) => T;
+	readonly add: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, dictionary3: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, dictionary4: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }): {
@@ -771,15 +786,15 @@ export function eq8(self: Message, other: Message): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Move" && (__self0 = patternValue[0].x, true) && (__self1 = patternValue[0].y, true) && true && patternValue[1].tag === "Move" && (__arg10 = patternValue[1].x, true) && (__arg11 = patternValue[1].y, true)) {
 			matched = true;
-			v = I32.PartialEq.eq(__self0, __arg10) && I32.PartialEq.eq(__self1, __arg11);
+			v = RefRecord.sharedPartialEq(I32.PartialEq).eq(__self0, __arg10) && RefRecord.sharedPartialEq(I32.PartialEq).eq(__self1, __arg11);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Write" && (__self0_2 = patternValue[0][0], true) && true && patternValue[1].tag === "Write" && (__arg10_2 = patternValue[1][0], true)) {
 			matched = true;
-			v = Str.PartialEq.eq(__self0_2, __arg10_2);
+			v = RefRecord.sharedPartialEq(Str.PartialEq).eq(__self0_2, __arg10_2);
 		}
 		if (!matched && true && true && patternValue[0].tag === "ChangeColor" && (__self0_3 = patternValue[0][0], true) && (__self1_2 = patternValue[0][1], true) && (__self2 = patternValue[0][2], true) && true && patternValue[1].tag === "ChangeColor" && (__arg10_3 = patternValue[1][0], true) && (__arg11_2 = patternValue[1][1], true) && (__arg12 = patternValue[1][2], true)) {
 			matched = true;
-			v = U8.PartialEq.eq(__self0_3, __arg10_3) && U8.PartialEq.eq(__self1_2, __arg11_2) && U8.PartialEq.eq(__self2, __arg12);
+			v = RefRecord.sharedPartialEq(U8.PartialEq).eq(__self0_3, __arg10_3) && RefRecord.sharedPartialEq(U8.PartialEq).eq(__self1_2, __arg11_2) && RefRecord.sharedPartialEq(U8.PartialEq).eq(__self2, __arg12);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -873,11 +888,11 @@ export function eq9(self: AppError, other: AppError): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Invalid" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Invalid" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = Str.PartialEq.eq(__self0, __arg10);
+			v = RefRecord.sharedPartialEq(Str.PartialEq).eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Io" && (__self0_2 = patternValue[0].code, true) && (__self1 = patternValue[0].reason, true) && true && patternValue[1].tag === "Io" && (__arg10_2 = patternValue[1].code, true) && (__arg11 = patternValue[1].reason, true)) {
 			matched = true;
-			v = I32.PartialEq.eq(__self0_2, __arg10_2) && Str.PartialEq.eq(__self1, __arg11);
+			v = RefRecord.sharedPartialEq(I32.PartialEq).eq(__self0_2, __arg10_2) && RefRecord.sharedPartialEq(Str.PartialEq).eq(__self1, __arg11);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -972,14 +987,13 @@ export const impl57 = { fmt: (arg0: RefHolder, arg1: Formatter) => {
 	return fmt11(arg0, arg1);
 } };
 export function eq10(self: RefHolder, other: RefHolder): boolean {
-	return Str.PartialEq.eq(self.s, other.s);
+	return RefRecord.sharedPartialEq(Str.PartialEq).eq(self.s, other.s);
 }
 export const impl59 = { eq: (arg0: RefHolder, arg1: RefHolder) => {
 	return eq10(arg0, arg1);
 } };
 export function longest(x: string, y: string): string {
-	const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Str.len(x), Str.len(y));
-	if (false || ordering === "Greater" || ordering === "Equal") {
+	if (Cmp.ge(Usize.PartialOrd, Str.len(x), Str.len(y))) {
 		return x;
 	} else {
 		return y;
@@ -991,17 +1005,17 @@ export function accumulate<T>(values: T[], dictionary1: {
 	return Vec.len(values);
 }
 export function addGeneric<T>(a: T, b: T, dictionary1: {
-	readonly add: (left: T, right: T) => T;
+	readonly add: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
 	readonly clone: (value: T) => T;
 }, dictionary3: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, dictionary4: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }): T {
-	let patternValue: T = dictionary1.add(dictionary2.clone(a), dictionary2.clone(b));
+	let patternValue: T = dictionary1.add(dictionary2.clone(a), dictionary2.clone(b), panicSite6);
 	let matched: boolean = false;
 	let tmp!: T;
 	if (!matched && (tmp = dictionary2.clone(patternValue), true)) {
@@ -1030,7 +1044,7 @@ export function histogram(words: string[]): BTreeMap<string, number> {
 	loop: for (const item of words) {
 		const w: string = item;
 		const place: Ref<number> = BTreeMap.orInsert(BTreeMap.entry(map, Str.Clone.clone(w)), 0);
-		place.v = Usize.add(place.v, 1);
+		place.v = Usize.add(place.v, 1, panicSite7);
 	}
 	return map;
 }
@@ -1039,26 +1053,26 @@ export function transformNumbers(nums: bigint[]): bigint[] {
 		let i!: number;
 		const patternValue = parameter;
 		true && (i = patternValue[0], true) && true;
-		return Usize.PartialEq.eq(Usize.rem(i, 2), 0);
+		return Usize.PartialEq.eq(Usize.rem(i, 2, panicSite8), 0);
 	}), (parameter2: [number, bigint]): bigint => {
 		let n!: bigint;
 		const patternValue2 = parameter2;
 		true && true && (n = patternValue2[1], true);
-		return I128.Mul.mul(I128.cast(n, "i64"), 2n);
+		return I128.Mul.mul(I128.cast(n, "i64"), 2n, panicSite9);
 	}), 10));
 }
 export type Boxed<T> = {
 	0: T;
 };
 export function clone10<T>(self: Boxed<T>, dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): Boxed<T> {
 	return { 0: dictionary1.clone(self[0]) } satisfies Boxed<T>;
 }
 export function impl60<T>(dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): {
-	readonly clone: (value: Boxed<T>) => Boxed<T>;
+	readonly clone: (value: Boxed<T>, at?: Location) => Boxed<T>;
 } {
 	const record = { clone: (arg0: Boxed<T>) => {
 		return clone10<T>(arg0, dictionary1, drop0);
@@ -1288,11 +1302,11 @@ export function parsePositive(s: string): Result<number, AppError> {
 }
 export function firstEven(nums: number[]): Option<number> {
 	return Iter.find(Iter.cloned(Vec.iter(nums), I32.Clone), (n: number): boolean => {
-		return I32.PartialEq.eq(I32.rem(n, 2), 0);
+		return I32.PartialEq.eq(I32.rem(n, 2, panicSite10), 0);
 	});
 }
 export function tri(n: number): number {
-	return Usize.div(Usize.Mul.mul(n, Usize.Add.add(n, 1)), 2);
+	return Usize.div(Usize.Mul.mul(n, Usize.Add.add(n, 1, panicSite11), panicSite12), 2, panicSite12);
 }
 export type Id<T> = {
 	raw: bigint;
@@ -1402,8 +1416,8 @@ export function matrixDemo(): number {
 		5,
 		6
 	] satisfies number[]] satisfies number[][] } satisfies Matrix<number>;
-	const place: Ref<number> = asRef(indexMut<number>(m, [1, 2] satisfies [number, number], 2, 3, panicSite2));
-	place.v = I32.add(place.v, 10);
+	const place: Ref<number> = asRef(indexMut<number>(m, [1, 2] satisfies [number, number], 2, 3, panicSite13));
+	place.v = I32.add(place.v, 10, panicSite14);
 	const s: number = Iter.sum(Iter.copied(Iter.flatten<number[], number>(Vec.iter(m[0]), "keeps")), I32);
 	return s;
 }
@@ -1561,9 +1575,8 @@ export function main(): undefined {
 			identity: "84efcd552259036f5fe7dd6adaf73d6e"
 		})
 	} satisfies User;
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(u.age, 18);
-	if (!(false || ordering === "Greater")) {
-		panicArguments(Fmt.compose(["must be adult"], [], []), panicSite3);
+	if (!Cmp.gt(U32.PartialOrd, u.age, 18)) {
+		panicArguments(Fmt.compose(["must be adult"], [], []), panicSite15);
 	}
 	let v3!: Arguments;
 	const args5: [string] = [summary(u)] satisfies [string];
@@ -2133,7 +2146,7 @@ export function main(): undefined {
 				name: "(u128, fixtures::hyper_complex::User)",
 				identity: "e6baaef0ac9ed0af9ba5a454b9526f5d"
 			}, HashMap.WIDE) satisfies HashMap<bigint, User, RandomState>;
-			HashMap.insert(usersById, Vec.index(users, 0).id, impl25.clone(Vec.index(users, 0)));
+			HashMap.insert(usersById, Vec.index(users, 0, panicSite16).id, impl25.clone(Vec.index(users, 0, panicSite17)));
 			let v26!: Arguments;
 			const args49: [Result<string, AppError>] = [Result.map(lookupUser(usersById, 7n), (argument0: User): string => {
 				return impl40.summary(argument0);
@@ -2214,8 +2227,7 @@ export function main(): undefined {
 			}]);
 			print(v30);
 			let v31!: Arguments;
-			const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(sum, 0);
-			const args59: [boolean] = [false || ordering2 === "Greater"] satisfies [boolean];
+			const args59: [boolean] = [Cmp.gt(I32.PartialOrd, sum, 0)] satisfies [boolean];
 			const args60: Argument[] = [Fmt.arg(args59[0], Bool.Debug.fmt)] satisfies Argument[];
 			v31 = Fmt.compose(["sum.is_positive() = ", "\n"], args60, [{
 				arg: 0,
@@ -2281,5 +2293,5 @@ function first<
 	return dictionary1.get(c, 0);
 }
 export function panicCaseUnreachableSanity(): undefined {
-	panicArguments(Fmt.compose(["internal error: entered unreachable code: matrix sum cannot be negative"], [], []), panicSite4);
+	panicArguments(Fmt.compose(["internal error: entered unreachable code: matrix sum cannot be negative"], [], []), panicSite18);
 }

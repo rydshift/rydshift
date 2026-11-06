@@ -1,11 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Str, Fmt, print, ref, RefRecord, BTreeMap } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Str, Fmt, print, ref, RefRecord, BTreeMap, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/mutable_reference_records.rs", 4, 5);
 function bump(value: Ref<number>): Ref<number> {
 	let v!: Ref<number>;
-	value.v = I32.add(value.v, 1);
+	value.v = I32.add(value.v, 1, panicSite0);
 	v = value;
 	return v;
 }

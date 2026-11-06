@@ -1,15 +1,33 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Result, RangeFrom, ref, RangeTo } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Result, RangeFrom, ref, RangeTo, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/rest_patterns.rs", 6, 17);
+const panicSite1 = Location.at("fixtures/src/rest_patterns.rs", 6, 9);
+const panicSite2 = Location.at("fixtures/src/rest_patterns.rs", 6, 32);
+const panicSite3 = Location.at("fixtures/src/rest_patterns.rs", 6, 48);
+const panicSite4 = Location.at("fixtures/src/rest_patterns.rs", 15, 13);
+const panicSite5 = Location.at("fixtures/src/rest_patterns.rs", 17, 17);
+const panicSite6 = Location.at("fixtures/src/rest_patterns.rs", 19, 13);
+const panicSite7 = Location.at("fixtures/src/rest_patterns.rs", 23, 21);
+const panicSite8 = Location.at("fixtures/src/rest_patterns.rs", 33, 9);
+const panicSite9 = Location.at("fixtures/src/rest_patterns.rs", 41, 9);
+const panicSite10 = Location.at("fixtures/src/rest_patterns.rs", 43, 13);
+const panicSite11 = Location.at("fixtures/src/rest_patterns.rs", 56, 21);
+const panicSite12 = Location.at("fixtures/src/rest_patterns.rs", 70, 42);
+const panicSite13 = Location.at("fixtures/src/rest_patterns.rs", 71, 43);
+const panicSite14 = Location.at("fixtures/src/rest_patterns.rs", 72, 43);
+const panicSite15 = Location.at("fixtures/src/rest_patterns.rs", 96, 31);
+const panicSite16 = Location.at("fixtures/src/rest_patterns.rs", 97, 31);
 function sharedRest(held: Option<number[]>): number {
 	let first!: number;
 	let last!: number;
 	let rest!: number[];
 	let rest2!: number[];
 	if (true && held !== null && true && held.length >= 2 && (first = Vec.index(held, 0), true) && (last = Vec.index(held, held.length - 1), true) && (rest2 = Vec.slice(held, 1, held.length - 1), true) && true && (rest = rest2, true) && true) {
-		return I32.Add.add(I32.Add.add(I32.add(first, I32.Mul.mul(Vec.index(rest, 0), 10)), I32.Mul.mul(Vec.index(rest, 1), 100)), I32.mul(last, 1e3));
+		return I32.Add.add(I32.Add.add(I32.add(first, I32.Mul.mul(Vec.index(rest, 0, panicSite0), 10, panicSite0), panicSite1), I32.Mul.mul(Vec.index(rest, 1, panicSite2), 100, panicSite2), panicSite1), I32.mul(last, 1e3, panicSite3), panicSite1);
 	} else {
 		return -1;
 	}
@@ -31,12 +49,12 @@ function vecRest(held: Ref<Option<number[]>>): number {
 		return Vec.setIndex(unwrapSome<number[] | SliceMut<number>>(patternValue), unwrapSome<number[] | SliceMut<number>>(patternValue).length - 1, value2);
 	}), true) && (rest2 = Vec.sliceMut(patternValue, 1, patternValue.length - 1), true) && true && (rest = rest2, true) && true) {
 		matched = true;
-		first.v = I32.add(first.v, 1);
+		first.v = I32.add(first.v, 1, panicSite4);
 		loop: for (const item of Vec.iterMut(rest)) {
 			const value3: Ref<number> = item;
-			value3.v = I32.mul(value3.v, 2);
+			value3.v = I32.mul(value3.v, 2, panicSite5);
 		}
-		last.v = I32.add(last.v, 1);
+		last.v = I32.add(last.v, 1, panicSite6);
 		return Result.unwrapOr(I32.tryCast(Vec.len(rest), "usize"), -1);
 	}
 	let only!: Ref<number>;
@@ -46,7 +64,7 @@ function vecRest(held: Ref<Option<number[]>>): number {
 		return Vec.setIndex(unwrapSome<number[] | SliceMut<number>>(patternValue), 0, value4);
 	}), true)) {
 		matched = true;
-		const value5: number = I32.neg(only.v);
+		const value5: number = I32.neg(only.v, panicSite7);
 		only.v = value5;
 		return -1;
 	}
@@ -65,7 +83,7 @@ function sharedRestOfMutable(values: number[] | SliceMut<number>): number {
 	let rest!: number[];
 	let rest2!: number[];
 	if (true && values.length >= 1 && (first = Vec.index(values, 0), true) && (rest2 = Vec.slice(values, 1, values.length - 0), true) && true && (rest = rest2, true) && true) {
-		return Usize.Add.add(Result.unwrapOr(Usize.tryCast(first, "i32"), 0), Vec.len(rest));
+		return Usize.Add.add(Result.unwrapOr(Usize.tryCast(first, "i32"), 0), Vec.len(rest), panicSite8);
 	} else {
 		return 0;
 	}
@@ -79,14 +97,14 @@ function mutableRestOfMutable(values: number[] | SliceMut<number>): number {
 	}, (value: number) => {
 		return Vec.setIndex(values, 0, value);
 	}), true) && (rest2 = Vec.sliceMut(values, 1, values.length - 0), true) && true && (rest = rest2, true) && true) {
-		first.v = I32.add(first.v, 1);
+		first.v = I32.add(first.v, 1, panicSite9);
 		let inner!: Ref<number>;
 		if (true && rest.length >= 1 && (inner = ref(() => {
 			return Vec.index(rest, 0);
 		}, (value2: number) => {
 			return Vec.setIndex(rest, 0, value2);
 		}), true)) {
-			inner.v = I32.add(inner.v, 50);
+			inner.v = I32.add(inner.v, 50, panicSite10);
 		}
 		return Vec.len(rest);
 	} else {
@@ -106,7 +124,7 @@ function tailOfTail(values: number[] | SliceMut<number>): number {
 			matched2 = true;
 			loop: for (const item of Vec.iterMut(inner)) {
 				const value: Ref<number> = item;
-				value.v = I32.add(value.v, 1e3);
+				value.v = I32.add(value.v, 1e3, panicSite11);
 			}
 			return Result.unwrapOr(I32.tryCast(Vec.len(inner), "usize"), -1);
 		}
@@ -131,9 +149,9 @@ export function main(): undefined {
 	] satisfies number[];
 	let v!: Arguments;
 	const args: [number, number, number] = [
-		sharedRestOfMutable(Vec.indexMutRange(whole, RangeFrom.new(1, Usize.MAX))),
-		mutableRestOfMutable(Vec.indexMutRange(whole, RangeFrom.new(1, Usize.MAX))),
-		mutableRestOfMutable(Vec.indexMutRange(whole, RangeFrom.new(4, Usize.MAX)))
+		sharedRestOfMutable(Vec.indexMutRange(whole, RangeFrom.new(1, Usize.MAX), panicSite12)),
+		mutableRestOfMutable(Vec.indexMutRange(whole, RangeFrom.new(1, Usize.MAX), panicSite13)),
+		mutableRestOfMutable(Vec.indexMutRange(whole, RangeFrom.new(4, Usize.MAX), panicSite14))
 	] satisfies [number, number, number];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Usize.Display.fmt),
@@ -401,8 +419,8 @@ export function main(): undefined {
 	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
 	const args11: [number, number, number] = [
 		tailOfTail(Vec.sliceMut(slice2, 0, Vec.len(slice2))),
-		tailOfTail(Vec.indexMutRange(wide, RangeTo.new(2))),
-		tailOfTail(Vec.indexMutRange(wide, RangeTo.new(1)))
+		tailOfTail(Vec.indexMutRange(wide, RangeTo.new(2), panicSite15)),
+		tailOfTail(Vec.indexMutRange(wide, RangeTo.new(1), panicSite16))
 	] satisfies [number, number, number];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], I32.Display.fmt),

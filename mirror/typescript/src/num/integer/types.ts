@@ -18,6 +18,7 @@ import type {
   UpperHex,
 } from "../../lang/traits.ts";
 import type { Integer } from "./spec.ts";
+import type { Location } from "../../lang/location.ts";
 
 export type IntKindName =
   | "i8"
@@ -52,18 +53,18 @@ export interface IntegerNamespace<T extends Integer> {
   readonly BITS: number;
   readonly kind: IntKindName;
   readonly signed: boolean;
-  add(left: T, right: T): T;
-  sub(left: T, right: T): T;
-  mul(left: T, right: T): T;
-  div(left: T, right: T): T;
-  rem(left: T, right: T): T;
-  neg(value: T): T;
+  add(left: T, right: T, at?: Location): T;
+  sub(left: T, right: T, at?: Location): T;
+  mul(left: T, right: T, at?: Location): T;
+  div(left: T, right: T, at?: Location): T;
+  rem(left: T, right: T, at?: Location): T;
+  neg(value: T, at?: Location): T;
   not(value: T): T;
   bitAnd(left: T, right: T): T;
   bitOr(left: T, right: T): T;
   bitXor(left: T, right: T): T;
-  shl(value: T, amount: number | bigint): T;
-  shr(value: T, amount: number | bigint): T;
+  shl(value: T, amount: number | bigint, at?: Location): T;
+  shr(value: T, amount: number | bigint, at?: Location): T;
   pow(value: T, exponent: number): T;
   abs(value: T): T;
   checkedAbs(value: T): T | null;
@@ -73,8 +74,8 @@ export interface IntegerNamespace<T extends Integer> {
   wrappingAdd(left: T, right: T): T;
   wrappingSub(left: T, right: T): T;
   wrappingMul(left: T, right: T): T;
-  wrappingDiv(left: T, right: T): T;
-  wrappingRem(left: T, right: T): T;
+  wrappingDiv(left: T, right: T, at?: Location): T;
+  wrappingRem(left: T, right: T, at?: Location): T;
   wrappingNeg(value: T): T;
   wrappingShl(value: T, amount: number | bigint): T;
   wrappingShr(value: T, amount: number | bigint): T;
@@ -93,20 +94,20 @@ export interface IntegerNamespace<T extends Integer> {
   saturatingAdd(left: T, right: T): T;
   saturatingSub(left: T, right: T): T;
   saturatingMul(left: T, right: T): T;
-  saturatingDiv(left: T, right: T): T;
+  saturatingDiv(left: T, right: T, at?: Location): T;
   saturatingNeg(value: T): T;
   saturatingPow(value: T, exponent: number): T;
   overflowingAdd(left: T, right: T): [T, boolean];
   overflowingSub(left: T, right: T): [T, boolean];
   overflowingMul(left: T, right: T): [T, boolean];
-  overflowingDiv(left: T, right: T): [T, boolean];
-  overflowingRem(left: T, right: T): [T, boolean];
+  overflowingDiv(left: T, right: T, at?: Location): [T, boolean];
+  overflowingRem(left: T, right: T, at?: Location): [T, boolean];
   overflowingNeg(value: T): [T, boolean];
   overflowingShl(value: T, amount: number | bigint): [T, boolean];
   overflowingShr(value: T, amount: number | bigint): [T, boolean];
   overflowingPow(value: T, exponent: number): [T, boolean];
-  divEuclid(left: T, right: T): T;
-  remEuclid(left: T, right: T): T;
+  divEuclid(left: T, right: T, at?: Location): T;
+  remEuclid(left: T, right: T, at?: Location): T;
   isPositive(value: T): boolean;
   isNegative(value: T): boolean;
   signum(value: T): T;
@@ -133,12 +134,12 @@ export interface IntegerNamespace<T extends Integer> {
   nextPowerOfTwo(value: T): T;
   checkedNextPowerOfTwo(value: T): T | null;
   wrappingNextPowerOfTwo(value: T): T;
-  isqrt(value: T): T;
+  isqrt(value: T, at?: Location): T;
   checkedIsqrt(value: T): T | null;
-  ilog(value: T, base: T): number;
-  ilog2(value: T): number;
-  ilog10(value: T): number;
-  checkedIlog(value: T, base: T): number | null;
+  ilog(value: T, base: T, at?: Location): number;
+  ilog2(value: T, at?: Location): number;
+  ilog10(value: T, at?: Location): number;
+  checkedIlog(value: T, base: T, at?: Location): number | null;
   checkedIlog2(value: T): number | null;
   checkedIlog10(value: T): number | null;
   unsignedAbs(value: T): T;
@@ -164,6 +165,10 @@ export interface IntegerNamespace<T extends Integer> {
   readonly Default: Default<T>;
   readonly FromStr: FromStr<T, ParseIntError>;
   readonly sumIdentity: T;
+  /** Where `Sum` of the type overflows. */
+  sumAt(): Location;
+  /** Where `Product` of the type overflows. */
+  productAt(): Location;
   readonly productIdentity: T;
   readonly Display: Display<T>;
   readonly Debug: Debug<T>;

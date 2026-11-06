@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Bool, Str, Fmt, format, print, some, ok, err, panicLiteral, Result, Unit } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, Usize, Bool, Str, Fmt, format, print, some, ok, err, panicLiteral, Result, Unit, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/user_management.rs", 245, 6);
 export type UserAccount = {
 	userId: number;
 	userName: string;
@@ -326,7 +328,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let user: UserAccount = Result.unwrap(processUserRegistration(Fmt.display("ada", Str.Display.fmt), Fmt.display("ada@example.com", Str.Display.fmt), Fmt.display("Ada", Str.Display.fmt), Fmt.display("Lovelace", Str.Display.fmt)), Str.Debug);
+	let user: UserAccount = Result.unwrap(processUserRegistration(Fmt.display("ada", Str.Display.fmt), Fmt.display("ada@example.com", Str.Display.fmt), Fmt.display("Ada", Str.Display.fmt), Fmt.display("Lovelace", Str.Display.fmt)), Str.Debug, panicSite0);
 	let v2!: Arguments;
 	const args3: [string] = [UserAccount.getFullName(user)] satisfies [string];
 	const args4: Argument[] = [Fmt.arg(args3[0], Str.Debug.fmt)] satisfies Argument[];

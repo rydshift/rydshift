@@ -15,7 +15,7 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::records::RecordParameter;
-use super::std_traits::into_iterator_item;
+use super::std_trait_items::into_iterator_item;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `{ intoIter, intoIter_0 }` for `bound`, a proof of `IntoIterator` of a type of the
@@ -60,6 +60,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     impls: &[],
                     layouts: None,
                     caller: None,
+                    site: None,
                 },
                 &[&operand],
                 iterator,

@@ -1,13 +1,15 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Str, Fmt, Closure, Island, Vec, ok, err, panic, LITERAL, unwinding, Tuple, Rc, RefCell, BorrowRefMut, Iter, Browser } from "@rydshift/mirror";
+import "./fixtures_browser.std-locations.ts";
+import { U32, Str, Fmt, Closure, Island, Vec, ok, err, panicLiteral, unwinding, Tuple, Rc, RefCell, BorrowRefMut, Iter, Location, Browser } from "@rydshift/mirror";
 import type { Result, Host, SpawnedWorker, WorkerScope, Remade } from "@rydshift/mirror";
 import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
 import { EventListener, drop } from "./deps/rydshift-0.1.0/web/events.ts";
 import { onMessage, onMessage2 } from "./deps/rydshift-0.1.0/web/worker.ts";
 import { impl1 } from "./deps/rydshift-0.1.0/web/worker/sides.ts";
 import type { Error_ } from "./deps/rydshift-0.1.0/web.ts";
+const panicSite0 = Location.at("fixtures/browser/src/workers.rs", 46, 66);
 function dropGlue0(value: Rc<RefCell<string>>): void {
 	Rc.drop(value);
 }
@@ -47,7 +49,7 @@ export function answer(scope: WorkerScope<Job, Answer>): undefined {
 				v = text;
 			}
 			if (!matched) {
-				v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+				v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			const text2: string = v;
 			Browser.postMessage(replying2, {
@@ -118,7 +120,7 @@ export function ask(scope: Host.Global, last: Rc<RefCell<string>>): Result<[Spaw
 					{
 						let unwound = false;
 						try {
-							const t: BorrowRefMut<string> = RefCell.borrowMut(last2.value);
+							const t: BorrowRefMut<string> = RefCell.borrowMut(last2.value, panicSite0);
 							tmp = t;
 							t.v = answer2.text;
 							return;

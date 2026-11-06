@@ -1,8 +1,18 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U16, U32, Usize, Bool, Char, Str, Fmt, print, Cmp, some, ok, err, unwrapSome, Option, Result, Tuple, deref, Ordering, Poll } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, U16, U32, Usize, Bool, Char, Str, Fmt, print, Cmp, some, ok, err, unwrapSome, Option, Result, Tuple, deref, Ordering, Location, Poll } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/poll_values.rs", 22, 26);
+const panicSite1 = Location.at("fixtures/src/poll_values.rs", 27, 41);
+const panicSite2 = Location.at("fixtures/src/poll_values.rs", 37, 20);
+const panicSite3 = Location.at("fixtures/src/poll_values.rs", 42, 25);
+const panicSite4 = Location.at("fixtures/src/poll_values.rs", 48, 36);
+const panicSite5 = Location.at("fixtures/src/poll_values.rs", 49, 41);
+const panicSite6 = Location.at("fixtures/src/poll_values.rs", 61, 42);
+const panicSite7 = Location.at("fixtures/src/poll_values.rs", 67, 39);
+const panicSite8 = Location.at("fixtures/src/poll_values.rs", 74, 29);
 type Failure = {
 	0: number;
 };
@@ -29,7 +39,7 @@ function readyValue(polled: Poll<Result<number, number>>): Poll<Result<number, F
 	}
 	const value: Poll<number> = Poll.resultOutput(try_);
 	return Poll.map(value, (value2: number): Result<number, Failure> => {
-		return ok(U16.Mul.mul(U16.cast(value2, "u8"), 10));
+		return ok(U16.Mul.mul(U16.cast(value2, "u8"), 10, panicSite0));
 	});
 }
 function streamed(polled: Poll<Option<Result<number, string>>>): Poll<Option<Result<number, string>>> {
@@ -41,7 +51,7 @@ function streamed(polled: Poll<Option<Result<number, string>>>): Poll<Option<Res
 	const value: Poll<Option<number>> = Poll.optionResultOutput(try_);
 	return Poll.map(value, (item: Option<number>): Option<Result<number, string>> => {
 		return Option.map(item, (byte: number): Result<number, string> => {
-			return ok(Usize.Add.add(Usize.cast(byte, "u8"), 1));
+			return ok(Usize.Add.add(Usize.cast(byte, "u8"), 1, panicSite1));
 		});
 	});
 }
@@ -62,7 +72,7 @@ function resultInPoll(value: Result<number, number>): Poll<Result<number, Failur
 	const inner: number = try_.value;
 	return {
 		tag: "Ready",
-		0: ok(U8.Add.add(inner, 1))
+		0: ok(U8.Add.add(inner, 1, panicSite2))
 	};
 }
 function resultInStream(value: Result<number, string>): Poll<Option<Result<number, string>>> {
@@ -73,7 +83,7 @@ function resultInStream(value: Result<number, string>): Poll<Option<Result<numbe
 	const inner: number = try_.value;
 	return {
 		tag: "Ready",
-		0: some(ok(U8.Mul.mul(inner, 2)))
+		0: some(ok(U8.Mul.mul(inner, 2, panicSite3)))
 	};
 }
 export function main(): undefined {
@@ -83,10 +93,10 @@ export function main(): undefined {
 			tag: "Ready",
 			0: 3
 		}, (value: number): number => {
-			return I32.Mul.mul(value, 2);
+			return I32.Mul.mul(value, 2, panicSite4);
 		}),
 		Poll.map({ tag: "Pending" }, (value2: number): number => {
-			return U8.Mul.mul(value2, 2);
+			return U8.Mul.mul(value2, 2, panicSite5);
 		}),
 		{
 			tag: "Ready",
@@ -212,7 +222,7 @@ export function main(): undefined {
 	};
 	let v3!: Arguments;
 	const args5: [Poll<Result<number, string>>, Poll<Result<number, number>>] = [Poll.mapOk(Poll.Clone(Result.Clone(U8.Clone, Str.Clone)).clone(succeeded), (value3: number): number => {
-		return U8.Add.add(value3, 1);
+		return U8.Add.add(value3, 1, panicSite6);
 	}), Poll.mapErr(succeeded, (error: string): number => {
 		return Str.len(error);
 	})] satisfies [Poll<Result<number, string>>, Poll<Result<number, number>>];
@@ -249,7 +259,7 @@ export function main(): undefined {
 	};
 	let v4!: Arguments;
 	const args7: [Poll<Result<number, string>>, Poll<Result<number, number>>] = [Poll.mapOk(Poll.Clone(Result.Clone(U8.Clone, Str.Clone)).clone(failed), (value4: number): number => {
-		return U8.Add.add(value4, 1);
+		return U8.Add.add(value4, 1, panicSite7);
 	}), Poll.mapErr(failed, (error2: string): number => {
 		return Str.len(error2);
 	})] satisfies [Poll<Result<number, string>>, Poll<Result<number, number>>];
@@ -290,7 +300,7 @@ export function main(): undefined {
 	};
 	let v5!: Arguments;
 	const args9: [Poll<Option<Result<number, string>>>, Poll<Option<Result<number, number>>>] = [Poll.mapOkOption(item, (value5: number): number => {
-		return U32.Mul.mul(U32.cast(value5, "u8"), 3);
+		return U32.Mul.mul(U32.cast(value5, "u8"), 3, panicSite8);
 	}), Poll.mapErrOption(ended, (error3: string): number => {
 		return Str.len(error3);
 	})] satisfies [Poll<Option<Result<number, string>>>, Poll<Option<Result<number, number>>>];

@@ -1,9 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { Usize, Str, Fmt, Closure, print, panicArguments, unwinding, continued, continueUnwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/closure_part_drops.rs", 86, 13);
+const panicSite0 = Location.at("fixtures/src/closure_part_drops.rs", 28, 5);
+const panicSite1 = Location.at("fixtures/src/closure_part_drops.rs", 86, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -123,7 +125,7 @@ function handedBack(pair2: Pair): number {
 							}
 							const t: Noisy = v;
 							tmp = t;
-							return Usize.Add.add(Str.len(t[0]), Str.len(pair2.second[0]));
+							return Usize.Add.add(Str.len(t[0]), Str.len(pair2.second[0]), panicSite0);
 						} catch (thrown2) {
 							unwound2 = true;
 							unwinding(thrown2, () => {
@@ -603,7 +605,7 @@ export function panicCaseClosurePanics(): undefined {
 			const fail: () => undefined = Closure.owning((): undefined => {
 				const first: Noisy = pair3;
 				if (!Str.isEmpty(first[0])) {
-					panicArguments(Fmt.compose(["closure panics"], [], []), panicSite0);
+					panicArguments(Fmt.compose(["closure panics"], [], []), panicSite1);
 				}
 			}, (): void => {
 				if (owned) {

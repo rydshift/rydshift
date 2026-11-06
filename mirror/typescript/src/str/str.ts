@@ -1,4 +1,6 @@
-import { LITERAL, panic } from "../lang/panic.ts";
+import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
+import type { Location } from "../lang/location.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import { codePoint, escapeCharDebug, isAsciiWhitespace, isRustWhitespace } from "../char/char.ts";
@@ -18,9 +20,9 @@ function matchesCharacter(character: string, pattern: StrPattern): boolean {
 	return typeof pattern === "function" ? pattern(character) : typeof pattern === "string" ? character === pattern : pattern.includes(character);
 }
 
-function boundaryOrPanic(value: string, byteIndex: number, position?: "start" | "end"): number {
+function boundaryOrPanic(value: string, byteIndex: number, position?: "start" | "end", at?: Location): number {
 	const length = textLength(value);
-	if (byteIndex > length) panic(`byte index ${byteIndex} is out of bounds of \`${value}\``);
+	if (byteIndex > length) panic(`byte index ${byteIndex} is out of bounds of \`${value}\``, FORMATTED, "report", at);
 	const utf16 = utf16IndexFromByte(value, byteIndex);
 	if (utf16 !== null) return utf16;
 	let start = byteIndex - 1;
@@ -29,12 +31,12 @@ function boundaryOrPanic(value: string, byteIndex: number, position?: "start" | 
 	const character = [...value.slice(characterStart)][0] ?? "";
 	const label = position === undefined ? "byte index" : `${position} byte index`;
 	const location = position === undefined ? `of \`${value}\`` : "of string";
-	panic(`${label} ${byteIndex} is not a char boundary; it is inside '${escapeCharDebug(character, "'")}' (bytes ${start}..${start + textLength(character)} ${location})`);
+	panic(`${label} ${byteIndex} is not a char boundary; it is inside '${escapeCharDebug(character, "'")}' (bytes ${start}..${start + textLength(character)} ${location})`, FORMATTED, "report", at);
 }
 
-function boundaryOrAssert(value: string, byteIndex: number, expression: string): number {
+function boundaryOrAssert(value: string, byteIndex: number, expression: string, at?: Location): number {
 	const utf16Index = utf16IndexFromByte(value, byteIndex);
-	if (utf16Index === null) panic(`assertion failed: self.is_char_boundary(${expression})`, LITERAL);
+	if (utf16Index === null) panic(`assertion failed: self.is_char_boundary(${expression})`, LITERAL, "report", at);
 	return utf16Index;
 }
 
@@ -114,17 +116,17 @@ function splitInclusivePattern(value: string, pattern: StrPattern): string[] {
  * Rust's `slice_error_fail`: what slicing `value` from byte `start` to `end` says when it cannot.
  * Each check `slice` makes comes first; past them, the range was inclusive and ends at the length.
  */
-function sliceFail(value: string, start: number, end: number): never {
-	slice(value, start, end);
-	return panic(`end byte index ${end} is out of bounds for string of length ${textLength(value)}`);
+function sliceFail(value: string, start: number, end: number, at?: Location): never {
+	slice(value, start, end, at);
+	return panic(`end byte index ${end} is out of bounds for string of length ${textLength(value)}`, FORMATTED, "report", at);
 }
 
 /** The bytes `value[range]` reads, or its panic. */
-function indexedText(value: string, range: RangeBounds<number>): [number, number] {
+function indexedText(value: string, range: RangeBounds<number>, at?: Location): [number, number] {
 	// A pair of bounds is made a range by `slice::range`, whose panics are a slice's.
-	if (range.pair) return checkedSliceRange(range, textLength(value));
+	if (range.pair) return checkedSliceRange(range, textLength(value), at);
 	const { read, start, end } = indexedBounds(range, textLength(value));
-	return read ? [start, end] : sliceFail(value, start, end);
+	return read ? [start, end] : sliceFail(value, start, end, at);
 }
 
 export function trimStartPattern(value: string, pattern: StrPattern): string { if (typeof pattern === "string" && [...pattern].length !== 1) { let result = value; while (pattern.length > 0 && result.startsWith(pattern)) result = result.slice(pattern.length); return result; } let index = 0; for (const character of value) { if (!matchesCharacter(character, pattern)) break; index += character.length; } return value.slice(index); }
@@ -148,17 +150,17 @@ export const asBytes = (value: string): number[] => Array.from(utf8Bytes(value))
 
 export const intoBytes = (value: string): number[] => Array.from(utf8Bytes(value));
 
-export function slice(value: string, start: number, end: number): string {
+export function slice(value: string, start: number, end: number, at?: Location): string {
 		const length = textLength(value);
-		if (start > length) panic(`start byte index ${start} is out of bounds for string of length ${length}`);
-		if (end > length) panic(`end byte index ${end} is out of bounds for string of length ${length}`);
-		if (start > end) panic(`byte range starts at ${start} but ends at ${end}`);
-		return value.slice(boundaryOrPanic(value, start, "start"), boundaryOrPanic(value, end, "end"));
+		if (start > length) panic(`start byte index ${start} is out of bounds for string of length ${length}`, FORMATTED, "report", at);
+		if (end > length) panic(`end byte index ${end} is out of bounds for string of length ${length}`, FORMATTED, "report", at);
+		if (start > end) panic(`byte range starts at ${start} but ends at ${end}`, FORMATTED, "report", at);
+		return value.slice(boundaryOrPanic(value, start, "start", at), boundaryOrPanic(value, end, "end", at));
 	}
 
-export function sliceRange(value: string, range: RangeBounds<number>): string {
-		const [start, end] = indexedText(value, range);
-		return slice(value, start, end);
+export function sliceRange(value: string, range: RangeBounds<number>, at?: Location): string {
+		const [start, end] = indexedText(value, range, at);
+		return slice(value, start, end, at);
 	}
 
 export function get(value: string, start: number, end: number): Option<string> { if (start > end || end > textLength(value)) return null; const startIndex = utf16IndexFromByte(value, start); const endIndex = utf16IndexFromByte(value, end); return startIndex === null || endIndex === null ? null : some(value.slice(startIndex, endIndex)); }
@@ -431,15 +433,15 @@ export const pushStr = (value: string, suffix: string): string => value + suffix
 
 export const push = (value: string, character: string): string => value + character;
 
-export function insert(value: string, byteIndex: number, character: string): string { const index = boundaryOrAssert(value, byteIndex, "idx"); return value.slice(0, index) + character + value.slice(index); }
+export function insert(value: string, byteIndex: number, character: string, at?: Location): string { const index = boundaryOrAssert(value, byteIndex, "idx", at); return value.slice(0, index) + character + value.slice(index); }
 
-export function insertStr(value: string, byteIndex: number, inserted: string): string { const index = boundaryOrAssert(value, byteIndex, "idx"); return value.slice(0, index) + inserted + value.slice(index); }
+export function insertStr(value: string, byteIndex: number, inserted: string, at?: Location): string { const index = boundaryOrAssert(value, byteIndex, "idx", at); return value.slice(0, index) + inserted + value.slice(index); }
 
-export function remove(value: string, byteIndex: number): [string, string] { const index = boundaryOrPanic(value, byteIndex); const character = [...value.slice(index)][0]; if (character === undefined) panic("cannot remove a char from the end of a string"); return [value.slice(0, index) + value.slice(index + character.length), character]; }
+export function remove(value: string, byteIndex: number, at?: Location): [string, string] { const index = boundaryOrPanic(value, byteIndex, undefined, at); const character = [...value.slice(index)][0]; if (character === undefined) panic("cannot remove a char from the end of a string", LITERAL, "report", at); return [value.slice(0, index) + value.slice(index + character.length), character]; }
 
 export function pop(value: string): [string, Option<string>] { const characters = [...value]; const character = characters.pop(); return character === undefined ? [value, null] : [characters.join(""), some(character)]; }
 
-export function truncate(value: string, byteLength: number): string { if (byteLength >= textLength(value)) return value; return value.slice(0, boundaryOrAssert(value, byteLength, "new_len")); }
+export function truncate(value: string, byteLength: number, at?: Location): string { if (byteLength >= textLength(value)) return value; return value.slice(0, boundaryOrAssert(value, byteLength, "new_len", at)); }
 
 export const clear = (_value: string): string => "";
 
@@ -448,20 +450,20 @@ export function retain(value: string, predicate: (character: string) => boolean)
 export function drain(value: string, start: number, end: number): [string, string] { const drained = slice(value, start, end); return [slice(value, 0, start) + slice(value, end, textLength(value)), drained]; }
 
 /** `String::drain`: the range checked by `slice::range`, then each end asserted to be a char boundary. */
-export function drainRange(value: string, range: RangeBounds<number>): [string, string] {
-		const [start, end] = checkedSliceRange(range, textLength(value));
-		if (!isCharBoundary(value, start)) panic("assertion failed: self.is_char_boundary(start)", LITERAL);
-		if (!isCharBoundary(value, end)) panic("assertion failed: self.is_char_boundary(end)", LITERAL);
+export function drainRange(value: string, range: RangeBounds<number>, at?: Location): [string, string] {
+		const [start, end] = checkedSliceRange(range, textLength(value), at);
+		if (!isCharBoundary(value, start)) panic("assertion failed: self.is_char_boundary(start)", LITERAL, "report", at);
+		if (!isCharBoundary(value, end)) panic("assertion failed: self.is_char_boundary(end)", LITERAL, "report", at);
 		return drain(value, start, end);
 	}
 
-export function drainIterRange(value: string, range: RangeBounds<number>): [string, Iter<string>] {
-		const [remaining, drained] = drainRange(value, range);
+export function drainIterRange(value: string, range: RangeBounds<number>, at?: Location): [string, Iter<string>] {
+		const [remaining, drained] = drainRange(value, range, at);
 		return [remaining, chars(drained)];
 	}
 
-export function splitOff(value: string, byteIndex: number): [string, string] {
-		const utf16Index = boundaryOrAssert(value, byteIndex, "at");
+export function splitOff(value: string, byteIndex: number, at?: Location): [string, string] {
+		const utf16Index = boundaryOrAssert(value, byteIndex, "at", at);
 		return [value.slice(0, utf16Index), value.slice(utf16Index)];
 	}
 
@@ -478,7 +480,7 @@ export function ceilCharBoundary(value: string, byteIndex: number): number {
 		return boundary;
 	}
 
-export function splitAt(value: string, byteIndex: number): [string, string] { return [slice(value, 0, byteIndex), slice(value, byteIndex, textLength(value))]; }
+export function splitAt(value: string, byteIndex: number): [string, string] { const at = stdLocations().text.strSplitAt; return [slice(value, 0, byteIndex, at), slice(value, byteIndex, textLength(value), at)]; }
 
 export function splitAtChecked(value: string, byteIndex: number): Option<[string, string]> {
 		return get(value, 0, byteIndex) === null ? null : some([slice(value, 0, byteIndex), slice(value, byteIndex, textLength(value))]);

@@ -1,9 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Fmt, print, Vec, some, panicArguments, unwinding, Option, Range, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, OrderingType, ArrayIter, TakeIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/loop_drops.rs", 88, 13);
+import "./fixtures.std-locations.ts";
+import { U32, Usize, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Option, Range, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, ArrayIter, TakeIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/loop_drops.rs", 13, 35);
+const panicSite1 = Location.at("fixtures/src/loop_drops.rs", 29, 12);
+const panicSite2 = Location.at("fixtures/src/loop_drops.rs", 88, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -35,7 +38,7 @@ export function drop(self: Noisy): undefined {
 }
 function noisy(base: number, count: number): Noisy[] {
 	return Iter.collectVec(Iter.map(Range.new(0, count), (offset: number): Noisy => {
-		return { 0: U32.Add.add(base, offset) } satisfies Noisy;
+		return { 0: U32.Add.add(base, offset, panicSite0) } satisfies Noisy;
 	}), dropGlue0);
 }
 function firstOver(values: Noisy[], limit: number): Option<number> {
@@ -55,8 +58,7 @@ function firstOver(values: Noisy[], limit: number): Option<number> {
 						{
 							let unwound = false;
 							try {
-								const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(value[0], limit);
-								if (false || ordering === "Greater") {
+								if (Cmp.gt(U32.PartialOrd, value[0], limit)) {
 									return some(value[0]);
 								}
 								let v!: Arguments;
@@ -144,7 +146,7 @@ function keepOdd(values: Noisy[]): Noisy[] {
 								{
 									let unwound = false;
 									try {
-										if (U32.PartialEq.eq(U32.rem(value[0], 2), 1)) {
+										if (U32.PartialEq.eq(U32.rem(value[0], 2, panicSite1), 1)) {
 											const s: Noisy[] = kept;
 											live3 = false;
 											Vec.push(s, value);
@@ -737,7 +739,7 @@ export function panicCaseBodyPanics(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							panicArguments(v, panicSite0);
+							panicArguments(v, panicSite2);
 						}
 						let v2!: Arguments;
 						const args3: [number] = [value[0]] satisfies [number];

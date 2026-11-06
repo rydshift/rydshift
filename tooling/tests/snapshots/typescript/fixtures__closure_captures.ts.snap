@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Str, Fmt, Closure, print, Vec, unwinding, Tuple, Rc, Cell } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Str, Fmt, Closure, print, Vec, unwinding, Tuple, Rc, Cell, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/closure_captures.rs", 32, 51);
 function dropGlue0(value: Rc<Cell<number>>): void {
 	Rc.drop(value);
 }
@@ -100,7 +102,7 @@ export function main(): undefined {
 							const make = (listenerTotal2: Rc<Cell<number>>): Remade<(arg0: number) => undefined> => {
 								let owned = true;
 								return Closure.remade(Closure.owning((value: number): undefined => {
-									return Cell.set(listenerTotal2.value, I32.Add.add(Cell.get(listenerTotal2.value), value));
+									return Cell.set(listenerTotal2.value, I32.Add.add(Cell.get(listenerTotal2.value), value, panicSite0));
 								}, (): void => {
 									if (owned) {
 										dropGlue0(listenerTotal2);

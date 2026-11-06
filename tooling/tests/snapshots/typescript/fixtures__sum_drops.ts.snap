@@ -1,9 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { Usize, Str, Fmt, print, Vec, some, panicArguments, unwinding, Option, deref, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter, MapIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/sum_drops.rs", 62, 17);
+const panicSite0 = Location.at("fixtures/src/sum_drops.rs", 26, 31);
+const panicSite1 = Location.at("fixtures/src/sum_drops.rs", 50, 20);
+const panicSite2 = Location.at("fixtures/src/sum_drops.rs", 62, 17);
+const panicSite3 = Location.at("fixtures/src/sum_drops.rs", 64, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -43,7 +47,7 @@ export function next(self: Names): Option<Noisy> {
 	if (Vec.isEmpty(self[0])) {
 		return null;
 	} else {
-		return some({ 0: Vec.remove(self[0], 0) } satisfies Noisy);
+		return some({ 0: Vec.remove(self[0], 0, panicSite0) } satisfies Noisy);
 	}
 }
 export const impl1 = {
@@ -147,7 +151,7 @@ export function sum2<I>(iter: I, dictionary1: {
 		let unwound = false;
 		try {
 			live = false;
-			return { 0: Iter.count(Iter.fromRecord(iter, dictionary1, drop0), dictionary1.Item_drop) } satisfies First;
+			return { 0: Iter.count(Iter.fromRecord(iter, dictionary1, drop0), dictionary1.Item_drop, panicSite1) } satisfies First;
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -207,9 +211,9 @@ export function product<I>(iter: I, dictionary1: {
 					loop: for (const item of Iter.fromRecord(iterator, dictionary1)) {
 						const item2: number = item;
 						if (Usize.PartialEq.eq(item2, 0)) {
-							panicArguments(Fmt.compose(["a zero"], [], []), panicSite0);
+							panicArguments(Fmt.compose(["a zero"], [], []), panicSite2);
 						}
-						total = Usize.mul(total, item2);
+						total = Usize.mul(total, item2, panicSite3);
 					}
 				} catch (thrown) {
 					unwound = true;

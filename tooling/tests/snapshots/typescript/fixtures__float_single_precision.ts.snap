@@ -1,8 +1,27 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U32, F32, F64, Bool, Fmt, print, Vec, Range } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, U32, F32, F64, Bool, Fmt, print, Vec, Range, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/float_single_precision.rs", 22, 46);
+const panicSite1 = Location.at("fixtures/src/float_single_precision.rs", 22, 58);
+const panicSite2 = Location.at("fixtures/src/float_single_precision.rs", 22, 70);
+const panicSite3 = Location.at("fixtures/src/float_single_precision.rs", 22, 82);
+const panicSite4 = Location.at("fixtures/src/float_single_precision.rs", 32, 16);
+const panicSite5 = Location.at("fixtures/src/float_single_precision.rs", 33, 16);
+const panicSite6 = Location.at("fixtures/src/float_single_precision.rs", 33, 29);
+const panicSite7 = Location.at("fixtures/src/float_single_precision.rs", 34, 17);
+const panicSite8 = Location.at("fixtures/src/float_single_precision.rs", 38, 16);
+const panicSite9 = Location.at("fixtures/src/float_single_precision.rs", 39, 16);
+const panicSite10 = Location.at("fixtures/src/float_single_precision.rs", 40, 16);
+const panicSite11 = Location.at("fixtures/src/float_single_precision.rs", 42, 36);
+const panicSite12 = Location.at("fixtures/src/float_single_precision.rs", 42, 54);
+const panicSite13 = Location.at("fixtures/src/float_single_precision.rs", 58, 57);
+const panicSite14 = Location.at("fixtures/src/float_single_precision.rs", 61, 16);
+const panicSite15 = Location.at("fixtures/src/float_single_precision.rs", 62, 16);
+const panicSite16 = Location.at("fixtures/src/float_single_precision.rs", 62, 29);
+const panicSite17 = Location.at("fixtures/src/float_single_precision.rs", 63, 22);
 function values(): number[] {
 	return [
 		.10000000149011612,
@@ -24,10 +43,10 @@ export function main(): undefined {
 	let third!: number;
 	let big!: number;
 	let patternValue: [number, number, number, number] = [
-		Vec.index(numbers, 0),
-		Vec.index(numbers, 1),
-		Vec.index(numbers, 2),
-		Vec.index(numbers, 3)
+		Vec.index(numbers, 0, panicSite0),
+		Vec.index(numbers, 1, panicSite1),
+		Vec.index(numbers, 2, panicSite2),
+		Vec.index(numbers, 3, panicSite3)
 	] satisfies [number, number, number, number];
 	true && (tenth = patternValue[0], true) && (fifth = patternValue[1], true) && (third = patternValue[2], true) && (big = patternValue[3], true);
 	let v!: Arguments;
@@ -193,9 +212,9 @@ export function main(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const args7: [number, number, number] = [
-		F32.Mul.mul(Vec.index(numbers, 4), 2),
-		F32.Add.add(Vec.index(numbers, 4), Math.fround(Vec.index(numbers, 4) / 2)),
-		F32.Mul.mul(-Vec.index(numbers, 4), 2)
+		F32.Mul.mul(Vec.index(numbers, 4, panicSite4), 2),
+		F32.Add.add(Vec.index(numbers, 4, panicSite5), Math.fround(Vec.index(numbers, 4, panicSite6) / 2)),
+		F32.Mul.mul(-Vec.index(numbers, 4, panicSite7), 2)
 	] satisfies [number, number, number];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], F32.Display.fmt),
@@ -245,9 +264,9 @@ export function main(): undefined {
 	print(v4);
 	let v5!: Arguments;
 	const args9: [number, number, number] = [
-		Math.fround(Vec.index(numbers, 5) / 2),
-		Vec.index(numbers, 7),
-		Math.fround(Vec.index(numbers, 7) / 2)
+		Math.fround(Vec.index(numbers, 5, panicSite8) / 2),
+		Vec.index(numbers, 7, panicSite9),
+		Math.fround(Vec.index(numbers, 7, panicSite10) / 2)
 	] satisfies [number, number, number];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], F32.Debug.fmt),
@@ -296,7 +315,7 @@ export function main(): undefined {
 	]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [number, number] = [F32.Add.add(1, Vec.index(numbers, 6)), F32.Add.add(1, Math.fround(Vec.index(numbers, 6) / 2))] satisfies [number, number];
+	const args11: [number, number] = [F32.Add.add(1, Vec.index(numbers, 6, panicSite11)), F32.Add.add(1, Math.fround(Vec.index(numbers, 6, panicSite12) / 2))] satisfies [number, number];
 	const args12: Argument[] = [Fmt.arg(args11[0], F32.Display.fmt), Fmt.arg(args11[1], F32.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -525,7 +544,7 @@ export function main(): undefined {
 	const args25: [number, number, number] = [
 		third,
 		third,
-		Vec.index(numbers, 4)
+		Vec.index(numbers, 4, panicSite13)
 	] satisfies [number, number, number];
 	const args26: Argument[] = [
 		Fmt.arg(args25[0], F32.LowerExp.fmt),
@@ -575,9 +594,9 @@ export function main(): undefined {
 	print(v13);
 	let v14!: Arguments;
 	const args27: [number, number, number] = [
-		Vec.index(numbers, 8),
-		Math.fround(Vec.index(numbers, 9) - Vec.index(numbers, 4)),
-		Math.fround(1 / Vec.index(numbers, 8))
+		Vec.index(numbers, 8, panicSite14),
+		Math.fround(Vec.index(numbers, 9, panicSite15) - Vec.index(numbers, 4, panicSite16)),
+		Math.fround(1 / Vec.index(numbers, 8, panicSite17))
 	] satisfies [number, number, number];
 	const args28: Argument[] = [
 		Fmt.arg(args27[0], F32.Debug.fmt),

@@ -1,7 +1,9 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32 } from "@rydshift/mirror";
+import "../fixtures.std-locations.ts";
+import { U32, Location } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/module_visibility.rs", 54, 13);
 export function area(): string {
 	return "naming area";
 }
@@ -17,7 +19,7 @@ export const Counter = {
 		} satisfies Counter;
 	},
 	tick: function(self: Counter): undefined {
-		self.value = U32.add(self.value, self.step);
+		self.value = U32.add(self.value, self.step, panicSite0);
 		return;
 	}
 };

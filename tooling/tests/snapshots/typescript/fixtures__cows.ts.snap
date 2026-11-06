@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, panicLiteral, unwinding, RangeFull, Iter, Cow } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, panicLiteral, unwinding, RefRecord, RangeFull, Iter, Location, Cow } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/cows.rs", 77, 34);
+const panicSite1 = Location.at("fixtures/src/cows.rs", 82, 56);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
@@ -96,7 +99,7 @@ export const impl5 = { fmt: (arg0: Loud, arg1: Formatter) => {
 	return fmt3(arg0, arg1);
 } };
 export function eq2(self: Loud, other: Loud): boolean {
-	return Str.PartialEq.eq(self[0], other[0]);
+	return RefRecord.sharedPartialEq(Str.PartialEq).eq(self[0], other[0]);
 }
 export const impl7 = { eq: (arg0: Loud, arg1: Loud) => {
 	return eq2(arg0, arg1);
@@ -405,7 +408,7 @@ export function main(): undefined {
 		0: point
 	};
 	let v5!: Arguments;
-	const args9: [number, Cow<Point, Point>] = [I32.Add.add(Cow.deref(cow).x, Cow.deref(cow).y), cow] satisfies [number, Cow<Point, Point>];
+	const args9: [number, Cow<Point, Point>] = [I32.Add.add(Cow.deref(cow).x, Cow.deref(cow).y, panicSite0), cow] satisfies [number, Cow<Point, Point>];
 	const args10: Argument[] = [
 		Fmt.arg(args9[1], Cow.Display(impl4, { toOwned: (value: Point) => {
 			return impl0.clone(value);
@@ -537,7 +540,7 @@ export function main(): undefined {
 	print(v7);
 	const fromSlice: Cow<number[], number[]> = {
 		tag: "Borrowed",
-		0: Vec.indexRange([1, 2] satisfies number[], RangeFull.new())
+		0: Vec.indexRange([1, 2] satisfies number[], RangeFull.new(), panicSite1)
 	};
 	const fromVec: Cow<number[], number[]> = {
 		tag: "Owned",

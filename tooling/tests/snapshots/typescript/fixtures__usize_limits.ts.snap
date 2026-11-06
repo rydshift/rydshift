@@ -1,14 +1,19 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U32, Usize, Bool, Fmt, print, Vec, Option, Tuple } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, U32, Usize, Bool, Fmt, print, Vec, Option, Tuple, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/usize_limits.rs", 10, 27);
+const panicSite1 = Location.at("fixtures/src/usize_limits.rs", 22, 26);
+const panicSite2 = Location.at("fixtures/src/usize_limits.rs", 25, 29);
+const panicSite3 = Location.at("fixtures/src/usize_limits.rs", 25, 20);
 export function main(): undefined {
 	const below: number = 9007199254740990;
 	let v!: Arguments;
 	const args: [Option<number>, Option<number>, number] = [
 		Usize.checkedAdd(below, 1),
-		Usize.checkedSub(below, Usize.Add.add(below, 1)),
+		Usize.checkedSub(below, Usize.Add.add(below, 1, panicSite0)),
 		below
 	] satisfies [Option<number>, Option<number>, number];
 	const args2: Argument[] = [
@@ -161,7 +166,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const shifted: number = Usize.shl(1, 52);
+	const shifted: number = Usize.shl(1, 52, panicSite1);
 	let v8!: Arguments;
 	const args15: [number, number] = [Usize.countOnes(shifted), shifted] satisfies [number, number];
 	const args16: Argument[] = [Fmt.arg(args15[1], Usize.Display.fmt), Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
@@ -193,7 +198,7 @@ export function main(): undefined {
 	print(v8);
 	const length: number = Vec.len(Vec.fromElem(0, 3, U8.Clone));
 	let v9!: Arguments;
-	const args17: [number] = [Usize.Mul.mul(length, Usize.shl(1, 50))] satisfies [number];
+	const args17: [number] = [Usize.Mul.mul(length, Usize.shl(1, 50, panicSite2), panicSite3)] satisfies [number];
 	const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,

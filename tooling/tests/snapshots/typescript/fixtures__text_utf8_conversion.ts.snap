@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, Usize, Str, Fmt, print, Vec, panicLiteral, Option, ParseIntError, Utf8Error, FromUtf8Error, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, Usize, Str, Fmt, print, Vec, panicLiteral, Option, ParseIntError, Utf8Error, FromUtf8Error, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/text_utf8_conversion.rs", 37, 64);
 function describe(bytes: number[]): undefined {
 	let patternValue: Result<string, Utf8Error> = Str.fromUtf8Str(bytes);
 	let matched: boolean = false;
@@ -215,7 +217,7 @@ export function main(): undefined {
 	if (!matched && true && owned.ok && (text = owned.value, true)) {
 		matched = true;
 		let v!: Arguments;
-		const args: [number, string] = [Iter.count(Str.chars(text)), text] satisfies [number, string];
+		const args: [number, string] = [Iter.count(Str.chars(text), void 0, panicSite0), text] satisfies [number, string];
 		const args2: Argument[] = [Fmt.arg(args[1], Str.Debug.fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 		v = Fmt.compose([
 			"owned ",

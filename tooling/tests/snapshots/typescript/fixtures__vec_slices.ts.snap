@@ -1,8 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, print, Vec, Cmp, unwinding, Option, Range, RangeFull, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Bool, Str, Fmt, print, Vec, Cmp, unwinding, Option, Range, RefRecord, RangeFull, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, SpliceIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/vec_slices.rs", 21, 9);
+const panicSite1 = Location.at("fixtures/src/vec_slices.rs", 25, 9);
+const panicSite2 = Location.at("fixtures/src/vec_slices.rs", 41, 9);
+const panicSite3 = Location.at("fixtures/src/vec_slices.rs", 43, 43);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -79,7 +84,7 @@ export function main(): undefined {
 	] satisfies Point[];
 	loop: for (const item of Vec.iterMutObjects(points)) {
 		const point: Point = item;
-		point.x = I32.add(point.x, 10);
+		point.x = I32.add(point.x, 10, panicSite0);
 	}
 	let v!: Arguments;
 	const args: [Point[]] = [points] satisfies [Point[]];
@@ -97,8 +102,8 @@ export function main(): undefined {
 	}]);
 	print(v);
 	Vec.retainMutObjects(points, (point2: Point): boolean => {
-		point2.y = I32.add(point2.y, 1);
-		return !I32.PartialEq.eq(point2.y, 5);
+		point2.y = I32.add(point2.y, 1, panicSite1);
+		return Cmp.ne(I32.PartialEq, point2.y, 5);
 	});
 	let v2!: Arguments;
 	const args3: [Point[]] = [points] satisfies [Point[]];
@@ -196,10 +201,10 @@ export function main(): undefined {
 	] satisfies number[];
 	loop2: for (const item2 of Vec.iterMut(numbers)) {
 		const number_: Ref<number> = item2;
-		number_.v = I32.mul(number_.v, 2);
+		number_.v = I32.mul(number_.v, 2, panicSite2);
 	}
 	Vec.sortUnstableByKey(numbers, (number_2: number): number => {
-		return I32.neg(number_2);
+		return I32.neg(number_2, panicSite3);
 	}, I32.PartialOrd, {
 		size: 4,
 		align: 4,
@@ -439,7 +444,7 @@ export function main(): undefined {
 		let unwound9 = false;
 		try {
 			Vec.retain(noisy, (item3: Noisy): boolean => {
-				return Cmp.ne(Str.PartialEq, item3[0], "b");
+				return Cmp.ne(RefRecord.sharedPartialEq(Str.PartialEq), item3[0], "b");
 			}, dropGlue0);
 			let v14!: Arguments;
 			const args27: [number] = [Vec.len(noisy)] satisfies [number];

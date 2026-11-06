@@ -9,8 +9,9 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::option_result::OptionResultMethod;
 use super::super::runtime::records::RecordParameter;
-use super::super::runtime::{OptionResultMethod, RuntimeValue};
 
 impl<'a> TsCodegen<'_, 'a> {
     /// What turns the items `flatten` or `flat_map` flattens into iterators, when they are not

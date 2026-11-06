@@ -1,8 +1,16 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Bool, Str, Fmt, print, Vec, Mem, unwrapSome, panicLiteral, unwinding, Tuple, ref, deref, asRef } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Bool, Str, Fmt, print, Vec, Mem, unwrapSome, panicLiteral, unwinding, Tuple, ref, deref, asRef, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/generic_references.rs", 22, 9);
+const panicSite1 = Location.at("fixtures/src/generic_references.rs", 32, 9);
+const panicSite2 = Location.at("fixtures/src/generic_references.rs", 79, 23);
+const panicSite3 = Location.at("fixtures/src/generic_references.rs", 132, 5);
+const panicSite4 = Location.at("fixtures/src/generic_references.rs", 170, 13);
+const panicSite5 = Location.at("fixtures/src/generic_references.rs", 182, 32);
+const panicSite6 = Location.at("fixtures/src/generic_references.rs", 185, 30);
 export function bumpTwice<Self>(self: Self | Ref<Self>, dictionary1: {
 	"bump"(arg0: Self | Ref<Self>): undefined;
 	"level"(arg0: Self): number;
@@ -47,7 +55,7 @@ export const impl4 = { eq: (arg0: Counter, arg1: Counter) => {
 	return eq(arg0, arg1);
 } };
 export function bump(self: Counter): undefined {
-	self.count = I32.add(self.count, 1);
+	self.count = I32.add(self.count, 1, panicSite0);
 	return;
 }
 export function level(self: Counter): number {
@@ -65,7 +73,7 @@ export const impl5 = {
 	}
 };
 export function bump2(self: Ref<number>): undefined {
-	self.v = I32.add(self.v, 10);
+	self.v = I32.add(self.v, 10, panicSite1);
 	return;
 }
 export function level2(self: number): number {
@@ -231,11 +239,11 @@ function takeIt<T>(slot: T | Ref<T>, dictionary1: {
 	return Mem.replaceThrough(slot, dictionary1.default());
 }
 function fill<T>(items: T[] | SliceMut<T>, value: T, dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): undefined {
 	loop: for (const item of Vec.iterMut(items)) {
 		const item2: T | Ref<T> = item;
-		const value2: T = dictionary1.clone(value);
+		const value2: T = dictionary1.clone(value, panicSite2);
 		const old: T = Mem.replaceThrough(item2, value2);
 		if (drop0 !== void 0) {
 			drop0(old);
@@ -511,7 +519,7 @@ export function main(): undefined {
 	}, (value5: [number, number]) => {
 		numbers = value5;
 	})));
-	place.v = I32.add(place.v, 1);
+	place.v = I32.add(place.v, 1, panicSite3);
 	let v11!: Arguments;
 	const args21: [[number, number]] = [numbers] satisfies [[number, number]];
 	const args22: Argument[] = [Fmt.arg(args21[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
@@ -872,7 +880,7 @@ export function main(): undefined {
 	print(v21);
 	let counters2: Counter[] = [counter(1, "a"), counter(2, "b")] satisfies Counter[];
 	fill<Counter>(counters2, counter(9, "same"), impl0);
-	bump(Vec.index(counters2, 0));
+	bump(Vec.index(counters2, 0, panicSite4));
 	let v22!: Arguments;
 	const args43: [Counter[]] = [counters2] satisfies [Counter[]];
 	const args44: Argument[] = [Fmt.arg(args43[0], Vec.Debug(impl1).fmt)] satisfies Argument[];
@@ -971,7 +979,7 @@ export function main(): undefined {
 	}, (value17: number) => {
 		number_2 = value17;
 	}), (value18: Ref<number>): undefined => {
-		value18.v = I32.mul(value18.v, 3);
+		value18.v = I32.mul(value18.v, 3, panicSite5);
 		return;
 	});
 	let v27!: Arguments;
@@ -991,7 +999,7 @@ export function main(): undefined {
 	print(v27);
 	let held2: Counter = counter(1, "twice");
 	twice<Counter, (arg0: Counter) => undefined>(held2, (value19: Counter): undefined => {
-		value19.count = I32.mul(value19.count, 3);
+		value19.count = I32.mul(value19.count, 3, panicSite6);
 		return;
 	});
 	twice<Counter, (arg0: Counter) => undefined>(held2, (argument0: Counter): undefined => {

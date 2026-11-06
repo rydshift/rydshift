@@ -1,8 +1,16 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U16, U32, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Range, deref, TypeId, Iter } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, U16, U32, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Range, deref, TypeId, Iter, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_objects.rs", 13, 13);
+const panicSite1 = Location.at("fixtures/src/std_objects.rs", 14, 13);
+const panicSite2 = Location.at("fixtures/src/std_objects.rs", 30, 13);
+const panicSite3 = Location.at("fixtures/src/std_objects.rs", 31, 13);
+const panicSite4 = Location.at("fixtures/src/std_objects.rs", 39, 13);
+const panicSite5 = Location.at("fixtures/src/std_objects.rs", 104, 40);
+const panicSite6 = Location.at("fixtures/src/std_objects.rs", 156, 9);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
@@ -64,10 +72,9 @@ type Countdown = {
 	0: number;
 };
 export function next(self: Countdown): Option<number> {
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self[0], 0);
-	return Option.boolThen(false || ordering === "Greater", (): number => {
-		self[0] = U32.sub(self[0], 1);
-		return U32.Add.add(self[0], 1);
+	return Option.boolThen(Cmp.gt(U32.PartialOrd, self[0], 0), (): number => {
+		self[0] = U32.sub(self[0], 1, panicSite0);
+		return U32.Add.add(self[0], 1, panicSite1);
 	});
 }
 export const impl0 = { next: (arg0: Countdown | Ref<Countdown>) => {
@@ -78,19 +85,17 @@ type Bounds = {
 	high: number;
 };
 export function next2(self: Bounds): Option<number> {
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self.low, self.high);
-	return Option.boolThen(false || ordering === "Less", (): number => {
-		self.low = U32.add(self.low, 1);
-		return U32.sub(self.low, 1);
+	return Option.boolThen(Cmp.lt(U32.PartialOrd, self.low, self.high), (): number => {
+		self.low = U32.add(self.low, 1, panicSite2);
+		return U32.sub(self.low, 1, panicSite3);
 	});
 }
 export const impl1 = { next: (arg0: Bounds | Ref<Bounds>) => {
 	return next2(deref(arg0));
 } };
 export function nextBack(self: Bounds): Option<number> {
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self.low, self.high);
-	return Option.boolThen(false || ordering === "Less", (): number => {
-		self.high = U32.sub(self.high, 1);
+	return Option.boolThen(Cmp.lt(U32.PartialOrd, self.low, self.high), (): number => {
+		self.high = U32.sub(self.high, 1, panicSite4);
 		return self.high;
 	});
 }
@@ -340,7 +345,7 @@ function chosen(even: boolean): Iter<number> {
 	if (c) {
 		let v5!: Iter<number>;
 		v5 = Iter.filter(Range.new(0, 6), (value2: number): boolean => {
-			return U32.PartialEq.eq(U32.rem(value2, 2), 0);
+			return U32.PartialEq.eq(U32.rem(value2, 2, panicSite5), 0);
 		});
 		v4 = v5;
 	} else {
@@ -972,7 +977,7 @@ export function main(): undefined {
 																	const identity = "79f19461b401588885a89e43144b08f1";
 																	let patternValue2: Option<Ref<number>> = Dyn.downcastMut<number>(object_, identity);
 																	if (true && patternValue2 !== null && (number_ = patternValue2, true)) {
-																		number_.v = U32.add(number_.v, 1);
+																		number_.v = U32.add(number_.v, 1, panicSite6);
 																	}
 																	let v10!: Arguments;
 																	const args19: [string] = [described(counter)] satisfies [string];

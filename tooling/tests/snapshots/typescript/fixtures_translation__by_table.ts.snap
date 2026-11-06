@@ -1,11 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Fmt, print } from "@rydshift/mirror";
+import "./fixtures_translation.std-locations.ts";
+import { I32, U8, Fmt, print, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { multiply } from "./by_table/inner.ts";
+const panicSite0 = Location.at("fixtures/translation/src/by_table.rs", 5, 5);
 export function add(left: number, right: number): number {
-	return U8.Add.add(left, right);
+	return U8.Add.add(left, right, panicSite0);
 }
 export function main(): undefined {
 	let v!: Arguments;

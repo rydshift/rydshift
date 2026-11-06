@@ -1,19 +1,27 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, F64, Bool, Fmt, print } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U32, F64, Bool, Fmt, print, Cmp, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/mathematical_operations.rs", 2, 5);
+const panicSite1 = Location.at("fixtures/src/mathematical_operations.rs", 10, 5);
+const panicSite2 = Location.at("fixtures/src/mathematical_operations.rs", 30, 5);
+const panicSite3 = Location.at("fixtures/src/mathematical_operations.rs", 86, 9);
+const panicSite4 = Location.at("fixtures/src/mathematical_operations.rs", 87, 9);
+const panicSite5 = Location.at("fixtures/src/mathematical_operations.rs", 94, 42);
+const panicSite6 = Location.at("fixtures/src/mathematical_operations.rs", 94, 28);
 export function add(a: number, b: number): number {
-	return I32.Add.add(a, b);
+	return I32.Add.add(a, b, panicSite0);
 }
 export function subtract(x: number, y: number): number {
 	return x - y;
 }
 export function multiply(num1: number, num2: number): number {
-	return I32.Mul.mul(num1, num2);
+	return I32.Mul.mul(num1, num2, panicSite1);
 }
 export function divide(dividend: number, divisor: number): number {
-	if (!F64.PartialEq.eq(divisor, 0)) {
+	if (Cmp.ne(F64.PartialEq, divisor, 0)) {
 		return dividend / divisor;
 	} else {
 		return 0;
@@ -26,31 +34,27 @@ export function calculatePerimeter(width: number, height: number): number {
 	return F64.Mul.mul(2, F64.Add.add(width, height));
 }
 export function isEven(number_: number): boolean {
-	return I32.PartialEq.eq(I32.rem(number_, 2), 0);
+	return I32.PartialEq.eq(I32.rem(number_, 2, panicSite2), 0);
 }
 export function isPositive(value: number): boolean {
-	const ordering: Option<OrderingType> = F64.PartialOrd.partialCmp(value, 0);
-	return false || ordering === "Greater";
+	return Cmp.gt(F64.PartialOrd, value, 0);
 }
 export function absoluteValue(number_: number): number {
-	const ordering: Option<OrderingType> = F64.PartialOrd.partialCmp(number_, 0);
-	if (false || ordering === "Less") {
+	if (Cmp.lt(F64.PartialOrd, number_, 0)) {
 		return -number_;
 	} else {
 		return number_;
 	}
 }
 export function maxOfTwo(a: number, b: number): number {
-	const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(a, b);
-	if (false || ordering === "Greater") {
+	if (Cmp.gt(I32.PartialOrd, a, b)) {
 		return a;
 	} else {
 		return b;
 	}
 }
 export function minOfTwo(x: number, y: number): number {
-	const ordering: Option<OrderingType> = F64.PartialOrd.partialCmp(x, y);
-	if (false || ordering === "Less") {
+	if (Cmp.lt(F64.PartialOrd, x, y)) {
 		return x;
 	} else {
 		return y;
@@ -85,10 +89,9 @@ export function sumOfRange(start: number, end: number): number {
 	let total: number = 0;
 	let current: number = start;
 	loop: while (true) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(current, end);
-		if (false || ordering === "Less" || ordering === "Equal") {
-			total = I32.add(total, current);
-			current = I32.add(current, 1);
+		if (Cmp.le(I32.PartialOrd, current, end)) {
+			total = I32.add(total, current, panicSite3);
+			current = I32.add(current, 1, panicSite4);
 		} else {
 			break loop;
 		}
@@ -96,11 +99,10 @@ export function sumOfRange(start: number, end: number): number {
 	return total;
 }
 export function factorial(n: number): number {
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(n, 1);
-	if (false || ordering === "Less" || ordering === "Equal") {
+	if (Cmp.le(U32.PartialOrd, n, 1)) {
 		return 1;
 	} else {
-		return U32.Mul.mul(n, factorial(U32.sub(n, 1)));
+		return U32.Mul.mul(n, factorial(U32.sub(n, 1, panicSite5)), panicSite6);
 	}
 }
 export function main(): undefined {

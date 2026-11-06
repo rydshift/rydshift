@@ -1,8 +1,25 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, RangeInclusive, ref, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Bool, Str, Fmt, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, RangeInclusive, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_structures.rs", 22, 9);
+const panicSite1 = Location.at("fixtures/src/program_structures.rs", 28, 13);
+const panicSite2 = Location.at("fixtures/src/program_structures.rs", 180, 17);
+const panicSite3 = Location.at("fixtures/src/program_structures.rs", 205, 44);
+const panicSite4 = Location.at("fixtures/src/program_structures.rs", 209, 45);
+const panicSite5 = Location.at("fixtures/src/program_structures.rs", 221, 43);
+const panicSite6 = Location.at("fixtures/src/program_structures.rs", 254, 11);
+const panicSite7 = Location.at("fixtures/src/program_structures.rs", 255, 12);
+const panicSite8 = Location.at("fixtures/src/program_structures.rs", 262, 24);
+const panicSite9 = Location.at("fixtures/src/program_structures.rs", 263, 24);
+const panicSite10 = Location.at("fixtures/src/program_structures.rs", 269, 10);
+const panicSite11 = Location.at("fixtures/src/program_structures.rs", 272, 36);
+const panicSite12 = Location.at("fixtures/src/program_structures.rs", 286, 9);
+const panicSite13 = Location.at("fixtures/src/program_structures.rs", 335, 10);
+const panicSite14 = Location.at("fixtures/src/program_structures.rs", 335, 32);
+const panicSite15 = Location.at("fixtures/src/program_structures.rs", 339, 14);
 function dropGlue1<T>(value: TreeNode<T>, drop0?: (value: T) => void): void {
 	let failure!: unknown;
 	try {
@@ -92,7 +109,7 @@ const List = {
 			}))
 		} satisfies ListNode);
 		self.head = value3;
-		self.len = Usize.add(self.len, 1);
+		self.len = Usize.add(self.len, 1, panicSite0);
 		return;
 	},
 	pop: function(self: List): Option<number> {
@@ -109,7 +126,7 @@ const List = {
 				place2.next = value2;
 			}));
 			self.head = value3;
-			self.len = Usize.sub(self.len, 1);
+			self.len = Usize.sub(self.len, 1, panicSite1);
 			return node.value;
 		});
 	},
@@ -278,9 +295,9 @@ const SearchTree = {
 	insert: function<T>(self: SearchTree<T>, value: T, dictionary1: {
 		readonly cmp: (left: T, right: T) => OrderingType;
 	}, dictionary2: {
-		readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 	}, dictionary3: {
-		readonly eq: (left: T, right: T) => boolean;
+		readonly eq: (left: T, right: T, at?: Location) => boolean;
 	}, drop0?: (value: T) => void): boolean {
 		let live = true;
 		{
@@ -366,17 +383,17 @@ const SearchTree = {
 	contains: function<T>(self: SearchTree<T>, value: T, dictionary1: {
 		readonly cmp: (left: T, right: T) => OrderingType;
 	}, dictionary2: {
-		readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 	}, dictionary3: {
-		readonly eq: (left: T, right: T) => boolean;
+		readonly eq: (left: T, right: T, at?: Location) => boolean;
 	}, drop0?: (value: T) => void): boolean {
 		let link: Option<TreeNode<T>> = Option.asDeref(self.root);
 		loop: while (true) {
 			let node!: TreeNode<T>;
 			if (true && link !== null && (node = link, true)) {
-				if (Cmp.lt(dictionary2, value, node.value)) {
+				if (Cmp.lt(RefRecord.sharedPartialOrd(dictionary2), value, node.value)) {
 					link = Option.asDeref(node.left);
-				} else if (Cmp.gt(dictionary2, value, node.value)) {
+				} else if (Cmp.gt(RefRecord.sharedPartialOrd(dictionary2), value, node.value)) {
 					link = Option.asDeref(node.right);
 				} else {
 					return true;
@@ -390,9 +407,9 @@ const SearchTree = {
 	values: function<T>(self: SearchTree<T>, dictionary1: {
 		readonly cmp: (left: T, right: T) => OrderingType;
 	}, dictionary2: {
-		readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 	}, dictionary3: {
-		readonly eq: (left: T, right: T) => boolean;
+		readonly eq: (left: T, right: T, at?: Location) => boolean;
 	}, layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
 		let values: T[] = Vec.new() satisfies T[];
 		walk<T>(Option.asDeref(self.root), values, drop0);
@@ -401,18 +418,18 @@ const SearchTree = {
 	height: function<T>(self: SearchTree<T>, dictionary1: {
 		readonly cmp: (left: T, right: T) => OrderingType;
 	}, dictionary2: {
-		readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 	}, dictionary3: {
-		readonly eq: (left: T, right: T) => boolean;
+		readonly eq: (left: T, right: T, at?: Location) => boolean;
 	}, drop0?: (value: T) => void): number {
 		return height<T>(Option.asDeref(self.root), drop0);
 	},
 	min: function<T>(self: SearchTree<T>, dictionary1: {
 		readonly cmp: (left: T, right: T) => OrderingType;
 	}, dictionary2: {
-		readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 	}, dictionary3: {
-		readonly eq: (left: T, right: T) => boolean;
+		readonly eq: (left: T, right: T, at?: Location) => boolean;
 	}, drop0?: (value: T) => void): Option<T> {
 		const try_: Option<TreeNode<T>> = Option.asDeref(self.root);
 		if (try_ === null) {
@@ -433,9 +450,9 @@ const SearchTree = {
 	max: function<T>(self: SearchTree<T>, dictionary1: {
 		readonly cmp: (left: T, right: T) => OrderingType;
 	}, dictionary2: {
-		readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 	}, dictionary3: {
-		readonly eq: (left: T, right: T) => boolean;
+		readonly eq: (left: T, right: T, at?: Location) => boolean;
 	}, drop0?: (value: T) => void): Option<T> {
 		const try_: Option<TreeNode<T>> = Option.asDeref(self.root);
 		if (try_ === null) {
@@ -456,9 +473,9 @@ const SearchTree = {
 	remove: function<T>(self: SearchTree<T>, value: T, dictionary1: {
 		readonly cmp: (left: T, right: T) => OrderingType;
 	}, dictionary2: {
-		readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 	}, dictionary3: {
-		readonly eq: (left: T, right: T) => boolean;
+		readonly eq: (left: T, right: T, at?: Location) => boolean;
 	}, drop0?: (value: T) => void): boolean {
 		const place: SearchTree<T> = self;
 		return removeNode<T>(ref(() => {
@@ -509,14 +526,14 @@ function walk<T>(node: Option<TreeNode<T>>, values: T[], drop0?: (value: T) => v
 }
 function height<T>(node: Option<TreeNode<T>>, drop0?: (value: T) => void): number {
 	return Option.mapOr(node, 0, (node2: TreeNode<T>): number => {
-		return Usize.Add.add(1, Usize.max(height<T>(Option.asDeref(node2.left), drop0), height<T>(Option.asDeref(node2.right), drop0)));
+		return Usize.Add.add(1, Usize.max(height<T>(Option.asDeref(node2.left), drop0), height<T>(Option.asDeref(node2.right), drop0)), panicSite2);
 	});
 }
 function takeMin<T>(link: Ref<Option<TreeNode<T>>>, drop0?: (value: T) => void): T {
 	if (Option.isSomeAnd(Option.asRef(link.v), (node: TreeNode<T>): boolean => {
 		return Option.isNone(node.left);
 	})) {
-		let node2: TreeNode<T> = Option.expect(Option.take(link), "minimum node exists");
+		let node2: TreeNode<T> = Option.expect(Option.take(link), "minimum node exists", panicSite3);
 		let moved = false;
 		{
 			let unwound = false;
@@ -561,7 +578,7 @@ function takeMin<T>(link: Ref<Option<TreeNode<T>>>, drop0?: (value: T) => void):
 			}
 		}
 	} else {
-		const place2: TreeNode<T> = Option.expect(Option.asMut(link, false), "subtree exists");
+		const place2: TreeNode<T> = Option.expect(Option.asMut(link, false), "subtree exists", panicSite4);
 		return takeMin<T>(ref(() => {
 			return place2.left;
 		}, (value3: Option<TreeNode<T>>) => {
@@ -572,15 +589,15 @@ function takeMin<T>(link: Ref<Option<TreeNode<T>>>, drop0?: (value: T) => void):
 function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): boolean {
 	let node!: TreeNode<T>;
 	if (!(true && link.v !== null && (node = link.v, true))) {
 		return false;
 	}
-	if (Cmp.lt(dictionary2, value, node.value)) {
+	if (Cmp.lt(RefRecord.sharedPartialOrd(dictionary2), value, node.value)) {
 		const place: TreeNode<T> = node;
 		return removeNode<T>(ref(() => {
 			return place.left;
@@ -588,7 +605,7 @@ function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 			place.left = value2;
 		}), value, dictionary1, dictionary2, dictionary3, drop0);
 	}
-	if (Cmp.gt(dictionary2, value, node.value)) {
+	if (Cmp.gt(RefRecord.sharedPartialOrd(dictionary2), value, node.value)) {
 		const place2: TreeNode<T> = node;
 		return removeNode<T>(ref(() => {
 			return place2.right;
@@ -596,7 +613,7 @@ function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 			place2.right = value3;
 		}), value, dictionary1, dictionary2, dictionary3, drop0);
 	}
-	let removed: TreeNode<T> = Option.expect(Option.take(link), "matched node exists");
+	let removed: TreeNode<T> = Option.expect(Option.take(link), "matched node exists", panicSite5);
 	let live = true;
 	{
 		let unwound5 = false;
@@ -863,7 +880,7 @@ function addChild(parent: Rc<RefCell<FamilyNode>>, child: Rc<RefCell<FamilyNode>
 					{
 						let unwound = false;
 						try {
-							const t: BorrowRefMut<FamilyNode> = RefCell.borrowMut(child.value);
+							const t: BorrowRefMut<FamilyNode> = RefCell.borrowMut(child.value, panicSite6);
 							tmp = t;
 							const place: FamilyNode = t.v;
 							live2 = false;
@@ -906,7 +923,7 @@ function addChild(parent: Rc<RefCell<FamilyNode>>, child: Rc<RefCell<FamilyNode>
 			{
 				let unwound3 = false;
 				try {
-					const t2: BorrowRefMut<FamilyNode> = RefCell.borrowMut(parent.value);
+					const t2: BorrowRefMut<FamilyNode> = RefCell.borrowMut(parent.value, panicSite7);
 					tmp2 = t2;
 					const s: Rc<RefCell<FamilyNode>>[] = t2.v.children;
 					live = false;
@@ -964,7 +981,7 @@ function pathToRoot(start: Rc<RefCell<FamilyNode>>): string[] {
 								let unwound = false;
 								try {
 									const s: string[] = path;
-									const t: BorrowRef<FamilyNode> = RefCell.borrow(node.value);
+									const t: BorrowRef<FamilyNode> = RefCell.borrow(node.value, panicSite8);
 									tmp = t;
 									Vec.push(s, Str.Clone.clone(t.v.name));
 								} catch (thrown) {
@@ -987,7 +1004,7 @@ function pathToRoot(start: Rc<RefCell<FamilyNode>>): string[] {
 							{
 								let unwound3 = false;
 								try {
-									const t2: BorrowRef<FamilyNode> = RefCell.borrow(node.value);
+									const t2: BorrowRef<FamilyNode> = RefCell.borrow(node.value, panicSite9);
 									tmp2 = t2;
 									const old: Option<Rc<RefCell<FamilyNode>>> = current;
 									current = Weak.upgrade(t2.v.parent);
@@ -1076,7 +1093,7 @@ function siblingCount(node: Rc<RefCell<FamilyNode>>): number {
 	{
 		let unwound4 = false;
 		try {
-			const t: BorrowRef<FamilyNode> = RefCell.borrow(node.value);
+			const t: BorrowRef<FamilyNode> = RefCell.borrow(node.value, panicSite10);
 			tmp = t;
 			const held: Option<Rc<RefCell<FamilyNode>>> = Weak.upgrade(t.v.parent);
 			let s!: (arg0: Rc<RefCell<FamilyNode>>) => number;
@@ -1092,7 +1109,7 @@ function siblingCount(node: Rc<RefCell<FamilyNode>>): number {
 								{
 									let unwound = false;
 									try {
-										const t2: BorrowRef<FamilyNode> = RefCell.borrow(parent.value);
+										const t2: BorrowRef<FamilyNode> = RefCell.borrow(parent.value, panicSite11);
 										tmp2 = t2;
 										return Usize.saturatingSub(Vec.len(t2.v.children), 1);
 									} catch (thrown) {
@@ -1201,7 +1218,7 @@ export function main(): undefined {
 		return next2(iterator);
 	} })) {
 		const value3: Ref<number> = item2;
-		value3.v = I32.mul(value3.v, 10);
+		value3.v = I32.mul(value3.v, 10, panicSite12);
 	}
 	List.reverse(list);
 	let v2!: Arguments;
@@ -1607,9 +1624,9 @@ export function main(): undefined {
 									{
 										let unwound = false;
 										try {
-											const t: BorrowRefMut<FamilyNode> = RefCell.borrowMut(root.value);
+											const t: BorrowRefMut<FamilyNode> = RefCell.borrowMut(root.value, panicSite13);
 											tmp = t;
-											const t2: Rc<RefCell<FamilyNode>> = Vec.remove(t.v.children, 0);
+											const t2: Rc<RefCell<FamilyNode>> = Vec.remove(t.v.children, 0, panicSite14);
 											tmp2 = t2;
 										} catch (thrown) {
 											unwound = true;
@@ -1665,7 +1682,7 @@ export function main(): undefined {
 										let unwound2 = false;
 										try {
 											let v14!: Arguments;
-											const t3: BorrowRef<FamilyNode> = RefCell.borrow(leaf.value);
+											const t3: BorrowRef<FamilyNode> = RefCell.borrow(leaf.value, panicSite15);
 											tmp3 = t3;
 											const t4: Option<Rc<RefCell<FamilyNode>>> = Weak.upgrade(t3.v.parent);
 											tmp4 = t4;

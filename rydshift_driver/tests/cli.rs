@@ -194,7 +194,8 @@ fn a_file_that_needs_no_island_has_none() -> Result<(), String> {
         .map(|entry| entry.file_name().to_string_lossy().into_owned())
         .collect();
     written.sort();
-    assert_eq!(written, ["index.ts"]);
+    // The module and the crate's table of the standard library's panic locations, and no island.
+    assert_eq!(written, ["index.ts", "plain.std-locations.ts"]);
     Ok(())
 }
 

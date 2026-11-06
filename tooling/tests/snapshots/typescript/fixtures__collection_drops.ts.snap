@@ -1,6 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { Usize, Str, Fmt, print, Vec, Mem, some, unwinding, continued, continueUnwinding, Option, Range, ref, RefRecord, Rc, RangeFull, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Hasher, RandomState, ArrayIter, SpliceIter, FilterIter, TakeIter, SkipIter } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
@@ -121,7 +122,7 @@ export const impl4 = { cmp: (arg0: Noisy, arg1: Noisy) => {
 	return cmp(arg0, arg1);
 } };
 export function eq(self: Noisy, other: Noisy): boolean {
-	return Str.PartialEq.eq(self[0], other[0]);
+	return RefRecord.sharedPartialEq(Str.PartialEq).eq(self[0], other[0]);
 }
 export const impl6 = { eq: (arg0: Noisy, arg1: Noisy) => {
 	return eq(arg0, arg1);
@@ -449,7 +450,7 @@ export function main(): undefined {
 												try {
 													Vec.dedupByKeyObjects(values6, (value3: Noisy): string => {
 														return value3[0];
-													}, Str.PartialEq, dropGlue0);
+													}, RefRecord.sharedPartialEq(Str.PartialEq), dropGlue0);
 													marker("vec dedup_by_key");
 													const s20: Noisy[] = Vec.new() satisfies Noisy[];
 													const held10: Noisy = { 0: "resize-keep" } satisfies Noisy;

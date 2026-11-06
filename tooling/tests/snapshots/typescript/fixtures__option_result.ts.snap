@@ -1,14 +1,28 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Bool, Str, Fmt, format, print, Vec, Cmp, some, ok, err, Option, Result, Tuple, Unit, ref, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Bool, Str, Fmt, format, print, Vec, Cmp, some, ok, err, Option, Result, Tuple, Unit, ref, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/option_result.rs", 3, 23);
+const panicSite1 = Location.at("fixtures/src/option_result.rs", 5, 16);
+const panicSite2 = Location.at("fixtures/src/option_result.rs", 6, 22);
+const panicSite3 = Location.at("fixtures/src/option_result.rs", 15, 23);
+const panicSite4 = Location.at("fixtures/src/option_result.rs", 19, 20);
+const panicSite5 = Location.at("fixtures/src/option_result.rs", 27, 26);
+const panicSite6 = Location.at("fixtures/src/option_result.rs", 31, 26);
+const panicSite7 = Location.at("fixtures/src/option_result.rs", 46, 43);
+const panicSite8 = Location.at("fixtures/src/option_result.rs", 70, 58);
+const panicSite9 = Location.at("fixtures/src/option_result.rs", 72, 9);
+const panicSite10 = Location.at("fixtures/src/option_result.rs", 76, 5);
+const panicSite11 = Location.at("fixtures/src/option_result.rs", 92, 58);
+const panicSite12 = Location.at("fixtures/src/option_result.rs", 95, 48);
 export function optionPipeline(value: Option<number>): Option<number> {
 	return Option.orElse(Option.andThen(Option.map(value, (number_: number): number => {
-		return I32.Add.add(number_, 1);
+		return I32.Add.add(number_, 1, panicSite0);
 	}), (number_2: number): Option<number> => {
-		if (I32.PartialEq.eq(I32.rem(number_2, 2), 0)) {
-			return some(I32.Mul.mul(number_2, 2));
+		if (I32.PartialEq.eq(I32.rem(number_2, 2, panicSite1), 0)) {
+			return some(I32.Mul.mul(number_2, 2, panicSite2));
 		} else {
 			return null;
 		}
@@ -18,7 +32,7 @@ export function optionPipeline(value: Option<number>): Option<number> {
 }
 export function resultPipeline(value: Result<number, string>): Result<number, string> {
 	return Result.andThen(Result.mapErr(Result.map(value, (number_: number): number => {
-		return I32.Add.add(number_, 1);
+		return I32.Add.add(number_, 1, panicSite3);
 	}), (error: string): string => {
 		let v!: string;
 		let v2!: Arguments;
@@ -38,9 +52,8 @@ export function resultPipeline(value: Result<number, string>): Result<number, st
 		v = format(v2);
 		return v;
 	}), (number_2: number): Result<number, string> => {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(number_2, 0);
-		if (false || ordering === "Greater") {
-			return ok(I32.Mul.mul(number_2, 2));
+		if (Cmp.gt(I32.PartialOrd, number_2, 0)) {
+			return ok(I32.Mul.mul(number_2, 2, panicSite4));
 		} else {
 			return err(Fmt.display("nonpositive", Str.Display.fmt));
 		}
@@ -49,7 +62,7 @@ export function resultPipeline(value: Result<number, string>): Result<number, st
 export function panicCaseUnwrapNone(): undefined {
 	const value: Option<number> = null;
 	let v!: Arguments;
-	const args: [number] = [Option.unwrap(value)] satisfies [number];
+	const args: [number] = [Option.unwrap(value, panicSite5)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -68,7 +81,7 @@ export function panicCaseUnwrapNone(): undefined {
 export function panicCaseUnwrapErr(): undefined {
 	const value: Result<number, string> = err("boom");
 	let v!: Arguments;
-	const args: [number] = [Result.unwrap(value, Str.Debug)] satisfies [number];
+	const args: [number] = [Result.unwrap(value, Str.Debug, panicSite6)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -123,8 +136,7 @@ export function main(): undefined {
 	}
 	let v2!: Arguments;
 	const args3: [Option<number>] = [Option.filter(some(4), (number_: number): boolean => {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(number_, 2);
-		return false || ordering === "Greater";
+		return Cmp.gt(I32.PartialOrd, number_, 2);
 	})] satisfies [Option<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["filter true = ", "\n"], args4, [{
@@ -141,8 +153,7 @@ export function main(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [Option<number>] = [Option.filter(some(1), (number_2: number): boolean => {
-		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(number_2, 2);
-		return false || ordering2 === "Greater";
+		return Cmp.gt(I32.PartialOrd, number_2, 2);
 	})] satisfies [Option<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["filter false = ", "\n"], args6, [{
@@ -175,7 +186,7 @@ export function main(): undefined {
 	let v5!: Arguments;
 	const args9: [number] = [Option.unwrapOrElse(null, (): number => {
 		return 8;
-	})] satisfies [number];
+	}, panicSite7)] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], I32.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["unwrap_or_else = ", "\n"], args10, [{
 		arg: 0,
@@ -337,7 +348,7 @@ export function main(): undefined {
 	print(v14);
 	let v15!: Arguments;
 	const args29: [Option<number>] = [Option.map(Option.asRef(slot), (number_3: number): number => {
-		return I32.Add.add(number_3, 1);
+		return I32.Add.add(number_3, 1, panicSite8);
 	})] satisfies [Option<number>];
 	const args30: Argument[] = [Fmt.arg(args29[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["as_ref = ", "\n"], args30, [{
@@ -359,7 +370,7 @@ export function main(): undefined {
 		slot = value4;
 	}), true);
 	if (true && patternValue !== null && (number_4 = patternValue, true)) {
-		number_4.v = I32.add(number_4.v, 2);
+		number_4.v = I32.add(number_4.v, 2, panicSite9);
 	}
 	let v16!: Arguments;
 	const args31: [Option<number>] = [slot] satisfies [Option<number>];
@@ -383,7 +394,7 @@ export function main(): undefined {
 	}), (): number => {
 		return 10;
 	}, true);
-	inserted.v = I32.add(inserted.v, 1);
+	inserted.v = I32.add(inserted.v, 1, panicSite10);
 	let v17!: Arguments;
 	const args33: [Option<number>] = [slot] satisfies [Option<number>];
 	const args34: Argument[] = [Fmt.arg(args33[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -506,8 +517,7 @@ export function main(): undefined {
 	print(v24);
 	let v25!: Arguments;
 	const args49: [boolean] = [Option.isSomeAnd(some(4), (number_5: number): boolean => {
-		const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(number_5, 3);
-		return false || ordering3 === "Greater";
+		return Cmp.gt(I32.PartialOrd, number_5, 3);
 	})] satisfies [boolean];
 	const args50: Argument[] = [Fmt.arg(args49[0], Bool.Debug.fmt)] satisfies Argument[];
 	v25 = Fmt.compose(["is_some_and = ", "\n"], args50, [{
@@ -524,7 +534,7 @@ export function main(): undefined {
 	print(v25);
 	let v26!: Arguments;
 	const args51: [number] = [Option.mapOr(some(2), 9, (number_6: number): number => {
-		return I32.Mul.mul(number_6, 2);
+		return I32.Mul.mul(number_6, 2, panicSite11);
 	})] satisfies [number];
 	const args52: Argument[] = [Fmt.arg(args51[0], I32.Debug.fmt)] satisfies Argument[];
 	v26 = Fmt.compose(["map_or = ", "\n"], args52, [{
@@ -543,7 +553,7 @@ export function main(): undefined {
 	const args53: [number] = [Option.mapOrElse(null, (): number => {
 		return 9;
 	}, (number_7: number): number => {
-		return I32.Mul.mul(number_7, 2);
+		return I32.Mul.mul(number_7, 2, panicSite12);
 	})] satisfies [number];
 	const args54: Argument[] = [Fmt.arg(args53[0], I32.Debug.fmt)] satisfies Argument[];
 	v27 = Fmt.compose(["map_or none = ", "\n"], args54, [{

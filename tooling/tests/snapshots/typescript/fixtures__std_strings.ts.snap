@@ -1,8 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Usize, Char, Str, Fmt, print, Option, Range, ref, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { Usize, Char, Str, Fmt, print, Cmp, Option, Range, ref, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_strings.rs", 3, 10);
+const panicSite1 = Location.at("fixtures/src/std_strings.rs", 5, 44);
+const panicSite2 = Location.at("fixtures/src/std_strings.rs", 8, 21);
+const panicSite3 = Location.at("fixtures/src/std_strings.rs", 11, 34);
 export function main(): undefined {
 	let text: string = "héllo wörld";
 	const string_: Ref<string> = ref(() => {
@@ -10,7 +15,7 @@ export function main(): undefined {
 	}, (value: string) => {
 		text = value;
 	});
-	string_.v = Str.insertStr(string_.v, 0, ">> ");
+	string_.v = Str.insertStr(string_.v, 0, ">> ", panicSite0);
 	let v!: Arguments;
 	const args: [string] = [text] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -40,7 +45,7 @@ export function main(): undefined {
 	}, (value3: string) => {
 		text = value3;
 	});
-	const stringMutation2: [string, string] = Str.remove(string_3.v, 0);
+	const stringMutation2: [string, string] = Str.remove(string_3.v, 0, panicSite1);
 	string_3.v = stringMutation2[0];
 	const args3: [Option<string>, string] = [s, stringMutation2[1]] satisfies [Option<string>, string];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args3[1], Char.Debug.fmt)] satisfies Argument[];
@@ -76,7 +81,7 @@ export function main(): undefined {
 		text = value4;
 	});
 	string_4.v = Str.retain(string_4.v, (character: string): boolean => {
-		return !Char.PartialEq.eq(character, "l");
+		return Cmp.ne(Char.PartialEq, character, "l");
 	});
 	let v3!: Arguments;
 	const args5: [string] = [text] satisfies [string];
@@ -98,7 +103,7 @@ export function main(): undefined {
 	}, (value5: string) => {
 		text = value5;
 	});
-	const stringMutation3: [string, string] = Str.splitOff(string_5.v, 5);
+	const stringMutation3: [string, string] = Str.splitOff(string_5.v, 5, panicSite2);
 	string_5.v = stringMutation3[0];
 	const tail: string = stringMutation3[1];
 	let v4!: Arguments;
@@ -136,7 +141,7 @@ export function main(): undefined {
 	}, (value6: string) => {
 		source = value6;
 	});
-	const stringMutation4: [string, Iter<string>] = Str.drainIterRange(string_6.v, Range.new(2, 5));
+	const stringMutation4: [string, Iter<string>] = Str.drainIterRange(string_6.v, Range.new(2, 5), panicSite3);
 	string_6.v = stringMutation4[0];
 	const drained: string = Iter.collectString(stringMutation4[1]);
 	let v5!: Arguments;

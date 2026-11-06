@@ -1,8 +1,14 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Str, Fmt, Dyn, format, print, Vec, unwinding, continued, continueUnwinding, deref, Rc, RefCell, BorrowRef, BorrowRefMut } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Str, Fmt, Dyn, format, print, Vec, unwinding, continued, continueUnwinding, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/fat_pointers.rs", 16, 9);
+const panicSite1 = Location.at("fixtures/src/fat_pointers.rs", 59, 27);
+const panicSite2 = Location.at("fixtures/src/fat_pointers.rs", 60, 27);
+const panicSite3 = Location.at("fixtures/src/fat_pointers.rs", 61, 30);
+const panicSite4 = Location.at("fixtures/src/fat_pointers.rs", 61, 56);
 function dropGlue0(value: Step): void {
 	drop(value);
 }
@@ -90,7 +96,7 @@ type Step = {
 	total: number;
 };
 export function bump(self: Step): number {
-	self.total = I32.add(self.total, self.by);
+	self.total = I32.add(self.total, self.by, panicSite0);
 	return self.total;
 }
 export function name(self: Step): string {
@@ -335,7 +341,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: never): void;
 							}, BorrowRefMut<unknown>> = {
-								data: RefCell.borrowMut(fat2.data),
+								data: RefCell.borrowMut(fat2.data, panicSite1),
 								vtable: fat2.vtable
 							};
 							tmp = t;
@@ -445,7 +451,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: never): void;
 							}, BorrowRefMut<unknown>> = {
-								data: RefCell.borrowMut(fat5.data),
+								data: RefCell.borrowMut(fat5.data, panicSite2),
 								vtable: fat5.vtable
 							};
 							tmp2 = t2;
@@ -556,7 +562,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: never): void;
 							}, BorrowRef<unknown>> = {
-								data: RefCell.borrow(fat8.data),
+								data: RefCell.borrow(fat8.data, panicSite3),
 								vtable: fat8.vtable
 							};
 							tmp3 = t3;
@@ -586,7 +592,7 @@ export function main(): undefined {
 								vtable: fat9.vtable
 							};
 							const s: string = dyn3.vtable.name(dyn3.data);
-							const t4: BorrowRef<Step> = RefCell.borrow(concrete.value);
+							const t4: BorrowRef<Step> = RefCell.borrow(concrete.value, panicSite4);
 							tmp4 = t4;
 							const args5: [string, number] = [s, t4.v.total] satisfies [string, number];
 							const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];

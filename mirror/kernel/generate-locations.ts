@@ -3,6 +3,7 @@
 // rustc's build named it) or instantiated by the program (a path in the library's source).
 import { commit, ROOT, runOracle, sourceBase } from "./locations.ts";
 import { writeSwiftTables } from "./swift-locations.ts";
+import { writeTypeScriptTables } from "./typescript-locations.ts";
 
 const TABLE = new URL("rydshift_driver/src/resolve/std_locations/table.rs", ROOT);
 
@@ -91,4 +92,5 @@ await Deno.writeTextFile(TABLE, table);
 const formatted = await new Deno.Command("rustfmt", { args: ["--edition", "2024", TABLE.pathname] }).output();
 if (!formatted.success) throw new Error("rustfmt could not format the table");
 await writeSwiftTables(new Set([...oracle.locations.keys(), ...oracle.unreachable]));
-console.log(`wrote ${rows.length} standard-library panic locations, and the Swift runtime's tables`);
+await writeTypeScriptTables();
+console.log(`wrote ${rows.length} standard-library panic locations, and the runtimes' tables`);

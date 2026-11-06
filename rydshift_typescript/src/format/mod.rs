@@ -6,40 +6,42 @@ mod futures;
 mod helpers;
 mod iterator_debug;
 mod library_calls;
+mod operators;
 mod option_result;
 mod ranges;
 mod records;
 mod template;
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
-use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::call::{CallItem, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::operator::BinaryOp;
+use rydshift_ir::located::{Reached, reached};
 use rydshift_ir::std_item::clone::CloneFunction;
 use rydshift_ir::std_item::duration::DurationFunction;
 use rydshift_ir::std_item::hint::HintFunction;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::num::NumFunction;
-use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::std_item::ownership::Drops;
 use rydshift_ir::std_item::panic::PanicFunction;
 use rydshift_ir::std_item::range::RangeFunction;
 use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
-use rydshift_ir::symbol::{CallerLocation, SpanId};
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::std_sites::IteratorsSite;
+use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
+use rydshift_ir::types::Type;
 
 use super::TsCodegen;
 use super::calls::collection_methods::hands_drop_glue;
 use super::calls::shunted::shunted;
+use super::calls::string::StringCall;
+use super::expressions::comparisons::ComparisonCall;
 use super::runtime::dynamic::DynField;
 use super::runtime::fmt::FmtMethod;
 use super::runtime::methods::member_case;
 use super::runtime::ordering::TraitMethod;
 use super::runtime::process::ProcessMethod;
-use super::runtime::vec::VecMethod;
-use super::runtime::{CharMethod, DurationMethod, RuntimeValue, StrMethod};
+use super::runtime::{CharMethod, DurationMethod, RuntimeValue};
 use super::untranslated::Untranslated;
 use helpers::wrapper_method;
 
@@ -50,8 +52,11 @@ pub struct StdCall<'c> {
     pub item: StdItem,
     pub impls: &'c [Proof],
     pub layouts: Option<LayoutSite>,
-    /// The location the call hands what it calls that may panic, where it hands one.
+    /// The location the call hands what it calls that may panic, where Rust hands one.
     pub caller: Option<CallerLocation>,
+    /// The location the call would hand a callee that tracks its caller, which a record of a
+    /// bound is handed whichever impl meets it.
+    pub site: Option<CallerLocation>,
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -148,8 +153,53 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// `item` called on operand values that are already computed.
+    /// `item` called on operand values that are already computed. A function Rust tracks the
+    /// caller of is handed the location last in the runtime call its family made, where the
+    /// family did not hand it.
     pub(crate) fn std_call_with(
+        &self,
+        call: StdCall<'_>,
+        arguments: &[&Expression],
+        output: &Type,
+        span: SpanId,
+        values: Vec<JsExpression<'a>>,
+    ) -> JsExpression<'a> {
+        let (item, caller) = (call.item, self.std_call_caller(&call, arguments));
+        self.caller_consumed.set(false);
+        let made = self.std_family_call(call, arguments, output, span, values);
+        // The location is this call's, handed here or by the family, whichever call it is part of.
+        let consumed = self.caller_consumed.replace(true);
+        match (reached(&CallItem::Std(item)), caller) {
+            (Reached::Function, Some(caller)) if !consumed => {
+                self.hand_runtime_caller(made, caller, span)
+            }
+            (Reached::Function | Reached::Located | Reached::Unlocated, _) => made,
+        }
+    }
+
+    /// The location a standard function is handed: what Rust hands it, and for `count` and
+    /// `last`, which an infinite iterator panics in, where they are called through a bound, or
+    /// where a box's `last` calls the boxed iterator's.
+    fn std_call_caller(
+        &self,
+        call: &StdCall<'_>,
+        arguments: &[&Expression],
+    ) -> Option<CallerLocation> {
+        let StdItem::Iter(function @ (IterFunction::Count | IterFunction::Last)) = call.item else {
+            return call.caller;
+        };
+        let boxed = arguments
+            .first()
+            .is_some_and(|receiver| matches!(receiver.ty, Type::Std(StdType::Box, _)));
+        if boxed && function == IterFunction::Last {
+            return Some(CallerLocation::Std(StdPanicSite::Iterators(
+                IteratorsSite::BoxLastSource,
+            )));
+        }
+        call.caller.or(call.site)
+    }
+
+    fn std_family_call(
         &self,
         call: StdCall<'_>,
         arguments: &[&Expression],
@@ -162,6 +212,7 @@ impl<'a> TsCodegen<'_, 'a> {
             impls,
             layouts,
             caller,
+            site,
         } = call;
         let js = &self.js;
         let mut values = values.into_iter();
@@ -185,6 +236,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     impls,
                     layouts,
                     caller,
+                    site,
                 };
                 self.collection_call(function, call, arguments, output, span, values)
             }
@@ -201,7 +253,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     values,
                 )
             }
-            StdItem::Future(function) => self.future_call(function, impls, arguments, values, span),
+            StdItem::Future(function) => self.future_call(function, call, arguments, values, span),
             StdItem::Char(function) => {
                 let method = CharMethod::of(function);
                 js.call(
@@ -275,7 +327,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 self.formatted_panic(message, self.handed_caller(caller, span))
             }
-            StdItem::Clone(CloneFunction::Clone) => self.clone_call(impls, arguments, span, values),
+            StdItem::Clone(CloneFunction::Clone) => {
+                let location = impls
+                    .first()
+                    .and_then(|proof| self.record_caller(proof, caller, site));
+                self.clone_call(impls, arguments, location, span, values)
+            }
             StdItem::Clone(CloneFunction::CloneFrom) => {
                 self.clone_from_call(impls, arguments, values, span)
             }
@@ -288,11 +345,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 js.call(js.member(record, TraitMethod::Default.as_str()), [])
             }
-            StdItem::Cmp(function) => {
-                self.comparison_std_call(function, impls, arguments, values, span)
-            }
+            StdItem::Cmp(function) => self.comparison_std_call(
+                function,
+                ComparisonCall {
+                    impls,
+                    caller,
+                    site,
+                },
+                arguments,
+                values,
+                span,
+            ),
             StdItem::String(function) => {
-                self.string_call(function, impls, arguments, output, span, values)
+                let call = StringCall { impls, caller };
+                self.string_call(function, call, arguments, output, span, values)
             }
             StdItem::Vec(function) => {
                 self.vec_call(function, impls, layouts, arguments, values, span)
@@ -349,96 +415,8 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Num(NumFunction::NonZero(function)) => {
                 self.non_zero_call(function, arguments, output, span, values)
             }
-            StdItem::Ops(OpsFunction::Index) => {
-                let method = match arguments.get(1).map(|index| index.ty.peel_references()) {
-                    Some(Type::Int(IntType::Usize)) if self.unchecked() => {
-                        VecMethod::IndexUnchecked
-                    }
-                    Some(Type::Int(IntType::Usize)) => VecMethod::Index,
-                    Some(_) => VecMethod::IndexRange,
-                    None => return self.rejected(span, "rydshift: indexing without an index type"),
-                };
-                self.js.call(
-                    self.runtime_member(RuntimeValue::Vec, method.as_str()),
-                    self.indexed_operands(values, arguments),
-                )
-            }
-            StdItem::Ops(OpsFunction::IndexMut) => {
-                match arguments
-                    .first()
-                    .and_then(|receiver| self.index_function(&receiver.ty, output))
-                {
-                    Some(function) => {
-                        let operands = self.indexed_operands(values, arguments);
-                        self.js.call(function, operands)
-                    }
-                    None => self.rejected(
-                        span,
-                        "rydshift: this impl of a standard trait is not generated",
-                    ),
-                }
-            }
-            StdItem::Ops(OpsFunction::Assign(op)) => {
-                self.compound_assign_call(op, impls, arguments, values, span)
-            }
-            StdItem::Ops(OpsFunction::Unary(op)) => match (values.next(), arguments.first()) {
-                (Some(value), Some(operand)) => {
-                    let operand_ty = operand.ty.peel_references();
-                    // A number or a bool is computed in place; any other type has a record.
-                    if matches!(operand_ty, Type::Int(_) | Type::Float(_) | Type::Bool) {
-                        return self.unary(op, value, operand_ty, span);
-                    }
-                    let Some(record) = impls
-                        .first()
-                        .and_then(|proof| self.trait_record(proof, span))
-                    else {
-                        return self.rejected(span, "rydshift: operator call without its record");
-                    };
-                    js.call(
-                        js.member(record, TraitMethod::of_unary(op).as_str()),
-                        [value],
-                    )
-                }
-                (None, _) | (_, None) => {
-                    self.rejected(span, "rydshift: operator call without its operand")
-                }
-            },
-            StdItem::Ops(OpsFunction::DerefMut) => match values.next() {
-                Some(value) => self.deref_mut(arguments.first().copied(), value, output),
-                None => self.rejected(span, "rydshift: mutable dereference without a value"),
-            },
-            StdItem::Ops(OpsFunction::AsRef) => match values.next() {
-                Some(value) => value,
-                None => self.rejected(span, "rydshift: as_ref without a value"),
-            },
-            StdItem::Ops(OpsFunction::Binary(op)) => {
-                let (Some(left), Some(right), Some(operand)) =
-                    (values.next(), values.next(), arguments.first())
-                else {
-                    return self.rejected(span, "rydshift: arithmetic call without two operands");
-                };
-                let operand_ty = operand.ty.peel_references();
-                // A number or a bool is computed in place; any other type has a record.
-                if matches!(operand_ty, Type::Int(_) | Type::Float(_) | Type::Bool) {
-                    return self.binary(op, left, right, operand_ty, None, span);
-                }
-                // `String + &str` is the text with the other appended.
-                if op == BinaryOp::Add && matches!(operand_ty, Type::Std(StdType::String, _)) {
-                    return js.call(
-                        self.runtime_member(RuntimeValue::Str, StrMethod::PushStr.as_str()),
-                        [left, right],
-                    );
-                }
-                let Some(record) = impls
-                    .first()
-                    .and_then(|proof| self.trait_record(proof, span))
-                else {
-                    return self.rejected(span, "rydshift: operator call without its record");
-                };
-                let Some(method) = TraitMethod::of_binary(op) else {
-                    return self.rejected(span, "rydshift: this is not an operator trait");
-                };
-                js.call(js.member(record, method.as_str()), [left, right])
+            StdItem::Ops(function) => {
+                self.ops_call(function, call, arguments, output, values, span)
             }
             StdItem::Range(RangeFunction::Inclusive) => self.inclusive_range(arguments, values),
             StdItem::Range(RangeFunction::From) => self.range_from(arguments, values, span),

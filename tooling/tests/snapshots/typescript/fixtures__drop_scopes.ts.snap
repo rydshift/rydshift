@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Bool, Str, Fmt, print, ok, err, unwinding, continued, continueUnwinding, Result, Range } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Bool, Str, Fmt, print, ok, err, unwinding, continued, continueUnwinding, Result, Range, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ParseIntError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/drop_scopes.rs", 53, 9);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -182,7 +184,7 @@ function looped(limit: number): number {
 				if (I32.PartialEq.eq(index, 0)) {
 					continue loop;
 				}
-				total = I32.add(total, index);
+				total = I32.add(total, index, panicSite0);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {

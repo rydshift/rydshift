@@ -1,8 +1,26 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, Usize, F64, Bool, Str, Fmt, Formatter, print, Vec, some, unwrapSome, Option, Tuple, ref, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, U32, Usize, F64, Bool, Str, Fmt, Formatter, print, Vec, some, unwrapSome, Option, Tuple, ref, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/item_values.rs", 65, 1);
+const panicSite1 = Location.at("fixtures/src/item_values.rs", 66, 1);
+const panicSite2 = Location.at("fixtures/src/item_values.rs", 89, 5);
+const panicSite3 = Location.at("fixtures/src/item_values.rs", 98, 5);
+const panicSite4 = Location.at("fixtures/src/item_values.rs", 109, 5);
+const panicSite5 = Location.at("fixtures/src/item_values.rs", 124, 5);
+const panicSite6 = Location.at("fixtures/src/item_values.rs", 133, 9);
+const panicSite7 = Location.at("fixtures/src/item_values.rs", 142, 5);
+const panicSite8 = Location.at("fixtures/src/item_values.rs", 146, 5);
+const panicSite9 = Location.at("fixtures/src/item_values.rs", 150, 5);
+const panicSite10 = Location.at("fixtures/src/item_values.rs", 157, 5);
+const panicSite11 = Location.at("fixtures/src/item_values.rs", 158, 5);
+const panicSite12 = Location.at("fixtures/src/item_values.rs", 162, 5);
+const panicSite13 = Location.at("fixtures/src/item_values.rs", 165, 5);
+const panicSite14 = Location.at("fixtures/src/item_values.rs", 177, 37);
+const panicSite15 = Location.at("fixtures/src/item_values.rs", 182, 5);
+const panicSite16 = Location.at("fixtures/src/item_values.rs", 216, 9);
 type Point = {
 	x: number;
 	y: number;
@@ -217,7 +235,7 @@ type Meters = {
 	0: number;
 };
 const Meters = { doubled: function(self: Meters): number {
-	return I32.Mul.mul(self[0], 2);
+	return I32.Mul.mul(self[0], 2, panicSite0);
 } };
 export function fmt4(self: Meters, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [I32.Debug]);
@@ -229,7 +247,7 @@ type Seconds = {
 	0: number;
 };
 const Seconds = { doubled: function(self: Seconds): number {
-	return I32.Mul.mul(self[0], 2);
+	return I32.Mul.mul(self[0], 2, panicSite1);
 } };
 export function fmt5(self: Seconds, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Seconds", [self[0]], [I32.Debug]);
@@ -259,7 +277,7 @@ export const impl14 = { fmt: (arg0: Meters, arg1: Formatter) => {
 	return fmt6(arg0, arg1);
 } };
 export function eq2(self: Meters, other: Meters): boolean {
-	return I32.PartialEq.eq(I32.rem(self[0], 10), I32.rem(other[0], 10));
+	return I32.PartialEq.eq(I32.rem(self[0], 10, panicSite0), I32.rem(other[0], 10, panicSite0));
 }
 export const impl15 = { eq: (arg0: Meters, arg1: Meters) => {
 	return eq2(arg0, arg1);
@@ -286,7 +304,7 @@ export const impl17 = { fmt: (arg0: Seconds, arg1: Formatter) => {
 	return fmt7(arg0, arg1);
 } };
 export function eq3(self: Seconds, other: Seconds): boolean {
-	return I32.PartialEq.eq(I32.rem(self[0], 10), I32.rem(other[0], 10));
+	return I32.PartialEq.eq(I32.rem(self[0], 10, panicSite1), I32.rem(other[0], 10, panicSite1));
 }
 export const impl18 = { eq: (arg0: Seconds, arg1: Seconds) => {
 	return eq3(arg0, arg1);
@@ -348,7 +366,7 @@ function boundsOf<S>(dictionary1: {
 	readonly START: () => Point;
 }, drop0?: (value: S) => void): [number, number] {
 	let bounds: [number, number] = dictionary1.BOUNDS().slice() as [number, number];
-	bounds[0] = U32.add(bounds[0], 1);
+	bounds[0] = U32.add(bounds[0], 1, panicSite2);
 	return bounds;
 }
 function structUpdate(): undefined {
@@ -387,7 +405,7 @@ function structUpdate(): undefined {
 	} satisfies Frame;
 	moved.origin.x = 9;
 	moved.size[0] = 4;
-	Vec.indexMut(moved.cells, 1).v = 200;
+	Vec.indexMut(moved.cells, 1, panicSite3).v = 200;
 	let v!: Arguments;
 	const args: [Frame] = [base] satisfies [Frame];
 	const args2: Argument[] = [Fmt.arg(args[0], impl6.fmt)] satisfies Argument[];
@@ -474,7 +492,7 @@ function structUpdate(): undefined {
 		cells: base4.cells.slice(),
 		scale: base4.scale
 	} satisfies Frame;
-	Vec.indexMut(again.cells, 0).v = 0;
+	Vec.indexMut(again.cells, 0, panicSite4).v = 0;
 	let v4!: Arguments;
 	const args7: [number[], Frame] = [moved.cells, again] satisfies [number[], Frame];
 	const args8: Argument[] = [Fmt.arg(args7[1], impl6.fmt), Fmt.arg(args7[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -541,7 +559,7 @@ function structUpdate(): undefined {
 		} satisfies Frame
 	} satisfies Profile;
 	Vec.push(second.tags, "b");
-	Vec.indexMut(second.frame.cells, 2).v = 9;
+	Vec.indexMut(second.frame.cells, 2, panicSite5).v = 9;
 	let v5!: Arguments;
 	const args9: [Profile] = [first] satisfies [Profile];
 	const args10: Argument[] = [Fmt.arg(args9[0], impl10.fmt)] satisfies Argument[];
@@ -609,7 +627,7 @@ function structUpdate(): undefined {
 	const args15: [string, string, number] = [
 		second.name,
 		third.name,
-		U8.Add.add(second.level, third.level)
+		U8.Add.add(second.level, third.level, panicSite6)
 	] satisfies [string, string, number];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], Str.Display.fmt),
@@ -700,7 +718,7 @@ function constants(): undefined {
 	}]);
 	print(v);
 	let primes: number[] = PRIMES().slice();
-	Vec.indexMut(primes, 0).v = 11;
+	Vec.indexMut(primes, 0, panicSite7).v = 11;
 	const slice: number[] = primes;
 	Vec.reverse(Vec.sliceMut(slice, 0, Vec.len(slice)));
 	let v2!: Arguments;
@@ -743,7 +761,7 @@ function constants(): undefined {
 		cells: copy3.cells.slice(),
 		scale: copy3.scale
 	} satisfies Frame;
-	Vec.indexMut(unit.cells, 0).v = 99;
+	Vec.indexMut(unit.cells, 0, panicSite8).v = 99;
 	unit.size[1] = 8;
 	let v3!: Arguments;
 	const copy5: Frame = UNIT();
@@ -785,7 +803,7 @@ function constants(): undefined {
 	}]);
 	print(v3);
 	let pair: [number, string] = PAIR().slice() as [number, string];
-	pair[0] = I32.add(pair[0], 1);
+	pair[0] = I32.add(pair[0], 1, panicSite9);
 	let v4!: Arguments;
 	const args7: [[number, string], [number, string]] = [PAIR().slice() as [number, string], pair] satisfies [[number, string], [number, string]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number, string]>([I32.Debug, Str.Debug]).fmt), Fmt.arg(args7[1], Tuple.Debug<[number, string]>([I32.Debug, Str.Debug]).fmt)] satisfies Argument[];
@@ -873,8 +891,8 @@ function constants(): undefined {
 	let rows: number[][] = Array.from({ length: 3 }, () => {
 		return EMPTY();
 	});
-	Vec.push(Vec.index(rows, 0), 4);
-	Vec.push(Vec.index(rows, 2), 5);
+	Vec.push(Vec.index(rows, 0, panicSite10), 4);
+	Vec.push(Vec.index(rows, 2, panicSite11), 5);
 	let v6!: Arguments;
 	const args11: [number, number[][]] = [Vec.len(EMPTY()), rows] satisfies [number, number[][]];
 	const args12: Argument[] = [Fmt.arg(args11[1], Vec.Debug(Vec.Debug(U32.Debug)).fmt), Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
@@ -908,7 +926,7 @@ function constants(): undefined {
 		return NO_NAME();
 	});
 	const value: Option<string> = some("set");
-	Vec.indexMut(names, 1).v = value;
+	Vec.indexMut(names, 1, panicSite12).v = value;
 	let v7!: Arguments;
 	const args13: [Option<string>[]] = [names] satisfies [Option<string>[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Option.Debug(Str.Debug)).fmt)] satisfies Argument[];
@@ -925,7 +943,7 @@ function constants(): undefined {
 	}]);
 	print(v7);
 	let table: number[] = TABLE().slice();
-	Vec.indexMut(table, 3).v = 0;
+	Vec.indexMut(table, 3, panicSite13).v = 0;
 	let v8!: Arguments;
 	const args15: [number, number[], number[], string] = [
 		Iter.sum(Vec.iter(TABLE()), U32),
@@ -1082,7 +1100,7 @@ function macroImpls(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number, Meters] = [I32.Add.add(Meters.doubled(far), Seconds.doubled({ 0: 3 } satisfies Seconds)), near] satisfies [number, Meters];
+	const args5: [number, Meters] = [I32.Add.add(Meters.doubled(far), Seconds.doubled({ 0: 3 } satisfies Seconds), panicSite14), near] satisfies [number, Meters];
 	const args6: Argument[] = [Fmt.arg(args5[1], impl12.fmt), Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"debug = ",
@@ -1114,7 +1132,7 @@ function macroImpls(): undefined {
 }
 function associated(): undefined {
 	let base: number[] = BASE().slice();
-	Vec.indexMut(base, 0).v = 0;
+	Vec.indexMut(base, 0, panicSite15).v = 0;
 	const copy: Point = CORNER();
 	let corner: Point = {
 		x: copy.x,
@@ -1381,7 +1399,7 @@ function nestedOptions(): undefined {
 	}, (value4: number) => {
 		return patternValue2.v = some(some(value4));
 	}), true)) {
-		number_.v = I32.add(number_.v, 1);
+		number_.v = I32.add(number_.v, 1, panicSite16);
 	}
 	let v2!: Arguments;
 	const args3: [Option<Option<number>>, Option<Option<number>>] = [outer, other] satisfies [Option<Option<number>>, Option<Option<number>>];

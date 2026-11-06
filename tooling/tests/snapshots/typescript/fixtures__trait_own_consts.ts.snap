@@ -1,14 +1,20 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Fmt, print, Vec, Result, Tuple } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, Fmt, print, Vec, Result, Tuple, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/trait_own_consts.rs", 10, 9);
+const panicSite1 = Location.at("fixtures/src/trait_own_consts.rs", 37, 9);
+const panicSite2 = Location.at("fixtures/src/trait_own_consts.rs", 41, 37);
+const panicSite3 = Location.at("fixtures/src/trait_own_consts.rs", 58, 24);
+const panicSite4 = Location.at("fixtures/src/trait_own_consts.rs", 58, 9);
 export function scaled<Self>(self: Self, N: number, dictionary1: {
 	"value"(arg0: Self): number;
 	"scaled"(arg0: Self, N: number): number;
 	"padded"(arg0: Self, N: number): number[];
 }, drop0?: (value: Self) => void): number {
-	return U32.Mul.mul(dictionary1.value(self), N);
+	return U32.Mul.mul(dictionary1.value(self), N, panicSite0);
 }
 type Plain = {
 	0: number;
@@ -40,11 +46,11 @@ export function value2(self: Offset): number {
 	return self[0];
 }
 export function scaled2(self: Offset, N: number): number {
-	return U32.Add.add(U32.Mul.mul(self[0], N), 1);
+	return U32.Add.add(U32.Mul.mul(self[0], N, panicSite1), 1, panicSite1);
 }
 export function padded2(self: Offset, N: number): number[] {
 	return Vec.fromFn(N, (index: number): number => {
-		return U32.Add.add(self[0], Result.unwrapOr(U32.tryCast(index, "usize"), 4294967295));
+		return U32.Add.add(self[0], Result.unwrapOr(U32.tryCast(index, "usize"), 4294967295), panicSite2);
 	});
 }
 export const impl1 = {
@@ -76,7 +82,7 @@ export function stepped<Self>(self: Self, STEP: number, TIMES: number, dictionar
 	"start"(arg0: Self): number;
 	"stepped"(arg0: Self, TIMES: number): number;
 }, drop0?: (value: Self) => void): number {
-	return U32.Add.add(dictionary1.start(self), U32.Mul.mul(STEP, TIMES));
+	return U32.Add.add(dictionary1.start(self), U32.Mul.mul(STEP, TIMES, panicSite3), panicSite4);
 }
 export function start(self: Plain): number {
 	return self[0];

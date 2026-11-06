@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, Bool, Fmt, Formatter, print, Vec, Mem, some, unwrapSome, panicLiteral, Option, Tuple, ref } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Isize, Bool, Fmt, Formatter, print, Vec, Mem, some, unwrapSome, panicLiteral, Option, Tuple, ref, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/issue_enum_references.rs", 90, 15);
 type Direction = "North" | "East" | "South" | "West";
 export function fmt(self: Direction, f: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = f;
@@ -348,7 +350,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	turn(Vec.indexMut(directions, 0));
+	turn(Vec.indexMut(directions, 0, panicSite0));
 	let v8!: Arguments;
 	const args15: [Direction[]] = [directions] satisfies [Direction[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(impl0).fmt)] satisfies Argument[];

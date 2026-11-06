@@ -1,8 +1,9 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, U8, F64, Char, Str, Fmt, format, print, unwinding, RefRecord } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, Formatter, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, I64, U8, F64, Char, Str, Fmt, format, print, Cmp, unwinding, RefRecord } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, Location } from "@rydshift/mirror";
 export function twice<
 	Self,
 	T
@@ -17,14 +18,14 @@ export function twice<
 	}, dictionary4: {
 		readonly clone: (value: T) => T;
 	}, dictionary5: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	}): string;
 }, dictionary3: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }, dictionary4: {
 	readonly clone: (value: T) => T;
 }, dictionary5: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: Self) => void): string {
 	let v!: string;
 	let v2!: Arguments;
@@ -151,8 +152,7 @@ export function pick<T>(self: Cat, first: T, second: T, drop0?: (value: T) => vo
 			{
 				let unwound = false;
 				try {
-					const ordering: Option<OrderingType> = U8.PartialOrd.partialCmp(self.lives, 5);
-					if (false || ordering === "Greater") {
+					if (Cmp.gt(U8.PartialOrd, self.lives, 5)) {
 						live = false;
 						return first;
 					} else {
@@ -217,7 +217,7 @@ export const impl0 = {
 	}, dictionary2: {
 		readonly clone: (value: T) => T;
 	}, dictionary3: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	}): string => {
 		return twice<Cat, T>(arg0, arg1, impl0, dictionary1, dictionary2, dictionary3);
 	}
@@ -331,7 +331,7 @@ export function twice2<T>(self: Robot, detail: T, dictionary1: {
 }, dictionary2: {
 	readonly clone: (value: T) => T;
 }, dictionary3: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): string {
 	let v!: string;
 	let v2!: Arguments;
@@ -382,7 +382,7 @@ export const impl1 = {
 	}, dictionary2: {
 		readonly clone: (value: T) => T;
 	}, dictionary3: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	}): string => {
 		return twice2(arg0, arg1, dictionary1, dictionary2, dictionary3);
 	}
@@ -398,7 +398,7 @@ function show<D>(subject: D, number_: bigint, dictionary1: {
 	}, dictionary4: {
 		readonly clone: (value: T) => T;
 	}, dictionary5: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	}): string;
 }, drop0?: (value: D) => void): string {
 	let v!: string;

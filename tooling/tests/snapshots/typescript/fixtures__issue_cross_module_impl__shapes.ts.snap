@@ -1,22 +1,26 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I64, U32, Fmt, format } from "@rydshift/mirror";
-import type { Option, Result, Arguments, Argument, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+import "../fixtures.std-locations.ts";
+import { I64, U32, Fmt, format, Cmp, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
 import { Meter as Meter2 } from "./shapes.ts";
 import { FACTOR, bounded } from "./shapes/scaling.ts";
 import type { Level } from "./elsewhere.ts";
+const panicSite0 = Location.at("fixtures/src/issue_cross_module_impl.rs", 66, 29);
+const panicSite1 = Location.at("fixtures/src/issue_cross_module_impl.rs", 39, 25);
+const panicSite2 = Location.at("fixtures/src/issue_cross_module_impl.rs", 39, 17);
+const panicSite3 = Location.at("fixtures/src/issue_cross_module_impl.rs", 43, 17);
 export type Meter = {
 	reading: bigint;
 	calls: number;
 };
 export const Meter = {
 	level: function(self: Meter): Level {
-		const ordering: Option<OrderingType> = I64.PartialOrd.partialCmp(self.reading, 10n);
-		if (false || ordering === "Greater") {
+		if (Cmp.gt(I64.PartialOrd, self.reading, 10n)) {
 			return ({
 				tag: "High",
-				0: I64.sub(self.reading, 10n)
+				0: I64.sub(self.reading, 10n, panicSite0)
 			} satisfies Level) as Level;
 		} else {
 			return ({ tag: "Low" } satisfies Level) as Level;
@@ -65,10 +69,10 @@ export const Meter = {
 		return v;
 	},
 	scaled: function(self: Meter): bigint {
-		return I64.Add.add(bounded(I64.Mul.mul(self.reading, FACTOR())), I64.cast(self.calls, "u32"));
+		return I64.Add.add(bounded(I64.Mul.mul(self.reading, FACTOR(), panicSite1)), I64.cast(self.calls, "u32"), panicSite2);
 	},
 	read: function(self: Meter): bigint {
-		self.calls = U32.add(self.calls, 1);
+		self.calls = U32.add(self.calls, 1, panicSite3);
 		return self.reading;
 	},
 	zero: function(): Meter {

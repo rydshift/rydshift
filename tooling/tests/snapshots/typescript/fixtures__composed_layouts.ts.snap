@@ -1,8 +1,35 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Isize, U8, U16, U32, U64, Usize, Bool, Fmt, Formatter, print, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, deref, Cell, Ordering, Iter, Layouts } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { Isize, U8, U16, U32, U64, Usize, Bool, Fmt, Formatter, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, deref, Cell, Ordering, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, SortLayout, ArrayIter, MapIter, EnumerateIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/composed_layouts.rs", 73, 17);
+const panicSite1 = Location.at("fixtures/src/composed_layouts.rs", 73, 24);
+const panicSite2 = Location.at("fixtures/src/composed_layouts.rs", 73, 39);
+const panicSite3 = Location.at("fixtures/src/composed_layouts.rs", 80, 17);
+const panicSite4 = Location.at("fixtures/src/composed_layouts.rs", 80, 39);
+const panicSite5 = Location.at("fixtures/src/composed_layouts.rs", 102, 62);
+const panicSite6 = Location.at("fixtures/src/composed_layouts.rs", 102, 75);
+const panicSite7 = Location.at("fixtures/src/composed_layouts.rs", 109, 14);
+const panicSite8 = Location.at("fixtures/src/composed_layouts.rs", 110, 22);
+const panicSite9 = Location.at("fixtures/src/composed_layouts.rs", 111, 28);
+const panicSite10 = Location.at("fixtures/src/composed_layouts.rs", 122, 16);
+const panicSite11 = Location.at("fixtures/src/composed_layouts.rs", 123, 34);
+const panicSite12 = Location.at("fixtures/src/composed_layouts.rs", 125, 37);
+const panicSite13 = Location.at("fixtures/src/composed_layouts.rs", 134, 35);
+const panicSite14 = Location.at("fixtures/src/composed_layouts.rs", 134, 59);
+const panicSite15 = Location.at("fixtures/src/composed_layouts.rs", 178, 35);
+const panicSite16 = Location.at("fixtures/src/composed_layouts.rs", 186, 37);
+const panicSite17 = Location.at("fixtures/src/composed_layouts.rs", 187, 44);
+const panicSite18 = Location.at("fixtures/src/composed_layouts.rs", 188, 40);
+const panicSite19 = Location.at("fixtures/src/composed_layouts.rs", 193, 55);
+const panicSite20 = Location.at("fixtures/src/composed_layouts.rs", 194, 49);
+const panicSite21 = Location.at("fixtures/src/composed_layouts.rs", 195, 48);
+const panicSite22 = Location.at("fixtures/src/composed_layouts.rs", 197, 43);
+const panicSite23 = Location.at("fixtures/src/composed_layouts.rs", 197, 54);
+const panicSite24 = Location.at("fixtures/src/composed_layouts.rs", 200, 29);
+const panicSite25 = Location.at("fixtures/src/composed_layouts.rs", 206, 37);
 function dropGlue0<
 	K,
 	V
@@ -379,17 +406,17 @@ export function impl22<T>(dictionary1: {
 	return record;
 }
 export function clone4<T>(self: Tagged<T>, dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): Tagged<T> {
 	return {
 		tag: Bool.Clone.clone(self.tag),
-		value: dictionary1.clone(self.value)
+		value: dictionary1.clone(self.value, panicSite0)
 	} satisfies Tagged<T>;
 }
 export function impl23<T>(dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): {
-	readonly clone: (value: Tagged<T>) => Tagged<T>;
+	readonly clone: (value: Tagged<T>, at?: Location) => Tagged<T>;
 } {
 	const record = { clone: (arg0: Tagged<T>) => {
 		return clone4<T>(arg0, dictionary1, drop0);
@@ -397,14 +424,14 @@ export function impl23<T>(dictionary1: {
 	return record;
 }
 export function eq4<T>(self: Tagged<T>, other: Tagged<T>, dictionary1: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): boolean {
-	return Bool.PartialEq.eq(self.tag, other.tag) && dictionary1.eq(self.value, other.value);
+	return Bool.PartialEq.eq(self.tag, other.tag) && dictionary1.eq(self.value, other.value, panicSite1);
 }
 export function impl25<T>(dictionary1: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): {
-	readonly eq: (left: Tagged<T>, right: Tagged<T>) => boolean;
+	readonly eq: (left: Tagged<T>, right: Tagged<T>, at?: Location) => boolean;
 } {
 	const record = { eq: (arg0: Tagged<T>, arg1: Tagged<T>) => {
 		return eq4<T>(arg0, arg1, dictionary1, drop0);
@@ -412,20 +439,20 @@ export function impl25<T>(dictionary1: {
 	return record;
 }
 export function assertFieldsAreEq3<T>(self: Tagged<T>, dictionary2: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): undefined {
 	return;
 }
 export function partialCmp4<T>(self: Tagged<T>, other: Tagged<T>, dictionary1: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary2: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): Option<OrderingType> {
 	let patternValue: Option<OrderingType> = Bool.PartialOrd.partialCmp(self.tag, other.tag);
 	let matched: boolean = false;
 	if (!matched && true && patternValue !== null && true && patternValue === Ordering.Equal) {
 		matched = true;
-		return dictionary1.partialCmp(self.value, other.value);
+		return dictionary1.partialCmp(self.value, other.value, panicSite2);
 	}
 	let cmp6!: Option<OrderingType>;
 	if (!matched && (cmp6 = patternValue, true)) {
@@ -435,11 +462,11 @@ export function partialCmp4<T>(self: Tagged<T>, other: Tagged<T>, dictionary1: {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function impl27<T>(dictionary1: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary2: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): {
-	readonly partialCmp: (left: Tagged<T>, right: Tagged<T>) => Option<OrderingType>;
+	readonly partialCmp: (left: Tagged<T>, right: Tagged<T>, at?: Location) => Option<OrderingType>;
 } {
 	const record = { partialCmp: (arg0: Tagged<T>, arg1: Tagged<T>) => {
 		return partialCmp4<T>(arg0, arg1, dictionary1, dictionary2, drop0);
@@ -449,9 +476,9 @@ export function impl27<T>(dictionary1: {
 export function cmp4<T>(self: Tagged<T>, other: Tagged<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): OrderingType {
 	let patternValue: OrderingType = Bool.Ord.cmp(self.tag, other.tag);
 	let matched: boolean = false;
@@ -469,9 +496,9 @@ export function cmp4<T>(self: Tagged<T>, other: Tagged<T>, dictionary1: {
 export function impl28<T>(dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): {
 	readonly cmp: (left: Tagged<T>, right: Tagged<T>) => OrderingType;
 } {
@@ -532,9 +559,9 @@ export function clone5<
 	L,
 	R
 >(self: Either<L, R>, dictionary2: {
-	readonly clone: (value: L) => L;
+	readonly clone: (value: L, at?: Location) => L;
 }, dictionary3: {
-	readonly clone: (value: R) => R;
+	readonly clone: (value: R, at?: Location) => R;
 }, drop0?: (value: L) => void, drop1?: (value: R) => void): Either<L, R> {
 	let matched: boolean = false;
 	let __self0!: L;
@@ -542,14 +569,14 @@ export function clone5<
 		matched = true;
 		return ({
 			tag: "Left",
-			0: dictionary2.clone(__self0)
+			0: dictionary2.clone(__self0, panicSite3)
 		} satisfies Either<L, R>) as Either<L, R>;
 	}
 	let __self0_2!: R;
 	let __self1!: number;
 	if (!matched && true && self.tag === "Right" && (__self0_2 = self[0], true) && (__self1 = self[1], true)) {
 		matched = true;
-		const held: R = dictionary3.clone(__self0_2);
+		const held: R = dictionary3.clone(__self0_2, panicSite3);
 		let s!: number;
 		let live = true;
 		{
@@ -589,11 +616,11 @@ export function impl30<
 	L,
 	R
 >(dictionary2: {
-	readonly clone: (value: L) => L;
+	readonly clone: (value: L, at?: Location) => L;
 }, dictionary3: {
-	readonly clone: (value: R) => R;
+	readonly clone: (value: R, at?: Location) => R;
 }, drop0?: (value: L) => void, drop1?: (value: R) => void): {
-	readonly clone: (value: Either<L, R>) => Either<L, R>;
+	readonly clone: (value: Either<L, R>, at?: Location) => Either<L, R>;
 } {
 	const record = { clone: (arg0: Either<L, R>) => {
 		return clone5<L, R>(arg0, dictionary2, dictionary3, drop0, drop1);
@@ -604,9 +631,9 @@ export function eq5<
 	L,
 	R
 >(self: Either<L, R>, other: Either<L, R>, dictionary2: {
-	readonly eq: (left: L, right: L) => boolean;
+	readonly eq: (left: L, right: L, at?: Location) => boolean;
 }, dictionary3: {
-	readonly eq: (left: R, right: R) => boolean;
+	readonly eq: (left: R, right: R, at?: Location) => boolean;
 }, drop0?: (value: L) => void, drop1?: (value: R) => void): boolean {
 	const enum_: Either<L, R> = self;
 	const s: number = enum_.tag === "Left" ? 0 : 1;
@@ -624,11 +651,11 @@ export function eq5<
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Left" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Left" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = dictionary2.eq(__self0, __arg10);
+			v = RefRecord.sharedPartialEq(dictionary2).eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Right" && (__self0_2 = patternValue[0][0], true) && (__self1 = patternValue[0][1], true) && true && patternValue[1].tag === "Right" && (__arg10_2 = patternValue[1][0], true) && (__arg11 = patternValue[1][1], true)) {
 			matched = true;
-			v = U8.PartialEq.eq(__self1, __arg11) && dictionary3.eq(__self0_2, __arg10_2);
+			v = RefRecord.sharedPartialEq(U8.PartialEq).eq(__self1, __arg11) && RefRecord.sharedPartialEq(dictionary3).eq(__self0_2, __arg10_2);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -645,11 +672,11 @@ export function impl32<
 	L,
 	R
 >(dictionary2: {
-	readonly eq: (left: L, right: L) => boolean;
+	readonly eq: (left: L, right: L, at?: Location) => boolean;
 }, dictionary3: {
-	readonly eq: (left: R, right: R) => boolean;
+	readonly eq: (left: R, right: R, at?: Location) => boolean;
 }, drop0?: (value: L) => void, drop1?: (value: R) => void): {
-	readonly eq: (left: Either<L, R>, right: Either<L, R>) => boolean;
+	readonly eq: (left: Either<L, R>, right: Either<L, R>, at?: Location) => boolean;
 } {
 	const record = { eq: (arg0: Either<L, R>, arg1: Either<L, R>) => {
 		return eq5<L, R>(arg0, arg1, dictionary2, dictionary3, drop0, drop1);
@@ -660,9 +687,9 @@ export function assertFieldsAreEq4<
 	L,
 	R
 >(self: Either<L, R>, dictionary3: {
-	readonly eq: (left: L, right: L) => boolean;
+	readonly eq: (left: L, right: L, at?: Location) => boolean;
 }, dictionary5: {
-	readonly eq: (left: R, right: R) => boolean;
+	readonly eq: (left: R, right: R, at?: Location) => boolean;
 }, drop0?: (value: L) => void, drop1?: (value: R) => void): undefined {
 	return;
 }
@@ -670,13 +697,13 @@ export function partialCmp5<
 	L,
 	R
 >(self: Either<L, R>, other: Either<L, R>, dictionary2: {
-	readonly partialCmp: (left: L, right: L) => Option<OrderingType>;
+	readonly partialCmp: (left: L, right: L, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: L, right: L) => boolean;
+	readonly eq: (left: L, right: L, at?: Location) => boolean;
 }, dictionary4: {
-	readonly partialCmp: (left: R, right: R) => Option<OrderingType>;
+	readonly partialCmp: (left: R, right: R, at?: Location) => Option<OrderingType>;
 }, dictionary5: {
-	readonly eq: (left: R, right: R) => boolean;
+	readonly eq: (left: R, right: R, at?: Location) => boolean;
 }, drop0?: (value: L) => void, drop1?: (value: R) => void): Option<OrderingType> {
 	let patternValue: [Either<L, R>, Either<L, R>] = [self, other] satisfies [Either<L, R>, Either<L, R>];
 	let matched: boolean = false;
@@ -684,7 +711,7 @@ export function partialCmp5<
 	let __arg10!: L;
 	if (!matched && true && true && patternValue[0].tag === "Left" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Left" && (__arg10 = patternValue[1][0], true)) {
 		matched = true;
-		return dictionary2.partialCmp(__self0, __arg10);
+		return dictionary2.partialCmp(__self0, __arg10, panicSite4);
 	}
 	let __self0_2!: R;
 	let __self1!: number;
@@ -692,7 +719,7 @@ export function partialCmp5<
 	let __arg11!: number;
 	if (!matched && true && true && patternValue[0].tag === "Right" && (__self0_2 = patternValue[0][0], true) && (__self1 = patternValue[0][1], true) && true && patternValue[1].tag === "Right" && (__arg10_2 = patternValue[1][0], true) && (__arg11 = patternValue[1][1], true)) {
 		matched = true;
-		let patternValue2: Option<OrderingType> = dictionary4.partialCmp(__self0_2, __arg10_2);
+		let patternValue2: Option<OrderingType> = dictionary4.partialCmp(__self0_2, __arg10_2, panicSite4);
 		let matched2: boolean = false;
 		if (!matched2 && true && patternValue2 !== null && true && patternValue2 === Ordering.Equal) {
 			matched2 = true;
@@ -718,15 +745,15 @@ export function impl34<
 	L,
 	R
 >(dictionary2: {
-	readonly partialCmp: (left: L, right: L) => Option<OrderingType>;
+	readonly partialCmp: (left: L, right: L, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: L, right: L) => boolean;
+	readonly eq: (left: L, right: L, at?: Location) => boolean;
 }, dictionary4: {
-	readonly partialCmp: (left: R, right: R) => Option<OrderingType>;
+	readonly partialCmp: (left: R, right: R, at?: Location) => Option<OrderingType>;
 }, dictionary5: {
-	readonly eq: (left: R, right: R) => boolean;
+	readonly eq: (left: R, right: R, at?: Location) => boolean;
 }, drop0?: (value: L) => void, drop1?: (value: R) => void): {
-	readonly partialCmp: (left: Either<L, R>, right: Either<L, R>) => Option<OrderingType>;
+	readonly partialCmp: (left: Either<L, R>, right: Either<L, R>, at?: Location) => Option<OrderingType>;
 } {
 	const record = { partialCmp: (arg0: Either<L, R>, arg1: Either<L, R>) => {
 		return partialCmp5<L, R>(arg0, arg1, dictionary2, dictionary3, dictionary4, dictionary5, drop0, drop1);
@@ -739,15 +766,15 @@ export function cmp5<
 >(self: Either<L, R>, other: Either<L, R>, dictionary2: {
 	readonly cmp: (left: L, right: L) => OrderingType;
 }, dictionary3: {
-	readonly partialCmp: (left: L, right: L) => Option<OrderingType>;
+	readonly partialCmp: (left: L, right: L, at?: Location) => Option<OrderingType>;
 }, dictionary4: {
-	readonly eq: (left: L, right: L) => boolean;
+	readonly eq: (left: L, right: L, at?: Location) => boolean;
 }, dictionary5: {
 	readonly cmp: (left: R, right: R) => OrderingType;
 }, dictionary6: {
-	readonly partialCmp: (left: R, right: R) => Option<OrderingType>;
+	readonly partialCmp: (left: R, right: R, at?: Location) => Option<OrderingType>;
 }, dictionary7: {
-	readonly eq: (left: R, right: R) => boolean;
+	readonly eq: (left: R, right: R, at?: Location) => boolean;
 }, drop0?: (value: L) => void, drop1?: (value: R) => void): OrderingType {
 	let patternValue: [Either<L, R>, Either<L, R>] = [self, other] satisfies [Either<L, R>, Either<L, R>];
 	let matched: boolean = false;
@@ -791,15 +818,15 @@ export function impl35<
 >(dictionary2: {
 	readonly cmp: (left: L, right: L) => OrderingType;
 }, dictionary3: {
-	readonly partialCmp: (left: L, right: L) => Option<OrderingType>;
+	readonly partialCmp: (left: L, right: L, at?: Location) => Option<OrderingType>;
 }, dictionary4: {
-	readonly eq: (left: L, right: L) => boolean;
+	readonly eq: (left: L, right: L, at?: Location) => boolean;
 }, dictionary5: {
 	readonly cmp: (left: R, right: R) => OrderingType;
 }, dictionary6: {
-	readonly partialCmp: (left: R, right: R) => Option<OrderingType>;
+	readonly partialCmp: (left: R, right: R, at?: Location) => Option<OrderingType>;
 }, dictionary7: {
-	readonly eq: (left: R, right: R) => boolean;
+	readonly eq: (left: R, right: R, at?: Location) => boolean;
 }, drop0?: (value: L) => void, drop1?: (value: R) => void): {
 	readonly cmp: (left: Either<L, R>, right: Either<L, R>) => OrderingType;
 } {
@@ -867,21 +894,21 @@ function built<
 >(keys2: K[], values: V[], dictionary2: {
 	readonly cmp: (left: K, right: K) => OrderingType;
 }, dictionary3: {
-	readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+	readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 }, dictionary4: {
-	readonly eq: (left: K, right: K) => boolean;
+	readonly eq: (left: K, right: K, at?: Location) => boolean;
 }, dictionary5: {
-	readonly clone: (value: K) => K;
+	readonly clone: (value: K, at?: Location) => K;
 }, dictionary6: {
 	readonly fmt: (value: K, formatter: Formatter) => unknown;
 }, dictionary7: {
 	readonly cmp: (left: V, right: V) => OrderingType;
 }, dictionary8: {
-	readonly partialCmp: (left: V, right: V) => Option<OrderingType>;
+	readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
 }, dictionary9: {
-	readonly eq: (left: V, right: V) => boolean;
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
 }, dictionary10: {
-	readonly clone: (value: V) => V;
+	readonly clone: (value: V, at?: Location) => V;
 }, dictionary11: {
 	readonly fmt: (value: V, formatter: Formatter) => unknown;
 }, layout0: SortLayout, layout1: SortLayout, drop0?: (value: K) => void, drop1?: (value: V) => void): undefined {
@@ -898,13 +925,13 @@ function built<
 			}, Layouts.tuple([layout0, layout1]));
 			print(Fmt.compose(["\n"], [], []));
 			let arrays: K[][] = Iter.collectVec(Iter.map(Vec.iter(keys2), (key: K): K[] => {
-				const held: K = dictionary5.clone(key);
+				const held: K = dictionary5.clone(key, panicSite5);
 				let s!: K;
 				let live = true;
 				{
 					let unwound = false;
 					try {
-						s = dictionary5.clone(key);
+						s = dictionary5.clone(key, panicSite6);
 						live = false;
 					} catch (thrown) {
 						unwound = true;
@@ -940,10 +967,10 @@ function built<
 						let key2!: K;
 						const patternValue = parameter;
 						true && (index = patternValue[0], true) && (key2 = patternValue[1], true);
-						return Option.boolThen(!Usize.PartialEq.eq(Usize.rem(index, 4), 0), (): Tagged<K> => {
+						return Option.boolThen(Cmp.ne(Usize.PartialEq, Usize.rem(index, 4, panicSite7), 0), (): Tagged<K> => {
 							return {
-								tag: Usize.PartialEq.eq(Usize.rem(index, 3), 0),
-								value: dictionary5.clone(key2)
+								tag: Usize.PartialEq.eq(Usize.rem(index, 3, panicSite8), 0),
+								value: dictionary5.clone(key2, panicSite9)
 							} satisfies Tagged<K>;
 						});
 					}), (value: Option<Tagged<K>>): void => {
@@ -993,15 +1020,15 @@ function built<
 								let value!: V;
 								const patternValue2 = parameter2;
 								true && (index2 = patternValue2[0], true) && true && (key3 = patternValue2[1][0], true) && (value = patternValue2[1][1], true);
-								if (Usize.PartialEq.eq(Usize.rem(index2, 2), 0)) {
+								if (Usize.PartialEq.eq(Usize.rem(index2, 2, panicSite10), 0)) {
 									return ({
 										tag: "Left",
-										0: dictionary5.clone(key3)
+										0: dictionary5.clone(key3, panicSite11)
 									} satisfies Either<K, V>) as Either<K, V>;
 								} else {
 									return ({
 										tag: "Right",
-										0: dictionary10.clone(value),
+										0: dictionary10.clone(value, panicSite12),
 										1: 3
 									} satisfies Either<K, V>) as Either<K, V>;
 								}
@@ -1037,13 +1064,13 @@ function built<
 										let value2!: V;
 										const patternValue3 = parameter3;
 										true && (key4 = patternValue3[0], true) && (value2 = patternValue3[1], true);
-										const held2: [K, number] = [dictionary5.clone(key4), 1] satisfies [K, number];
+										const held2: [K, number] = [dictionary5.clone(key4, panicSite13), 1] satisfies [K, number];
 										let s2!: Option<V>;
 										let live2 = true;
 										{
 											let unwound2 = false;
 											try {
-												s2 = some(dictionary10.clone(value2));
+												s2 = some(dictionary10.clone(value2, panicSite14));
 												live2 = false;
 											} catch (thrown2) {
 												unwound2 = true;
@@ -1270,25 +1297,25 @@ export function arrangeWith<
 >(self: T[], extra: U[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, dictionary4: {
 	readonly clone: (value: T) => T;
 }, dictionary5: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, dictionary6: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }, dictionary8: {
 	readonly cmp: (left: U, right: U) => OrderingType;
 }, dictionary9: {
-	readonly partialCmp: (left: U, right: U) => Option<OrderingType>;
+	readonly partialCmp: (left: U, right: U, at?: Location) => Option<OrderingType>;
 }, dictionary10: {
-	readonly eq: (left: U, right: U) => boolean;
+	readonly eq: (left: U, right: U, at?: Location) => boolean;
 }, dictionary11: {
 	readonly clone: (value: U) => U;
 }, dictionary12: {
-	readonly clone: (value: U) => U;
+	readonly clone: (value: U, at?: Location) => U;
 }, dictionary13: {
 	readonly fmt: (value: U, formatter: Formatter) => unknown;
 }, layout0: SortLayout, layout1: SortLayout): undefined {
@@ -1335,26 +1362,26 @@ export function arrangeWith<
 export function impl36<T>(dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, dictionary4: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, dictionary5: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, dictionary6: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }, layout0: SortLayout): {
 	"arrangeWith"<U>(arg0: T[] | Ref<T[]>, arg1: U[], dictionary3: {
 		readonly cmp: (left: U, right: U) => OrderingType;
 	}, dictionary4: {
-		readonly partialCmp: (left: U, right: U) => Option<OrderingType>;
+		readonly partialCmp: (left: U, right: U, at?: Location) => Option<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: U, right: U) => boolean;
+		readonly eq: (left: U, right: U, at?: Location) => boolean;
 	}, dictionary6: {
 		readonly clone: (value: U) => U;
 	}, dictionary7: {
-		readonly clone: (value: U) => U;
+		readonly clone: (value: U, at?: Location) => U;
 	}, dictionary8: {
 		readonly fmt: (value: U, formatter: Formatter) => unknown;
 	}, required0: SortLayout): undefined;
@@ -1362,13 +1389,13 @@ export function impl36<T>(dictionary1: {
 	const record = { arrangeWith: <U>(arg0: T[] | Ref<T[]>, arg1: U[], dictionary8: {
 		readonly cmp: (left: U, right: U) => OrderingType;
 	}, dictionary9: {
-		readonly partialCmp: (left: U, right: U) => Option<OrderingType>;
+		readonly partialCmp: (left: U, right: U, at?: Location) => Option<OrderingType>;
 	}, dictionary10: {
-		readonly eq: (left: U, right: U) => boolean;
+		readonly eq: (left: U, right: U, at?: Location) => boolean;
 	}, dictionary11: {
 		readonly clone: (value: U) => U;
 	}, dictionary12: {
-		readonly clone: (value: U) => U;
+		readonly clone: (value: U, at?: Location) => U;
 	}, dictionary13: {
 		readonly fmt: (value: U, formatter: Formatter) => unknown;
 	}, required0: SortLayout): undefined => {
@@ -1383,26 +1410,26 @@ function arranged<
 	"arrangeWith"<U>(arg0: A | Ref<A>, arg1: U[], dictionary3: {
 		readonly cmp: (left: U, right: U) => OrderingType;
 	}, dictionary4: {
-		readonly partialCmp: (left: U, right: U) => Option<OrderingType>;
+		readonly partialCmp: (left: U, right: U, at?: Location) => Option<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: U, right: U) => boolean;
+		readonly eq: (left: U, right: U, at?: Location) => boolean;
 	}, dictionary6: {
 		readonly clone: (value: U) => U;
 	}, dictionary7: {
-		readonly clone: (value: U) => U;
+		readonly clone: (value: U, at?: Location) => U;
 	}, dictionary8: {
 		readonly fmt: (value: U, formatter: Formatter) => unknown;
 	}, required0: SortLayout): undefined;
 }, dictionary3: {
 	readonly cmp: (left: U, right: U) => OrderingType;
 }, dictionary4: {
-	readonly partialCmp: (left: U, right: U) => Option<OrderingType>;
+	readonly partialCmp: (left: U, right: U, at?: Location) => Option<OrderingType>;
 }, dictionary5: {
-	readonly eq: (left: U, right: U) => boolean;
+	readonly eq: (left: U, right: U, at?: Location) => boolean;
 }, dictionary6: {
 	readonly clone: (value: U) => U;
 }, dictionary7: {
-	readonly clone: (value: U) => U;
+	readonly clone: (value: U, at?: Location) => U;
 }, dictionary8: {
 	readonly fmt: (value: U, formatter: Formatter) => unknown;
 }, layout0: SortLayout, drop0?: (value: A) => void): undefined {
@@ -1425,16 +1452,16 @@ export function sortedItems<
 	"sortedItems"(arg0: Self, dictionary3: {
 		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
 	}, dictionary4: {
-		readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+		readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}): Associated0[];
 	"sortedPositions"(arg0: Self, dictionary3: {
 		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
 	}, dictionary4: {
-		readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+		readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}): [number, Associated0][];
 	readonly Iterator: {
 		readonly next: (iterator: Self) => Option<Associated0>;
@@ -1449,9 +1476,9 @@ export function sortedItems<
 }, dictionary3: {
 	readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
 }, dictionary4: {
-	readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+	readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
 }, dictionary5: {
-	readonly eq: (left: Associated0, right: Associated0) => boolean;
+	readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 }, layout0: SortLayout, drop0?: (value: Self) => void): Associated0[] {
 	let live = true;
 	{
@@ -1520,16 +1547,16 @@ export function sortedPositions<
 	"sortedItems"(arg0: Self, dictionary3: {
 		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
 	}, dictionary4: {
-		readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+		readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}): Associated0[];
 	"sortedPositions"(arg0: Self, dictionary3: {
 		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
 	}, dictionary4: {
-		readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+		readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}): [number, Associated0][];
 	readonly Iterator: {
 		readonly next: (iterator: Self) => Option<Associated0>;
@@ -1544,9 +1571,9 @@ export function sortedPositions<
 }, dictionary3: {
 	readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
 }, dictionary4: {
-	readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+	readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
 }, dictionary5: {
-	readonly eq: (left: Associated0, right: Associated0) => boolean;
+	readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 }, layout0: SortLayout, drop0?: (value: Self) => void): [number, Associated0][] {
 	let live = true;
 	{
@@ -1573,7 +1600,7 @@ export function sortedPositions<
 								{
 									let unwound = false;
 									try {
-										const s: number = Usize.rem(index, 3);
+										const s: number = Usize.rem(index, 3, panicSite15);
 										live2 = false;
 										return [s, item] satisfies [number, Associated0];
 									} catch (thrown) {
@@ -1729,16 +1756,16 @@ export function impl37<
 	"sortedItems"(arg0: I, dictionary3: {
 		readonly cmp: (left: Associated1, right: Associated1) => OrderingType;
 	}, dictionary4: {
-		readonly partialCmp: (left: Associated1, right: Associated1) => Option<OrderingType>;
+		readonly partialCmp: (left: Associated1, right: Associated1, at?: Location) => Option<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: Associated1, right: Associated1) => boolean;
+		readonly eq: (left: Associated1, right: Associated1, at?: Location) => boolean;
 	}): Associated1[];
 	"sortedPositions"(arg0: I, dictionary3: {
 		readonly cmp: (left: Associated1, right: Associated1) => OrderingType;
 	}, dictionary4: {
-		readonly partialCmp: (left: Associated1, right: Associated1) => Option<OrderingType>;
+		readonly partialCmp: (left: Associated1, right: Associated1, at?: Location) => Option<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: Associated1, right: Associated1) => boolean;
+		readonly eq: (left: Associated1, right: Associated1, at?: Location) => boolean;
 	}): [number, Associated1][];
 	readonly Iterator: {
 		readonly next: (iterator: I) => Option<Associated1>;
@@ -1755,18 +1782,18 @@ export function impl37<
 		sortedItems: (arg0: I, dictionary2: {
 			readonly cmp: (left: Associated1, right: Associated1) => OrderingType;
 		}, dictionary3: {
-			readonly partialCmp: (left: Associated1, right: Associated1) => Option<OrderingType>;
+			readonly partialCmp: (left: Associated1, right: Associated1, at?: Location) => Option<OrderingType>;
 		}, dictionary4: {
-			readonly eq: (left: Associated1, right: Associated1) => boolean;
+			readonly eq: (left: Associated1, right: Associated1, at?: Location) => boolean;
 		}) => {
 			return sortedItems<I, Associated1>(arg0, supertrait0, record, dictionary2, dictionary3, dictionary4, layout0, drop0);
 		},
 		sortedPositions: (arg0: I, dictionary2: {
 			readonly cmp: (left: Associated1, right: Associated1) => OrderingType;
 		}, dictionary3: {
-			readonly partialCmp: (left: Associated1, right: Associated1) => Option<OrderingType>;
+			readonly partialCmp: (left: Associated1, right: Associated1, at?: Location) => Option<OrderingType>;
 		}, dictionary4: {
-			readonly eq: (left: Associated1, right: Associated1) => boolean;
+			readonly eq: (left: Associated1, right: Associated1, at?: Location) => boolean;
 		}) => {
 			return sortedPositions<I, Associated1>(arg0, supertrait0, record, dictionary2, dictionary3, dictionary4, layout0, drop0);
 		},
@@ -1776,7 +1803,7 @@ export function impl37<
 }
 export function main(): undefined {
 	const small: Logged[] = keys<Logged, (arg0: number) => Logged>((value: number): Logged => {
-		return { 0: U32.rem(value, 9) } satisfies Logged;
+		return { 0: U32.rem(value, 9, panicSite16) } satisfies Logged;
 	}, {
 		size: 4,
 		align: 4,
@@ -1786,7 +1813,7 @@ export function main(): undefined {
 		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
 	});
 	const wide: Wide[] = keys<Wide, (arg0: number) => Wide>((value2: number): Wide => {
-		const s: bigint = U64.cast(U32.rem(value2, 6), "u32");
+		const s: bigint = U64.cast(U32.rem(value2, 6, panicSite17), "u32");
 		const repeat: bigint = U64.cast(value2, "u32");
 		return {
 			0: s,
@@ -1804,7 +1831,7 @@ export function main(): undefined {
 	});
 	const counted: Counted[] = keys<Counted, (arg0: number) => Counted>((value3: number): Counted => {
 		return {
-			0: U32.rem(value3, 5),
+			0: U32.rem(value3, 5, panicSite18),
 			1: Cell.new(0)
 		} satisfies Counted;
 	}, {
@@ -1876,7 +1903,7 @@ export function main(): undefined {
 		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
 	});
 	let values: Logged[] = keys<Logged, (arg0: number) => Logged>((value4: number): Logged => {
-		return { 0: U32.rem(value4, 7) } satisfies Logged;
+		return { 0: U32.rem(value4, 7, panicSite19) } satisfies Logged;
 	}, {
 		size: 4,
 		align: 4,
@@ -1886,7 +1913,7 @@ export function main(): undefined {
 		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
 	});
 	arrangeWith<Logged, number>(values, keys<number, (arg0: number) => number>((value5: number): number => {
-		return U16.cast(U32.PartialEq.eq(U32.rem(value5, 3), 0), "bool");
+		return U16.cast(U32.PartialEq.eq(U32.rem(value5, 3, panicSite20), 0), "bool");
 	}, {
 		size: 2,
 		align: 2,
@@ -1910,7 +1937,7 @@ export function main(): undefined {
 		identity: "20eff0baf1c4a6b94cfebd6565ec4c14"
 	});
 	arranged<Logged[], Logged>(values, keys<Logged, (arg0: number) => Logged>((value6: number): Logged => {
-		return { 0: U32.rem(value6, 4) } satisfies Logged;
+		return { 0: U32.rem(value6, 4, panicSite21) } satisfies Logged;
 	}, {
 		size: 4,
 		align: 4,
@@ -1944,7 +1971,7 @@ export function main(): undefined {
 		identity: "9110c405939d5d41da31bd531a9a1255"
 	});
 	arranged<bigint[], number[]>(numbers, keys<number[], (arg0: number) => number[]>((value7: number): number[] => {
-		return [U32.rem(value7, 2), U32.rem(value7, 5)] satisfies number[];
+		return [U32.rem(value7, 2, panicSite22), U32.rem(value7, 5, panicSite23)] satisfies number[];
 	}, {
 		size: 8,
 		align: 4,
@@ -1969,7 +1996,7 @@ export function main(): undefined {
 	});
 	let v!: Arguments;
 	const args: [[number, Logged][]] = [sortedPositions(Vec.intoIter(keys<Logged, (arg0: number) => Logged>((value8: number): Logged => {
-		return { 0: U32.rem(value8, 6) } satisfies Logged;
+		return { 0: U32.rem(value8, 6, panicSite24) } satisfies Logged;
 	}, {
 		size: 4,
 		align: 4,
@@ -2028,7 +2055,7 @@ export function main(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [Option<[number, Wide]>] = [Vec.first(sortedPositions(Vec.intoIter(keys<Wide, (arg0: number) => Wide>((value9: number): Wide => {
-		const s2: bigint = U64.cast(U32.rem(value9, 4), "u32");
+		const s2: bigint = U64.cast(U32.rem(value9, 4, panicSite25), "u32");
 		const repeat2: bigint = 0n;
 		return {
 			0: s2,

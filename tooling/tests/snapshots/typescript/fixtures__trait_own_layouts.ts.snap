@@ -1,8 +1,15 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U32, Fmt, print, Vec, some, unwinding, Tuple, Iter, Layouts } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, U32, Fmt, print, Vec, some, unwinding, Tuple, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Formatter, OrderingType, FmtError, SortLayout, Glue } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/trait_own_layouts.rs", 86, 35);
+const panicSite1 = Location.at("fixtures/src/trait_own_layouts.rs", 97, 12);
+const panicSite2 = Location.at("fixtures/src/trait_own_layouts.rs", 108, 59);
+const panicSite3 = Location.at("fixtures/src/trait_own_layouts.rs", 112, 43);
+const panicSite4 = Location.at("fixtures/src/trait_own_layouts.rs", 117, 42);
+const panicSite5 = Location.at("fixtures/src/trait_own_layouts.rs", 128, 47);
 type Logged = {
 	0: number;
 };
@@ -82,26 +89,26 @@ export function ranked<
 	"ranked"<K>(arg0: Self, arg1: (arg0: number) => K, dictionary4: {
 		readonly cmp: (left: K, right: K) => OrderingType;
 	}, dictionary5: {
-		readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 	}, dictionary6: {
-		readonly eq: (left: K, right: K) => boolean;
+		readonly eq: (left: K, right: K, at?: Location) => boolean;
 	}, dictionary7: {
 		readonly clone: (value: K) => K;
 	}, dictionary8: {
-		readonly clone: (value: K) => K;
+		readonly clone: (value: K, at?: Location) => K;
 	}, dictionary9: {
 		readonly fmt: (value: K, formatter: Formatter) => unknown;
 	}, required0: SortLayout, drop1?: Glue<(arg0: number) => K>): [K, number][];
 }, dictionary4: {
 	readonly cmp: (left: K, right: K) => OrderingType;
 }, dictionary5: {
-	readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+	readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 }, dictionary6: {
-	readonly eq: (left: K, right: K) => boolean;
+	readonly eq: (left: K, right: K, at?: Location) => boolean;
 }, dictionary7: {
 	readonly clone: (value: K) => K;
 }, dictionary8: {
-	readonly clone: (value: K) => K;
+	readonly clone: (value: K, at?: Location) => K;
 }, dictionary9: {
 	readonly fmt: (value: K, formatter: Formatter) => unknown;
 }, layout0: SortLayout, drop0?: (value: Self) => void, drop1?: (value: F) => void): [K, number][] {
@@ -172,13 +179,13 @@ export const impl9 = {
 	>(arg0: Plain, arg1: F, dictionary2: {
 		readonly cmp: (left: K, right: K) => OrderingType;
 	}, dictionary3: {
-		readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 	}, dictionary4: {
-		readonly eq: (left: K, right: K) => boolean;
+		readonly eq: (left: K, right: K, at?: Location) => boolean;
 	}, dictionary5: {
 		readonly clone: (value: K) => K;
 	}, dictionary6: {
-		readonly clone: (value: K) => K;
+		readonly clone: (value: K, at?: Location) => K;
 	}, dictionary7: {
 		readonly fmt: (value: K, formatter: Formatter) => unknown;
 	}, required0: SortLayout, drop0?: (value: F) => void): [K, number][] => {
@@ -197,13 +204,13 @@ export function ranked2<
 >(self: Overriding, key: F, dictionary2: {
 	readonly cmp: (left: K, right: K) => OrderingType;
 }, dictionary3: {
-	readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+	readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 }, dictionary4: {
-	readonly eq: (left: K, right: K) => boolean;
+	readonly eq: (left: K, right: K, at?: Location) => boolean;
 }, dictionary5: {
 	readonly clone: (value: K) => K;
 }, dictionary6: {
-	readonly clone: (value: K) => K;
+	readonly clone: (value: K, at?: Location) => K;
 }, dictionary7: {
 	readonly fmt: (value: K, formatter: Formatter) => unknown;
 }, layout0: SortLayout, drop0?: (value: F) => void): [K, number][] {
@@ -269,13 +276,13 @@ export const impl10 = {
 	>(arg0: Overriding, arg1: F, dictionary2: {
 		readonly cmp: (left: K, right: K) => OrderingType;
 	}, dictionary3: {
-		readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 	}, dictionary4: {
-		readonly eq: (left: K, right: K) => boolean;
+		readonly eq: (left: K, right: K, at?: Location) => boolean;
 	}, dictionary5: {
 		readonly clone: (value: K) => K;
 	}, dictionary6: {
-		readonly clone: (value: K) => K;
+		readonly clone: (value: K, at?: Location) => K;
 	}, dictionary7: {
 		readonly fmt: (value: K, formatter: Formatter) => unknown;
 	}, required0: SortLayout, drop0?: (value: F) => void): [K, number][] => {
@@ -287,19 +294,19 @@ function throughBound<R>(ranking: R, dictionary1: {
 	"ranked"<K>(arg0: R, arg1: (arg0: number) => K, dictionary4: {
 		readonly cmp: (left: K, right: K) => OrderingType;
 	}, dictionary5: {
-		readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 	}, dictionary6: {
-		readonly eq: (left: K, right: K) => boolean;
+		readonly eq: (left: K, right: K, at?: Location) => boolean;
 	}, dictionary7: {
 		readonly clone: (value: K) => K;
 	}, dictionary8: {
-		readonly clone: (value: K) => K;
+		readonly clone: (value: K, at?: Location) => K;
 	}, dictionary9: {
 		readonly fmt: (value: K, formatter: Formatter) => unknown;
 	}, required0: SortLayout, drop1?: Glue<(arg0: number) => K>): [K, number][];
 }, drop0?: (value: R) => void): [Logged, number][] {
 	return dictionary1.ranked(ranking, (value: number): Logged => {
-		return { 0: U32.rem(value, 7) } satisfies Logged;
+		return { 0: U32.rem(value, 7, panicSite0) } satisfies Logged;
 	}, impl8, impl7, impl5, impl3, impl2, impl0, {
 		size: 4,
 		align: 4,
@@ -318,26 +325,26 @@ function handedOn<
 	"ranked"<K>(arg0: R, arg1: (arg0: number) => K, dictionary4: {
 		readonly cmp: (left: K, right: K) => OrderingType;
 	}, dictionary5: {
-		readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 	}, dictionary6: {
-		readonly eq: (left: K, right: K) => boolean;
+		readonly eq: (left: K, right: K, at?: Location) => boolean;
 	}, dictionary7: {
 		readonly clone: (value: K) => K;
 	}, dictionary8: {
-		readonly clone: (value: K) => K;
+		readonly clone: (value: K, at?: Location) => K;
 	}, dictionary9: {
 		readonly fmt: (value: K, formatter: Formatter) => unknown;
 	}, required0: SortLayout, drop1?: Glue<(arg0: number) => K>): [K, number][];
 }, dictionary4: {
 	readonly cmp: (left: K, right: K) => OrderingType;
 }, dictionary5: {
-	readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+	readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 }, dictionary6: {
-	readonly eq: (left: K, right: K) => boolean;
+	readonly eq: (left: K, right: K, at?: Location) => boolean;
 }, dictionary7: {
 	readonly clone: (value: K) => K;
 }, dictionary8: {
-	readonly clone: (value: K) => K;
+	readonly clone: (value: K, at?: Location) => K;
 }, dictionary9: {
 	readonly fmt: (value: K, formatter: Formatter) => unknown;
 }, layout0: SortLayout, drop0?: (value: R) => void, drop1?: (value: Parameter2) => void): [K, number][] {
@@ -370,7 +377,7 @@ function handedOn<
 	}
 }
 function bySix(value: number): Logged {
-	return { 0: U32.rem(value, 6) } satisfies Logged;
+	return { 0: U32.rem(value, 6, panicSite1) } satisfies Logged;
 }
 function values3(): number[] {
 	return [
@@ -400,7 +407,7 @@ export function main(): undefined {
 	const plain: Plain = { 0: values3() } satisfies Plain;
 	let v!: Arguments;
 	const args: [[Logged, number][]] = [ranked<Plain, Logged, (arg0: number) => Logged>(plain, (value: number): Logged => {
-		return { 0: U32.rem(value, 5) } satisfies Logged;
+		return { 0: U32.rem(value, 5, panicSite2) } satisfies Logged;
 	}, impl9, impl8, impl7, impl5, impl3, impl2, impl0, {
 		size: 4,
 		align: 4,
@@ -439,7 +446,7 @@ export function main(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [[[Logged, number], number][]] = [handedOn<Plain, [Logged, number], (arg0: number) => [Logged, number]>(plain, (value2: number): [Logged, number] => {
-		return [{ 0: U32.rem(value2, 3) } satisfies Logged, U8.cast(value2, "u32")] satisfies [Logged, number];
+		return [{ 0: U32.rem(value2, 3, panicSite3) } satisfies Logged, U8.cast(value2, "u32")] satisfies [Logged, number];
 	}, impl9, Tuple.Ord<[Logged, number]>([impl8, U8.Ord]), Tuple.PartialOrd<[Logged, number]>([impl7, U8.PartialOrd]), Tuple.PartialEq<[Logged, number]>([impl5, U8.PartialEq]), Tuple.Clone<[Logged, number]>([impl3, U8.Clone]), Tuple.Clone<[Logged, number]>([impl2, U8.Clone]), Tuple.Debug<[Logged, number]>([impl0, U8.Debug]), {
 		size: 8,
 		align: 4,
@@ -464,7 +471,7 @@ export function main(): undefined {
 	const overriding: Overriding = { 0: values3() } satisfies Overriding;
 	let v4!: Arguments;
 	const args7: [[Logged, number][]] = [ranked2<Logged, (arg0: number) => Logged>(overriding, (value3: number): Logged => {
-		return { 0: U32.rem(value3, 4) } satisfies Logged;
+		return { 0: U32.rem(value3, 4, panicSite4) } satisfies Logged;
 	}, impl8, impl7, impl5, impl3, impl2, impl0, {
 		size: 4,
 		align: 4,
@@ -528,7 +535,7 @@ export function main(): undefined {
 	print(v6);
 	let v7!: Arguments;
 	const args13: [[Logged, number][]] = [handedOn<Overriding, Logged, (arg0: number) => Logged>(overriding, (value4: number): Logged => {
-		return { 0: U32.div(value4, 3) } satisfies Logged;
+		return { 0: U32.div(value4, 3, panicSite5) } satisfies Logged;
 	}, impl10, impl8, impl7, impl5, impl3, impl2, impl0, {
 		size: 4,
 		align: 4,

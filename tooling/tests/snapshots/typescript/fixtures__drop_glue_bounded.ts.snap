@@ -1,8 +1,9 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { I32, U8, U32, F64, Char, Str, Fmt, Destructor, format, print, Vec, panicLiteral, unwinding, continued, continueUnwinding, Range, fieldRef, RefRecord, Reverse, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, Location } from "@rydshift/mirror";
 function dropGlue0<T>(value: Guard<T>, drop0?: (value: T) => void): void {
 	let failure!: unknown;
 	try {
@@ -348,7 +349,7 @@ function genericGuard<T>(value: T, dictionary1: {
 function genericHolder<T>(value: T, dictionary1: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): Holder<T> {
 	let live = true;
 	{

@@ -1,21 +1,34 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, F64, Str, Fmt, format, print, Vec, some, panicLiteral, Iter } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, F64, Str, Fmt, format, print, Vec, Cmp, some, panicLiteral, Iter, Location } from "@rydshift/mirror";
+import type { Option, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/assignment_operations.rs", 15, 5);
+const panicSite1 = Location.at("fixtures/src/assignment_operations.rs", 16, 5);
+const panicSite2 = Location.at("fixtures/src/assignment_operations.rs", 17, 5);
+const panicSite3 = Location.at("fixtures/src/assignment_operations.rs", 18, 5);
+const panicSite4 = Location.at("fixtures/src/assignment_operations.rs", 19, 5);
+const panicSite5 = Location.at("fixtures/src/assignment_operations.rs", 22, 20);
+const panicSite6 = Location.at("fixtures/src/assignment_operations.rs", 22, 5);
+const panicSite7 = Location.at("fixtures/src/assignment_operations.rs", 24, 40);
+const panicSite8 = Location.at("fixtures/src/assignment_operations.rs", 24, 25);
+const panicSite9 = Location.at("fixtures/src/assignment_operations.rs", 66, 9);
+const panicSite10 = Location.at("fixtures/src/assignment_operations.rs", 118, 44);
+const panicSite11 = Location.at("fixtures/src/assignment_operations.rs", 165, 30);
 export function testAssignmentOperators(counterValue: number, incrementAmount: number): number {
 	let totalScore: number = 0;
 	let bonusPoints: number = 10;
 	let _multiplierRate: number = 1.5;
 	let remainingLives: number = 3;
-	totalScore = I32.add(totalScore, incrementAmount);
-	bonusPoints = I32.sub(bonusPoints, 2);
-	counterValue = I32.mul(counterValue, 3);
-	remainingLives = I32.div(remainingLives, 2);
-	totalScore = I32.rem(totalScore, 100);
-	totalScore = I32.add(totalScore, I32.Add.add(I32.Mul.mul(bonusPoints, 2), incrementAmount));
+	totalScore = I32.add(totalScore, incrementAmount, panicSite0);
+	bonusPoints = I32.sub(bonusPoints, 2, panicSite1);
+	counterValue = I32.mul(counterValue, 3, panicSite2);
+	remainingLives = I32.div(remainingLives, 2, panicSite3);
+	totalScore = I32.rem(totalScore, 100, panicSite4);
+	totalScore = I32.add(totalScore, I32.Add.add(I32.Mul.mul(bonusPoints, 2, panicSite5), incrementAmount, panicSite5), panicSite6);
 	_multiplierRate = _multiplierRate * (counterValue / 10);
-	const _unusedBonus: number = I32.sub(bonusPoints, I32.Mul.mul(I32.Add.add(remainingLives, 1), 2));
+	const _unusedBonus: number = I32.sub(bonusPoints, I32.Mul.mul(I32.Add.add(remainingLives, 1, panicSite7), 2, panicSite7), panicSite8);
 	return totalScore;
 }
 export function calculateComplexMath(baseValue: number, powerFactor: number, adjustmentRate: number): number {
@@ -45,7 +58,7 @@ export const CalculationState = {
 		} satisfies CalculationState;
 	},
 	performCalculation: function(self: CalculationState, inputValue: number, operationType: number): number {
-		self.operationCount = I32.add(self.operationCount, 1);
+		self.operationCount = I32.add(self.operationCount, 1, panicSite9);
 		const previousValue: number = self.currentValue;
 		let matched: boolean = false;
 		if (!matched && operationType === 1) {
@@ -66,7 +79,7 @@ export const CalculationState = {
 		}
 		if (!matched && operationType === 4) {
 			matched = true;
-			if (!F64.PartialEq.eq(inputValue, 0)) {
+			if (Cmp.ne(F64.PartialEq, inputValue, 0)) {
 				self.currentValue = self.currentValue / inputValue;
 				self.currentValue = self.currentValue - .1;
 			}
@@ -87,16 +100,12 @@ export const CalculationState = {
 	applyPercentageChange: function(self: CalculationState, percentageValue: number): undefined {
 		const changeAmount: number = F64.Mul.mul(self.currentValue, percentageValue / 100);
 		self.currentValue = self.currentValue + changeAmount;
-		const ordering: Option<OrderingType> = F64.PartialOrd.partialCmp(self.currentValue, 1e3);
-		if (false || ordering === "Greater") {
+		if (Cmp.gt(F64.PartialOrd, self.currentValue, 1e3)) {
 			self.currentValue = self.currentValue * .95;
 			return;
-		} else {
-			const ordering2: Option<OrderingType> = F64.PartialOrd.partialCmp(self.currentValue, 10);
-			if (false || ordering2 === "Less") {
-				self.currentValue = self.currentValue + 5;
-				return;
-			}
+		} else if (Cmp.lt(F64.PartialOrd, self.currentValue, 10)) {
+			self.currentValue = self.currentValue + 5;
+			return;
 		}
 	},
 	getWeightedAverage: function(self: CalculationState, otherValues: number[], weightFactors: number[]): number {
@@ -108,17 +117,15 @@ export const CalculationState = {
 			let value!: number;
 			const patternValue = item2;
 			true && (i = patternValue[0], true) && (value = patternValue[1], true);
-			const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(i, Vec.len(weightFactors));
-			if (false || ordering === "Less") {
-				const weight: number = Vec.index(weightFactors, i);
+			if (Cmp.lt(Usize.PartialOrd, i, Vec.len(weightFactors))) {
+				const weight: number = Vec.index(weightFactors, i, panicSite10);
 				totalWeighted = totalWeighted + value * weight;
 				totalWeights = totalWeights + weight;
 			}
 		}
 		totalWeighted = totalWeighted + F64.Mul.mul(self.currentValue, 2);
 		totalWeights = totalWeights + 2;
-		const ordering2: Option<OrderingType> = F64.PartialOrd.partialCmp(totalWeights, 0);
-		if (false || ordering2 === "Greater") {
+		if (Cmp.gt(F64.PartialOrd, totalWeights, 0)) {
 			return totalWeighted / totalWeights;
 		} else {
 			return self.currentValue;
@@ -142,7 +149,7 @@ export function demonstrateTypeCasting(integerValue: number, floatValue: number,
 	const intToFloat: number = integerValue;
 	const floatToInt: number = I32.cast(floatValue, "f64");
 	const calculationResult: number = F64.Mul.mul(F64.Add.add(intToFloat, floatValue), 2);
-	const mixedCalculation: number = I32.Add.add(integerValue, floatToInt) / 3;
+	const mixedCalculation: number = I32.Add.add(integerValue, floatToInt, panicSite11) / 3;
 	const percentageValue: number = F64.Mul.mul(mixedCalculation / calculationResult, 100);
 	let v!: string;
 	let v2!: Arguments;

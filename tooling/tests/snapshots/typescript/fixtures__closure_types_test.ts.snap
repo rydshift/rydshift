@@ -1,11 +1,15 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Fmt, print, Vec, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Fmt, print, Vec, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/closure_types_test.rs", 2, 41);
+const panicSite1 = Location.at("fixtures/src/closure_types_test.rs", 8, 55);
+const panicSite2 = Location.at("fixtures/src/closure_types_test.rs", 14, 58);
 export function testClosureWithExplicitTypes(): number {
 	const add: (arg0: number, arg1: number) => number = (x: number, y: number): number => {
-		return I32.Add.add(x, y);
+		return I32.Add.add(x, y, panicSite0);
 	};
 	return add(1, 2);
 }
@@ -18,7 +22,7 @@ export function testClosureInIterator(): undefined {
 		5
 	] satisfies number[];
 	const doubled: number[] = Iter.collectVec(Iter.map(Vec.iter(nums), (x: number): number => {
-		return I32.mul(x, 2);
+		return I32.mul(x, 2, panicSite1);
 	}));
 	let v!: Arguments;
 	const args: [number[]] = [doubled] satisfies [number[]];
@@ -46,7 +50,7 @@ export function testFilterClosure(): undefined {
 		5
 	] satisfies number[];
 	const evens: number[] = Iter.collectVec(Iter.filter(Vec.iter(nums), (n: number): boolean => {
-		return I32.PartialEq.eq(I32.rem(n, 2), 0);
+		return I32.PartialEq.eq(I32.rem(n, 2, panicSite2), 0);
 	}));
 	let v!: Arguments;
 	const args: [number[]] = [evens] satisfies [number[]];

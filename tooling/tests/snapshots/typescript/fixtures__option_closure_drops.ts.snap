@@ -1,10 +1,22 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Bool, Str, Fmt, Closure, print, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, Option, Result, ref, RefRecord, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/option_closure_drops.rs", 193, 13);
-const panicSite1 = Location.at("fixtures/src/option_closure_drops.rs", 206, 17);
+import "./fixtures.std-locations.ts";
+import { U32, Usize, Bool, Str, Fmt, Closure, print, Cmp, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, Option, Result, ref, RefRecord, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/option_closure_drops.rs", 41, 5);
+const panicSite1 = Location.at("fixtures/src/option_closure_drops.rs", 52, 34);
+const panicSite2 = Location.at("fixtures/src/option_closure_drops.rs", 57, 33);
+const panicSite3 = Location.at("fixtures/src/option_closure_drops.rs", 82, 16);
+const panicSite4 = Location.at("fixtures/src/option_closure_drops.rs", 87, 17);
+const panicSite5 = Location.at("fixtures/src/option_closure_drops.rs", 94, 40);
+const panicSite6 = Location.at("fixtures/src/option_closure_drops.rs", 129, 26);
+const panicSite7 = Location.at("fixtures/src/option_closure_drops.rs", 138, 26);
+const panicSite8 = Location.at("fixtures/src/option_closure_drops.rs", 151, 32);
+const panicSite9 = Location.at("fixtures/src/option_closure_drops.rs", 156, 35);
+const panicSite10 = Location.at("fixtures/src/option_closure_drops.rs", 161, 39);
+const panicSite11 = Location.at("fixtures/src/option_closure_drops.rs", 193, 13);
+const panicSite12 = Location.at("fixtures/src/option_closure_drops.rs", 206, 17);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -67,7 +79,7 @@ function kept(noisy: Noisy, value: number): number {
 			const length: number = Result.unwrapOr(U32.tryCast(Str.len(name(noisy)), "usize"), 0);
 			live = false;
 			dropGlue0(noisy);
-			return U32.Add.add(value, length);
+			return U32.Add.add(value, length, panicSite0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -97,7 +109,7 @@ function options(): undefined {
 			const held2: Noisy = held;
 			let owned = true;
 			const args: [Option<number>] = [Option.map(s, Closure.owning((value: number): number => {
-				return U32.Add.add(value, U32.cast(Str.PartialEq.eq(name(held2), "x"), "bool"));
+				return U32.Add.add(value, U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held2), "x"), "bool"), panicSite1);
 			}, (): void => {
 				if (owned) {
 					dropGlue0(held2);
@@ -127,7 +139,7 @@ function options(): undefined {
 					const held4: Noisy = held3;
 					let owned2 = true;
 					const args3: [Option<number>] = [Option.map(s2, Closure.owning((value2: number): number => {
-						return U32.Add.add(value2, U32.cast(Str.PartialEq.eq(name(held4), "x"), "bool"));
+						return U32.Add.add(value2, U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held4), "x"), "bool"), panicSite2);
 					}, (): void => {
 						if (owned2) {
 							dropGlue0(held4);
@@ -188,7 +200,7 @@ function options(): undefined {
 									const held8: Noisy = held7;
 									let owned4 = true;
 									const args7: [Option<number>] = [Option.orElse(s4, Closure.owning((): Option<number> => {
-										return mirrorSome(U32.cast(Str.PartialEq.eq(name(held8), "x"), "bool"));
+										return mirrorSome(U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held8), "x"), "bool"));
 									}, (): void => {
 										if (owned4) {
 											dropGlue0(held8);
@@ -218,7 +230,7 @@ function options(): undefined {
 											const held10: Noisy = held9;
 											let owned5 = true;
 											const args9: [Option<number>] = [Option.orElse(s5, Closure.owning((): Option<number> => {
-												return mirrorSome(U32.cast(Str.PartialEq.eq(name(held10), "x"), "bool"));
+												return mirrorSome(U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held10), "x"), "bool"));
 											}, (): void => {
 												if (owned5) {
 													dropGlue0(held10);
@@ -248,8 +260,7 @@ function options(): undefined {
 													const held12: Noisy = held11;
 													let owned6 = true;
 													const args11: [Option<number>] = [Option.filter(s6, Closure.owning((value4: number): boolean => {
-														const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(value4, 1);
-														return (false || ordering === "Greater") && !Str.isEmpty(name(held12));
+														return Cmp.gt(U32.PartialOrd, value4, 1) && !Str.isEmpty(name(held12));
 													}, (): void => {
 														if (owned6) {
 															dropGlue0(held12);
@@ -284,7 +295,7 @@ function options(): undefined {
 																if (owned7) {
 																	dropGlue0(held14);
 																}
-															}))] satisfies [number];
+															}), panicSite3)] satisfies [number];
 															const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt)] satisfies Argument[];
 															v7 = Fmt.compose(["", "\n"], args14, [{
 																arg: 0,
@@ -314,7 +325,7 @@ function options(): undefined {
 																		if (owned8) {
 																			dropGlue0(held16);
 																		}
-																	}))] satisfies [number];
+																	}), panicSite4)] satisfies [number];
 																	const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
 																	v8 = Fmt.compose(["", "\n"], args16, [{
 																		arg: 0,
@@ -369,7 +380,7 @@ function options(): undefined {
 																					const held20: Noisy = held19;
 																					let owned10 = true;
 																					const args19: [number] = [Option.mapOr(s10, 0, Closure.owning((value5: number): number => {
-																						return U32.Add.add(value5, U32.cast(Str.PartialEq.eq(name(held20), "x"), "bool"));
+																						return U32.Add.add(value5, U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held20), "x"), "bool"), panicSite5);
 																					}, (): void => {
 																						if (owned10) {
 																							dropGlue0(held20);
@@ -399,8 +410,7 @@ function options(): undefined {
 																							const held22: Noisy = held21;
 																							let owned11 = true;
 																							const args21: [boolean] = [Option.isSomeAnd(s11, Closure.owning((value6: number): boolean => {
-																								const ordering2: Option<OrderingType> = U32.PartialOrd.partialCmp(value6, 1);
-																								return (false || ordering2 === "Greater") && !Str.isEmpty(name(held22));
+																								return Cmp.gt(U32.PartialOrd, value6, 1) && !Str.isEmpty(name(held22));
 																							}, (): void => {
 																								if (owned11) {
 																									dropGlue0(held22);
@@ -430,8 +440,7 @@ function options(): undefined {
 																									const held24: Noisy = held23;
 																									let owned12 = true;
 																									const args23: [boolean] = [Option.isNoneOr(s12, Closure.owning((value7: number): boolean => {
-																										const ordering3: Option<OrderingType> = U32.PartialOrd.partialCmp(value7, 1);
-																										return (false || ordering3 === "Greater") && !Str.isEmpty(name(held24));
+																										return Cmp.gt(U32.PartialOrd, value7, 1) && !Str.isEmpty(name(held24));
 																									}, (): void => {
 																										if (owned12) {
 																											dropGlue0(held24);
@@ -501,8 +510,7 @@ function options(): undefined {
 																													const held28: Noisy = held27;
 																													let owned14 = true;
 																													const args27: [Option<number>] = [Option.takeIf(s14, Closure.owning((value10: Ref<number>): boolean => {
-																														const ordering4: Option<OrderingType> = U32.PartialOrd.partialCmp(value10.v, 1);
-																														return (false || ordering4 === "Greater") && !Str.isEmpty(name(held28));
+																														return Cmp.gt(U32.PartialOrd, value10.v, 1) && !Str.isEmpty(name(held28));
 																													}, (): void => {
 																														if (owned14) {
 																															dropGlue0(held28);
@@ -780,7 +788,7 @@ function eitherClosure(): undefined {
 							const mapped2: Noisy = mapped;
 							let owned2 = true;
 							s3 = Closure.owning((value: number): number => {
-								return U32.Add.add(value, U32.cast(Str.PartialEq.eq(name(mapped2), "x"), "bool"));
+								return U32.Add.add(value, U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(mapped2), "x"), "bool"), panicSite6);
 							}, (): void => {
 								if (owned2) {
 									dropGlue0(mapped2);
@@ -849,7 +857,7 @@ function eitherClosure(): undefined {
 											const mapped4: Noisy = mapped3;
 											let owned4 = true;
 											s6 = Closure.owning((value2: number): number => {
-												return U32.Add.add(value2, U32.cast(Str.PartialEq.eq(name(mapped4), "x"), "bool"));
+												return U32.Add.add(value2, U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(mapped4), "x"), "bool"), panicSite7);
 											}, (): void => {
 												if (owned4) {
 													dropGlue0(mapped4);
@@ -964,7 +972,7 @@ function results(): undefined {
 			const held2: Noisy = held;
 			let owned = true;
 			const args: [Result<number, string>] = [Result.map(s, Closure.owning((value: number): number => {
-				return U32.Add.add(value, U32.cast(Str.PartialEq.eq(name(held2), "x"), "bool"));
+				return U32.Add.add(value, U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held2), "x"), "bool"), panicSite8);
 			}, (): void => {
 				if (owned) {
 					dropGlue0(held2);
@@ -994,7 +1002,7 @@ function results(): undefined {
 					const held4: Noisy = held3;
 					let owned2 = true;
 					const args3: [Result<number, string>] = [Result.map(s2, Closure.owning((value2: number): number => {
-						return U32.Add.add(value2, U32.cast(Str.PartialEq.eq(name(held4), "x"), "bool"));
+						return U32.Add.add(value2, U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held4), "x"), "bool"), panicSite9);
 					}, (): void => {
 						if (owned2) {
 							dropGlue0(held4);
@@ -1024,7 +1032,7 @@ function results(): undefined {
 							const held6: Noisy = held5;
 							let owned3 = true;
 							const args5: [Result<number, number>] = [Result.mapErr(s3, Closure.owning((error: string): number => {
-								return Usize.Add.add(Str.len(error), Str.len(name(held6)));
+								return Usize.Add.add(Str.len(error), Str.len(name(held6)), panicSite10);
 							}, (): void => {
 								if (owned3) {
 									dropGlue0(held6);
@@ -1085,7 +1093,7 @@ function results(): undefined {
 											const held10: Noisy = held9;
 											let owned5 = true;
 											const args9: [Result<number, string>] = [Result.orElse(s5, Closure.owning((_: string): Result<number, string> => {
-												return mirrorOk(U32.cast(Str.PartialEq.eq(name(held10), "x"), "bool"));
+												return mirrorOk(U32.cast(RefRecord.sharedPartialEq(Str.PartialEq).eq(name(held10), "x"), "bool"));
 											}, (): void => {
 												if (owned5) {
 													dropGlue0(held10);
@@ -1293,8 +1301,7 @@ export function panicCaseMapPanics(): undefined {
 			const held2: Noisy = held;
 			let owned = true;
 			Option.map(s, Closure.owning((value: number): number => {
-				const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(value, 0);
-				if (false || ordering === "Greater") {
+				if (Cmp.gt(U32.PartialOrd, value, 0)) {
 					let v!: Arguments;
 					const args: [string] = [name(held2)] satisfies [string];
 					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -1309,7 +1316,7 @@ export function panicCaseMapPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite0);
+					panicArguments(v, panicSite11);
 				}
 				return value;
 			}, (): void => {
@@ -1367,8 +1374,7 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 							const mapped2: Noisy = mapped;
 							let owned2 = true;
 							s3 = Closure.owning((value: number): number => {
-								const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(value, 0);
-								if (false || ordering === "Greater") {
+								if (Cmp.gt(U32.PartialOrd, value, 0)) {
 									let v!: Arguments;
 									const args: [string] = [name(mapped2)] satisfies [string];
 									const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -1383,7 +1389,7 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 										precision: null,
 										debugHex: null
 									}]);
-									panicArguments(v, panicSite1);
+									panicArguments(v, panicSite12);
 								}
 								return value;
 							}, (): void => {

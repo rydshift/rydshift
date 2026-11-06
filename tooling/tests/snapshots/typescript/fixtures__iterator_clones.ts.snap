@@ -1,8 +1,26 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Char, Str, Fmt, Closure, print, ToLowercase, Vec, some, unwrapSome, unwinding, Option, Tuple, Range, RangeFrom, RefRecord, deref, HashMap, BTreeMap, VecDeque, Iter, RandomState } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Peekable, ArrayIter, UncountedIter, TextIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, ChainIter, TakeIter, SkipIter, SkipWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, FuseIter, CycleIter, Remade } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U32, Usize, Char, Str, Fmt, Closure, print, ToLowercase, Vec, Cmp, some, unwrapSome, unwinding, Option, Tuple, Range, RangeFrom, RefRecord, deref, HashMap, BTreeMap, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, FmtError, Peekable, ArrayIter, UncountedIter, TextIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, ChainIter, TakeIter, SkipIter, SkipWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, FuseIter, CycleIter, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/iterator_clones.rs", 19, 14);
+const panicSite1 = Location.at("fixtures/src/iterator_clones.rs", 51, 25);
+const panicSite2 = Location.at("fixtures/src/iterator_clones.rs", 61, 13);
+const panicSite3 = Location.at("fixtures/src/iterator_clones.rs", 70, 13);
+const panicSite4 = Location.at("fixtures/src/iterator_clones.rs", 71, 13);
+const panicSite5 = Location.at("fixtures/src/iterator_clones.rs", 100, 22);
+const panicSite6 = Location.at("fixtures/src/iterator_clones.rs", 101, 25);
+const panicSite7 = Location.at("fixtures/src/iterator_clones.rs", 113, 48);
+const panicSite8 = Location.at("fixtures/src/iterator_clones.rs", 117, 56);
+const panicSite9 = Location.at("fixtures/src/iterator_clones.rs", 160, 89);
+const panicSite10 = Location.at("fixtures/src/iterator_clones.rs", 181, 38);
+const panicSite11 = Location.at("fixtures/src/iterator_clones.rs", 190, 37);
+const panicSite12 = Location.at("fixtures/src/iterator_clones.rs", 190, 52);
+const panicSite13 = Location.at("fixtures/src/iterator_clones.rs", 205, 33);
+const panicSite14 = Location.at("fixtures/src/iterator_clones.rs", 212, 10);
+const panicSite15 = Location.at("fixtures/src/iterator_clones.rs", 225, 11);
+const panicSite16 = Location.at("fixtures/src/iterator_clones.rs", 257, 77);
 function dropGlue0(value: Countdown): void {
 	drop_2(value);
 }
@@ -65,7 +83,7 @@ export function clone2(self: Loud): Loud {
 		debugHex: null
 	}]);
 	print(v);
-	return { 0: U32.Add.add(self[0], 100) } satisfies Loud;
+	return { 0: U32.Add.add(self[0], 100, panicSite0) } satisfies Loud;
 }
 export const impl7 = { clone: (arg0: Loud) => {
 	return clone2(arg0);
@@ -155,13 +173,13 @@ function halves<I>(iterator: I, dictionary1: {
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, dictionary2: {
-	readonly clone: (value: I) => I;
+	readonly clone: (value: I, at?: Location) => I;
 }, drop0?: (value: I) => void): [number[], number[]] {
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
-			const copy: I = dictionary2.clone(iterator);
+			const copy: I = dictionary2.clone(iterator, panicSite1);
 			let live2 = true;
 			{
 				let unwound = false;
@@ -233,7 +251,7 @@ function cycles(): undefined {
 			debugHex: null
 		}]);
 		print(v);
-		return I32.mul(value, 2);
+		return I32.mul(value, 2, panicSite2);
 	}), Iter.cloneMap<number, number>(Iter.cloneArray<number>(), Closure.cloneShared<(arg0: number) => number>())), 5));
 	let v2!: Arguments;
 	const args3: [number[]] = [doubled] satisfies [number[]];
@@ -254,8 +272,8 @@ function cycles(): undefined {
 	const s: Range<number> = Range.new(0, 2);
 	const make = (count2: number): Remade<(arg0: number) => number> => {
 		return Closure.remade((value2: number): number => {
-			count2 = I32.add(count2, 1);
-			return I32.Add.add(I32.Mul.mul(value2, 10), count2);
+			count2 = I32.add(count2, 1, panicSite3);
+			return I32.Add.add(I32.Mul.mul(value2, 10, panicSite4), count2, panicSite4);
 		}, (): Remade<(arg0: number) => number> => {
 			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([count2]);
 			return make(made[0]);
@@ -408,9 +426,9 @@ function clones(): undefined {
 		6
 	] satisfies number[];
 	let iterator: FilterIter<number> = Iter.filter(Iter.map(Vec.iter(values), (value: number): number => {
-		return I32.mul(value, 3);
+		return I32.mul(value, 3, panicSite5);
 	}), (value2: number): boolean => {
-		return I32.PartialEq.eq(I32.rem(value2, 2), 0);
+		return I32.PartialEq.eq(I32.rem(value2, 2, panicSite6), 0);
 	});
 	Iter.next(iterator);
 	const copy: FilterIter<number> = Iter.cloneFilter<number>(Iter.cloneMap<number, number>(Iter.cloneArray<number>(), Closure.cloneShared<(arg0: number) => number>()), Closure.cloneShared<(arg0: number) => boolean>()).clone(iterator);
@@ -451,7 +469,7 @@ function clones(): undefined {
 		let value3!: number;
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (value3 = patternValue[1], true);
-		return I32.add(I32.Mul.mul(I32.cast(index, "usize"), 100), value3);
+		return I32.add(I32.Mul.mul(I32.cast(index, "usize"), 100, panicSite7), value3, panicSite7);
 	}), {
 		next: (iterator: MapIter<[number, number], number>) => {
 			return Iter.next(iterator);
@@ -481,7 +499,7 @@ function clones(): undefined {
 		let right!: number;
 		const patternValue2 = parameter2;
 		true && (left = patternValue2[0], true) && (right = patternValue2[1], true);
-		return I32.mul(left, right);
+		return I32.mul(left, right, panicSite8);
 	}), {
 		next: (iterator: MapIter<[number, number], number>) => {
 			return Iter.next(iterator);
@@ -651,11 +669,9 @@ function clones(): undefined {
 	}]);
 	print(v8);
 	let taken: SkipWhileIter<number> = Iter.skipWhile(Iter.takeWhile(Iter.copied(Vec.iter(values)), (value7: number): boolean => {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value7, 5);
-		return false || ordering === "Less";
+		return Cmp.lt(I32.PartialOrd, value7, 5);
 	}), (value8: number): boolean => {
-		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(value8, 2);
-		return false || ordering2 === "Less";
+		return Cmp.lt(I32.PartialOrd, value8, 2);
 	});
 	Iter.next(taken);
 	let v9!: Arguments;
@@ -722,8 +738,7 @@ function clones(): undefined {
 	}]);
 	print(v11);
 	let successors: SuccessorsIter<number> = Iter.successors(some(1), (value11: number): Option<number> => {
-		const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(value11, 50);
-		return false || ordering3 === "Less" ? some(I32.mul(value11, 3)) : null;
+		return Cmp.lt(I32.PartialOrd, value11, 50) ? some(I32.mul(value11, 3, panicSite9)) : null;
 	});
 	Iter.next(successors);
 	let v12!: Arguments;
@@ -833,7 +848,7 @@ function sources(): undefined {
 	let indices: TextIter<[number, string]> = Str.charIndices(text);
 	Iter.nextBack(indices);
 	let v2!: Arguments;
-	const args3: [Option<[number, string]>] = [Iter.last(Iter.cloneText<[number, string]>().clone(indices))] satisfies [Option<[number, string]>];
+	const args3: [Option<[number, string]>] = [Iter.last(Iter.cloneText<[number, string]>().clone(indices), void 0, panicSite10)] satisfies [Option<[number, string]>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Tuple.Debug<[number, string]>([Usize.Debug, Char.Debug])).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -880,7 +895,7 @@ function sources(): undefined {
 	print(v3);
 	const lower: ToLowercase = Char.toLowercase("İ");
 	let v4!: Arguments;
-	const args7: [number, number] = [Iter.count(ToLowercase.Clone.clone(lower)), Iter.count(lower)] satisfies [number, number];
+	const args7: [number, number] = [Iter.count(ToLowercase.Clone.clone(lower), void 0, panicSite11), Iter.count(lower, void 0, panicSite12)] satisfies [number, number];
 	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -971,7 +986,7 @@ function sources(): undefined {
 		let value!: number;
 		const patternValue = parameter;
 		true && (key = patternValue[0], true) && (value = patternValue[1], true);
-		return U32.add(key, value);
+		return U32.add(key, value, panicSite13);
 	}), U32)] satisfies [number];
 	const args12: Argument[] = [Fmt.arg(args11[0], U32.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
@@ -990,7 +1005,7 @@ function sources(): undefined {
 	const iterator: ArrayIter<Point> = VecDeque.iter(points);
 	let first: Point[] = Iter.collectVec(Iter.cloneArray<Point>(impl2).clone(iterator));
 	const second: Point[] = Iter.collectVec(iterator);
-	Vec.index(first, 0).x = 9;
+	Vec.index(first, 0, panicSite14).x = 9;
 	let v7!: Arguments;
 	const args13: [Point[], Point[]] = [first, second] satisfies [Point[], Point[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(impl0).fmt), Fmt.arg(args13[1], Vec.Debug(impl0).fmt)] satisfies Argument[];
@@ -1076,7 +1091,7 @@ function copiesAndFuses(): undefined {
 		const copy: Point = value;
 		return { x: copy.x } satisfies Point;
 	}), Vec.len(points)));
-	Vec.index(copied, 0).x = 9;
+	Vec.index(copied, 0, panicSite15).x = 9;
 	let v!: Arguments;
 	const args: [Point[], Point[]] = [points, copied] satisfies [Point[], Point[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(impl0).fmt), Fmt.arg(args[1], Vec.Debug(impl0).fmt)] satisfies Argument[];
@@ -1333,7 +1348,7 @@ function copiesAndFuses(): undefined {
 						let unwound2 = false;
 						try {
 							s2 = (loud: Loud): Option<Loud> => {
-								return some({ 0: U32.Add.add(loud[0], 1) } satisfies Loud);
+								return some({ 0: U32.Add.add(loud[0], 1, panicSite16) } satisfies Loud);
 							};
 							live4 = false;
 						} catch (thrown2) {

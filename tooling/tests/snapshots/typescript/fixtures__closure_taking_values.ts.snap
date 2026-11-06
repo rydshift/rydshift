@@ -1,8 +1,16 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U32, Usize, Str, Fmt, Closure, print, Vec, unwinding, Range, Iter } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, OrderingType, ArrayIter, Glue } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, U32, Usize, Str, Fmt, Closure, print, Vec, Cmp, unwinding, Range, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, ArrayIter, Glue } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/closure_taking_values.rs", 68, 44);
+const panicSite1 = Location.at("fixtures/src/closure_taking_values.rs", 73, 5);
+const panicSite2 = Location.at("fixtures/src/closure_taking_values.rs", 87, 31);
+const panicSite3 = Location.at("fixtures/src/closure_taking_values.rs", 98, 29);
+const panicSite4 = Location.at("fixtures/src/closure_taking_values.rs", 104, 32);
+const panicSite5 = Location.at("fixtures/src/closure_taking_values.rs", 110, 9);
+const panicSite6 = Location.at("fixtures/src/closure_taking_values.rs", 128, 46);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -168,7 +176,7 @@ export function summed2<F extends (arg0: number) => number>(self: Doubled, funct
 		let unwound = false;
 		try {
 			return Iter.sum(Iter.map(Vec.iter(self[0]), (value: number): number => {
-				return function_(U32.mul(value, 2));
+				return function_(U32.mul(value, 2, panicSite0));
 			}), U32);
 		} catch (thrown) {
 			unwound = true;
@@ -196,7 +204,7 @@ export const impl3 = {
 	}
 };
 function plusOne(value: number): number {
-	return U32.Add.add(value, 1);
+	return U32.Add.add(value, 1, panicSite1);
 }
 function throughBound<S>(summing: S, dictionary1: {
 	"values"(arg0: S): number[];
@@ -218,12 +226,10 @@ function handedValue<
 			{
 				let unwound = false;
 				try {
-					const s2: S = summing;
+					const s: S = summing;
 					const held2: string = held[0];
-					return taken(s2, (value: number): number => {
-						const s: number = value;
-						const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Str.len(held2), 3);
-						return U32.Add.add(s, U32.cast(false || ordering === "Greater", "bool"));
+					return taken(s, (value: number): number => {
+						return U32.Add.add(value, U32.cast(Cmp.gt(Usize.PartialOrd, Str.len(held2), 3), "bool"), panicSite2);
 					});
 				} catch (thrown) {
 					unwound = true;
@@ -279,9 +285,7 @@ export function main(): undefined {
 			let v2!: Arguments;
 			const held2: string = held[0];
 			const args3: [number] = [applied<(arg0: number) => number>((value: number): number => {
-				const s: number = U32.Mul.mul(value, 10);
-				const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Str.len(held2), 3);
-				return U32.Add.add(s, U32.cast(false || ordering === "Greater", "bool"));
+				return U32.Add.add(U32.Mul.mul(value, 10, panicSite3), U32.cast(Cmp.gt(Usize.PartialOrd, Str.len(held2), 3), "bool"), panicSite3);
 			}, 2)] satisfies [number];
 			const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["", "\n"], args4, [{
@@ -314,7 +318,7 @@ export function main(): undefined {
 			}]);
 			print(v3);
 			const doubled: (arg0: number) => number = (value2: number): number => {
-				return U32.Mul.mul(value2, 2);
+				return U32.Mul.mul(value2, 2, panicSite4);
 			};
 			const takenTwice: (arg0: (arg0: number) => number, arg1: number) => number = twice;
 			let v4!: Arguments;
@@ -334,7 +338,7 @@ export function main(): undefined {
 			print(v4);
 			let count: number = 0;
 			let counter: () => number = (): number => {
-				count = U32.add(count, 1);
+				count = U32.add(count, 1, panicSite5);
 				return count;
 			};
 			const takenRepeated: (arg0: () => number, arg1: number) => number = repeated;
@@ -418,12 +422,10 @@ export function main(): undefined {
 						return impl2.summed(argument0, argument1);
 					};
 					let v9!: Arguments;
-					const s3: Numbers = numbers;
+					const s: Numbers = numbers;
 					const held4: string = held3[0];
-					const args17: [number] = [summed<Numbers, (arg0: number) => number>(s3, (value3: number): number => {
-						const s2: number = value3;
-						const ordering2: Option<OrderingType> = Usize.PartialOrd.partialCmp(Str.len(held4), 3);
-						return U32.Add.add(s2, U32.cast(false || ordering2 === "Greater", "bool"));
+					const args17: [number] = [summed<Numbers, (arg0: number) => number>(s, (value3: number): number => {
+						return U32.Add.add(value3, U32.cast(Cmp.gt(Usize.PartialOrd, Str.len(held4), 3), "bool"), panicSite6);
 					}, impl2)] satisfies [number];
 					const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
 					v9 = Fmt.compose(["", "\n"], args18, [{

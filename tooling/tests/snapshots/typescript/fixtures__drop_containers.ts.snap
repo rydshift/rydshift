@@ -1,8 +1,14 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, print, Vec, Mem, some, err, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Weak, RefCell, BorrowRef, BorrowRefMut } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Bool, Str, Fmt, print, Vec, Mem, some, err, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/drop_containers.rs", 56, 30);
+const panicSite1 = Location.at("fixtures/src/drop_containers.rs", 83, 44);
+const panicSite2 = Location.at("fixtures/src/drop_containers.rs", 89, 18);
+const panicSite3 = Location.at("fixtures/src/drop_containers.rs", 92, 21);
+const panicSite4 = Location.at("fixtures/src/drop_containers.rs", 101, 45);
 function dropGlue1(value: Noisy): void {
 	drop(value);
 }
@@ -421,7 +427,7 @@ function shapes(): undefined {
 																		let unwound3 = false;
 																		try {
 																			let v7!: Arguments;
-																			const t: BorrowRef<Noisy> = RefCell.borrow(cell);
+																			const t: BorrowRef<Noisy> = RefCell.borrow(cell, panicSite0);
 																			tmp = t;
 																			const args13: [string] = [t.v[0]] satisfies [string];
 																			const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
@@ -796,7 +802,7 @@ function tree(): undefined {
 				let unwound2 = false;
 				try {
 					let v!: Arguments;
-					const t: BorrowRef<Weak<Node>> = RefCell.borrow(leaf.value.parent);
+					const t: BorrowRef<Weak<Node>> = RefCell.borrow(leaf.value.parent, panicSite1);
 					tmp = t;
 					const t2: Option<Rc<Node>> = Weak.upgrade(t.v);
 					tmp2 = t2;
@@ -901,7 +907,7 @@ function tree(): undefined {
 							{
 								let unwound5 = false;
 								try {
-									const t3: BorrowRefMut<Weak<Node>> = RefCell.borrowMut(leaf.value.parent);
+									const t3: BorrowRefMut<Weak<Node>> = RefCell.borrowMut(leaf.value.parent, panicSite2);
 									tmp3 = t3;
 									const place: Weak<Node> = t3.v;
 									live3 = false;
@@ -958,7 +964,7 @@ function tree(): undefined {
 						let unwound9 = false;
 						try {
 							let v2!: Arguments;
-							const t4: BorrowRef<Weak<Node>> = RefCell.borrow(leaf.value.parent);
+							const t4: BorrowRef<Weak<Node>> = RefCell.borrow(leaf.value.parent, panicSite3);
 							tmp4 = t4;
 							const held3: Option<Rc<Node>> = Weak.upgrade(t4.v);
 							let s3!: (arg0: Rc<Node>) => string;
@@ -1102,7 +1108,7 @@ function tree(): undefined {
 						let unwound10 = false;
 						try {
 							let v4!: Arguments;
-							const t5: BorrowRef<Rc<Node>[]> = RefCell.borrow(branch.value.children);
+							const t5: BorrowRef<Rc<Node>[]> = RefCell.borrow(branch.value.children, panicSite4);
 							tmp5 = t5;
 							const args7: [number] = [Vec.len(t5.v)] satisfies [number];
 							const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];

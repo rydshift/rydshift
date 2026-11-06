@@ -1,11 +1,15 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I32, I64, U8, U64, Usize, Bool, Str, Fmt, print, Vec, Option, RangeInclusive, Range, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I8, I32, I64, U8, U64, Usize, Bool, Str, Fmt, print, Vec, Option, RangeInclusive, Range, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/inclusive_ranges.rs", 4, 35);
+const panicSite1 = Location.at("fixtures/src/inclusive_ranges.rs", 13, 22);
+const panicSite2 = Location.at("fixtures/src/inclusive_ranges.rs", 24, 23);
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [number] = [Iter.count(RangeInclusive.new(250, 255, U8))] satisfies [number];
+	const args: [number] = [Iter.count(RangeInclusive.new(250, 255, U8), void 0, panicSite0)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -128,7 +132,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new(I32.sub(2147483647, 2), 2147483647, I32), (argument0_: number): bigint => {
+	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new(I32.sub(2147483647, 2, panicSite1), 2147483647, I32), (argument0_: number): bigint => {
 		return I64.cast(argument0_, "i32");
 	}), I64);
 	let v7!: Arguments;
@@ -228,7 +232,7 @@ export function main(): undefined {
 	]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [bigint[]] = [Iter.collectVec(RangeInclusive.new(U64.sub(18446744073709551615n, 1n), 18446744073709551615n, U64))] satisfies [bigint[]];
+	const args17: [bigint[]] = [Iter.collectVec(RangeInclusive.new(U64.sub(18446744073709551615n, 1n, panicSite2), 18446744073709551615n, U64))] satisfies [bigint[]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,

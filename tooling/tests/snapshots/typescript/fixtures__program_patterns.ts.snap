@@ -1,9 +1,21 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U32, Bool, Str, Fmt, Formatter, format, print, Vec, some, ok, err, panicArguments, panicLiteral, Option, Result, fieldRef, RangeFull, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_patterns.rs", 230, 9);
+import "./fixtures.std-locations.ts";
+import { I32, Isize, U32, Bool, Str, Fmt, Formatter, format, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, Option, Result, fieldRef, RefRecord, RangeFull, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_patterns.rs", 23, 14);
+const panicSite1 = Location.at("fixtures/src/program_patterns.rs", 93, 75);
+const panicSite2 = Location.at("fixtures/src/program_patterns.rs", 103, 75);
+const panicSite3 = Location.at("fixtures/src/program_patterns.rs", 108, 49);
+const panicSite4 = Location.at("fixtures/src/program_patterns.rs", 119, 37);
+const panicSite5 = Location.at("fixtures/src/program_patterns.rs", 167, 23);
+const panicSite6 = Location.at("fixtures/src/program_patterns.rs", 167, 33);
+const panicSite7 = Location.at("fixtures/src/program_patterns.rs", 167, 49);
+const panicSite8 = Location.at("fixtures/src/program_patterns.rs", 167, 68);
+const panicSite9 = Location.at("fixtures/src/program_patterns.rs", 193, 9);
+const panicSite10 = Location.at("fixtures/src/program_patterns.rs", 201, 52);
+const panicSite11 = Location.at("fixtures/src/program_patterns.rs", 230, 9);
 type Payload = {
 	readonly tag: "Text";
 	0: string;
@@ -90,7 +102,7 @@ function describe(envelope: Envelope): string {
 	let x!: number;
 	let y!: number;
 	if (!matched && true && true && (id = envelope.id, true) && true && 1 <= envelope.id && envelope.id <= 9 && true && envelope.payload !== null && true && envelope.payload.ok && true && envelope.payload.value.tag === "Point" && (x = envelope.payload.value.x, true) && (y = envelope.payload.value.y, true)) {
-		if (I32.PartialEq.eq(x, y)) {
+		if (RefRecord.sharedPartialEq(I32.PartialEq).eq(x, y)) {
 			matched = true;
 			let v!: string;
 			let v2!: Arguments;
@@ -129,8 +141,7 @@ function describe(envelope: Envelope): string {
 	let x2!: number;
 	let y2!: number;
 	if (!matched && true && (id2 = envelope.id, true) && true && envelope.payload !== null && true && envelope.payload.ok && true && envelope.payload.value.tag === "Point" && (x2 = envelope.payload.value.x, true) && (y2 = envelope.payload.value.y, true)) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(I32.Add.add(I32.abs(x2), I32.abs(y2)), 10);
-		if (false || ordering === "Greater") {
+		if (Cmp.gt(I32.PartialOrd, I32.Add.add(I32.abs(x2), I32.abs(y2), panicSite0), 10)) {
 			matched = true;
 			let v3!: string;
 			let v4!: Arguments;
@@ -394,7 +405,7 @@ function sliceDescription(values: number[]): string {
 	let first!: number;
 	let last!: number;
 	if (!matched && true && values.length >= 2 && (first = Vec.index(values, 0), true) && (last = Vec.index(values, values.length - 1), true)) {
-		if (I32.PartialEq.eq(first, last)) {
+		if (RefRecord.sharedPartialEq(I32.PartialEq).eq(first, last)) {
 			matched = true;
 			let v3!: string;
 			let v4!: Arguments;
@@ -481,8 +492,7 @@ function sliceDescription(values: number[]): string {
 function firstPositive(values: number[]): Result<number, string> {
 	let value!: number;
 	let patternValue: Option<number> = Iter.find(Iter.copied(Vec.iter(values)), (value3: number): boolean => {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value3, 0);
-		return false || ordering === "Greater";
+		return Cmp.gt(I32.PartialOrd, value3, 0);
 	});
 	if (!(true && patternValue !== null && (value = patternValue, true))) {
 		return err("no positive value");
@@ -492,8 +502,7 @@ function firstPositive(values: number[]): Result<number, string> {
 function classify(value: Option<Result<number, string>>): string {
 	let number_!: number;
 	if (true && value !== null && true && value.ok && (number_ = value.value, true)) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(number_, 0);
-		if (false || ordering === "Greater") {
+		if (Cmp.gt(I32.PartialOrd, number_, 0)) {
 			return "positive";
 		} else {
 			return "non-positive";
@@ -616,19 +625,19 @@ export function eq(self: Expr, other: Expr): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Number" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Number" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = I32.PartialEq.eq(__self0, __arg10);
+			v = RefRecord.sharedPartialEq(I32.PartialEq).eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Add" && (__self0_2 = patternValue[0][0], true) && (__self1 = patternValue[0][1], true) && true && patternValue[1].tag === "Add" && (__arg10_2 = patternValue[1][0], true) && (__arg11 = patternValue[1][1], true)) {
 			matched = true;
-			v = impl7.eq(__self0_2, __arg10_2) && impl7.eq(__self1, __arg11);
+			v = RefRecord.sharedPartialEq(impl7).eq(__self0_2, __arg10_2) && RefRecord.sharedPartialEq(impl7).eq(__self1, __arg11);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Mul" && (__self0_3 = patternValue[0][0], true) && (__self1_2 = patternValue[0][1], true) && true && patternValue[1].tag === "Mul" && (__arg10_3 = patternValue[1][0], true) && (__arg11_2 = patternValue[1][1], true)) {
 			matched = true;
-			v = impl7.eq(__self0_3, __arg10_3) && impl7.eq(__self1_2, __arg11_2);
+			v = RefRecord.sharedPartialEq(impl7).eq(__self0_3, __arg10_3) && RefRecord.sharedPartialEq(impl7).eq(__self1_2, __arg11_2);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Neg" && (__self0_4 = patternValue[0][0], true) && true && patternValue[1].tag === "Neg" && (__arg10_4 = patternValue[1][0], true)) {
 			matched = true;
-			v = impl7.eq(__self0_4, __arg10_4);
+			v = RefRecord.sharedPartialEq(impl7).eq(__self0_4, __arg10_4);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -665,7 +674,7 @@ function simplify(expression: Expr): Expr {
 			matched2 = true;
 			return ({
 				tag: "Number",
-				0: I32.Add.add(left3, right3)
+				0: I32.Add.add(left3, right3, panicSite1)
 			} satisfies Expr) as Expr;
 		}
 		let left4!: Expr;
@@ -707,7 +716,7 @@ function simplify(expression: Expr): Expr {
 			matched3 = true;
 			return ({
 				tag: "Number",
-				0: I32.Mul.mul(left7, right7)
+				0: I32.Mul.mul(left7, right7, panicSite2)
 			} satisfies Expr) as Expr;
 		}
 		let left8!: Expr;
@@ -732,7 +741,7 @@ function simplify(expression: Expr): Expr {
 			matched4 = true;
 			return ({
 				tag: "Number",
-				0: I32.neg(value)
+				0: I32.neg(value, panicSite3)
 			} satisfies Expr) as Expr;
 		}
 		let inner2!: Expr;
@@ -767,7 +776,7 @@ function boxedValue(value: Expr): number {
 		let number_!: number;
 		if (!matched2 && true && patternValue.tag === "Number" && (number_ = patternValue[0], true)) {
 			matched2 = true;
-			return I32.neg(number_);
+			return I32.neg(number_, panicSite4);
 		}
 		if (!matched2 && true) {
 			matched2 = true;
@@ -885,19 +894,19 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	loop2: for (const item2 of [
-		Vec.indexRange([] satisfies number[], RangeFull.new()),
-		Vec.indexRange([7] satisfies number[], RangeFull.new()),
+		Vec.indexRange([] satisfies number[], RangeFull.new(), panicSite5),
+		Vec.indexRange([7] satisfies number[], RangeFull.new(), panicSite6),
 		Vec.indexRange([
 			2,
 			4,
 			2
-		] satisfies number[], RangeFull.new()),
+		] satisfies number[], RangeFull.new(), panicSite7),
 		Vec.indexRange([
 			1,
 			2,
 			3,
 			4
-		] satisfies number[], RangeFull.new())
+		] satisfies number[], RangeFull.new(), panicSite8)
 	] satisfies number[][]) {
 		const values: number[] = item2;
 		let v4!: Arguments;
@@ -1098,7 +1107,7 @@ export function main(): undefined {
 		let value2!: number;
 		let patternValue2: Option<number> = Vec.pop(stack);
 		if (true && patternValue2 !== null && true && (value2 = patternValue2, true) && true && 1 <= patternValue2 && patternValue2 <= 3) {
-			sum = I32.add(sum, value2);
+			sum = I32.add(sum, value2, panicSite9);
 		} else {
 			break loop4;
 		}
@@ -1145,7 +1154,7 @@ export function main(): undefined {
 		let matched: boolean = false;
 		let value3!: number;
 		if (!matched && true && candidate !== null && true && candidate.ok && (value3 = candidate.value, true)) {
-			if (I32.PartialEq.eq(I32.rem(value3, 2), 0)) {
+			if (I32.PartialEq.eq(I32.rem(value3, 2, panicSite10), 0)) {
 				matched = true;
 				v10 = true;
 			}
@@ -1323,7 +1332,7 @@ export function panicCaseLetElse(): undefined {
 	let value!: number;
 	let patternValue: Result<number, string> = firstPositive([-3, 0] satisfies number[]);
 	if (!(true && patternValue.ok && (value = patternValue.value, true))) {
-		panicArguments(Fmt.compose(["positive value required"], [], []), panicSite0);
+		panicArguments(Fmt.compose(["positive value required"], [], []), panicSite11);
 	}
 	let v!: Arguments;
 	const args: [number] = [value] satisfies [number];

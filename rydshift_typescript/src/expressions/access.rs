@@ -3,7 +3,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
-use rydshift_ir::symbol::SymbolId;
+use rydshift_ir::symbol::{CallerLocation, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::runtime::RuntimeValue;
@@ -19,6 +19,7 @@ impl<'a> TsCodegen<'_, 'a> {
         base: &Expression,
         index: &Expression,
         proof: &Proof,
+        caller: Option<CallerLocation>,
         expression: &Expression,
     ) -> JsExpression<'a> {
         let base = without_copy(base);
@@ -38,9 +39,11 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(position) = values.pop() {
             values.push(self.runtime_index(position, &index.ty));
         }
+        // An index out of bounds panics where the index is.
         let method = if self.unchecked() {
             VecMethod::IndexUnchecked
         } else {
+            values.extend(self.handed_caller(caller, expression.span));
             VecMethod::Index
         };
         self.js.call(

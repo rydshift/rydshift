@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, Fmt, Formatter, print, Vec, panicLiteral, Tuple, Range, ref } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Isize, Fmt, Formatter, print, Vec, panicLiteral, Tuple, Range, ref, RefRecord, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/generic_copy.rs", 49, 11);
+const panicSite1 = Location.at("fixtures/src/generic_copy.rs", 84, 5);
 export type Point = {
 	x: number;
 	y: number;
@@ -39,14 +42,14 @@ export const impl5 = { eq: (arg0: Point, arg1: Point) => {
 function duplicate<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): [T, T] {
 	return [dictionary1.clone(value), dictionary1.clone(value)] satisfies [T, T];
 }
 function fill<T>(value: T, count: number, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, layout0: SortLayout | undefined): T[] {
 	let items: T[] = Vec.new() satisfies T[];
 	loop: for (const item of Range.new(0, count)) {
@@ -58,7 +61,7 @@ function fill<T>(value: T, count: number, dictionary1: {
 function swapPair<T>(pair: Ref<[T, T]>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): undefined {
 	let first!: T;
 	let second!: T;
@@ -75,7 +78,7 @@ const Holder = {
 	make: function<T>(value: T, dictionary1: {
 		readonly clone: (value: T) => T;
 	}, dictionary2: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	}): Holder<T> {
 		return {
 			current: dictionary1.clone(value),
@@ -85,7 +88,7 @@ const Holder = {
 	set: function<T>(self: Holder<T>, value: T, dictionary1: {
 		readonly clone: (value: T) => T;
 	}, dictionary2: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	}): undefined {
 		const value2: T = dictionary1.clone(self.current);
 		self.previous = value2;
@@ -155,7 +158,7 @@ export function main(): undefined {
 		name: "fixtures::generic_copy::Point",
 		identity: "0d354bb36cc5250eb3b98ae841748a6c"
 	});
-	Vec.index(points, 0).x = 7;
+	Vec.index(points, 0, panicSite0).x = 7;
 	let v2!: Arguments;
 	const args3: [Point[]] = [points] satisfies [Point[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
@@ -476,7 +479,7 @@ export function main(): undefined {
 			y: copy12.y
 		} satisfies Point;
 	}), true);
-	Vec.indexMut(first, 0).v.x = 50;
+	Vec.indexMut(first, 0, panicSite1).v.x = 50;
 	let v9!: Arguments;
 	const args17: [Point[], Point[]] = [first, second] satisfies [Point[], Point[]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(impl0).fmt), Fmt.arg(args17[1], Vec.Debug(impl0).fmt)] satisfies Argument[];
@@ -626,11 +629,11 @@ export function eq2(self: Shape, other: Shape): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Dot" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Dot" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = impl5.eq(__self0, __arg10);
+			v = RefRecord.sharedPartialEq(impl5).eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Segment" && (__self0_2 = patternValue[0].from, true) && (__self1 = patternValue[0].to, true) && true && patternValue[1].tag === "Segment" && (__arg10_2 = patternValue[1].from, true) && (__arg11 = patternValue[1].to, true)) {
 			matched = true;
-			v = impl5.eq(__self0_2, __arg10_2) && impl5.eq(__self1, __arg11);
+			v = RefRecord.sharedPartialEq(impl5).eq(__self0_2, __arg10_2) && RefRecord.sharedPartialEq(impl5).eq(__self1, __arg11);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -649,7 +652,7 @@ export const impl12 = { eq: (arg0: Shape, arg1: Shape) => {
 function both<T>(items: T[], dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): [T[], T[]] {
 	const copy: T[] = items.map((element: T): T => {
 		return dictionary1.clone(element);

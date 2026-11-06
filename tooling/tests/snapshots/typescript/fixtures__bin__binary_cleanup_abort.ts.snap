@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./binary_cleanup_abort.std-locations.ts";
 import { U32, Fmt, print, Process, panicArguments, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/bin/binary_cleanup_abort.rs", 10, 13);
+const panicSite1 = Location.at("fixtures/src/bin/binary_cleanup_abort.rs", 19, 5);
 function dropGlue0(value: Bomb): void {
 	drop(value);
 }
@@ -40,7 +43,7 @@ export function drop(self: Bomb): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, Location.at("fixtures/src/bin/binary_cleanup_abort.rs", 10, 13));
+		panicArguments(v2, panicSite0);
 	}
 }
 function main(): undefined {
@@ -56,7 +59,7 @@ function main(): undefined {
 					{
 						let unwound = false;
 						try {
-							panicArguments(Fmt.compose(["first panic"], [], []), Location.at("fixtures/src/bin/binary_cleanup_abort.rs", 19, 5));
+							panicArguments(Fmt.compose(["first panic"], [], []), panicSite1);
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {

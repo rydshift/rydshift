@@ -1,6 +1,7 @@
 // The methods of `Iterator` that consume what an iterator gives, each as Rust's default writes
 // it, over the methods an iterator may override (`fold`, `try_fold`, `count`, `last`, `nth`).
 
+import type { Location } from "../lang/location.ts";
 import { unwinding, withCleanup } from "../lang/panic.ts";
 import type { Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
@@ -45,12 +46,12 @@ export function nthBack<T>(self: Iter<T>, index: number, dropItem?: (value: T) =
   return self.nthBack(index, dropItem);
 }
 
-export function count<T>(self: Iter<T>, dropItem?: (value: T) => void): number {
-  return self.count(dropItem);
+export function count<T>(self: Iter<T>, dropItem?: (value: T) => void, at?: Location): number {
+  return self.count(dropItem, at);
 }
 
-export function last<T>(self: Iter<T>, dropItem?: (value: T) => void): Option<T> {
-  return self.last(dropItem);
+export function last<T>(self: Iter<T>, dropItem?: (value: T) => void, at?: Location): Option<T> {
+  return self.last(dropItem, at);
 }
 
 export function nth<T>(self: Iter<T>, index: number, dropItem?: (value: T) => void): Option<T> {
@@ -237,11 +238,13 @@ export function minByKey<T, K>(
 }
 
 export function sum<T>(self: Iter<T>, numeric: SumOps<T>): T {
-  return self.fold(numeric.sumIdentity, numeric.add);
+  const at = numeric.sumAt?.();
+  return self.fold(numeric.sumIdentity, (total, value) => numeric.add(total, value, at));
 }
 
 export function product<T>(self: Iter<T>, numeric: ProductOps<T>): T {
-  return self.fold(numeric.productIdentity, numeric.mul);
+  const at = numeric.productAt?.();
+  return self.fold(numeric.productIdentity, (total, value) => numeric.mul(total, value, at));
 }
 
 /** A fold of what the options hold, as Rust's shunt folds them: it ends at the first `None`, which it is. */
@@ -263,19 +266,23 @@ function foldOk<T, E>(self: Iter<Result<T, E>>, initial: T, combine: (total: T, 
 }
 
 export function sumOptions<T>(self: Iter<Option<T>>, numeric: SumOps<T>): Option<T> {
-  return foldSome(self, numeric.sumIdentity, numeric.add);
+  const at = numeric.sumAt?.();
+  return foldSome(self, numeric.sumIdentity, (total, value) => numeric.add(total, value, at));
 }
 
 export function productOptions<T>(self: Iter<Option<T>>, numeric: ProductOps<T>): Option<T> {
-  return foldSome(self, numeric.productIdentity, numeric.mul);
+  const at = numeric.productAt?.();
+  return foldSome(self, numeric.productIdentity, (total, value) => numeric.mul(total, value, at));
 }
 
 export function sumResults<T, E>(self: Iter<Result<T, E>>, numeric: SumOps<T>): Result<T, E> {
-  return foldOk(self, numeric.sumIdentity, numeric.add);
+  const at = numeric.sumAt?.();
+  return foldOk(self, numeric.sumIdentity, (total, value) => numeric.add(total, value, at));
 }
 
 export function productResults<T, E>(self: Iter<Result<T, E>>, numeric: ProductOps<T>): Result<T, E> {
-  return foldOk(self, numeric.productIdentity, numeric.mul);
+  const at = numeric.productAt?.();
+  return foldOk(self, numeric.productIdentity, (total, value) => numeric.mul(total, value, at));
 }
 
 /** A panic of `predicate` drops the item it was lent, then what `self` still holds, then the two collections, the second first, as Rust unwinds the fold and then `partition`. */

@@ -3,7 +3,6 @@
 use rydshift_ir::symbol::{CallerLocation, PanicLocation, SpanId, StdPanicSite};
 
 use super::Lowering;
-use crate::entry::std_site_member;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression, Literal, Type};
 
@@ -12,10 +11,10 @@ pub(crate) const CALLER: &str = "caller";
 
 /// Where the standard library's own `site` reports its panic, read from the program's table.
 pub(crate) fn std_location(site: StdPanicSite) -> Expression {
-    let (family, field) = std_site_member(site);
+    let (family, field) = site.member();
     Expression::TypeName(Runtime::StdLocations.ty(Vec::new()))
         .member("current")
-        .member(family)
+        .member(family.as_str())
         .member(&field)
 }
 

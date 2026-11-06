@@ -1,17 +1,26 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, Usize, Bool, Fmt, print, Vec, some, panicArguments, unwinding, Option, Range, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, Usize, Bool, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Option, Range, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, Hasher, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/closure_panic_drops.rs", 111, 13);
-const panicSite1 = Location.at("fixtures/src/closure_panic_drops.rs", 122, 13);
-const panicSite2 = Location.at("fixtures/src/closure_panic_drops.rs", 133, 13);
-const panicSite3 = Location.at("fixtures/src/closure_panic_drops.rs", 144, 13);
-const panicSite4 = Location.at("fixtures/src/closure_panic_drops.rs", 155, 13);
-const panicSite5 = Location.at("fixtures/src/closure_panic_drops.rs", 164, 53);
-const panicSite6 = Location.at("fixtures/src/closure_panic_drops.rs", 172, 13);
-const panicSite7 = Location.at("fixtures/src/closure_panic_drops.rs", 182, 13);
-const panicSite8 = Location.at("fixtures/src/closure_panic_drops.rs", 192, 13);
+const panicSite0 = Location.at("fixtures/src/closure_panic_drops.rs", 70, 33);
+const panicSite1 = Location.at("fixtures/src/closure_panic_drops.rs", 75, 33);
+const panicSite2 = Location.at("fixtures/src/closure_panic_drops.rs", 79, 37);
+const panicSite3 = Location.at("fixtures/src/closure_panic_drops.rs", 111, 13);
+const panicSite4 = Location.at("fixtures/src/closure_panic_drops.rs", 113, 9);
+const panicSite5 = Location.at("fixtures/src/closure_panic_drops.rs", 122, 13);
+const panicSite6 = Location.at("fixtures/src/closure_panic_drops.rs", 124, 9);
+const panicSite7 = Location.at("fixtures/src/closure_panic_drops.rs", 133, 13);
+const panicSite8 = Location.at("fixtures/src/closure_panic_drops.rs", 144, 13);
+const panicSite9 = Location.at("fixtures/src/closure_panic_drops.rs", 146, 9);
+const panicSite10 = Location.at("fixtures/src/closure_panic_drops.rs", 155, 13);
+const panicSite11 = Location.at("fixtures/src/closure_panic_drops.rs", 157, 9);
+const panicSite12 = Location.at("fixtures/src/closure_panic_drops.rs", 164, 53);
+const panicSite13 = Location.at("fixtures/src/closure_panic_drops.rs", 172, 13);
+const panicSite14 = Location.at("fixtures/src/closure_panic_drops.rs", 174, 9);
+const panicSite15 = Location.at("fixtures/src/closure_panic_drops.rs", 182, 13);
+const panicSite16 = Location.at("fixtures/src/closure_panic_drops.rs", 192, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -193,7 +202,7 @@ function keys(): undefined {
 		let unwound = false;
 		try {
 			s = (noisy2: Noisy): Key => {
-				return { 0: U8.rem(noisy2[0], 3) } satisfies Key;
+				return { 0: U8.rem(noisy2[0], 3, panicSite0) } satisfies Key;
 			};
 			live = false;
 		} catch (thrown) {
@@ -243,7 +252,7 @@ function keys(): undefined {
 				let unwound2 = false;
 				try {
 					s2 = (noisy4: Noisy): Key => {
-						return { 0: U8.rem(noisy4[0], 3) } satisfies Key;
+						return { 0: U8.rem(noisy4[0], 3, panicSite1) } satisfies Key;
 					};
 					live3 = false;
 				} catch (thrown2) {
@@ -292,7 +301,7 @@ function keys(): undefined {
 						let unwound3 = false;
 						try {
 							Vec.dedupByKeyObjects(values, (noisy6: Noisy): Key => {
-								return { 0: U8.div(noisy6[0], 2) } satisfies Key;
+								return { 0: U8.div(noisy6[0], 2, panicSite2) } satisfies Key;
 							}, impl2, dropGlue0, dropGlue1);
 							let v3!: Arguments;
 							const args5: [number] = [Vec.len(values)] satisfies [number];
@@ -505,9 +514,9 @@ export function panicCaseVecRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite0);
+					panicArguments(v, panicSite3);
 				}
-				return U8.PartialEq.eq(U8.rem(noisy2[0], 2), 0);
+				return U8.PartialEq.eq(U8.rem(noisy2[0], 2, panicSite4), 0);
 			}, dropGlue0);
 			let v2!: Arguments;
 			const args3: [number] = [Vec.len(values)] satisfies [number];
@@ -559,9 +568,9 @@ export function panicCaseVecRetainMutPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite1);
+					panicArguments(v, panicSite5);
 				}
-				return U8.PartialEq.eq(U8.rem(noisy2[0], 2), 0);
+				return U8.PartialEq.eq(U8.rem(noisy2[0], 2, panicSite6), 0);
 			}, dropGlue0);
 			let v2!: Arguments;
 			const args3: [number] = [Vec.len(values)] satisfies [number];
@@ -741,7 +750,7 @@ export function panicCaseVecDedupByPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite2);
+					panicArguments(v, panicSite7);
 				}
 				return U8.PartialEq.eq(later[0], earlier[0]);
 			}, dropGlue0);
@@ -795,9 +804,9 @@ export function panicCaseDequeRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite3);
+					panicArguments(v, panicSite8);
 				}
-				return U8.PartialEq.eq(U8.rem(noisy2[0], 2), 0);
+				return U8.PartialEq.eq(U8.rem(noisy2[0], 2, panicSite9), 0);
 			}, dropGlue0);
 			let v2!: Arguments;
 			const args3: [number] = [VecDeque.len(values)] satisfies [number];
@@ -858,9 +867,9 @@ export function panicCaseBtreeMapRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite4);
+					panicArguments(v, panicSite10);
 				}
-				return U8.PartialEq.eq(U8.rem(key2, 2), 0);
+				return U8.PartialEq.eq(U8.rem(key2, 2, panicSite11), 0);
 			}, { value: dropGlue0 });
 			let v2!: Arguments;
 			const args3: [number] = [BTreeMap.len(values)] satisfies [number];
@@ -904,7 +913,7 @@ export function panicCaseHashMapRetainPanics(): undefined {
 		let unwound = false;
 		try {
 			HashMap.retainValue(values, (key: number, _: Noisy): boolean => {
-				let b: boolean = !U8.PartialEq.eq(key, 50);
+				let b: boolean = Cmp.ne(U8.PartialEq, key, 50);
 				let v!: Arguments;
 				if (!b) {
 					const args: [number] = [key] satisfies [number];
@@ -920,7 +929,7 @@ export function panicCaseHashMapRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite5);
+					panicArguments(v, panicSite12);
 				}
 				return b;
 			}, { value: dropGlue0 });
@@ -986,9 +995,9 @@ export function panicCaseBtreeSetRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite6);
+					panicArguments(v, panicSite13);
 				}
-				return U8.PartialEq.eq(U8.rem(tagged[0], 2), 0);
+				return U8.PartialEq.eq(U8.rem(tagged[0], 2, panicSite14), 0);
 			}, dropGlue4);
 			let v2!: Arguments;
 			const args3: [number] = [BTreeSet.len(values)] satisfies [number];
@@ -1056,7 +1065,7 @@ export function panicCaseMinByPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite7);
+					panicArguments(v, panicSite15);
 				}
 				return U8.Ord.cmp(left[0], right[0]);
 			};
@@ -1133,7 +1142,7 @@ export function panicCaseMinByKeyPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite8);
+					panicArguments(v, panicSite16);
 				}
 				return { 0: noisy2[0] } satisfies Key;
 			};

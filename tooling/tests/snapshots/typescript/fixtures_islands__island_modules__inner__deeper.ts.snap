@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Island } from "@rydshift/mirror";
+import "../../fixtures_islands.std-locations.ts";
+import { U32, Island, Location } from "@rydshift/mirror";
 import { island } from "../../fixtures_islands.island.ts";
+const panicSite0 = Location.at("fixtures/islands/src/island_modules.rs", 20, 13);
 export function width(): number {
 	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:215"));
 }
@@ -10,5 +12,5 @@ function hidden(): number {
 	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:216"));
 }
 export function shown(): number {
-	return U32.Mul.mul(hidden(), 10);
+	return U32.Mul.mul(hidden(), 10, panicSite0);
 }

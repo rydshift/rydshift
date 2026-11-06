@@ -1,8 +1,19 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Fmt, Formatter, print, Vec, some, unwrapSome, panicLiteral, Option, Tuple, ref, fieldRef } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Fmt, Formatter, print, Vec, Cmp, some, unwrapSome, panicLiteral, Option, Tuple, ref, fieldRef, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/mutable_bindings.rs", 16, 41);
+const panicSite1 = Location.at("fixtures/src/mutable_bindings.rs", 18, 17);
+const panicSite2 = Location.at("fixtures/src/mutable_bindings.rs", 19, 17);
+const panicSite3 = Location.at("fixtures/src/mutable_bindings.rs", 34, 9);
+const panicSite4 = Location.at("fixtures/src/mutable_bindings.rs", 41, 9);
+const panicSite5 = Location.at("fixtures/src/mutable_bindings.rs", 50, 46);
+const panicSite6 = Location.at("fixtures/src/mutable_bindings.rs", 51, 32);
+const panicSite7 = Location.at("fixtures/src/mutable_bindings.rs", 71, 5);
+const panicSite8 = Location.at("fixtures/src/mutable_bindings.rs", 88, 9);
+const panicSite9 = Location.at("fixtures/src/mutable_bindings.rs", 89, 9);
 type Shape = {
 	readonly tag: "Circle";
 	radius: number;
@@ -18,15 +29,15 @@ const Shape = { grow: function(self: Shape, by: number): undefined {
 	let radius!: Ref<number>;
 	if (!matched && true && self.tag === "Circle" && (radius = fieldRef(self, "radius"), true)) {
 		matched = true;
-		radius.v = I32.add(radius.v, by);
+		radius.v = I32.add(radius.v, by, panicSite0);
 		return;
 	}
 	let width!: Ref<number>;
 	let height!: Ref<number>;
 	if (!matched && true && self.tag === "Rectangle" && (width = fieldRef(self, "width"), true) && (height = fieldRef(self, "height"), true)) {
 		matched = true;
-		width.v = I32.add(width.v, by);
-		height.v = I32.mul(height.v, 2);
+		width.v = I32.add(width.v, by, panicSite1);
+		height.v = I32.mul(height.v, 2, panicSite2);
 		return;
 	}
 	if (!matched && true && self.tag === "Empty") {
@@ -74,7 +85,7 @@ function bump(slot: Ref<Option<number>>): undefined {
 	}, (value2: number) => {
 		return slot.v = some(value2);
 	}), true)) {
-		value.v = I32.add(value.v, 100);
+		value.v = I32.add(value.v, 100, panicSite3);
 		return;
 	}
 }
@@ -91,7 +102,7 @@ export function main(): undefined {
 	}, (value3: number) => {
 		return patternValue.v = some(value3);
 	}), true)) {
-		value.v = I32.add(value.v, 1);
+		value.v = I32.add(value.v, 1, panicSite4);
 	}
 	bump(ref(() => {
 		return count;
@@ -141,10 +152,9 @@ export function main(): undefined {
 	}, (value7: number) => {
 		return owned = some(value7);
 	}), true)) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value6.v, 5);
-		if (false || ordering === "Greater") {
+		if (Cmp.gt(I32.PartialOrd, value6.v, 5)) {
 			matched = true;
-			value6.v = I32.sub(value6.v, 5);
+			value6.v = I32.sub(value6.v, 5, panicSite5);
 		}
 	}
 	let value8!: Ref<number>;
@@ -154,7 +164,7 @@ export function main(): undefined {
 		return owned = some(value9);
 	}), true)) {
 		matched = true;
-		value8.v = I32.add(value8.v, 5);
+		value8.v = I32.add(value8.v, 5, panicSite6);
 	}
 	if (!matched && true && owned === null) {
 		matched = true;
@@ -225,7 +235,7 @@ export function main(): undefined {
 	}, (value12: number) => {
 		return patternValue2.v[1] = value12;
 	}), true);
-	first.v = I32.add(first.v, second.v);
+	first.v = I32.add(first.v, second.v, panicSite7);
 	second.v = 0;
 	let v4!: Arguments;
 	const args7: [[number, number]] = [pair] satisfies [[number, number]];
@@ -321,8 +331,8 @@ export function main(): undefined {
 	}, (value16: number) => {
 		return unwrapSome<[number, Option<number>]>(patternValue5.v)[1] = some(value16);
 	}), true)) {
-		outer.v = I32.mul(outer.v, 10);
-		inner.v = I32.mul(inner.v, 20);
+		outer.v = I32.mul(outer.v, 10, panicSite8);
+		inner.v = I32.mul(inner.v, 20, panicSite9);
 	}
 	let v7!: Arguments;
 	const args13: [Option<[number, Option<number>]>] = [nested] satisfies [Option<[number, Option<number>]>];

@@ -1,14 +1,23 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U32, Usize, Bool, Char, Str, Fmt, format, print, Vec, Option, Tuple, RangeInclusive, Range, ref, Ordering, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, U32, Usize, Bool, Char, Str, Fmt, format, print, Vec, Option, Tuple, RangeInclusive, Range, ref, RefRecord, Ordering, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/text_boundaries.rs", 11, 22);
+const panicSite1 = Location.at("fixtures/src/text_boundaries.rs", 51, 53);
+const panicSite2 = Location.at("fixtures/src/text_boundaries.rs", 54, 11);
+const panicSite3 = Location.at("fixtures/src/text_boundaries.rs", 55, 11);
+const panicSite4 = Location.at("fixtures/src/text_boundaries.rs", 57, 11);
+const panicSite5 = Location.at("fixtures/src/text_boundaries.rs", 58, 38);
+const panicSite6 = Location.at("fixtures/src/text_boundaries.rs", 91, 15);
+const panicSite7 = Location.at("fixtures/src/text_boundaries.rs", 92, 25);
 export function main(): undefined {
 	const text: string = "aé🦀ź";
 	let v!: Arguments;
 	const args: [number, number, [number, string][]] = [
 		Str.len(text),
-		Iter.count(Str.chars(text)),
+		Iter.count(Str.chars(text), void 0, panicSite0),
 		Iter.collectVec(Str.charIndices(text))
 	] satisfies [number, number, [number, string][]];
 	const args2: Argument[] = [
@@ -468,7 +477,7 @@ export function main(): undefined {
 	}]);
 	print(v14);
 	let v15!: Arguments;
-	const args27: [number, string] = [Iter.count(RangeInclusive.chars("퟿", "")), "􏿿"] satisfies [number, string];
+	const args27: [number, string] = [Iter.count(RangeInclusive.chars("퟿", ""), void 0, panicSite1), "􏿿"] satisfies [number, string];
 	const args28: Argument[] = [Fmt.arg(args27[0], Usize.Debug.fmt), Fmt.arg(args27[1], Char.Debug.fmt)] satisfies Argument[];
 	v15 = Fmt.compose([
 		"",
@@ -508,13 +517,13 @@ export function main(): undefined {
 	}, (value2: string) => {
 		owned = value2;
 	});
-	string_2.v = Str.insert(string_2.v, 0, "é");
+	string_2.v = Str.insert(string_2.v, 0, "é", panicSite2);
 	const string_3: Ref<string> = ref(() => {
 		return owned;
 	}, (value3: string) => {
 		owned = value3;
 	});
-	string_3.v = Str.insertStr(string_3.v, 2, "-+");
+	string_3.v = Str.insertStr(string_3.v, 2, "-+", panicSite3);
 	let v16!: Arguments;
 	const s: number = Str.len(owned);
 	const string_4: Ref<string> = ref(() => {
@@ -580,14 +589,14 @@ export function main(): undefined {
 	}, (value5: string) => {
 		owned = value5;
 	});
-	string_5.v = Str.truncate(string_5.v, 2);
+	string_5.v = Str.truncate(string_5.v, 2, panicSite4);
 	let v17!: Arguments;
 	const string_6: Ref<string> = ref(() => {
 		return owned;
 	}, (value6: string) => {
 		owned = value6;
 	});
-	const stringMutation2: [string, string] = Str.remove(string_6.v, 0);
+	const stringMutation2: [string, string] = Str.remove(string_6.v, 0, panicSite5);
 	string_6.v = stringMutation2[0];
 	const args31: [string, string] = [stringMutation2[1], owned] satisfies [string, string];
 	const args32: Argument[] = [Fmt.arg(args31[1], Str.Debug.fmt), Fmt.arg(args31[0], Char.Debug.fmt)] satisfies Argument[];
@@ -737,7 +746,7 @@ export function main(): undefined {
 	}]);
 	print(v23);
 	let v24!: Arguments;
-	const args45: [boolean] = [Str.PartialEq.eq("é", "é")] satisfies [boolean];
+	const args45: [boolean] = [RefRecord.sharedPartialEq(Str.PartialEq).eq("é", "é")] satisfies [boolean];
 	const args46: Argument[] = [Fmt.arg(args45[0], Bool.Debug.fmt)] satisfies Argument[];
 	v24 = Fmt.compose(["", "\n"], args46, [{
 		arg: 0,
@@ -772,7 +781,7 @@ export function main(): undefined {
 		"z",
 		"é"
 	] satisfies string[];
-	Vec.sortUnstable(sorted, Str.PartialOrd, {
+	Vec.sortUnstable(sorted, RefRecord.sharedPartialOrd(Str.PartialOrd), {
 		size: 16,
 		align: 8,
 		niche: {
@@ -805,9 +814,9 @@ export function main(): undefined {
 }
 export function panicCaseSliceInsideAWideCharacter(): undefined {
 	const text: string = "a🦀";
-	const end: number = Usize.sub(Str.len(text), 1);
+	const end: number = Usize.sub(Str.len(text), 1, panicSite6);
 	let v!: Arguments;
-	const args: [string] = [Str.sliceRange(text, Range.new(1, end))] satisfies [string];
+	const args: [string] = [Str.sliceRange(text, Range.new(1, end), panicSite7)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

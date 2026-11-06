@@ -3,7 +3,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{CallerLocation, SpanId};
 
 use super::super::TsCodegen;
 use super::super::runtime::ordering::TraitMethod;
@@ -13,6 +13,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         impls: &[Proof],
         arguments: &[&Expression],
+        caller: Option<CallerLocation>,
         span: SpanId,
         mut values: std::vec::IntoIter<JsExpression<'a>>,
     ) -> JsExpression<'a> {
@@ -24,8 +25,10 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let proof = impls.first();
         if let Some(record) = proof.and_then(|bound| self.trait_record(bound, span)) {
-            self.js
-                .call(self.js.member(record, TraitMethod::Clone.as_str()), [value])
+            self.js.call(
+                self.js.member(record, TraitMethod::Clone.as_str()),
+                std::iter::once(value).chain(self.handed_caller(caller, span)),
+            )
         } else {
             match self.clone_value(value, &argument.ty, proof, span) {
                 Some(value) => value,

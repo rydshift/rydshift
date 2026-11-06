@@ -1,6 +1,7 @@
 // `format_args!`: the pieces of a template, the arguments its placeholders write, and the
 // options each placeholder asks of its argument.
-import { panic } from "../lang/panic.ts";
+import { LITERAL, panic } from "../lang/panic.ts";
+import type { Location } from "../lang/location.ts";
 import type { Formatter, FormatSpec } from "./fmt.ts";
 
 export type Argument = RenderArgument | CountArgument;
@@ -37,7 +38,9 @@ export function arg<T>(value: T, formatterFunction: (value: T, formatter: Format
 	return { kind: "render", render: (formatter) => formatterFunction(value, formatter), spec };
 }
 
-export function count(value: number): Argument {
+/** `Argument::from_usize`: a width or a precision, which must fit a `u16`. */
+export function count(value: number, at?: Location): Argument {
+	if (value > 0xffff) panic("Formatting argument out of range", LITERAL, "report", at);
 	return { kind: "count", count: value };
 }
 

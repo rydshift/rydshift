@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U32, Usize, Str, Fmt, Formatter, Closure, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, ref, deref, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, U32, Usize, Str, Fmt, Formatter, Closure, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, ref, RefRecord, deref, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, ArrayIter, MapIter, EnumerateIter, ChainIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/extension_traits.rs", 80, 30);
+const panicSite1 = Location.at("fixtures/src/extension_traits.rs", 109, 31);
 function dropGlue0<
 	Self,
 	Associated0
@@ -105,9 +108,9 @@ export function largestItem<
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
 	"largestItem"(arg0: Self, dictionary4: {
-		readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+		readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}): Option<Associated0>;
 	"itemAt"(arg0: Self, arg1: number): Option<Associated0>;
 	"sum1"<S>(arg0: Self, dictionary5: {
@@ -131,9 +134,9 @@ export function largestItem<
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
 }, dictionary4: {
-	readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+	readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
 }, dictionary5: {
-	readonly eq: (left: Associated0, right: Associated0) => boolean;
+	readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 }, drop0?: (value: Self) => void): Option<Associated0> {
 	let live = true;
 	{
@@ -183,9 +186,9 @@ export function itemAt<
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
 	"largestItem"(arg0: Self, dictionary4: {
-		readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+		readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}): Option<Associated0>;
 	"itemAt"(arg0: Self, arg1: number): Option<Associated0>;
 	"sum1"<S>(arg0: Self, dictionary5: {
@@ -245,9 +248,9 @@ export function sum1<
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
 	"largestItem"(arg0: Self, dictionary4: {
-		readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+		readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}): Option<Associated0>;
 	"itemAt"(arg0: Self, arg1: number): Option<Associated0>;
 	"sum1"<S>(arg0: Self, dictionary5: {
@@ -420,9 +423,9 @@ export function joined<
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
 	"largestItem"(arg0: Self, dictionary4: {
-		readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+		readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}): Option<Associated0>;
 	"itemAt"(arg0: Self, arg1: number): Option<Associated0>;
 	"sum1"<S>(arg0: Self, dictionary5: {
@@ -472,8 +475,7 @@ export function joined<
 								{
 									let unwound = false;
 									try {
-										const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(index, 0);
-										if (false || ordering === "Greater") {
+										if (Cmp.gt(Usize.PartialOrd, index, 0)) {
 											const string_: Ref<string> = ref(() => {
 												return text;
 											}, (value: string) => {
@@ -581,9 +583,9 @@ export function impl2<
 	readonly Item_drop?: ((value: Associated1) => void) | undefined;
 }, drop0?: (value: I) => void): {
 	"largestItem"(arg0: I, dictionary4: {
-		readonly partialCmp: (left: Associated1, right: Associated1) => Option<OrderingType>;
+		readonly partialCmp: (left: Associated1, right: Associated1, at?: Location) => Option<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: Associated1, right: Associated1) => boolean;
+		readonly eq: (left: Associated1, right: Associated1, at?: Location) => boolean;
 	}): Option<Associated1>;
 	"itemAt"(arg0: I, arg1: number): Option<Associated1>;
 	"sum1"<S>(arg0: I, dictionary5: {
@@ -609,9 +611,9 @@ export function impl2<
 } {
 	const record = {
 		largestItem: (arg0: I, dictionary3: {
-			readonly partialCmp: (left: Associated1, right: Associated1) => Option<OrderingType>;
+			readonly partialCmp: (left: Associated1, right: Associated1, at?: Location) => Option<OrderingType>;
 		}, dictionary4: {
-			readonly eq: (left: Associated1, right: Associated1) => boolean;
+			readonly eq: (left: Associated1, right: Associated1, at?: Location) => boolean;
 		}) => {
 			return largestItem<I, Associated1>(arg0, supertrait0, record, dictionary3, dictionary4, drop0);
 		},
@@ -655,9 +657,9 @@ function largest<
 	readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
-	readonly partialCmp: (left: Associated1, right: Associated1) => Option<OrderingType>;
+	readonly partialCmp: (left: Associated1, right: Associated1, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: Associated1, right: Associated1) => boolean;
+	readonly eq: (left: Associated1, right: Associated1, at?: Location) => boolean;
 }, drop0?: (value: I) => void): Option<Associated1> {
 	let live = true;
 	{
@@ -688,7 +690,7 @@ function largest<
 											{
 												let unwound = false;
 												try {
-													if (Cmp.gt(dictionary2, current, item2)) {
+													if (Cmp.gt(dictionary2, current, item2, panicSite0)) {
 														live4 = true;
 														matched = true;
 														moved = true;
@@ -847,7 +849,7 @@ function largest<
 	}
 }
 export function eq(self: Noisy, other: Noisy): boolean {
-	return Str.PartialEq.eq(self[0], other[0]);
+	return RefRecord.sharedPartialEq(Str.PartialEq).eq(self[0], other[0]);
 }
 export const impl3 = { eq: (arg0: Noisy, arg1: Noisy) => {
 	return eq(arg0, arg1);
@@ -865,7 +867,7 @@ export function next(self: Names): Option<Noisy> {
 	if (Vec.isEmpty(self[0])) {
 		return null;
 	} else {
-		return some({ 0: Vec.remove(self[0], 0) } satisfies Noisy);
+		return some({ 0: Vec.remove(self[0], 0, panicSite1) } satisfies Noisy);
 	}
 }
 export const impl5 = {

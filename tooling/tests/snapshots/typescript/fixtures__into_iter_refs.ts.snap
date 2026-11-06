@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Fmt, print, Vec, unwinding, Option, RangeTo, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Fmt, print, Vec, Cmp, unwinding, Option, RangeTo, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/into_iter_refs.rs", 13, 9);
+const panicSite1 = Location.at("fixtures/src/into_iter_refs.rs", 20, 9);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -43,14 +46,14 @@ function total(values: number[]): number {
 	let sum: number = Option.unwrapOr(Option.copied(first), 0);
 	loop: for (const item of iterator) {
 		const value: number = item;
-		sum = I32.add(sum, value);
+		sum = I32.add(sum, value, panicSite0);
 	}
 	return sum;
 }
 function bump(values: number[]): undefined {
 	loop: for (const item of Vec.iterMut(values)) {
 		const value: Ref<number> = item;
-		value.v = I32.add(value.v, 1);
+		value.v = I32.add(value.v, 1, panicSite1);
 	}
 	return;
 }
@@ -180,7 +183,7 @@ export function main(): undefined {
 		let unwound13 = false;
 		try {
 			Vec.retain(noisy, (item: Noisy): boolean => {
-				return !I32.PartialEq.eq(item[0], 2);
+				return Cmp.ne(I32.PartialEq, item[0], 2);
 			}, dropGlue0);
 			let v3!: Arguments;
 			const args5: [number] = [Vec.len(noisy)] satisfies [number];

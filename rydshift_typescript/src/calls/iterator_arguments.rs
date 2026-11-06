@@ -6,8 +6,9 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::iterator::IteratorMethod;
-use super::super::runtime::{OptionResultMethod, RuntimeValue};
+use super::super::runtime::option_result::OptionResultMethod;
 use rydshift_ir::symbol::SpanId;
 
 impl<'a> TsCodegen<'_, 'a> {

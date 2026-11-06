@@ -1,10 +1,17 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I16, I32, I64, I128, U8, U16, U64, U128, Usize, Fmt, print, unwinding } from "@rydshift/mirror";
+import "./fixtures_wrapping.std-locations.ts";
+import { I8, I16, I32, I64, I128, U8, U16, U64, U128, Usize, Fmt, print, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/wrapping/src/wrapping_operators.rs", 4, 5);
+const panicSite1 = Location.at("fixtures/wrapping/src/wrapping_operators.rs", 8, 5);
+const panicSite2 = Location.at("fixtures/wrapping/src/wrapping_operators.rs", 12, 5);
+const panicSite3 = Location.at("fixtures/wrapping/src/wrapping_operators.rs", 16, 5);
+const panicSite4 = Location.at("fixtures/wrapping/src/wrapping_operators.rs", 42, 20);
+const panicSite5 = Location.at("fixtures/wrapping/src/wrapping_operators.rs", 46, 20);
 function add<T>(left: T, right: T, dictionary1: {
-	readonly add: (left: T, right: T) => T;
+	readonly add: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -19,7 +26,7 @@ function add<T>(left: T, right: T, dictionary1: {
 					live = false;
 					const s: T = left;
 					live2 = false;
-					return dictionary1.add(s, right);
+					return dictionary1.add(s, right, panicSite0);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -62,7 +69,7 @@ function add<T>(left: T, right: T, dictionary1: {
 	}
 }
 function sub<T>(left: T, right: T, dictionary1: {
-	readonly sub: (left: T, right: T) => T;
+	readonly sub: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -77,7 +84,7 @@ function sub<T>(left: T, right: T, dictionary1: {
 					live = false;
 					const s: T = left;
 					live2 = false;
-					return dictionary1.sub(s, right);
+					return dictionary1.sub(s, right, panicSite1);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -120,7 +127,7 @@ function sub<T>(left: T, right: T, dictionary1: {
 	}
 }
 function mul<T>(left: T, right: T, dictionary1: {
-	readonly mul: (left: T, right: T) => T;
+	readonly mul: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -135,7 +142,7 @@ function mul<T>(left: T, right: T, dictionary1: {
 					live = false;
 					const s: T = left;
 					live2 = false;
-					return dictionary1.mul(s, right);
+					return dictionary1.mul(s, right, panicSite2);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -178,7 +185,7 @@ function mul<T>(left: T, right: T, dictionary1: {
 	}
 }
 function neg<T>(value: T, dictionary1: {
-	readonly neg: (value: T) => T;
+	readonly neg: (value: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -187,7 +194,7 @@ function neg<T>(value: T, dictionary1: {
 		let unwound = false;
 		try {
 			live = false;
-			return dictionary1.neg(value);
+			return dictionary1.neg(value, panicSite3);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -441,7 +448,7 @@ export function main(): undefined {
 export function panicCaseDivisionByZeroStillPanics(): undefined {
 	const divisor: number = sub(1, 1, { sub: I32.wrappingSub });
 	let v!: Arguments;
-	const args: [number] = [I32.div(7, divisor)] satisfies [number];
+	const args: [number] = [I32.div(7, divisor, panicSite4)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -459,7 +466,7 @@ export function panicCaseDivisionByZeroStillPanics(): undefined {
 }
 export function panicCaseMinimumOverNegativeOneStillPanics(): undefined {
 	let v!: Arguments;
-	const args: [number] = [I32.div(-2147483648, neg(1, { neg: I32.wrappingNeg }))] satisfies [number];
+	const args: [number] = [I32.div(-2147483648, neg(1, { neg: I32.wrappingNeg }), panicSite5)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

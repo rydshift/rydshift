@@ -2,7 +2,8 @@ import type { Option as OptionType } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import { ref, type Ref } from "../lang/ref.ts";
 import { Hasher, writeIsize as writeIsizeHasher } from "../hash/hash.ts";
-import { panic, withCleanup } from "../lang/panic.ts";
+import { FORMATTED, panic, withCleanup } from "../lang/panic.ts";
+import type { Location } from "../lang/location.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
 import { calledOnce } from "../lang/called-once.ts";
 import type { Clone, Debug, Default, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
@@ -143,21 +144,21 @@ export function and<T, E, U>(value: Result<T, E>, other: Result<U, E>): Result<U
 
 export function or<T, E, F>(value: Result<T, E>, other: Result<T, F>): Result<T, F> { return value.ok ? value : other; }
 
-export function unwrap<T, E>(value: Result<T, E>, errorDebug: Debug<E>): T { return value.ok ? value.value : panic(`called \`Result::unwrap()\` on an \`Err\` value: ${rendered(value.error, errorDebug)}`); }
+export function unwrap<T, E>(value: Result<T, E>, errorDebug: Debug<E>, at?: Location): T { return value.ok ? value.value : panic(`called \`Result::unwrap()\` on an \`Err\` value: ${rendered(value.error, errorDebug)}`, FORMATTED, "report", at); }
 
-export function expect<T, E>(value: Result<T, E>, message: string, errorDebug: Debug<E>): T { return value.ok ? value.value : panic(`${message}: ${rendered(value.error, errorDebug)}`); }
+export function expect<T, E>(value: Result<T, E>, message: string, errorDebug: Debug<E>, at?: Location): T { return value.ok ? value.value : panic(`${message}: ${rendered(value.error, errorDebug)}`, FORMATTED, "report", at); }
 
-export function unwrapErr<T, E>(value: Result<T, E>, okDebug: Debug<T>): E { return value.ok ? panic(`called \`Result::unwrap_err()\` on an \`Ok\` value: ${rendered(value.value, okDebug)}`) : value.error; }
+export function unwrapErr<T, E>(value: Result<T, E>, okDebug: Debug<T>, at?: Location): E { return value.ok ? panic(`called \`Result::unwrap_err()\` on an \`Ok\` value: ${rendered(value.value, okDebug)}`, FORMATTED, "report", at) : value.error; }
 
-export function expectErr<T, E>(value: Result<T, E>, message: string, okDebug: Debug<T>): E { return value.ok ? panic(`${message}: ${rendered(value.value, okDebug)}`) : value.error; }
+export function expectErr<T, E>(value: Result<T, E>, message: string, okDebug: Debug<T>, at?: Location): E { return value.ok ? panic(`${message}: ${rendered(value.value, okDebug)}`, FORMATTED, "report", at) : value.error; }
 
 /** The value, on the author's word that the result is `Ok`: nothing is checked. */
-export function unwrapUnchecked<T, E>(value: Result<T, E>): T;
-export function unwrapUnchecked(value: { readonly ok: boolean; readonly value?: unknown }): unknown { return value.value; }
+export function unwrapUnchecked<T, E>(value: Result<T, E>, _at?: Location): T;
+export function unwrapUnchecked(value: { readonly ok: boolean; readonly value?: unknown }, _at?: Location): unknown { return value.value; }
 
 /** The error, on the author's word that the result is `Err`: nothing is checked. */
-export function unwrapErrUnchecked<T, E>(value: Result<T, E>): E;
-export function unwrapErrUnchecked(value: { readonly ok: boolean; readonly error?: unknown }): unknown { return value.error; }
+export function unwrapErrUnchecked<T, E>(value: Result<T, E>, _at?: Location): E;
+export function unwrapErrUnchecked(value: { readonly ok: boolean; readonly error?: unknown }, _at?: Location): unknown { return value.error; }
 
 /** `expect` on the author's word that the result is `Ok`: the message is never shown. */
 export function expectUnchecked<T, E>(value: Result<T, E>, _message: string): T { return unwrapUnchecked(value); }
@@ -167,7 +168,7 @@ export function expectErrUnchecked<T, E>(value: Result<T, E>, _message: string):
 
 export function unwrapOr<T, E>(value: Result<T, E>, fallback: T): T { return value.ok ? value.value : fallback; }
 
-export function unwrapOrElse<T, E>(value: Result<T, E>, operation: (errorValue: E) => T): T {
+export function unwrapOrElse<T, E>(value: Result<T, E>, operation: (errorValue: E) => T, _at?: Location): T {
   if (!value.ok) return calledOnce(operation, value.error);
   dropClosure(operation);
   return value.value;

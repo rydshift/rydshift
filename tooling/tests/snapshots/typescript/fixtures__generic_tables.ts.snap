@@ -1,8 +1,16 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U16, U64, Usize, Str, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Tuple, Unit, Range, HashMap, HashSet, Iter, Layouts, RandomState } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, U16, U64, Usize, Str, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Tuple, Unit, Range, HashMap, HashSet, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, Formatter, OrderingType, Hasher, SortLayout, ArrayIter, EnumerateIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/generic_tables.rs", 16, 24);
+const panicSite1 = Location.at("fixtures/src/generic_tables.rs", 16, 39);
+const panicSite2 = Location.at("fixtures/src/generic_tables.rs", 17, 24);
+const panicSite3 = Location.at("fixtures/src/generic_tables.rs", 18, 27);
+const panicSite4 = Location.at("fixtures/src/generic_tables.rs", 18, 51);
+const panicSite5 = Location.at("fixtures/src/generic_tables.rs", 44, 35);
+const panicSite6 = Location.at("fixtures/src/generic_tables.rs", 67, 13);
 function dropGlue0<V>(value: Option<V>, drop0?: (value: V) => void): void {
 	if (value !== null) {
 		if (drop0 !== void 0) {
@@ -129,17 +137,17 @@ function grown<
 >(keys: K[], value: V, dictionary2: {
 	readonly hash: (value: K, right: Hasher) => undefined;
 }, dictionary4: {
-	readonly eq: (left: K, right: K) => boolean;
+	readonly eq: (left: K, right: K, at?: Location) => boolean;
 }, dictionary5: {
-	readonly clone: (value: K) => K;
+	readonly clone: (value: K, at?: Location) => K;
 }, dictionary6: {
 	readonly cmp: (left: K, right: K) => OrderingType;
 }, dictionary7: {
-	readonly partialCmp: (left: K, right: K) => Option<OrderingType>;
+	readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
 }, dictionary8: {
 	readonly fmt: (value: K, formatter: Formatter) => unknown;
 }, dictionary9: {
-	readonly clone: (value: V) => V;
+	readonly clone: (value: V, at?: Location) => V;
 }, dictionary10: {
 	readonly fmt: (value: V, formatter: Formatter) => unknown;
 }, layout0: SortLayout, layout1: SortLayout, drop0?: (value: K) => void, drop1?: (value: V) => void): undefined {
@@ -183,13 +191,13 @@ function grown<
 											let unwound2 = false;
 											try {
 												const s: HashMap<K, V, RandomState> = map;
-												const held: K = dictionary5.clone(key);
+												const held: K = dictionary5.clone(key, panicSite0);
 												let s2!: V;
 												let live = true;
 												{
 													let unwound = false;
 													try {
-														s2 = dictionary9.clone(value);
+														s2 = dictionary9.clone(value, panicSite1);
 														live = false;
 													} catch (thrown) {
 														unwound = true;
@@ -232,19 +240,19 @@ function grown<
 												}
 											}
 										}
-										HashSet.insert(set, dictionary5.clone(key), drop0);
+										HashSet.insert(set, dictionary5.clone(key, panicSite2), drop0);
 										let tmp2!: Option<Option<V>> | undefined;
 										{
 											let unwound4 = false;
 											try {
 												const s3: HashMap<[K, number], Option<V>, RandomState> = pairs;
-												const held2: [K, number] = [dictionary5.clone(key), 1] satisfies [K, number];
+												const held2: [K, number] = [dictionary5.clone(key, panicSite3), 1] satisfies [K, number];
 												let s4!: Option<V>;
 												let live2 = true;
 												{
 													let unwound3 = false;
 													try {
-														s4 = some(dictionary9.clone(value));
+														s4 = some(dictionary9.clone(value, panicSite4));
 														live2 = false;
 													} catch (thrown3) {
 														unwound3 = true;
@@ -420,7 +428,7 @@ type Index<K> = {
 export function default_<K>(dictionary1: {
 	readonly hash: (value: K, right: Hasher) => undefined;
 }, dictionary3: {
-	readonly eq: (left: K, right: K) => boolean;
+	readonly eq: (left: K, right: K, at?: Location) => boolean;
 }, layout0: SortLayout | undefined, drop0?: (value: K) => void): Index<K> {
 	return { seen: HashMap.Default<K, undefined, RandomState>(RandomState.Default, dictionary1, dictionary3, RandomState.BuildHasher, Layouts.tuple([layout0, {
 		size: 0,
@@ -434,7 +442,7 @@ export function default_<K>(dictionary1: {
 export function impl0<K>(dictionary1: {
 	readonly hash: (value: K, right: Hasher) => undefined;
 }, dictionary3: {
-	readonly eq: (left: K, right: K) => boolean;
+	readonly eq: (left: K, right: K, at?: Location) => boolean;
 }, layout0: SortLayout | undefined, drop0?: (value: K) => void): {
 	readonly default: () => Index<K>;
 } {
@@ -446,16 +454,16 @@ export function impl0<K>(dictionary1: {
 function indexed<K>(keys: K[], dictionary1: {
 	readonly hash: (value: K, right: Hasher) => undefined;
 }, dictionary3: {
-	readonly eq: (left: K, right: K) => boolean;
+	readonly eq: (left: K, right: K, at?: Location) => boolean;
 }, dictionary4: {
-	readonly clone: (value: K) => K;
+	readonly clone: (value: K, at?: Location) => K;
 }, layout0: SortLayout | undefined, drop0?: (value: K) => void): number[] {
 	let index: Index<K> = default_<K>(dictionary1, dictionary3, layout0, drop0);
 	{
 		let unwound = false;
 		try {
 			return Iter.collectVec(Iter.map(Vec.iter(keys), (key: K): number => {
-				HashMap.insert(index.seen, dictionary4.clone(key), void 0, { key: drop0 });
+				HashMap.insert(index.seen, dictionary4.clone(key, panicSite5), void 0, { key: drop0 });
 				return HashMap.capacity(index.seen);
 			}));
 		} catch (thrown) {
@@ -487,21 +495,21 @@ export function distinct<
 	"distinct"(arg0: Self, dictionary3: {
 		readonly hash: (value: Associated0, right: Hasher) => undefined;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}): HashSet<Associated0, RandomState>;
 	"tallied"(arg0: Self, dictionary3: {
 		readonly hash: (value: Associated0, right: Hasher) => undefined;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}): HashMap<Associated0, number, RandomState>;
 	"talliedPositions"(arg0: Self, dictionary3: {
 		readonly hash: (value: Associated0, right: Hasher) => undefined;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}, dictionary6: {
 		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
 	}, dictionary7: {
-		readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+		readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
 	}): [[number, Associated0], number][];
 	readonly Iterator: {
 		readonly next: (iterator: Self) => Option<Associated0>;
@@ -516,7 +524,7 @@ export function distinct<
 }, dictionary3: {
 	readonly hash: (value: Associated0, right: Hasher) => undefined;
 }, dictionary5: {
-	readonly eq: (left: Associated0, right: Associated0) => boolean;
+	readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 }, layout0: SortLayout | undefined, drop0?: (value: Self) => void): HashSet<Associated0, RandomState> {
 	let live = true;
 	{
@@ -561,21 +569,21 @@ export function tallied<
 	"distinct"(arg0: Self, dictionary3: {
 		readonly hash: (value: Associated0, right: Hasher) => undefined;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}): HashSet<Associated0, RandomState>;
 	"tallied"(arg0: Self, dictionary3: {
 		readonly hash: (value: Associated0, right: Hasher) => undefined;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}): HashMap<Associated0, number, RandomState>;
 	"talliedPositions"(arg0: Self, dictionary3: {
 		readonly hash: (value: Associated0, right: Hasher) => undefined;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}, dictionary6: {
 		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
 	}, dictionary7: {
-		readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+		readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
 	}): [[number, Associated0], number][];
 	readonly Iterator: {
 		readonly next: (iterator: Self) => Option<Associated0>;
@@ -590,7 +598,7 @@ export function tallied<
 }, dictionary3: {
 	readonly hash: (value: Associated0, right: Hasher) => undefined;
 }, dictionary5: {
-	readonly eq: (left: Associated0, right: Associated0) => boolean;
+	readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 }, layout0: SortLayout | undefined, drop0?: (value: Self) => void): HashMap<Associated0, number, RandomState> {
 	let live = true;
 	{
@@ -622,7 +630,7 @@ export function tallied<
 										const s: HashMap<Associated0, number, RandomState> = tallies;
 										live3 = false;
 										const place: Ref<number> = HashMap.orInsert(HashMap.entry(s, item2, { key: dictionary1.Item_drop }), 0);
-										place.v = Usize.add(place.v, 1);
+										place.v = Usize.add(place.v, 1, panicSite6);
 									} catch (thrown) {
 										unwound = true;
 										unwinding(thrown, () => {
@@ -715,21 +723,21 @@ export function talliedPositions<
 	"distinct"(arg0: Self, dictionary3: {
 		readonly hash: (value: Associated0, right: Hasher) => undefined;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}): HashSet<Associated0, RandomState>;
 	"tallied"(arg0: Self, dictionary3: {
 		readonly hash: (value: Associated0, right: Hasher) => undefined;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}): HashMap<Associated0, number, RandomState>;
 	"talliedPositions"(arg0: Self, dictionary3: {
 		readonly hash: (value: Associated0, right: Hasher) => undefined;
 	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0) => boolean;
+		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 	}, dictionary6: {
 		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
 	}, dictionary7: {
-		readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+		readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
 	}): [[number, Associated0], number][];
 	readonly Iterator: {
 		readonly next: (iterator: Self) => Option<Associated0>;
@@ -744,11 +752,11 @@ export function talliedPositions<
 }, dictionary3: {
 	readonly hash: (value: Associated0, right: Hasher) => undefined;
 }, dictionary5: {
-	readonly eq: (left: Associated0, right: Associated0) => boolean;
+	readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
 }, dictionary6: {
 	readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
 }, dictionary7: {
-	readonly partialCmp: (left: Associated0, right: Associated0) => Option<OrderingType>;
+	readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
 }, layout0: SortLayout, drop0?: (value: Self) => void): [[number, Associated0], number][] {
 	let live = true;
 	{
@@ -926,21 +934,21 @@ export function impl1<
 	"distinct"(arg0: T, dictionary3: {
 		readonly hash: (value: Associated1, right: Hasher) => undefined;
 	}, dictionary5: {
-		readonly eq: (left: Associated1, right: Associated1) => boolean;
+		readonly eq: (left: Associated1, right: Associated1, at?: Location) => boolean;
 	}): HashSet<Associated1, RandomState>;
 	"tallied"(arg0: T, dictionary3: {
 		readonly hash: (value: Associated1, right: Hasher) => undefined;
 	}, dictionary5: {
-		readonly eq: (left: Associated1, right: Associated1) => boolean;
+		readonly eq: (left: Associated1, right: Associated1, at?: Location) => boolean;
 	}): HashMap<Associated1, number, RandomState>;
 	"talliedPositions"(arg0: T, dictionary3: {
 		readonly hash: (value: Associated1, right: Hasher) => undefined;
 	}, dictionary5: {
-		readonly eq: (left: Associated1, right: Associated1) => boolean;
+		readonly eq: (left: Associated1, right: Associated1, at?: Location) => boolean;
 	}, dictionary6: {
 		readonly cmp: (left: Associated1, right: Associated1) => OrderingType;
 	}, dictionary7: {
-		readonly partialCmp: (left: Associated1, right: Associated1) => Option<OrderingType>;
+		readonly partialCmp: (left: Associated1, right: Associated1, at?: Location) => Option<OrderingType>;
 	}): [[number, Associated1], number][];
 	readonly Iterator: {
 		readonly next: (iterator: T) => Option<Associated1>;
@@ -957,25 +965,25 @@ export function impl1<
 		distinct: (arg0: T, dictionary2: {
 			readonly hash: (value: Associated1, right: Hasher) => undefined;
 		}, dictionary4: {
-			readonly eq: (left: Associated1, right: Associated1) => boolean;
+			readonly eq: (left: Associated1, right: Associated1, at?: Location) => boolean;
 		}) => {
 			return distinct<T, Associated1>(arg0, supertrait0, record, dictionary2, dictionary4, layout0, drop0);
 		},
 		tallied: (arg0: T, dictionary2: {
 			readonly hash: (value: Associated1, right: Hasher) => undefined;
 		}, dictionary4: {
-			readonly eq: (left: Associated1, right: Associated1) => boolean;
+			readonly eq: (left: Associated1, right: Associated1, at?: Location) => boolean;
 		}) => {
 			return tallied<T, Associated1>(arg0, supertrait0, record, dictionary2, dictionary4, layout0, drop0);
 		},
 		talliedPositions: (arg0: T, dictionary2: {
 			readonly hash: (value: Associated1, right: Hasher) => undefined;
 		}, dictionary4: {
-			readonly eq: (left: Associated1, right: Associated1) => boolean;
+			readonly eq: (left: Associated1, right: Associated1, at?: Location) => boolean;
 		}, dictionary5: {
 			readonly cmp: (left: Associated1, right: Associated1) => OrderingType;
 		}, dictionary6: {
-			readonly partialCmp: (left: Associated1, right: Associated1) => Option<OrderingType>;
+			readonly partialCmp: (left: Associated1, right: Associated1, at?: Location) => Option<OrderingType>;
 		}) => {
 			return talliedPositions<T, Associated1>(arg0, supertrait0, record, dictionary2, dictionary4, dictionary5, dictionary6, layout0, drop0);
 		},
@@ -986,15 +994,15 @@ export function impl1<
 function talliedOne<T>(item: T, dictionary1: {
 	readonly hash: (value: T, right: Hasher) => undefined;
 }, dictionary3: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, dictionary4: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary5: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary6: {
 	readonly clone: (value: T) => T;
 }, dictionary7: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, dictionary8: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }, layout0: SortLayout): undefined {

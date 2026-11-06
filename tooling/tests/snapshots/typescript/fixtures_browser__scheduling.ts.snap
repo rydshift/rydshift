@@ -1,8 +1,9 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Closure, some, ok, err, panic, LITERAL, unwinding, Tuple, deref, Rc, Cell, Future, Browser } from "@rydshift/mirror";
-import type { Option, Result, Ref, Context, Poll, Host, PromiseFuture, Remade } from "@rydshift/mirror";
+import "./fixtures_browser.std-locations.ts";
+import { U32, Closure, some, ok, err, panicLiteral, unwinding, Tuple, deref, Rc, Cell, Future, Browser } from "@rydshift/mirror";
+import type { Option, Result, Ref, Context, Poll, Host, PromiseFuture, Remade, Location } from "@rydshift/mirror";
 import { AnimationFrame } from "./deps/rydshift-0.1.0/web/render.ts";
 import { impl1109, from90 } from "./deps/rydshift-0.1.0/web/sys.ts";
 import { Timeout, drop, Interval, drop_2 } from "./deps/rydshift-0.1.0/web/timers.ts";
@@ -221,12 +222,12 @@ export function reveal(window: Host.Window, element: Host.Element): undefined {
 				polled[0];
 			}
 			if (!matched) {
-				panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+				panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			return;
 		}
-	}), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
-		return Future.Future.poll(value, deref(right));
+	}), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+		return Future.Future.poll(value, deref(right), at);
 	} });
 	return;
 }

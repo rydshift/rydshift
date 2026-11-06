@@ -10,7 +10,6 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::indexing::Access;
-use super::located::handed_location;
 use crate::body::Lowering;
 use crate::items::names::method_name;
 use crate::items::objects::errors::boxes_error;
@@ -18,6 +17,7 @@ use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::changed_in_place;
 use crate::witnesses::calls::handed;
+use rydshift_ir::located::handed_location;
 
 /// Whether `ty`, a type behind any references, is text: a `str` or a `String`.
 fn text(ty: &Type) -> bool {

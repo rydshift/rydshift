@@ -1,8 +1,26 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, F64, Bool, Char, Str, Fmt, Formatter, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U32, F64, Bool, Char, Str, Fmt, Formatter, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, OrderingType, FmtError, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/impl_selection.rs", 103, 17);
+const panicSite1 = Location.at("fixtures/src/impl_selection.rs", 107, 10);
+const panicSite2 = Location.at("fixtures/src/impl_selection.rs", 140, 20);
+const panicSite3 = Location.at("fixtures/src/impl_selection.rs", 142, 12);
+const panicSite4 = Location.at("fixtures/src/impl_selection.rs", 171, 5);
+const panicSite5 = Location.at("fixtures/src/impl_selection.rs", 179, 9);
+const panicSite6 = Location.at("fixtures/src/impl_selection.rs", 195, 13);
+const panicSite7 = Location.at("fixtures/src/impl_selection.rs", 210, 9);
+const panicSite8 = Location.at("fixtures/src/impl_selection.rs", 216, 9);
+const panicSite9 = Location.at("fixtures/src/impl_selection.rs", 222, 9);
+const panicSite10 = Location.at("fixtures/src/impl_selection.rs", 238, 9);
+const panicSite11 = Location.at("fixtures/src/impl_selection.rs", 269, 21);
+const panicSite12 = Location.at("fixtures/src/impl_selection.rs", 279, 36);
+const panicSite13 = Location.at("fixtures/src/impl_selection.rs", 283, 13);
+const panicSite14 = Location.at("fixtures/src/impl_selection.rs", 340, 5);
+const panicSite15 = Location.at("fixtures/src/impl_selection.rs", 341, 27);
+const panicSite16 = Location.at("fixtures/src/impl_selection.rs", 341, 39);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -384,13 +402,7 @@ export type Feet = {
 };
 export function eq2(self: Meters, other: Feet): boolean {
 	const difference: number = self[0] - F64.Mul.mul(other[0], .3048);
-	const ordering: Option<OrderingType> = F64.PartialOrd.partialCmp(difference, .001);
-	let b: boolean = false || ordering === "Less";
-	if (b) {
-		const ordering2: Option<OrderingType> = F64.PartialOrd.partialCmp(difference, -.001);
-		b = false || ordering2 === "Greater";
-	}
-	return b;
+	return Cmp.lt(F64.PartialOrd, difference, .001) && Cmp.gt(F64.PartialOrd, difference, -.001);
 }
 export const impl11 = { eq: (arg0: Meters, arg1: Feet) => {
 	return eq2(arg0, arg1);
@@ -405,7 +417,7 @@ export const impl12 = { fmt: (arg0: Counted, arg1: Formatter) => {
 	return fmt5(arg0, arg1);
 } };
 export function clone(self: Counted): Counted {
-	return { 0: U32.Add.add(self[0], 1) } satisfies Counted;
+	return { 0: U32.Add.add(self[0], 1, panicSite0) } satisfies Counted;
 }
 export const impl13 = { clone: (arg0: Counted) => {
 	return clone(arg0);
@@ -416,10 +428,10 @@ export type Holder<T> = {
 	rest: Counted[];
 };
 export function clone2<T>(self: Holder<T>, dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): Holder<T> {
 	const s: Counted = clone(self.first);
-	const held: T = dictionary1.clone(self.second);
+	const held: T = dictionary1.clone(self.second, panicSite1);
 	let s2!: Counted[];
 	let live = true;
 	{
@@ -454,9 +466,9 @@ export function clone2<T>(self: Holder<T>, dictionary1: {
 	} satisfies Holder<T>;
 }
 export function impl14<T>(dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): {
-	readonly clone: (value: Holder<T>) => Holder<T>;
+	readonly clone: (value: Holder<T>, at?: Location) => Holder<T>;
 } {
 	const record = { clone: (arg0: Holder<T>) => {
 		return clone2<T>(arg0, dictionary1, drop0);
@@ -544,21 +556,21 @@ function firstTwice<
 	return [held, s] satisfies [Associated0, Associated0];
 }
 function largest<T>(values: T[], dictionary1: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary2: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, dictionary3: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): T {
-	let best: T = dictionary3.clone(Vec.index(values, 0));
+	let best: T = dictionary3.clone(Vec.index(values, 0, panicSite2));
 	loop: for (const item of values) {
 		const item2: T = item;
 		let value!: T;
 		const patternValue = item2;
 		value = dictionary3.clone(patternValue), true;
-		if (Cmp.gt(dictionary1, value, best)) {
+		if (Cmp.gt(dictionary1, value, best, panicSite3)) {
 			best = dictionary3.clone(value);
 		}
 	}
@@ -633,14 +645,14 @@ export const impl23 = { eq: (arg0: Point, arg1: Point) => {
 function twice<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): [T, T] {
 	return [dictionary1.clone(value), dictionary1.clone(value)] satisfies [T, T];
 }
 function overwrite<T>(pair: [T, T], replacement: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): [[T, T], [T, T]] {
 	const copy: [T, T] = pair;
 	let changed: [T, T] = [dictionary1.clone(copy[0]), dictionary1.clone(copy[1])] as [T, T];
@@ -654,13 +666,13 @@ function overwrite<T>(pair: [T, T], replacement: T, dictionary1: {
 function replaceFirst<T>(values: T[], replacement: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): [T[], T[]] {
 	let changed: T[] = values.map((element: T): T => {
 		return dictionary1.clone(element);
 	});
 	const value: T = dictionary1.clone(replacement);
-	Vec.indexMut(changed, 0).v = value;
+	Vec.indexMut(changed, 0, panicSite4).v = value;
 	return [values.map((element2: T): T => {
 		return dictionary1.clone(element2);
 	}), changed.map((element3: T): T => {
@@ -671,7 +683,7 @@ export function doubled<Self>(self: Self, dictionary1: {
 	"weight"(arg0: Self): number;
 	"doubled"(arg0: Self): number;
 }, drop0?: (value: Self) => void): number {
-	return I32.Mul.mul(dictionary1.weight(self), 2);
+	return I32.Mul.mul(dictionary1.weight(self), 2, panicSite5);
 }
 type Parcel = {
 	0: number;
@@ -694,7 +706,7 @@ export function weight2<T>(self: T[], dictionary1: {
 	let total: number = 0;
 	loop: for (const item of self) {
 		const item2: T = item;
-		total = I32.add(total, dictionary1.weight(item2));
+		total = I32.add(total, dictionary1.weight(item2), panicSite6);
 	}
 	return total;
 }
@@ -737,7 +749,7 @@ export function doubled2<T>(self: Option<T>, dictionary1: {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, drop0?: (value: T) => void): number {
-	return I32.Mul.mul(weight3<T>(self, dictionary1, drop0), 20);
+	return I32.Mul.mul(weight3<T>(self, dictionary1, drop0), 20, panicSite7);
 }
 export function impl26<T>(dictionary1: {
 	"weight"(arg0: T): number;
@@ -760,7 +772,7 @@ export function weight4<T>(self: T, dictionary1: {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, drop0?: (value: T) => void): number {
-	return I32.Add.add(dictionary1.weight(self), 1);
+	return I32.Add.add(dictionary1.weight(self), 1, panicSite8);
 }
 export function impl27<T>(dictionary1: {
 	"weight"(arg0: T): number;
@@ -789,7 +801,7 @@ export function weight5<
 	"weight"(arg0: Second): number;
 	"doubled"(arg0: Second): number;
 }, drop0?: (value: First) => void, drop1?: (value: Second) => void): number {
-	return I32.Add.add(dictionary2.weight(self[0]), dictionary3.weight(self[1]));
+	return I32.Add.add(dictionary2.weight(self[0]), dictionary3.weight(self[1]), panicSite9);
 }
 export function impl28<
 	First,
@@ -875,7 +887,7 @@ type Celsius = {
 	0: number;
 };
 export function render(self: Celsius): number {
-	return I32.Add.add(I32.div(I32.Mul.mul(self[0], 9), 5), 32);
+	return I32.Add.add(I32.div(I32.Mul.mul(self[0], 9, panicSite10), 5, panicSite10), 32, panicSite10);
 }
 export const impl29 = { render: (arg0: Celsius) => {
 	return render(arg0);
@@ -969,7 +981,7 @@ export const impl35 = { eq: (arg0: Token, arg1: Token) => {
 	return eq4(arg0, arg1);
 } };
 export function make(seed: number): Token {
-	return { id: I32.Mul.mul(seed, 10) } satisfies Token;
+	return { id: I32.Mul.mul(seed, 10, panicSite11) } satisfies Token;
 }
 var LIMITCell: {
 	v: number;
@@ -992,7 +1004,7 @@ function makeAll<T>(dictionary1: {
 }, dictionary2: {
 	readonly default: () => T;
 }, dictionary3: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, dictionary4: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }, layout0: SortLayout | undefined, drop0?: (value: T) => void): string {
@@ -1009,13 +1021,13 @@ function makeAll<T>(dictionary1: {
 				let unwound = false;
 				try {
 					const isEmpty: (arg0: T) => boolean = (candidate: T): boolean => {
-						return dictionary3.eq(candidate, empty);
+						return dictionary3.eq(candidate, empty, panicSite12);
 					};
 					let defaults: number = 0;
 					loop2: for (const item2 of made) {
 						const candidate2: T = item2;
 						if (isEmpty(candidate2)) {
-							defaults = I32.add(defaults, 1);
+							defaults = I32.add(defaults, 1, panicSite13);
 						}
 					}
 					let v!: string;
@@ -1643,9 +1655,9 @@ export function main(): undefined {
 			} satisfies Point;
 		});
 	});
-	Vec.indexMut(Vec.indexMut(other, 0).v, 0).v.x = 5;
+	Vec.indexMut(Vec.indexMut(other, 0, panicSite14).v, 0, panicSite14).v.x = 5;
 	let v16!: Arguments;
-	const args31: [Point, Point] = [Vec.index(Vec.index(grid, 0), 0), Vec.index(Vec.index(other, 0), 0)] satisfies [Point, Point];
+	const args31: [Point, Point] = [Vec.index(Vec.index(grid, 0, panicSite15), 0, panicSite15), Vec.index(Vec.index(other, 0, panicSite16), 0, panicSite16)] satisfies [Point, Point];
 	const args32: Argument[] = [Fmt.arg(args31[0], impl21.fmt), Fmt.arg(args31[1], impl21.fmt)] satisfies Argument[];
 	v16 = Fmt.compose([
 		"",

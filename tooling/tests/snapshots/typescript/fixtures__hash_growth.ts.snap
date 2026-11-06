@@ -1,9 +1,17 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U32, Usize, Bool, Str, Fmt, Closure, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Entry, Hasher, Remade } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/hash_growth.rs", 23, 13);
+import "./fixtures.std-locations.ts";
+import { U8, U32, Usize, Bool, Str, Fmt, Closure, print, Vec, Cmp, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, FmtError, Entry, Hasher, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/hash_growth.rs", 20, 9);
+const panicSite1 = Location.at("fixtures/src/hash_growth.rs", 23, 13);
+const panicSite2 = Location.at("fixtures/src/hash_growth.rs", 37, 20);
+const panicSite3 = Location.at("fixtures/src/hash_growth.rs", 96, 36);
+const panicSite4 = Location.at("fixtures/src/hash_growth.rs", 121, 14);
+const panicSite5 = Location.at("fixtures/src/hash_growth.rs", 170, 30);
+const panicSite6 = Location.at("fixtures/src/hash_growth.rs", 194, 32);
+const panicSite7 = Location.at("fixtures/src/hash_growth.rs", 195, 39);
 function dropGlue0(value: Key): void {
 	drop(value);
 }
@@ -80,7 +88,7 @@ function hashes(): number {
 	return HASHES().v;
 }
 function hashed(): undefined {
-	HASHES().v = U32.add(HASHES().v, 1);
+	HASHES().v = U32.add(HASHES().v, 1, panicSite0);
 	const count: number = HASHES().v;
 	if (U32.PartialEq.eq(count, PANIC_AT().v)) {
 		let v!: Arguments;
@@ -97,7 +105,7 @@ function hashed(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v, panicSite0);
+		panicArguments(v, panicSite1);
 	}
 }
 function reset(): undefined {
@@ -106,7 +114,7 @@ function reset(): undefined {
 	return;
 }
 function panicAfter(after: number): undefined {
-	const value: number = U32.Add.add(HASHES().v, after);
+	const value: number = U32.Add.add(HASHES().v, after, panicSite2);
 	PANIC_AT().v = value;
 	return;
 }
@@ -135,8 +143,7 @@ export const impl3 = { hash: <H>(arg0: Key, arg1: Hasher, drop0?: (value: H) => 
 	return hash(arg0, arg1, drop0);
 } };
 export function drop(self: Key): undefined {
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self.id, 1e3);
-	if (false || ordering === "Greater" || ordering === "Equal") {
+	if (Cmp.ge(U32.PartialOrd, self.id, 1e3)) {
 		let v!: Arguments;
 		const args: [number, number] = [self.key, self.id] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -205,8 +212,7 @@ export const impl10 = { fmt: (arg0: Value, arg1: Formatter) => {
 	return fmt3(arg0, arg1);
 } };
 export function drop_2(self: Value): undefined {
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self[0], 1e3);
-	if (false || ordering === "Greater" || ordering === "Equal") {
+	if (Cmp.ge(U32.PartialOrd, self[0], 1e3)) {
 		let v!: Arguments;
 		const args: [number] = [self[0]] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -254,7 +260,7 @@ function counted<Parameter0 extends () => undefined>(label: string, run: Paramet
 				}
 			}
 			let v!: Arguments;
-			const args: [number, string] = [U32.sub(hashes(), before), label] satisfies [number, string];
+			const args: [number, string] = [U32.sub(hashes(), before, panicSite3), label] satisfies [number, string];
 			const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose([
 				"",
@@ -486,7 +492,7 @@ export function main(): undefined {
 							return make();
 						});
 					};
-					const found: number = Iter.count(Iter.filter(s6, make()));
+					const found: number = Iter.count(Iter.filter(s6, make()), void 0, panicSite4);
 					let v!: Arguments;
 					const args: [number] = [found] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -1062,7 +1068,7 @@ export function main(): undefined {
 			counted<() => undefined>("collected", (): undefined => {
 				const built: HashMap<Key, Value, RandomState> = Iter.collectHashMap(Iter.map(Range.new(0, 70), (key11: number): [Key, Value] => {
 					const held8: Key = {
-						key: U32.rem(key11, 50),
+						key: U32.rem(key11, 50, panicSite5),
 						id: key11
 					} satisfies Key;
 					let s18!: Value;
@@ -1208,7 +1214,7 @@ export function main(): undefined {
 					identity: "4719f858932b17c6e43c45a142670df9"
 				}, HashMap.WIDE);
 				let v8!: Arguments;
-				const args15: [number, number] = [Iter.count(HashSet.union(left, right)), Iter.count(HashSet.intersection(left, right))] satisfies [number, number];
+				const args15: [number, number] = [Iter.count(HashSet.union(left, right), void 0, panicSite6), Iter.count(HashSet.intersection(left, right), void 0, panicSite7)] satisfies [number, number];
 				const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt), Fmt.arg(args15[1], Usize.Display.fmt)] satisfies Argument[];
 				v8 = Fmt.compose([
 					"union ",

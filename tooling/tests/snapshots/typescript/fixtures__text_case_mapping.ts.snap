@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Usize, Bool, Char, Str, Fmt, print, ToLowercase, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { Usize, Bool, Char, Str, Fmt, print, ToLowercase, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/text_case_mapping.rs", 10, 36);
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [string] = [Str.toUppercase("straße")] satisfies [string];
@@ -35,7 +37,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [string, number] = [Str.toLowercase("İ"), Iter.count(Str.chars(Str.toLowercase("İ")))] satisfies [string, number];
+	const args5: [string, number] = [Str.toLowercase("İ"), Iter.count(Str.chars(Str.toLowercase("İ")), void 0, panicSite0)] satisfies [string, number];
 	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",

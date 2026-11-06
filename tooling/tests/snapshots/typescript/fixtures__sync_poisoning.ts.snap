@@ -1,13 +1,21 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { I32, Bool, Str, Fmt, format, print, Thread, Vec, panicArguments, panicLiteral, unwinding, Result, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/sync_poisoning.rs", 55, 9);
-const panicSite1 = Location.at("fixtures/src/sync_poisoning.rs", 100, 5);
-const panicSite2 = Location.at("fixtures/src/sync_poisoning.rs", 107, 5);
-const panicSite3 = Location.at("fixtures/src/sync_poisoning.rs", 114, 5);
-const panicSite4 = Location.at("fixtures/src/sync_poisoning.rs", 121, 5);
+const panicSite0 = Location.at("fixtures/src/sync_poisoning.rs", 30, 35);
+const panicSite1 = Location.at("fixtures/src/sync_poisoning.rs", 55, 9);
+const panicSite2 = Location.at("fixtures/src/sync_poisoning.rs", 76, 36);
+const panicSite3 = Location.at("fixtures/src/sync_poisoning.rs", 86, 36);
+const panicSite4 = Location.at("fixtures/src/sync_poisoning.rs", 90, 35);
+const panicSite5 = Location.at("fixtures/src/sync_poisoning.rs", 99, 31);
+const panicSite6 = Location.at("fixtures/src/sync_poisoning.rs", 100, 5);
+const panicSite7 = Location.at("fixtures/src/sync_poisoning.rs", 107, 5);
+const panicSite8 = Location.at("fixtures/src/sync_poisoning.rs", 113, 32);
+const panicSite9 = Location.at("fixtures/src/sync_poisoning.rs", 114, 5);
+const panicSite10 = Location.at("fixtures/src/sync_poisoning.rs", 120, 29);
+const panicSite11 = Location.at("fixtures/src/sync_poisoning.rs", 121, 5);
 function dropGlue0(value: PoisonError<MutexGuard<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
@@ -292,7 +300,7 @@ export function drop_2(self: Locker): undefined {
 	{
 		let unwound = false;
 		try {
-			v = Result.unwrap(operand, PoisonError.Debug);
+			v = Result.unwrap(operand, PoisonError.Debug, panicSite0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -487,7 +495,7 @@ export function drop_3(self: Reader): undefined {
 }
 type Loud = {};
 export function fmt(self: Loud, _formatter: Formatter): Result<undefined, FmtError> {
-	panicArguments(Fmt.compose(["loud"], [], []), panicSite0);
+	panicArguments(Fmt.compose(["loud"], [], []), panicSite1);
 }
 export const impl3 = { fmt: (arg0: Loud, arg1: Formatter) => {
 	return fmt(arg0, arg1);
@@ -569,7 +577,7 @@ export function main(): undefined {
 	{
 		let unwound = false;
 		try {
-			v3 = Result.unwrap(operand, PoisonError.Debug);
+			v3 = Result.unwrap(operand, PoisonError.Debug, panicSite2);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -732,7 +740,7 @@ export function main(): undefined {
 	{
 		let unwound5 = false;
 		try {
-			v7 = Result.unwrap(operand2, PoisonError.Debug);
+			v7 = Result.unwrap(operand2, PoisonError.Debug, panicSite3);
 		} catch (thrown5) {
 			unwound5 = true;
 			unwinding(thrown5, () => {
@@ -785,7 +793,7 @@ export function main(): undefined {
 	{
 		let unwound7 = false;
 		try {
-			v9 = Result.unwrap(operand3, PoisonError.Debug);
+			v9 = Result.unwrap(operand3, PoisonError.Debug, panicSite4);
 		} catch (thrown7) {
 			unwound7 = true;
 			unwinding(thrown7, () => {
@@ -861,7 +869,7 @@ export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
 			{
 				let unwound = false;
 				try {
-					v = Result.unwrap(operand, PoisonError.Debug);
+					v = Result.unwrap(operand, PoisonError.Debug, panicSite5);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -882,7 +890,7 @@ export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), panicSite1);
+					panicArguments(Fmt.compose(["boom"], [], []), panicSite6);
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -918,7 +926,7 @@ export function panicCaseGuardTakenWhileUnwinding(): undefined {
 			{
 				let unwound = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), panicSite2);
+					panicArguments(Fmt.compose(["boom"], [], []), panicSite7);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -955,7 +963,7 @@ export function panicCaseRwlockPoisonedByWriter(): undefined {
 			{
 				let unwound = false;
 				try {
-					v = Result.unwrap(operand, PoisonError.Debug);
+					v = Result.unwrap(operand, PoisonError.Debug, panicSite8);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -976,7 +984,7 @@ export function panicCaseRwlockPoisonedByWriter(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), panicSite3);
+					panicArguments(Fmt.compose(["boom"], [], []), panicSite9);
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -1013,7 +1021,7 @@ export function panicCaseRwlockNeverPoisonedByReader(): undefined {
 			{
 				let unwound = false;
 				try {
-					v = Result.unwrap(operand, PoisonError.Debug);
+					v = Result.unwrap(operand, PoisonError.Debug, panicSite10);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -1034,7 +1042,7 @@ export function panicCaseRwlockNeverPoisonedByReader(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), panicSite4);
+					panicArguments(Fmt.compose(["boom"], [], []), panicSite11);
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {

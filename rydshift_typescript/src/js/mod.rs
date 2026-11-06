@@ -10,6 +10,7 @@ use oxc_ast::builder::GetAstBuilder;
 use oxc_str::{Ident, Str};
 
 mod expressions;
+mod functions;
 mod statements;
 mod templates;
 mod types;

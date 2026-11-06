@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Bool, Str, Fmt, print, Vec, Mem, some, unwinding, Option, ref, ManuallyDrop } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, Usize, Bool, Str, Fmt, print, Vec, Mem, some, unwinding, Option, ref, ManuallyDrop, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/drop_forgotten.rs", 25, 5);
+const panicSite1 = Location.at("fixtures/src/drop_forgotten.rs", 27, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -108,14 +111,14 @@ export function main(): undefined {
 			}, (value: number) => {
 				counter = value;
 			});
-			place.v = U32.add(place.v, 1);
+			place.v = U32.add(place.v, 1, panicSite0);
 			const copied: number = counter;
 			const place2: Ref<number> = ref(() => {
 				return counter;
 			}, (value2: number) => {
 				counter = value2;
 			});
-			place2.v = U32.add(place2.v, 10);
+			place2.v = U32.add(place2.v, 10, panicSite1);
 			let v3!: Arguments;
 			const args5: [number, number, number] = [
 				counter,

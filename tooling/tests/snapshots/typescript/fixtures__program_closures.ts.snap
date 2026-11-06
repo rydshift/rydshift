@@ -1,8 +1,27 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U64, Usize, F64, Str, Fmt, Closure, format, print, Vec, unwinding, Option, Tuple, Rc, Cell, RefCell, BorrowRef, BorrowRefMut, Ordering, HashMap } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U64, Usize, F64, Str, Fmt, Closure, format, print, Vec, Cmp, unwinding, Option, Tuple, Rc, Cell, RefCell, BorrowRef, BorrowRefMut, Ordering, HashMap, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Entry, RandomState, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_closures.rs", 4, 18);
+const panicSite1 = Location.at("fixtures/src/program_closures.rs", 11, 9);
+const panicSite2 = Location.at("fixtures/src/program_closures.rs", 17, 27);
+const panicSite3 = Location.at("fixtures/src/program_closures.rs", 29, 18);
+const panicSite4 = Location.at("fixtures/src/program_closures.rs", 67, 28);
+const panicSite5 = Location.at("fixtures/src/program_closures.rs", 67, 9);
+const panicSite6 = Location.at("fixtures/src/program_closures.rs", 79, 35);
+const panicSite7 = Location.at("fixtures/src/program_closures.rs", 139, 13);
+const panicSite8 = Location.at("fixtures/src/program_closures.rs", 140, 13);
+const panicSite9 = Location.at("fixtures/src/program_closures.rs", 148, 19);
+const panicSite10 = Location.at("fixtures/src/program_closures.rs", 149, 9);
+const panicSite11 = Location.at("fixtures/src/program_closures.rs", 161, 37);
+const panicSite12 = Location.at("fixtures/src/program_closures.rs", 169, 44);
+const panicSite13 = Location.at("fixtures/src/program_closures.rs", 171, 44);
+const panicSite14 = Location.at("fixtures/src/program_closures.rs", 178, 45);
+const panicSite15 = Location.at("fixtures/src/program_closures.rs", 180, 51);
+const panicSite16 = Location.at("fixtures/src/program_closures.rs", 189, 36);
+const panicSite17 = Location.at("fixtures/src/program_closures.rs", 194, 45);
 function dropGlue0(value: Option<(arg0: number, arg1: number) => number>): void {
 	if (value !== null) {
 		Closure.drop(value);
@@ -35,7 +54,7 @@ function dropGlue6(value: HashMap<string, (arg0: number, arg1: number) => number
 function addOffset(offset: number): (arg0: number) => number {
 	const offset2: number = offset;
 	return (value: number): number => {
-		return I32.Add.add(value, offset2);
+		return I32.Add.add(value, offset2, panicSite0);
 	};
 }
 function counter(start: number, step: number): Remade<() => number> {
@@ -43,7 +62,7 @@ function counter(start: number, step: number): Remade<() => number> {
 	const make = (value2: number, step2: number): Remade<() => number> => {
 		return Closure.remade((): number => {
 			const result: number = value2;
-			value2 = I32.add(value2, step2);
+			value2 = I32.add(value2, step2, panicSite1);
 			return result;
 		}, (): Remade<() => number> => {
 			const made: [number, number] = Tuple.Clone<[number, number]>([I32.Clone, I32.Clone], [void 0, void 0]).clone([value2, step2]);
@@ -56,7 +75,7 @@ function boxedScale(scale: number): (arg0: number) => number {
 	let v!: (arg0: number) => number;
 	const scale2: number = scale;
 	v = (value: number): number => {
-		return I32.Mul.mul(value, scale2);
+		return I32.Mul.mul(value, scale2, panicSite2);
 	};
 	return v;
 }
@@ -164,7 +183,7 @@ function compose<
 function curryAdd(left: number): (arg0: number) => number {
 	const left2: number = left;
 	return (right: number): number => {
-		return I32.Add.add(left2, right);
+		return I32.Add.add(left2, right, panicSite3);
 	};
 }
 function consumeOnce(prefix: string): Remade<(arg0: string) => string> {
@@ -263,11 +282,10 @@ const Memoizer = {
 	}
 };
 function factorial(number_: bigint): bigint {
-	const ordering: Option<OrderingType> = U64.PartialOrd.partialCmp(number_, 2n);
-	if (false || ordering === "Less") {
+	if (Cmp.lt(U64.PartialOrd, number_, 2n)) {
 		return 1n;
 	} else {
-		return U64.Mul.mul(number_, factorial(U64.sub(number_, 1n)));
+		return U64.Mul.mul(number_, factorial(U64.sub(number_, 1n, panicSite4)), panicSite5);
 	}
 }
 function callRecursive(function_: (arg0: bigint) => bigint, number_: bigint): bigint {
@@ -277,7 +295,7 @@ function foldDown(number_: bigint, combine: (arg0: bigint, arg1: bigint) => bigi
 	if (U64.PartialEq.eq(number_, 0n)) {
 		return 0n;
 	} else {
-		return combine(number_, foldDown(U64.sub(number_, 1n), combine));
+		return combine(number_, foldDown(U64.sub(number_, 1n, panicSite6), combine));
 	}
 }
 type Event = {
@@ -653,8 +671,8 @@ export function main(): undefined {
 							loop2: for (const item2 of Vec.iterMut(values)) {
 								const value3: Ref<number> = item2;
 								let update: () => undefined = (): undefined => {
-									running = I32.add(running, value3.v);
-									value3.v = I32.add(value3.v, running);
+									running = I32.add(running, value3.v, panicSite7);
+									value3.v = I32.add(value3.v, running, panicSite8);
 									return;
 								};
 								update();
@@ -690,8 +708,8 @@ export function main(): undefined {
 							print(v8);
 							const calls: Cell<number> = Cell.new(0);
 							let squares: Memoizer<(arg0: bigint) => bigint> = Memoizer.make<(arg0: bigint) => bigint>((number_: bigint): bigint => {
-								Cell.set(calls, I32.Add.add(Cell.get(calls), 1));
-								return U64.Mul.mul(number_, number_);
+								Cell.set(calls, I32.Add.add(Cell.get(calls), 1, panicSite9));
+								return U64.Mul.mul(number_, number_, panicSite10);
 							});
 							let v9!: Arguments;
 							const args15: [bigint, bigint, bigint] = [
@@ -762,7 +780,7 @@ export function main(): undefined {
 							print(v10);
 							let v11!: Arguments;
 							const args19: [bigint, bigint] = [callRecursive(factorial, 6n), foldDown(5n, (value4: bigint, rest: bigint): bigint => {
-								return U64.Add.add(value4, rest);
+								return U64.Add.add(value4, rest, panicSite11);
 							})] satisfies [bigint, bigint];
 							const args20: Argument[] = [Fmt.arg(args19[0], U64.Display.fmt), Fmt.arg(args19[1], U64.Display.fmt)] satisfies Argument[];
 							v11 = Fmt.compose([
@@ -832,7 +850,7 @@ export function main(): undefined {
 								let unwound13 = false;
 								try {
 									Vec.sortBy(words, (left7: string, right7: string): OrderingType => {
-										return Vec.index(comparators, 0)(left7, right7);
+										return Vec.index(comparators, 0, panicSite12)(left7, right7);
 									}, {
 										size: 16,
 										align: 8,
@@ -863,7 +881,7 @@ export function main(): undefined {
 									}]);
 									print(v12);
 									Vec.sortBy(words, (left8: string, right8: string): OrderingType => {
-										return Vec.index(comparators, 1)(left8, right8);
+										return Vec.index(comparators, 1, panicSite13)(left8, right8);
 									}, {
 										size: 16,
 										align: 8,
@@ -919,7 +937,7 @@ export function main(): undefined {
 																			{
 																				let unwound6 = false;
 																				try {
-																					const t5: BorrowRefMut<string[]> = RefCell.borrowMut(listenerLog2.value);
+																					const t5: BorrowRefMut<string[]> = RefCell.borrowMut(listenerLog2.value, panicSite14);
 																					tmp5 = t5;
 																					return Vec.push(t5.v, Str.Clone.clone(event.name));
 																				} catch (thrown6) {
@@ -960,7 +978,7 @@ export function main(): undefined {
 																			const make2 = (listenerTotal2: Rc<Cell<number>>): Remade<(arg0: Event) => undefined> => {
 																				let owned4 = true;
 																				return Closure.remade(Closure.owning((event2: Event): undefined => {
-																					return Cell.set(listenerTotal2.value, I32.Add.add(Cell.get(listenerTotal2.value), event2.amount));
+																					return Cell.set(listenerTotal2.value, I32.Add.add(Cell.get(listenerTotal2.value), event2.amount, panicSite15));
 																				}, (): void => {
 																					if (owned4) {
 																						dropGlue2(listenerTotal2);
@@ -986,7 +1004,7 @@ export function main(): undefined {
 																				let unwound7 = false;
 																				try {
 																					let v14!: Arguments;
-																					const t6: BorrowRef<string[]> = RefCell.borrow(log.value);
+																					const t6: BorrowRef<string[]> = RefCell.borrow(log.value, panicSite16);
 																					tmp6 = t6;
 																					const args25: [BorrowRef<string[]>, number] = [t6, Cell.get(total.value)] satisfies [BorrowRef<string[]>, number];
 																					const args26: Argument[] = [Fmt.arg(args25[0], BorrowRef.Debug(Vec.Debug(Str.Debug)).fmt), Fmt.arg(args25[1], I32.Display.fmt)] satisfies Argument[];
@@ -1172,7 +1190,7 @@ export function panicCaseMissingOperation(): undefined {
 	{
 		let unwound = false;
 		try {
-			const operation: (arg0: number, arg1: number) => number = Option.expect(HashMap.get(calculator, "power"), "operation must exist");
+			const operation: (arg0: number, arg1: number) => number = Option.expect(HashMap.get(calculator, "power"), "operation must exist", panicSite17);
 			let v!: Arguments;
 			const args: [number] = [operation(2, 8)] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], F64.Display.fmt)] satisfies Argument[];

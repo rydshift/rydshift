@@ -1,8 +1,26 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, Usize, Str, Fmt, print, Vec, Option, RangeInclusive, Range, RangeFrom, ref, VecDeque, RangeToInclusive, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, Usize, Str, Fmt, print, Vec, Option, RangeInclusive, Range, RangeFrom, ref, VecDeque, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/slice_ranges.rs", 25, 36);
+const panicSite1 = Location.at("fixtures/src/slice_ranges.rs", 26, 29);
+const panicSite2 = Location.at("fixtures/src/slice_ranges.rs", 34, 36);
+const panicSite3 = Location.at("fixtures/src/slice_ranges.rs", 34, 53);
+const panicSite4 = Location.at("fixtures/src/slice_ranges.rs", 36, 32);
+const panicSite5 = Location.at("fixtures/src/slice_ranges.rs", 41, 22);
+const panicSite6 = Location.at("fixtures/src/slice_ranges.rs", 45, 22);
+const panicSite7 = Location.at("fixtures/src/slice_ranges.rs", 49, 22);
+const panicSite8 = Location.at("fixtures/src/slice_ranges.rs", 53, 22);
+const panicSite9 = Location.at("fixtures/src/slice_ranges.rs", 57, 22);
+const panicSite10 = Location.at("fixtures/src/slice_ranges.rs", 61, 22);
+const panicSite11 = Location.at("fixtures/src/slice_ranges.rs", 65, 22);
+const panicSite12 = Location.at("fixtures/src/slice_ranges.rs", 85, 19);
+const panicSite13 = Location.at("fixtures/src/slice_ranges.rs", 89, 19);
+const panicSite14 = Location.at("fixtures/src/slice_ranges.rs", 93, 31);
+const panicSite15 = Location.at("fixtures/src/slice_ranges.rs", 97, 31);
+const panicSite16 = Location.at("fixtures/src/slice_ranges.rs", 101, 32);
 function values(): number[] {
 	return [
 		1,
@@ -23,7 +41,7 @@ export function main(): undefined {
 	Iter.next(spent);
 	Iter.next(spent);
 	let v!: Arguments;
-	const args: [number[], RangeInclusive<number>] = [Vec.indexRange(values(), RangeInclusive.Clone(Usize.Clone).clone(spent)), spent] satisfies [number[], RangeInclusive<number>];
+	const args: [number[], RangeInclusive<number>] = [Vec.indexRange(values(), RangeInclusive.Clone(Usize.Clone).clone(spent), panicSite0), spent] satisfies [number[], RangeInclusive<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args[1], RangeInclusive.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -52,7 +70,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [Str.sliceRange("abcd", RangeInclusive.Clone(Usize.Clone).clone(spent))] satisfies [string];
+	const args3: [string] = [Str.sliceRange("abcd", RangeInclusive.Clone(Usize.Clone).clone(spent), panicSite1)] satisfies [string];
 	const args4: Argument[] = [Fmt.arg(args3[0], Str.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -140,7 +158,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [number[], string] = [Vec.indexRange(values(), RangeInclusive.new(1, 3, Usize)), Str.sliceRange("héllo", RangeToInclusive.new(2))] satisfies [number[], string];
+	const args11: [number[], string] = [Vec.indexRange(values(), RangeInclusive.new(1, 3, Usize), panicSite2), Str.sliceRange("héllo", RangeToInclusive.new(2), panicSite3)] satisfies [number[], string];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args11[1], Str.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -174,7 +192,7 @@ export function main(): undefined {
 	}, (value: string) => {
 		text = value;
 	});
-	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 3));
+	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 3), panicSite4);
 	string_.v = stringMutation[0];
 	const drained: string = Iter.collectString(stringMutation[1]);
 	let v7!: Arguments;
@@ -209,31 +227,31 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseStartPastLength(): undefined {
-	Vec.indexRange(values(), Range.new(7, 9));
+	Vec.indexRange(values(), Range.new(7, 9), panicSite5);
 	return;
 }
 export function panicCaseStartPastLengthBeforeEnd(): undefined {
-	Vec.indexRange(values(), span(6, 2));
+	Vec.indexRange(values(), span(6, 2), panicSite6);
 	return;
 }
 export function panicCaseStartPastEnd(): undefined {
-	Vec.indexRange(values(), span(3, 1));
+	Vec.indexRange(values(), span(3, 1), panicSite7);
 	return;
 }
 export function panicCaseInclusiveEndAtLength(): undefined {
-	Vec.indexRange(values(), RangeInclusive.new(1, 5, Usize));
+	Vec.indexRange(values(), RangeInclusive.new(1, 5, Usize), panicSite8);
 	return;
 }
 export function panicCaseInclusiveStartPastLength(): undefined {
-	Vec.indexRange(values(), spanInclusive(6, 5));
+	Vec.indexRange(values(), spanInclusive(6, 5), panicSite9);
 	return;
 }
 export function panicCaseFromPastLength(): undefined {
-	Vec.indexRange(values(), RangeFrom.new(6, Usize.MAX));
+	Vec.indexRange(values(), RangeFrom.new(6, Usize.MAX), panicSite10);
 	return;
 }
 export function panicCaseToInclusivePastLength(): undefined {
-	Vec.indexRange(values(), RangeToInclusive.new(5));
+	Vec.indexRange(values(), RangeToInclusive.new(5), panicSite11);
 	return;
 }
 export function panicCaseDrainStartPastLength(): undefined {
@@ -253,11 +271,11 @@ export function panicCaseDequeDrain(): undefined {
 	return;
 }
 export function panicCaseTextInclusiveEnd(): undefined {
-	Str.sliceRange("abc", RangeInclusive.new(1, 3, Usize));
+	Str.sliceRange("abc", RangeInclusive.new(1, 3, Usize), panicSite12);
 	return;
 }
 export function panicCaseTextInclusiveStart(): undefined {
-	Str.sliceRange("abc", RangeInclusive.new(4, 9, Usize));
+	Str.sliceRange("abc", RangeInclusive.new(4, 9, Usize), panicSite13);
 	return;
 }
 export function panicCaseTextDrainStart(): undefined {
@@ -267,7 +285,7 @@ export function panicCaseTextDrainStart(): undefined {
 	}, (value: string) => {
 		borrow = value;
 	});
-	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 2));
+	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 2), panicSite14);
 	string_.v = stringMutation[0];
 	stringMutation[1];
 	return;
@@ -279,7 +297,7 @@ export function panicCaseTextDrainEnd(): undefined {
 	}, (value: string) => {
 		borrow = value;
 	});
-	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(0, 1));
+	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(0, 1), panicSite15);
 	string_.v = stringMutation[0];
 	stringMutation[1];
 	return;
@@ -291,7 +309,7 @@ export function panicCaseTextDrainPast(): undefined {
 	}, (value: string) => {
 		borrow = value;
 	});
-	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 3));
+	const stringMutation: [string, Iter<string>] = Str.drainIterRange(string_.v, Range.new(1, 3), panicSite16);
 	string_.v = stringMutation[0];
 	stringMutation[1];
 	return;

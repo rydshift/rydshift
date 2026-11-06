@@ -32,7 +32,7 @@ fn description() -> Description {
             extension: "ts".to_owned(),
             reserved: ["index", "bin", "deps"].map(str::to_owned).to_vec(),
         },
-        locations: PanicLocations::Omitted,
+        locations: PanicLocations::Reported,
         panic_header: "\nthread 'main' panicked:\n".to_owned(),
         entries: EntryNames::Camel,
         strategies: vec![

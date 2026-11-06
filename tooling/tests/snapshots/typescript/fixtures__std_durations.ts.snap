@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, U64, U128, F64, Bool, Fmt, print, Cmp, Option, ref, Duration } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, U64, U128, F64, Bool, Fmt, print, Cmp, Option, ref, Duration, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_durations.rs", 18, 9);
 export function main(): undefined {
 	const second: Duration = Duration.fromSecs(1n);
 	const half: Duration = Duration.fromMillis(500n);
@@ -62,7 +64,7 @@ export function main(): undefined {
 	let v2!: Arguments;
 	const args3: [Duration, Duration, Duration] = [
 		Duration.Mul.mul(half, 3),
-		Duration.Div.div(second, 4),
+		Duration.Div.div(second, 4, panicSite0),
 		Duration.fromMicros(1500n)
 	] satisfies [Duration, Duration, Duration];
 	const args4: Argument[] = [

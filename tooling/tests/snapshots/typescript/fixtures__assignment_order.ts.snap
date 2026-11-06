@@ -1,10 +1,16 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Str, Fmt, print, Vec, Cell } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, Usize, Str, Fmt, print, Vec, Cell, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/assignment_order.rs", 7, 13);
+const panicSite1 = Location.at("fixtures/src/assignment_order.rs", 15, 5);
+const panicSite2 = Location.at("fixtures/src/assignment_order.rs", 17, 5);
+const panicSite3 = Location.at("fixtures/src/assignment_order.rs", 20, 9);
+const panicSite4 = Location.at("fixtures/src/assignment_order.rs", 20, 31);
 function step(log: Cell<number>, name: string, value: number): number {
-	Cell.set(log, U32.Add.add(U32.Mul.mul(Cell.get(log), 10), U32.cast(value, "usize")));
+	Cell.set(log, U32.Add.add(U32.Mul.mul(Cell.get(log), 10, panicSite0), U32.cast(value, "usize"), panicSite0));
 	let v!: Arguments;
 	const args: [string] = [name] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -29,7 +35,7 @@ export function main(): undefined {
 		return repeat;
 	});
 	const value: number = step(log, "value", 2);
-	Vec.indexMut(cells, step(log, "place", 1)).v = value;
+	Vec.indexMut(cells, step(log, "place", 1), panicSite1).v = value;
 	let v!: Arguments;
 	const args: [number, number[]] = [Cell.get(log), cells] satisfies [number, number[]];
 	const args2: Argument[] = [Fmt.arg(args[1], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -60,8 +66,8 @@ export function main(): undefined {
 	}]);
 	print(v);
 	const value2: number = step(log, "compound value", 4);
-	const index = Vec.indexMut(cells, step(log, "compound place", 3));
-	index.v = Usize.add(index.v, value2);
+	const index = Vec.indexMut(cells, step(log, "compound place", 3), panicSite2);
+	index.v = Usize.add(index.v, value2, panicSite2);
 	let v2!: Arguments;
 	const args3: [number, number[]] = [Cell.get(log), cells] satisfies [number, number[]];
 	const args4: Argument[] = [Fmt.arg(args3[1], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
@@ -93,7 +99,7 @@ export function main(): undefined {
 	print(v2);
 	let grid: number[][] = Vec.fromElem(Vec.fromElem(0, 2, Usize.Clone), 2, Vec.Clone(Usize.Clone));
 	const value3: number = step(log, "cell", 9);
-	Vec.indexMut(Vec.index(grid, step(log, "row", 1)), step(log, "column", 0)).v = value3;
+	Vec.indexMut(Vec.index(grid, step(log, "row", 1), panicSite3), step(log, "column", 0), panicSite4).v = value3;
 	let v3!: Arguments;
 	const args5: [number, number[][]] = [Cell.get(log), grid] satisfies [number, number[][]];
 	const args6: Argument[] = [Fmt.arg(args5[1], Vec.Debug(Vec.Debug(Usize.Debug)).fmt), Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];

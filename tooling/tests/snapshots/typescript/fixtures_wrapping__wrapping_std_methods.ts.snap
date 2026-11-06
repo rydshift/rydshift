@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, U8, U32, Bool, Fmt, print, Vec, Option, Tuple, RangeInclusive, Iter } from "@rydshift/mirror";
+import "./fixtures_wrapping.std-locations.ts";
+import { I32, I64, U8, U32, Bool, Fmt, print, Vec, Option, Tuple, RangeInclusive, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/wrapping/src/wrapping_std_methods.rs", 17, 29);
+const panicSite1 = Location.at("fixtures/wrapping/src/wrapping_std_methods.rs", 18, 29);
 function values(): number[] {
 	return [
 		2147483647,
@@ -188,7 +191,7 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [number] = [I32.remEuclid(-7, 3)] satisfies [number];
+	const args17: [number] = [I32.remEuclid(-7, 3, panicSite0)] satisfies [number];
 	const args18: Argument[] = [Fmt.arg(args17[0], I32.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
@@ -203,7 +206,7 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [number] = [I32.wrappingDiv(-2147483648, -1)] satisfies [number];
+	const args19: [number] = [I32.wrappingDiv(-2147483648, -1, panicSite1)] satisfies [number];
 	const args20: Argument[] = [Fmt.arg(args19[0], I32.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,

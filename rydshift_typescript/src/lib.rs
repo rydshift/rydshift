@@ -20,6 +20,7 @@ mod kernels;
 mod layouts;
 mod locations;
 mod lowering;
+mod module;
 pub(crate) mod names;
 mod naming;
 mod package;
@@ -29,6 +30,7 @@ mod place;
 mod prologue;
 mod references;
 mod runtime;
+mod std_locations;
 mod types;
 mod untranslated;
 
@@ -45,8 +47,7 @@ use kernels::KernelUse;
 use names::NameScope;
 use naming::Naming;
 use oxc_allocator::Allocator;
-use oxc_ast::ast::{Expression as JsExpression, Program, SourceType, Statement, TSType};
-use oxc_span::SPAN;
+use oxc_ast::ast::{Expression as JsExpression, Statement, TSType};
 use paths::module_file;
 use runtime::{RuntimeType, RuntimeValue};
 use rydshift_ir::adt::Adt;
@@ -62,7 +63,7 @@ use rydshift_ir::pattern::{AlternativesId, Pattern};
 use rydshift_ir::plugin::Islands;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId, TargetId};
 use rydshift_ir::types::Type;
-use rydshift_ir::{Crate, CrateKind, Module};
+use rydshift_ir::{Crate, Module};
 
 /// The TypeScript output language, for a build that opted in to islands or not.
 pub struct TypeScript {
@@ -135,6 +136,7 @@ impl Codegen for TypeScript {
         if has_island(krate) {
             files.push(island_loader(krate, &program));
         }
+        files.extend(std_locations::std_locations_module(krate, &program)?);
         files.extend(worker_modules(&context));
         context.kernels.note_ported(diagnostics);
         Ok(GeneratedCrate { files, island_file })
@@ -228,6 +230,10 @@ pub struct TsCodegen<'ir, 'a> {
     drop_glue_statements: RefCell<Vec<Statement<'a>>>,
     next_drop_glue: Cell<usize>,
     locations: RefCell<locations::ModuleLocations<'a>>,
+    /// Whether the call being lowered handed on the location Rust hands what it calls.
+    caller_consumed: Cell<bool>,
+    /// Whether the body being generated is a `#[track_caller]` async body's.
+    resumed_caller: Cell<bool>,
     /// The open scopes that drop temporaries, innermost last.
     temporary_frames: RefCell<Vec<TemporaryFrame>>,
     /// Per open block statement, the temporaries it extends to the rest of its block.
@@ -297,6 +303,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             drop_glue_statements: RefCell::default(),
             next_drop_glue: Cell::new(0),
             locations: RefCell::default(),
+            caller_consumed: Cell::new(false),
+            resumed_caller: Cell::new(false),
             temporary_frames: RefCell::default(),
             block_temporaries: RefCell::default(),
             waiting_operands: RefCell::default(),
@@ -445,32 +453,6 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         }
         statements.extend(self.generate_impl_record(implementation));
         statements
-    }
-
-    pub(crate) fn generate_module(&self) -> Program<'a> {
-        let mut body: Vec<Statement<'a>> = self.generate_items().into_iter().flatten().collect();
-        if let CrateKind::Binary { entry: Some(entry) } = &self.krate.kind {
-            body.extend(self.entry_statement(entry));
-        }
-        let mut glue = self.locations.take().statements;
-        glue.append(&mut self.drop_glue_statements.take());
-        glue.append(&mut body);
-        body = glue;
-        let prologue = self.prologue();
-        // Imports are known only once the body has named everything it uses.
-        let mut statements = self.import_statements();
-        statements.extend(prologue);
-        statements.append(&mut body);
-        Program::new(
-            SPAN,
-            SourceType::ts(),
-            "",
-            [],
-            None,
-            [],
-            self.js.vec(statements),
-            &self.js,
-        )
     }
 
     pub(crate) fn compile_expr(&self, expression: &Expression) -> JsExpression<'a> {

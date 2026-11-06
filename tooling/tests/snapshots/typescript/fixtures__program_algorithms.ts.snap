@@ -1,9 +1,141 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, U64, U128, Usize, Bool, Char, Ascii, Str, Fmt, print, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, Ordering, BTreeMap, RangeTo, Iter, Location } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, U32, U64, U128, Usize, Bool, Char, Ascii, Str, Fmt, print, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, Ordering, BTreeMap, RangeTo, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, ToLowercase, SortLayout, RepeatNIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_algorithms.rs", 491, 5);
+const panicSite0 = Location.at("fixtures/src/program_algorithms.rs", 9, 13);
+const panicSite1 = Location.at("fixtures/src/program_algorithms.rs", 33, 14);
+const panicSite2 = Location.at("fixtures/src/program_algorithms.rs", 33, 13);
+const panicSite3 = Location.at("fixtures/src/program_algorithms.rs", 33, 5);
+const panicSite4 = Location.at("fixtures/src/program_algorithms.rs", 38, 49);
+const panicSite5 = Location.at("fixtures/src/program_algorithms.rs", 46, 21);
+const panicSite6 = Location.at("fixtures/src/program_algorithms.rs", 52, 61);
+const panicSite7 = Location.at("fixtures/src/program_algorithms.rs", 52, 60);
+const panicSite8 = Location.at("fixtures/src/program_algorithms.rs", 53, 17);
+const panicSite9 = Location.at("fixtures/src/program_algorithms.rs", 86, 35);
+const panicSite10 = Location.at("fixtures/src/program_algorithms.rs", 120, 13);
+const panicSite11 = Location.at("fixtures/src/program_algorithms.rs", 143, 18);
+const panicSite12 = Location.at("fixtures/src/program_algorithms.rs", 144, 39);
+const panicSite13 = Location.at("fixtures/src/program_algorithms.rs", 146, 28);
+const panicSite14 = Location.at("fixtures/src/program_algorithms.rs", 146, 13);
+const panicSite15 = Location.at("fixtures/src/program_algorithms.rs", 148, 28);
+const panicSite16 = Location.at("fixtures/src/program_algorithms.rs", 148, 13);
+const panicSite17 = Location.at("fixtures/src/program_algorithms.rs", 162, 28);
+const panicSite18 = Location.at("fixtures/src/program_algorithms.rs", 162, 21);
+const panicSite19 = Location.at("fixtures/src/program_algorithms.rs", 163, 9);
+const panicSite20 = Location.at("fixtures/src/program_algorithms.rs", 175, 28);
+const panicSite21 = Location.at("fixtures/src/program_algorithms.rs", 175, 21);
+const panicSite22 = Location.at("fixtures/src/program_algorithms.rs", 176, 9);
+const panicSite23 = Location.at("fixtures/src/program_algorithms.rs", 182, 32);
+const panicSite24 = Location.at("fixtures/src/program_algorithms.rs", 190, 11);
+const panicSite25 = Location.at("fixtures/src/program_algorithms.rs", 191, 17);
+const panicSite26 = Location.at("fixtures/src/program_algorithms.rs", 192, 30);
+const panicSite27 = Location.at("fixtures/src/program_algorithms.rs", 193, 22);
+const panicSite28 = Location.at("fixtures/src/program_algorithms.rs", 196, 9);
+const panicSite29 = Location.at("fixtures/src/program_algorithms.rs", 207, 33);
+const panicSite30 = Location.at("fixtures/src/program_algorithms.rs", 213, 5);
+const panicSite31 = Location.at("fixtures/src/program_algorithms.rs", 219, 12);
+const panicSite32 = Location.at("fixtures/src/program_algorithms.rs", 223, 9);
+const panicSite33 = Location.at("fixtures/src/program_algorithms.rs", 231, 12);
+const panicSite34 = Location.at("fixtures/src/program_algorithms.rs", 234, 9);
+const panicSite35 = Location.at("fixtures/src/program_algorithms.rs", 243, 22);
+const panicSite36 = Location.at("fixtures/src/program_algorithms.rs", 244, 5);
+const panicSite37 = Location.at("fixtures/src/program_algorithms.rs", 246, 12);
+const panicSite38 = Location.at("fixtures/src/program_algorithms.rs", 247, 23);
+const panicSite39 = Location.at("fixtures/src/program_algorithms.rs", 247, 22);
+const panicSite40 = Location.at("fixtures/src/program_algorithms.rs", 249, 17);
+const panicSite41 = Location.at("fixtures/src/program_algorithms.rs", 249, 16);
+const panicSite42 = Location.at("fixtures/src/program_algorithms.rs", 250, 9);
+const panicSite43 = Location.at("fixtures/src/program_algorithms.rs", 263, 16);
+const panicSite44 = Location.at("fixtures/src/program_algorithms.rs", 263, 39);
+const panicSite45 = Location.at("fixtures/src/program_algorithms.rs", 263, 32);
+const panicSite46 = Location.at("fixtures/src/program_algorithms.rs", 264, 36);
+const panicSite47 = Location.at("fixtures/src/program_algorithms.rs", 264, 24);
+const panicSite48 = Location.at("fixtures/src/program_algorithms.rs", 276, 21);
+const panicSite49 = Location.at("fixtures/src/program_algorithms.rs", 278, 38);
+const panicSite50 = Location.at("fixtures/src/program_algorithms.rs", 278, 31);
+const panicSite51 = Location.at("fixtures/src/program_algorithms.rs", 279, 39);
+const panicSite52 = Location.at("fixtures/src/program_algorithms.rs", 279, 32);
+const panicSite53 = Location.at("fixtures/src/program_algorithms.rs", 279, 13);
+const panicSite54 = Location.at("fixtures/src/program_algorithms.rs", 280, 13);
+const panicSite55 = Location.at("fixtures/src/program_algorithms.rs", 282, 9);
+const panicSite56 = Location.at("fixtures/src/program_algorithms.rs", 290, 18);
+const panicSite57 = Location.at("fixtures/src/program_algorithms.rs", 291, 34);
+const panicSite58 = Location.at("fixtures/src/program_algorithms.rs", 292, 35);
+const panicSite59 = Location.at("fixtures/src/program_algorithms.rs", 296, 16);
+const panicSite60 = Location.at("fixtures/src/program_algorithms.rs", 296, 37);
+const panicSite61 = Location.at("fixtures/src/program_algorithms.rs", 296, 12);
+const panicSite62 = Location.at("fixtures/src/program_algorithms.rs", 297, 29);
+const panicSite63 = Location.at("fixtures/src/program_algorithms.rs", 297, 42);
+const panicSite64 = Location.at("fixtures/src/program_algorithms.rs", 298, 13);
+const panicSite65 = Location.at("fixtures/src/program_algorithms.rs", 300, 30);
+const panicSite66 = Location.at("fixtures/src/program_algorithms.rs", 300, 44);
+const panicSite67 = Location.at("fixtures/src/program_algorithms.rs", 301, 13);
+const panicSite68 = Location.at("fixtures/src/program_algorithms.rs", 304, 35);
+const panicSite69 = Location.at("fixtures/src/program_algorithms.rs", 305, 36);
+const panicSite70 = Location.at("fixtures/src/program_algorithms.rs", 313, 17);
+const panicSite71 = Location.at("fixtures/src/program_algorithms.rs", 316, 12);
+const panicSite72 = Location.at("fixtures/src/program_algorithms.rs", 316, 29);
+const panicSite73 = Location.at("fixtures/src/program_algorithms.rs", 317, 20);
+const panicSite74 = Location.at("fixtures/src/program_algorithms.rs", 318, 13);
+const panicSite75 = Location.at("fixtures/src/program_algorithms.rs", 321, 12);
+const panicSite76 = Location.at("fixtures/src/program_algorithms.rs", 322, 32);
+const panicSite77 = Location.at("fixtures/src/program_algorithms.rs", 324, 26);
+const panicSite78 = Location.at("fixtures/src/program_algorithms.rs", 330, 28);
+const panicSite79 = Location.at("fixtures/src/program_algorithms.rs", 330, 22);
+const panicSite80 = Location.at("fixtures/src/program_algorithms.rs", 331, 15);
+const panicSite81 = Location.at("fixtures/src/program_algorithms.rs", 332, 47);
+const panicSite82 = Location.at("fixtures/src/program_algorithms.rs", 345, 30);
+const panicSite83 = Location.at("fixtures/src/program_algorithms.rs", 345, 49);
+const panicSite84 = Location.at("fixtures/src/program_algorithms.rs", 344, 13);
+const panicSite85 = Location.at("fixtures/src/program_algorithms.rs", 355, 36);
+const panicSite86 = Location.at("fixtures/src/program_algorithms.rs", 355, 54);
+const panicSite87 = Location.at("fixtures/src/program_algorithms.rs", 359, 24);
+const panicSite88 = Location.at("fixtures/src/program_algorithms.rs", 359, 36);
+const panicSite89 = Location.at("fixtures/src/program_algorithms.rs", 359, 17);
+const panicSite90 = Location.at("fixtures/src/program_algorithms.rs", 361, 24);
+const panicSite91 = Location.at("fixtures/src/program_algorithms.rs", 361, 37);
+const panicSite92 = Location.at("fixtures/src/program_algorithms.rs", 361, 36);
+const panicSite93 = Location.at("fixtures/src/program_algorithms.rs", 361, 66);
+const panicSite94 = Location.at("fixtures/src/program_algorithms.rs", 361, 65);
+const panicSite95 = Location.at("fixtures/src/program_algorithms.rs", 361, 81);
+const panicSite96 = Location.at("fixtures/src/program_algorithms.rs", 358, 21);
+const panicSite97 = Location.at("fixtures/src/program_algorithms.rs", 358, 20);
+const panicSite98 = Location.at("fixtures/src/program_algorithms.rs", 358, 37);
+const panicSite99 = Location.at("fixtures/src/program_algorithms.rs", 358, 36);
+const panicSite100 = Location.at("fixtures/src/program_algorithms.rs", 368, 17);
+const panicSite101 = Location.at("fixtures/src/program_algorithms.rs", 368, 16);
+const panicSite102 = Location.at("fixtures/src/program_algorithms.rs", 368, 35);
+const panicSite103 = Location.at("fixtures/src/program_algorithms.rs", 368, 34);
+const panicSite104 = Location.at("fixtures/src/program_algorithms.rs", 369, 30);
+const panicSite105 = Location.at("fixtures/src/program_algorithms.rs", 369, 29);
+const panicSite106 = Location.at("fixtures/src/program_algorithms.rs", 370, 13);
+const panicSite107 = Location.at("fixtures/src/program_algorithms.rs", 371, 13);
+const panicSite108 = Location.at("fixtures/src/program_algorithms.rs", 372, 27);
+const panicSite109 = Location.at("fixtures/src/program_algorithms.rs", 372, 26);
+const panicSite110 = Location.at("fixtures/src/program_algorithms.rs", 372, 35);
+const panicSite111 = Location.at("fixtures/src/program_algorithms.rs", 372, 54);
+const panicSite112 = Location.at("fixtures/src/program_algorithms.rs", 372, 60);
+const panicSite113 = Location.at("fixtures/src/program_algorithms.rs", 372, 59);
+const panicSite114 = Location.at("fixtures/src/program_algorithms.rs", 373, 13);
+const panicSite115 = Location.at("fixtures/src/program_algorithms.rs", 375, 13);
+const panicSite116 = Location.at("fixtures/src/program_algorithms.rs", 412, 26);
+const panicSite117 = Location.at("fixtures/src/program_algorithms.rs", 413, 26);
+const panicSite118 = Location.at("fixtures/src/program_algorithms.rs", 394, 30);
+const panicSite119 = Location.at("fixtures/src/program_algorithms.rs", 395, 28);
+const panicSite120 = Location.at("fixtures/src/program_algorithms.rs", 396, 17);
+const panicSite121 = Location.at("fixtures/src/program_algorithms.rs", 396, 37);
+const panicSite122 = Location.at("fixtures/src/program_algorithms.rs", 396, 58);
+const panicSite123 = Location.at("fixtures/src/program_algorithms.rs", 397, 17);
+const panicSite124 = Location.at("fixtures/src/program_algorithms.rs", 398, 17);
+const panicSite125 = Location.at("fixtures/src/program_algorithms.rs", 399, 17);
+const panicSite126 = Location.at("fixtures/src/program_algorithms.rs", 400, 32);
+const panicSite127 = Location.at("fixtures/src/program_algorithms.rs", 400, 17);
+const panicSite128 = Location.at("fixtures/src/program_algorithms.rs", 401, 17);
+const panicSite129 = Location.at("fixtures/src/program_algorithms.rs", 402, 17);
+const panicSite130 = Location.at("fixtures/src/program_algorithms.rs", 403, 17);
+const panicSite131 = Location.at("fixtures/src/program_algorithms.rs", 491, 5);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -27,7 +159,7 @@ function runLengthEncode(text: string): [string, number][] {
 		}, (value3: number) => {
 			return unwrapSome<Ref<[string, number]>>(patternValue).v[1] = value3;
 		}), true) && Char.PartialEq.eq(last.v, character)) {
-			count.v = Usize.add(count.v, 1);
+			count.v = Usize.add(count.v, 1, panicSite0);
 			continue loop;
 		}
 		Vec.push(encoded, [character, 1] satisfies [string, number]);
@@ -55,24 +187,24 @@ function shiftAscii(character: string, amount: number): string {
 		return character;
 	}
 	const base: number = v4;
-	return Char.fromU8(U8.Add.add(base, U8.rem(U8.Add.add(U8.sub(byte, base), amount), 26)));
+	return Char.fromU8(U8.Add.add(base, U8.rem(U8.Add.add(U8.sub(byte, base, panicSite1), amount, panicSite2), 26, panicSite2), panicSite3));
 }
 function caesar(text: string, amount: number): string {
 	return Iter.collectString(Iter.map(Str.chars(text), (character: string): string => {
-		return shiftAscii(character, U8.rem(amount, 26));
+		return shiftAscii(character, U8.rem(amount, 26, panicSite4));
 	}));
 }
 function vigenere(text: string, key: string): string {
 	const shifts: number[] = Iter.collectVec(Iter.map(Iter.filter(Str.bytes(key), (byte: number): boolean => {
 		return Ascii.isAsciiAlphabetic(byte);
 	}), (byte2: number): number => {
-		return U8.sub(Ascii.toAsciiLowercase(byte2), 97);
+		return U8.sub(Ascii.toAsciiLowercase(byte2), 97, panicSite5);
 	}));
 	let keyIndex: number = 0;
 	return Iter.collectString(Iter.map(Str.chars(text), (character: string): string => {
 		if (Char.isAsciiAlphabetic(character)) {
-			const shifted: string = shiftAscii(character, Vec.index(shifts, Usize.rem(keyIndex, Vec.len(shifts))));
-			keyIndex = Usize.add(keyIndex, 1);
+			const shifted: string = shiftAscii(character, Vec.index(shifts, Usize.rem(keyIndex, Vec.len(shifts), panicSite6), panicSite7));
+			keyIndex = Usize.add(keyIndex, 1, panicSite8);
 			return shifted;
 		} else {
 			return character;
@@ -88,7 +220,7 @@ function normalizedCharacters(text: string): string[] {
 }
 function palindrome(text: string): boolean {
 	const characters: string[] = normalizedCharacters(text);
-	return Iter.eq(Vec.iter(characters), Iter.rev(Vec.iter(characters)), Char.PartialEq);
+	return Iter.eq(Vec.iter(characters), Iter.rev(Vec.iter(characters)), RefRecord.sharedPartialEq(Char.PartialEq));
 }
 function anagram(left: string, right: string): boolean {
 	let left2: string[] = normalizedCharacters(left);
@@ -128,12 +260,7 @@ function wordWrap(text: string, width: number): string[] {
 	let current: string = "";
 	loop: for (const item of Str.splitWhitespace(text)) {
 		const word: string = item;
-		let b: boolean = !Str.isEmpty(current);
-		if (b) {
-			const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Usize.Add.add(Usize.Add.add(Str.len(current), Str.len(word)), 1), width);
-			b = false || ordering === "Greater";
-		}
-		if (b) {
+		if (!Str.isEmpty(current) && Cmp.gt(Usize.PartialOrd, Usize.Add.add(Usize.Add.add(Str.len(current), Str.len(word), panicSite9), 1, panicSite9), width)) {
 			Vec.push(lines, Mem.replace(ref(() => {
 				return current;
 			}, (value2: string) => {
@@ -184,15 +311,14 @@ function toRoman(value2: number): string {
 		const patternValue = item2;
 		true && (number_ = patternValue[0], true) && (symbol_ = patternValue[1], true);
 		loop2: while (true) {
-			const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(value2, number_);
-			if (false || ordering === "Greater" || ordering === "Equal") {
+			if (Cmp.ge(U32.PartialOrd, value2, number_)) {
 				const string_: Ref<string> = ref(() => {
 					return result;
 				}, (value3: string) => {
 					result = value3;
 				});
 				string_.v = Str.pushStr(string_.v, symbol_);
-				value2 = U32.sub(value2, number_);
+				value2 = U32.sub(value2, number_, panicSite10);
 			} else {
 				break loop2;
 			}
@@ -209,13 +335,12 @@ function fromRoman(text: string): Option<number> {
 	let total: number = 0;
 	loop: for (const item of Range.new(0, Vec.len(values))) {
 		const index: number = item;
-		if (Option.isSomeAnd(Vec.get(values, Usize.Add.add(index, 1)), (next: number): boolean => {
-			const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(Vec.index(values, index), next);
-			return false || ordering === "Less";
+		if (Option.isSomeAnd(Vec.get(values, Usize.Add.add(index, 1, panicSite11)), (next: number): boolean => {
+			return Cmp.lt(U32.PartialOrd, Vec.index(values, index, panicSite12), next);
 		})) {
-			total = I32.sub(total, I32.cast(Vec.index(values, index), "u32"));
+			total = I32.sub(total, I32.cast(Vec.index(values, index, panicSite13), "u32"), panicSite14);
 		} else {
-			total = I32.add(total, I32.cast(Vec.index(values, index), "u32"));
+			total = I32.add(total, I32.cast(Vec.index(values, index, panicSite15), "u32"), panicSite16);
 		}
 	}
 	const try_2: Option<number> = Result.ok(U32.tryCast(total, "i32"));
@@ -267,10 +392,9 @@ function convertBaseU64(value2: bigint, base: number): string {
 	}
 	let output: string[] = Vec.new() satisfies string[];
 	loop: while (true) {
-		const ordering: Option<OrderingType> = U64.PartialOrd.partialCmp(value2, 0n);
-		if (false || ordering === "Greater") {
-			Vec.push(output, Char.fromU8(Vec.index(DIGITS(), Usize.cast(U64.rem(value2, U64.cast(base, "u32")), "u64"))));
-			value2 = U64.div(value2, U64.cast(base, "u32"));
+		if (Cmp.gt(U64.PartialOrd, value2, 0n)) {
+			Vec.push(output, Char.fromU8(Vec.index(DIGITS(), Usize.cast(U64.rem(value2, U64.cast(base, "u32"), panicSite17), "u64"), panicSite18)));
+			value2 = U64.div(value2, U64.cast(base, "u32"), panicSite19);
 		} else {
 			break loop;
 		}
@@ -329,10 +453,9 @@ function convertBaseU128(value2: bigint, base: number): string {
 	}
 	let output: string[] = Vec.new() satisfies string[];
 	loop: while (true) {
-		const ordering: Option<OrderingType> = U128.PartialOrd.partialCmp(value2, 0n);
-		if (false || ordering === "Greater") {
-			Vec.push(output, Char.fromU8(Vec.index(DIGITS2(), Usize.cast(U128.rem(value2, U128.cast(base, "u32")), "u128"))));
-			value2 = U128.div(value2, U128.cast(base, "u32"));
+		if (Cmp.gt(U128.PartialOrd, value2, 0n)) {
+			Vec.push(output, Char.fromU8(Vec.index(DIGITS2(), Usize.cast(U128.rem(value2, U128.cast(base, "u32"), panicSite20), "u128"), panicSite21)));
+			value2 = U128.div(value2, U128.cast(base, "u32"), panicSite22);
 		} else {
 			break loop;
 		}
@@ -386,7 +509,7 @@ function DIGITS2(): number[] {
 	return DIGITS2Cell.v;
 }
 function sieve(limit: number): number[] {
-	let prime: boolean[] = Vec.fromElem(true, Usize.Add.add(limit, 1), Bool.Clone);
+	let prime: boolean[] = Vec.fromElem(true, Usize.Add.add(limit, 1, panicSite23), Bool.Clone);
 	let value2!: Ref<boolean>;
 	let patternValue: Option<Ref<boolean>> = Vec.getMut(prime, 0);
 	if (true && patternValue !== null && (value2 = patternValue, true)) {
@@ -399,15 +522,14 @@ function sieve(limit: number): number[] {
 	}
 	let candidate: number = 2;
 	loop: while (true) {
-		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Usize.Mul.mul(candidate, candidate), limit);
-		if (false || ordering === "Less" || ordering === "Equal") {
-			if (Vec.index(prime, candidate)) {
-				loop2: for (const item of Iter.stepBy(RangeInclusive.new(Usize.Mul.mul(candidate, candidate), limit, Usize), candidate)) {
+		if (Cmp.le(Usize.PartialOrd, Usize.Mul.mul(candidate, candidate, panicSite24), limit)) {
+			if (Vec.index(prime, candidate, panicSite25)) {
+				loop2: for (const item of Iter.stepBy(RangeInclusive.new(Usize.Mul.mul(candidate, candidate, panicSite26), limit, Usize), candidate)) {
 					const multiple: number = item;
-					Vec.indexMut(prime, multiple).v = false;
+					Vec.indexMut(prime, multiple, panicSite27).v = false;
 				}
 			}
-			candidate = Usize.add(candidate, 1);
+			candidate = Usize.add(candidate, 1, panicSite28);
 		} else {
 			break loop;
 		}
@@ -422,10 +544,10 @@ function sieve(limit: number): number[] {
 }
 function gcd(left: bigint, right: bigint): bigint {
 	loop: while (true) {
-		if (!U64.PartialEq.eq(right, 0n)) {
+		if (Cmp.ne(U64.PartialEq, right, 0n)) {
 			let lhs!: bigint;
 			let lhs2!: bigint;
-			let patternValue: [bigint, bigint] = [right, U64.rem(left, right)] satisfies [bigint, bigint];
+			let patternValue: [bigint, bigint] = [right, U64.rem(left, right, panicSite29)] satisfies [bigint, bigint];
 			true && (lhs = patternValue[0], true) && (lhs2 = patternValue[1], true);
 			left = lhs;
 			right = lhs2;
@@ -436,18 +558,17 @@ function gcd(left: bigint, right: bigint): bigint {
 	return left;
 }
 function lcm(left: bigint, right: bigint): bigint {
-	return U64.Mul.mul(U64.div(left, gcd(left, right)), right);
+	return U64.Mul.mul(U64.div(left, gcd(left, right), panicSite30), right, panicSite30);
 }
 function wrappingPower(base: bigint, exponent: number): bigint {
 	let result: bigint = 1n;
 	loop: while (true) {
-		const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(exponent, 0);
-		if (false || ordering === "Greater") {
-			if (U32.PartialEq.eq(U32.rem(exponent, 2), 1)) {
+		if (Cmp.gt(U32.PartialOrd, exponent, 0)) {
+			if (U32.PartialEq.eq(U32.rem(exponent, 2, panicSite31), 1)) {
 				result = U64.wrappingMul(result, base);
 			}
 			base = U64.wrappingMul(base, base);
-			exponent = U32.div(exponent, 2);
+			exponent = U32.div(exponent, 2, panicSite32);
 		} else {
 			break loop;
 		}
@@ -457,18 +578,16 @@ function wrappingPower(base: bigint, exponent: number): bigint {
 function checkedPower(base: bigint, exponent: number): Option<bigint> {
 	let result: bigint = 1n;
 	loop: while (true) {
-		const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(exponent, 0);
-		if (false || ordering === "Greater") {
-			if (U32.PartialEq.eq(U32.rem(exponent, 2), 1)) {
+		if (Cmp.gt(U32.PartialOrd, exponent, 0)) {
+			if (U32.PartialEq.eq(U32.rem(exponent, 2, panicSite33), 1)) {
 				const try_: Option<bigint> = U64.checkedMul(result, base);
 				if (try_ === null) {
 					return null;
 				}
 				result = unwrapSome<bigint>(try_);
 			}
-			exponent = U32.div(exponent, 2);
-			const ordering2: Option<OrderingType> = U32.PartialOrd.partialCmp(exponent, 0);
-			if (false || ordering2 === "Greater") {
+			exponent = U32.div(exponent, 2, panicSite34);
+			if (Cmp.gt(U32.PartialOrd, exponent, 0)) {
 				const try_2: Option<bigint> = U64.checkedMul(base, base);
 				if (try_2 === null) {
 					return null;
@@ -482,16 +601,15 @@ function checkedPower(base: bigint, exponent: number): Option<bigint> {
 	return some(result);
 }
 function modularPower(base: bigint, exponent: bigint, modulus: bigint): bigint {
-	let result: bigint = U64.rem(1n, modulus);
-	base = U64.rem(base, modulus);
+	let result: bigint = U64.rem(1n, modulus, panicSite35);
+	base = U64.rem(base, modulus, panicSite36);
 	loop: while (true) {
-		const ordering: Option<OrderingType> = U64.PartialOrd.partialCmp(exponent, 0n);
-		if (false || ordering === "Greater") {
-			if (U64.PartialEq.eq(U64.rem(exponent, 2n), 1n)) {
-				result = U64.cast(U128.rem(U128.Mul.mul(U128.cast(result, "u64"), U128.cast(base, "u64")), U128.cast(modulus, "u64")), "u128");
+		if (Cmp.gt(U64.PartialOrd, exponent, 0n)) {
+			if (U64.PartialEq.eq(U64.rem(exponent, 2n, panicSite37), 1n)) {
+				result = U64.cast(U128.rem(U128.Mul.mul(U128.cast(result, "u64"), U128.cast(base, "u64"), panicSite38), U128.cast(modulus, "u64"), panicSite39), "u128");
 			}
-			base = U64.cast(U128.rem(U128.Mul.mul(U128.cast(base, "u64"), U128.cast(base, "u64")), U128.cast(modulus, "u64")), "u128");
-			exponent = U64.div(exponent, 2n);
+			base = U64.cast(U128.rem(U128.Mul.mul(U128.cast(base, "u64"), U128.cast(base, "u64"), panicSite40), U128.cast(modulus, "u64"), panicSite41), "u128");
+			exponent = U64.div(exponent, 2n, panicSite42);
 		} else {
 			break loop;
 		}
@@ -506,17 +624,17 @@ function factorial(number_: number): Option<bigint> {
 function bubbleSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): undefined {
 	loop: for (const item of Iter.rev(Range.new(1, Vec.len(values)))) {
 		const end: number = item;
 		let changed: boolean = false;
 		loop2: for (const item2 of Range.new(0, end)) {
 			const index: number = item2;
-			if (Cmp.gt(dictionary2, Vec.index(values, index), Vec.index(values, Usize.Add.add(index, 1)))) {
-				Vec.swap(values, index, Usize.Add.add(index, 1));
+			if (Cmp.gt(dictionary2, Vec.index(values, index, panicSite43), Vec.index(values, Usize.Add.add(index, 1, panicSite44), panicSite45), panicSite43)) {
+				Vec.swap(values, index, Usize.Add.add(index, 1, panicSite46), panicSite47);
 				changed = true;
 			}
 		}
@@ -529,46 +647,39 @@ function bubbleSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 function insertionSort(values: number[] | SliceMut<number>): undefined {
 	loop: for (const item of Range.new(1, Vec.len(values))) {
 		const index: number = item;
-		const value2: number = Vec.index(values, index);
+		const value2: number = Vec.index(values, index, panicSite48);
 		let position: number = index;
 		loop2: while (true) {
-			const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(position, 0);
-			let b: boolean = false || ordering === "Greater";
-			if (b) {
-				const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(Vec.index(values, Usize.sub(position, 1)), value2);
-				b = false || ordering2 === "Greater";
-			}
-			if (b) {
-				const value3: number = Vec.index(values, Usize.sub(position, 1));
-				Vec.indexMut(values, position).v = value3;
-				position = Usize.sub(position, 1);
+			if (Cmp.gt(Usize.PartialOrd, position, 0) && Cmp.gt(I32.PartialOrd, Vec.index(values, Usize.sub(position, 1, panicSite49), panicSite50), value2)) {
+				const value3: number = Vec.index(values, Usize.sub(position, 1, panicSite51), panicSite52);
+				Vec.indexMut(values, position, panicSite53).v = value3;
+				position = Usize.sub(position, 1, panicSite54);
 			} else {
 				break loop2;
 			}
 		}
-		Vec.indexMut(values, position).v = value2;
+		Vec.indexMut(values, position, panicSite55).v = value2;
 	}
 	return;
 }
 function mergeSort<T>(values: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, dictionary4: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
-	const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Vec.len(values), 2);
-	if (false || ordering === "Less") {
+	if (Cmp.lt(Usize.PartialOrd, Vec.len(values), 2)) {
 		return Vec.toVec(values, dictionary4, drop0);
 	}
-	const middle: number = Usize.div(Vec.len(values), 2);
-	const left: T[] = mergeSort<T>(Vec.indexRange(values, RangeTo.new(middle)), dictionary1, dictionary2, dictionary3, dictionary4, layout0, drop0);
+	const middle: number = Usize.div(Vec.len(values), 2, panicSite56);
+	const left: T[] = mergeSort<T>(Vec.indexRange(values, RangeTo.new(middle), panicSite57), dictionary1, dictionary2, dictionary3, dictionary4, layout0, drop0);
 	{
 		let unwound3 = false;
 		try {
-			const right: T[] = mergeSort<T>(Vec.indexRange(values, RangeFrom.new(middle, Usize.MAX)), dictionary1, dictionary2, dictionary3, dictionary4, layout0, drop0);
+			const right: T[] = mergeSort<T>(Vec.indexRange(values, RangeFrom.new(middle, Usize.MAX), panicSite58), dictionary1, dictionary2, dictionary3, dictionary4, layout0, drop0);
 			{
 				let unwound2 = false;
 				try {
@@ -582,26 +693,20 @@ function mergeSort<T>(values: T[], dictionary1: {
 						let unwound = false;
 						try {
 							loop: while (true) {
-								const ordering2: Option<OrderingType> = Usize.PartialOrd.partialCmp(leftIndex, Vec.len(left));
-								let b: boolean = false || ordering2 === "Less";
-								if (b) {
-									const ordering3: Option<OrderingType> = Usize.PartialOrd.partialCmp(rightIndex, Vec.len(right));
-									b = false || ordering3 === "Less";
-								}
-								if (b) {
-									if (Cmp.le(dictionary2, Vec.index(left, leftIndex), Vec.index(right, rightIndex))) {
-										Vec.push(merged, dictionary4.clone(Vec.index(left, leftIndex)));
-										leftIndex = Usize.add(leftIndex, 1);
+								if (Cmp.lt(Usize.PartialOrd, leftIndex, Vec.len(left)) && Cmp.lt(Usize.PartialOrd, rightIndex, Vec.len(right))) {
+									if (Cmp.le(dictionary2, Vec.index(left, leftIndex, panicSite59), Vec.index(right, rightIndex, panicSite60), panicSite61)) {
+										Vec.push(merged, dictionary4.clone(Vec.index(left, leftIndex, panicSite62), panicSite63));
+										leftIndex = Usize.add(leftIndex, 1, panicSite64);
 									} else {
-										Vec.push(merged, dictionary4.clone(Vec.index(right, rightIndex)));
-										rightIndex = Usize.add(rightIndex, 1);
+										Vec.push(merged, dictionary4.clone(Vec.index(right, rightIndex, panicSite65), panicSite66));
+										rightIndex = Usize.add(rightIndex, 1, panicSite67);
 									}
 								} else {
 									break loop;
 								}
 							}
-							Vec.extendFromSlice(merged, Vec.indexRange(left, RangeFrom.new(leftIndex, Usize.MAX)), dictionary4);
-							Vec.extendFromSlice(merged, Vec.indexRange(right, RangeFrom.new(rightIndex, Usize.MAX)), dictionary4);
+							Vec.extendFromSlice(merged, Vec.indexRange(left, RangeFrom.new(leftIndex, Usize.MAX), panicSite68), dictionary4);
+							Vec.extendFromSlice(merged, Vec.indexRange(right, RangeFrom.new(rightIndex, Usize.MAX), panicSite69), dictionary4);
 							live = false;
 							return merged;
 						} catch (thrown) {
@@ -648,52 +753,50 @@ function mergeSort<T>(values: T[], dictionary1: {
 function quickSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): undefined {
-	const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Vec.len(values), 2);
-	if (false || ordering === "Less") {
+	if (Cmp.lt(Usize.PartialOrd, Vec.len(values), 2)) {
 		return;
 	}
-	const pivot: number = Usize.sub(Vec.len(values), 1);
+	const pivot: number = Usize.sub(Vec.len(values), 1, panicSite70);
 	let boundary: number = 0;
 	loop: for (const item of Range.new(0, pivot)) {
 		const index: number = item;
-		if (Cmp.le(dictionary2, Vec.index(values, index), Vec.index(values, pivot))) {
-			Vec.swap(values, index, boundary);
-			boundary = Usize.add(boundary, 1);
+		if (Cmp.le(dictionary2, Vec.index(values, index, panicSite71), Vec.index(values, pivot, panicSite72), panicSite71)) {
+			Vec.swap(values, index, boundary, panicSite73);
+			boundary = Usize.add(boundary, 1, panicSite74);
 		}
 	}
-	Vec.swap(values, boundary, pivot);
+	Vec.swap(values, boundary, pivot, panicSite75);
 	let left!: T[] | SliceMut<T>;
 	let right!: T[] | SliceMut<T>;
-	const patternValue = Vec.splitAtMut(values, boundary);
+	const patternValue = Vec.splitAtMut(values, boundary, panicSite76);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	quickSort<T>(left, dictionary1, dictionary2, dictionary3, drop0);
-	quickSort<T>(Vec.indexMutRange(right, RangeFrom.new(1, Usize.MAX)), dictionary1, dictionary2, dictionary3, drop0);
+	quickSort<T>(Vec.indexMutRange(right, RangeFrom.new(1, Usize.MAX), panicSite77), dictionary1, dictionary2, dictionary3, drop0);
 	return;
 }
 function binarySearch<T>(values: T[], target: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): Option<number> {
 	let low!: number;
 	let high!: number;
 	let patternValue: [number, number] = [0, Vec.len(values)] satisfies [number, number];
 	true && (low = patternValue[0], true) && (high = patternValue[1], true);
 	loop: while (true) {
-		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(low, high);
-		if (false || ordering === "Less") {
-			const middle: number = Usize.Add.add(low, Usize.div(Usize.sub(high, low), 2));
-			let patternValue2: OrderingType = dictionary1.cmp(Vec.index(values, middle), target);
+		if (Cmp.lt(Usize.PartialOrd, low, high)) {
+			const middle: number = Usize.Add.add(low, Usize.div(Usize.sub(high, low, panicSite78), 2, panicSite78), panicSite79);
+			let patternValue2: OrderingType = dictionary1.cmp(Vec.index(values, middle, panicSite80), target);
 			let matched: boolean = false;
 			if (!matched && true && patternValue2 === Ordering.Less) {
 				matched = true;
-				low = Usize.Add.add(middle, 1);
+				low = Usize.Add.add(middle, 1, panicSite81);
 			}
 			if (!matched && true && patternValue2 === Ordering.Greater) {
 				matched = true;
@@ -725,9 +828,9 @@ function matrixMultiply(left: number[][], right: number[][]): number[][] {
 		loop2: for (const item2 of Range.new(0, 2)) {
 			const column: number = item2;
 			const value2: number = Iter.sum(Iter.map(Range.new(0, 3), (index: number): number => {
-				return I32.Mul.mul(Vec.index(Vec.index(left, row), index), Vec.index(Vec.index(right, index), column));
+				return I32.Mul.mul(Vec.index(Vec.index(left, row, panicSite82), index, panicSite82), Vec.index(Vec.index(right, index, panicSite83), column, panicSite83), panicSite82);
 			}), I32);
-			Vec.indexMut(Vec.indexMut(result, row).v, column).v = value2;
+			Vec.indexMut(Vec.indexMut(result, row, panicSite84).v, column, panicSite84).v = value2;
 		}
 	}
 	return result.map((element: number[]): number[] => {
@@ -737,7 +840,7 @@ function matrixMultiply(left: number[][], right: number[][]): number[][] {
 function longestCommonSubsequence(left: string, right: string): string {
 	const left2: string[] = Iter.collectVec(Str.chars(left));
 	const right2: string[] = Iter.collectVec(Str.chars(right));
-	let lengths: number[][] = Vec.fromElem(Vec.fromElem(0, Usize.Add.add(Vec.len(right2), 1), I32.Clone), Usize.Add.add(Vec.len(left2), 1), Vec.Clone(I32.Clone));
+	let lengths: number[][] = Vec.fromElem(Vec.fromElem(0, Usize.Add.add(Vec.len(right2), 1, panicSite85), I32.Clone), Usize.Add.add(Vec.len(left2), 1, panicSite86), Vec.Clone(I32.Clone));
 	loop: for (const item of Iter.enumerate(Vec.iter(left2))) {
 		const item2: [number, string] = item;
 		let leftIndex!: number;
@@ -750,14 +853,14 @@ function longestCommonSubsequence(left: string, right: string): string {
 			let rightCharacter!: string;
 			const patternValue2 = item4;
 			true && (rightIndex = patternValue2[0], true) && (rightCharacter = patternValue2[1], true);
-			const c: boolean = Char.PartialEq.eq(leftCharacter, rightCharacter);
+			const c: boolean = RefRecord.sharedPartialEq(Char.PartialEq).eq(leftCharacter, rightCharacter);
 			let v3!: number;
 			if (c) {
-				v3 = I32.Add.add(Vec.index(Vec.index(lengths, leftIndex), rightIndex), 1);
+				v3 = I32.Add.add(Vec.index(Vec.index(lengths, leftIndex, panicSite87), rightIndex, panicSite88), 1, panicSite89);
 			} else {
-				v3 = I32.max(Vec.index(Vec.index(lengths, leftIndex), Usize.Add.add(rightIndex, 1)), Vec.index(Vec.index(lengths, Usize.Add.add(leftIndex, 1)), rightIndex));
+				v3 = I32.max(Vec.index(Vec.index(lengths, leftIndex, panicSite90), Usize.Add.add(rightIndex, 1, panicSite91), panicSite92), Vec.index(Vec.index(lengths, Usize.Add.add(leftIndex, 1, panicSite93), panicSite94), rightIndex, panicSite95));
 			}
-			Vec.indexMut(Vec.index(lengths, Usize.Add.add(leftIndex, 1)), Usize.Add.add(rightIndex, 1)).v = v3;
+			Vec.indexMut(Vec.index(lengths, Usize.Add.add(leftIndex, 1, panicSite96), panicSite97), Usize.Add.add(rightIndex, 1, panicSite98), panicSite99).v = v3;
 		}
 	}
 	let row!: number;
@@ -766,24 +869,15 @@ function longestCommonSubsequence(left: string, right: string): string {
 	true && (row = patternValue3[0], true) && (column = patternValue3[1], true);
 	let result: string[] = Vec.new() satisfies string[];
 	loop3: while (true) {
-		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(row, 0);
-		let b: boolean = false || ordering === "Greater";
-		if (b) {
-			const ordering2: Option<OrderingType> = Usize.PartialOrd.partialCmp(column, 0);
-			b = false || ordering2 === "Greater";
-		}
-		if (b) {
-			if (Char.PartialEq.eq(Vec.index(left2, Usize.sub(row, 1)), Vec.index(right2, Usize.sub(column, 1)))) {
-				Vec.push(result, Vec.index(left2, Usize.sub(row, 1)));
-				row = Usize.sub(row, 1);
-				column = Usize.sub(column, 1);
+		if (Cmp.gt(Usize.PartialOrd, row, 0) && Cmp.gt(Usize.PartialOrd, column, 0)) {
+			if (Char.PartialEq.eq(Vec.index(left2, Usize.sub(row, 1, panicSite100), panicSite101), Vec.index(right2, Usize.sub(column, 1, panicSite102), panicSite103))) {
+				Vec.push(result, Vec.index(left2, Usize.sub(row, 1, panicSite104), panicSite105));
+				row = Usize.sub(row, 1, panicSite106);
+				column = Usize.sub(column, 1, panicSite107);
+			} else if (Cmp.ge(I32.PartialOrd, Vec.index(Vec.index(lengths, Usize.sub(row, 1, panicSite108), panicSite109), column, panicSite110), Vec.index(Vec.index(lengths, row, panicSite111), Usize.sub(column, 1, panicSite112), panicSite113))) {
+				row = Usize.sub(row, 1, panicSite114);
 			} else {
-				const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(Vec.index(Vec.index(lengths, Usize.sub(row, 1)), column), Vec.index(Vec.index(lengths, row), Usize.sub(column, 1)));
-				if (false || ordering3 === "Greater" || ordering3 === "Equal") {
-					row = Usize.sub(row, 1);
-				} else {
-					column = Usize.sub(column, 1);
-				}
+				column = Usize.sub(column, 1, panicSite115);
 			}
 		} else {
 			break loop3;
@@ -792,7 +886,7 @@ function longestCommonSubsequence(left: string, right: string): string {
 	return Iter.collectString(Iter.rev(Vec.intoIter(result, void 0, "positional")));
 }
 function nQueens(size: number): number {
-	return place(0, size, Vec.fromElem(false, size, Bool.Clone), Vec.fromElem(false, Usize.sub(Usize.Mul.mul(size, 2), 1), Bool.Clone), Vec.fromElem(false, Usize.sub(Usize.Mul.mul(size, 2), 1), Bool.Clone));
+	return place(0, size, Vec.fromElem(false, size, Bool.Clone), Vec.fromElem(false, Usize.sub(Usize.Mul.mul(size, 2, panicSite116), 1, panicSite116), Bool.Clone), Vec.fromElem(false, Usize.sub(Usize.Mul.mul(size, 2, panicSite117), 1, panicSite117), Bool.Clone));
 }
 function place(row: number, size: number, columns: boolean[] | SliceMut<boolean>, down: boolean[] | SliceMut<boolean>, up: boolean[] | SliceMut<boolean>): number {
 	if (Usize.PartialEq.eq(row, size)) {
@@ -801,16 +895,16 @@ function place(row: number, size: number, columns: boolean[] | SliceMut<boolean>
 	let total: number = 0;
 	loop: for (const item of Range.new(0, size)) {
 		const column: number = item;
-		const downIndex: number = Usize.Add.add(row, column);
-		const upIndex: number = Usize.sub(Usize.sub(Usize.Add.add(row, size), 1), column);
-		if (!Vec.index(columns, column) && !Vec.index(down, downIndex) && !Vec.index(up, upIndex)) {
-			Vec.indexMut(columns, column).v = true;
-			Vec.indexMut(down, downIndex).v = true;
-			Vec.indexMut(up, upIndex).v = true;
-			total = Usize.add(total, place(Usize.Add.add(row, 1), size, columns, down, up));
-			Vec.indexMut(columns, column).v = false;
-			Vec.indexMut(down, downIndex).v = false;
-			Vec.indexMut(up, upIndex).v = false;
+		const downIndex: number = Usize.Add.add(row, column, panicSite118);
+		const upIndex: number = Usize.sub(Usize.sub(Usize.Add.add(row, size, panicSite119), 1, panicSite119), column, panicSite119);
+		if (!Vec.index(columns, column, panicSite120) && !Vec.index(down, downIndex, panicSite121) && !Vec.index(up, upIndex, panicSite122)) {
+			Vec.indexMut(columns, column, panicSite123).v = true;
+			Vec.indexMut(down, downIndex, panicSite124).v = true;
+			Vec.indexMut(up, upIndex, panicSite125).v = true;
+			total = Usize.add(total, place(Usize.Add.add(row, 1, panicSite126), size, columns, down, up), panicSite127);
+			Vec.indexMut(columns, column, panicSite128).v = false;
+			Vec.indexMut(down, downIndex, panicSite129).v = false;
+			Vec.indexMut(up, upIndex, panicSite130).v = false;
 		}
 	}
 	return total;
@@ -1291,7 +1385,7 @@ export function main(): undefined {
 	] satisfies string[];
 	const slice7: string[] = words;
 	const slice8: string[] | SliceMut<string> = Vec.sliceMut(slice7, 0, Vec.len(slice7));
-	bubbleSort<string>(Vec.sliceMut(slice8, 0, Vec.len(slice8)), Str.Ord, Str.PartialOrd, Str.PartialEq);
+	bubbleSort<string>(Vec.sliceMut(slice8, 0, Vec.len(slice8)), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialEq(Str.PartialEq));
 	let v13!: Arguments;
 	const args25: [string[], Option<number>, Option<number>] = [
 		words,
@@ -1422,7 +1516,7 @@ export function main(): undefined {
 }
 export function panicCaseInvalidBase(): undefined {
 	if (!RangeInclusive.containsWith(RangeInclusive.new(2, 36, I32), 1, I32.PartialOrd)) {
-		panicArguments(Fmt.compose(["base must be between 2 and 36"], [], []), panicSite0);
+		panicArguments(Fmt.compose(["base must be between 2 and 36"], [], []), panicSite131);
 	}
 	return;
 }

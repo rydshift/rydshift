@@ -1,13 +1,17 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32 } from "@rydshift/mirror";
+import "../fixtures.std-locations.ts";
+import { I32, Location } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/advanced_features.rs", 232, 9);
+const panicSite1 = Location.at("fixtures/src/advanced_features.rs", 236, 9);
+const panicSite2 = Location.at("fixtures/src/advanced_features.rs", 240, 9);
 export function add(a: number, b: number): number {
-	return I32.Add.add(a, b);
+	return I32.Add.add(a, b, panicSite0);
 }
 export function multiply(a: number, b: number): number {
-	return I32.Mul.mul(a, b);
+	return I32.Mul.mul(a, b, panicSite1);
 }
 export function isEven(n: number): boolean {
-	return I32.PartialEq.eq(I32.rem(n, 2), 0);
+	return I32.PartialEq.eq(I32.rem(n, 2, panicSite2), 0);
 }

@@ -1,6 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./abort_resume_unwind.std-locations.ts";
 import { Fmt, print, Process, unwinding, abortOnPanic, Unwind } from "@rydshift/mirror";
 abortOnPanic();
 function dropGlue0(value: Guard): void {

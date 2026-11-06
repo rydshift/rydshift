@@ -17,6 +17,7 @@ import { Iter, isPresent, owning } from "./iter.ts";
 import { fold } from "./consumers.ts";
 import { of } from "./sources.ts";
 import { dropEach } from "../vec/element.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 import { LITERAL, panic, unwinding, withCleanup } from "../lang/panic.ts";
 
 /**
@@ -31,7 +32,7 @@ export function collectVec<T>(self: Iter<T>, dropValue?: (value: T) => void): T[
   // A `TrustedLen` iterator is gathered by a fold, once its hint says how many it holds.
   if (self.trustedLen) {
     const upper = owning(self, () => self.sizeHint()[1]);
-    if (!isPresent(upper)) owning(self, () => panic("capacity overflow", LITERAL));
+    if (!isPresent(upper)) owning(self, () => panic("capacity overflow", LITERAL, "report", stdLocations().collections.capacityOverflow));
     try {
       self.fold(undefined, (_unit, value) => {
         values.push(value);

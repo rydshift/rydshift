@@ -1,6 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { I32, Usize, Str, Fmt, format, print, Vec, panicLiteral } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 export function testSlicePatterns(arr: number[]): string {

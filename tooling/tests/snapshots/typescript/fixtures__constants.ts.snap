@@ -1,8 +1,16 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, Str, Fmt, print, Vec } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, U32, Str, Fmt, print, Vec, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/constants.rs", 9, 5);
+const panicSite1 = Location.at("fixtures/src/constants.rs", 37, 5);
+const panicSite2 = Location.at("fixtures/src/constants.rs", 41, 5);
+const panicSite3 = Location.at("fixtures/src/constants.rs", 44, 45);
+const panicSite4 = Location.at("fixtures/src/constants.rs", 47, 5);
+const panicSite5 = Location.at("fixtures/src/constants.rs", 48, 5);
+const panicSite6 = Location.at("fixtures/src/constants.rs", 53, 5);
 var LIMITCell: {
 	v: number;
 } | undefined;
@@ -19,7 +27,7 @@ function SQUARE(): number {
 	if (SQUARECell === void 0) {
 		let v!: number;
 		const side: number = 7;
-		v = I32.Mul.mul(side, side);
+		v = I32.Mul.mul(side, side, panicSite0);
 		SQUARECell = { v };
 	}
 	return SQUARECell.v;
@@ -171,7 +179,7 @@ export function main(): undefined {
 	let rows: number[][] = Array.from({ length: 2 }, () => {
 		return EMPTY();
 	});
-	Vec.push(Vec.index(rows, 0), 5);
+	Vec.push(Vec.index(rows, 0, panicSite1), 5);
 	let v4!: Arguments;
 	const args7: [number[][]] = [rows] satisfies [number[][]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -188,7 +196,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let moved: Point = ORIGIN();
-	moved.x = I32.add(moved.x, 3);
+	moved.x = I32.add(moved.x, 3, panicSite2);
 	let v5!: Arguments;
 	const args9: [Point, Point, number] = [
 		moved,
@@ -245,7 +253,7 @@ export function main(): undefined {
 	const args11: [string, number[], number] = [
 		GREETING(),
 		TABLE(),
-		Vec.index(TABLE(), 3)
+		Vec.index(TABLE(), 3, panicSite3)
 	] satisfies [string, number[], number];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], Str.Display.fmt),
@@ -300,9 +308,9 @@ export function main(): undefined {
 	let grid: number[][] = Array.from({ length: 2 }, () => {
 		return repeat2.slice();
 	});
-	Vec.indexMut(Vec.indexMut(grid, 1).v, 2).v = 9;
-	const index = Vec.indexMut(Vec.indexMut(grid, 0).v, 0);
-	index.v = U8.add(index.v, 1);
+	Vec.indexMut(Vec.indexMut(grid, 1, panicSite4).v, 2, panicSite4).v = 9;
+	const index = Vec.indexMut(Vec.indexMut(grid, 0, panicSite5).v, 0, panicSite5);
+	index.v = U8.add(index.v, 1, panicSite5);
 	let v7!: Arguments;
 	const args13: [number[][]] = [grid] satisfies [number[][]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
@@ -321,7 +329,7 @@ export function main(): undefined {
 	return;
 }
 function writeAt(values: number[], position: number): undefined {
-	Vec.indexMut(values, position).v = 0;
+	Vec.indexMut(values, position, panicSite6).v = 0;
 	return;
 }
 export function panicCaseWritePastTheEnd(): undefined {

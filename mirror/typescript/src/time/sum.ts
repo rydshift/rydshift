@@ -1,6 +1,7 @@
 // A sum of durations, as Rust's `Sum` of `Duration` adds them.
 import { isPresent, type Iter } from "../iter/iter.ts";
-import { panic, withCleanup } from "../lang/panic.ts";
+import { LITERAL, panic, withCleanup } from "../lang/panic.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/index.ts";
@@ -20,11 +21,11 @@ function summed(iterator: { drop(): undefined }, next: () => Duration | null): {
   withCleanup(() => {
     for (let entry = next(); entry !== null; entry = next()) {
       secs += entry.secs;
-      if (secs > U64_MAX) panic(SUM_OVERFLOW);
+      if (secs > U64_MAX) panic(SUM_OVERFLOW, LITERAL, "report", stdLocations().iterators.durationSum);
       const added = nanos + BigInt(entry.nanos);
       if (added > U64_MAX) {
         secs += nanos / NANOS_PER_SECOND;
-        if (secs > U64_MAX) panic(SUM_OVERFLOW);
+        if (secs > U64_MAX) panic(SUM_OVERFLOW, LITERAL, "report", stdLocations().iterators.durationSum);
         nanos = nanos % NANOS_PER_SECOND + BigInt(entry.nanos);
       } else {
         nanos = added;
@@ -32,7 +33,7 @@ function summed(iterator: { drop(): undefined }, next: () => Duration | null): {
     }
   }, () => iterator.drop());
   secs += nanos / NANOS_PER_SECOND;
-  if (secs > U64_MAX) panic(SUM_OVERFLOW);
+  if (secs > U64_MAX) panic(SUM_OVERFLOW, LITERAL, "report", stdLocations().iterators.durationSum);
   return { secs, nanos: nanos % NANOS_PER_SECOND };
 }
 

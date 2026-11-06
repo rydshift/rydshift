@@ -18,7 +18,7 @@ use super::super::super::runtime::iterator::IteratorMethod;
 use super::super::super::runtime::ordering::TraitMethod;
 use super::super::super::runtime::records::RecordParameter;
 use super::super::numeric::Numeric;
-use super::super::std_traits::from_iterator_item;
+use super::super::std_trait_items::from_iterator_item;
 use super::{MADE, TAKEN, TAKEN_GLUE, TAKEN_RECORD};
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -110,6 +110,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     impls: &[],
                     layouts: None,
                     caller: None,
+                    site: None,
                 },
                 &[&operands[0], &operands[1]],
                 &Type::Unit,
@@ -173,6 +174,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     impls: &bound.nested,
                     layouts: bound.layouts,
                     caller: None,
+                    site: None,
                 },
                 &[&iterator],
                 collected,

@@ -1,9 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32 } from "@rydshift/mirror";
+import "../../../fixtures.std-locations.ts";
+import { U32, Location } from "@rydshift/mirror";
 import { area, UNIT } from "../../shapes.ts";
 import { area as area2 } from "../round.ts";
+const panicSite0 = Location.at("fixtures/src/module_visibility.rs", 22, 17);
 export function reach(): number {
-	return U32.Add.add(U32.Add.add(UNIT(), area(1, 1)), area2(1));
+	return U32.Add.add(U32.Add.add(UNIT(), area(1, 1), panicSite0), area2(1), panicSite0);
 }

@@ -21,9 +21,22 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::ordering::TraitMethod;
 use super::trait_calls::OwnArguments;
 use crate::calls::records::members::runtime_dictionary;
+use crate::calls::std_traits::StdTraitCall;
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// `call`, lowered by what it calls.
     pub(super) fn call_expression(
+        &self,
+        call: &Call,
+        arguments: &[Expression],
+        output: &Type,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        self.caller_consumed.set(false);
+        self.dispatched_call(call, arguments, output, span)
+    }
+
+    fn dispatched_call(
         &self,
         call: &Call,
         arguments: &[Expression],
@@ -111,6 +124,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         impls: &call.proofs,
                         layouts: call.layouts,
                         caller: call.caller,
+                        site: call.site,
                     },
                     &arguments,
                     output,
@@ -206,9 +220,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     // A `From` of the standard library is a conversion the back end knows.
                     if matches!(from.source, ProofSource::Standard | ProofSource::Builtin) {
                         return self.standard_trait_call(
-                            StdTraitMethodName::From,
-                            std::slice::from_ref(from),
-                            call.layouts,
+                            StdTraitCall {
+                                method: StdTraitMethodName::From,
+                                proofs: std::slice::from_ref(from),
+                                layouts: call.layouts,
+                                caller: None,
+                                site: None,
+                            },
                             &arguments,
                             output,
                             span,
@@ -245,9 +263,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTraitMethodName::Hasher(_)
                 | StdTraitMethodName::Write(_)
                 | StdTraitMethodName::RangeBounds(_) => self.standard_trait_call(
-                    method.method,
-                    &call.proofs,
-                    call.layouts,
+                    StdTraitCall {
+                        method: method.method,
+                        proofs: &call.proofs,
+                        layouts: call.layouts,
+                        caller: call.caller,
+                        site: call.site,
+                    },
                     &arguments,
                     output,
                     span,

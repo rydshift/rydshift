@@ -1,10 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32 } from "@rydshift/mirror";
+import "../fixtures.std-locations.ts";
+import { I32, Location } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/name_collisions.rs", 10, 9);
 export function helper(): number {
 	return 7;
 }
 export function scale(value: number): number {
-	return I32.Mul.mul(value, 3);
+	return I32.Mul.mul(value, 3, panicSite0);
 }

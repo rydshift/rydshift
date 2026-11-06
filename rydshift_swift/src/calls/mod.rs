@@ -23,7 +23,6 @@ mod iterators;
 mod joins;
 mod lending;
 mod library;
-mod located;
 mod map_halves;
 mod mem;
 mod non_zero;
@@ -59,10 +58,10 @@ use rydshift_ir::types::Type;
 
 use self::discarded::Discarding;
 use self::dropped::drops_given_up;
-use self::located::handed_location;
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement};
+use rydshift_ir::located::handed_location;
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn call(

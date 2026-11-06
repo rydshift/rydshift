@@ -6,8 +6,8 @@ mod calls;
 mod casts;
 mod closures;
 mod coercions;
-mod comparisons;
-mod construction;
+pub(crate) mod comparisons;
+pub(crate) mod construction;
 mod literals;
 pub(super) mod numeric;
 mod operands;
@@ -34,6 +34,7 @@ use super::runtime::RuntimeValue;
 use super::runtime::javascript::{ArrayMember, ReferenceField};
 use super::runtime::vec::VecMethod;
 use crate::decisions::IntegerHolding;
+use crate::expressions::construction::binary::OperatorDispatch;
 use access::without_copy;
 use closures::Closure;
 use values::AdtParts;
@@ -43,8 +44,12 @@ impl<'a> TsCodegen<'_, 'a> {
         if self.reject_unsupported_move(expression) {
             return self.js.undefined();
         }
-        // A part moves out once what holds it is computed: a temporary has its flags then.
+        // Each expression hands on its own caller's location, so one among a call's operands
+        // neither hands nor hides the call's.
+        let outer = self.caller_consumed.replace(false);
         let value = self.expression_value(expression);
+        self.caller_consumed.set(outer);
+        // A part moves out once what holds it is computed: a temporary has its flags then.
         self.mark_moved_parts(MoveSite::Evaluated(expression.span));
         value
     }
@@ -115,9 +120,13 @@ impl<'a> TsCodegen<'_, 'a> {
             ExpressionKind::TraitFunction { method, proof, own } => {
                 self.trait_function(*method, proof, own, &expression.ty, expression.span)
             }
-            ExpressionKind::Unary { op, operand, .. } => {
+            ExpressionKind::Unary {
+                op,
+                operand,
+                caller,
+            } => {
                 let value = self.compile_expr(operand);
-                self.unary(*op, value, &operand.ty, expression.span)
+                self.unary(*op, value, &operand.ty, *caller, expression.span)
             }
             ExpressionKind::Cast(operand) => {
                 let value = self.compile_expr(operand);
@@ -192,13 +201,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 lhs,
                 rhs,
                 proof,
-                ..
+                caller,
             } => {
                 let mut operands = self.operands(&[lhs, rhs]).into_iter();
                 match (operands.next(), operands.next()) {
-                    (Some(left), Some(right)) => {
-                        self.binary(*op, left, right, &lhs.ty, proof.as_ref(), expression.span)
-                    }
+                    (Some(left), Some(right)) => self.binary(
+                        *op,
+                        left,
+                        right,
+                        &lhs.ty,
+                        OperatorDispatch {
+                            proof: proof.as_ref(),
+                            caller: *caller,
+                        },
+                        expression.span,
+                    ),
                     _ => self.rejected(
                         expression.span,
                         "rydshift: binary expression without two operands",
@@ -296,9 +313,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.undefined()
             }
             ExpressionKind::AssignOp {
-                op, target, value, ..
+                op,
+                target,
+                value,
+                caller,
             } => {
-                self.assign_op(*op, target, value, expression.span);
+                self.assign_op(*op, target, value, *caller, expression.span);
                 js.undefined()
             }
             ExpressionKind::Return(_) => {
@@ -408,8 +428,12 @@ impl<'a> TsCodegen<'_, 'a> {
             } => self.std_adt_literal(constructor, fields, &expression.ty, expression.span),
             ExpressionKind::Range { start, end } => self.range(start, end),
             ExpressionKind::Index {
-                base, index, proof, ..
-            } => self.index_read(base, index, proof, expression),
+                base,
+                index,
+                proof,
+                caller,
+                ..
+            } => self.index_read(base, index, proof, *caller, expression),
             ExpressionKind::TupleField { base, index } => self.tuple_field(base, index),
             ExpressionKind::Field {
                 base,

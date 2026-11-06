@@ -1,8 +1,19 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, U64, U128, F64, Str, Fmt, Formatter, Dyn, format, print, Cmp, unwinding, Tuple, Duration } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U32, U64, U128, F64, Str, Fmt, Formatter, Dyn, format, print, Cmp, unwinding, Tuple, Duration, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/issue_generics.rs", 12, 14);
+const panicSite1 = Location.at("fixtures/src/issue_generics.rs", 20, 14);
+const panicSite2 = Location.at("fixtures/src/issue_generics.rs", 38, 14);
+const panicSite3 = Location.at("fixtures/src/issue_generics.rs", 44, 14);
+const panicSite4 = Location.at("fixtures/src/issue_generics.rs", 52, 5);
+const panicSite5 = Location.at("fixtures/src/issue_generics.rs", 59, 5);
+const panicSite6 = Location.at("fixtures/src/issue_generics.rs", 66, 8);
+const panicSite7 = Location.at("fixtures/src/issue_generics.rs", 134, 9);
+const panicSite8 = Location.at("fixtures/src/issue_generics.rs", 138, 9);
+const panicSite9 = Location.at("fixtures/src/issue_generics.rs", 181, 27);
 type Scalar = {
 	0: number;
 };
@@ -36,13 +47,13 @@ export const impl6 = { partialCmp: (arg0: Scalar, arg1: Scalar) => {
 	return partialCmp(arg0, arg1);
 } };
 export function add(self: Scalar, other: Scalar): Scalar {
-	return { 0: I32.Add.add(self[0], other[0]) } satisfies Scalar;
+	return { 0: I32.Add.add(self[0], other[0], panicSite0) } satisfies Scalar;
 }
 export const impl7 = { add: (arg0: Scalar, arg1: Scalar) => {
 	return add(arg0, arg1);
 } };
 export function mul(self: Scalar, other: Scalar): Scalar {
-	return { 0: I32.Mul.mul(self[0], other[0]) } satisfies Scalar;
+	return { 0: I32.Mul.mul(self[0], other[0], panicSite1) } satisfies Scalar;
 }
 export const impl8 = { mul: (arg0: Scalar, arg1: Scalar) => {
 	return mul(arg0, arg1);
@@ -84,19 +95,19 @@ export const impl10 = { fmt: (arg0: Destination, arg1: Formatter) => {
 	return fmt3(arg0, arg1);
 } };
 export function from(source: SourceA): Destination {
-	return { 0: I32.Add.add(source[0], 10) } satisfies Destination;
+	return { 0: I32.Add.add(source[0], 10, panicSite2) } satisfies Destination;
 }
 export const impl11 = { from: (arg0: SourceA) => {
 	return from(arg0);
 } };
 export function from2(source: SourceB): Destination {
-	return { 0: I32.Add.add(source[0], 20) } satisfies Destination;
+	return { 0: I32.Add.add(source[0], 20, panicSite3) } satisfies Destination;
 }
 export const impl12 = { from: (arg0: SourceB) => {
 	return from2(arg0);
 } };
 function genericAdd<T>(left: T, right: T, dictionary1: {
-	readonly add: (left: T, right: T) => T;
+	readonly add: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -111,7 +122,7 @@ function genericAdd<T>(left: T, right: T, dictionary1: {
 					live = false;
 					const s: T = left;
 					live2 = false;
-					return dictionary1.add(s, right);
+					return dictionary1.add(s, right, panicSite4);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -154,7 +165,7 @@ function genericAdd<T>(left: T, right: T, dictionary1: {
 	}
 }
 function genericMultiply<T>(left: T, right: T, dictionary1: {
-	readonly mul: (left: T, right: T) => T;
+	readonly mul: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -169,7 +180,7 @@ function genericMultiply<T>(left: T, right: T, dictionary1: {
 					live = false;
 					const s: T = left;
 					live2 = false;
-					return dictionary1.mul(s, right);
+					return dictionary1.mul(s, right, panicSite5);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -212,9 +223,9 @@ function genericMultiply<T>(left: T, right: T, dictionary1: {
 	}
 }
 function genericLarger<T>(left: T, right: T, dictionary1: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary2: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, drop0?: (value: T) => void): T {
 	let live = true;
 	let live2 = true;
@@ -224,7 +235,7 @@ function genericLarger<T>(left: T, right: T, dictionary1: {
 			{
 				let unwound = false;
 				try {
-					if (Cmp.gt(dictionary1, left, right)) {
+					if (Cmp.gt(dictionary1, left, right, panicSite6)) {
 						live = false;
 						return left;
 					} else {
@@ -476,14 +487,14 @@ type Calculator = {
 };
 const Calculator = {
 	scale: function(self: Calculator, factor: number): number {
-		return I32.Mul.mul(self[0], factor);
+		return I32.Mul.mul(self[0], factor, panicSite7);
 	},
 	addPair: function(self: Calculator, parameter: [number, number]): number {
 		let left!: number;
 		let right!: number;
 		const patternValue = parameter;
 		true && (left = patternValue[0], true) && (right = patternValue[1], true);
-		return I32.Add.add(I32.Add.add(self[0], left), right);
+		return I32.Add.add(I32.Add.add(self[0], left, panicSite8), right, panicSite8);
 	}
 };
 type Wrapper<T> = {
@@ -796,7 +807,7 @@ export function main(): undefined {
 	print(v17);
 	const offset: number = 4;
 	const closure: (arg0: number) => number = (value2: number): number => {
-		return I32.Add.add(I32.Mul.mul(value2, 2), offset);
+		return I32.Add.add(I32.Mul.mul(value2, 2, panicSite9), offset, panicSite9);
 	};
 	let v18!: Arguments;
 	const args35: [number] = [callFunction(closure, 3)] satisfies [number];

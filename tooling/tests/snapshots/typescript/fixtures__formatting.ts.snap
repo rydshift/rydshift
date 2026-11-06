@@ -1,9 +1,14 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { I32, U8, F64, Char, Str, Fmt, Formatter, format, print, eprint, Vec, some, err, panicArguments, panicLiteral, Option, Result, Tuple, ref, FmtError, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/formatting.rs", 28, 5);
+const panicSite1 = Location.at("fixtures/src/formatting.rs", 59, 34);
+const panicSite2 = Location.at("fixtures/src/formatting.rs", 60, 38);
+const panicSite3 = Location.at("fixtures/src/formatting.rs", 62, 39);
+const panicSite4 = Location.at("fixtures/src/formatting.rs", 84, 64);
 export type Person = {
 	name: string;
 	age: number;
@@ -773,7 +778,7 @@ export function main(): undefined {
 	let v60!: string;
 	let v61!: Arguments;
 	const args77: [number, number] = [7, 5] satisfies [number, number];
-	const args78: Argument[] = [Fmt.arg(args77[0], I32.Display.fmt), Fmt.count(args77[1])] satisfies Argument[];
+	const args78: Argument[] = [Fmt.arg(args77[0], I32.Display.fmt), Fmt.count(args77[1], panicSite1)] satisfies Argument[];
 	v61 = Fmt.compose(["", ""], args78, [{
 		arg: 0,
 		fill: " ",
@@ -804,7 +809,7 @@ export function main(): undefined {
 	let v63!: string;
 	let v64!: Arguments;
 	const args81: [number, number] = [3, 1.23456] satisfies [number, number];
-	const args82: Argument[] = [Fmt.arg(args81[1], F64.Display.fmt), Fmt.count(args81[0])] satisfies Argument[];
+	const args82: Argument[] = [Fmt.arg(args81[1], F64.Display.fmt), Fmt.count(args81[0], panicSite2)] satisfies Argument[];
 	v64 = Fmt.compose(["", ""], args82, [{
 		arg: 0,
 		fill: " ",
@@ -836,7 +841,7 @@ export function main(): undefined {
 	let v66!: string;
 	let v67!: Arguments;
 	const args85: [number, number] = [9, width] satisfies [number, number];
-	const args86: Argument[] = [Fmt.arg(args85[0], I32.Display.fmt), Fmt.count(args85[1])] satisfies Argument[];
+	const args86: Argument[] = [Fmt.arg(args85[0], I32.Display.fmt), Fmt.count(args85[1], panicSite3)] satisfies Argument[];
 	v67 = Fmt.compose(["", ""], args86, [{
 		arg: 0,
 		fill: " ",
@@ -1107,7 +1112,7 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	Result.unwrap(Fmt.writeString(s, v79), FmtError.Debug);
+	Result.unwrap(Fmt.writeString(s, v79), FmtError.Debug, panicSite4);
 	let v80!: Arguments;
 	const args111: [string] = [output] satisfies [string];
 	const args112: Argument[] = [Fmt.arg(args111[0], Str.Debug.fmt)] satisfies Argument[];

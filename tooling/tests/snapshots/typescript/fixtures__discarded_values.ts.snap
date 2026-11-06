@@ -1,8 +1,17 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Usize, Bool, Str, Fmt, print, Vec, Mem, unwinding, continued, continueUnwinding, Option, Rc, Weak, RefCell, BorrowRef, BorrowRefMut } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { Usize, Bool, Str, Fmt, print, Vec, Mem, unwinding, continued, continueUnwinding, Option, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/discarded_values.rs", 23, 11);
+const panicSite1 = Location.at("fixtures/src/discarded_values.rs", 48, 19);
+const panicSite2 = Location.at("fixtures/src/discarded_values.rs", 49, 18);
+const panicSite3 = Location.at("fixtures/src/discarded_values.rs", 50, 19);
+const panicSite4 = Location.at("fixtures/src/discarded_values.rs", 51, 20);
+const panicSite5 = Location.at("fixtures/src/discarded_values.rs", 57, 19);
+const panicSite6 = Location.at("fixtures/src/discarded_values.rs", 57, 32);
+const panicSite7 = Location.at("fixtures/src/discarded_values.rs", 64, 45);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -145,7 +154,7 @@ export function main(): undefined {
 			{
 				let unwound3 = false;
 				try {
-					const t: Noisy = Vec.remove(items, 0);
+					const t: Noisy = Vec.remove(items, 0, panicSite0);
 					tmp = t;
 				} catch (thrown3) {
 					unwound3 = true;
@@ -378,7 +387,7 @@ export function main(): undefined {
 													{
 														let unwound12 = false;
 														try {
-															const t6: BorrowRefMut<Weak<Node>> = RefCell.borrowMut(child.value.parent);
+															const t6: BorrowRefMut<Weak<Node>> = RefCell.borrowMut(child.value.parent, panicSite1);
 															tmp6 = t6;
 															const place: Weak<Node> = t6.v;
 															live7 = false;
@@ -439,7 +448,7 @@ export function main(): undefined {
 													{
 														let unwound15 = false;
 														try {
-															const t7: BorrowRefMut<Weak<Node>> = RefCell.borrowMut(leaf.value.parent);
+															const t7: BorrowRefMut<Weak<Node>> = RefCell.borrowMut(leaf.value.parent, panicSite2);
 															tmp7 = t7;
 															const place2: Weak<Node> = t7.v;
 															live8 = false;
@@ -495,7 +504,7 @@ export function main(): undefined {
 											{
 												let unwound17 = false;
 												try {
-													const t8: BorrowRefMut<Rc<Node>[]> = RefCell.borrowMut(root.value.children);
+													const t8: BorrowRefMut<Rc<Node>[]> = RefCell.borrowMut(root.value.children, panicSite3);
 													tmp8 = t8;
 													Vec.push(t8.v, Rc.Clone<Node>().clone(child));
 												} catch (thrown17) {
@@ -518,7 +527,7 @@ export function main(): undefined {
 											{
 												let unwound18 = false;
 												try {
-													const t9: BorrowRefMut<Rc<Node>[]> = RefCell.borrowMut(child.value.children);
+													const t9: BorrowRefMut<Rc<Node>[]> = RefCell.borrowMut(child.value.children, panicSite4);
 													tmp9 = t9;
 													Vec.push(t9.v, Rc.Clone<Node>().clone(leaf));
 												} catch (thrown18) {
@@ -571,9 +580,9 @@ export function main(): undefined {
 											{
 												let unwound19 = false;
 												try {
-													const t10: BorrowRefMut<Rc<Node>[]> = RefCell.borrowMut(root.value.children);
+													const t10: BorrowRefMut<Rc<Node>[]> = RefCell.borrowMut(root.value.children, panicSite5);
 													tmp10 = t10;
-													const t11: Rc<Node> = Vec.remove(t10.v, 0);
+													const t11: Rc<Node> = Vec.remove(t10.v, 0, panicSite6);
 													tmp11 = t11;
 												} catch (thrown19) {
 													unwound19 = true;
@@ -658,7 +667,7 @@ export function main(): undefined {
 												let unwound20 = false;
 												try {
 													let v4!: Arguments;
-													const t12: BorrowRef<Weak<Node>> = RefCell.borrow(leaf.value.parent);
+													const t12: BorrowRef<Weak<Node>> = RefCell.borrow(leaf.value.parent, panicSite7);
 													tmp12 = t12;
 													const t13: Option<Rc<Node>> = Weak.upgrade(t12.v);
 													tmp13 = t13;

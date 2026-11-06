@@ -1,9 +1,14 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, Usize, Char, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Cell, BinaryHeap, Iter, Location } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, U32, Usize, Char, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Cell, BinaryHeap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/heap_order.rs", 128, 13);
+const panicSite0 = Location.at("fixtures/src/heap_order.rs", 58, 17);
+const panicSite1 = Location.at("fixtures/src/heap_order.rs", 59, 28);
+const panicSite2 = Location.at("fixtures/src/heap_order.rs", 76, 25);
+const panicSite3 = Location.at("fixtures/src/heap_order.rs", 128, 13);
+const panicSite4 = Location.at("fixtures/src/heap_order.rs", 130, 25);
 function dropGlue1(value: Rc<Cell<number>>): void {
 	Rc.drop(value);
 }
@@ -89,8 +94,7 @@ export function le(self: Loud, other: Loud): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self[0], other[0]);
-	return false || ordering === "Less" || ordering === "Equal";
+	return Cmp.le(U32.PartialOrd, self[0], other[0]);
 }
 export const impl4 = {
 	partialCmp: (arg0: Loud, arg1: Loud) => {
@@ -166,8 +170,8 @@ export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged) => {
 function tagged(): Tagged[] {
 	return Iter.collectVec(Iter.map(Range.new(0, 12), (index: number): Tagged => {
 		return {
-			0: U32.rem(index, 3),
-			1: Char.fromU8(U8.Add.add(97, Result.unwrapOr(U8.tryCast(index, "u32"), 0)))
+			0: U32.rem(index, 3, panicSite0),
+			1: Char.fromU8(U8.Add.add(97, Result.unwrapOr(U8.tryCast(index, "u32"), 0), panicSite1))
 		} satisfies Tagged;
 	}));
 }
@@ -285,7 +289,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	BinaryHeap.retain(heap2, (value: number): boolean => {
-		return U32.PartialEq.eq(U32.rem(value, 2), 0);
+		return U32.PartialEq.eq(U32.rem(value, 2, panicSite2), 0);
 	});
 	let v6!: Arguments;
 	const args11: [BinaryHeap<number>] = [heap2] satisfies [BinaryHeap<number>];
@@ -524,9 +528,9 @@ export const impl13 = { partialCmp: (arg0: Counted, arg1: Counted) => {
 export function cmp3(self: Counted, other: Counted): OrderingType {
 	const left: number = Cell.get(self.budget.value);
 	if (U32.PartialEq.eq(left, 0)) {
-		panicArguments(Fmt.compose(["out of comparisons"], [], []), panicSite0);
+		panicArguments(Fmt.compose(["out of comparisons"], [], []), panicSite3);
 	}
-	Cell.set(self.budget.value, U32.sub(left, 1));
+	Cell.set(self.budget.value, U32.sub(left, 1, panicSite4));
 	return U32.Ord.cmp(self.value, other.value);
 }
 export const impl14 = { cmp: (arg0: Counted, arg1: Counted) => {

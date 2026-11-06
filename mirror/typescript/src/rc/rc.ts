@@ -146,7 +146,7 @@ export function PartialEqRcIdentity<T>(inner: PartialEq<T>): PartialEq<Rc<T>> {
 }
 
 export function PartialOrdRc<T>(inner: PartialOrd<T>): PartialOrd<Rc<T>> {
-  return forwardPartialOrd(inner, (left, right, compare) => compare(left.value, right.value));
+  return forwardPartialOrd(inner, (left, right, compare) => compare(left.value, right.value), "rc");
 }
 
 export function OrdRc<T>(inner: Ord<T>): Ord<Rc<T>> {

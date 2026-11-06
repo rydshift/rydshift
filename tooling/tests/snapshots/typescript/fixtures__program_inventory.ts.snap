@@ -1,9 +1,20 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, U64, Str, Fmt, Formatter, Dyn, format, print, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, ParseIntError, Ordering, HashMap, BTreeMap, Reverse, Iter, Location } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, U64, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, ParseIntError, Ordering, HashMap, BTreeMap, Reverse, Iter, Location } from "@rydshift/mirror";
 import type { ErrorVtable, Arguments, Argument, Ref, OrderingType, FmtError, RandomState } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_inventory.rs", 297, 5);
+const panicSite0 = Location.at("fixtures/src/program_inventory.rs", 147, 13);
+const panicSite1 = Location.at("fixtures/src/program_inventory.rs", 148, 34);
+const panicSite2 = Location.at("fixtures/src/program_inventory.rs", 149, 13);
+const panicSite3 = Location.at("fixtures/src/program_inventory.rs", 150, 13);
+const panicSite4 = Location.at("fixtures/src/program_inventory.rs", 167, 9);
+const panicSite5 = Location.at("fixtures/src/program_inventory.rs", 169, 31);
+const panicSite6 = Location.at("fixtures/src/program_inventory.rs", 211, 26);
+const panicSite7 = Location.at("fixtures/src/program_inventory.rs", 211, 39);
+const panicSite8 = Location.at("fixtures/src/program_inventory.rs", 295, 44);
+const panicSite9 = Location.at("fixtures/src/program_inventory.rs", 296, 48);
+const panicSite10 = Location.at("fixtures/src/program_inventory.rs", 297, 5);
 function dropGlue0(value: Result<bigint, Dyn<ErrorVtable>>): void {
 	if (value.ok) {} else {
 		Dyn.drop(value.error);
@@ -487,8 +498,7 @@ const Inventory = {
 				return err(try_.error);
 			}
 			const product: Product = try_.value;
-			const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(product.quantity, line.quantity);
-			if (false || ordering === "Less") {
+			if (Cmp.lt(U32.PartialOrd, product.quantity, line.quantity)) {
 				return err(({
 					tag: "InsufficientStock",
 					sku: Str.Clone.clone(line.sku),
@@ -511,11 +521,11 @@ const Inventory = {
 				return err(try_2.error);
 			}
 			const product2: Product = try_2.value;
-			product2.quantity = U32.sub(product2.quantity, line2.quantity);
-			const subtotalCents: bigint = U64.Mul.mul(product2.priceCents, U64.cast(line2.quantity, "u32"));
-			totalCents = U64.add(totalCents, subtotalCents);
+			product2.quantity = U32.sub(product2.quantity, line2.quantity, panicSite0);
+			const subtotalCents: bigint = U64.Mul.mul(product2.priceCents, U64.cast(line2.quantity, "u32"), panicSite1);
+			totalCents = U64.add(totalCents, subtotalCents, panicSite2);
 			const place: Ref<number> = BTreeMap.orDefault(BTreeMap.entry(self.unitsSold, line2.sku), U32.Default);
-			place.v = U32.add(place.v, line2.quantity);
+			place.v = U32.add(place.v, line2.quantity, panicSite3);
 			Vec.push(receiptLines, {
 				name: Str.Clone.clone(product2.name),
 				quantity: line2.quantity,
@@ -545,15 +555,15 @@ const Inventory = {
 			lines: receiptLines,
 			totalCents
 		} satisfies Receipt;
-		self.nextOrder = U32.add(self.nextOrder, 1);
+		self.nextOrder = U32.add(self.nextOrder, 1, panicSite4);
 		Vec.push(self.orders, receipt);
-		return ok(Option.expect(Vec.last(self.orders), "the receipt was just appended"));
+		return ok(Option.expect(Vec.last(self.orders), "the receipt was just appended", panicSite5));
 	},
 	restockReport: function(self: Inventory): Product[] {
 		let products: Product[] = Iter.collectVec(HashMap.values(self.products));
 		Vec.sortByKey(products, (product: Product): [number, string] => {
 			return [product.quantity, product.sku] satisfies [number, string];
-		}, Tuple.PartialOrd<[number, string]>([U32.PartialOrd, Str.PartialOrd]), {
+		}, Tuple.PartialOrd<[number, string]>([U32.PartialOrd, RefRecord.sharedPartialOrd(Str.PartialOrd)]), {
 			size: 8,
 			align: 8,
 			niche: {
@@ -583,7 +593,7 @@ const Inventory = {
 			const patternValue2 = parameter2;
 			true && (sku2 = patternValue2[0], true) && (quantity2 = patternValue2[1], true);
 			return [Reverse.new(quantity2), sku2] satisfies [Reverse<number>, string];
-		}, Tuple.PartialOrd<[Reverse<number>, string]>([Reverse.PartialOrd(U32.PartialOrd), Str.PartialOrd]), {
+		}, Tuple.PartialOrd<[Reverse<number>, string]>([Reverse.PartialOrd(U32.PartialOrd), RefRecord.sharedPartialOrd(Str.PartialOrd)]), {
 			size: 24,
 			align: 8,
 			niche: {
@@ -704,7 +714,7 @@ function importAndPlace(inventory: Inventory, source2: string): Result<bigint, D
 function dollars(cents: bigint): string {
 	let v!: string;
 	let v2!: Arguments;
-	const args: [bigint, bigint] = [U64.div(cents, 100n), U64.rem(cents, 100n)] satisfies [bigint, bigint];
+	const args: [bigint, bigint] = [U64.div(cents, 100n, panicSite6), U64.rem(cents, 100n, panicSite7)] satisfies [bigint, bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt), Fmt.arg(args[1], U64.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"$",
@@ -1175,8 +1185,8 @@ export function panicCaseDuplicateSku(): undefined {
 		priceCents: 100n,
 		quantity: 1
 	} satisfies Product;
-	Result.unwrap(Inventory.addProduct(inventory, impl1.clone(product)), impl6);
-	const error: InventoryError = Result.unwrapErr(Inventory.addProduct(inventory, product), Unit.Debug);
+	Result.unwrap(Inventory.addProduct(inventory, impl1.clone(product)), impl6, panicSite8);
+	const error: InventoryError = Result.unwrapErr(Inventory.addProduct(inventory, product), Unit.Debug, panicSite9);
 	let v!: Arguments;
 	const args: [InventoryError] = [error] satisfies [InventoryError];
 	const args2: Argument[] = [Fmt.arg(args[0], impl8.fmt)] satisfies Argument[];
@@ -1191,5 +1201,5 @@ export function panicCaseDuplicateSku(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, panicSite0);
+	panicArguments(v, panicSite10);
 }

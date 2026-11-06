@@ -1,8 +1,9 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Usize, Str, Fmt, print, some, panicLiteral } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { Usize, Str, Fmt, print, Cmp, some, panicLiteral } from "@rydshift/mirror";
+import type { Option, Arguments, Argument } from "@rydshift/mirror";
 function classify(word: string): string {
 	let matched: boolean = false;
 	if (!matched && word === "") {
@@ -30,8 +31,7 @@ function classify(word: string): string {
 	}
 	let other2!: string;
 	if (!matched && (other2 = word, true)) {
-		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Str.len(other2), 5);
-		if (false || ordering === "Greater") {
+		if (Cmp.gt(Usize.PartialOrd, Str.len(other2), 5)) {
 			matched = true;
 			return "long";
 		}

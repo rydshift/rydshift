@@ -1,8 +1,17 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, Usize, Bool, Str, Fmt, Formatter, print, Vec, some, ok, panicLiteral, Option, Result, Tuple, Unit, ref } from "@rydshift/mirror";
-import type { Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Isize, Usize, Bool, Str, Fmt, Formatter, print, Vec, Cmp, some, ok, panicLiteral, Option, Result, Tuple, Unit, ref, RefRecord, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/issue_patterns.rs", 26, 9);
+const panicSite1 = Location.at("fixtures/src/issue_patterns.rs", 34, 34);
+const panicSite2 = Location.at("fixtures/src/issue_patterns.rs", 35, 47);
+const panicSite3 = Location.at("fixtures/src/issue_patterns.rs", 77, 61);
+const panicSite4 = Location.at("fixtures/src/issue_patterns.rs", 80, 58);
+const panicSite5 = Location.at("fixtures/src/issue_patterns.rs", 84, 35);
+const panicSite6 = Location.at("fixtures/src/issue_patterns.rs", 88, 19);
+const panicSite7 = Location.at("fixtures/src/issue_patterns.rs", 115, 18);
 type Shape = {
 	readonly tag: "Circle";
 	0: number;
@@ -52,11 +61,11 @@ export function eq(self: Shape, other: Shape): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Circle" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Circle" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = I32.PartialEq.eq(__self0, __arg10);
+			v = RefRecord.sharedPartialEq(I32.PartialEq).eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Rectangle" && (__self0_2 = patternValue[0].width, true) && (__self1 = patternValue[0].height, true) && true && patternValue[1].tag === "Rectangle" && (__arg10_2 = patternValue[1].width, true) && (__arg11 = patternValue[1].height, true)) {
 			matched = true;
-			v = I32.PartialEq.eq(__self0_2, __arg10_2) && I32.PartialEq.eq(__self1, __arg11);
+			v = RefRecord.sharedPartialEq(I32.PartialEq).eq(__self0_2, __arg10_2) && RefRecord.sharedPartialEq(I32.PartialEq).eq(__self1, __arg11);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -129,7 +138,7 @@ function popAll(values: number[]): [number[], number] {
 		let value!: number;
 		let patternValue: Option<number> = Vec.pop(values);
 		if (true && patternValue !== null && (value = patternValue, true)) {
-			total = I32.add(total, value);
+			total = I32.add(total, value, panicSite0);
 			Vec.push(popped, value);
 		} else {
 			break loop;
@@ -142,13 +151,13 @@ function area(shape: Shape): number {
 	let radius!: number;
 	if (!matched && true && shape.tag === "Circle" && (radius = shape[0], true)) {
 		matched = true;
-		return I32.Mul.mul(I32.mul(radius, radius), 3);
+		return I32.Mul.mul(I32.mul(radius, radius, panicSite1), 3, panicSite1);
 	}
 	let width!: number;
 	let height!: number;
 	if (!matched && true && shape.tag === "Rectangle" && (width = shape.width, true) && (height = shape.height, true)) {
 		matched = true;
-		return I32.mul(width, height);
+		return I32.mul(width, height, panicSite2);
 	}
 	if (!matched && true && shape.tag === "Empty") {
 		matched = true;
@@ -415,7 +424,7 @@ export function main(): undefined {
 		const value4: Option<number> = item5;
 		let v11!: Arguments;
 		const args21: [Option<number>, Option<number>] = [Option.map(value4, (number_: number): number => {
-			return I32.Mul.mul(number_, 3);
+			return I32.Mul.mul(number_, 3, panicSite3);
 		}), value4] satisfies [Option<number>, Option<number>];
 		const args22: Argument[] = [Fmt.arg(args21[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args21[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 		v11 = Fmt.compose([
@@ -446,9 +455,8 @@ export function main(): undefined {
 		print(v11);
 		let v12!: Arguments;
 		const args23: [Option<number>, Option<number>] = [Option.andThen(value4, (number_2: number): Option<number> => {
-			const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(number_2, 0);
-			if (false || ordering === "Greater") {
-				return some(I32.Add.add(number_2, 1));
+			if (Cmp.gt(I32.PartialOrd, number_2, 0)) {
+				return some(I32.Add.add(number_2, 1, panicSite4));
 			} else {
 				return null;
 			}
@@ -482,7 +490,7 @@ export function main(): undefined {
 		print(v12);
 		let v13!: Arguments;
 		const args25: [Option<number>, Option<number>] = [Option.filter(value4, (number_3: number): boolean => {
-			return I32.PartialEq.eq(I32.rem(number_3, 2), 0);
+			return I32.PartialEq.eq(I32.rem(number_3, 2, panicSite5), 0);
 		}), value4] satisfies [Option<number>, Option<number>];
 		const args26: Argument[] = [Fmt.arg(args25[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args25[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 		v13 = Fmt.compose([
@@ -514,7 +522,7 @@ export function main(): undefined {
 		let v14!: Arguments;
 		const args27: [number, Option<number>] = [Option.unwrapOrElse(value4, (): number => {
 			return 9;
-		}), value4] satisfies [number, Option<number>];
+		}, panicSite6), value4] satisfies [number, Option<number>];
 		const args28: Argument[] = [Fmt.arg(args27[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args27[0], I32.Debug.fmt)] satisfies Argument[];
 		v14 = Fmt.compose([
 			"unwrap_or_else ",
@@ -703,7 +711,7 @@ export function main(): undefined {
 		let v20!: Arguments;
 		const args39: [string, Option<string>] = [Option.unwrapOrElse(Option.Clone(Str.Clone).clone(value5), (): string => {
 			return Fmt.display("fallback", Str.Display.fmt);
-		}), value5] satisfies [string, Option<string>];
+		}, panicSite7), value5] satisfies [string, Option<string>];
 		const args40: Argument[] = [Fmt.arg(args39[1], Option.Debug(Str.Debug).fmt), Fmt.arg(args39[0], Str.Debug.fmt)] satisfies Argument[];
 		v20 = Fmt.compose([
 			"string fallback ",

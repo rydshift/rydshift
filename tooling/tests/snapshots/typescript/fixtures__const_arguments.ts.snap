@@ -1,11 +1,14 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I16, I32, I128, U8, U16, U64, Char, Str, Fmt, print } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I16, I32, I128, U8, U16, U64, Char, Str, Fmt, print, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/const_arguments.rs", 8, 9);
+const panicSite1 = Location.at("fixtures/src/const_arguments.rs", 37, 5);
 type Scaled = {};
 const Scaled = { apply: function(self: Scaled, value: number, FACTOR: number): number {
-	return I32.Mul.mul(value, I32.cast(FACTOR, "i8"));
+	return I32.Mul.mul(value, I32.cast(FACTOR, "i8"), panicSite0);
 } };
 function byte(N: number): number {
 	return N;
@@ -30,7 +33,7 @@ function letter(C: string): string {
 	return C;
 }
 function forwarded(N: number): number {
-	return U16.Add.add(U16.cast(byte(N), "u8"), 1);
+	return U16.Add.add(U16.cast(byte(N), "u8"), 1, panicSite1);
 }
 export function main(): undefined {
 	let v!: Arguments;

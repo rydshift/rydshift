@@ -1,8 +1,14 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U8, U16, U32, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, some, ok, err, panicLiteral, Option, Result, Tuple, ref, ParseIntError, Ordering, HashMap, HashSet, BTreeMap, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Isize, U8, U16, U32, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, some, ok, err, panicLiteral, Option, Result, Tuple, ref, ParseIntError, Ordering, HashMap, HashSet, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, TryFromIntError, OrderingType, FmtError, Hasher, RandomState } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_types.rs", 23, 14);
+const panicSite1 = Location.at("fixtures/src/program_types.rs", 31, 14);
+const panicSite2 = Location.at("fixtures/src/program_types.rs", 220, 35);
+const panicSite3 = Location.at("fixtures/src/program_types.rs", 324, 55);
+const panicSite4 = Location.at("fixtures/src/program_types.rs", 346, 10);
 type Meters = {
 	0: number;
 };
@@ -57,13 +63,13 @@ export const impl10 = { deref: (arg0: Meters) => {
 	return deref(arg0);
 } };
 export function add(self: Meters, other: Meters): Meters {
-	return { 0: I32.Add.add(self[0], other[0]) } satisfies Meters;
+	return { 0: I32.Add.add(self[0], other[0], panicSite0) } satisfies Meters;
 }
 export const impl11 = { add: (arg0: Meters, arg1: Meters) => {
 	return add(arg0, arg1);
 } };
 export function mul(self: Meters, factor: number): Meters {
-	return { 0: I32.Mul.mul(self[0], factor) } satisfies Meters;
+	return { 0: I32.Mul.mul(self[0], factor, panicSite1) } satisfies Meters;
 }
 export const impl12 = { mul: (arg0: Meters, arg1: number) => {
 	return mul(arg0, arg1);
@@ -576,7 +582,7 @@ export function impl63(N: number): {
 type VectorCollector = {};
 export function collectValues(values: number[]): number[] {
 	return Iter.collectVec(Iter.map(Vec.iter(values), (value: number): number => {
-		return I32.mul(value, 2);
+		return I32.mul(value, 2, panicSite2);
 	}));
 }
 export const impl65 = { collectValues: (arg0: number[]) => {
@@ -993,7 +999,7 @@ export function main(): undefined {
 	const args21: [Point, Point, number] = [
 		point,
 		copied,
-		I32.Add.add(point.y, copied.y)
+		I32.Add.add(point.y, copied.y, panicSite3)
 	] satisfies [Point, Point, number];
 	const args22: Argument[] = [
 		Fmt.arg(args21[0], impl57.fmt),
@@ -1157,7 +1163,7 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseInvalidBuilder(): undefined {
-	const config: Config = Result.expect(ConfigBuilder.build(ConfigBuilder.host(impl24.default(), "localhost")), "valid configuration", Str.Debug);
+	const config: Config = Result.expect(ConfigBuilder.build(ConfigBuilder.host(impl24.default(), "localhost")), "valid configuration", Str.Debug, panicSite4);
 	let v!: Arguments;
 	const args: [Config] = [config] satisfies [Config];
 	const args2: Argument[] = [Fmt.arg(args[0], impl20.fmt)] satisfies Argument[];

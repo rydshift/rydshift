@@ -1,8 +1,20 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, Formatter, print, Vec, panicLiteral, unwinding, Option, Tuple, RangeInclusive, Range, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Bool, Str, Fmt, Formatter, print, Vec, panicLiteral, unwinding, Option, Tuple, RangeInclusive, Range, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/smart_pointers.rs", 13, 40);
+const panicSite1 = Location.at("fixtures/src/smart_pointers.rs", 29, 39);
+const panicSite2 = Location.at("fixtures/src/smart_pointers.rs", 30, 44);
+const panicSite3 = Location.at("fixtures/src/smart_pointers.rs", 53, 12);
+const panicSite4 = Location.at("fixtures/src/smart_pointers.rs", 53, 5);
+const panicSite5 = Location.at("fixtures/src/smart_pointers.rs", 54, 25);
+const panicSite6 = Location.at("fixtures/src/smart_pointers.rs", 71, 24);
+const panicSite7 = Location.at("fixtures/src/smart_pointers.rs", 72, 25);
+const panicSite8 = Location.at("fixtures/src/smart_pointers.rs", 125, 48);
+const panicSite9 = Location.at("fixtures/src/smart_pointers.rs", 126, 14);
+const panicSite10 = Location.at("fixtures/src/smart_pointers.rs", 127, 48);
 function dropGlue0(value: Rc<RefCell<number>>): void {
 	Rc.drop(value);
 }
@@ -33,7 +45,7 @@ export const List = { sum: function(self: List): number {
 	let rest!: List;
 	if (!matched && true && self.tag === "Cons" && (value = self[0], true) && (rest = self[1], true)) {
 		matched = true;
-		return I32.add(value, List.sum(rest));
+		return I32.add(value, List.sum(rest), panicSite0);
 	}
 	if (!matched && true && self.tag === "Nil") {
 		matched = true;
@@ -81,13 +93,13 @@ export const Expression = { eval_: function(self: Expression): number {
 	let right!: Expression;
 	if (!matched && true && self.tag === "Add" && (left = self[0], true) && (right = self[1], true)) {
 		matched = true;
-		return I32.Add.add(Expression.eval_(left), Expression.eval_(right));
+		return I32.Add.add(Expression.eval_(left), Expression.eval_(right), panicSite1);
 	}
 	let left2!: Expression;
 	let right2!: Expression;
 	if (!matched && true && self.tag === "Multiply" && (left2 = self[0], true) && (right2 = self[1], true)) {
 		matched = true;
-		return I32.Mul.mul(Expression.eval_(left2), Expression.eval_(right2));
+		return I32.Mul.mul(Expression.eval_(left2), Expression.eval_(right2), panicSite2);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 } };
@@ -158,9 +170,9 @@ export function sharedMutation(): [number, number] {
 					{
 						let unwound = false;
 						try {
-							const t: BorrowRefMut<number> = RefCell.borrowMut(clone.value);
+							const t: BorrowRefMut<number> = RefCell.borrowMut(clone.value, panicSite3);
 							tmp = t;
-							t.v = I32.add(t.v, 4);
+							t.v = I32.add(t.v, 4, panicSite4);
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {
@@ -182,7 +194,7 @@ export function sharedMutation(): [number, number] {
 					{
 						let unwound2 = false;
 						try {
-							const t2: BorrowRef<number> = RefCell.borrow(shared.value);
+							const t2: BorrowRef<number> = RefCell.borrow(shared.value, panicSite5);
 							tmp2 = t2;
 							v = t2.v;
 						} catch (thrown2) {
@@ -324,11 +336,11 @@ export function weakLifecycle(): [boolean, boolean] {
 }
 export function panicCaseRefcellDoubleBorrow(): undefined {
 	const value: RefCell<number> = RefCell.new(1);
-	const _first: BorrowRefMut<number> = RefCell.borrowMut(value);
+	const _first: BorrowRefMut<number> = RefCell.borrowMut(value, panicSite6);
 	{
 		let unwound2 = false;
 		try {
-			const _second: BorrowRefMut<number> = RefCell.borrowMut(value);
+			const _second: BorrowRefMut<number> = RefCell.borrowMut(value, panicSite7);
 			{
 				let unwound = false;
 				try {
@@ -652,7 +664,7 @@ export function main(): undefined {
 						let unwound = false;
 						try {
 							let v10!: Arguments;
-							const t: BorrowRef<number[]> = RefCell.borrow(borrowed);
+							const t: BorrowRef<number[]> = RefCell.borrow(borrowed, panicSite8);
 							tmp = t;
 							const args19: [BorrowRef<number[]>] = [t] satisfies [BorrowRef<number[]>];
 							const args20: Argument[] = [Fmt.arg(args19[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -688,7 +700,7 @@ export function main(): undefined {
 					{
 						let unwound2 = false;
 						try {
-							const t2: BorrowRefMut<number[]> = RefCell.borrowMut(borrowed);
+							const t2: BorrowRefMut<number[]> = RefCell.borrowMut(borrowed, panicSite9);
 							tmp2 = t2;
 							Vec.push(t2.v, 3);
 						} catch (thrown2) {
@@ -712,7 +724,7 @@ export function main(): undefined {
 						let unwound3 = false;
 						try {
 							let v11!: Arguments;
-							const t3: BorrowRef<number[]> = RefCell.borrow(borrowed);
+							const t3: BorrowRef<number[]> = RefCell.borrow(borrowed, panicSite10);
 							tmp3 = t3;
 							const args21: [BorrowRef<number[]>] = [t3] satisfies [BorrowRef<number[]>];
 							const args22: Argument[] = [Fmt.arg(args21[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];

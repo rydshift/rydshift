@@ -1,9 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Str, Fmt, format, unwinding } from "@rydshift/mirror";
+import "../../fixtures.std-locations.ts";
+import { I32, Str, Fmt, format, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import type { Label } from "./math/detail.ts";
+const panicSite0 = Location.at("fixtures/src/program_modules.rs", 78, 13);
 var SCALECell: {
 	v: number;
 } | undefined;
@@ -93,7 +95,7 @@ export function map<
 	}
 }
 export function scale(value: number): number {
-	return I32.Mul.mul(value, SCALE());
+	return I32.Mul.mul(value, SCALE(), panicSite0);
 }
 export function label(value: string): Label {
 	let v!: string;

@@ -1,11 +1,8 @@
 # Panic locations
 
-A translated program reports a panic at the file, line and column Rust reports it at. The Swift
-back end reports them (`PanicLocations::Reported` in its conformance description), and the
-conformance runner holds each panic's header to Rust's. The TypeScript back end hands the
-program's own locations, as `#[track_caller]` hands them on, to hooks and `Location::caller`;
-until its runtime's own panics carry theirs it omits them from the header
-(`PanicLocations::Omitted`).
+A translated program reports a panic at the file, line and column Rust reports it at. Both back
+ends report them (`PanicLocations::Reported` in their conformance descriptions), and the
+conformance runner holds each panic's header to Rust's.
 
 ## Where a location comes from
 
@@ -20,7 +17,7 @@ until its runtime's own panics carry theirs it omits them from the header
   callee that tracks, whether or not the one it reaches does: Swift hands it to a requirement of
   the runtime's that takes one whichever impl meets it, which an impl that tracks none ignores,
   and hands nothing to one that takes none, whose impls of the crate's it refuses to track
-  (`rydshift_swift/src/calls/located.rs`). A call whose lowering does not pass the location on
+  (`rydshift_ir/src/located.rs`). A call whose lowering does not pass the location on
   is an error at its span (`rydshift_swift/src/calls/mod.rs`). A call that cannot panic, as
   `NonZero`'s `into` gives the integer itself, hands its location to nothing.
 - **A `#[track_caller]` function as a value.** Rust reports the method of the `Fn` trait it is
@@ -91,6 +88,19 @@ The table is set by:
 - an app whose own Swift code is its entry, which must call
   `StdLocations.set(<module>.crate._stdLocations)` before it runs anything translated. Each app
   in `playground/apple/` does so in its `App/main.swift`.
+
+In TypeScript, a function of the runtime that Rust tracks the caller of takes `at?: Location`
+last, and so do the methods of the runtime's records of the tracked traits; a call Rust hands a
+location to is handed it last where its family did not hand it (`expressions/calls.rs`), and a
+call whose lowering is no runtime call is an error at its span. `pixi run generate:locations`
+writes the runtime's table as one interface per family (`mirror/typescript/src/lang/std-locations.ts`,
+from `mirror/kernel/typescript-locations.ts`), with the tests' table, which Vitest's setup sets.
+Each crate that has a table writes it as a module of its own, `<crate>.std-locations.ts` beside
+its island's loader, which every module of the crate imports first, as any of them may be the
+first one loaded (`rydshift_typescript/src/std_locations.rs`). The runtime reads a site as
+`stdLocations().<family>.<site>`, and reading it before the table is set throws. A
+`#[track_caller]` async body reads its caller as `Future.caller()`: the location of the poll
+resuming it, which `poll` records while the body runs.
 
 ## Holding the table to Rust's
 

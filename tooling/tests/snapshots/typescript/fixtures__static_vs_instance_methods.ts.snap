@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U16, U32, Usize, F64, Bool, Str, Fmt, format, print, Vec, ok, err, Result, Unit } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U16, U32, Usize, F64, Bool, Str, Fmt, format, print, Vec, ok, err, Result, Unit, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/static_vs_instance_methods.rs", 83, 9);
 export type Calculator = {
 	value: number;
 	precision: number;
@@ -69,7 +71,7 @@ export const Calculator = {
 		const args2: Argument[] = [
 			Fmt.arg(args[0], Str.Display.fmt),
 			Fmt.arg(args[1], F64.Display.fmt),
-			Fmt.count(args[2])
+			Fmt.count(args[2], panicSite0)
 		] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",

@@ -1,9 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, U64, Char, Str, Fmt, Closure, print, Vec, unwinding, continued, continueUnwinding, Tuple, Range, RangeFrom, Iter } from "@rydshift/mirror";
+import "./fixtures_dependent.std-locations.ts";
+import { I32, U8, U32, U64, Char, Str, Fmt, Closure, print, Vec, unwinding, continued, continueUnwinding, Tuple, Range, RangeFrom, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Formatter, OrderingType, SortLayout, ArrayIter } from "@rydshift/mirror";
 import { byKey } from "./deps/fixtures_dependency_base-0.1.0/index.ts";
+const panicSite0 = Location.at("fixtures/dependent/src/sorted_callbacks.rs", 15, 18);
+const panicSite1 = Location.at("fixtures/dependent/src/sorted_callbacks.rs", 42, 49);
 function dropGlue0<T>(value: [T, () => number], drop0?: (value: T) => void): void {
 	let failure!: unknown;
 	try {
@@ -41,7 +44,7 @@ function dropGlue4(value: [number, () => number][]): void {
 	});
 }
 function callbacks<T>(keys: T[], dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, layout0: SortLayout | undefined, drop0?: (value: T) => void): [T, () => number][] {
 	return Iter.collectVec(Iter.map(Iter.zip(Vec.iter(keys), RangeFrom.new(0, U8.MAX)), (parameter: [T, number]): [T, () => number] => {
 		let key!: T;
@@ -56,7 +59,7 @@ function callbacks<T>(keys: T[], dictionary1: {
 		{
 			let unwound = false;
 			try {
-				const s: T = dictionary1.clone(key);
+				const s: T = dictionary1.clone(key, panicSite0);
 				live = false;
 				return [s, callback] satisfies [T, () => number];
 			} catch (thrown) {
@@ -82,11 +85,11 @@ function callbacks<T>(keys: T[], dictionary1: {
 function called<T>(keys: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, dictionary4: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, dictionary5: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }, layout0: SortLayout, drop0?: (value: T) => void): undefined {
@@ -402,7 +405,7 @@ export function main(): undefined {
 								identity: "4ade186365c0b8bd627fa59ee2a48e2d"
 							});
 							const many: number[] = Iter.collectVec(Iter.map(Range.new(0, 40), (value: number): number => {
-								return U32.rem(U32.wrappingMul(value, 7), 5);
+								return U32.rem(U32.wrappingMul(value, 7), 5, panicSite1);
 							}));
 							called<number>(many, U32.Ord, U32.PartialOrd, U32.PartialEq, U32.Clone, U32.Debug, {
 								size: 4,

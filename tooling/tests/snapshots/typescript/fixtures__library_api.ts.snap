@@ -1,8 +1,17 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U32, Str, Fmt, Formatter, format, print, Vec, some, panicLiteral, unwinding, Result, deref, Mutex, MutexGuard, PoisonError, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Isize, U32, Str, Fmt, Formatter, format, print, Vec, some, panicLiteral, unwinding, Result, RefRecord, deref, Mutex, MutexGuard, PoisonError, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, FmtError, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/library_api.rs", 22, 9);
+const panicSite1 = Location.at("fixtures/src/library_api.rs", 50, 41);
+const panicSite2 = Location.at("fixtures/src/library_api.rs", 51, 36);
+const panicSite3 = Location.at("fixtures/src/library_api.rs", 87, 10);
+const panicSite4 = Location.at("fixtures/src/library_api.rs", 88, 5);
+const panicSite5 = Location.at("fixtures/src/library_api.rs", 117, 13);
+const panicSite6 = Location.at("fixtures/src/library_api.rs", 131, 42);
+const panicSite7 = Location.at("fixtures/src/library_api.rs", 133, 40);
 function dropGlue0(value: PoisonError<MutexGuard<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
@@ -46,7 +55,7 @@ export const Point = {
 		} satisfies Point;
 	},
 	manhattan: function(self: Point): number {
-		return I32.Add.add(I32.abs(self.x), I32.abs(self.y));
+		return I32.Add.add(I32.abs(self.x), I32.abs(self.y), panicSite0);
 	}
 };
 export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
@@ -181,11 +190,11 @@ export function eq2(self: Shape, other: Shape): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Circle" && (__self0 = patternValue[0].radius, true) && true && patternValue[1].tag === "Circle" && (__arg10 = patternValue[1].radius, true)) {
 			matched = true;
-			v = U32.PartialEq.eq(__self0, __arg10);
+			v = RefRecord.sharedPartialEq(U32.PartialEq).eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Square" && (__self0_2 = patternValue[0][0], true) && true && patternValue[1].tag === "Square" && (__arg10_2 = patternValue[1][0], true)) {
 			matched = true;
-			v = U32.PartialEq.eq(__self0_2, __arg10_2);
+			v = RefRecord.sharedPartialEq(U32.PartialEq).eq(__self0_2, __arg10_2);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -228,12 +237,12 @@ export function area(self: Shape): number {
 	let radius!: number;
 	if (!matched && true && self.tag === "Circle" && (radius = self.radius, true)) {
 		matched = true;
-		return U32.mul(U32.mul(3, radius), radius);
+		return U32.mul(U32.mul(3, radius, panicSite1), radius, panicSite1);
 	}
 	let side!: number;
 	if (!matched && true && self.tag === "Square" && (side = self[0], true)) {
 		matched = true;
-		return U32.mul(side, side);
+		return U32.mul(side, side, panicSite2);
 	}
 	if (!matched && true && self.tag === "Empty") {
 		matched = true;
@@ -356,11 +365,11 @@ export function visit(): number {
 			}
 		}
 	}
-	let visits: MutexGuard<number> = Result.unwrapOrElse(held, s);
+	let visits: MutexGuard<number> = Result.unwrapOrElse(held, s, panicSite3);
 	{
 		let unwound3 = false;
 		try {
-			visits.v = U32.add(visits.v, 1);
+			visits.v = U32.add(visits.v, 1, panicSite4);
 			return visits.v;
 		} catch (thrown3) {
 			unwound3 = true;
@@ -415,7 +424,7 @@ export function next(self: Countdown): Option<number> {
 	if (U32.PartialEq.eq(self.from, 0)) {
 		return null;
 	} else {
-		self.from = U32.sub(self.from, 1);
+		self.from = U32.sub(self.from, 1, panicSite5);
 		return some(self.from);
 	}
 }
@@ -479,7 +488,7 @@ export function main(): undefined {
 		let unwound = false;
 		try {
 			let v3!: Arguments;
-			const args5: [number, string] = [clampToLimit(9), Vec.index(GREETINGS(), 0)] satisfies [number, string];
+			const args5: [number, string] = [clampToLimit(9), Vec.index(GREETINGS(), 0, panicSite6)] satisfies [number, string];
 			const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], Str.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose([
 				"",
@@ -524,7 +533,7 @@ export function main(): undefined {
 			print(v4);
 			let v5!: Arguments;
 			const args9: [number] = [applyTwice<(arg0: number) => number>((value: number): number => {
-				return U32.Mul.mul(value, 3);
+				return U32.Mul.mul(value, 3, panicSite7);
 			}, 2)] satisfies [number];
 			const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
 			v5 = Fmt.compose(["", "\n"], args10, [{

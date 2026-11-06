@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, Isize, U8, U16, U32, U64, Bool, Char, Str, Fmt, format, print, Vec, some, ok, panicLiteral, Option, Result, Tuple, deref, Ordering, RangeFull, Hasher, DefaultHasher } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I8, Isize, U8, U16, U32, U64, Bool, Char, Str, Fmt, format, print, Vec, some, ok, panicLiteral, Option, Result, Tuple, deref, Ordering, RangeFull, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/hashers.rs", 73, 44);
 type Recorder = {
 	0: string[];
 };
@@ -230,7 +232,7 @@ export function main(): undefined {
 		1,
 		2,
 		3
-	] satisfies number[], RangeFull.new()), Vec.Hash(U16.Hash))] satisfies [[bigint, string[]]];
+	] satisfies number[], RangeFull.new(), panicSite0), Vec.Hash(U16.Hash))] satisfies [[bigint, string[]]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[bigint, string[]]>([U64.Debug, Vec.Debug(Str.Debug)]).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,

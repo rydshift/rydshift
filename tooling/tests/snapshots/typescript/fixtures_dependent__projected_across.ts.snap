@@ -1,0 +1,324 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_dependent.std-locations.ts";
+import { U8, Bool, Char, Str, Fmt, print, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, SortLayout, ArrayIter, TextIter } from "@rydshift/mirror";
+import { Peeking, impl2, next } from "./deps/fixtures_dependency_base-0.1.0/index.ts";
+function dropGlue1<
+	I,
+	Associated0
+>(value: [Associated0, boolean], drop0?: (value: Associated0) => void): void {
+	if (drop0 !== void 0) {
+		drop0(value[0]);
+	}
+}
+function dropGlue0<
+	I,
+	Associated0
+>(value: [Associated0, boolean][], drop0?: (value: Associated0) => void): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element, drop0);
+	});
+}
+function dropGlue4<
+	I,
+	Associated0
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as Associated0);
+		}
+	}
+}
+function dropGlue3<
+	I,
+	Associated0
+>(value: Option<Option<Associated0>>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		dropGlue4(unwrapSome(value) as Option<Associated0>, drop0);
+	}
+}
+function dropGlue2<
+	I,
+	Associated0
+>(value: Peeking<I, Associated0>, drop0?: (value: I) => void, drop1?: (value: Associated0) => void): void {
+	let failure!: unknown;
+	try {
+		if (drop0 !== void 0) {
+			drop0(value.inner);
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue3(value.peeked, drop1);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function withMore<
+	I,
+	Associated0
+>(items: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: I) => number) | undefined;
+	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: I) => void): [Associated0, boolean][] {
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			live = false;
+			let peeking: Peeking<I, Associated0> = Peeking.make(items, dictionary1, drop0);
+			{
+				let unwound3 = false;
+				try {
+					let paired: [Associated0, boolean][] = Vec.new() satisfies [Associated0, boolean][];
+					let live2 = true;
+					{
+						let unwound2 = false;
+						try {
+							loop: while (true) {
+								let item!: Associated0;
+								let live3 = false;
+								let patternValue: Option<Associated0> = next(peeking, dictionary1, drop0);
+								if (true && patternValue !== null && (item = unwrapSome<Associated0>(patternValue), live3 = true, true)) {
+									{
+										let unwound = false;
+										try {
+											const more: boolean = Option.isSome(Peeking.peek(peeking, dictionary1, drop0));
+											const s: [Associated0, boolean][] = paired;
+											live3 = false;
+											Vec.push(s, [item, more] satisfies [Associated0, boolean]);
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												if (live3) {
+													if (dictionary1.Item_drop !== void 0) {
+														dictionary1.Item_drop(item);
+													}
+												}
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												if (live3) {
+													if (dictionary1.Item_drop !== void 0) {
+														dictionary1.Item_drop(item);
+													}
+												}
+											}
+										}
+									}
+								} else {
+									break loop;
+								}
+							}
+							live2 = false;
+							return paired;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live2) {
+									dropGlue0(paired, dictionary1.Item_drop);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live2) {
+									dropGlue0(paired, dictionary1.Item_drop);
+								}
+							}
+						}
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue2(peeking, drop0, dictionary1.Item_drop);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue2(peeking, drop0, dictionary1.Item_drop);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let peeking: Peeking<ArrayIter<string>, string> = Peeking.make(Vec.intoIter(["a", "b"] satisfies string[]), {
+		next: (iterator: ArrayIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<string>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	let v!: Arguments;
+	const args: [Option<string>] = [Peeking.peek(peeking, {
+		next: (iterator: ArrayIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<string>) => {
+			return Iter.sizeHint(iterator);
+		}
+	})] satisfies [Option<string>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Option<string>] = [next(peeking, {
+		next: (iterator: ArrayIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<string>) => {
+			return Iter.sizeHint(iterator);
+		}
+	})] satisfies [Option<string>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const record = impl2({
+		next: (iterator: ArrayIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<string>) => {
+			return Iter.sizeHint(iterator);
+		}
+	});
+	const args5: [string[]] = [Iter.collectVec(Iter.fromRecord(peeking, { next: (iterator: Peeking<ArrayIter<string>, string>) => {
+		return record.next(iterator);
+	} }))] satisfies [string[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [[number, boolean][]] = [withMore(Vec.intoIter([
+		1,
+		2,
+		3
+	] satisfies number[], void 0, "positional"), {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	}, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25"
+	})] satisfies [[number, boolean][]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[number, boolean]>([U8.Debug, Bool.Debug])).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [[string, boolean][]] = [withMore(Str.chars("xy"), {
+		next: (iterator: TextIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: TextIter<string>) => {
+			return Iter.sizeHint(iterator);
+		}
+	}, {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0"
+	})] satisfies [[string, boolean][]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[string, boolean]>([Char.Debug, Bool.Debug])).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}

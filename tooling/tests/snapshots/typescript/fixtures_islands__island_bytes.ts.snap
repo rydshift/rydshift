@@ -1,9 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I64, U8, U16, U32, U64, Usize, F64, Char, Str, Fmt, print, Island, Vec, Option } from "@rydshift/mirror";
+import "./fixtures_islands.std-locations.ts";
+import { I64, U8, U16, U32, U64, Usize, F64, Char, Str, Fmt, print, Island, Vec, Option, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("fixtures/islands/src/island_bytes.rs", 122, 21);
 function sum(bytes: number[]): number {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes);
@@ -385,7 +387,7 @@ export function main(): undefined {
 			9223372036854775807n,
 			-5n
 		] satisfies bigint[]),
-		widest([I64.Add.add(-9223372036854775808n, 1n)] satisfies bigint[]),
+		widest([I64.Add.add(-9223372036854775808n, 1n, panicSite0)] satisfies bigint[]),
 		widest(Vec.new() satisfies bigint[])
 	] satisfies [bigint, bigint, bigint];
 	const args18: Argument[] = [

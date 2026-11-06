@@ -1,9 +1,16 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Str, Fmt, Closure, format, print, Vec, panicArguments, unwinding, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/owning_closures.rs", 97, 13);
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Str, Fmt, Closure, format, print, Vec, Cmp, panicArguments, unwinding, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/owning_closures.rs", 19, 5);
+const panicSite1 = Location.at("fixtures/src/owning_closures.rs", 23, 5);
+const panicSite2 = Location.at("fixtures/src/owning_closures.rs", 45, 13);
+const panicSite3 = Location.at("fixtures/src/owning_closures.rs", 46, 13);
+const panicSite4 = Location.at("fixtures/src/owning_closures.rs", 71, 41);
+const panicSite5 = Location.at("fixtures/src/owning_closures.rs", 74, 13);
+const panicSite6 = Location.at("fixtures/src/owning_closures.rs", 97, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -37,10 +44,10 @@ function name(noisy: Noisy): string {
 	return noisy[0];
 }
 function callTwice(callback: () => number): number {
-	return Usize.Add.add(callback(), callback());
+	return Usize.Add.add(callback(), callback(), panicSite0);
 }
 function callShared(callback: (arg0: number) => number): number {
-	return I32.Add.add(callback(1), callback(2));
+	return I32.Add.add(callback(1), callback(2), panicSite1);
 }
 function consume(callback: () => string): string {
 	let live = true;
@@ -145,8 +152,8 @@ export function main(): undefined {
 			const held4: Noisy = held3;
 			let owned2 = true;
 			let closure2: () => number = Closure.owning((): number => {
-				count2 = Usize.add(count2, 1);
-				return Usize.Add.add(Str.len(name(held4)), count2);
+				count2 = Usize.add(count2, 1, panicSite2);
+				return Usize.Add.add(Str.len(name(held4)), count2, panicSite3);
 			}, (): void => {
 				if (owned2) {
 					dropGlue0(held4);
@@ -416,7 +423,7 @@ export function main(): undefined {
 			const held10: Noisy = held9;
 			let owned5 = true;
 			const closure5: (arg0: number) => number = Closure.owning((value: number): number => {
-				return I32.Mul.mul(value, I32.cast(Str.len(name(held10)), "usize"));
+				return I32.Mul.mul(value, I32.cast(Str.len(name(held10)), "usize"), panicSite4);
 			}, (): void => {
 				if (owned5) {
 					dropGlue0(held10);
@@ -572,7 +579,7 @@ export function main(): undefined {
 	return;
 }
 function doubled(value: number): number {
-	return I32.Mul.mul(value, 2);
+	return I32.Mul.mul(value, 2, panicSite5);
 }
 export function panicCaseClosureBody(): undefined {
 	const held: Noisy = { 0: "unwound" } satisfies Noisy;
@@ -584,9 +591,8 @@ export function panicCaseClosureBody(): undefined {
 			const held2: Noisy = held;
 			let owned = true;
 			const closure: () => number = Closure.owning((): number => {
-				const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Str.len(name(held2)), 2);
-				if (false || ordering === "Greater") {
-					panicArguments(Fmt.compose(["the closure panicked"], [], []), panicSite0);
+				if (Cmp.gt(Usize.PartialOrd, Str.len(name(held2)), 2)) {
+					panicArguments(Fmt.compose(["the closure panicked"], [], []), panicSite6);
 				}
 				return 0;
 			}, (): void => {

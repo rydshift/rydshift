@@ -4,7 +4,8 @@ import { some } from "../option/option.ts";
 import type { Ref } from "../lang/ref.ts";
 import { indexRef } from "../lang/ref.ts";
 import { hasElement } from "./element.ts";
-import { LITERAL, panic } from "../lang/panic.ts";
+import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
+import type { Location } from "../lang/location.ts";
 import { type Access, type ArrayIter, Iter } from "../iter/iter.ts";
 import { SliceMut } from "./slice-mut.ts";
 import { of } from "../iter/sources.ts";
@@ -33,7 +34,7 @@ function isElement<T>(
 ): element is T {
   return Number.isInteger(index) && index >= 0 && index < length;
 }
-export function checked<T>(slice: Slice<T>, index: number): T {
+export function checked<T>(slice: Slice<T>, index: number, at?: Location): T {
   if (slice instanceof SliceMut) {
     if (index >= 0 && index < slice.length) {
       const position = slice.start + index;
@@ -46,6 +47,9 @@ export function checked<T>(slice: Slice<T>, index: number): T {
   }
   return panic(
     `index out of bounds: the len is ${slice.length} but the index is ${index}`,
+    FORMATTED,
+    "report",
+    at,
   );
 }
 
@@ -73,48 +77,55 @@ export function indexMutUnchecked<T>(values: T[] | SliceMut<T>, index: number): 
     : indexRef(values, index);
 }
 
-export function indexMut<T>(values: T[] | SliceMut<T>, index: number): Ref<T> {
-  checked(values, index);
+export function indexMut<T>(values: T[] | SliceMut<T>, index: number, at?: Location): Ref<T> {
+  checked(values, index, at);
   return values instanceof SliceMut
     ? indexRef(values.array, values.start + index)
     : indexRef(values, index);
 }
 
-export function indexRange<T>(values: Slice<T>, range: SliceRange): T[] {
-  const [start, end] = indexedRange(range, length(values));
+export function indexRange<T>(values: Slice<T>, range: SliceRange, at?: Location): T[] {
+  const [start, end] = indexedRange(range, length(values), at);
   return slice(values, start, end);
 }
 
 export function indexMutRange<T>(
   values: T[] | SliceMut<T>,
   range: SliceRange,
+  at?: Location,
 ): SliceMut<T> {
-  const [start, end] = indexedRange(range, length(values));
+  const [start, end] = indexedRange(range, length(values), at);
   return sliceMut(values, start, end);
 }
 
 export function indexRangeInclusive<T>(
   values: Slice<T>,
   range: SliceRange,
+  at?: Location,
 ): T[] {
-  return indexRange(values, { ...range, inclusive: true });
+  return indexRange(values, { ...range, inclusive: true }, at);
 }
 
 export function indexMutRangeInclusive<T>(
   values: T[] | SliceMut<T>,
   range: SliceRange,
+  at?: Location,
 ): SliceMut<T> {
-  return indexMutRange(values, { ...range, inclusive: true });
+  return indexMutRange(values, { ...range, inclusive: true }, at);
 }
 
 export function setIndex<T>(
   values: Slice<T>,
   index: number,
   value: T,
+  at?: Location,
 ): undefined {
   if (!Number.isInteger(index) || index < 0 || index >= values.length) {
     return panic(
       `index out of bounds: the len is ${values.length} but the index is ${index}`,
+      FORMATTED,
+      "report",
+      at,
     );
   }
   if (values instanceof SliceMut) values.array[values.start + index] = value;
@@ -210,17 +221,18 @@ export function intoIter<T>(
   return of(moved, dropValue, reading);
 }
 
-export function splitAt<T>(values: Slice<T>, middle: number): [T[], T[]] {
+export function splitAt<T>(values: Slice<T>, middle: number, at?: Location): [T[], T[]] {
   const array = arrayOf(values);
-  if (middle > array.length) panic(`mid > len`, LITERAL);
+  if (middle > array.length) panic(`mid > len`, LITERAL, "report", at);
   return [array.slice(0, middle), array.slice(middle)];
 }
 
 export function splitAtMut<T>(
   values: T[] | SliceMut<T>,
   middle: number,
+  at?: Location,
 ): [SliceMut<T>, SliceMut<T>] {
-  if (middle > length(values)) panic(`mid > len`, LITERAL);
+  if (middle > length(values)) panic(`mid > len`, LITERAL, "report", at);
   return [
     sliceMut(values, 0, middle),
     sliceMut(values, middle, length(values)),
@@ -299,12 +311,16 @@ export function sliceMut<T>(
 export function copyFromSlice<T>(
   values: Slice<T>,
   source: Slice<T>,
+  at?: Location,
 ): undefined {
   if (length(values) !== length(source)) {
     panic(
       `copy_from_slice: source slice length (${
         length(source)
       }) does not match destination slice length (${length(values)})`,
+      FORMATTED,
+      "report",
+      at,
     );
   }
   const sourceValues = arrayOf(source);
@@ -313,17 +329,15 @@ export function copyFromSlice<T>(
   }
 }
 
+/** `clone_from_slice` of a type that is not `Copy`, whose lengths the library asserts equal. */
 export function cloneFromSlice<T>(
   values: Slice<T>,
   source: Slice<T>,
   clone: Clone<T>,
+  at?: Location,
 ): undefined {
   if (length(values) !== length(source)) {
-    panic(
-      `copy_from_slice: source slice length (${
-        length(source)
-      }) does not match destination slice length (${length(values)})`,
-    );
+    panic("destination and source slices have different lengths", LITERAL, "report", at);
   }
   const sourceValues = arrayOf(source);
   for (let index = 0; index < sourceValues.length; index += 1) {
@@ -333,8 +347,8 @@ export function cloneFromSlice<T>(
 
 /** `chunks_mut`: windows of `size` elements that each change the slice in place, the last
  * shorter where the length is not a multiple. */
-export function chunksMut<T>(values: T[] | SliceMut<T>, size: number): ArrayIter<SliceMut<T>> {
-  if (size === 0) panic("chunk size must be non-zero", LITERAL);
+export function chunksMut<T>(values: T[] | SliceMut<T>, size: number, at?: Location): ArrayIter<SliceMut<T>> {
+  if (size === 0) panic("chunk size must be non-zero", LITERAL, "report", at);
   const result: SliceMut<T>[] = [];
   const total = length(values);
   for (let start = 0; start < total; start += size) {

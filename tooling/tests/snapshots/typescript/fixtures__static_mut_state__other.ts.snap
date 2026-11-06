@@ -1,7 +1,9 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I64 } from "@rydshift/mirror";
+import "../fixtures.std-locations.ts";
+import { I64, Location } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/static_mut_state.rs", 13, 13);
 var SHAREDCell: {
 	v: bigint;
 } | undefined;
@@ -14,6 +16,6 @@ export function SHARED(): {
 	return SHAREDCell;
 }
 export function bump(): bigint {
-	SHARED().v = I64.add(SHARED().v, 10n);
+	SHARED().v = I64.add(SHARED().v, 10n, panicSite0);
 	return SHARED().v;
 }

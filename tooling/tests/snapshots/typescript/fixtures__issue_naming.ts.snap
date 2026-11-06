@@ -1,14 +1,27 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, F64, Bool, Str, Fmt, print, some, Option, Tuple, HashMap } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, RandomState } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, F64, Bool, Str, Fmt, print, Cmp, some, Option, Tuple, RefRecord, HashMap, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, FmtError, RandomState } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/issue_naming.rs", 10, 9);
+const panicSite1 = Location.at("fixtures/src/issue_naming.rs", 24, 5);
+const panicSite2 = Location.at("fixtures/src/issue_naming.rs", 28, 5);
+const panicSite3 = Location.at("fixtures/src/issue_naming.rs", 32, 35);
+const panicSite4 = Location.at("fixtures/src/issue_naming.rs", 33, 39);
+const panicSite5 = Location.at("fixtures/src/issue_naming.rs", 39, 9);
+const panicSite6 = Location.at("fixtures/src/issue_naming.rs", 42, 37);
+const panicSite7 = Location.at("fixtures/src/issue_naming.rs", 45, 40);
+const panicSite8 = Location.at("fixtures/src/issue_naming.rs", 51, 17);
+const panicSite9 = Location.at("fixtures/src/issue_naming.rs", 53, 21);
+const panicSite10 = Location.at("fixtures/src/issue_naming.rs", 56, 17);
+const panicSite11 = Location.at("fixtures/src/issue_naming.rs", 70, 48);
 type Accumulator = {
 	total: number;
 };
 const Accumulator = {
 	addValue: function(self: Accumulator, value: number): undefined {
-		self.total = I32.add(self.total, value);
+		self.total = I32.add(self.total, value, panicSite0);
 		return;
 	},
 	getTotal: function(self: Accumulator): number {
@@ -26,10 +39,10 @@ export const impl0 = { fmt: (arg0: Accumulator, arg1: Formatter) => {
 	return fmt(arg0, arg1);
 } };
 function make(value: number): number {
-	return I32.Add.add(value, 1);
+	return I32.Add.add(value, 1, panicSite1);
 }
 function new_(value: number): number {
-	return I32.Mul.mul(value, 2);
+	return I32.Mul.mul(value, 2, panicSite2);
 }
 function precedence(c: boolean, option: Option<number>, a: number, b: boolean): undefined {
 	let v!: Arguments;
@@ -40,7 +53,7 @@ function precedence(c: boolean, option: Option<number>, a: number, b: boolean): 
 	} else {
 		v4 = 2;
 	}
-	const args: [number] = [I32.Add.add(v4, 1)] satisfies [number];
+	const args: [number] = [I32.Add.add(v4, 1, panicSite3)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
 	v = Fmt.compose(["if operand = ", "\n"], args2, [{
 		arg: 0,
@@ -55,7 +68,7 @@ function precedence(c: boolean, option: Option<number>, a: number, b: boolean): 
 	}]);
 	print(v);
 	let v5!: Arguments;
-	const args3: [number] = [I32.Mul.mul(Option.unwrapOr(option, 0), 2)] satisfies [number];
+	const args3: [number] = [I32.Mul.mul(Option.unwrapOr(option, 0), 2, panicSite4)] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["unwrap operand = ", "\n"], args4, [{
 		arg: 0,
@@ -84,7 +97,7 @@ function precedence(c: boolean, option: Option<number>, a: number, b: boolean): 
 		debugHex: null
 	}]);
 	print(v6);
-	const map: HashMap<string, number, RandomState> = HashMap.from([["a", 4] satisfies [string, number]] satisfies [string, number][], Str.Hash, Str.PartialEq, {
+	const map: HashMap<string, number, RandomState> = HashMap.from([["a", 4] satisfies [string, number]] satisfies [string, number][], Str.Hash, RefRecord.sharedPartialEq(Str.PartialEq), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -100,7 +113,7 @@ function precedence(c: boolean, option: Option<number>, a: number, b: boolean): 
 	}, HashMap.WIDE);
 	const total: number = 3;
 	let v7!: Arguments;
-	const args7: [number] = [I32.Add.add(total, Option.unwrapOr(Option.copied(HashMap.get(map, "a")), 0))] satisfies [number];
+	const args7: [number] = [I32.Add.add(total, Option.unwrapOr(Option.copied(HashMap.get(map, "a")), 0), panicSite5)] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], I32.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["map operand = ", "\n"], args8, [{
 		arg: 0,
@@ -116,7 +129,7 @@ function precedence(c: boolean, option: Option<number>, a: number, b: boolean): 
 	print(v7);
 	const x: number = 3;
 	let v8!: Arguments;
-	const args9: [number] = [I32.neg(I32.pow(x, 2))] satisfies [number];
+	const args9: [number] = [I32.neg(I32.pow(x, 2), panicSite6)] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], I32.Debug.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["negative pow = ", "\n"], args10, [{
 		arg: 0,
@@ -131,12 +144,7 @@ function precedence(c: boolean, option: Option<number>, a: number, b: boolean): 
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	let b2: boolean = !(c && b);
-	if (!b2) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(a, 0);
-		b2 = false || ordering === "Greater";
-	}
-	const args11: [boolean] = [b2] satisfies [boolean];
+	const args11: [boolean] = [!(c && b) || Cmp.gt(I32.PartialOrd, a, 0)] satisfies [boolean];
 	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Debug.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["boolean precedence = ", "\n"], args12, [{
 		arg: 0,
@@ -152,7 +160,7 @@ function precedence(c: boolean, option: Option<number>, a: number, b: boolean): 
 	print(v9);
 	const small: number = 250;
 	let v10!: Arguments;
-	const args13: [number] = [I32.Add.add(I32.cast(small, "u8"), 10)] satisfies [number];
+	const args13: [number] = [I32.Add.add(I32.cast(small, "u8"), 10, panicSite7)] satisfies [number];
 	const args14: Argument[] = [Fmt.arg(args13[0], I32.Debug.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["cast arithmetic = ", "\n"], args14, [{
 		arg: 0,
@@ -185,8 +193,8 @@ function precedence(c: boolean, option: Option<number>, a: number, b: boolean): 
 }
 function shadowing(): [number, number, number] {
 	const value: number = 1;
-	const value2: number = I32.Add.add(value, 2);
-	const value3: number = I32.Mul.mul(value2, 3);
+	const value2: number = I32.Add.add(value, 2, panicSite8);
+	const value3: number = I32.Mul.mul(value2, 3, panicSite9);
 	let v!: Arguments;
 	const args: [number] = [value3] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
@@ -202,7 +210,7 @@ function shadowing(): [number, number, number] {
 		debugHex: null
 	}]);
 	print(v);
-	const value4: number = I32.Add.add(value2, 4);
+	const value4: number = I32.Add.add(value2, 4, panicSite10);
 	return [
 		value4,
 		make(value4),
@@ -246,7 +254,7 @@ export function main(): undefined {
 	precedence(false, null, 2, true);
 	const _x: number = 3;
 	let v3!: Arguments;
-	const args5: [number] = [I32.Add.add(_x, 1)] satisfies [number];
+	const args5: [number] = [I32.Add.add(_x, 1, panicSite11)] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["leading underscore read = ", "\n"], args6, [{
 		arg: 0,

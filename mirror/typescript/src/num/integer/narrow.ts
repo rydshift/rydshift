@@ -4,29 +4,30 @@
 import { add, bitAnd, bitOr, bitXor, div, mul, neg, not, rem, shl, shr, sub } from "./basic.ts";
 import { checkedAdd, checkedMul, checkedSub, overflowingAdd, overflowingSub, saturatingAdd, saturatingSub, wrappingAdd, wrappingMul, wrappingNeg, wrappingSub } from "./variants.ts";
 import type { IntegerState } from "./state.ts";
+import type { Location } from "../../lang/location.ts";
 
-export function addNarrowI32(spec: IntegerState<number>, left: number, right: number): number {
+export function addNarrowI32(spec: IntegerState<number>, left: number, right: number, at?: Location): number {
   const result = left + right;
   return (left | 0) === left && (right | 0) === right &&
       (result | 0) === result
     ? result
-    : add(spec, left, right);
+    : add(spec, left, right, at);
 }
 
-export function subNarrowI32(spec: IntegerState<number>, left: number, right: number): number {
+export function subNarrowI32(spec: IntegerState<number>, left: number, right: number, at?: Location): number {
   const result = left - right;
   return (left | 0) === left && (right | 0) === right &&
       (result | 0) === result
     ? result
-    : sub(spec, left, right);
+    : sub(spec, left, right, at);
 }
 
-export function mulNarrowI32(spec: IntegerState<number>, left: number, right: number): number {
+export function mulNarrowI32(spec: IntegerState<number>, left: number, right: number, at?: Location): number {
   const result = left * right;
   return (left | 0) === left && (right | 0) === right &&
       (result | 0) === result
     ? result
-    : mul(spec, left, right);
+    : mul(spec, left, right, at);
 }
 
 export function checkedAddNarrowI32(spec: IntegerState<number>, left: number, right: number): number | null {
@@ -53,28 +54,28 @@ export function checkedMulNarrowI32(spec: IntegerState<number>, left: number, ri
     : checkedMul(spec, left, right);
 }
 
-export function addNarrowU32(spec: IntegerState<number>, left: number, right: number): number {
+export function addNarrowU32(spec: IntegerState<number>, left: number, right: number, at?: Location): number {
   const result = left + right;
   return (left >>> 0) === left && (right >>> 0) === right &&
       (result >>> 0) === result
     ? result
-    : add(spec, left, right);
+    : add(spec, left, right, at);
 }
 
-export function subNarrowU32(spec: IntegerState<number>, left: number, right: number): number {
+export function subNarrowU32(spec: IntegerState<number>, left: number, right: number, at?: Location): number {
   const result = left - right;
   return (left >>> 0) === left && (right >>> 0) === right &&
       (result >>> 0) === result
     ? result
-    : sub(spec, left, right);
+    : sub(spec, left, right, at);
 }
 
-export function mulNarrowU32(spec: IntegerState<number>, left: number, right: number): number {
+export function mulNarrowU32(spec: IntegerState<number>, left: number, right: number, at?: Location): number {
   const result = left * right;
   return (left >>> 0) === left && (right >>> 0) === right &&
       (result >>> 0) === result
     ? result
-    : mul(spec, left, right);
+    : mul(spec, left, right, at);
 }
 
 export function checkedAddNarrowU32(spec: IntegerState<number>, left: number, right: number): number | null {
@@ -101,31 +102,31 @@ export function checkedMulNarrowU32(spec: IntegerState<number>, left: number, ri
     : checkedMul(spec, left, right);
 }
 
-export function addNarrowSmall(spec: IntegerState<number>, minimum: number, maximum: number, left: number, right: number): number {
+export function addNarrowSmall(spec: IntegerState<number>, minimum: number, maximum: number, left: number, right: number, at?: Location): number {
   const result = left + right;
   return Number.isInteger(left) && left >= minimum && left <= maximum &&
       Number.isInteger(right) && right >= minimum && right <= maximum &&
       Number.isInteger(result) && result >= minimum && result <= maximum
     ? result
-    : add(spec, left, right);
+    : add(spec, left, right, at);
 }
 
-export function subNarrowSmall(spec: IntegerState<number>, minimum: number, maximum: number, left: number, right: number): number {
+export function subNarrowSmall(spec: IntegerState<number>, minimum: number, maximum: number, left: number, right: number, at?: Location): number {
   const result = left - right;
   return Number.isInteger(left) && left >= minimum && left <= maximum &&
       Number.isInteger(right) && right >= minimum && right <= maximum &&
       Number.isInteger(result) && result >= minimum && result <= maximum
     ? result
-    : sub(spec, left, right);
+    : sub(spec, left, right, at);
 }
 
-export function mulNarrowSmall(spec: IntegerState<number>, minimum: number, maximum: number, left: number, right: number): number {
+export function mulNarrowSmall(spec: IntegerState<number>, minimum: number, maximum: number, left: number, right: number, at?: Location): number {
   const result = left * right;
   return Number.isInteger(left) && left >= minimum && left <= maximum &&
       Number.isInteger(right) && right >= minimum && right <= maximum &&
       Number.isInteger(result) && result >= minimum && result <= maximum
     ? result
-    : mul(spec, left, right);
+    : mul(spec, left, right, at);
 }
 
 export function checkedAddNarrowSmall(spec: IntegerState<number>, minimum: number, maximum: number, left: number, right: number): number | null {
@@ -215,27 +216,27 @@ export function wrappingNegNarrowUnsigned(spec: IntegerState<number>, shift: num
     : wrappingNeg(spec, value);
 }
 
-export function divNarrow(spec: IntegerState<number>, signed: boolean, minimum: number, maximum: number, left: number, right: number): number {
+export function divNarrow(spec: IntegerState<number>, signed: boolean, minimum: number, maximum: number, left: number, right: number, at?: Location): number {
   return Number.isInteger(left) && left >= minimum && left <= maximum &&
     Number.isInteger(right) && right >= minimum && right <= maximum &&
     right !== 0 && !(signed && left === minimum && right === -1)
     ? Math.trunc(left / right)
-    : div(spec, left, right);
+    : div(spec, left, right, at);
 }
 
-export function remNarrow(spec: IntegerState<number>, signed: boolean, minimum: number, maximum: number, left: number, right: number): number {
+export function remNarrow(spec: IntegerState<number>, signed: boolean, minimum: number, maximum: number, left: number, right: number, at?: Location): number {
   return Number.isInteger(left) && left >= minimum && left <= maximum &&
     Number.isInteger(right) && right >= minimum && right <= maximum &&
     right !== 0 && !(signed && left === minimum && right === -1)
     ? left % right
-    : rem(spec, left, right);
+    : rem(spec, left, right, at);
 }
 
-export function negNarrow(spec: IntegerState<number>, minimum: number, maximum: number, value: number): number {
+export function negNarrow(spec: IntegerState<number>, minimum: number, maximum: number, value: number, at?: Location): number {
   return Number.isInteger(value) && value >= minimum && value <= maximum &&
     -value >= minimum && -value <= maximum
     ? -value
-    : neg(spec, value);
+    : neg(spec, value, at);
 }
 
 export function saturatingAddNarrow(spec: IntegerState<number>, minimum: number, maximum: number, left: number, right: number): number {
@@ -342,30 +343,30 @@ export function notNarrowUnsigned(spec: IntegerState<number>, shift: number, val
     : not(spec, value);
 }
 
-export function shlNarrowSigned(spec: IntegerState<number>, shift: number, bits: number, value: number, amount: number | bigint): number {
+export function shlNarrowSigned(spec: IntegerState<number>, shift: number, bits: number, value: number, amount: number | bigint, at?: Location): number {
   return ((value << shift) >> shift) === value && typeof amount === "number" &&
     Number.isInteger(amount) && amount >= 0 && amount < bits
     ? ((value << amount) << shift) >> shift
-    : shl(spec, value, amount);
+    : shl(spec, value, amount, at);
 }
 
-export function shlNarrowUnsigned(spec: IntegerState<number>, shift: number, bits: number, value: number, amount: number | bigint): number {
+export function shlNarrowUnsigned(spec: IntegerState<number>, shift: number, bits: number, value: number, amount: number | bigint, at?: Location): number {
   return ((value << shift) >>> shift) === value && typeof amount === "number" &&
     Number.isInteger(amount) && amount >= 0 && amount < bits
     ? ((value << amount) << shift) >>> shift
-    : shl(spec, value, amount);
+    : shl(spec, value, amount, at);
 }
 
-export function shrNarrowSigned(spec: IntegerState<number>, shift: number, bits: number, value: number, amount: number | bigint): number {
+export function shrNarrowSigned(spec: IntegerState<number>, shift: number, bits: number, value: number, amount: number | bigint, at?: Location): number {
   return ((value << shift) >> shift) === value && typeof amount === "number" &&
     Number.isInteger(amount) && amount >= 0 && amount < bits
     ? value >> amount
-    : shr(spec, value, amount);
+    : shr(spec, value, amount, at);
 }
 
-export function shrNarrowUnsigned(spec: IntegerState<number>, shift: number, bits: number, value: number, amount: number | bigint): number {
+export function shrNarrowUnsigned(spec: IntegerState<number>, shift: number, bits: number, value: number, amount: number | bigint, at?: Location): number {
   return ((value << shift) >>> shift) === value && typeof amount === "number" &&
     Number.isInteger(amount) && amount >= 0 && amount < bits
     ? value >>> amount
-    : shr(spec, value, amount);
+    : shr(spec, value, amount, at);
 }

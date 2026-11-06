@@ -6,6 +6,8 @@ import type { Result } from "../result/index.ts";
 import type { Ordering } from "../cmp/index.ts";
 import { REF_BRAND, type Ref } from "../lang/ref.ts";
 import { LITERAL, panic } from "../lang/panic.ts";
+import type { Location } from "../lang/location.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 import type {
   Clone,
   Debug,
@@ -59,7 +61,7 @@ export function PartialEqCell<T>(inner: PartialEq<T>): PartialEq<Cell<T>> {
 }
 
 export function PartialOrdCell<T>(inner: PartialOrd<T>): PartialOrd<Cell<T>> {
-  return forwardPartialOrd(inner, (left, right, compare) => compare(left.value, right.value));
+  return forwardPartialOrd(inner, (left, right, compare) => compare(left.value, right.value), "cell");
 }
 
 export function OrdCell<T>(inner: Ord<T>): Ord<Cell<T>> {
@@ -277,8 +279,8 @@ export function intoInnerRefCell<T>(source: RefCell<T>): T {
   return source.value;
 }
 
-export function replaceRefCell<T>(source: RefCell<T>, value: T): T {
-  const guard = borrowMut(source);
+export function replaceRefCell<T>(source: RefCell<T>, value: T, at?: Location): T {
+  const guard = borrowMut(source, at);
   try {
     const previous = guard.v;
     guard.v = value;
@@ -288,8 +290,8 @@ export function replaceRefCell<T>(source: RefCell<T>, value: T): T {
   }
 }
 
-export function replaceWith<T>(source: RefCell<T>, operation: (value: T) => T): T {
-  const guard = borrowMut(source);
+export function replaceWith<T>(source: RefCell<T>, operation: (value: T) => T, at?: Location): T {
+  const guard = borrowMut(source, at);
   try {
     const replacement = operation(guard.v);
     const previous = guard.v;
@@ -300,8 +302,8 @@ export function replaceWith<T>(source: RefCell<T>, operation: (value: T) => T): 
   }
 }
 
-export function replaceWithRef<T>(source: RefCell<T>, operation: (value: Ref<T>) => T): T {
-  const guard = borrowMut(source);
+export function replaceWithRef<T>(source: RefCell<T>, operation: (value: Ref<T>) => T, at?: Location): T {
+  const guard = borrowMut(source, at);
   try {
     const replacement = operation(guard);
     const previous = guard.v;
@@ -313,13 +315,13 @@ export function replaceWithRef<T>(source: RefCell<T>, operation: (value: Ref<T>)
 }
 
 export function takeRefCell<T>(source: RefCell<T>, defaultRecord: Default<T>): T {
-  return replaceRefCell(source, defaultRecord.default());
+  return replaceRefCell(source, defaultRecord.default(), stdLocations().library.refCellTake);
 }
 
 export function swapRefCell<T>(left: RefCell<T>, right: RefCell<T>): undefined {
-  const leftGuard = borrowMut(left);
+  const leftGuard = borrowMut(left, stdLocations().library.refCellSwapSelf);
   try {
-    const rightGuard = borrowMut(right);
+    const rightGuard = borrowMut(right, stdLocations().library.refCellSwapOther);
     try {
       const value = leftGuard.v;
       leftGuard.v = rightGuard.v;
@@ -362,8 +364,8 @@ export function OrdRefCell<T>(inner: Ord<T>): Ord<RefCell<T>> {
 
 export function CloneRefCell<T>(inner: Clone<T>): Clone<RefCell<T>> {
   return {
-    clone: (source) => {
-      const guard = borrowRefCell(source);
+    clone: (source, at) => {
+      const guard = borrowRefCell(source, at);
       try {
         return newRefCell(inner.clone(guard.v));
       } finally {
@@ -394,14 +396,14 @@ export function DefaultRefCell<T>(inner: Default<T>): Default<RefCell<T>> {
   return { default: () => newRefCell(inner.default()) };
 }
 
-export function borrowRefCell<T>(self: RefCell<T>): BorrowRef<T> {
+export function borrowRefCell<T>(self: RefCell<T>, at?: Location): BorrowRef<T> {
   const attempt = tryBorrow(self);
-  return attempt.ok ? attempt.value : panic("RefCell already mutably borrowed", LITERAL);
+  return attempt.ok ? attempt.value : panic("RefCell already mutably borrowed", LITERAL, "report", at);
 }
 
-export function borrowMut<T>(self: RefCell<T>): BorrowRefMut<T> {
+export function borrowMut<T>(self: RefCell<T>, at?: Location): BorrowRefMut<T> {
   const attempt = tryBorrowMut(self);
-  return attempt.ok ? attempt.value : panic("RefCell already borrowed", LITERAL);
+  return attempt.ok ? attempt.value : panic("RefCell already borrowed", LITERAL, "report", at);
 }
 
 export function tryBorrow<T>(self: RefCell<T>): Result<BorrowRef<T>, BorrowError> {

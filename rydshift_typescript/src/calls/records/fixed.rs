@@ -4,7 +4,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
@@ -79,6 +79,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.ident(value),
                 self.js
                     .call(self.runtime(RuntimeValue::Deref), [self.js.ident(context)]),
+                self.js.ident(&self.location_param().name),
             ],
         );
         Some(self.js.object([(
@@ -98,6 +99,8 @@ impl<'a> TsCodegen<'_, 'a> {
                         ty: Some(self.compile_type(&context_ref)),
                         optional: false,
                     },
+                    // Where the poll is called, which a `#[track_caller]` async body reports.
+                    self.location_param(),
                 ],
                 poll,
             ),
@@ -175,6 +178,7 @@ impl<'a> TsCodegen<'_, 'a> {
         mutable: Option<&Proof>,
         base: &Expression,
         index: &Expression,
+        caller: Option<CallerLocation>,
         span: SpanId,
     ) -> JsExpression<'a> {
         if let Some(proof) = mutable {
@@ -183,9 +187,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 | ProofSource::EnclosingBound { .. }
                 | ProofSource::AssociatedTypeBound { .. } => {
                     if let Some(record) = self.trait_record(proof, span) {
+                        let mut operands = self.operands(&[base, index]);
+                        operands.extend(self.handed_caller(caller, span));
                         return self.js.call(
                             self.js.member(record, TraitMethod::IndexMut.as_str()),
-                            self.operands(&[base, index]),
+                            operands,
                         );
                     }
                 }
@@ -201,17 +207,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 | ProofSource::HandedTypeIdentity(_) => {}
             }
         }
-        let method = if self.unchecked() {
-            VecMethod::IndexMutUnchecked
+        let (method, location) = if self.unchecked() {
+            (VecMethod::IndexMutUnchecked, None)
         } else {
-            VecMethod::IndexMut
+            (VecMethod::IndexMut, self.handed_caller(caller, span))
         };
         self.js.call(
             self.runtime_member(RuntimeValue::Vec, method.as_str()),
             [
                 self.compile_place(base),
                 self.runtime_index(self.compile_expr(index), &index.ty),
-            ],
+            ]
+            .into_iter()
+            .chain(location),
         )
     }
 }

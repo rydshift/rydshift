@@ -13,13 +13,13 @@ use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::body::locations::std_location;
-use crate::calls::located::handed_location;
 use crate::calls::proof_of;
 use crate::drops::drop_each;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
     Argument, Catch, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
+use rydshift_ir::located::handed_location;
 
 /// Which of the three a call is.
 #[derive(Clone, Copy)]

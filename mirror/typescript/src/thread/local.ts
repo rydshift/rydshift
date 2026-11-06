@@ -16,6 +16,7 @@ import {
 	takeRefCell,
 } from "../cell/cell.ts";
 import { ok } from "../result/result.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 import type { Result } from "../result/index.ts";
 import type { Debug, Default, Display } from "../lang/traits.ts";
 import { pad as padFormatter, writeStrFormatter } from "../fmt/fmt.ts";
@@ -101,7 +102,7 @@ export function setRefCell<T>(key: LocalKey<RefCell<T>>, value: T): undefined {
 		key.slot = { value: newRefCell(value) };
 		return;
 	}
-	replaceRefCell(key.slot.value, value);
+	replaceRefCell(key.slot.value, value, stdLocations().library.refCellThreadLocal);
 }
 
 export function takeRefCellKey<T>(key: LocalKey<RefCell<T>>, defaultRecord: Default<T>): T {
@@ -109,12 +110,12 @@ export function takeRefCellKey<T>(key: LocalKey<RefCell<T>>, defaultRecord: Defa
 }
 
 export function replaceRefCellKey<T>(key: LocalKey<RefCell<T>>, value: T): T {
-	return replaceRefCell(valueOf(key), value);
+	return replaceRefCell(valueOf(key), value, stdLocations().library.refCellThreadLocal);
 }
 
 /** `with_borrow`: `body` handed the value under a shared borrow, given back however it ends. */
 export function withBorrow<T, R>(key: LocalKey<RefCell<T>>, body: (value: T) => R): R {
-	const guard = borrowRefCell(valueOf(key));
+	const guard = borrowRefCell(valueOf(key), stdLocations().library.refCellThreadLocal);
 	try {
 		return body(guard.v);
 	} finally {
@@ -124,7 +125,7 @@ export function withBorrow<T, R>(key: LocalKey<RefCell<T>>, body: (value: T) => 
 
 /** `with_borrow_mut` of a value-like value: `body` handed the guard, which is the place of it. */
 export function withBorrowMut<T, R>(key: LocalKey<RefCell<T>>, body: (place: BorrowRefMut<T>) => R): R {
-	const guard = borrowMut(valueOf(key));
+	const guard = borrowMut(valueOf(key), stdLocations().library.refCellThreadLocal);
 	try {
 		return body(guard);
 	} finally {
@@ -134,7 +135,7 @@ export function withBorrowMut<T, R>(key: LocalKey<RefCell<T>>, body: (place: Bor
 
 /** `with_borrow_mut` of an object, which is its own mutable borrow. */
 export function withBorrowMutObject<T, R>(key: LocalKey<RefCell<T>>, body: (value: T) => R): R {
-	const guard = borrowMut(valueOf(key));
+	const guard = borrowMut(valueOf(key), stdLocations().library.refCellThreadLocal);
 	try {
 		return body(guard.v);
 	} finally {

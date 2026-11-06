@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Char, Str, Fmt, format, print, some, ok, err, panicLiteral, Option, Tuple } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, Char, Str, Fmt, format, print, Cmp, some, ok, err, panicLiteral, Option, Tuple, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/match_expressions.rs", 103, 22);
 export type Color = {
 	readonly tag: "Red";
 } | {
@@ -315,8 +317,7 @@ export function testGuardClauses(value: number): string {
 	let matched: boolean = false;
 	let x!: number;
 	if (!matched && (x = value, true)) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(x, 0);
-		if (false || ordering === "Less") {
+		if (Cmp.lt(I32.PartialOrd, x, 0)) {
 			matched = true;
 			return Fmt.display("negative", Str.Display.fmt);
 		}
@@ -330,21 +331,14 @@ export function testGuardClauses(value: number): string {
 	}
 	let x3!: number;
 	if (!matched && (x3 = value, true)) {
-		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(x3, 0);
-		let b: boolean = false || ordering2 === "Greater";
-		if (b) {
-			const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(x3, 10);
-			b = false || ordering3 === "Less";
-		}
-		if (b) {
+		if (Cmp.gt(I32.PartialOrd, x3, 0) && Cmp.lt(I32.PartialOrd, x3, 10)) {
 			matched = true;
 			return Fmt.display("small positive", Str.Display.fmt);
 		}
 	}
 	let x4!: number;
 	if (!matched && (x4 = value, true)) {
-		const ordering4: Option<OrderingType> = I32.PartialOrd.partialCmp(x4, 10);
-		if (false || ordering4 === "Greater" || ordering4 === "Equal") {
+		if (Cmp.ge(I32.PartialOrd, x4, 10)) {
 			matched = true;
 			return Fmt.display("large positive", Str.Display.fmt);
 		}
@@ -476,13 +470,7 @@ export function testComplexEnumMatch(result: Result<Point, string>): string {
 	let x!: number;
 	let y!: number;
 	if (!matched && true && result.ok && true && (x = result.value.x, true) && (y = result.value.y, true)) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(x, 0);
-		let b: boolean = false || ordering === "Greater";
-		if (b) {
-			const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(y, 0);
-			b = false || ordering2 === "Greater";
-		}
-		if (b) {
+		if (Cmp.gt(I32.PartialOrd, x, 0) && Cmp.gt(I32.PartialOrd, y, 0)) {
 			matched = true;
 			return Fmt.display("successful positive quadrant", Str.Display.fmt);
 		}
@@ -549,24 +537,21 @@ export function testWildcardWithBinding(values: [number, number, number]): numbe
 	let matched: boolean = false;
 	let x!: number;
 	if (!matched && true && (x = values[0], true) && true && true) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(x, 10);
-		if (false || ordering === "Greater") {
+		if (Cmp.gt(I32.PartialOrd, x, 10)) {
 			matched = true;
 			return x;
 		}
 	}
 	let y!: number;
 	if (!matched && true && true && (y = values[1], true) && true) {
-		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(y, 10);
-		if (false || ordering2 === "Greater") {
+		if (Cmp.gt(I32.PartialOrd, y, 10)) {
 			matched = true;
 			return y;
 		}
 	}
 	let z!: number;
 	if (!matched && true && true && true && (z = values[2], true)) {
-		const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(z, 10);
-		if (false || ordering3 === "Greater") {
+		if (Cmp.gt(I32.PartialOrd, z, 10)) {
 			matched = true;
 			return z;
 		}
@@ -576,7 +561,7 @@ export function testWildcardWithBinding(values: [number, number, number]): numbe
 	let z2!: number;
 	if (!matched && true && (x2 = values[0], true) && (y2 = values[1], true) && (z2 = values[2], true)) {
 		matched = true;
-		return I32.Add.add(I32.Add.add(x2, y2), z2);
+		return I32.Add.add(I32.Add.add(x2, y2, panicSite0), z2, panicSite0);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }

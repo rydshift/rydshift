@@ -1,6 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./binary_exit_code.std-locations.ts";
 import { Bool, Fmt, print, Process, ExitCode } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function status(failed: boolean, detail: number): number {

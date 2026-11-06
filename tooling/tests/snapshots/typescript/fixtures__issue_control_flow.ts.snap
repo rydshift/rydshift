@@ -1,12 +1,41 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Str, Fmt, print, Vec, some, ok, err, unwrapSome, Option, Result, Tuple, Range, ParseIntError } from "@rydshift/mirror";
-import type { Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Str, Fmt, print, Vec, Cmp, some, ok, err, unwrapSome, Option, Result, Tuple, Range, ParseIntError, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/issue_control_flow.rs", 3, 12);
+const panicSite1 = Location.at("fixtures/src/issue_control_flow.rs", 13, 9);
+const panicSite2 = Location.at("fixtures/src/issue_control_flow.rs", 14, 12);
+const panicSite3 = Location.at("fixtures/src/issue_control_flow.rs", 25, 20);
+const panicSite4 = Location.at("fixtures/src/issue_control_flow.rs", 27, 9);
+const panicSite5 = Location.at("fixtures/src/issue_control_flow.rs", 49, 9);
+const panicSite6 = Location.at("fixtures/src/issue_control_flow.rs", 50, 12);
+const panicSite7 = Location.at("fixtures/src/issue_control_flow.rs", 65, 9);
+const panicSite8 = Location.at("fixtures/src/issue_control_flow.rs", 69, 12);
+const panicSite9 = Location.at("fixtures/src/issue_control_flow.rs", 72, 9);
+const panicSite10 = Location.at("fixtures/src/issue_control_flow.rs", 80, 9);
+const panicSite11 = Location.at("fixtures/src/issue_control_flow.rs", 82, 19);
+const panicSite12 = Location.at("fixtures/src/issue_control_flow.rs", 91, 16);
+const panicSite13 = Location.at("fixtures/src/issue_control_flow.rs", 106, 16);
+const panicSite14 = Location.at("fixtures/src/issue_control_flow.rs", 110, 13);
+const panicSite15 = Location.at("fixtures/src/issue_control_flow.rs", 112, 9);
+const panicSite16 = Location.at("fixtures/src/issue_control_flow.rs", 123, 16);
+const panicSite17 = Location.at("fixtures/src/issue_control_flow.rs", 127, 13);
+const panicSite18 = Location.at("fixtures/src/issue_control_flow.rs", 132, 9);
+const panicSite19 = Location.at("fixtures/src/issue_control_flow.rs", 152, 23);
+const panicSite20 = Location.at("fixtures/src/issue_control_flow.rs", 154, 13);
+const panicSite21 = Location.at("fixtures/src/issue_control_flow.rs", 156, 13);
+const panicSite22 = Location.at("fixtures/src/issue_control_flow.rs", 159, 5);
+const panicSite23 = Location.at("fixtures/src/issue_control_flow.rs", 165, 10);
+const panicSite24 = Location.at("fixtures/src/issue_control_flow.rs", 169, 10);
+const panicSite25 = Location.at("fixtures/src/issue_control_flow.rs", 187, 8);
+const panicSite26 = Location.at("fixtures/src/issue_control_flow.rs", 191, 8);
+const panicSite27 = Location.at("fixtures/src/issue_control_flow.rs", 206, 8);
 function firstEven(values: number[]): number {
 	loop: for (const item of values) {
 		const value: number = item;
-		if (I32.PartialEq.eq(I32.rem(value, 2), 0)) {
+		if (I32.PartialEq.eq(I32.rem(value, 2, panicSite0), 0)) {
 			return value;
 		}
 	}
@@ -15,11 +44,9 @@ function firstEven(values: number[]): number {
 function earlyReturnWhile(limit: number): number {
 	let value: number = 0;
 	loop: while (true) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value, limit);
-		if (false || ordering === "Less") {
-			value = I32.add(value, 1);
-			const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(I32.Mul.mul(value, value), 20);
-			if (false || ordering2 === "Greater") {
+		if (Cmp.lt(I32.PartialOrd, value, limit)) {
+			value = I32.add(value, 1, panicSite1);
+			if (Cmp.gt(I32.PartialOrd, I32.Mul.mul(value, value, panicSite2), 20)) {
 				return value;
 			}
 		} else {
@@ -32,21 +59,19 @@ function earlyReturnLoop(value: number): number {
 	let current: number = 0;
 	loop: while (true) {
 		if (I32.PartialEq.eq(current, value)) {
-			return I32.Mul.mul(current, 2);
+			return I32.Mul.mul(current, 2, panicSite3);
 		}
-		current = I32.add(current, 1);
+		current = I32.add(current, 1, panicSite4);
 	}
 }
 function forControls(): number[] {
 	let values: number[] = Vec.new() satisfies number[];
 	loop: for (const item of Range.new(0, 10)) {
 		const value: number = item;
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value, 2);
-		if (false || ordering === "Less") {
+		if (Cmp.lt(I32.PartialOrd, value, 2)) {
 			continue loop;
 		}
-		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(value, 5);
-		if (false || ordering2 === "Greater") {
+		if (Cmp.gt(I32.PartialOrd, value, 5)) {
 			break loop;
 		}
 		Vec.push(values, value);
@@ -58,12 +83,11 @@ function loopControls(): [number[], number] {
 	let current: number = 0;
 	let v!: number;
 	loop: while (true) {
-		current = I32.add(current, 1);
-		if (I32.PartialEq.eq(I32.rem(current, 2), 0)) {
+		current = I32.add(current, 1, panicSite5);
+		if (I32.PartialEq.eq(I32.rem(current, 2, panicSite6), 0)) {
 			continue loop;
 		}
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(current, 6);
-		if (false || ordering === "Greater") {
+		if (Cmp.gt(I32.PartialOrd, current, 6)) {
 			v = current;
 			break loop;
 		}
@@ -76,17 +100,15 @@ function whileControls(limit: number): [number, number] {
 	let index: number = 0;
 	let oddCount: number = 0;
 	loop: while (true) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(index, 100);
-		if (false || ordering === "Less") {
-			index = I32.add(index, 1);
-			const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(index, limit);
-			if (false || ordering2 === "Greater") {
+		if (Cmp.lt(I32.PartialOrd, index, 100)) {
+			index = I32.add(index, 1, panicSite7);
+			if (Cmp.gt(I32.PartialOrd, index, limit)) {
 				break loop;
 			}
-			if (I32.PartialEq.eq(I32.rem(index, 2), 0)) {
+			if (I32.PartialEq.eq(I32.rem(index, 2, panicSite8), 0)) {
 				continue loop;
 			}
-			oddCount = I32.add(oddCount, 1);
+			oddCount = I32.add(oddCount, 1, panicSite9);
 		} else {
 			break loop;
 		}
@@ -96,9 +118,9 @@ function whileControls(limit: number): [number, number] {
 function loopValue(): number {
 	let index: number = 0;
 	loop: while (true) {
-		index = I32.add(index, 1);
+		index = I32.add(index, 1, panicSite10);
 		if (I32.PartialEq.eq(index, 5)) {
-			return I32.Mul.mul(index, 10);
+			return I32.Mul.mul(index, 10, panicSite11);
 			break loop;
 		}
 	}
@@ -109,7 +131,7 @@ function labeledFor(stop: number): [number, number][] {
 		const row: number = item;
 		loop2: for (const item2 of Range.new(0, 5)) {
 			const column: number = item2;
-			if (I32.PartialEq.eq(I32.Add.add(I32.Mul.mul(row, 10), column), stop)) {
+			if (I32.PartialEq.eq(I32.Add.add(I32.Mul.mul(row, 10, panicSite12), column, panicSite12), stop)) {
 				break loop;
 			}
 			Vec.push(seen, [row, column] satisfies [number, number]);
@@ -121,23 +143,20 @@ function labeledWhile(stop: number): [number, number][] {
 	let seen: [number, number][] = Vec.new() satisfies [number, number][];
 	let row: number = 0;
 	loop: while (true) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(row, 4);
-		if (false || ordering === "Less") {
+		if (Cmp.lt(I32.PartialOrd, row, 4)) {
 			let column: number = 0;
 			loop2: while (true) {
-				const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(column, 4);
-				if (false || ordering2 === "Less") {
-					const ordering3: Option<OrderingType> = I32.PartialOrd.partialCmp(I32.Add.add(row, column), stop);
-					if (false || ordering3 === "Greater" || ordering3 === "Equal") {
+				if (Cmp.lt(I32.PartialOrd, column, 4)) {
+					if (Cmp.ge(I32.PartialOrd, I32.Add.add(row, column, panicSite13), stop)) {
 						break loop;
 					}
 					Vec.push(seen, [row, column] satisfies [number, number]);
-					column = I32.add(column, 1);
+					column = I32.add(column, 1, panicSite14);
 				} else {
 					break loop2;
 				}
 			}
-			row = I32.add(row, 1);
+			row = I32.add(row, 1, panicSite15);
 		} else {
 			break loop;
 		}
@@ -150,17 +169,16 @@ function labeledLoop(stop: number): [number, number][] {
 	loop: while (true) {
 		let column: number = 0;
 		loop2: while (true) {
-			const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(I32.Add.add(row, column), stop);
-			if (false || ordering === "Greater" || ordering === "Equal") {
+			if (Cmp.ge(I32.PartialOrd, I32.Add.add(row, column, panicSite16), stop)) {
 				break loop;
 			}
 			Vec.push(seen, [row, column] satisfies [number, number]);
-			column = I32.add(column, 1);
+			column = I32.add(column, 1, panicSite17);
 			if (I32.PartialEq.eq(column, 3)) {
 				break loop2;
 			}
 		}
-		row = I32.add(row, 1);
+		row = I32.add(row, 1, panicSite18);
 	}
 	return seen;
 }
@@ -180,15 +198,14 @@ function labeledContinue(): [number, number][] {
 }
 function blockExpression(value: number): number {
 	let v!: number;
-	const doubled: number = I32.Mul.mul(value, 2);
-	const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(doubled, 5);
-	if (false || ordering === "Greater") {
-		v = I32.Add.add(doubled, 1);
+	const doubled: number = I32.Mul.mul(value, 2, panicSite19);
+	if (Cmp.gt(I32.PartialOrd, doubled, 5)) {
+		v = I32.Add.add(doubled, 1, panicSite20);
 	} else {
-		v = I32.sub(doubled, 1);
+		v = I32.sub(doubled, 1, panicSite21);
 	}
 	const computed: number = v;
-	return I32.Add.add(computed, 10);
+	return I32.Add.add(computed, 10, panicSite22);
 }
 function optionLet(left: Option<number>, right: Option<number>): Option<number> {
 	const try_: Option<number> = left;
@@ -201,14 +218,14 @@ function optionLet(left: Option<number>, right: Option<number>): Option<number> 
 		return null;
 	}
 	const right2: number = unwrapSome<number>(try_2);
-	return some(I32.Add.add(left2, right2));
+	return some(I32.Add.add(left2, right2, panicSite23));
 }
 function optionNested(value: Option<number>): Option<number> {
 	const try_: Option<number> = value;
 	if (try_ === null) {
 		return null;
 	}
-	return some(I32.Add.add(unwrapSome<number>(try_), 1));
+	return some(I32.Add.add(unwrapSome<number>(try_), 1, panicSite24));
 }
 function optionMethod(value: Option<string>): Option<number> {
 	const try_: Option<string> = value;
@@ -236,14 +253,14 @@ function resultLet(source: string): Result<number, string> {
 		return err(try_.error);
 	}
 	const value: number = try_.value;
-	return ok(I32.Mul.mul(value, 2));
+	return ok(I32.Mul.mul(value, 2, panicSite25));
 }
 function resultNested(source: string): Result<number, string> {
 	const try_: Result<number, string> = parseNumber(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
-	return ok(I32.Add.add(try_.value, 1));
+	return ok(I32.Add.add(try_.value, 1, panicSite26));
 }
 function resultMethod(source: string): Result<string, string> {
 	const try_: Result<number, string> = parseNumber(source);
@@ -275,7 +292,7 @@ function twoMapped(left: string, right: string): Result<number, string> {
 		return err(try_2.error);
 	}
 	const right2: number = try_2.value;
-	return ok(I32.Add.add(left2, right2));
+	return ok(I32.Add.add(left2, right2, panicSite27));
 }
 export function main(): undefined {
 	let v!: Arguments;

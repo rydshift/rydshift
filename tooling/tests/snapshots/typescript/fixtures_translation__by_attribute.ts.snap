@@ -1,13 +1,17 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, U16, Fmt, print, Vec, Iter } from "@rydshift/mirror";
+import "./fixtures_translation.std-locations.ts";
+import { I8, U16, Fmt, print, Vec, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/translation/src/by_attribute.rs", 19, 16);
+const panicSite1 = Location.at("fixtures/translation/src/by_attribute.rs", 13, 16);
+const panicSite2 = Location.at("fixtures/translation/src/by_attribute.rs", 30, 5);
 export type Meters = {
 	0: number;
 };
 export const Meters = { doubled: function(self: Meters): Meters {
-	return { 0: U16.Mul.mul(self[0], 2) } satisfies Meters;
+	return { 0: U16.Mul.mul(self[0], 2, panicSite0) } satisfies Meters;
 } };
 export function clone(self: Meters): Meters {
 	const copy: Meters = self;
@@ -27,7 +31,7 @@ export const impl3 = { fmt: (arg0: Meters, arg1: Formatter) => {
 	return fmt(arg0, arg1);
 } };
 export function add(self: Meters, other: Meters): Meters {
-	return { 0: U16.Add.add(self[0], other[0]) } satisfies Meters;
+	return { 0: U16.Add.add(self[0], other[0], panicSite1) } satisfies Meters;
 }
 export const impl4 = { add: (arg0: Meters, arg1: Meters) => {
 	return add(arg0, arg1);
@@ -41,7 +45,7 @@ export function total(parts: Meters[]): Meters {
 	});
 }
 export function negated(value: number): number {
-	return I8.neg(value);
+	return I8.neg(value, panicSite2);
 }
 export function main(): undefined {
 	let v!: Arguments;

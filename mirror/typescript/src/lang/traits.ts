@@ -2,33 +2,35 @@ import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "../cmp/index.ts";
 import type { Result } from "../result/index.ts";
+import type { Location } from "./location.ts";
 
 /** A type that overrides `ne` hands its own; otherwise `ne` is `!eq`. */
+/** Each method that an impl may track its caller by is handed where it is called. */
 export interface PartialEq<T> {
-  eq(left: T, right: T): boolean;
-  ne?(left: T, right: T): boolean;
+  eq(left: T, right: T, at?: Location): boolean;
+  ne?(left: T, right: T, at?: Location): boolean;
 }
 /** A type that overrides `lt`, `le`, `gt` or `ge` hands its own; the rest follow `partial_cmp`. */
 export interface PartialOrd<T> {
-  partialCmp(left: T, right: T): Ordering | null;
-  lt?(left: T, right: T): boolean;
-  le?(left: T, right: T): boolean;
-  gt?(left: T, right: T): boolean;
-  ge?(left: T, right: T): boolean;
+  partialCmp(left: T, right: T, at?: Location): Ordering | null;
+  lt?(left: T, right: T, at?: Location): boolean;
+  le?(left: T, right: T, at?: Location): boolean;
+  gt?(left: T, right: T, at?: Location): boolean;
+  ge?(left: T, right: T, at?: Location): boolean;
 }
 /** A type that overrides `max`, `min` or `clamp` hands its own. */
 export interface Ord<T> {
   cmp(left: T, right: T): Ordering;
   max?(left: T, right: T): T;
   min?(left: T, right: T): T;
-  clamp?(value: T, min: T, max: T): T;
+  clamp?(value: T, min: T, max: T, at?: Location): T;
 }
 /** A type that hashes a slice of its values otherwise than one by one, as an integer does, hands its own `hashSlice`. */
 export interface Hash<T> {
   hash(value: T, state: Hasher): undefined;
   hashSlice?(values: readonly T[], state: Hasher): undefined;
 }
-export interface Clone<T> { clone(value: T): T }
+export interface Clone<T> { clone(value: T, at?: Location): T }
 export interface Default<T> { default(): T }
 /** `FromStr`: a value of the type parsed from text, or the error that says why it is not one. */
 export interface FromStr<T, E> { fromStr(value: string): Result<T, E> }

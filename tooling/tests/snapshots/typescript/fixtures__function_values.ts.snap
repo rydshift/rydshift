@@ -1,7 +1,8 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, Usize, Bool, Char, Str, Fmt, print, Vec, some, unwinding, Option, Result, ParseIntError, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, U32, Usize, Bool, Char, Str, Fmt, print, Vec, some, unwinding, Option, Result, ParseIntError, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -780,7 +781,7 @@ export function panicCaseUnwrap(): undefined {
 							let unwound = false;
 							try {
 								live2 = false;
-								return Option.unwrap(argument0_);
+								return Option.unwrap(argument0_, Location.std().library.fnMutCallMut);
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {

@@ -1,9 +1,17 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { I32, U32, Usize, Str, Fmt, Closure, format, print, panicArguments, unwinding, Tuple, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError, Remade } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/closure_clones.rs", 14, 13);
+const panicSite1 = Location.at("fixtures/src/closure_clones.rs", 17, 14);
+const panicSite2 = Location.at("fixtures/src/closure_clones.rs", 29, 25);
+const panicSite3 = Location.at("fixtures/src/closure_clones.rs", 35, 10);
+const panicSite4 = Location.at("fixtures/src/closure_clones.rs", 42, 9);
+const panicSite5 = Location.at("fixtures/src/closure_clones.rs", 51, 13);
+const panicSite6 = Location.at("fixtures/src/closure_clones.rs", 73, 20);
+const panicSite7 = Location.at("fixtures/src/closure_clones.rs", 85, 9);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
@@ -63,7 +71,7 @@ export function clone(self: Loud): Loud {
 		debugHex: null
 	}]);
 	print(v3);
-	return { 0: U32.Add.add(self[0], 100) } satisfies Loud;
+	return { 0: U32.Add.add(self[0], 100, panicSite1) } satisfies Loud;
 }
 export const impl1 = { clone: (arg0: Loud) => {
 	return clone(arg0);
@@ -87,13 +95,13 @@ export function drop(self: Loud): undefined {
 	return;
 }
 function twice<F extends () => number>(call: F, dictionary2: {
-	readonly clone: (value: F) => F;
+	readonly clone: (value: F, at?: Location) => F;
 }, drop0?: (value: F) => void): [number, number, number] {
 	{
 		let unwound2 = false;
 		try {
 			const first: number = call();
-			let copy: F = dictionary2.clone(call);
+			let copy: F = dictionary2.clone(call, panicSite2);
 			{
 				let unwound = false;
 				try {
@@ -136,16 +144,16 @@ function twice<F extends () => number>(call: F, dictionary2: {
 	}
 }
 function duplicate<F>(call: F, dictionary1: {
-	readonly clone: (value: F) => F;
+	readonly clone: (value: F, at?: Location) => F;
 }, drop0?: (value: F) => void): F {
-	return dictionary1.clone(call);
+	return dictionary1.clone(call, panicSite3);
 }
 export function main(): undefined {
 	let count: number = 0;
 	const tag: string = "n";
 	const make = (count2: number, tag2: string): Remade<() => string> => {
 		return Closure.remade((): string => {
-			count2 = U32.add(count2, 1);
+			count2 = U32.add(count2, 1, panicSite4);
 			let v!: string;
 			let v2!: Arguments;
 			const args: [string, number] = [tag2, count2] satisfies [string, number];
@@ -254,7 +262,7 @@ export function main(): undefined {
 	let v4!: Arguments;
 	const make2 = (count3: number): Remade<() => number> => {
 		return Closure.remade((): number => {
-			count3 = U32.add(count3, 10);
+			count3 = U32.add(count3, 10, panicSite5);
 			return count3;
 		}, (): Remade<() => number> => {
 			const made2: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0]).clone([count3]);
@@ -418,7 +426,7 @@ export function main(): undefined {
 							Closure.drop(copy2);
 							const shared: number = 5;
 							const reads: () => number = (): number => {
-								return I32.Add.add(shared, 1);
+								return I32.Add.add(shared, 1, panicSite6);
 							};
 							const again: () => number = duplicate<() => number>(reads, Closure.cloneShared<() => number>());
 							let v9!: Arguments;
@@ -529,7 +537,7 @@ export function panicCaseClonePanics(): undefined {
 										second2,
 										third2
 									] satisfies [Loud, Loud, Loud];
-									return U32.Add.add(U32.Add.add(all[0][0], all[1][0]), all[2][0]);
+									return U32.Add.add(U32.Add.add(all[0][0], all[1][0], panicSite7), all[2][0], panicSite7);
 								}, (): void => {
 									if (owned) {
 										dropGlue0(first2);

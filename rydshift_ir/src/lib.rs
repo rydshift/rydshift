@@ -49,6 +49,7 @@ pub mod item;
 pub mod json;
 pub mod layout;
 pub mod link;
+pub mod located;
 pub mod need;
 pub mod operator;
 pub mod pattern;

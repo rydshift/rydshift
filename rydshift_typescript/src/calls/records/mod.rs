@@ -32,9 +32,22 @@ impl<'a> TsCodegen<'_, 'a> {
         bound: &Proof,
         record: JsExpression<'a>,
     ) -> JsExpression<'a> {
-        let through = (mutable && self.reference_is_boxed(pointee))
-            .then(|| RefRecordMethod::of(bound.trait_ref.trait_id))
-            .flatten();
+        // A comparison through a borrow calls the value's at the borrow's site in the library,
+        // which an impl that tracks its caller reports.
+        let trait_id = bound.trait_ref.trait_id;
+        let equality = trait_id == TraitId::Std(StdTrait::PartialEq);
+        let through = if equality || trait_id == TraitId::Std(StdTrait::PartialOrd) {
+            Some(match (mutable, equality) {
+                (false, true) => RefRecordMethod::SharedPartialEq,
+                (false, false) => RefRecordMethod::SharedPartialOrd,
+                (true, true) => RefRecordMethod::PartialEq,
+                (true, false) => RefRecordMethod::PartialOrd,
+            })
+        } else {
+            (mutable && self.reference_is_boxed(pointee))
+                .then(|| RefRecordMethod::of(trait_id))
+                .flatten()
+        };
         match through {
             Some(method) => self.js.call(
                 self.runtime_member(RuntimeValue::RefRecord, method.as_str()),

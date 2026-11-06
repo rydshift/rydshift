@@ -1,8 +1,9 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Str, Fmt, print, Process, panicArguments, unwinding, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import "./binary_panic_unwinds.std-locations.ts";
+import { I32, Str, Fmt, print, Process, Cmp, panicArguments, unwinding, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/bin/binary_panic_unwinds.rs", 12, 9);
 function dropGlue0(value: Guard): void {
 	drop(value);
@@ -33,8 +34,7 @@ function check(value: number): number {
 	{
 		let unwound = false;
 		try {
-			const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(value, 5);
-			if (false || ordering === "Greater") {
+			if (Cmp.gt(I32.PartialOrd, value, 5)) {
 				let v!: Arguments;
 				const args: [number] = [value] satisfies [number];
 				const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];

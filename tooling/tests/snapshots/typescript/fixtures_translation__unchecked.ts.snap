@@ -1,6 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures_translation.std-locations.ts";
 import { I32, I64, I128, U32, U64, Fmt, print, Tuple } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function operated(small: number, wide: bigint, widest: bigint): [number, number, bigint, bigint, bigint, bigint] {

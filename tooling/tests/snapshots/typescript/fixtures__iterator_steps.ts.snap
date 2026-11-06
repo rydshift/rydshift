@@ -1,8 +1,16 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U64, Usize, Bool, Char, Str, Fmt, print, Vec, some, Option, Tuple, RangeInclusive, Range, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U64, Usize, Bool, Char, Str, Fmt, print, Vec, Cmp, some, Option, Tuple, RangeInclusive, Range, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Peekable, MapIter, ZipIter, ChainIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/iterator_steps.rs", 58, 57);
+const panicSite1 = Location.at("fixtures/src/iterator_steps.rs", 69, 15);
+const panicSite2 = Location.at("fixtures/src/iterator_steps.rs", 70, 28);
+const panicSite3 = Location.at("fixtures/src/iterator_steps.rs", 79, 34);
+const panicSite4 = Location.at("fixtures/src/iterator_steps.rs", 90, 35);
+const panicSite5 = Location.at("fixtures/src/iterator_steps.rs", 93, 55);
+const panicSite6 = Location.at("fixtures/src/iterator_steps.rs", 94, 49);
 type Key = {
 	0: number;
 };
@@ -65,8 +73,7 @@ export function lt(self: Key, other: Key): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(self[0], other[0]);
-	return false || ordering === "Less";
+	return Cmp.lt(I32.PartialOrd, self[0], other[0]);
 }
 export const impl7 = {
 	partialCmp: (arg0: Key, arg1: Key) => {
@@ -299,7 +306,7 @@ export function main(): undefined {
 	print(v6);
 	let v7!: Arguments;
 	const args13: [Option<number>] = [Iter.maxByKey(Vec.iter(left), (value2: number): Key => {
-		return { 0: I32.rem(value2, 3) } satisfies Key;
+		return { 0: I32.rem(value2, 3, panicSite0) } satisfies Key;
 	}, impl8, impl7)] satisfies [Option<number>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
@@ -396,8 +403,8 @@ export function main(): undefined {
 	let v11!: Arguments;
 	const args21: [Option<number>, Option<number>, number] = [
 		Iter.nth(chain, 3),
-		Iter.last(chain),
-		Iter.count(Iter.chain(Range.new(0, 3), Range.new(5, 9)))
+		Iter.last(chain, void 0, panicSite1),
+		Iter.count(Iter.chain(Range.new(0, 3), Range.new(5, 9)), void 0, panicSite2)
 	] satisfies [Option<number>, Option<number>, number];
 	const args22: Argument[] = [
 		Fmt.arg(args21[0], Option.Debug(I32.Debug).fmt),
@@ -486,7 +493,7 @@ export function main(): undefined {
 		some(3)
 	] satisfies Option<number>[];
 	let v13!: Arguments;
-	const args25: [[number, Option<number>], number] = [Iter.sizeHint(Iter.flattenInto<Option<number>, number>(Vec.iter(options), "keeps", Option.iter, { kind: "atMostOne" })), Iter.count(Iter.flattenInto<Option<number>, number>(Vec.iter(options), "keeps", Option.iter, { kind: "atMostOne" }))] satisfies [[number, Option<number>], number];
+	const args25: [[number, Option<number>], number] = [Iter.sizeHint(Iter.flattenInto<Option<number>, number>(Vec.iter(options), "keeps", Option.iter, { kind: "atMostOne" })), Iter.count(Iter.flattenInto<Option<number>, number>(Vec.iter(options), "keeps", Option.iter, { kind: "atMostOne" }), void 0, panicSite3)] satisfies [[number, Option<number>], number];
 	const args26: Argument[] = [Fmt.arg(args25[0], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt), Fmt.arg(args25[1], Usize.Debug.fmt)] satisfies Argument[];
 	v13 = Fmt.compose([
 		"",
@@ -572,7 +579,7 @@ export function main(): undefined {
 		let value6!: number;
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (value6 = patternValue[1], true);
-		return I32.Mul.mul(I32.cast(index, "usize"), value6);
+		return I32.Mul.mul(I32.cast(index, "usize"), value6, panicSite4);
 	}), I32)] satisfies [number];
 	const args34: Argument[] = [Fmt.arg(args33[0], I32.Debug.fmt)] satisfies Argument[];
 	v17 = Fmt.compose(["", "\n"], args34, [{
@@ -589,7 +596,7 @@ export function main(): undefined {
 	print(v17);
 	let v18!: Arguments;
 	const args35: [bigint] = [Iter.fold(Range.new(1n, 6n), 0n, (total: bigint, value7: bigint): bigint => {
-		return U64.Add.add(U64.Mul.mul(total, 10n), value7);
+		return U64.Add.add(U64.Mul.mul(total, 10n, panicSite5), value7, panicSite5);
 	})] satisfies [bigint];
 	const args36: Argument[] = [Fmt.arg(args35[0], U64.Debug.fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["", "\n"], args36, [{
@@ -605,12 +612,11 @@ export function main(): undefined {
 	}]);
 	print(v18);
 	let squares: MapIter<bigint, bigint> = Iter.map(Range.new(1n, 100n), (value8: bigint): bigint => {
-		return U64.Mul.mul(value8, value8);
+		return U64.Mul.mul(value8, value8, panicSite6);
 	});
 	let v19!: Arguments;
 	const args37: [Option<number>, Option<bigint>] = [Iter.position(squares, (value9: bigint): boolean => {
-		const ordering: Option<OrderingType> = U64.PartialOrd.partialCmp(value9, 50n);
-		return false || ordering === "Greater";
+		return Cmp.gt(U64.PartialOrd, value9, 50n);
 	}), Iter.next(squares)] satisfies [Option<number>, Option<bigint>];
 	const args38: Argument[] = [Fmt.arg(args37[0], Option.Debug(Usize.Debug).fmt), Fmt.arg(args37[1], Option.Debug(U64.Debug).fmt)] satisfies Argument[];
 	v19 = Fmt.compose([
@@ -656,7 +662,7 @@ export function main(): undefined {
 	print(v20);
 	let v21!: Arguments;
 	const args41: [string] = [Iter.collectString(Iter.rev(Iter.filter(Str.chars("a,b,,c"), (character: string): boolean => {
-		return !Char.PartialEq.eq(character, ",");
+		return Cmp.ne(Char.PartialEq, character, ",");
 	})))] satisfies [string];
 	const args42: Argument[] = [Fmt.arg(args41[0], Str.Debug.fmt)] satisfies Argument[];
 	v21 = Fmt.compose(["", "\n"], args42, [{

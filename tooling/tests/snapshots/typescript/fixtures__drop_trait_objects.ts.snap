@@ -1,8 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Str, Fmt, Dyn, print, Vec, unwinding } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, Usize, Str, Fmt, Dyn, print, Vec, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/drop_trait_objects.rs", 14, 9);
+const panicSite1 = Location.at("fixtures/src/drop_trait_objects.rs", 57, 20);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -29,7 +32,7 @@ type Noisy = {
 	1: number;
 };
 export function area(self: Square): number {
-	return U32.Mul.mul(self[0], self[0]);
+	return U32.Mul.mul(self[0], self[0], panicSite0);
 }
 export function name(self: Square): string {
 	return "square";
@@ -317,7 +320,7 @@ export function main(): undefined {
 				let unwound5 = false;
 				try {
 					let v!: Arguments;
-					const args: [number] = [U32.Add.add(describe(first), describe(second))] satisfies [number];
+					const args: [number] = [U32.Add.add(describe(first), describe(second), panicSite1)] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose(["", "\n"], args2, [{
 						arg: 0,

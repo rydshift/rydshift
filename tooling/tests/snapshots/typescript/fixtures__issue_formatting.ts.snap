@@ -1,12 +1,15 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, F64, Bool, Str, Fmt, Formatter, format, print, Vec, some, panicLiteral, Option, Tuple, BTreeMap, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_formatting.rs", 48, 5);
 const panicSite1 = Location.at("fixtures/src/issue_formatting.rs", 53, 5);
-const panicSite2 = Location.at("fixtures/src/issue_formatting.rs", 115, 5);
-const panicSite3 = Location.at("fixtures/src/issue_formatting.rs", 116, 5);
+const panicSite2 = Location.at("fixtures/src/issue_formatting.rs", 103, 39);
+const panicSite3 = Location.at("fixtures/src/issue_formatting.rs", 104, 43);
+const panicSite4 = Location.at("fixtures/src/issue_formatting.rs", 115, 5);
+const panicSite5 = Location.at("fixtures/src/issue_formatting.rs", 116, 5);
 type Child = {
 	name: string;
 	values: number[];
@@ -615,7 +618,7 @@ export function main(): undefined {
 	let v33!: string;
 	let v34!: Arguments;
 	const args47: [number, number] = [7, width] satisfies [number, number];
-	const args48: Argument[] = [Fmt.arg(args47[0], I32.Display.fmt), Fmt.count(args47[1])] satisfies Argument[];
+	const args48: Argument[] = [Fmt.arg(args47[0], I32.Display.fmt), Fmt.count(args47[1], panicSite2)] satisfies Argument[];
 	v34 = Fmt.compose(["", ""], args48, [{
 		arg: 0,
 		fill: " ",
@@ -646,7 +649,7 @@ export function main(): undefined {
 	let v36!: string;
 	let v37!: Arguments;
 	const args51: [number, number] = [3, 1.23456] satisfies [number, number];
-	const args52: Argument[] = [Fmt.arg(args51[1], F64.Display.fmt), Fmt.count(args51[0])] satisfies Argument[];
+	const args52: Argument[] = [Fmt.arg(args51[1], F64.Display.fmt), Fmt.count(args51[0], panicSite3)] satisfies Argument[];
 	v37 = Fmt.compose(["", ""], args52, [{
 		arg: 0,
 		fill: " ",
@@ -761,7 +764,7 @@ export function main(): undefined {
 		matched2 = true;
 		if (!Vec.PartialEq(I32.PartialEq).eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["successful custom equality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), panicSite2);
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["successful custom equality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), panicSite4);
 		}
 	}
 	if (!matched2) {
@@ -775,7 +778,7 @@ export function main(): undefined {
 		matched3 = true;
 		if (Vec.PartialEq(I32.PartialEq).eq(leftVal2, rightVal2)) {
 			const kind2: "Eq" | "Ne" | "Match" = "Ne";
-			Fmt.assertFailed(kind2, leftVal2, rightVal2, some(Fmt.compose(["successful custom inequality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), panicSite3);
+			Fmt.assertFailed(kind2, leftVal2, rightVal2, some(Fmt.compose(["successful custom inequality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), panicSite5);
 		}
 	}
 	if (!matched3) {

@@ -1,6 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures_numbers.std-locations.ts";
 import { I16, I32, U8, U32, Bool, Fmt, print, Option, Tuple, ref } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 function signedDivision(dividend: number, divisor: number): [number, number] {

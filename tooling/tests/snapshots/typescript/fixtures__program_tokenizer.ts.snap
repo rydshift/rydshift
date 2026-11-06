@@ -1,10 +1,28 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I64, Isize, Usize, Char, Str, Fmt, Formatter, print, Vec, ok, err, panicArguments, panicLiteral, Option, Result, Range, HashMap, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, ParseIntError, OrderingType, FmtError, RandomState } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_tokenizer.rs", 220, 22);
-const panicSite1 = Location.at("fixtures/src/program_tokenizer.rs", 254, 5);
+import "./fixtures.std-locations.ts";
+import { I64, Isize, Usize, Char, Str, Fmt, Formatter, print, Vec, Cmp, ok, err, panicArguments, panicLiteral, Option, Result, Range, RefRecord, HashMap, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, ParseIntError, FmtError, RandomState } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_tokenizer.rs", 62, 28);
+const panicSite1 = Location.at("fixtures/src/program_tokenizer.rs", 64, 13);
+const panicSite2 = Location.at("fixtures/src/program_tokenizer.rs", 67, 60);
+const panicSite3 = Location.at("fixtures/src/program_tokenizer.rs", 68, 17);
+const panicSite4 = Location.at("fixtures/src/program_tokenizer.rs", 70, 44);
+const panicSite5 = Location.at("fixtures/src/program_tokenizer.rs", 78, 31);
+const panicSite6 = Location.at("fixtures/src/program_tokenizer.rs", 78, 73);
+const panicSite7 = Location.at("fixtures/src/program_tokenizer.rs", 80, 17);
+const panicSite8 = Location.at("fixtures/src/program_tokenizer.rs", 82, 47);
+const panicSite9 = Location.at("fixtures/src/program_tokenizer.rs", 96, 13);
+const panicSite10 = Location.at("fixtures/src/program_tokenizer.rs", 194, 9);
+const panicSite11 = Location.at("fixtures/src/program_tokenizer.rs", 206, 35);
+const panicSite12 = Location.at("fixtures/src/program_tokenizer.rs", 215, 35);
+const panicSite13 = Location.at("fixtures/src/program_tokenizer.rs", 216, 36);
+const panicSite14 = Location.at("fixtures/src/program_tokenizer.rs", 217, 35);
+const panicSite15 = Location.at("fixtures/src/program_tokenizer.rs", 219, 36);
+const panicSite16 = Location.at("fixtures/src/program_tokenizer.rs", 220, 22);
+const panicSite17 = Location.at("fixtures/src/program_tokenizer.rs", 253, 51);
+const panicSite18 = Location.at("fixtures/src/program_tokenizer.rs", 254, 5);
 type Token = {
 	readonly tag: "Number";
 	0: bigint;
@@ -127,11 +145,11 @@ export function eq(self: Token, other: Token): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Number" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Number" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = I64.PartialEq.eq(__self0, __arg10);
+			v = RefRecord.sharedPartialEq(I64.PartialEq).eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Name" && (__self0_2 = patternValue[0][0], true) && true && patternValue[1].tag === "Name" && (__arg10_2 = patternValue[1][0], true)) {
 			matched = true;
-			v = Str.PartialEq.eq(__self0_2, __arg10_2);
+			v = RefRecord.sharedPartialEq(Str.PartialEq).eq(__self0_2, __arg10_2);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -271,19 +289,19 @@ export function eq2(self: ParseError, other: ParseError): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "UnexpectedCharacter" && (__self0 = patternValue[0].ch, true) && (__self1 = patternValue[0].position, true) && true && patternValue[1].tag === "UnexpectedCharacter" && (__arg10 = patternValue[1].ch, true) && (__arg11 = patternValue[1].position, true)) {
 			matched = true;
-			v = Char.PartialEq.eq(__self0, __arg10) && Usize.PartialEq.eq(__self1, __arg11);
+			v = RefRecord.sharedPartialEq(Char.PartialEq).eq(__self0, __arg10) && RefRecord.sharedPartialEq(Usize.PartialEq).eq(__self1, __arg11);
 		}
 		if (!matched && true && true && patternValue[0].tag === "UnexpectedToken" && (__self0_2 = patternValue[0][0], true) && true && patternValue[1].tag === "UnexpectedToken" && (__arg10_2 = patternValue[1][0], true)) {
 			matched = true;
-			v = Str.PartialEq.eq(__self0_2, __arg10_2);
+			v = RefRecord.sharedPartialEq(Str.PartialEq).eq(__self0_2, __arg10_2);
 		}
 		if (!matched && true && true && patternValue[0].tag === "TrailingToken" && (__self0_3 = patternValue[0][0], true) && true && patternValue[1].tag === "TrailingToken" && (__arg10_3 = patternValue[1][0], true)) {
 			matched = true;
-			v = Str.PartialEq.eq(__self0_3, __arg10_3);
+			v = RefRecord.sharedPartialEq(Str.PartialEq).eq(__self0_3, __arg10_3);
 		}
 		if (!matched && true && true && patternValue[0].tag === "UnknownVariable" && (__self0_4 = patternValue[0][0], true) && true && patternValue[1].tag === "UnknownVariable" && (__arg10_4 = patternValue[1][0], true)) {
 			matched = true;
-			v = Str.PartialEq.eq(__self0_4, __arg10_4);
+			v = RefRecord.sharedPartialEq(Str.PartialEq).eq(__self0_4, __arg10_4);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -455,22 +473,20 @@ function lex(source: string): Result<Token[], ParseError> {
 	let tokens: Token[] = Vec.new() satisfies Token[];
 	let position: number = 0;
 	loop: while (true) {
-		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(position, Vec.len(characters));
-		if (false || ordering === "Less") {
-			const ch: string = Vec.index(characters, position);
+		if (Cmp.lt(Usize.PartialOrd, position, Vec.len(characters))) {
+			const ch: string = Vec.index(characters, position, panicSite0);
 			if (Char.isWhitespace(ch)) {
-				position = Usize.add(position, 1);
+				position = Usize.add(position, 1, panicSite1);
 			} else if (Char.isAsciiDigit(ch)) {
 				const start: number = position;
 				loop2: while (true) {
-					const ordering2: Option<OrderingType> = Usize.PartialOrd.partialCmp(position, Vec.len(characters));
-					if ((false || ordering2 === "Less") && Char.isAsciiDigit(Vec.index(characters, position))) {
-						position = Usize.add(position, 1);
+					if (Cmp.lt(Usize.PartialOrd, position, Vec.len(characters)) && Char.isAsciiDigit(Vec.index(characters, position, panicSite2))) {
+						position = Usize.add(position, 1, panicSite3);
 					} else {
 						break loop2;
 					}
 				}
-				const digits: string = Iter.collectString(Vec.iter(Vec.indexRange(characters, Range.new(start, position))));
+				const digits: string = Iter.collectString(Vec.iter(Vec.indexRange(characters, Range.new(start, position), panicSite4)));
 				const try_: Result<bigint, ParseError> = Result.mapErr(I64.fromStr(digits), (_: ParseIntError): ParseError => {
 					return ({
 						tag: "UnexpectedToken",
@@ -488,16 +504,15 @@ function lex(source: string): Result<Token[], ParseError> {
 			} else if (Char.isAlphabetic(ch) || Char.PartialEq.eq(ch, "_")) {
 				const start2: number = position;
 				loop3: while (true) {
-					const ordering3: Option<OrderingType> = Usize.PartialOrd.partialCmp(position, Vec.len(characters));
-					if ((false || ordering3 === "Less") && (Char.isAlphanumeric(Vec.index(characters, position)) || Char.PartialEq.eq(Vec.index(characters, position), "_"))) {
-						position = Usize.add(position, 1);
+					if (Cmp.lt(Usize.PartialOrd, position, Vec.len(characters)) && (Char.isAlphanumeric(Vec.index(characters, position, panicSite5)) || Char.PartialEq.eq(Vec.index(characters, position, panicSite6), "_"))) {
+						position = Usize.add(position, 1, panicSite7);
 					} else {
 						break loop3;
 					}
 				}
 				Vec.push(tokens, ({
 					tag: "Name",
-					0: Iter.collectString(Vec.iter(Vec.indexRange(characters, Range.new(start2, position))))
+					0: Iter.collectString(Vec.iter(Vec.indexRange(characters, Range.new(start2, position), panicSite8)))
 				} satisfies Token) as Token);
 			} else {
 				let v!: Token;
@@ -539,7 +554,7 @@ function lex(source: string): Result<Token[], ParseError> {
 				}
 				const token: Token = v;
 				Vec.push(tokens, token);
-				position = Usize.add(position, 1);
+				position = Usize.add(position, 1, panicSite9);
 			}
 		} else {
 			break loop;
@@ -669,19 +684,19 @@ export function eq3(self: Expr, other: Expr): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Number" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Number" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = I64.PartialEq.eq(__self0, __arg10);
+			v = RefRecord.sharedPartialEq(I64.PartialEq).eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Variable" && (__self0_2 = patternValue[0][0], true) && true && patternValue[1].tag === "Variable" && (__arg10_2 = patternValue[1][0], true)) {
 			matched = true;
-			v = Str.PartialEq.eq(__self0_2, __arg10_2);
+			v = RefRecord.sharedPartialEq(Str.PartialEq).eq(__self0_2, __arg10_2);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Negate" && (__self0_3 = patternValue[0][0], true) && true && patternValue[1].tag === "Negate" && (__arg10_3 = patternValue[1][0], true)) {
 			matched = true;
-			v = impl13.eq(__self0_3, __arg10_3);
+			v = RefRecord.sharedPartialEq(impl13).eq(__self0_3, __arg10_3);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Binary" && (__self0_4 = patternValue[0].left, true) && (__self1 = patternValue[0].operator, true) && (__self2 = patternValue[0].right, true) && true && patternValue[1].tag === "Binary" && (__arg10_4 = patternValue[1].left, true) && (__arg11 = patternValue[1].operator, true) && (__arg12 = patternValue[1].right, true)) {
 			matched = true;
-			v = impl13.eq(__self0_4, __arg10_4) && impl3.eq(__self1, __arg11) && impl13.eq(__self2, __arg12);
+			v = RefRecord.sharedPartialEq(impl13).eq(__self0_4, __arg10_4) && RefRecord.sharedPartialEq(impl3).eq(__self1, __arg11) && RefRecord.sharedPartialEq(impl13).eq(__self2, __arg12);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -906,7 +921,7 @@ const Parser = {
 	take: function(self: Parser): Option<Token> {
 		const token: Option<Token> = Option.cloned(Vec.get(self.tokens, self.position), impl1);
 		const value: number = Usize.cast(Option.isSome(token), "bool");
-		self.position = Usize.add(self.position, value);
+		self.position = Usize.add(self.position, value, panicSite10);
 		return token;
 	}
 };
@@ -934,7 +949,7 @@ function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomS
 		if (!try_.ok) {
 			return err(try_.error);
 		}
-		return ok(I64.neg(try_.value));
+		return ok(I64.neg(try_.value, panicSite11));
 	}
 	let left!: Expr;
 	let operator!: Token;
@@ -954,15 +969,15 @@ function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomS
 		let matched2: boolean = false;
 		if (!matched2 && true && operator.tag === "Plus") {
 			matched2 = true;
-			return ok(I64.Add.add(leftValue, rightValue));
+			return ok(I64.Add.add(leftValue, rightValue, panicSite12));
 		}
 		if (!matched2 && true && operator.tag === "Minus") {
 			matched2 = true;
-			return ok(I64.sub(leftValue, rightValue));
+			return ok(I64.sub(leftValue, rightValue, panicSite13));
 		}
 		if (!matched2 && true && operator.tag === "Star") {
 			matched2 = true;
-			return ok(I64.Mul.mul(leftValue, rightValue));
+			return ok(I64.Mul.mul(leftValue, rightValue, panicSite14));
 		}
 		if (!matched2 && true && operator.tag === "Slash") {
 			if (I64.PartialEq.eq(rightValue, 0n)) {
@@ -972,11 +987,11 @@ function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomS
 		}
 		if (!matched2 && true && operator.tag === "Slash") {
 			matched2 = true;
-			return ok(I64.div(leftValue, rightValue));
+			return ok(I64.div(leftValue, rightValue, panicSite15));
 		}
 		if (!matched2 && true) {
 			matched2 = true;
-			panicArguments(Fmt.compose(["internal error: entered unreachable code: parser only builds binary operator nodes"], [], []), panicSite0);
+			panicArguments(Fmt.compose(["internal error: entered unreachable code: parser only builds binary operator nodes"], [], []), panicSite16);
 		}
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
@@ -1106,7 +1121,7 @@ export function panicCaseParseError(): undefined {
 		name: "(alloc::string::String, i64)",
 		identity: "b11b939fe053163bfd8cc7b15b932307"
 	}, HashMap.WIDE) satisfies HashMap<string, bigint, RandomState>;
-	const error: ParseError = Result.unwrapErr(calculate("(1 + 2", environment), I64.Debug);
+	const error: ParseError = Result.unwrapErr(calculate("(1 + 2", environment), I64.Debug, panicSite17);
 	let v!: Arguments;
 	const args: [ParseError] = [error] satisfies [ParseError];
 	const args2: Argument[] = [Fmt.arg(args[0], impl8.fmt)] satisfies Argument[];
@@ -1121,5 +1136,5 @@ export function panicCaseParseError(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, panicSite1);
+	panicArguments(v, panicSite18);
 }

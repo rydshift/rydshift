@@ -1,10 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Str, Fmt, format, print, Vec, some, panicLiteral, Iter } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Str, Fmt, format, print, Vec, Cmp, some, panicLiteral, Iter, Location } from "@rydshift/mirror";
+import type { Option, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/simple_examples.rs", 2, 5);
+const panicSite1 = Location.at("fixtures/src/simple_examples.rs", 42, 49);
 export function add(a: number, b: number): number {
-	return I32.Add.add(a, b);
+	return I32.Add.add(a, b, panicSite0);
 }
 export type Person = {
 	name: string;
@@ -60,13 +63,12 @@ export function processNumbers(numbers: number[]): number[] {
 		let x!: number;
 		const patternValue = parameter;
 		x = patternValue, true;
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(x, 0);
-		return false || ordering === "Greater";
+		return Cmp.gt(I32.PartialOrd, x, 0);
 	}), (parameter2: number): number => {
 		let x2!: number;
 		const patternValue2 = parameter2;
 		x2 = patternValue2, true;
-		return I32.Mul.mul(x2, 2);
+		return I32.Mul.mul(x2, 2, panicSite1);
 	}));
 }
 export function main(): undefined {

@@ -1,34 +1,41 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Str, Fmt, Closure, print, Vec, unwinding, Tuple } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Str, Fmt, Closure, print, Vec, unwinding, Tuple, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/trait_bounds.rs", 9, 9);
+const panicSite1 = Location.at("fixtures/src/trait_bounds.rs", 20, 5);
+const panicSite2 = Location.at("fixtures/src/trait_bounds.rs", 25, 34);
+const panicSite3 = Location.at("fixtures/src/trait_bounds.rs", 30, 13);
+const panicSite4 = Location.at("fixtures/src/trait_bounds.rs", 36, 9);
+const panicSite5 = Location.at("fixtures/src/trait_bounds.rs", 42, 13);
 export function addThree<
 	Self,
 	T
 >(a: T, b: T, c: T, dictionary2: {
-	readonly add: (left: T, right: T) => T;
+	readonly add: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary3: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, dictionary5: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }, dictionary6: {
 	"addThree"(arg0: T, arg1: T, arg2: T): T;
 }, drop0?: (value: Self) => void): T {
-	return dictionary2.add(dictionary2.add(dictionary3.clone(a), dictionary3.clone(b)), dictionary3.clone(c));
+	return dictionary2.add(dictionary2.add(dictionary3.clone(a), dictionary3.clone(b), panicSite0), dictionary3.clone(c), panicSite0);
 }
 export function impl0<T>(dictionary0: {
-	readonly add: (left: T, right: T) => T;
+	readonly add: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, dictionary3: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, dictionary4: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }): {
@@ -65,7 +72,7 @@ function twice<F extends () => number>(next: F, drop0?: (value: F) => void): num
 	{
 		let unwound = false;
 		try {
-			return I32.Add.add(next(), next());
+			return I32.Add.add(next(), next(), panicSite1);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -101,7 +108,7 @@ export function main(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [number] = [apply<(arg0: number) => number>((value: number): number => {
-		return I32.Mul.mul(value, 2);
+		return I32.Mul.mul(value, 2, panicSite2);
 	}, 21)] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
@@ -119,7 +126,7 @@ export function main(): undefined {
 	let count: number = 0;
 	let v3!: Arguments;
 	const args5: [number] = [twice<() => number>((): number => {
-		count = I32.add(count, 1);
+		count = I32.add(count, 1, panicSite3);
 		return count;
 	})] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
@@ -142,7 +149,7 @@ export function main(): undefined {
 	] satisfies number[];
 	loop: for (const item of Vec.iterMut(numbers)) {
 		const number_: Ref<number> = item;
-		number_.v = I32.mul(number_.v, 10);
+		number_.v = I32.mul(number_.v, 10, panicSite4);
 	}
 	let v4!: Arguments;
 	const args7: [number[], string] = [numbers, Str.pushStr("a", "b")] satisfies [number[], string];
@@ -177,7 +184,7 @@ export function main(): undefined {
 	let total: number = 0;
 	const make = (total2: number): Remade<() => number> => {
 		return Closure.remade((): number => {
-			total2 = I32.add(total2, 5);
+			total2 = I32.add(total2, 5, panicSite5);
 			return total2;
 		}, (): Remade<() => number> => {
 			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([total2]);

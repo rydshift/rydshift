@@ -8,20 +8,30 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::cmp::CmpFunction;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{CallerLocation, SpanId};
 
 use super::super::TsCodegen;
 use super::super::runtime::ordering::OrderingMethod;
+
+/// The proofs a comparison is handed, and the location it hands a record's method that an impl
+/// may track its caller by.
+#[derive(Clone, Copy)]
+pub(crate) struct ComparisonCall<'c> {
+    pub impls: &'c [Proof],
+    pub caller: Option<CallerLocation>,
+    pub site: Option<CallerLocation>,
+}
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn comparison_std_call(
         &self,
         function: CmpFunction,
-        impls: &[Proof],
+        call: ComparisonCall<'_>,
         arguments: &[&Expression],
         values: std::vec::IntoIter<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
+        let impls = call.impls;
         match function {
             CmpFunction::DiscriminantValue => self.discriminant_value(arguments, values, span),
             CmpFunction::OrderingThen => self.ordering_then(values),
@@ -37,17 +47,31 @@ impl<'a> TsCodegen<'_, 'a> {
             | CmpFunction::Min
             | CmpFunction::MinMethod
             | CmpFunction::MaxMethod
-            | CmpFunction::Clamp => self.ord_choice(function, impls, arguments, values, span),
+            | CmpFunction::Clamp => self.ord_choice(function, call, arguments, values, span),
             CmpFunction::PartialLt
             | CmpFunction::PartialLe
             | CmpFunction::PartialGt
-            | CmpFunction::PartialGe => self.partial_ord(function, impls, arguments, values, span),
+            | CmpFunction::PartialGe => self.partial_ord(function, call, arguments, values, span),
             CmpFunction::PartialEq | CmpFunction::PartialNe => {
-                self.partial_eq(function, impls, arguments, values, span)
+                self.partial_eq(function, call, arguments, values, span)
             }
-            CmpFunction::PartialCmp => self.partial_cmp(impls, arguments, values, span),
+            CmpFunction::PartialCmp => self.partial_cmp(call, arguments, values, span),
             CmpFunction::OrdCmp => self.ord_cmp(impls, arguments, values, span),
         }
+    }
+
+    /// The location a comparison hands the record of `trait_id`'s method, where it hands one.
+    fn comparison_location(
+        &self,
+        call: ComparisonCall<'_>,
+        trait_id: TraitId,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let proof = call
+            .impls
+            .iter()
+            .find(|proof| proof.trait_ref.trait_id == trait_id)?;
+        self.handed_caller(self.record_caller(proof, call.caller, call.site), span)
     }
 
     fn comparison_record(

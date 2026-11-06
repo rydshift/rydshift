@@ -18,39 +18,42 @@ use crate::runtime::records::RecordParameter;
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn std_record_type(&self, bound: &TraitRef) -> TSType<'a> {
         let self_ty = &bound.self_ty;
-        let binary = |method: TraitMethod, output: Type| {
+        // A method an impl may track its caller by takes where it is called last.
+        let binary = |method: TraitMethod, output: Type, located: bool| {
+            let mut params = vec![
+                JsParam {
+                    name: RecordParameter::Left.as_str().to_string(),
+                    ty: Some(self.compile_type(self_ty)),
+                    optional: false,
+                },
+                JsParam {
+                    name: RecordParameter::Right.as_str().to_string(),
+                    ty: Some(self.compile_type(bound.arguments.first().unwrap_or(self_ty))),
+                    optional: false,
+                },
+            ];
+            params.extend(located.then(|| self.location_param()));
             self.js.ty_object(vec![(
                 method.as_str().to_string(),
-                self.js.ty_function(
-                    vec![
-                        JsParam {
-                            name: RecordParameter::Left.as_str().to_string(),
-                            ty: Some(self.compile_type(self_ty)),
-                            optional: false,
-                        },
-                        JsParam {
-                            name: RecordParameter::Right.as_str().to_string(),
-                            ty: Some(self.compile_type(bound.arguments.first().unwrap_or(self_ty))),
-                            optional: false,
-                        },
-                    ],
-                    self.compile_type(&output),
-                ),
+                self.js.ty_function(params, self.compile_type(&output)),
                 true,
             )])
         };
         match bound.trait_id {
             TraitId::Std(StdTrait::Clone | StdTrait::Copy) => {
-                self.unary_record(TraitMethod::Clone, self_ty, self_ty)
+                self.unary_record(TraitMethod::Clone, self_ty, self_ty, true)
             }
-            TraitId::Std(StdTrait::PartialEq) => binary(TraitMethod::Eq, Type::Bool),
+            TraitId::Std(StdTrait::PartialEq) => binary(TraitMethod::Eq, Type::Bool, true),
             TraitId::Std(StdTrait::PartialOrd) => binary(
                 TraitMethod::PartialCmp,
                 Type::Std(StdType::Option, vec![Type::Std(StdType::Ordering, vec![])]),
+                true,
             ),
-            TraitId::Std(StdTrait::Ord) => {
-                binary(TraitMethod::Cmp, Type::Std(StdType::Ordering, vec![]))
-            }
+            TraitId::Std(StdTrait::Ord) => binary(
+                TraitMethod::Cmp,
+                Type::Std(StdType::Ordering, vec![]),
+                false,
+            ),
             TraitId::Std(StdTrait::Default) => self.js.ty_object(vec![(
                 TraitMethod::Default.as_str().to_string(),
                 self.js.ty_function(Vec::new(), self.compile_type(self_ty)),
@@ -60,11 +63,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 TraitMethod::From,
                 bound.arguments.first().unwrap_or(self_ty),
                 self_ty,
+                false,
             ),
             TraitId::Std(StdTrait::Into) => self.unary_record(
                 TraitMethod::Into,
                 self_ty,
                 bound.arguments.first().unwrap_or(self_ty),
+                false,
             ),
             // The conversion gives a `Result` of the converted value or the impl's `Error`.
             TraitId::Std(StdTrait::TryFrom) => {
@@ -76,6 +81,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     TraitMethod::TryFrom,
                     bound.arguments.first().unwrap_or(self_ty),
                     &Type::Std(StdType::Result, vec![self_ty.clone(), error]),
+                    false,
                 )
             }
             TraitId::Std(StdTrait::TryInto) => {
@@ -88,6 +94,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     TraitMethod::TryInto,
                     self_ty,
                     &Type::Std(StdType::Result, vec![target, error]),
+                    false,
                 )
             }
             TraitId::Std(StdTrait::FromStr) => {
@@ -99,16 +106,18 @@ impl<'a> TsCodegen<'_, 'a> {
                     TraitMethod::FromStr,
                     &Type::Str,
                     &Type::Std(StdType::Result, vec![self_ty.clone(), error]),
+                    false,
                 )
             }
             TraitId::Std(StdTrait::Binary(op)) => match TraitMethod::of_binary(op) {
-                Some(method) => binary(method, self.projection_output(bound)),
+                Some(method) => binary(method, self.projection_output(bound), true),
                 None => self.js.ty_never(),
             },
             TraitId::Std(StdTrait::Unary(op)) => self.unary_record(
                 TraitMethod::of_unary(op),
                 self_ty,
                 &self.projection_output(bound),
+                true,
             ),
             // The target is a mutable borrow of `Self`: a reference object for a value-like
             // type and the object itself otherwise, and either for a type parameter. A method
@@ -132,6 +141,7 @@ impl<'a> TsCodegen<'_, 'a> {
                                 ),
                                 optional: false,
                             },
+                            self.location_param(),
                         ],
                         self.js.ty_undefined(),
                     )])
@@ -139,7 +149,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.js.ty_never(),
             },
             TraitId::Std(StdTrait::Index) => {
-                binary(TraitMethod::Index, self.projection_output(bound))
+                binary(TraitMethod::Index, self.projection_output(bound), true)
             }
             TraitId::Std(StdTrait::IndexMut) => self.index_mut_record_type(bound),
             TraitId::Std(StdTrait::Fmt(
@@ -304,6 +314,7 @@ impl<'a> TsCodegen<'_, 'a> {
                                 ty: Some(self.compile_type(&context)),
                                 optional: false,
                             },
+                            self.location_param(),
                         ],
                         self.compile_type(&Type::Std(StdType::Poll, vec![output])),
                     ),
@@ -357,11 +368,13 @@ impl<'a> TsCodegen<'_, 'a> {
                         })),
                     }],
                 ),
+                false,
             ),
             TraitId::Std(StdTrait::ToString) => self.unary_record(
                 TraitMethod::ToString,
                 self_ty,
                 &Type::Std(StdType::String, Vec::new()),
+                false,
             ),
             TraitId::Std(StdTrait::ToOwned) => self.unary_record(
                 TraitMethod::ToOwned,
@@ -370,6 +383,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     trait_ref: Box::new(bound.clone()),
                     associated: AssociatedTypeId::Std(StdAssociatedType::Owned),
                 },
+                false,
             ),
             // The method borrows `Self` and gives a borrow of the type it views it as. A mutable
             // borrow of a type parameter is a reference object or the value, so the method is a
@@ -419,17 +433,24 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    fn unary_record(&self, method: TraitMethod, input: &Type, output: &Type) -> TSType<'a> {
+    /// The record type of a one-operand method; one an impl may track its caller by takes where
+    /// it is called last.
+    fn unary_record(
+        &self,
+        method: TraitMethod,
+        input: &Type,
+        output: &Type,
+        located: bool,
+    ) -> TSType<'a> {
+        let mut params = vec![JsParam {
+            name: RecordParameter::Value.as_str().to_string(),
+            ty: Some(self.compile_type(input)),
+            optional: false,
+        }];
+        params.extend(located.then(|| self.location_param()));
         self.js.ty_object(vec![(
             method.as_str().to_string(),
-            self.js.ty_function(
-                vec![JsParam {
-                    name: RecordParameter::Value.as_str().to_string(),
-                    ty: Some(self.compile_type(input)),
-                    optional: false,
-                }],
-                self.compile_type(output),
-            ),
+            self.js.ty_function(params, self.compile_type(output)),
             true,
         )])
     }

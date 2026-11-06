@@ -1,4 +1,7 @@
 import { LITERAL, panic } from "../../lang/panic.ts";
+import type { Location } from "../../lang/location.ts";
+import { stdLocations } from "../../lang/std-locations.ts";
+import { nextPowerOfTwoAt } from "./sites.ts";
 import { TryFromIntError } from "./errors.ts";
 import type { Integer } from "./spec.ts";
 import { bigintValue, bounded, bytesOf, checked, exponential, fromBytes, inRange, ord, panicking, parse, represented, unsignedRepresented, wrapped } from "./representation.ts";
@@ -17,13 +20,10 @@ export function max<T extends Integer>(spec: IntegerState<T>, left: T, right: T)
   return bigintValue(spec, left) >= bigintValue(spec, right) ? left : right;
 }
 
+/** `Ord::clamp`'s default, which an integer keeps: its bounds are asserted in the library. */
 export function clamp<T extends Integer>(spec: IntegerState<T>, value: T, minimum: T, maximum: T): T {
   if (bigintValue(spec, minimum) > bigintValue(spec, maximum)) {
-    panic(
-      `min > max, or either was NaN. min = ${bigintValue(spec, minimum)}, max = ${
-        bigintValue(spec, maximum)
-      }`,
-    );
+    panic("assertion failed: min <= max", LITERAL, "report", stdLocations().library.ordClampDefault);
   }
   return bigintValue(spec, value) < bigintValue(spec, minimum)
     ? minimum
@@ -55,7 +55,7 @@ export function isMultipleOf<T extends Integer>(spec: IntegerState<T>, value: T,
 export function nextPowerOfTwo<T extends Integer>(spec: IntegerState<T>, value: T): T {
   const raw = bigintValue(spec, value);
   if (raw <= 1n) return represented(spec, 1n);
-  return panicking(spec, 1n << BigInt((raw - 1n).toString(2).length), "add");
+  return panicking(spec, 1n << BigInt((raw - 1n).toString(2).length), "add", nextPowerOfTwoAt(spec.kind));
 }
 
 export function checkedNextPowerOfTwo<T extends Integer>(spec: IntegerState<T>, value: T): T | null {
@@ -70,9 +70,9 @@ export function wrappingNextPowerOfTwo<T extends Integer>(spec: IntegerState<T>,
   return wrapped(spec, 1n << BigInt((raw - 1n).toString(2).length));
 }
 
-export function isqrt<T extends Integer>(spec: IntegerState<T>, value: T): T {
+export function isqrt<T extends Integer>(spec: IntegerState<T>, value: T, at?: Location): T {
   const raw = bigintValue(spec, value);
-  if (raw < 0n) panic("argument of integer square root cannot be negative", LITERAL);
+  if (raw < 0n) panic("argument of integer square root cannot be negative", LITERAL, "report", at);
   if (raw < 2n) return represented(spec, raw);
   let result = 1n << BigInt(Math.ceil(raw.toString(2).length / 2));
   let next = (result + raw / result) >> 1n;
@@ -96,11 +96,11 @@ export function checkedIsqrt<T extends Integer>(spec: IntegerState<T>, value: T)
   return represented(spec, result);
 }
 
-export function ilog<T extends Integer>(spec: IntegerState<T>, value: T, base: T): number {
+export function ilog<T extends Integer>(spec: IntegerState<T>, value: T, base: T, at?: Location): number {
   let raw = bigintValue(spec, value);
   const radix = bigintValue(spec, base);
-  if (raw <= 0n) panic("argument of integer logarithm must be positive", LITERAL);
-  if (radix <= 1n) panic("base of integer logarithm must be at least 2", LITERAL);
+  if (raw <= 0n) panic("argument of integer logarithm must be positive", LITERAL, "report", at);
+  if (radix <= 1n) panic("base of integer logarithm must be at least 2", LITERAL, "report", at);
   let result = 0;
   while (raw >= radix) {
     raw /= radix;
@@ -109,22 +109,22 @@ export function ilog<T extends Integer>(spec: IntegerState<T>, value: T, base: T
   return result;
 }
 
-export function ilog2<T extends Integer>(spec: IntegerState<T>, value: T): number {
+export function ilog2<T extends Integer>(spec: IntegerState<T>, value: T, at?: Location): number {
   const raw = bigintValue(spec, value);
-  if (raw <= 0n) panic("argument of integer logarithm must be positive", LITERAL);
+  if (raw <= 0n) panic("argument of integer logarithm must be positive", LITERAL, "report", at);
   return raw.toString(2).length - 1;
 }
 
-export function ilog10<T extends Integer>(spec: IntegerState<T>, value: T): number {
+export function ilog10<T extends Integer>(spec: IntegerState<T>, value: T, at?: Location): number {
   const raw = bigintValue(spec, value);
-  if (raw <= 0n) panic("argument of integer logarithm must be positive", LITERAL);
+  if (raw <= 0n) panic("argument of integer logarithm must be positive", LITERAL, "report", at);
   return raw.toString().length - 1;
 }
 
-export function checkedIlog<T extends Integer>(spec: IntegerState<T>, value: T, base: T): number | null {
+export function checkedIlog<T extends Integer>(spec: IntegerState<T>, value: T, base: T, at?: Location): number | null {
   let raw = bigintValue(spec, value);
   const radix = bigintValue(spec, base);
-  if (radix <= 1n) panic("base of integer logarithm must be at least 2", LITERAL);
+  if (radix <= 1n) panic("base of integer logarithm must be at least 2", LITERAL, "report", at);
   if (raw <= 0n) return null;
   let result = 0;
   while (raw >= radix) {

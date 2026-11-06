@@ -1,4 +1,5 @@
-import { panic } from "../lang/panic.ts";
+import { FORMATTED, panic } from "../lang/panic.ts";
+import type { Location } from "../lang/location.ts";
 
 /**
  * The positions of a slice a range names: any of Rust's ranges, which the runtime's range
@@ -17,12 +18,12 @@ export interface SliceRange {
  * Rust's `slice_index_fail`: what indexing a slice of `length` from `start` to `end` says when
  * it cannot, checking the start, the end and their order in that order.
  */
-export function sliceIndexFail(start: number, end: number, length: number): never {
-	if (start > length) panic(`range start index ${start} out of range for slice of length ${length}`);
-	if (end > length) panic(`range end index ${end} out of range for slice of length ${length}`);
-	if (start > end) panic(`slice index starts at ${start} but ends at ${end}`);
+export function sliceIndexFail(start: number, end: number, length: number, at?: Location): never {
+	if (start > length) panic(`range start index ${start} out of range for slice of length ${length}`, FORMATTED, "report", at);
+	if (end > length) panic(`range end index ${end} out of range for slice of length ${length}`, FORMATTED, "report", at);
+	if (start > end) panic(`slice index starts at ${start} but ends at ${end}`, FORMATTED, "report", at);
 	// An inclusive range that ends at the length.
-	return panic(`range end index ${end} out of range for slice of length ${length}`);
+	return panic(`range end index ${end} out of range for slice of length ${length}`, FORMATTED, "report", at);
 }
 
 /**
@@ -45,9 +46,9 @@ export function indexedBounds(range: SliceRange, length: number): { read: boolea
 }
 
 /** The positions `slice[range]` reads, or its panic. */
-export function indexedRange(range: SliceRange, length: number): [number, number] {
+export function indexedRange(range: SliceRange, length: number, at?: Location): [number, number] {
 	const { read, start, end } = indexedBounds(range, length);
-	return read ? [start, end] : sliceIndexFail(start, end, length);
+	return read ? [start, end] : sliceIndexFail(start, end, length, at);
 }
 
 /** The positions `slice.get(range)` reads, or none where indexing would panic. */
@@ -77,7 +78,7 @@ function boundedRange(range: SliceRange, length: number): { read: boolean; start
 }
 
 /** `slice::range`, which `drain`, `splice` and their kin check a range by, or its panic. */
-export function sliceRange(range: SliceRange, length: number): [number, number] {
+export function sliceRange(range: SliceRange, length: number, at?: Location): [number, number] {
 	const { read, start, end } = boundedRange(range, length);
-	return read ? [start, end] : sliceIndexFail(start, end, length);
+	return read ? [start, end] : sliceIndexFail(start, end, length, at);
 }

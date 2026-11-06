@@ -1,8 +1,26 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, F64, Bool, Char, Str, Fmt, format, print, Vec, some, panicLiteral, unwinding, Option, Result, Tuple, ref, deref, Rc, RangeFull, Iter, Future, Waker, Context } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Poll, ArrayIter, MapIter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, F64, Bool, Char, Str, Fmt, format, print, Vec, Cmp, some, panicLiteral, unwinding, Option, Result, Tuple, ref, RefRecord, deref, Rc, RangeFull, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Poll, ArrayIter, MapIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_bounds.rs", 21, 33);
+const panicSite1 = Location.at("fixtures/src/std_bounds.rs", 50, 9);
+const panicSite2 = Location.at("fixtures/src/std_bounds.rs", 65, 5);
+const panicSite3 = Location.at("fixtures/src/std_bounds.rs", 90, 24);
+const panicSite4 = Location.at("fixtures/src/std_bounds.rs", 108, 13);
+const panicSite5 = Location.at("fixtures/src/std_bounds.rs", 109, 13);
+const panicSite6 = Location.at("fixtures/src/std_bounds.rs", 114, 36);
+const panicSite7 = Location.at("fixtures/src/std_bounds.rs", 122, 13);
+const panicSite8 = Location.at("fixtures/src/std_bounds.rs", 155, 20);
+const panicSite9 = Location.at("fixtures/src/std_bounds.rs", 156, 20);
+const panicSite10 = Location.at("fixtures/src/std_bounds.rs", 164, 13);
+const panicSite11 = Location.at("fixtures/src/std_bounds.rs", 165, 13);
+const panicSite12 = Location.at("fixtures/src/std_bounds.rs", 187, 9);
+const panicSite13 = Location.at("fixtures/src/std_bounds.rs", 197, 20);
+const panicSite14 = Location.at("fixtures/src/std_bounds.rs", 218, 53);
+const panicSite15 = Location.at("fixtures/src/std_bounds.rs", 222, 5);
+const panicSite16 = Location.at("fixtures/src/std_bounds.rs", 228, 5);
 function dropGlue0(value: Rc<string>): void {
 	Rc.drop(value);
 }
@@ -89,7 +107,7 @@ function named<T>(value: T, dictionary1: {
 	}
 }
 function pinned<F>(future: F, dictionary1: {
-	readonly poll: (value: F | (F | Ref<F>), right: Context) => Poll<number>;
+	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<number>;
 } & {
 	readonly Output_drop?: ((value: number) => void) | undefined;
 }, drop0?: (value: F) => void): Option<number> {
@@ -101,7 +119,7 @@ function pinned<F>(future: F, dictionary1: {
 				return future;
 			}, (value: F) => {
 				future = value;
-			}), context);
+			}), context, panicSite0);
 			let matched: boolean = false;
 			let value2!: number;
 			if (!matched && true && patternValue.tag === "Ready" && (value2 = patternValue[0], true)) {
@@ -208,7 +226,7 @@ function isKey<K>(key: K, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Str.PartialEq.eq(dictionary1.borrow(key), "key");
+			return RefRecord.sharedPartialEq(Str.PartialEq).eq(dictionary1.borrow(key), "key");
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -280,7 +298,7 @@ function bump<T>(values: T, dictionary1: {
 				values = value;
 			})));
 			if (true && patternValue !== null && (first = patternValue, true)) {
-				first.v = I32.add(first.v, 1);
+				first.v = I32.add(first.v, 1, panicSite1);
 			}
 			live = false;
 			return values;
@@ -381,7 +399,7 @@ function doubled<T>(value: T, dictionary1: {
 			}, (value2: T) => {
 				value = value2;
 			}));
-			place.v = I32.mul(place.v, 2);
+			place.v = I32.mul(place.v, 2, panicSite2);
 			return dictionary2.borrow(value);
 		} catch (thrown) {
 			unwound = true;
@@ -513,7 +531,7 @@ function backwards<I>(values: I, dictionary1: {
 				let unwound = false;
 				try {
 					s = (value: number): number => {
-						return I32.Mul.mul(value, 10);
+						return I32.Mul.mul(value, 10, panicSite3);
 					};
 					live2 = false;
 				} catch (thrown) {
@@ -602,14 +620,13 @@ type Span = {
 	high: number;
 };
 export function next(self: Span): Option<number> {
-	const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(self.low, self.high);
-	return Option.boolThen(false || ordering === "Less", (): number => {
-		self.low = I32.add(self.low, 1);
-		return I32.sub(self.low, 1);
+	return Option.boolThen(Cmp.lt(I32.PartialOrd, self.low, self.high), (): number => {
+		self.low = I32.add(self.low, 1, panicSite4);
+		return I32.sub(self.low, 1, panicSite5);
 	});
 }
 export function sizeHint(self: Span): [number, Option<number>] {
-	const left: number = Result.unwrapOr(Usize.tryCast(I32.sub(self.high, self.low), "i32"), 0);
+	const left: number = Result.unwrapOr(Usize.tryCast(I32.sub(self.high, self.low, panicSite6), "i32"), 0);
 	return [left, some(left)] satisfies [number, Option<number>];
 }
 export const impl2 = {
@@ -621,9 +638,8 @@ export const impl2 = {
 	}
 };
 export function nextBack(self: Span): Option<number> {
-	const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(self.low, self.high);
-	return Option.boolThen(false || ordering === "Less", (): number => {
-		self.high = I32.sub(self.high, 1);
+	return Option.boolThen(Cmp.lt(I32.PartialOrd, self.low, self.high), (): number => {
+		self.high = I32.sub(self.high, 1, panicSite7);
 		return self.high;
 	});
 }
@@ -782,8 +798,8 @@ export function sum<I>(values: I, dictionary1: {
 					s = impl6.default();
 					s2 = (ledger: Ledger, value: number): Ledger => {
 						return {
-							count: I32.Add.add(ledger.count, 1),
-							total: I32.Add.add(ledger.total, value)
+							count: I32.Add.add(ledger.count, 1, panicSite8),
+							total: I32.Add.add(ledger.total, value, panicSite9)
 						} satisfies Ledger;
 					};
 					live2 = false;
@@ -870,8 +886,8 @@ export function extend<
 				try {
 					loop: for (const item of Iter.fromRecord(iterator, dictionary1.intoIter_0)) {
 						const value: number = item;
-						self.count = I32.add(self.count, 1);
-						self.total = I32.add(self.total, value);
+						self.count = I32.add(self.count, 1, panicSite10);
+						self.total = I32.add(self.total, value, panicSite11);
 					}
 				} catch (thrown) {
 					unwound = true;
@@ -987,8 +1003,8 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<number>] = [pinned(Future.ready(3), { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-		return Future.Future.poll(value, deref(right));
+	const args7: [Option<number>] = [pinned(Future.ready(3), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+		return Future.Future.poll(value, deref(right), at);
 	} })] satisfies [Option<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
@@ -1009,9 +1025,9 @@ export function main(): undefined {
 		return value;
 	} }), length<string>("de", { asRef: (value: string) => {
 		return value;
-	} })), length<string>(held, { asRef: (value: string) => {
+	} }), panicSite12), length<string>(held, { asRef: (value: string) => {
 		return value;
-	} }))] satisfies [number];
+	} }), panicSite12)] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -1108,9 +1124,9 @@ export function main(): undefined {
 		return value;
 	} }), total<number[]>([4, 5] satisfies number[], { borrow: (value: number[]) => {
 		return value;
-	} })), total<number[]>(boxed, { borrow: (value: number[]) => {
+	} }), panicSite13), total<number[]>(boxed, { borrow: (value: number[]) => {
 		return value;
-	} }))] satisfies [number];
+	} }), panicSite13)] satisfies [number];
 	const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -1443,7 +1459,7 @@ export function main(): undefined {
 	let v19!: Arguments;
 	const args37: [string, number[]] = [owned("text", { toOwned: (value: string) => {
 		return value;
-	} }), owned(Vec.indexRange([1, 2] satisfies number[], RangeFull.new()), { toOwned: (value: number[]) => {
+	} }), owned(Vec.indexRange([1, 2] satisfies number[], RangeFull.new(), panicSite14), { toOwned: (value: number[]) => {
 		return Vec.toVec(value, I32.Clone);
 	} })] satisfies [string, number[]];
 	const args38: Argument[] = [Fmt.arg(args37[0], Str.Display.fmt), Fmt.arg(args37[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -1477,7 +1493,7 @@ export function main(): undefined {
 	let made: Tally = owned(original, { toOwned: (value: Tally) => {
 		return impl0.clone(value);
 	} });
-	made.count = I32.add(made.count, 1);
+	made.count = I32.add(made.count, 1, panicSite15);
 	let cloned: Tally = impl0.clone(original);
 	cloned.count = 10;
 	let v20!: Arguments;
@@ -1534,7 +1550,7 @@ export function main(): undefined {
 	print(v20);
 	const tallies: Tally[] = [{ count: 3 } satisfies Tally] satisfies Tally[];
 	let gathered: Tally[] = Vec.Clone(impl0).clone(tallies);
-	Vec.indexMut(gathered, 0).v.count = 4;
+	Vec.indexMut(gathered, 0, panicSite16).v.count = 4;
 	let v21!: Arguments;
 	const args41: [Tally[], Tally[]] = [tallies, gathered] satisfies [Tally[], Tally[]];
 	const args42: Argument[] = [Fmt.arg(args41[0], Vec.Debug(impl1).fmt), Fmt.arg(args41[1], Vec.Debug(impl1).fmt)] satisfies Argument[];

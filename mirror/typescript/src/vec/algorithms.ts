@@ -1,6 +1,8 @@
 import type { Clone, Ord, PartialEq } from "../lang/traits.ts";
 import type { Ordering } from "../cmp/index.ts";
 import { LITERAL, panic, unwinding } from "../lang/panic.ts";
+import type { Location } from "../lang/location.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 import { dropEach } from "./element.ts";
 import { type ArrayIter, Iter } from "../iter/iter.ts";
 import { extendFromSlice } from "./basics.ts";
@@ -55,9 +57,10 @@ export function swap<T>(
   values: Slice<T>,
   left: number,
   right: number,
+  at?: Location,
 ): undefined {
-  const leftValue = checked(values, left);
-  const rightValue = checked(values, right);
+  const leftValue = checked(values, left, at);
+  const rightValue = checked(values, right, at);
   set(values, left, rightValue);
   set(values, right, leftValue);
 }
@@ -85,7 +88,7 @@ export function fillWith<T>(values: Slice<T>, makeValue: () => T, dropValue?: (v
 }
 
 export function rotateLeft<T>(values: Slice<T>, amount: number): undefined {
-  if (amount > length(values)) panic(`mid > len`, LITERAL);
+  if (amount > length(values)) panic("assertion failed: mid <= self.len()", LITERAL, "report", stdLocations().slices.rotateLeft);
   const copy = arrayOf(values).slice();
   for (let index = 0; index < copy.length; index += 1) {
     const value = copy[(index + amount) % copy.length];
@@ -94,12 +97,12 @@ export function rotateLeft<T>(values: Slice<T>, amount: number): undefined {
 }
 
 export function rotateRight<T>(values: Slice<T>, amount: number): undefined {
-  if (amount > length(values)) panic(`mid > len`, LITERAL);
+  if (amount > length(values)) panic("assertion failed: k <= self.len()", LITERAL, "report", stdLocations().library.sliceRotateRight);
   if (length(values) !== 0) rotateLeft(values, length(values) - amount);
 }
 
-export function windows<T>(values: Slice<T>, size: number): ArrayIter<T[]> {
-  if (size === 0) panic("window size must be non-zero");
+export function windows<T>(values: Slice<T>, size: number, at?: Location): ArrayIter<T[]> {
+  if (size === 0) panic("window size must be non-zero", LITERAL, "report", at);
   const result: T[][] = [];
   for (let index = 0; index + size <= length(values); index += 1) {
     result.push(arrayOf(values).slice(index, index + size));
@@ -107,8 +110,8 @@ export function windows<T>(values: Slice<T>, size: number): ArrayIter<T[]> {
   return of(result);
 }
 
-export function chunks<T>(values: Slice<T>, size: number): ArrayIter<T[]> {
-  if (size === 0) panic("chunk size must be non-zero", LITERAL);
+export function chunks<T>(values: Slice<T>, size: number, at?: Location): ArrayIter<T[]> {
+  if (size === 0) panic("chunk size must be non-zero", LITERAL, "report", at);
   const result: T[][] = [];
   const array = arrayOf(values);
   for (let index = 0; index < array.length; index += size) {
@@ -117,8 +120,8 @@ export function chunks<T>(values: Slice<T>, size: number): ArrayIter<T[]> {
   return of(result);
 }
 
-export function chunksExact<T>(values: Slice<T>, size: number): ArrayIter<T[]> {
-  if (size === 0) panic("chunk size must be non-zero", LITERAL);
+export function chunksExact<T>(values: Slice<T>, size: number, at?: Location): ArrayIter<T[]> {
+  if (size === 0) panic("chunk size must be non-zero", LITERAL, "report", at);
   const result: T[][] = [];
   const array = arrayOf(values);
   for (let index = 0; index + size <= array.length; index += size) {

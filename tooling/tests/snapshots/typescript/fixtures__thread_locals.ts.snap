@@ -1,8 +1,17 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, U64, Usize, Fmt, print, LocalKey, Vec, unwinding, Result, Cell, RefCell, BorrowRef, AccessError } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, U64, Usize, Fmt, print, LocalKey, Vec, unwinding, Result, Cell, RefCell, BorrowRef, AccessError, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/thread_locals.rs", 34, 28);
+const panicSite1 = Location.at("fixtures/src/thread_locals.rs", 39, 36);
+const panicSite2 = Location.at("fixtures/src/thread_locals.rs", 42, 21);
+const panicSite3 = Location.at("fixtures/src/thread_locals.rs", 43, 9);
+const panicSite4 = Location.at("fixtures/src/thread_locals.rs", 53, 23);
+const panicSite5 = Location.at("fixtures/src/thread_locals.rs", 54, 13);
+const panicSite6 = Location.at("fixtures/src/thread_locals.rs", 63, 34);
+const panicSite7 = Location.at("fixtures/src/thread_locals.rs", 70, 35);
 var COUNTERCell: {
 	v: LocalKey<Cell<number>>;
 } | undefined;
@@ -148,7 +157,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	LocalKey.update(COUNTER(), (value: number): number => {
-		return U32.Mul.mul(value, 3);
+		return U32.Mul.mul(value, 3, panicSite0);
 	});
 	let v5!: Arguments;
 	const args9: [number] = [LocalKey.get(COUNTER())] satisfies [number];
@@ -196,7 +205,7 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	const tried: Result<number, AccessError> = LocalKey.tryWith(COUNTER(), (counter: Cell<number>): number => {
-		return U32.Add.add(Cell.get(counter), 1);
+		return U32.Add.add(Cell.get(counter), 1, panicSite1);
 	});
 	let v8!: Arguments;
 	const args15: [Result<number, AccessError>] = [tried] satisfies [Result<number, AccessError>];
@@ -214,8 +223,8 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	const doubled: number = LocalKey.with(COUNTER(), (counter2: Cell<number>): number => {
-		Cell.set(counter2, U32.Add.add(Cell.get(counter2), 4));
-		return U32.Mul.mul(Cell.get(counter2), 2);
+		Cell.set(counter2, U32.Add.add(Cell.get(counter2), 4, panicSite2));
+		return U32.Mul.mul(Cell.get(counter2), 2, panicSite3);
 	});
 	let v9!: Arguments;
 	const args17: [number] = [doubled] satisfies [number];
@@ -250,8 +259,8 @@ export function main(): undefined {
 	print(v10);
 	const nested: number = LocalKey.with(COUNTER(), (counter3: Cell<number>): number => {
 		return LocalKey.with(DEPTH(), (depth: Cell<number>): number => {
-			Cell.set(depth, U32.Add.add(Cell.get(depth), 1));
-			return U32.Add.add(Cell.get(counter3), Cell.get(depth));
+			Cell.set(depth, U32.Add.add(Cell.get(depth), 1, panicSite4));
+			return U32.Add.add(Cell.get(counter3), Cell.get(depth), panicSite5);
 		});
 	});
 	let v11!: Arguments;
@@ -309,7 +318,7 @@ export function main(): undefined {
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRef<number[]> = RefCell.borrow(names3);
+				const t: BorrowRef<number[]> = RefCell.borrow(names3, panicSite6);
 				tmp = t;
 				return Vec.len(t.v);
 			} catch (thrown) {
@@ -392,7 +401,7 @@ export function main(): undefined {
 		return;
 	});
 	LocalKey.withBorrowMut(TOTAL(), (total: Ref<bigint>): undefined => {
-		total.v = U64.add(total.v, 5n);
+		total.v = U64.add(total.v, 5n, panicSite7);
 		return;
 	});
 	let v17!: Arguments;

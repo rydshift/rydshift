@@ -10,12 +10,12 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::located::handed_location;
 use crate::body::Lowering;
 use crate::body::operators::{BinaryOperation, assign_method, by_witness, operator_method};
 use crate::items::DISCRIMINANT;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::timed;
+use rydshift_ir::located::handed_location;
 
 impl<'ir> Lowering<'ir, '_> {
     /// The proof of the impl of `trait_id` a call of one of its methods selects: the call has

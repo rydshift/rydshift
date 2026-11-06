@@ -302,6 +302,8 @@ pub enum FutureMethod {
     Wake,
     /// What drives a future to the promise a JavaScript caller gets.
     Promise,
+    /// The caller's location of a `#[track_caller]` async body: the poll's resuming it.
+    Caller,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -316,57 +318,6 @@ pub enum DurationMethod {
     SumSome,
     /// A sum of results of durations, which ends at the first `Err`.
     SumOk,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum OptionResultMethod {
-    Unwrap,
-    Expect,
-    UnwrapErr,
-    UnwrapOr,
-    IsSome,
-    IsNone,
-    IsOk,
-    IsErr,
-    Map,
-    MapErr,
-    AndThen,
-    OrElse,
-    Or,
-    Filter,
-    UnwrapOrElse,
-    OkOr,
-    OkOrElse,
-    Take,
-    Replace,
-    AsRef,
-    AsMut,
-    AsDeref,
-    GetOrInsertWith,
-    Zip,
-    Xor,
-    Flatten,
-    IsSomeAnd,
-    IsNoneOr,
-    MapOr,
-    MapOrElse,
-    Ok,
-    Err,
-    Copied,
-    Cloned,
-    Iter,
-    Insert,
-    GetOrInsert,
-    GetOrInsertDefault,
-    IterMut,
-    IntoIter,
-    TakeIf,
-    Unzip,
-    ExpectErr,
-    UnwrapUnchecked,
-    ExpectUnchecked,
-    UnwrapErrUnchecked,
-    ExpectErrUnchecked,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -417,6 +368,7 @@ pub mod javascript;
 pub mod kernels;
 pub mod library;
 pub mod locals;
+pub mod option_result;
 pub mod ordering;
 pub mod poll;
 pub mod process;

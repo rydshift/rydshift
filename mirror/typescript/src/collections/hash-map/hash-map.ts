@@ -9,7 +9,8 @@ import { some, unwrapSome } from "../../option/option.ts";
 import type { Ref } from "../../lang/ref.ts";
 import { ref } from "../../lang/ref.ts";
 import { type ArrayIter, Iter, owning } from "../../iter/iter.ts";
-import { panic, unwinding, withCleanup } from "../../lang/panic.ts";
+import { LITERAL, panic, unwinding, withCleanup } from "../../lang/panic.ts";
+import type { Location } from "../../lang/location.ts";
 import { of } from "../../iter/sources.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
 import type { EntryDrops } from "../entry-drops.ts";
@@ -243,9 +244,9 @@ export function removeEntry<K, V, S>(self: HashMap<K, V, S>, key: K): Option<[K,
   return some([found.pair.key, found.pair.value]);
 }
 
-export function indexHashMap<K, V, S>(self: HashMap<K, V, S>, key: K): V {
+export function indexHashMap<K, V, S>(self: HashMap<K, V, S>, key: K, at?: Location): V {
   const pair = located(self, key);
-  if (pair === null) panic("no entry found for key");
+  if (pair === null) panic("no entry found for key", LITERAL, "report", at);
   return pair.value;
 }
 

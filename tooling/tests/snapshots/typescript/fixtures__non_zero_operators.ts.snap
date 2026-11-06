@@ -1,13 +1,22 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, Str, Fmt, format, print, Vec, unwinding, Option, Result, ref, ParseIntError } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, Str, Fmt, format, print, Vec, unwinding, Option, Result, ref, ParseIntError, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/non_zero_operators.rs", 13, 5);
+const panicSite1 = Location.at("fixtures/src/non_zero_operators.rs", 20, 5);
+const panicSite2 = Location.at("fixtures/src/non_zero_operators.rs", 24, 19);
+const panicSite3 = Location.at("fixtures/src/non_zero_operators.rs", 55, 5);
+const panicSite4 = Location.at("fixtures/src/non_zero_operators.rs", 56, 5);
+const panicSite5 = Location.at("fixtures/src/non_zero_operators.rs", 63, 11);
+const panicSite6 = Location.at("fixtures/src/non_zero_operators.rs", 64, 11);
+const panicSite7 = Location.at("fixtures/src/non_zero_operators.rs", 68, 5);
 type Holder = {
 	value: number;
 };
 function negated<T>(value: T, dictionary1: {
-	readonly neg: (value: T) => T;
+	readonly neg: (value: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -16,7 +25,7 @@ function negated<T>(value: T, dictionary1: {
 		let unwound = false;
 		try {
 			live = false;
-			return dictionary1.neg(value);
+			return dictionary1.neg(value, panicSite0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -39,18 +48,18 @@ function negated<T>(value: T, dictionary1: {
 	}
 }
 function negatedThrough<T>(value: T, dictionary1: {
-	readonly neg: (value: T) => T;
+	readonly neg: (value: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
-	return dictionary1.neg(value);
+	return dictionary1.neg(value, panicSite1);
 }
 function ored<
 	T,
 	U,
 	O
 >(lhs: T, rhs: U, dictionary3: {
-	readonly bitor: (left: T, right: U) => O;
+	readonly bitor: (left: T, right: U, at?: Location) => O;
 } & {
 	readonly Output_drop?: ((value: O) => void) | undefined;
 }, dictionary4: {
@@ -73,7 +82,7 @@ function ored<
 							live = false;
 							const s: T = lhs;
 							live2 = false;
-							const t: O = dictionary3.bitor(s, rhs);
+							const t: O = dictionary3.bitor(s, rhs, panicSite2);
 							tmp = t;
 							const args: [O] = [t] satisfies [O];
 							const args2: Argument[] = [Fmt.arg(args[0], dictionary4.fmt)] satisfies Argument[];
@@ -155,7 +164,7 @@ function orAssigned<
 	T,
 	U
 >(place: T, rhs: U, dictionary2: {
-	"bitorAssign"(left: T | Ref<T>, right: U): undefined;
+	"bitorAssign"(left: T | Ref<T>, right: U, at?: Location): undefined;
 }, dictionary3: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }, drop0?: (value: T) => void, drop1?: (value: U) => void): string {
@@ -296,12 +305,12 @@ function computed(): undefined {
 			return value === 0 ? null : value;
 		})(4), one)
 	] satisfies number[];
-	const assigned: Ref<number> = Vec.indexMut(values, position(1));
+	const assigned: Ref<number> = Vec.indexMut(values, position(1), panicSite3);
 	const value: number = operand<number>(Option.unwrapOr(((value: number): Option<number> => {
 		return value === 0 ? null : value;
 	})(8), one));
 	assigned.v = U32.bitOr(assigned.v, value);
-	const assigned2: Ref<number> = Vec.indexMut(values, position(2));
+	const assigned2: Ref<number> = Vec.indexMut(values, position(2), panicSite4);
 	const value2: number = operand<number>(1);
 	assigned2.v = U32.bitOr(assigned2.v, value2);
 	let v!: Arguments;
@@ -342,10 +351,10 @@ function computed(): undefined {
 	const divisor: bigint = Option.unwrapOr(((value: bigint): Option<bigint> => {
 		return value === 0n ? null : value;
 	})(3n), 1n);
-	const assigned4: Ref<bigint> = Vec.indexMut(counts, position(0));
+	const assigned4: Ref<bigint> = Vec.indexMut(counts, position(0), panicSite5);
 	const value4: bigint = U64.div(assigned4.v, operand<bigint>(divisor));
 	assigned4.v = value4;
-	const assigned5: Ref<bigint> = Vec.indexMut(counts, position(1));
+	const assigned5: Ref<bigint> = Vec.indexMut(counts, position(1), panicSite6);
 	const value5: bigint = U64.rem(assigned5.v, operand<bigint>(divisor));
 	assigned5.v = value5;
 	let v3!: Arguments;
@@ -373,7 +382,7 @@ function computed(): undefined {
 	const by: number = Option.unwrapOr(((value: number): Option<number> => {
 		return value === 0 ? null : value;
 	})(2), 1);
-	const assigned6: Ref<number> = Vec.indexMut(Vec.indexMut(grid, position(1)).v, position(0));
+	const assigned6: Ref<number> = Vec.indexMut(Vec.indexMut(grid, position(1), panicSite7).v, position(0), panicSite7);
 	const value6: number = U8.div(assigned6.v, operand<number>(by));
 	assigned6.v = value6;
 	let v4!: Arguments;
@@ -398,7 +407,7 @@ function referred(): undefined {
 		return value === 0 ? null : value;
 	})(-5), -2147483648);
 	let v!: Arguments;
-	const args: [number] = [I32.neg(signed)] satisfies [number];
+	const args: [number] = [I32.neg(signed, Location.std().library.nonZeroNegI32Overflow)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["negated through a reference ", "\n"], args2, [{
 		arg: 0,
@@ -416,7 +425,7 @@ function referred(): undefined {
 		return value === 0n ? null : value;
 	})(170141183460469231731687303715884105727n), -170141183460469231731687303715884105728n);
 	let v2!: Arguments;
-	const args3: [bigint] = [I128.neg(wide)] satisfies [bigint];
+	const args3: [bigint] = [I128.neg(wide, Location.std().library.nonZeroNegI128Overflow)] satisfies [bigint];
 	const args4: Argument[] = [Fmt.arg(args3[0], I128.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["negated wide through a reference ", "\n"], args4, [{
 		arg: 0,
@@ -460,7 +469,9 @@ function generic(): undefined {
 		return value === 0 ? null : value;
 	})(-7), -128);
 	let v!: Arguments;
-	const args: [number] = [negated(small, I8.Neg)] satisfies [number];
+	const args: [number] = [negated(small, { neg: (value: number) => {
+		return I8.Neg.neg(value, Location.std().library.nonZeroNegI8Overflow);
+	} })] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["negated generically ", "\n"], args2, [{
 		arg: 0,
@@ -475,7 +486,11 @@ function generic(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number] = [negated(negated(small, I8.Neg), I8.Neg)] satisfies [number];
+	const args3: [number] = [negated(negated(small, { neg: (value: number) => {
+		return I8.Neg.neg(value, Location.std().library.nonZeroNegI8Overflow);
+	} }), { neg: (value: number) => {
+		return I8.Neg.neg(value, Location.std().library.nonZeroNegI8Overflow);
+	} })] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], I8.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["negated generically back ", "\n"], args4, [{
 		arg: 0,
@@ -490,7 +505,9 @@ function generic(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number] = [negatedThrough(small, I8.Neg)] satisfies [number];
+	const args5: [number] = [negatedThrough(small, { neg: (value: number) => {
+		return I8.Neg.neg(value, Location.std().library.nonZeroNegI8Overflow);
+	} })] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], I8.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["negated generically through a reference ", "\n"], args6, [{
 		arg: 0,
@@ -508,7 +525,9 @@ function generic(): undefined {
 		return value === 0 ? null : value;
 	})(3), -0x8000000000000000);
 	let v4!: Arguments;
-	const args7: [number] = [negated(size, Isize.Neg)] satisfies [number];
+	const args7: [number] = [negated(size, { neg: (value: number) => {
+		return Isize.Neg.neg(value, Location.std().library.nonZeroNegIsizeOverflow);
+	} })] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], Isize.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["negated isize generically ", "\n"], args8, [{
 		arg: 0,
@@ -756,7 +775,7 @@ export function main(): undefined {
 export function panicCaseNegOfMinThroughReference(): undefined {
 	const lowest: number = -2147483648;
 	let v!: Arguments;
-	const args: [number] = [I32.neg(lowest)] satisfies [number];
+	const args: [number] = [I32.neg(lowest, Location.std().library.nonZeroNegI32Overflow)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -774,7 +793,9 @@ export function panicCaseNegOfMinThroughReference(): undefined {
 }
 export function panicCaseNegOfMinGenerically(): undefined {
 	let v!: Arguments;
-	const args: [bigint] = [negated(-9223372036854775808n, I64.Neg)] satisfies [bigint];
+	const args: [bigint] = [negated(-9223372036854775808n, { neg: (value: bigint) => {
+		return I64.Neg.neg(value, Location.std().library.nonZeroNegI64Overflow);
+	} })] satisfies [bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], I64.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -793,7 +814,9 @@ export function panicCaseNegOfMinGenerically(): undefined {
 export function panicCaseNegOfMinGenericallyThroughReference(): undefined {
 	const lowest: number = -32768;
 	let v!: Arguments;
-	const args: [number] = [negatedThrough(lowest, I16.Neg)] satisfies [number];
+	const args: [number] = [negatedThrough(lowest, { neg: (value: number) => {
+		return I16.Neg.neg(value, Location.std().library.nonZeroNegI16Overflow);
+	} })] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I16.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

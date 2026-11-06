@@ -1,8 +1,24 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U64, Usize, F64, Char, Str, Fmt, print, Vec, some, unwrapSome, unwinding, Option, Result, Tuple, RangeInclusive, Range, ref, RefRecord, deref, ParseIntError, HashMap, Iter, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Peekable, SortLayout, ArrayIter, MapIter, FilterMapIter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U64, Usize, F64, Char, Str, Fmt, print, Vec, Cmp, some, unwrapSome, unwinding, Option, Result, Tuple, RangeInclusive, Range, ref, RefRecord, deref, ParseIntError, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, FmtError, Peekable, SortLayout, ArrayIter, MapIter, FilterMapIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_iterators.rs", 40, 13);
+const panicSite1 = Location.at("fixtures/src/program_iterators.rs", 41, 13);
+const panicSite2 = Location.at("fixtures/src/program_iterators.rs", 64, 47);
+const panicSite3 = Location.at("fixtures/src/program_iterators.rs", 76, 10);
+const panicSite4 = Location.at("fixtures/src/program_iterators.rs", 85, 13);
+const panicSite5 = Location.at("fixtures/src/program_iterators.rs", 152, 13);
+const panicSite6 = Location.at("fixtures/src/program_iterators.rs", 159, 10);
+const panicSite7 = Location.at("fixtures/src/program_iterators.rs", 160, 24);
+const panicSite8 = Location.at("fixtures/src/program_iterators.rs", 160, 36);
+const panicSite9 = Location.at("fixtures/src/program_iterators.rs", 160, 23);
+const panicSite10 = Location.at("fixtures/src/program_iterators.rs", 168, 39);
+const panicSite11 = Location.at("fixtures/src/program_iterators.rs", 183, 25);
+const panicSite12 = Location.at("fixtures/src/program_iterators.rs", 184, 22);
+const panicSite13 = Location.at("fixtures/src/program_iterators.rs", 198, 44);
+const panicSite14 = Location.at("fixtures/src/program_iterators.rs", 204, 25);
 type Fib = {
 	current: bigint;
 	next: bigint;
@@ -62,7 +78,7 @@ export const impl5 = { clone: (arg0: Reading) => {
 	return clone2(arg0);
 } };
 function groupedTotals(readings: Reading[]): [string, [number, number]][] {
-	const groups2: HashMap<string, [number, number], RandomState> = Iter.fold(Vec.iter(readings), HashMap.new(Str.Hash, Str.PartialEq, {
+	const groups2: HashMap<string, [number, number], RandomState> = Iter.fold(Vec.iter(readings), HashMap.new(Str.Hash, RefRecord.sharedPartialEq(Str.PartialEq), {
 		size: 32,
 		align: 8,
 		niche: {
@@ -79,10 +95,10 @@ function groupedTotals(readings: Reading[]): [string, [number, number]][] {
 		const entry: Ref<[number, number]> = HashMap.orDefault(HashMap.entry(groups, reading.station), Tuple.Default<[number, number]>([I32.Default, Usize.Default]));
 		const value: number = Iter.sum(Vec.iter(reading.values), I32);
 		const place: [number, number] = entry.v;
-		place[0] = I32.add(place[0], value);
+		place[0] = I32.add(place[0], value, panicSite0);
 		const value2: number = Vec.len(reading.values);
 		const place2: [number, number] = entry.v;
-		place2[1] = Usize.add(place2[1], value2);
+		place2[1] = Usize.add(place2[1], value2, panicSite1);
 		return groups;
 	});
 	let sorted: [string, [number, number]][] = Iter.collectVec(HashMap.intoIter(groups2));
@@ -91,7 +107,7 @@ function groupedTotals(readings: Reading[]): [string, [number, number]][] {
 		const patternValue = parameter;
 		true && (station = patternValue[0], true) && true;
 		return station;
-	}, Str.PartialOrd, {
+	}, RefRecord.sharedPartialOrd(Str.PartialOrd), {
 		size: 32,
 		align: 8,
 		niche: {
@@ -133,7 +149,7 @@ function tokenize(expression: string): string[] {
 						}, (value: string) => {
 							number_ = value;
 						});
-						string_.v = Str.push(string_.v, Option.expect(Iter.next(characters), "peeked digit is available"));
+						string_.v = Str.push(string_.v, Option.expect(Iter.next(characters), "peeked digit is available", panicSite2));
 					} else {
 						break loop2;
 					}
@@ -149,7 +165,7 @@ function tokenize(expression: string): string[] {
 	return tokens;
 }
 function rollingAverages(values: number[], windowSize: number): number[] {
-	return Iter.collectVec(Iter.map(Vec.windows(values, windowSize), (window: number[]): number => {
+	return Iter.collectVec(Iter.map(Vec.windows(values, windowSize, panicSite3), (window: number[]): number => {
 		return Iter.sum(Vec.iter(window), I32) / Vec.len(window);
 	}));
 }
@@ -221,7 +237,7 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 					}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
 					s3 = (counts: HashMap<string, number, RandomState>, initial: string): HashMap<string, number, RandomState> => {
 						const place: Ref<number> = HashMap.orDefault(HashMap.entry(counts, initial), Usize.Default);
-						place.v = Usize.add(place.v, 1);
+						place.v = Usize.add(place.v, 1, panicSite4);
 						return counts;
 					};
 					live3 = false;
@@ -287,7 +303,7 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 function adjacentPairs<T>(values: T[], dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, layout0: SortLayout | undefined): [T, T][] {
 	return Iter.collectVec(Iter.zip(Iter.copied(Vec.iter(values), (value: T): T => {
 		return dictionary1.clone(value);
@@ -318,8 +334,7 @@ export function main(): undefined {
 	const args3: [bigint[]] = [Iter.collectVec(Iter.take(Iter.skipWhile(Iter.fromRecord(Fib.make(), { next: (iterator: Fib) => {
 		return next(iterator);
 	} }), (value: bigint): boolean => {
-		const ordering: Option<OrderingType> = U64.PartialOrd.partialCmp(value, 20n);
-		return false || ordering === "Less";
+		return Cmp.lt(U64.PartialOrd, value, 20n);
 	}), 6))] satisfies [bigint[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["after 20 ", "\n"], args4, [{
@@ -441,7 +456,7 @@ export function main(): undefined {
 		2,
 		-5
 	] satisfies number[], void 0, "positional"), 0, (total: Ref<number>, value3: number): Option<number> => {
-		total.v = I32.add(total.v, value3);
+		total.v = I32.add(total.v, value3, panicSite5);
 		return some(total.v);
 	}));
 	let v7!: Arguments;
@@ -459,8 +474,8 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const changes: number[] = Iter.collectVec(Iter.map(Vec.windows(firstTwelve, 2), (window: bigint[]): number => {
-		return I32.cast(U64.sub(Vec.index(window, 1), Vec.index(window, 0)), "u64");
+	const changes: number[] = Iter.collectVec(Iter.map(Vec.windows(firstTwelve, 2, panicSite6), (window: bigint[]): number => {
+		return I32.cast(U64.sub(Vec.index(window, 1, panicSite7), Vec.index(window, 0, panicSite8), panicSite9), "u64");
 	}));
 	let v8!: Arguments;
 	const args15: [number[]] = [changes] satisfies [number[]];
@@ -501,8 +516,8 @@ export function main(): undefined {
 		let color!: string;
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (color = patternValue[1], true);
-		return [color, Usize.Add.add(index, 1)] satisfies [string, number];
-	}), Str.Hash, Str.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+		return [color, Usize.Add.add(index, 1, panicSite10)] satisfies [string, number];
+	}), Str.Hash, RefRecord.sharedPartialEq(Str.PartialEq), RandomState.Default, RandomState.BuildHasher, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -522,7 +537,7 @@ export function main(): undefined {
 		const patternValue2 = parameter2;
 		true && (color2 = patternValue2[0], true) && true;
 		return color2;
-	}, Str.PartialOrd, {
+	}, RefRecord.sharedPartialOrd(Str.PartialOrd), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -611,12 +626,11 @@ export function main(): undefined {
 	}]);
 	print(v13);
 	const evensSquared: number[] = Iter.collectVec(Iter.takeWhile(Iter.map(Iter.filter(Range.new(0, 20), (value4: number): boolean => {
-		return I32.PartialEq.eq(I32.rem(value4, 2), 0);
+		return I32.PartialEq.eq(I32.rem(value4, 2, panicSite11), 0);
 	}), (value5: number): number => {
-		return I32.Mul.mul(value5, value5);
+		return I32.Mul.mul(value5, value5, panicSite12);
 	}), (value6: number): boolean => {
-		const ordering2: Option<OrderingType> = I32.PartialOrd.partialCmp(value6, 200);
-		return false || ordering2 === "Less";
+		return Cmp.lt(I32.PartialOrd, value6, 200);
 	}));
 	let v14!: Arguments;
 	const args27: [number[]] = [evensSquared] satisfies [number[]];
@@ -711,11 +725,11 @@ export function main(): undefined {
 		const s2: RangeInclusive<number> = RangeInclusive.new(1, 4, I32);
 		const page2: number = page;
 		return Iter.collectVec(Iter.map(s2, (row: number): number => {
-			return I32.Add.add(I32.Mul.mul(page2, 10), row);
+			return I32.Add.add(I32.Mul.mul(page2, 10, panicSite13), row, panicSite13);
 		}));
 	}));
 	const selected: number[] = Iter.collectVec(Iter.filter(Iter.copied(Iter.flatten<number[], number>(Vec.iter(pages), "keeps")), (value8: number): boolean => {
-		return I32.PartialEq.eq(I32.rem(value8, 2), 0);
+		return I32.PartialEq.eq(I32.rem(value8, 2, panicSite14), 0);
 	}));
 	let v18!: Arguments;
 	const args35: [number[][], number[]] = [pages, selected] satisfies [number[][], number[]];

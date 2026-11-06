@@ -333,6 +333,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     arguments.push(item_glue.unwrap_or_else(|| self.js.undefined()));
                     arguments.push(key_glue);
                 }
+                // `count` and `last` take the location of their call after the glue, which an
+                // infinite iterator panics at.
+                None if matches!(function, IterFunction::Count | IterFunction::Last) => {
+                    arguments.push(item_glue.unwrap_or_else(|| self.js.undefined()));
+                }
                 None => arguments.extend(item_glue),
             }
         }

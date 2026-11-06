@@ -1,8 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U32, Usize, Str, Fmt, Dyn, format, print, Vec, some, panicLiteral, unwinding, Option, ref, deref, Rc, Future, Waker, Context } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, U32, Usize, Str, Fmt, Dyn, format, print, Vec, some, panicLiteral, unwinding, Option, ref, deref, Rc, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { ErrorVtable, Arguments, Argument, Ref, Formatter, Poll } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/held_trait_objects.rs", 55, 18);
+const panicSite1 = Location.at("fixtures/src/held_trait_objects.rs", 98, 5);
+const panicSite2 = Location.at("fixtures/src/held_trait_objects.rs", 117, 5);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
@@ -167,12 +171,12 @@ function reported<E>(error: E, dictionary1: {
 	return v;
 }
 function polled<F>(future: F | Ref<F>, dictionary1: {
-	readonly poll: (value: F | (F | Ref<F>), right: Context) => Poll<number>;
+	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<number>;
 } & {
 	readonly Output_drop?: ((value: number) => void) | undefined;
 }, drop0?: (value: F) => void): Option<number> {
 	let context: Context = Context.fromWaker(Waker.noop());
-	let patternValue: Poll<number> = dictionary1.poll(future, context);
+	let patternValue: Poll<number> = dictionary1.poll(future, context, panicSite0);
 	let matched: boolean = false;
 	let value!: number;
 	if (!matched && true && patternValue.tag === "Ready" && (value = patternValue[0], true)) {
@@ -581,7 +585,7 @@ export function main(): undefined {
 								let unwound8 = false;
 								try {
 									const place: Labelled<unknown> = labelled.data;
-									place.count = U32.add(place.count, 1);
+									place.count = U32.add(place.count, 1, panicSite1);
 									const place2: Labelled<unknown> = labelled.data;
 									const string_: Ref<string> = ref(() => {
 										return place2.label;
@@ -891,7 +895,7 @@ export function main(): undefined {
 																let unwound4 = false;
 																try {
 																	const place3: Outer<unknown> = outer.data;
-																	place3.tag = U8.add(place3.tag, 1);
+																	place3.tag = U8.add(place3.tag, 1, panicSite2);
 																	let v8!: Arguments;
 																	const s5: number = outer.data.tag;
 																	const held8: Dyn<{
@@ -996,8 +1000,8 @@ export function main(): undefined {
 																				debugHex: null
 																			}]);
 																			print(v9);
-																			const vt10 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-																				return Future.Future.poll(value, deref(right));
+																			const vt10 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+																				return Future.Future.poll(value, deref(right), at);
 																			} };
 																			let pending: Dyn<{
 																				"poll"(value: unknown, right: Context): Poll<number>;

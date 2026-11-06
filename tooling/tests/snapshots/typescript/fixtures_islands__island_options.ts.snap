@@ -1,9 +1,14 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U16, U32, Bool, Char, Str, Fmt, print, Island, Vec, some, ok, err, panic, LITERAL, Option, Result, Tuple, Unit } from "@rydshift/mirror";
+import "./fixtures_islands.std-locations.ts";
+import { I32, U8, U16, U32, Bool, Char, Str, Fmt, print, Island, Vec, some, ok, err, panicLiteral, Option, Result, Tuple, Unit, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("fixtures/islands/src/island_options.rs", 100, 8);
+const panicSite1 = Location.at("fixtures/islands/src/island_options.rs", 172, 13);
+const panicSite2 = Location.at("fixtures/islands/src/island_options.rs", 176, 20);
+const panicSite3 = Location.at("fixtures/islands/src/island_options.rs", 180, 16);
 function half(value: number): Option<number> {
 	const call = Island.begin();
 	Island.u32.encode(call, value);
@@ -131,7 +136,7 @@ function doubled(text: string): Result<number, string> {
 		return err(try_.error);
 	}
 	const value: number = try_.value;
-	return ok(I32.Mul.mul(value, 2));
+	return ok(I32.Mul.mul(value, 2, panicSite0));
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -673,17 +678,17 @@ export function main(): undefined {
 		print(v17);
 		return;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function panicCaseUnwrapOfNone(): undefined {
-	Option.unwrap(half(3));
+	Option.unwrap(half(3), panicSite1);
 	return;
 }
 export function panicCaseUnwrapOfErr(): undefined {
-	Result.unwrap(parsed("nine"), Str.Debug);
+	Result.unwrap(parsed("nine"), Str.Debug, panicSite2);
 	return;
 }
 export function panicCaseExpectErr(): undefined {
-	Result.expectErr(checked(7), "seven is small enough", Unit.Debug);
+	Result.expectErr(checked(7), "seven is small enough", Unit.Debug, panicSite3);
 	return;
 }

@@ -1,9 +1,11 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32 } from "@rydshift/mirror";
+import "../fixtures.std-locations.ts";
+import { U32, Location } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/module_visibility.rs", 6, 9);
 export function area(width: number, height: number): number {
-	return U32.Mul.mul(width, height);
+	return U32.Mul.mul(width, height, panicSite0);
 }
 var UNITCell: {
 	v: number;

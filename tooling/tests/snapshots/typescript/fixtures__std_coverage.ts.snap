@@ -1,8 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, Usize, Str, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, RangeInclusive, Duration, Never, VecDeque, ExitCode, Iter, Cow } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, Usize, Str, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, RangeInclusive, Duration, Never, VecDeque, ExitCode, Iter, Location, Cow } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/std_coverage.rs", 51, 5);
 function bytes(cow: Cow<number[], number[]>): [number, number[]] {
 	return [Vec.len(Cow.deref(cow)), Cow.intoOwned(cow, { toOwned: (value: number[]) => {
 		return Vec.toVec(value, U8.Clone);
@@ -258,7 +260,7 @@ export function main(): undefined {
 		v7 = Vec.new() satisfies number[];
 		return v7;
 	});
-	Vec.push(Vec.index(cleared, 1), 7);
+	Vec.push(Vec.index(cleared, 1, panicSite0), 7);
 	let v8!: Arguments;
 	const args9: [string[], string, number[][]] = [
 		built,

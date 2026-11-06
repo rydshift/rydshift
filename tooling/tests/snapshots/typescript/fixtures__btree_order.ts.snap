@@ -1,8 +1,25 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Bool, Str, Fmt, Closure, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, Ordering, BTreeMap, BTreeSet, Iter, Location } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, Usize, Bool, Str, Fmt, Closure, print, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, Ordering, BTreeMap, BTreeSet, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, OrderingType, FmtError, BTreeEntry, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/btree_order.rs", 25, 20);
+const panicSite1 = Location.at("fixtures/src/btree_order.rs", 58, 21);
+const panicSite2 = Location.at("fixtures/src/btree_order.rs", 61, 13);
+const panicSite3 = Location.at("fixtures/src/btree_order.rs", 96, 22);
+const panicSite4 = Location.at("fixtures/src/btree_order.rs", 114, 54);
+const panicSite5 = Location.at("fixtures/src/btree_order.rs", 115, 14);
+const panicSite6 = Location.at("fixtures/src/btree_order.rs", 138, 29);
+const panicSite7 = Location.at("fixtures/src/btree_order.rs", 144, 34);
+const panicSite8 = Location.at("fixtures/src/btree_order.rs", 181, 29);
+const panicSite9 = Location.at("fixtures/src/btree_order.rs", 184, 48);
+const panicSite10 = Location.at("fixtures/src/btree_order.rs", 185, 62);
+const panicSite11 = Location.at("fixtures/src/btree_order.rs", 186, 58);
+const panicSite12 = Location.at("fixtures/src/btree_order.rs", 187, 67);
+const panicSite13 = Location.at("fixtures/src/btree_order.rs", 218, 36);
+const panicSite14 = Location.at("fixtures/src/btree_order.rs", 218, 55);
+const panicSite15 = Location.at("fixtures/src/btree_order.rs", 227, 55);
 function dropGlue0(value: Key): void {
 	drop(value);
 }
@@ -72,7 +89,7 @@ function setComparisons(count: number): undefined {
 	return;
 }
 function panicAfter(after: number): undefined {
-	const value: number = U32.Add.add(COMPARISONS().v, after);
+	const value: number = U32.Add.add(COMPARISONS().v, after, panicSite0);
 	PANIC_AT().v = value;
 	return;
 }
@@ -105,7 +122,7 @@ export const impl4 = { partialCmp: (arg0: Key, arg1: Key) => {
 	return partialCmp(arg0, arg1);
 } };
 export function cmp(self: Key, other: Key): OrderingType {
-	const count: number = U32.Add.add(comparisons(), 1);
+	const count: number = U32.Add.add(comparisons(), 1, panicSite1);
 	setComparisons(count);
 	const s: number = count;
 	let v!: number;
@@ -125,7 +142,7 @@ export function cmp(self: Key, other: Key): OrderingType {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, Location.at("fixtures/src/btree_order.rs", 61, 13));
+		panicArguments(v2, panicSite2);
 	}
 	return U32.Ord.cmp(self.key, other.key);
 }
@@ -133,8 +150,7 @@ export const impl5 = { cmp: (arg0: Key, arg1: Key) => {
 	return cmp(arg0, arg1);
 } };
 export function drop(self: Key): undefined {
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self.id, 1e3);
-	if (false || ordering === "Greater" || ordering === "Equal") {
+	if (Cmp.ge(U32.PartialOrd, self.id, 1e3)) {
 		let v!: Arguments;
 		const args: [number, number] = [self.key, self.id] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -177,8 +193,7 @@ export const impl7 = { fmt: (arg0: Value, arg1: Formatter) => {
 	return fmt2(arg0, arg1);
 } };
 export function drop_2(self: Value): undefined {
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self[0], 1e3);
-	if (false || ordering === "Greater" || ordering === "Equal") {
+	if (Cmp.ge(U32.PartialOrd, self[0], 1e3)) {
 		let v!: Arguments;
 		const args: [number] = [self[0]] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -278,7 +293,7 @@ function counted<Parameter0 extends () => undefined>(label: string, run: Paramet
 }
 function scrambled(count: number): number[] {
 	return Iter.collectVec(Iter.map(Range.new(0, count), (index: number): number => {
-		return U32.rem(U32.wrappingMul(index, 2654435761), 1e3);
+		return U32.rem(U32.wrappingMul(index, 2654435761), 1e3, panicSite3);
 	}));
 }
 function filled(count: number): BTreeMap<Key, Value> {
@@ -385,7 +400,7 @@ export function main(): undefined {
 								let unwound = false;
 								try {
 									const s: BTreeMap<Key, Value> = map;
-									const t: Key = Key.make(U32.mul(key, 20), 0);
+									const t: Key = Key.make(U32.mul(key, 20, panicSite4), 0);
 									tmp = t;
 									return BTreeMap.containsKey(s, t);
 								} catch (thrown) {
@@ -409,7 +424,7 @@ export function main(): undefined {
 							return make();
 						});
 					};
-					const found: number = Iter.count(Iter.filter(s2, make()));
+					const found: number = Iter.count(Iter.filter(s2, make()), void 0, panicSite5);
 					let v!: Arguments;
 					const args: [number] = [found] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -698,7 +713,7 @@ export function main(): undefined {
 			});
 			counted<() => undefined>("retain", (): undefined => {
 				BTreeMap.retainValue(map, (key4: Key, _: Value): boolean => {
-					return !U32.PartialEq.eq(U32.rem(key4.key, 3), 0);
+					return Cmp.ne(U32.PartialEq, U32.rem(key4.key, 3, panicSite6), 0);
 				}, {
 					key: dropGlue0,
 					value: dropGlue1
@@ -722,7 +737,7 @@ export function main(): undefined {
 			});
 			counted<() => undefined>("collected", (): undefined => {
 				const built: BTreeMap<Key, Value> = Iter.collectBTreeMap(Iter.map(Vec.intoIter(scrambled(90), void 0, "positional"), (key5: number): [Key, Value] => {
-					const held2: Key = Key.make(U32.rem(key5, 40), key5);
+					const held2: Key = Key.make(U32.rem(key5, 40, panicSite7), key5);
 					let s8!: Value;
 					let live2 = true;
 					{
@@ -1197,7 +1212,7 @@ export function main(): undefined {
 						let unwound25 = false;
 						try {
 							const other: BTreeSet<Key> = Iter.collectBTreeSet(Iter.map(Vec.intoIter(scrambled(60), void 0, "positional"), (key7: number): Key => {
-								return Key.make(U32.Add.add(key7, 5), key7);
+								return Key.make(U32.Add.add(key7, 5, panicSite8), key7);
 							}), impl5, impl4, impl2, {
 								size: 8,
 								align: 4,
@@ -1212,7 +1227,7 @@ export function main(): undefined {
 									const make4 = (): Remade<() => undefined> => {
 										return Closure.remade((): undefined => {
 											let v13!: Arguments;
-											const args23: [number] = [Iter.count(BTreeSet.union(set, other))] satisfies [number];
+											const args23: [number] = [Iter.count(BTreeSet.union(set, other), void 0, panicSite9)] satisfies [number];
 											const args24: Argument[] = [Fmt.arg(args23[0], Usize.Display.fmt)] satisfies Argument[];
 											v13 = Fmt.compose(["union ", "\n"], args24, [{
 												arg: 0,
@@ -1227,7 +1242,7 @@ export function main(): undefined {
 											}]);
 											print(v13);
 											let v14!: Arguments;
-											const args25: [number] = [Iter.count(BTreeSet.intersection(set, other))] satisfies [number];
+											const args25: [number] = [Iter.count(BTreeSet.intersection(set, other), void 0, panicSite10)] satisfies [number];
 											const args26: Argument[] = [Fmt.arg(args25[0], Usize.Display.fmt)] satisfies Argument[];
 											v14 = Fmt.compose(["intersection ", "\n"], args26, [{
 												arg: 0,
@@ -1242,7 +1257,7 @@ export function main(): undefined {
 											}]);
 											print(v14);
 											let v15!: Arguments;
-											const args27: [number] = [Iter.count(BTreeSet.difference(set, other))] satisfies [number];
+											const args27: [number] = [Iter.count(BTreeSet.difference(set, other), void 0, panicSite11)] satisfies [number];
 											const args28: Argument[] = [Fmt.arg(args27[0], Usize.Display.fmt)] satisfies Argument[];
 											v15 = Fmt.compose(["difference ", "\n"], args28, [{
 												arg: 0,
@@ -1257,7 +1272,7 @@ export function main(): undefined {
 											}]);
 											print(v15);
 											let v16!: Arguments;
-											const args29: [number] = [Iter.count(BTreeSet.symmetricDifference(set, other))] satisfies [number];
+											const args29: [number] = [Iter.count(BTreeSet.symmetricDifference(set, other), void 0, panicSite12)] satisfies [number];
 											const args30: Argument[] = [Fmt.arg(args29[0], Usize.Display.fmt)] satisfies Argument[];
 											v16 = Fmt.compose(["symmetric ", "\n"], args30, [{
 												arg: 0,
@@ -1557,13 +1572,13 @@ export function panicCaseAppendComparisonPanics(): undefined {
 							let unwound2 = false;
 							try {
 								const s: BTreeMap<Key, Value> = other;
-								const held: Key = Key.make(key, U32.Add.add(1e3, key));
+								const held: Key = Key.make(key, U32.Add.add(1e3, key, panicSite13));
 								let s2!: Value;
 								let live = true;
 								{
 									let unwound = false;
 									try {
-										s2 = { 0: U32.Add.add(1e3, key) } satisfies Value;
+										s2 = { 0: U32.Add.add(1e3, key, panicSite14) } satisfies Value;
 										live = false;
 									} catch (thrown) {
 										unwound = true;
@@ -1664,7 +1679,7 @@ export function panicCaseRangeBackwards(): undefined {
 					}
 				}
 			}
-			Iter.count(BTreeMap.range(s2, Range.bounds(held, s), impl4, impl2));
+			Iter.count(BTreeMap.range(s2, Range.bounds(held, s), impl4, impl2), void 0, panicSite15);
 			return;
 		} catch (thrown2) {
 			unwound2 = true;

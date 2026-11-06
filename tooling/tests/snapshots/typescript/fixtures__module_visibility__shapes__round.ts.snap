@@ -1,11 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Fmt, format } from "@rydshift/mirror";
+import "../../fixtures.std-locations.ts";
+import { U32, Fmt, format, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { area as area2 } from "../shapes.ts";
+const panicSite0 = Location.at("fixtures/src/module_visibility.rs", 13, 13);
 export function area(radius: number): number {
-	return U32.Mul.mul(U32.Mul.mul(3, radius), radius);
+	return U32.Mul.mul(U32.Mul.mul(3, radius, panicSite0), radius, panicSite0);
 }
 export function describe(): string {
 	let v!: string;

@@ -13,6 +13,8 @@ import type { Formatter } from "../../fmt/fmt.ts";
 import type { Option } from "../../option/index.ts";
 import { some } from "../../option/option.ts";
 import { LITERAL, panic } from "../../lang/panic.ts";
+import type { Location } from "../../lang/location.ts";
+import { stdLocations } from "../../lang/std-locations.ts";
 import type { Ref } from "../../lang/ref.ts";
 import { ref } from "../../lang/ref.ts";
 import { type ArrayIter, Iter } from "../../iter/iter.ts";
@@ -48,9 +50,14 @@ export function withCapacity<T>(capacity: number, layout: SortLayout | undefined
   return newVecDeque();
 }
 
-/** `reserve` and `reserve_exact`: room granted, and refused where Rust's is. */
+/** `reserve`: room granted, and refused where Rust's is. */
 export function reserve<T>(deque: VecDeque<T>, additional: number, layout: SortLayout | undefined): undefined {
-  return reserveRing(deque.values.length, additional, layout);
+  return reserveRing(deque.values.length, additional, layout, stdLocations().collections.vecDequeReserve);
+}
+
+/** `reserve_exact`: room granted, and refused where Rust's is. */
+export function reserveExact<T>(deque: VecDeque<T>, additional: number, layout: SortLayout | undefined): undefined {
+  return reserveRing(deque.values.length, additional, layout, stdLocations().collections.vecDequeReserveExact);
 }
 
 export function from<T>(values: Iterable<T>): VecDeque<T> {
@@ -102,15 +109,15 @@ export function get<T>(self: VecDeque<T>, index: number): Option<T> {
     : some(indexVecDeque(self, index));
 }
 
-export function indexVecDeque<T>(self: VecDeque<T>, index: number): T {
+export function indexVecDeque<T>(self: VecDeque<T>, index: number, at?: Location): T {
   const value = self.values[index];
   if (hasElement(self.values, index, value)) return value;
-  return panic("out of bounds access");
+  return panic("out of bounds access", LITERAL, "report", at);
 }
 
 /** The element at `index` as a place to write, which panics where there is none. */
-export function indexMutVecDeque<T>(self: VecDeque<T>, index: number): Ref<T> {
-  indexVecDeque(self, index);
+export function indexMutVecDeque<T>(self: VecDeque<T>, index: number, at?: Location): Ref<T> {
+  indexVecDeque(self, index, at);
   return ref(
     () => indexVecDeque(self, index),
     (value: T) => {
@@ -143,14 +150,14 @@ export function iterMut<T>(self: VecDeque<T>): ArrayIter<Ref<T>> {
 
 export function rotateLeft<T>(self: VecDeque<T>, middle: number): undefined {
   if (middle > self.values.length) {
-    panic(`assertion failed: n <= self.len()`, LITERAL);
+    panic(`assertion failed: n <= self.len()`, LITERAL, "report", stdLocations().collections.vecDequeRotateLeft);
   }
   self.values.push(...self.values.splice(0, middle));
 }
 
 export function rotateRight<T>(self: VecDeque<T>, middle: number): undefined {
   if (middle > self.values.length) {
-    panic(`assertion failed: n <= self.len()`, LITERAL);
+    panic(`assertion failed: n <= self.len()`, LITERAL, "report", stdLocations().collections.vecDequeRotateRight);
   }
   rotateLeft(self, self.values.length - middle);
 }
@@ -203,13 +210,13 @@ export function extend<T>(self: VecDeque<T>, values: Iterable<T>): undefined {
 }
 
 export function drain<T>(self: VecDeque<T>, bounds: RangeBounds<number>, dropValue?: (value: T) => void): ArrayIter<T> {
-  const [start, end] = sliceRange(bounds, self.values.length);
+  const [start, end] = sliceRange(bounds, self.values.length, stdLocations().collections.vecDequeDrainRange);
   return of(self.values.splice(start, end - start), dropValue);
 }
 
 /** The elements from `at` on, moved into a deque of their own. */
 export function splitOff<T>(self: VecDeque<T>, at: number): VecDeque<T> {
-  if (at > self.values.length) panic("`at` out of bounds", LITERAL);
+  if (at > self.values.length) panic("`at` out of bounds", LITERAL, "report", stdLocations().collections.vecDequeSplitOff);
   return new VecDeque(self.values.splice(at));
 }
 

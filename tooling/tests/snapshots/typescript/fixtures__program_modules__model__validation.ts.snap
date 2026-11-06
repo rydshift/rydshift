@@ -1,9 +1,10 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, panicLiteral } from "@rydshift/mirror";
-import type { Option, OrderingType } from "@rydshift/mirror";
+import "../../fixtures.std-locations.ts";
+import { I32, Cmp, panicLiteral, Location } from "@rydshift/mirror";
 import type { Reading } from "../model.ts";
+const panicSite0 = Location.at("fixtures/src/program_modules.rs", 46, 25);
 var LIMITCell: {
 	v: number;
 } | undefined;
@@ -28,13 +29,8 @@ export function valid(reading: Reading): boolean {
 	if (!matched) {
 		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	let b: boolean = v;
-	if (!b) {
-		const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(I32.abs(reading.value), LIMIT());
-		b = false || ordering === "Less" || ordering === "Equal";
-	}
-	return b;
+	return v || Cmp.le(I32.PartialOrd, I32.abs(reading.value), LIMIT());
 }
 export function normalized(value: number): number {
-	return I32.clamp(value, I32.neg(LIMIT()), LIMIT());
+	return I32.clamp(value, I32.neg(LIMIT(), panicSite0), LIMIT());
 }

@@ -1,9 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { U8, U16, Usize, Bool, Str, Fmt, Dyn, print, panicArguments, panicLiteral, unwinding, Option, Result, fieldRef, deref, AssertUnwindSafe, Unwind, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/unwind_safety.rs", 25, 9);
+const panicSite1 = Location.at("fixtures/src/unwind_safety.rs", 30, 9);
+const panicSite2 = Location.at("fixtures/src/unwind_safety.rs", 59, 40);
 function dropGlue0(value: Result<number, Dyn<{
 	readonly typeId: string;
 } & {
@@ -115,7 +118,7 @@ function caughtWrite(): undefined {
 			print(v);
 			let held: number = 2;
 			const wrapped: AssertUnwindSafe<() => number> = AssertUnwindSafe.new((): number => {
-				held = U8.add(held, 3);
+				held = U8.add(held, 3, panicSite1);
 				return held;
 			});
 			const kept: Result<number, Dyn<{
@@ -364,9 +367,9 @@ function wrapperValues(): undefined {
 function wrappedFuture(): undefined {
 	let future: AssertUnwindSafe<Future<number>> = AssertUnwindSafe.new(Future.ready(13));
 	let context: Context = Context.fromWaker(Waker.noop());
-	const polled: Poll<number> = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-		return Future.Future.poll(value, deref(right));
-	} }.poll(future[0], context);
+	const polled: Poll<number> = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+		return Future.Future.poll(value, deref(right), at);
+	} }.poll(future[0], context, panicSite2);
 	let matched: boolean = false;
 	let value!: number;
 	if (!matched && true && polled.tag === "Ready" && (value = polled[0], true)) {

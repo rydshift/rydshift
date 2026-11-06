@@ -1,14 +1,25 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I16, I32, I64, I128, U8, U16, U32, U64, Usize, Fmt, print, Vec, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I8, I16, I32, I64, I128, U8, U16, U32, U64, Usize, Fmt, print, Vec, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/integer_overflow_panics.rs", 5, 6);
+const panicSite1 = Location.at("fixtures/src/integer_overflow_panics.rs", 5, 17);
+const panicSite2 = Location.at("fixtures/src/integer_overflow_panics.rs", 10, 20);
+const panicSite3 = Location.at("fixtures/src/integer_overflow_panics.rs", 15, 20);
+const panicSite4 = Location.at("fixtures/src/integer_overflow_panics.rs", 20, 20);
+const panicSite5 = Location.at("fixtures/src/integer_overflow_panics.rs", 25, 20);
+const panicSite6 = Location.at("fixtures/src/integer_overflow_panics.rs", 30, 20);
+const panicSite7 = Location.at("fixtures/src/integer_overflow_panics.rs", 35, 20);
+const panicSite8 = Location.at("fixtures/src/integer_overflow_panics.rs", 50, 20);
+const panicSite9 = Location.at("fixtures/src/integer_overflow_panics.rs", 55, 20);
 function operands<T>(values: T[], dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): [T, T] {
-	return [dictionary1.clone(Vec.index(values, 0)), dictionary1.clone(Vec.index(values, 1))] satisfies [T, T];
+	return [dictionary1.clone(Vec.index(values, 0, panicSite0)), dictionary1.clone(Vec.index(values, 1, panicSite1))] satisfies [T, T];
 }
 export function main(): undefined {
 	let left!: number;
@@ -16,7 +27,7 @@ export function main(): undefined {
 	let patternValue: [number, number] = operands<number>([127, 0] satisfies number[], I8.Clone, I8.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [I8.Add.add(left, right)] satisfies [number];
+	const args: [number] = [I8.Add.add(left, right, panicSite2)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -38,7 +49,7 @@ export function panicCaseI8Add(): undefined {
 	let patternValue: [number, number] = operands<number>([127, 1] satisfies number[], I8.Clone, I8.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [I8.Add.add(left, right)] satisfies [number];
+	const args: [number] = [I8.Add.add(left, right, panicSite3)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -60,7 +71,7 @@ export function panicCaseU16Sub(): undefined {
 	let patternValue: [number, number] = operands<number>([0, 1] satisfies number[], U16.Clone, U16.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [U16.sub(left, right)] satisfies [number];
+	const args: [number] = [U16.sub(left, right, panicSite4)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U16.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -82,7 +93,7 @@ export function panicCaseI32Mul(): undefined {
 	let patternValue: [number, number] = operands<number>([2147483647, 2] satisfies number[], I32.Clone, I32.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [I32.Mul.mul(left, right)] satisfies [number];
+	const args: [number] = [I32.Mul.mul(left, right, panicSite5)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -103,7 +114,7 @@ export function panicCaseI64Neg(): undefined {
 	let patternValue: [bigint, bigint] = operands<bigint>([-9223372036854775808n, 0n] satisfies bigint[], I64.Clone, I64.Clone);
 	true && (value = patternValue[0], true) && true;
 	let v!: Arguments;
-	const args: [bigint] = [I64.neg(value)] satisfies [bigint];
+	const args: [bigint] = [I64.neg(value, panicSite6)] satisfies [bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], I64.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -125,7 +136,7 @@ export function panicCaseU32Shl(): undefined {
 	let patternValue: [number, number] = operands<number>([1, 32] satisfies number[], U32.Clone, U32.Clone);
 	true && (value = patternValue[0], true) && (amount = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [U32.shl(value, amount)] satisfies [number];
+	const args: [number] = [U32.shl(value, amount, panicSite7)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -189,7 +200,7 @@ export function panicCaseU64RemByZero(): undefined {
 	let patternValue: [bigint, bigint] = operands<bigint>([7n, 0n] satisfies bigint[], U64.Clone, U64.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [bigint] = [U64.rem(left, right)] satisfies [bigint];
+	const args: [bigint] = [U64.rem(left, right, panicSite8)] satisfies [bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -211,7 +222,7 @@ export function panicCaseUsizeSub(): undefined {
 	let patternValue: [number, number] = operands<number>([0, 1] satisfies number[], Usize.Clone, Usize.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [Usize.sub(left, right)] satisfies [number];
+	const args: [number] = [Usize.sub(left, right, panicSite9)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

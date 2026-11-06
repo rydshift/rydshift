@@ -1,8 +1,15 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, Bool, Char, Str, Fmt, Formatter, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Unit, ref, deref, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Future, Waker, Context, RandomState } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, U32, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, Unit, ref, deref, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, Future, Waker, Context, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, FmtError, Poll, MapIter, EnumerateIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/collect_fallible.rs", 107, 34);
+const panicSite1 = Location.at("fixtures/src/collect_fallible.rs", 115, 29);
+const panicSite2 = Location.at("fixtures/src/collect_fallible.rs", 115, 46);
+const panicSite3 = Location.at("fixtures/src/collect_fallible.rs", 115, 20);
+const panicSite4 = Location.at("fixtures/src/collect_fallible.rs", 118, 33);
+const panicSite5 = Location.at("fixtures/src/collect_fallible.rs", 120, 29);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -204,7 +211,7 @@ function items(stop: number): MapIter<[number, number], Option<[number, Noisy]>>
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (key = patternValue[1], true);
 		const value: number = Result.unwrapOr(U32.tryCast(index, "usize"), 0);
-		return Option.boolThen(!U32.PartialEq.eq(value, stop2), (): [number, Noisy] => {
+		return Option.boolThen(Cmp.ne(U32.PartialEq, value, stop2), (): [number, Noisy] => {
 			return [key, { 0: value } satisfies Noisy] satisfies [number, Noisy];
 		});
 	});
@@ -712,11 +719,11 @@ export function main(): undefined {
 													let future: Ref<Future<Noisy>> = v17;
 													let context: Context = Context.fromWaker(Waker.noop());
 													const polled: Poll<Noisy> = {
-														...{ poll: (value: Future<Noisy> | Ref<Future<Noisy>>, right: Context) => {
-															return Future.Future.poll(value, deref(right));
+														...{ poll: (value: Future<Noisy> | Ref<Future<Noisy>>, right: Context, at?: Location) => {
+															return Future.Future.poll(value, deref(right), at);
 														} },
 														Output_drop: dropGlue0
-													}.poll(future, context);
+													}.poll(future, context, panicSite0);
 													let live7 = true;
 													{
 														let unwound6 = false;
@@ -884,13 +891,13 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 			matched = true;
 			let polled!: Poll<number>;
 			while (true) {
-				polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-					return Future.Future.poll(value, deref(right));
+				polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee;
 				}, (value: Future<number>) => {
 					__awaitee = value;
-				}), _taskContext);
+				}), _taskContext, panicSite1);
 				if (polled.tag !== "Pending") {
 					break;
 				}
@@ -910,13 +917,13 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 			matched2 = true;
 			let polled2!: Poll<number>;
 			while (true) {
-				polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-					return Future.Future.poll(value, deref(right));
+				polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee2;
 				}, (value2: Future<number>) => {
 					__awaitee2 = value2;
-				}), _taskContext);
+				}), _taskContext, panicSite2);
 				if (polled2.tag !== "Pending") {
 					break;
 				}
@@ -927,7 +934,7 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 		if (!matched2) {
 			v3 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		const args: [number] = [I32.Add.add(s, v3)] satisfies [number];
+		const args: [number] = [I32.Add.add(s, v3, panicSite3)] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 		v = Fmt.compose(["", "\n"], args2, [{
 			arg: 0,
@@ -950,9 +957,9 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 		});
 		let future: Ref<Future<number>> = v4;
 		let context: Context = Context.fromWaker(Waker.noop());
-		const first: Poll<number> = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-			return Future.Future.poll(value, deref(right));
-		} }.poll(future, context);
+		const first: Poll<number> = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+			return Future.Future.poll(value, deref(right), at);
+		} }.poll(future, context, panicSite4);
 		let v5!: Arguments;
 		let v6!: boolean;
 		let matched3: boolean = false;
@@ -981,9 +988,9 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 			debugHex: null
 		}]);
 		print(v5);
-		({ poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-			return Future.Future.poll(value, deref(right));
-		} }).poll(future, context);
+		({ poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+			return Future.Future.poll(value, deref(right), at);
+		} }).poll(future, context, panicSite5);
 		return;
 	});
 }

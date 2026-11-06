@@ -13,8 +13,9 @@ use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::crossing::CrossingMethod;
-use super::super::runtime::{OptionResultMethod, RuntimeValue};
+use super::super::runtime::option_result::OptionResultMethod;
 use crate::decisions::IntegerHolding;
 
 /// The step of each of `sites` at `depth`, where it has one.

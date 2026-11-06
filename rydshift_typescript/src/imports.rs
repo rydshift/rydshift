@@ -8,11 +8,15 @@ use rydshift_ir::{CrateKind, Entry, Termination};
 
 use super::TsCodegen;
 use super::island::has_island;
-use super::paths::{import_specifier, island_loader_file, module_file, relative_specifier, styled};
+use super::paths::{
+    import_specifier, island_loader_file, module_file, relative_specifier, std_locations_file,
+    styled,
+};
 use super::runtime::island::ISLAND_BINDING;
 use super::runtime::kernels::KERNELS_ENTRY;
 use super::runtime::process::ProcessMethod;
 use super::runtime::{RUNTIME_MODULE, RuntimeValue};
+use super::std_locations::has_std_locations;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// What the module imports the runtime by.
@@ -26,6 +30,12 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         let mut statements = Vec::new();
         let own_file = module_file(self.krate, self.module);
+        if has_std_locations(self.krate) {
+            statements.push(js.import_for_effect(&styled(
+                relative_specifier(&own_file, &std_locations_file(self.krate)),
+                self.program.imports,
+            )));
+        }
         // A binary's island is the program's, and is claimed before anything of the program
         // runs: before a library it imports loads an island of its own.
         let is_binary_root =

@@ -3,6 +3,7 @@ import type { Hasher } from "../hash/hash.ts";
 import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
 import { LITERAL, panic } from "../lang/panic.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 import type {
 	Clone,
 	Debug,
@@ -71,13 +72,13 @@ export function fromU32(value: number): Option<string> {
 	}
 
 export function fromDigit(value: number, radix: number): Option<string> {
-		if (radix > 36) panic("from_digit: radix is too high (maximum 36)", LITERAL);
+		if (radix > 36) panic("from_digit: radix is too high (maximum 36)", LITERAL, "report", stdLocations().text.charFromDigitRadix);
 		if (!Number.isInteger(value) || value < 0 || value >= radix) return null;
 		return some(String.fromCodePoint(value < 10 ? 48 + value : 97 + value - 10));
 	}
 
 export function toDigit(character: string, radix: number): Option<number> {
-		if (radix > 36) panic("to_digit: radix is too high (maximum 36)", LITERAL);
+		if (radix < 2 || radix > 36) panic("to_digit: invalid radix -- radix must be in the range 2 to 36 inclusive", LITERAL, "report", stdLocations().text.charToDigitRadix);
 		const value = codePoint(character);
 		const digit = value >= 48 && value <= 57 ? value - 48
 			: value >= 65 && value <= 90 ? value - 65 + 10

@@ -1,8 +1,9 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { I32, U32, Fmt, Closure, print, Vec, some, unwrapSome, unwinding, Option, Tuple, Range, deref, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, ArrayIter, FlatMapIter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, ArrayIter, FlatMapIter, Location } from "@rydshift/mirror";
 function dropGlue0(value: Countdown): void {
 	drop(value);
 }
@@ -145,7 +146,7 @@ function cycled<I>(iterator: I, dictionary1: {
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, dictionary2: {
-	readonly clone: (value: I) => I;
+	readonly clone: (value: I, at?: Location) => I;
 }, drop0?: (value: I) => void): number[] {
 	let live = true;
 	{

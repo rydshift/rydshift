@@ -1,9 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Str, Fmt, print, Process, Vec, unwinding, abortOnPanic, Iter } from "@rydshift/mirror";
+import "./abort_in_library.std-locations.ts";
+import { U32, Str, Fmt, print, Process, Vec, unwinding, abortOnPanic, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 abortOnPanic();
+const panicSite0 = Location.at("src/bin/abort_in_library.rs", 20, 13);
+const panicSite1 = Location.at("src/bin/abort_in_library.rs", 28, 13);
 function dropGlue0(value: Guard): void {
 	drop(value);
 }
@@ -43,7 +46,7 @@ function main(): undefined {
 				{
 					let unwound = false;
 					try {
-						return U32.mul(value, 2);
+						return U32.mul(value, 2, panicSite0);
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -81,7 +84,7 @@ function main(): undefined {
 				{
 					let unwound2 = false;
 					try {
-						return Vec.index(values, index);
+						return Vec.index(values, index, panicSite1);
 					} catch (thrown2) {
 						unwound2 = true;
 						unwinding(thrown2, () => {

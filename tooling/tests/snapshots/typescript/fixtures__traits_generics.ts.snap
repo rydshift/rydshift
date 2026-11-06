@@ -1,10 +1,24 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { I32, Isize, U8, Usize, F64, Bool, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, some, panicLiteral, unwinding, RangeFrom, deref, Ordering, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/traits_generics.rs", 145, 5);
-const panicSite1 = Location.at("fixtures/src/traits_generics.rs", 213, 48);
+const panicSite0 = Location.at("fixtures/src/traits_generics.rs", 5, 23);
+const panicSite1 = Location.at("fixtures/src/traits_generics.rs", 6, 23);
+const panicSite2 = Location.at("fixtures/src/traits_generics.rs", 7, 12);
+const panicSite3 = Location.at("fixtures/src/traits_generics.rs", 14, 5);
+const panicSite4 = Location.at("fixtures/src/traits_generics.rs", 22, 14);
+const panicSite5 = Location.at("fixtures/src/traits_generics.rs", 28, 14);
+const panicSite6 = Location.at("fixtures/src/traits_generics.rs", 34, 14);
+const panicSite7 = Location.at("fixtures/src/traits_generics.rs", 39, 9);
+const panicSite8 = Location.at("fixtures/src/traits_generics.rs", 84, 14);
+const panicSite9 = Location.at("fixtures/src/traits_generics.rs", 112, 9);
+const panicSite10 = Location.at("fixtures/src/traits_generics.rs", 118, 9);
+const panicSite11 = Location.at("fixtures/src/traits_generics.rs", 126, 18);
+const panicSite12 = Location.at("fixtures/src/traits_generics.rs", 145, 5);
+const panicSite13 = Location.at("fixtures/src/traits_generics.rs", 201, 26);
+const panicSite14 = Location.at("fixtures/src/traits_generics.rs", 213, 48);
 function dropGlue0(value: Dyn<{
 	"area"(arg0: unknown): number;
 } & {
@@ -19,25 +33,25 @@ function dropGlue0(value: Dyn<{
 	});
 }
 export function largest<T>(items: T[], dictionary1: {
-	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
 }, dictionary2: {
-	readonly eq: (left: T, right: T) => boolean;
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
 }, dictionary3: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): T {
-	let largest2: T = dictionary3.clone(Vec.index(items, 0));
-	loop: for (const item of Vec.indexRange(items, RangeFrom.new(1, Usize.MAX))) {
+	let largest2: T = dictionary3.clone(Vec.index(items, 0, panicSite0));
+	loop: for (const item of Vec.indexRange(items, RangeFrom.new(1, Usize.MAX), panicSite1)) {
 		const item2: T = item;
-		if (Cmp.gt(dictionary1, item2, largest2)) {
+		if (Cmp.gt(dictionary1, item2, largest2, panicSite2)) {
 			largest2 = dictionary3.clone(item2);
 		}
 	}
 	return dictionary3.clone(largest2);
 }
 export function add<T>(left: T, right: T, dictionary1: {
-	readonly add: (left: T, right: T) => T;
+	readonly add: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -52,7 +66,7 @@ export function add<T>(left: T, right: T, dictionary1: {
 					live = false;
 					const s: T = left;
 					live2 = false;
-					return dictionary1.add(s, right);
+					return dictionary1.add(s, right, panicSite3);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -115,26 +129,26 @@ export const impl4 = { eq: (arg0: Scalar, arg1: Scalar) => {
 	return eq(arg0, arg1);
 } };
 export function add2(self: Scalar, other: Scalar): Scalar {
-	return { 0: I32.Add.add(self[0], other[0]) } satisfies Scalar;
+	return { 0: I32.Add.add(self[0], other[0], panicSite4) } satisfies Scalar;
 }
 export const impl5 = { add: (arg0: Scalar, arg1: Scalar) => {
 	return add2(arg0, arg1);
 } };
 export function mul(self: Scalar, other: Scalar): Scalar {
-	return { 0: I32.Mul.mul(self[0], other[0]) } satisfies Scalar;
+	return { 0: I32.Mul.mul(self[0], other[0], panicSite5) } satisfies Scalar;
 }
 export const impl6 = { mul: (arg0: Scalar, arg1: Scalar) => {
 	return mul(arg0, arg1);
 } };
 export function neg(self: Scalar): Scalar {
-	return { 0: I32.neg(self[0]) } satisfies Scalar;
+	return { 0: I32.neg(self[0], panicSite6) } satisfies Scalar;
 }
 export const impl7 = { neg: (arg0: Scalar) => {
 	return neg(arg0);
 } };
 export function addAssign(self: Scalar, other: Scalar): undefined {
 	const value: number = other[0];
-	self[0] = I32.add(self[0], value);
+	self[0] = I32.add(self[0], value, panicSite7);
 	return;
 }
 export const impl8 = { addAssign: (arg0: Scalar | Ref<Scalar>, arg1: Scalar) => {
@@ -260,7 +274,7 @@ export const impl13 = { from: (arg0: SourceA) => {
 	return from(arg0);
 } };
 export function from2(source: SourceB): Scalar {
-	return { 0: I32.Mul.mul(source[0], 10) } satisfies Scalar;
+	return { 0: I32.Mul.mul(source[0], 10, panicSite8) } satisfies Scalar;
 }
 export const impl14 = { from: (arg0: SourceB) => {
 	return from2(arg0);
@@ -356,7 +370,7 @@ export type Square = {
 	0: number;
 };
 export function area(self: Square): number {
-	return I32.Mul.mul(self[0], self[0]);
+	return I32.Mul.mul(self[0], self[0], panicSite9);
 }
 export const impl19 = { area: (arg0: Square) => {
 	return area(arg0);
@@ -366,7 +380,7 @@ export type Rectangle = {
 	1: number;
 };
 export function area2(self: Rectangle): number {
-	return I32.Mul.mul(self[0], self[1]);
+	return I32.Mul.mul(self[0], self[1], panicSite10);
 }
 export const impl20 = { area: (arg0: Rectangle) => {
 	return area2(arg0);
@@ -377,7 +391,7 @@ export function apply(function_: (arg0: number) => number, value: number): numbe
 export function makeAdder(amount: number): (arg0: number) => number {
 	const amount2: number = amount;
 	return (value: number): number => {
-		return I32.Add.add(value, amount2);
+		return I32.Add.add(value, amount2, panicSite11);
 	};
 }
 export function first(self: Wrapper<number>): number {
@@ -402,10 +416,10 @@ export type Bag = {
 	0: number[];
 };
 export function index(self: Bag, index2: number, caller0: Location): number {
-	return Vec.index(self[0], index2);
+	return Vec.index(self[0], index2, caller0);
 }
-export const impl22 = { index: (arg0: Bag, arg1: number) => {
-	return index(arg0, arg1, panicSite0);
+export const impl22 = { index: (arg0: Bag, arg1: number, caller0?: Location) => {
+	return index(arg0, arg1, caller0 ?? panicSite12);
 } };
 export function describeValue(self: number): string {
 	let v!: string;
@@ -926,7 +940,7 @@ export function main(): undefined {
 				print(v14);
 			}
 			const double: (arg0: number) => number = (value: number): number => {
-				return I32.Mul.mul(value, 2);
+				return I32.Mul.mul(value, 2, panicSite13);
 			};
 			let v15!: Arguments;
 			const args29: [number] = [apply(double, 4)] satisfies [number];
@@ -1038,7 +1052,7 @@ export function main(): undefined {
 				4,
 				5,
 				6
-			] satisfies number[] } satisfies Bag, 1, panicSite1)] satisfies [number];
+			] satisfies number[] } satisfies Bag, 1, panicSite14)] satisfies [number];
 			const args40: Argument[] = [Fmt.arg(args39[0], I32.Debug.fmt)] satisfies Argument[];
 			v20 = Fmt.compose(["index = ", "\n"], args40, [{
 				arg: 0,

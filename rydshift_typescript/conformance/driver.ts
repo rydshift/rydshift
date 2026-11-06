@@ -37,7 +37,12 @@ try {
     if (panicFile === undefined) {
       await writeError(`panicked: ${error.message}\n`);
     } else {
-      await Deno.writeTextFile(panicFile, error.message);
+      // Where the panic began, as the fixture probe writes it, then its message.
+      const location = error.location;
+      const at = isRecord(location) && typeof location.file === "string"
+        ? `${location.file}:${String(location.line)}:${String(location.column)}\n`
+        : "";
+      await Deno.writeTextFile(panicFile, `${at}${error.message}`);
     }
     Deno.exit(101);
   }

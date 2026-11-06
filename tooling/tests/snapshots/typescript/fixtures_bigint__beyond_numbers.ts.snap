@@ -1,8 +1,18 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { IsizeWide, U32, U64, UsizeWide, IntegerCrossing, F64, Bool, Str, Fmt, print, Vec, Option, Result, Tuple, Range, TryFromIntError, HashMap, BTreeMap, Iter, Hasher, DefaultHasher } from "@rydshift/mirror";
+import "./fixtures_bigint.std-locations.ts";
+import { IsizeWide, U32, U64, UsizeWide, IntegerCrossing, F64, Bool, Str, Fmt, print, Vec, Option, Result, Tuple, Range, RefRecord, TryFromIntError, HashMap, BTreeMap, Iter, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { Arguments, Argument, RandomState } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 34, 43);
+const panicSite1 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 37, 40);
+const panicSite2 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 41, 29);
+const panicSite3 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 43, 64);
+const panicSite4 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 43, 53);
+const panicSite5 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 47, 19);
+const panicSite6 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 51, 62);
+const panicSite7 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 57, 58);
+const panicSite8 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 67, 20);
 export function big(): bigint {
 	return 9007199254740993n;
 }
@@ -97,7 +107,7 @@ export function main(): undefined {
 	const args7: [bigint] = [summed([
 		value,
 		value,
-		UsizeWide.shl(1n, 60)
+		UsizeWide.shl(1n, 60, panicSite0)
 	] satisfies bigint[])] satisfies [bigint];
 	const args8: Argument[] = [Fmt.arg(args7[0], UsizeWide.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
@@ -143,7 +153,7 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Option<bigint>] = [UsizeWide.checkedMul(value, UsizeWide.shl(1n, 20))] satisfies [Option<bigint>];
+	const args13: [Option<bigint>] = [UsizeWide.checkedMul(value, UsizeWide.shl(1n, 20, panicSite1))] satisfies [Option<bigint>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(UsizeWide.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -189,7 +199,7 @@ export function main(): undefined {
 	print(v9);
 	const parsed: bigint = Result.unwrapOr(UsizeWide.fromStr("18446744073709551614"), 0n);
 	let v10!: Arguments;
-	const args19: [bigint, bigint] = [UsizeWide.div(parsed, 3n), parsed] satisfies [bigint, bigint];
+	const args19: [bigint, bigint] = [UsizeWide.div(parsed, 3n, panicSite2), parsed] satisfies [bigint, bigint];
 	const args20: Argument[] = [Fmt.arg(args19[1], UsizeWide.Display.fmt), Fmt.arg(args19[0], UsizeWide.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"",
@@ -221,7 +231,7 @@ export function main(): undefined {
 	let v11!: Arguments;
 	const args21: [bigint, bigint, bigint] = [
 		IsizeWide.abs(signed),
-		IsizeWide.remEuclid(signed, IsizeWide.shl(1n, 40)),
+		IsizeWide.remEuclid(signed, IsizeWide.shl(1n, 40, panicSite3), panicSite4),
 		signed
 	] satisfies [bigint, bigint, bigint];
 	const args22: Argument[] = [
@@ -301,16 +311,24 @@ export function main(): undefined {
 	print(v12);
 	let counts: HashMap<bigint, string, RandomState> = HashMap.new(UsizeWide.Hash, UsizeWide.PartialEq, {
 		size: 24,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
 		copy: true,
 		freeze: true,
 		name: "(usize, &str)",
 		identity: "099fea17d9290e468395a673e2400f27"
 	}, HashMap.WIDE) satisfies HashMap<bigint, string, RandomState>;
 	HashMap.insert(counts, value, "past");
-	HashMap.insert(counts, UsizeWide.sub(value, 1n), "at");
+	HashMap.insert(counts, UsizeWide.sub(value, 1n, panicSite5), "at");
 	let keys: bigint[] = Iter.collectVec(Iter.copied(HashMap.keys(counts)));
 	Vec.sortUnstable(keys, UsizeWide.PartialOrd, {
 		size: 8,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "usize",
@@ -346,9 +364,10 @@ export function main(): undefined {
 	}]);
 	print(v13);
 	const ordered: BTreeMap<bigint, bigint> = Iter.collectBTreeMap(Iter.map(Range.new(0n, 4n), (step: bigint): [bigint, bigint] => {
-		return [UsizeWide.Mul.mul(value, step), step] satisfies [bigint, bigint];
+		return [UsizeWide.Mul.mul(value, step, panicSite6), step] satisfies [bigint, bigint];
 	}), UsizeWide.Ord, UsizeWide.PartialEq, {
 		size: 16,
+		align: 8,
 		copy: true,
 		freeze: true,
 		name: "(usize, usize)",
@@ -372,7 +391,7 @@ export function main(): undefined {
 	let values: bigint[] = [value, 18446744073709551615n] satisfies bigint[];
 	Vec.push(values, 0n);
 	let v15!: Arguments;
-	const args29: [bigint, Option<bigint>] = [IntegerCrossing.wide(Vec.len(values)), Iter.max(Vec.iter(values), UsizeWide.Ord, UsizeWide.PartialOrd)] satisfies [bigint, Option<bigint>];
+	const args29: [bigint, Option<bigint>] = [IntegerCrossing.wide(Vec.len(values)), Iter.max(Vec.iter(values), UsizeWide.Ord, RefRecord.sharedPartialOrd(UsizeWide.PartialOrd))] satisfies [bigint, Option<bigint>];
 	const args30: Argument[] = [Fmt.arg(args29[0], UsizeWide.Display.fmt), Fmt.arg(args29[1], Option.Debug(UsizeWide.Debug).fmt)] satisfies Argument[];
 	v15 = Fmt.compose([
 		"",
@@ -417,7 +436,7 @@ export function main(): undefined {
 	print(v16);
 	let v17!: Arguments;
 	const args33: [bigint] = [Result.mapOr(U64.tryCast(value, "usize"), 0n, (wide: bigint): bigint => {
-		return U64.Add.add(wide, 1n);
+		return U64.Add.add(wide, 1n, panicSite7);
 	})] satisfies [bigint];
 	const args34: Argument[] = [Fmt.arg(args33[0], U64.Display.fmt)] satisfies Argument[];
 	v17 = Fmt.compose(["", "\n"], args34, [{
@@ -470,7 +489,7 @@ export function panicCaseOverflow(): undefined {
 export function panicCaseNegation(): undefined {
 	const minimum: bigint = -9223372036854775808n;
 	let v!: Arguments;
-	const args: [bigint] = [IsizeWide.neg(minimum)] satisfies [bigint];
+	const args: [bigint] = [IsizeWide.neg(minimum, panicSite8)] satisfies [bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], IsizeWide.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

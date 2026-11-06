@@ -1,8 +1,15 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Fmt, print, Vec, unwinding, continued, continueUnwinding, Option, Range, Rc, Weak, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, OrderingType, ArrayIter, MapIter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Bool, Fmt, print, Vec, Cmp, unwinding, continued, continueUnwinding, Option, Range, Rc, Weak, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, ArrayIter, MapIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/iterator_drops.rs", 18, 24);
+const panicSite1 = Location.at("fixtures/src/iterator_drops.rs", 30, 28);
+const panicSite2 = Location.at("fixtures/src/iterator_drops.rs", 33, 42);
+const panicSite3 = Location.at("fixtures/src/iterator_drops.rs", 48, 63);
+const panicSite4 = Location.at("fixtures/src/iterator_drops.rs", 58, 67);
+const panicSite5 = Location.at("fixtures/src/iterator_drops.rs", 82, 42);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -64,7 +71,7 @@ export function main(): undefined {
 		let unwound = false;
 		try {
 			s = (item: Noisy): boolean => {
-				return I32.PartialEq.eq(I32.rem(item[0], 2), 0);
+				return I32.PartialEq.eq(I32.rem(item[0], 2, panicSite0), 0);
 			};
 			live = false;
 		} catch (thrown) {
@@ -136,7 +143,7 @@ export function main(): undefined {
 						try {
 							let v3!: Arguments;
 							live4 = false;
-							const args5: [number] = [Iter.count(counted, dropGlue0)] satisfies [number];
+							const args5: [number] = [Iter.count(counted, dropGlue0, panicSite1)] satisfies [number];
 							const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
 							v3 = Fmt.compose(["", "\n"], args6, [{
 								arg: 0,
@@ -151,7 +158,7 @@ export function main(): undefined {
 							}]);
 							print(v3);
 							print(Fmt.compose(["last\n"], [], []));
-							const last: Option<Noisy> = Iter.last(Vec.intoIter(noisy(Range.new(30, 33)), dropGlue0), dropGlue0);
+							const last: Option<Noisy> = Iter.last(Vec.intoIter(noisy(Range.new(30, 33)), dropGlue0), dropGlue0, panicSite2);
 							let live5 = true;
 							{
 								let unwound19 = false;
@@ -283,7 +290,7 @@ export function main(): undefined {
 														let unwound4 = false;
 														try {
 															s2 = (item6: Noisy): number => {
-																return I32.rem(item6[0], 3);
+																return I32.rem(item6[0], 3, panicSite3);
 															};
 															live8 = false;
 														} catch (thrown4) {
@@ -330,7 +337,7 @@ export function main(): undefined {
 															const mapped: Noisy[] = Iter.collectVec(Iter.filter(Iter.map(Range.new(0, 4), (argument0) => {
 																return { 0: argument0 };
 															}), (item8: Noisy): boolean => {
-																return !I32.PartialEq.eq(item8[0], 1);
+																return Cmp.ne(I32.PartialEq, item8[0], 1);
 															}, dropGlue0), dropGlue0);
 															let live10 = true;
 															{
@@ -364,7 +371,7 @@ export function main(): undefined {
 																				{
 																					let unwound5 = false;
 																					try {
-																						return { 0: I32.Add.add(item9[0], 100) } satisfies Noisy;
+																						return { 0: I32.Add.add(item9[0], 100, panicSite4) } satisfies Noisy;
 																					} catch (thrown5) {
 																						unwound5 = true;
 																						unwinding(thrown5, () => {
@@ -458,8 +465,7 @@ export function main(): undefined {
 																								let unwound7 = false;
 																								try {
 																									s4 = (item11: Noisy): boolean => {
-																										const ordering: Option<OrderingType> = I32.PartialOrd.partialCmp(item11[0], 92);
-																										return false || ordering === "Less";
+																										return Cmp.lt(I32.PartialOrd, item11[0], 92);
 																									};
 																									live15 = false;
 																								} catch (thrown7) {
@@ -528,7 +534,7 @@ export function main(): undefined {
 																													}]);
 																													print(v14);
 																													live17 = false;
-																													const odd: number = Iter.count(Iter.skip(Vec.intoIter(clones, dropGlue3), 1, dropGlue3), dropGlue3);
+																													const odd: number = Iter.count(Iter.skip(Vec.intoIter(clones, dropGlue3), 1, dropGlue3), dropGlue3, panicSite5);
 																													let v15!: Arguments;
 																													const args25: [number, number] = [odd, Rc.strongCount(shared)] satisfies [number, number];
 																													const args26: Argument[] = [Fmt.arg(args25[0], Usize.Display.fmt), Fmt.arg(args25[1], Usize.Display.fmt)] satisfies Argument[];

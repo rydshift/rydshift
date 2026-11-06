@@ -1,8 +1,9 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Str, Fmt, print, panicArguments, unwinding, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, Str, Fmt, print, Cmp, panicArguments, unwinding, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_operand_panics.rs", 20, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -66,8 +67,7 @@ function chosen(value: number): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(value, 1);
-	return false || ordering === "Greater";
+	return Cmp.gt(U32.PartialOrd, value, 1);
 }
 function take(value: Noisy, count: number): undefined {
 	{

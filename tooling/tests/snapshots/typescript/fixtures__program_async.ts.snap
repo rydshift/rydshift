@@ -1,10 +1,25 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, Ref, OrderingType, Poll, SortLayout } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_async.rs", 100, 9);
-const panicSite1 = Location.at("fixtures/src/program_async.rs", 136, 5);
+import "./fixtures.std-locations.ts";
+import { I32, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Poll, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/program_async.rs", 30, 13);
+const panicSite1 = Location.at("fixtures/src/program_async.rs", 61, 17);
+const panicSite2 = Location.at("fixtures/src/program_async.rs", 62, 5);
+const panicSite3 = Location.at("fixtures/src/program_async.rs", 66, 32);
+const panicSite4 = Location.at("fixtures/src/program_async.rs", 67, 17);
+const panicSite5 = Location.at("fixtures/src/program_async.rs", 68, 26);
+const panicSite6 = Location.at("fixtures/src/program_async.rs", 68, 37);
+const panicSite7 = Location.at("fixtures/src/program_async.rs", 77, 21);
+const panicSite8 = Location.at("fixtures/src/program_async.rs", 78, 23);
+const panicSite9 = Location.at("fixtures/src/program_async.rs", 90, 26);
+const panicSite10 = Location.at("fixtures/src/program_async.rs", 92, 44);
+const panicSite11 = Location.at("fixtures/src/program_async.rs", 97, 34);
+const panicSite12 = Location.at("fixtures/src/program_async.rs", 100, 9);
+const panicSite13 = Location.at("fixtures/src/program_async.rs", 116, 25);
+const panicSite14 = Location.at("fixtures/src/program_async.rs", 121, 25);
+const panicSite15 = Location.at("fixtures/src/program_async.rs", 136, 5);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -109,7 +124,7 @@ export function poll(self: Countdown, context: Context): Poll<string> {
 			0: v
 		};
 	} else {
-		self.remaining = Usize.sub(self.remaining, 1);
+		self.remaining = Usize.sub(self.remaining, 1, panicSite0);
 		Waker.wake(deref(deref(context).waker));
 		return { tag: "Pending" };
 	}
@@ -175,13 +190,13 @@ function doubled(value: number): Future<number> {
 			matched = true;
 			let polled!: Poll<undefined>;
 			while (true) {
-				polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
-					return Future.Future.poll(value, deref(right));
+				polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee;
 				}, (value4: Future<undefined>) => {
 					__awaitee = value4;
-				}), _taskContext);
+				}), _taskContext, panicSite1);
 				if (polled.tag !== "Pending") {
 					break;
 				}
@@ -192,7 +207,7 @@ function doubled(value: number): Future<number> {
 		if (!matched) {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		return I32.Mul.mul(value3, 2);
+		return I32.Mul.mul(value3, 2, panicSite2);
 	});
 }
 function pipeline(value: number): Future<string> {
@@ -207,13 +222,13 @@ function pipeline(value: number): Future<string> {
 			matched = true;
 			let polled!: Poll<number>;
 			while (true) {
-				polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-					return Future.Future.poll(value, deref(right));
+				polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee;
 				}, (value4: Future<number>) => {
 					__awaitee = value4;
-				}), _taskContext);
+				}), _taskContext, panicSite3);
 				if (polled.tag !== "Pending") {
 					break;
 				}
@@ -232,13 +247,13 @@ function pipeline(value: number): Future<string> {
 			matched2 = true;
 			let polled2!: Poll<undefined>;
 			while (true) {
-				polled2 = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
-					return Future.Future.poll(value, deref(right));
+				polled2 = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee2;
 				}, (value5: Future<undefined>) => {
 					__awaitee2 = value5;
-				}), _taskContext);
+				}), _taskContext, panicSite4);
 				if (polled2.tag !== "Pending") {
 					break;
 				}
@@ -250,20 +265,20 @@ function pipeline(value: number): Future<string> {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		let v2!: number;
-		let patternValue3: Future<number> = doubled(I32.Add.add(first, 1));
+		let patternValue3: Future<number> = doubled(I32.Add.add(first, 1, panicSite5));
 		let matched3: boolean = false;
 		let __awaitee3!: Future<number>;
 		if (!matched3 && (__awaitee3 = patternValue3, true)) {
 			matched3 = true;
 			let polled3!: Poll<number>;
 			while (true) {
-				polled3 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-					return Future.Future.poll(value, deref(right));
+				polled3 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee3;
 				}, (value6: Future<number>) => {
 					__awaitee3 = value6;
-				}), _taskContext);
+				}), _taskContext, panicSite6);
 				if (polled3.tag !== "Pending") {
 					break;
 				}
@@ -300,11 +315,11 @@ function join<
 	Associated0,
 	Associated1
 >(left: A, right: B, dictionary2: {
-	readonly poll: (value: A | (A | Ref<A>), right: Context) => Poll<Associated0>;
+	readonly poll: (value: A | (A | Ref<A>), right: Context, at?: Location) => Poll<Associated0>;
 } & {
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary3: {
-	readonly poll: (value: B | (B | Ref<B>), right: Context) => Poll<Associated1>;
+	readonly poll: (value: B | (B | Ref<B>), right: Context, at?: Location) => Poll<Associated1>;
 } & {
 	readonly Output_drop?: ((value: Associated1) => void) | undefined;
 }, drop0?: (value: A) => void, drop1?: (value: B) => void): Future<[Associated0, Associated1]> {
@@ -354,7 +369,7 @@ function join<
 																	return __awaitee;
 																}, (value: A) => {
 																	__awaitee = value;
-																}), _taskContext);
+																}), _taskContext, panicSite7);
 																if (polled.tag !== "Pending") {
 																	break;
 																}
@@ -402,7 +417,7 @@ function join<
 																			return __awaitee2;
 																		}, (value2: B) => {
 																			__awaitee2 = value2;
-																		}), _taskContext);
+																		}), _taskContext, panicSite8);
 																		if (polled2.tag !== "Pending") {
 																			break;
 																		}
@@ -649,8 +664,7 @@ function runAll<T>(futures: Dyn<{
 							let index: number = 0;
 							let madeProgress: boolean = false;
 							loop2: while (true) {
-								const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(index, Vec.len(futures));
-								if (false || ordering === "Less") {
+								if (Cmp.lt(Usize.PartialOrd, index, Vec.len(futures))) {
 									const dyn: Dyn<{
 										"poll"(value: unknown, right: Context): Poll<T>;
 									} & {
@@ -659,7 +673,7 @@ function runAll<T>(futures: Dyn<{
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: never): void;
-									}> = Vec.index(futures, index);
+									}> = Vec.index(futures, index, panicSite9);
 									let patternValue: Poll<T> = dyn.vtable.poll(dyn.data, context);
 									let matched: boolean = false;
 									let value!: T;
@@ -677,7 +691,7 @@ function runAll<T>(futures: Dyn<{
 													};
 												} & {
 													[Dyn.DROP_GLUE]?(value: never): void;
-												}> = Vec.remove(futures, index);
+												}> = Vec.remove(futures, index, panicSite10);
 												let live3 = true;
 												{
 													let unwound = false;
@@ -727,7 +741,7 @@ function runAll<T>(futures: Dyn<{
 									}
 									if (!matched && true && patternValue.tag === "Pending") {
 										matched = true;
-										index = Usize.add(index, 1);
+										index = Usize.add(index, 1, panicSite11);
 									}
 									if (!matched) {
 										panicLiteral("internal error: entered unreachable code: no match arm matched");
@@ -737,7 +751,7 @@ function runAll<T>(futures: Dyn<{
 								}
 							}
 							if (!(madeProgress || !Vec.isEmpty(futures))) {
-								panicArguments(Fmt.compose(["executor stalled"], [], []), panicSite0);
+								panicArguments(Fmt.compose(["executor stalled"], [], []), panicSite12);
 							}
 						} else {
 							break loop;
@@ -974,8 +988,8 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 			}>[];
-			const vt4 = { poll: (value: Future<string> | Ref<Future<string>>, right: Context) => {
-				return Future.Future.poll(value, deref(right));
+			const vt4 = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+				return Future.Future.poll(value, deref(right), at);
 			} };
 			const held4: Dyn<{
 				"poll"(value: unknown, right: Context): Poll<string>;
@@ -1014,8 +1028,8 @@ export function main(): undefined {
 			{
 				let unwound4 = false;
 				try {
-					const vt5 = { poll: (value: Future<string> | Ref<Future<string>>, right: Context) => {
-						return Future.Future.poll(value, deref(right));
+					const vt5 = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+						return Future.Future.poll(value, deref(right), at);
 					} };
 					const held3: Dyn<{
 						"poll"(value: unknown, right: Context): Poll<string>;
@@ -1034,13 +1048,13 @@ export function main(): undefined {
 								matched = true;
 								let polled!: Poll<undefined>;
 								while (true) {
-									polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
-										return Future.Future.poll(value, deref(right));
+									polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+										return Future.Future.poll(value, deref(right), at);
 									} }.poll(ref(() => {
 										return __awaitee;
 									}, (value: Future<undefined>) => {
 										__awaitee = value;
-									}), _taskContext);
+									}), _taskContext, panicSite13);
 									if (polled.tag !== "Pending") {
 										break;
 									}
@@ -1071,8 +1085,8 @@ export function main(): undefined {
 					{
 						let unwound3 = false;
 						try {
-							const vt6 = { poll: (value: Future<string> | Ref<Future<string>>, right: Context) => {
-								return Future.Future.poll(value, deref(right));
+							const vt6 = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+								return Future.Future.poll(value, deref(right), at);
 							} };
 							s5 = {
 								data: Future.fromCoroutine(function* (_taskContext2: Context): Generator<undefined, string, Context> {
@@ -1084,13 +1098,13 @@ export function main(): undefined {
 										matched2 = true;
 										let polled2!: Poll<undefined>;
 										while (true) {
-											polled2 = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context) => {
-												return Future.Future.poll(value, deref(right));
+											polled2 = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+												return Future.Future.poll(value, deref(right), at);
 											} }.poll(ref(() => {
 												return __awaitee2;
 											}, (value2: Future<undefined>) => {
 												__awaitee2 = value2;
-											}), _taskContext2);
+											}), _taskContext2, panicSite14);
 											if (polled2.tag !== "Pending") {
 												break;
 											}
@@ -1231,8 +1245,8 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 					}>[];
-					const vt7 = { poll: (value: Future<[number, number]> | Ref<Future<[number, number]>>, right: Context) => {
-						return Future.Future.poll(value, deref(right));
+					const vt7 = { poll: (value: Future<[number, number]> | Ref<Future<[number, number]>>, right: Context, at?: Location) => {
+						return Future.Future.poll(value, deref(right), at);
 					} };
 					const held5: Dyn<{
 						"poll"(value: unknown, right: Context): Poll<[number, number]>;
@@ -1243,10 +1257,10 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 					}> = {
-						data: join(doubled(4), doubled(7), { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-							return Future.Future.poll(value, deref(right));
-						} }, { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-							return Future.Future.poll(value, deref(right));
+						data: join(doubled(4), doubled(7), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+							return Future.Future.poll(value, deref(right), at);
+						} }, { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+							return Future.Future.poll(value, deref(right), at);
 						} }),
 						vtable: {
 							...vt7,
@@ -1266,18 +1280,18 @@ export function main(): undefined {
 					{
 						let unwound5 = false;
 						try {
-							const vt8 = { poll: (value: Future<[number, number]> | Ref<Future<[number, number]>>, right: Context) => {
-								return Future.Future.poll(value, deref(right));
+							const vt8 = { poll: (value: Future<[number, number]> | Ref<Future<[number, number]>>, right: Context, at?: Location) => {
+								return Future.Future.poll(value, deref(right), at);
 							} };
 							s9 = {
 								data: join(Future.fromCoroutine(function* (_taskContext3: Context): Generator<undefined, number, Context> {
 									return 5;
 								}), Future.fromCoroutine(function* (_taskContext4: Context): Generator<undefined, number, Context> {
 									return 9;
-								}), { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-									return Future.Future.poll(value, deref(right));
-								} }, { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-									return Future.Future.poll(value, deref(right));
+								}), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+									return Future.Future.poll(value, deref(right), at);
+								} }, { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+									return Future.Future.poll(value, deref(right), at);
 								} }),
 								vtable: {
 									...vt8,
@@ -1450,7 +1464,7 @@ export function panicCaseAsyncAssertion(): undefined {
 		matched = true;
 		if (!Vec.PartialEq(Str.PartialEq).eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["async result mismatch"], [], [])), Vec.Debug(Str.Debug), Vec.Debug(Str.Debug), panicSite1);
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["async result mismatch"], [], [])), Vec.Debug(Str.Debug), Vec.Debug(Str.Debug), panicSite15);
 		}
 	}
 	if (!matched) {

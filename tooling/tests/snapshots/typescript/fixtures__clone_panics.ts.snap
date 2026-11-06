@@ -1,9 +1,14 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { I32, U32, Usize, Bool, Str, Fmt, print, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, RefRecord, Cell, Ordering, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/clone_panics.rs", 31, 13);
+const panicSite1 = Location.at("fixtures/src/clone_panics.rs", 53, 11);
+const panicSite2 = Location.at("fixtures/src/clone_panics.rs", 59, 11);
+const panicSite3 = Location.at("fixtures/src/clone_panics.rs", 63, 10);
+const panicSite4 = Location.at("fixtures/src/clone_panics.rs", 106, 69);
 function dropGlue0(value: Fragile): void {
 	drop(value);
 }
@@ -214,14 +219,14 @@ export const impl10 = { clone: (arg0: Point) => {
 	return clone2(arg0);
 } };
 function duplicate<T>(value: T, dictionary1: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }, drop0?: (value: T) => void): T {
-	return dictionary1.clone(value);
+	return dictionary1.clone(value, panicSite1);
 }
 export function main(): undefined {
 	const original: number[][] = [[1, 2] satisfies number[], [3] satisfies number[]] satisfies number[][];
 	let copied: number[][] = Vec.toVec(original, Vec.Clone(I32.Clone));
-	Vec.push(Vec.index(copied, 0), 9);
+	Vec.push(Vec.index(copied, 0, panicSite2), 9);
 	let v!: Arguments;
 	const args: [number[][], number[][]] = [original, copied] satisfies [number[][], number[][]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args[1], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -253,7 +258,7 @@ export function main(): undefined {
 	print(v);
 	const points: Point[] = [{ x: 1 } satisfies Point, { x: 2 } satisfies Point] satisfies Point[];
 	let moved: Point[] = Vec.toVec(points, impl10);
-	Vec.index(moved, 1).x = 7;
+	Vec.index(moved, 1, panicSite3).x = 7;
 	let v2!: Arguments;
 	const args3: [Point[], Point[]] = [points, moved] satisfies [Point[], Point[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(impl9).fmt), Fmt.arg(args3[1], Vec.Debug(impl9).fmt)] satisfies Argument[];
@@ -768,7 +773,7 @@ export function panicCaseHashMapClone(): undefined {
 }
 export function panicCaseBtreeMapClone(): undefined {
 	const map: BTreeMap<number, Fragile> = Iter.collectBTreeMap(Iter.map(Range.new(0, 30), (id: number): [number, Fragile] => {
-		return [id, fragile(U32.Add.add(id, 100))] satisfies [number, Fragile];
+		return [id, fragile(U32.Add.add(id, 100, panicSite4))] satisfies [number, Fragile];
 	}), U32.Ord, U32.PartialEq, {
 		size: 12,
 		align: 4,

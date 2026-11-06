@@ -1,8 +1,26 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Str, Fmt, Closure, print, panicLiteral, Tuple, ref, deref, Future } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U32, Str, Fmt, Closure, print, panicLiteral, Tuple, ref, deref, Location, Future } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError, Context, Poll, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/closure_copies.rs", 29, 9);
+const panicSite1 = Location.at("fixtures/src/closure_copies.rs", 33, 9);
+const panicSite2 = Location.at("fixtures/src/closure_copies.rs", 39, 5);
+const panicSite3 = Location.at("fixtures/src/closure_copies.rs", 46, 5);
+const panicSite4 = Location.at("fixtures/src/closure_copies.rs", 57, 9);
+const panicSite5 = Location.at("fixtures/src/closure_copies.rs", 61, 5);
+const panicSite6 = Location.at("fixtures/src/closure_copies.rs", 68, 9);
+const panicSite7 = Location.at("fixtures/src/closure_copies.rs", 79, 28);
+const panicSite8 = Location.at("fixtures/src/closure_copies.rs", 89, 13);
+const panicSite9 = Location.at("fixtures/src/closure_copies.rs", 93, 9);
+const panicSite10 = Location.at("fixtures/src/closure_copies.rs", 99, 13);
+const panicSite11 = Location.at("fixtures/src/closure_copies.rs", 103, 9);
+const panicSite12 = Location.at("fixtures/src/closure_copies.rs", 121, 9);
+const panicSite13 = Location.at("fixtures/src/closure_copies.rs", 139, 27);
+const panicSite14 = Location.at("fixtures/src/closure_copies.rs", 139, 9);
+const panicSite15 = Location.at("fixtures/src/closure_copies.rs", 142, 5);
+const panicSite16 = Location.at("fixtures/src/closure_copies.rs", 143, 47);
 type Point = {
 	x: number;
 	y: number;
@@ -57,7 +75,7 @@ function counters(): undefined {
 	let count: number = 0;
 	const make = (count2: number): Remade<() => number> => {
 		return Closure.remade((): number => {
-			count2 = I32.add(count2, 1);
+			count2 = I32.add(count2, 1, panicSite0);
 			return count2;
 		}, (): Remade<() => number> => {
 			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([count2]);
@@ -67,7 +85,7 @@ function counters(): undefined {
 	let first: Remade<() => number> = make(count);
 	const make2 = (count3: number): Remade<() => number> => {
 		return Closure.remade((): number => {
-			count3 = I32.add(count3, 10);
+			count3 = I32.add(count3, 10, panicSite1);
 			return count3;
 		}, (): Remade<() => number> => {
 			const made2: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([count3]);
@@ -148,7 +166,7 @@ function counters(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	count = I32.add(count, 100);
+	count = I32.add(count, 100, panicSite2);
 	let v4!: Arguments;
 	const args7: [number, number] = [first(), count] satisfies [number, number];
 	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt), Fmt.arg(args7[1], I32.Display.fmt)] satisfies Argument[];
@@ -191,7 +209,7 @@ function snapshots(): undefined {
 		});
 	};
 	const read: Remade<() => number> = make(value);
-	value = I32.add(value, 1);
+	value = I32.add(value, 1, panicSite3);
 	let v!: Arguments;
 	const args: [number, number] = [read(), value] satisfies [number, number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -281,7 +299,7 @@ function parts(): undefined {
 	} satisfies Point;
 	const make = (point2: number): Remade<() => number> => {
 		return Closure.remade((): number => {
-			point2 = I32.add(point2, 10);
+			point2 = I32.add(point2, 10, panicSite4);
 			return point2;
 		}, (): Remade<() => number> => {
 			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([point2]);
@@ -318,7 +336,7 @@ function parts(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	point.y = I32.add(point.y, 1);
+	point.y = I32.add(point.y, 1, panicSite5);
 	let v2!: Arguments;
 	const args3: [Point] = [point] satisfies [Point];
 	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt)] satisfies Argument[];
@@ -340,7 +358,7 @@ function parts(): undefined {
 	} satisfies Named;
 	const make2 = (named2: number): Remade<() => number> => {
 		return Closure.remade((): number => {
-			named2 = U32.add(named2, 1);
+			named2 = U32.add(named2, 1, panicSite6);
 			return named2;
 		}, (): Remade<() => number> => {
 			const made2: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0]).clone([named2]);
@@ -409,7 +427,7 @@ function nested(): undefined {
 	const make = (point2: number): Remade<() => number> => {
 		return Closure.remade((): number => {
 			let inner: () => undefined = (): undefined => {
-				point2 = I32.add(point2, 1);
+				point2 = I32.add(point2, 1, panicSite7);
 				return;
 			};
 			inner();
@@ -470,7 +488,7 @@ function nested(): undefined {
 		return Closure.remade((): [number, number, number] => {
 			const make2 = (counter3: number): Remade<() => number> => {
 				return Closure.remade((): number => {
-					counter3 = I32.add(counter3, 1);
+					counter3 = I32.add(counter3, 1, panicSite8);
 					return counter3;
 				}, (): Remade<() => number> => {
 					const made2: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([counter3]);
@@ -479,7 +497,7 @@ function nested(): undefined {
 			};
 			let deeper: Remade<() => number> = make2(counter2);
 			const seen: number = deeper();
-			counter2 = I32.add(counter2, 5);
+			counter2 = I32.add(counter2, 5, panicSite9);
 			return [
 				seen,
 				deeper(),
@@ -555,7 +573,7 @@ function nested(): undefined {
 		return Closure.remade((): [number, number, number] => {
 			const make4 = (point4: number): Remade<() => number> => {
 				return Closure.remade((): number => {
-					point4 = I32.add(point4, 1);
+					point4 = I32.add(point4, 1, panicSite10);
 					return point4;
 				}, (): Remade<() => number> => {
 					const made4: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0]).clone([point4]);
@@ -564,7 +582,7 @@ function nested(): undefined {
 			};
 			let again: Remade<() => number> = make4(point3);
 			const first: number = again();
-			point3 = I32.add(point3, 10);
+			point3 = I32.add(point3, 10, panicSite11);
 			return [
 				first,
 				again(),
@@ -684,7 +702,7 @@ function boxed(): undefined {
 	} satisfies Point;
 	const make = (point2: Point): Remade<() => number> => {
 		return Closure.remade((): number => {
-			point2.x = I32.add(point2.x, 1);
+			point2.x = I32.add(point2.x, 1, panicSite12);
 			return point2.x;
 		}, (): Remade<() => number> => {
 			const made: [Point] = Tuple.Clone<[Point]>([impl2], [void 0]).clone([point2]);
@@ -748,13 +766,13 @@ export function mainFuture(): Future<undefined> {
 				matched = true;
 				let polled!: Poll<number>;
 				while (true) {
-					polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-						return Future.Future.poll(value, deref(right));
+					polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+						return Future.Future.poll(value, deref(right), at);
 					} }.poll(ref(() => {
 						return __awaitee;
 					}, (value: Future<number>) => {
 						__awaitee = value;
-					}), _taskContext2);
+					}), _taskContext2, panicSite13);
 					if (polled.tag !== "Pending") {
 						break;
 					}
@@ -765,10 +783,10 @@ export function mainFuture(): Future<undefined> {
 			if (!matched) {
 				v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
-			total2 = I32.add(total2, v);
+			total2 = I32.add(total2, v, panicSite14);
 			return total2;
 		});
-		total = I32.add(total, 100);
+		total = I32.add(total, 100, panicSite15);
 		let v2!: Arguments;
 		let v3!: number;
 		let patternValue2: Future<number> = future;
@@ -778,13 +796,13 @@ export function mainFuture(): Future<undefined> {
 			matched2 = true;
 			let polled2!: Poll<number>;
 			while (true) {
-				polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
-					return Future.Future.poll(value, deref(right));
+				polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee2;
 				}, (value2: Future<number>) => {
 					__awaitee2 = value2;
-				}), _taskContext);
+				}), _taskContext, panicSite16);
 				if (polled2.tag !== "Pending") {
 					break;
 				}

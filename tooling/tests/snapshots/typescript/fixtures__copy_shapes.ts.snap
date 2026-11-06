@@ -1,8 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Bool, Fmt, print, Vec, some, unwrapSome, Option, Tuple, ref, deref, assignThrough } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Bool, Fmt, print, Vec, some, unwrapSome, Option, Tuple, ref, RefRecord, deref, assignThrough, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/copy_shapes.rs", 19, 15);
+const panicSite1 = Location.at("fixtures/src/copy_shapes.rs", 37, 18);
+const panicSite2 = Location.at("fixtures/src/copy_shapes.rs", 37, 5);
+const panicSite3 = Location.at("fixtures/src/copy_shapes.rs", 45, 9);
 type Count = {
 	0: number;
 };
@@ -33,21 +38,21 @@ export function assertFieldsAreEq(self: Count): undefined {
 	return;
 }
 export function bump(self: Count): Count {
-	return { 0: I32.Add.add(self[0], 1) } satisfies Count;
+	return { 0: I32.Add.add(self[0], 1, panicSite0) } satisfies Count;
 }
 export function impl7(supertrait0: {
-	readonly clone: (value: Count) => Count;
+	readonly clone: (value: Count, at?: Location) => Count;
 }, supertrait1: {
-	readonly clone: (value: Count) => Count;
+	readonly clone: (value: Count, at?: Location) => Count;
 }, supertrait2: {
 	readonly fmt: (value: Count, formatter: Formatter) => unknown;
 }): {
 	"bump"(arg0: Count): Count;
 	readonly Copy: {
-		readonly clone: (value: Count) => Count;
+		readonly clone: (value: Count, at?: Location) => Count;
 	};
 	readonly Clone: {
-		readonly clone: (value: Count) => Count;
+		readonly clone: (value: Count, at?: Location) => Count;
 	};
 	readonly Debug: {
 		readonly fmt: (value: Count, formatter: Formatter) => unknown;
@@ -67,13 +72,13 @@ export function code(self: Count): number {
 	return self[0];
 }
 export function impl8(supertrait0: {
-	readonly eq: (left: Count, right: Count) => boolean;
+	readonly eq: (left: Count, right: Count, at?: Location) => boolean;
 }, supertrait1: {
 	readonly fmt: (value: Count, formatter: Formatter) => unknown;
 }): {
 	"code"(arg0: Count): number;
 	readonly PartialEq: {
-		readonly eq: (left: Count, right: Count) => boolean;
+		readonly eq: (left: Count, right: Count, at?: Location) => boolean;
 	};
 	readonly Debug: {
 		readonly fmt: (value: Count, formatter: Formatter) => unknown;
@@ -91,10 +96,10 @@ export function impl8(supertrait0: {
 function pairTwice<T>(pair: [T, T], dictionary1: {
 	"bump"(arg0: T): T;
 	readonly Copy: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	};
 	readonly Clone: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	};
 	readonly Debug: {
 		readonly fmt: (value: T, formatter: Formatter) => unknown;
@@ -112,10 +117,10 @@ function pairTwice<T>(pair: [T, T], dictionary1: {
 function rowTwice<T>(row: T[], dictionary1: {
 	"bump"(arg0: T): T;
 	readonly Copy: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	};
 	readonly Clone: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	};
 	readonly Debug: {
 		readonly fmt: (value: T, formatter: Formatter) => unknown;
@@ -124,8 +129,8 @@ function rowTwice<T>(row: T[], dictionary1: {
 	let changed: T[] = row.map((element: T): T => {
 		return dictionary1.Copy.clone(element);
 	});
-	const value: T = dictionary1.bump(dictionary1.Copy.clone(Vec.index(changed, 1)));
-	Vec.indexMut(changed, 1).v = value;
+	const value: T = dictionary1.bump(dictionary1.Copy.clone(Vec.index(changed, 1, panicSite1)));
+	Vec.indexMut(changed, 1, panicSite2).v = value;
 	return [row.map((element2: T): T => {
 		return dictionary1.Copy.clone(element2);
 	}), changed.map((element3: T): T => {
@@ -135,10 +140,10 @@ function rowTwice<T>(row: T[], dictionary1: {
 function maybeTwice<T>(held: Option<[T, number]>, dictionary1: {
 	"bump"(arg0: T): T;
 	readonly Copy: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	};
 	readonly Clone: {
-		readonly clone: (value: T) => T;
+		readonly clone: (value: T, at?: Location) => T;
 	};
 	readonly Debug: {
 		readonly fmt: (value: T, formatter: Formatter) => unknown;
@@ -167,7 +172,7 @@ function maybeTwice<T>(held: Option<[T, number]>, dictionary1: {
 	}), true)) {
 		const value4: T = dictionary1.bump(dictionary1.Copy.clone(deref(cell)));
 		assignThrough(cell, value4);
-		count.v = I32.add(count.v, 1);
+		count.v = I32.add(count.v, 1, panicSite3);
 	}
 	const copy3: Option<[T, number]> = held;
 	const s: Option<[T, number]> = copy3 === null ? null : function(): Option<[T, number]> {
@@ -183,24 +188,24 @@ function maybeTwice<T>(held: Option<[T, number]>, dictionary1: {
 function sameKey<K>(left: K, right: K, dictionary1: {
 	"code"(arg0: K): number;
 	readonly PartialEq: {
-		readonly eq: (left: K, right: K) => boolean;
+		readonly eq: (left: K, right: K, at?: Location) => boolean;
 	};
 	readonly Debug: {
 		readonly fmt: (value: K, formatter: Formatter) => unknown;
 	};
 }, drop0?: (value: K) => void): boolean {
-	return dictionary1.PartialEq.eq(left, right);
+	return RefRecord.sharedPartialEq(dictionary1.PartialEq).eq(left, right);
 }
 function keysMatch<K>(left: [K, K], right: [K, K], dictionary1: {
 	"code"(arg0: K): number;
 	readonly PartialEq: {
-		readonly eq: (left: K, right: K) => boolean;
+		readonly eq: (left: K, right: K, at?: Location) => boolean;
 	};
 	readonly Debug: {
 		readonly fmt: (value: K, formatter: Formatter) => unknown;
 	};
 }, drop0?: (value: K) => void): boolean {
-	return Tuple.PartialEq<[K, K]>([dictionary1.PartialEq, dictionary1.PartialEq]).eq(left, right) && I32.PartialEq.eq(dictionary1.code(left[0]), dictionary1.code(right[0]));
+	return RefRecord.sharedPartialEq(Tuple.PartialEq<[K, K]>([dictionary1.PartialEq, dictionary1.PartialEq])).eq(left, right) && I32.PartialEq.eq(dictionary1.code(left[0]), dictionary1.code(right[0]));
 }
 export function main(): undefined {
 	let v!: Arguments;

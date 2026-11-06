@@ -1,10 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, F64, Bool, Str, Fmt, format, print, Vec } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, F64, Bool, Str, Fmt, format, print, Vec, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/simple_functions.rs", 2, 5);
 export function addTwoNumbers(firstNumber: number, secondNumber: number): number {
-	return I32.Add.add(firstNumber, secondNumber);
+	return I32.Add.add(firstNumber, secondNumber, panicSite0);
 }
 export function calculateDiscountPrice(originalPrice: number, discountRate: number): number {
 	const discountAmount: number = F64.Mul.mul(originalPrice, discountRate);

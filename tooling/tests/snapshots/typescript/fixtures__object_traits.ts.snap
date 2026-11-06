@@ -1,8 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U32, Usize, Str, Fmt, Dyn, print, Vec, unwinding, Iter } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U8, U32, Usize, Str, Fmt, Dyn, print, Vec, unwinding, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/object_traits.rs", 45, 9);
+const panicSite1 = Location.at("fixtures/src/object_traits.rs", 57, 9);
+const panicSite2 = Location.at("fixtures/src/object_traits.rs", 65, 9);
 function dropGlue0(value: Dyn<{
 	"get"(arg0: unknown): number;
 	"count"(arg0: unknown): number;
@@ -90,7 +94,7 @@ export function scaled<
 		try {
 			const s: number = dictionary1.area(self);
 			live = false;
-			return U32.Mul.mul(s, dictionary3.into(by));
+			return U32.Mul.mul(s, dictionary3.into(by), panicSite0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -125,7 +129,7 @@ type Square = {
 	0: number;
 };
 export function area(self: Square): number {
-	return U32.Mul.mul(self[0], self[0]);
+	return U32.Mul.mul(self[0], self[0], panicSite1);
 }
 export const impl2 = {
 	area: (arg0: Square) => {
@@ -144,7 +148,7 @@ type Circle = {
 	0: number;
 };
 export function area2(self: Circle): number {
-	return U32.Mul.mul(U32.Mul.mul(3, self[0]), self[0]);
+	return U32.Mul.mul(U32.Mul.mul(3, self[0], panicSite2), self[0], panicSite2);
 }
 export function name2(self: Circle): string {
 	return "circle";

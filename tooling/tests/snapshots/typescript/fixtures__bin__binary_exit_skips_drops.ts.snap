@@ -1,6 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./binary_exit_skips_drops.std-locations.ts";
 import { I32, Str, Fmt, print, Io, Process, unwinding } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Guard): void {

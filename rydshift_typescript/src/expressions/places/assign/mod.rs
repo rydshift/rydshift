@@ -6,7 +6,7 @@ use oxc_ast::ast::{AssignmentTarget, Expression as JsExpression};
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::Type;
 
 use super::super::super::js::Param as JsParam;
@@ -14,6 +14,7 @@ use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::javascript::{ReferenceField, std_field_member};
 use super::super::super::{TsCodegen, index_number};
 use super::super::properties::is_total;
+use crate::expressions::construction::binary::OperatorDispatch;
 use dropping::replaced_in_place;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -60,10 +61,16 @@ impl<'a> TsCodegen<'_, 'a> {
             index,
             proof: _,
             mutable,
-            ..
+            caller,
         } = &place.kind
         {
-            return self.mutable_index_reference(mutable.as_deref(), base, index, place.span);
+            return self.mutable_index_reference(
+                mutable.as_deref(),
+                base,
+                index,
+                *caller,
+                place.span,
+            );
         }
         if let ExpressionKind::Field {
             base,
@@ -219,6 +226,7 @@ impl<'a> TsCodegen<'_, 'a> {
         op: BinaryOp,
         target: &Expression,
         value: &Expression,
+        caller: Option<CallerLocation>,
         span: SpanId,
     ) {
         let js = &self.js;
@@ -230,7 +238,17 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let value = self.evaluated_first(compiled, target, &value.ty);
         if let Some((read, place)) = self.read_and_write(target, span) {
-            let result = self.binary(op, read, value, &target.ty, None, span);
+            let result = self.binary(
+                op,
+                read,
+                value,
+                &target.ty,
+                OperatorDispatch {
+                    proof: None,
+                    caller,
+                },
+                span,
+            );
             self.push(js.expr_stmt(js.assign(place, result)));
         }
     }
@@ -258,11 +276,11 @@ impl<'a> TsCodegen<'_, 'a> {
             index,
             proof: _,
             mutable,
-            ..
+            caller,
         } = &target.kind
         {
             let reference =
-                self.mutable_index_reference(mutable.as_deref(), base, index, target.span);
+                self.mutable_index_reference(mutable.as_deref(), base, index, *caller, target.span);
             let held = self.temp("index");
             self.push(js.let_decl(&held, None, Some(reference), true));
             return Some(self.member_place(&held, value));

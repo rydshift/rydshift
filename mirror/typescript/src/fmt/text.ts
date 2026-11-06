@@ -3,6 +3,7 @@
 
 import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 import type { Ref } from "../lang/ref.ts";
 import type { Debug } from "../lang/traits.ts";
 import { failed, FmtError, type FmtResult, Formatter, OK_UNIT, toString, writeFmt } from "./fmt.ts";
@@ -45,14 +46,14 @@ export function text(made: string): Arguments {
  */
 export function shown<T>(value: T, formatterFunction: (value: T, formatter: Formatter) => unknown): string {
 	const formatter = new Formatter();
-	if (failed(formatterFunction(value, formatter))) panic(`${STREAM_DID_NOT}: Error`);
+	if (failed(formatterFunction(value, formatter))) panic(`${STREAM_DID_NOT}: Error`, FORMATTED, "report", stdLocations().text.stringFormat);
 	return toString(formatter);
 }
 
 /** `format!`, which panics where an implementation fails on its own. */
 export function format(argumentsValue: Arguments): string {
 	const { text, failed: failing } = written(argumentsValue);
-	return failing ? panic(`${STREAM_DID_NOT}: Error`) : text;
+	return failing ? panic(`${STREAM_DID_NOT}: Error`, FORMATTED, "report", stdLocations().text.stringFormat) : text;
 }
 
 /**
@@ -67,7 +68,7 @@ export function panicArguments(argumentsValue: Arguments, location?: Location): 
 /** `to_string` of a value by its `Display`, which panics where the implementation fails. */
 export function display<T>(value: T, formatterFunction: (value: T, formatter: Formatter) => unknown): string {
 	const formatter = new Formatter();
-	if (failed(formatterFunction(value, formatter))) panic("a Display implementation returned an error unexpectedly: Error");
+	if (failed(formatterFunction(value, formatter))) panic("a Display implementation returned an error unexpectedly: Error", FORMATTED, "report", stdLocations().text.stringDisplay);
 	return toString(formatter);
 }
 

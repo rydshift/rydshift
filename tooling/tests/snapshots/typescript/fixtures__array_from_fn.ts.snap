@@ -1,9 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { I32, Usize, Str, Fmt, format, print, Vec, panicArguments, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/array_from_fn.rs", 41, 13);
+const panicSite0 = Location.at("fixtures/src/array_from_fn.rs", 16, 33);
+const panicSite1 = Location.at("fixtures/src/array_from_fn.rs", 20, 59);
+const panicSite2 = Location.at("fixtures/src/array_from_fn.rs", 24, 9);
+const panicSite3 = Location.at("fixtures/src/array_from_fn.rs", 41, 13);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
@@ -40,12 +44,12 @@ export function drop(self: Loud): undefined {
 }
 function doubled(N: number): number[] {
 	return Vec.fromFn(N, (index: number): number => {
-		return Usize.Mul.mul(index, 2);
+		return Usize.Mul.mul(index, 2, panicSite0);
 	});
 }
 export function main(): undefined {
 	const squares: number[] = Vec.fromFn(5, (index: number): number => {
-		return Usize.Mul.mul(index, index);
+		return Usize.Mul.mul(index, index, panicSite1);
 	});
 	let v!: Arguments;
 	const args: [number[]] = [squares] satisfies [number[]];
@@ -64,7 +68,7 @@ export function main(): undefined {
 	print(v);
 	let calls: number = 0;
 	const counted: string[] = Vec.fromFn(3, (index2: number): string => {
-		calls = I32.add(calls, 1);
+		calls = I32.add(calls, 1, panicSite2);
 		let v2!: string;
 		let v3!: Arguments;
 		const args3: [number, number] = [index2, calls] satisfies [number, number];
@@ -266,7 +270,7 @@ export function main(): undefined {
 export function panicCaseDropsWhatWasMade(): undefined {
 	const _louds: Loud[] = Vec.fromFn(4, (index: number): Loud => {
 		if (Usize.PartialEq.eq(index, 2)) {
-			panicArguments(Fmt.compose(["the third"], [], []), panicSite0);
+			panicArguments(Fmt.compose(["the third"], [], []), panicSite3);
 		}
 		return { 0: index } satisfies Loud;
 	}, dropGlue0);

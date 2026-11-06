@@ -1,29 +1,39 @@
 //! Binary operators.
 
-use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, LogicalOperator};
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use rydshift_ir::call::Proof;
 use rydshift_ir::operator::{BinaryOp, Overflow};
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::{FloatType, Type};
 
 use super::super::super::TsCodegen;
+use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::integer::IntMethod;
 use super::super::super::runtime::javascript::{JavaScriptGlobal, MathMethod};
-use super::super::super::runtime::ordering::{OrderingMember, TraitMethod};
+use super::super::super::runtime::ordering::{CmpRelation, TraitMethod};
 use super::unchecked::is_inline;
 use crate::decisions::Single;
 
+/// How an operator is dispatched: the proof of the trait that overloads it, where one does, and
+/// the location it hands what may panic.
+#[derive(Clone, Copy, Default)]
+pub(crate) struct OperatorDispatch<'p> {
+    pub proof: Option<&'p Proof>,
+    pub caller: Option<CallerLocation>,
+}
+
 impl<'a> TsCodegen<'_, 'a> {
-    pub fn binary(
+    pub(crate) fn binary(
         &self,
         op: BinaryOp,
         left: JsExpression<'a>,
         right: JsExpression<'a>,
         operand_ty: &Type,
-        proof: Option<&Proof>,
+        dispatch: OperatorDispatch<'_>,
         span: SpanId,
     ) -> JsExpression<'a> {
+        let OperatorDispatch { proof, caller } = dispatch;
         let js = &self.js;
         // A `NonZero` is the integer it holds, whose operators its own are.
         let operand_ty = match operand_ty {
@@ -43,68 +53,28 @@ impl<'a> TsCodegen<'_, 'a> {
             let Some(dictionary) = self.trait_record(proof, span) else {
                 return self.rejected(span, "rydshift: the operator proof is unavailable");
             };
+            let location = self.handed_caller(self.record_caller(proof, caller, None), span);
             // An operator a trait overloads is the one method of that trait's record.
             if let Some(method) = TraitMethod::of_binary(op) {
-                return js.call(js.member(dictionary, method.as_str()), [left, right]);
+                return js.call(
+                    js.member(dictionary, method.as_str()),
+                    [left, right].into_iter().chain(location),
+                );
             }
-            return match op {
-                BinaryOp::Eq | BinaryOp::Ne => {
-                    let equal = js.call(
+            // A comparison is the type's own method where it has one, and otherwise the
+            // library's default over `eq` or `partial_cmp`, as Rust calls them.
+            let relation = match op {
+                BinaryOp::Eq => {
+                    return js.call(
                         js.member(dictionary, TraitMethod::Eq.as_str()),
-                        [left, right],
+                        [left, right].into_iter().chain(location),
                     );
-                    if op == BinaryOp::Ne {
-                        js.not(equal)
-                    } else {
-                        equal
-                    }
                 }
-                BinaryOp::Lt | BinaryOp::Le | BinaryOp::Gt | BinaryOp::Ge => {
-                    let ordering = js.call(
-                        js.member(dictionary, TraitMethod::PartialCmp.as_str()),
-                        [left, right],
-                    );
-                    let ordering = self.spill(
-                        "ordering",
-                        ordering,
-                        &Type::Std(
-                            StdType::Option,
-                            vec![Type::Std(StdType::Ordering, Vec::new())],
-                        ),
-                    );
-                    let relation = match op {
-                        BinaryOp::Lt => vec![OrderingMember::Less],
-                        BinaryOp::Le => vec![OrderingMember::Less, OrderingMember::Equal],
-                        BinaryOp::Gt => vec![OrderingMember::Greater],
-                        BinaryOp::Ge => vec![OrderingMember::Greater, OrderingMember::Equal],
-                        BinaryOp::Add
-                        | BinaryOp::Sub
-                        | BinaryOp::Mul
-                        | BinaryOp::Div
-                        | BinaryOp::Rem
-                        | BinaryOp::BitAnd
-                        | BinaryOp::BitOr
-                        | BinaryOp::BitXor
-                        | BinaryOp::Shl
-                        | BinaryOp::Shr
-                        | BinaryOp::Eq
-                        | BinaryOp::Ne => {
-                            self.error(span, "rydshift: non-ordering operation in comparison");
-                            Vec::new()
-                        }
-                    };
-                    relation.into_iter().fold(js.bool(false), |result, value| {
-                        js.logical(
-                            result,
-                            LogicalOperator::Or,
-                            js.binary(
-                                js.ident(&ordering),
-                                BinaryOperator::StrictEquality,
-                                js.string(value.as_str()),
-                            ),
-                        )
-                    })
-                }
+                BinaryOp::Ne => CmpRelation::Ne,
+                BinaryOp::Lt => CmpRelation::Lt,
+                BinaryOp::Le => CmpRelation::Le,
+                BinaryOp::Gt => CmpRelation::Gt,
+                BinaryOp::Ge => CmpRelation::Ge,
                 BinaryOp::Add
                 | BinaryOp::Sub
                 | BinaryOp::Mul
@@ -115,9 +85,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 | BinaryOp::BitXor
                 | BinaryOp::Shl
                 | BinaryOp::Shr => {
-                    self.rejected(span, "rydshift: an operator trait without its method")
+                    return self.rejected(span, "rydshift: an operator trait without its method");
                 }
             };
+            return js.call(
+                self.runtime_member(RuntimeValue::Cmp, relation.as_str()),
+                [dictionary, left, right].into_iter().chain(location),
+            );
         }
         let comparison = match op {
             BinaryOp::Eq => Some(BinaryOperator::StrictEquality),
@@ -225,8 +199,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     Err(operands) => js.call(self.int_method(*int, method), operands),
                 }
             }
+            // A checked operator panics where its expression is.
             (None, Type::Int(int)) => match IntMethod::of_operator(op, self.decided().overflow) {
-                Some(method) => js.call(self.int_method(*int, method), [left, right]),
+                Some(method) => js.call(
+                    self.int_method(*int, method),
+                    [left, right]
+                        .into_iter()
+                        .chain(self.handed_caller(caller, span)),
+                ),
                 None => self.rejected(span, "rydshift: integer operator is not generated"),
             },
             (None, _) => self.rejected(span, "rydshift: arithmetic on this type is not generated"),

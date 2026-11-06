@@ -1,11 +1,13 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, F64, Bool, Str, Fmt, format, print, some, ok, err, panicLiteral, Result } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U32, Usize, F64, Bool, Str, Fmt, format, print, Cmp, some, ok, err, panicLiteral, Result, Location } from "@rydshift/mirror";
+import type { Option, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/complete_example.rs", 9, 5);
 export function calculateUserScore(basePoints: number, bonusMultiplier: number, timeFactor: number): number {
 	const calculatedBonus: number = I32.cast(F64.Mul.mul(F64.Mul.mul(basePoints, bonusMultiplier), timeFactor), "f64");
-	return I32.Add.add(basePoints, calculatedBonus);
+	return I32.Add.add(basePoints, calculatedBonus, panicSite0);
 }
 export function validateEmailAddress(emailInput: string, requireDomain: boolean): boolean {
 	const hasAtSymbol: boolean = Str.contains(emailInput, "@");
@@ -392,8 +394,7 @@ export function processUserRegistrationWorkflow(registrationData: UserRegistrati
 	if (!validateEmailAddress(Str.Clone.clone(emailAddress), true)) {
 		return err(Fmt.display("Invalid email address format", Str.Display.fmt));
 	}
-	const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Str.len(userName), 3);
-	if (false || ordering === "Less") {
+	if (Cmp.lt(Usize.PartialOrd, Str.len(userName), 3)) {
 		return err(Fmt.display("Username too short", Str.Display.fmt));
 	}
 	let newAccount: UserAccount = UserAccount.make(userName, Str.Clone.clone(emailAddress), firstName, lastName);

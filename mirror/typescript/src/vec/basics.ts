@@ -3,7 +3,9 @@ import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
 import type { Ref } from "../lang/ref.ts";
 import { indexRef } from "../lang/ref.ts";
-import { panic, unwinding, withCleanup } from "../lang/panic.ts";
+import { FORMATTED, panic, unwinding, withCleanup } from "../lang/panic.ts";
+import type { Location } from "../lang/location.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 import { cloneEach, dropEach } from "./element.ts";
 import type { ArrayIter, SpliceIter } from "../iter/iter.ts";
 import { consume } from "../iter/consume.ts";
@@ -51,19 +53,25 @@ export function pop<T>(values: T[]): Option<T> {
   return some(value);
 }
 
-export function insert<T>(values: T[], index: number, value: T): undefined {
+export function insert<T>(values: T[], index: number, value: T, at?: Location): undefined {
   if (index < 0 || index > values.length) {
     panic(
       `insertion index (is ${index}) should be <= len (is ${values.length})`,
+      FORMATTED,
+      "report",
+      at,
     );
   }
   values.splice(index, 0, value);
 }
 
-export function remove<T>(values: T[], index: number): T {
+export function remove<T>(values: T[], index: number, at?: Location): T {
   if (index < 0 || index >= values.length) {
     panic(
       `removal index (is ${index}) should be < len (is ${values.length})`,
+      FORMATTED,
+      "report",
+      at,
     );
   }
   const removed = checked(values, index);
@@ -75,6 +83,9 @@ export function swapRemove<T>(values: T[], index: number): T {
   if (index < 0 || index >= values.length) {
     panic(
       `swap_remove index (is ${index}) should be < len (is ${values.length})`,
+      FORMATTED,
+      "report",
+      stdLocations().collections.vecSwapRemove,
     );
   }
   const removed = checked(values, index);
@@ -252,7 +263,7 @@ export function drain<T>(
   range: SliceRange,
   dropValue?: (value: T) => void,
 ): ArrayIter<T> {
-  const [start, end] = sliceRange(range, values.length);
+  const [start, end] = sliceRange(range, values.length, stdLocations().collections.vecDrainRange);
   return of(values.splice(start, end - start), dropValue);
 }
 
@@ -262,15 +273,18 @@ export function splice<T>(
   replacements: Iterable<T>,
   dropValue?: (value: T) => void,
 ): SpliceIter<T> {
-  const [start, end] = sliceRange(range, values.length);
+  const [start, end] = sliceRange(range, values.length, stdLocations().collections.vecDrainRange);
   const removed = values.splice(start, end - start);
   return spliceIter(values, start, removed, replacements, dropValue);
 }
 
-export function splitOff<T>(values: T[], atIndex: number): T[] {
+export function splitOff<T>(values: T[], atIndex: number, at?: Location): T[] {
   if (atIndex > values.length) {
     panic(
       `\`at\` split index (is ${atIndex}) should be <= len (is ${values.length})`,
+      FORMATTED,
+      "report",
+      at,
     );
   }
   return values.splice(atIndex);

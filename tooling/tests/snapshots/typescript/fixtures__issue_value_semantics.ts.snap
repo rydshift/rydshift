@@ -1,8 +1,20 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Bool, Str, Fmt, print, Vec, Mem, Option, Tuple, ref, HashMap, Iter, RandomState } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, Bool, Str, Fmt, print, Vec, Mem, Option, Tuple, ref, RefRecord, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/issue_value_semantics.rs", 15, 5);
+const panicSite1 = Location.at("fixtures/src/issue_value_semantics.rs", 33, 40);
+const panicSite2 = Location.at("fixtures/src/issue_value_semantics.rs", 42, 17);
+const panicSite3 = Location.at("fixtures/src/issue_value_semantics.rs", 43, 5);
+const panicSite4 = Location.at("fixtures/src/issue_value_semantics.rs", 77, 9);
+const panicSite5 = Location.at("fixtures/src/issue_value_semantics.rs", 84, 10);
+const panicSite6 = Location.at("fixtures/src/issue_value_semantics.rs", 86, 10);
+const panicSite7 = Location.at("fixtures/src/issue_value_semantics.rs", 95, 17);
+const panicSite8 = Location.at("fixtures/src/issue_value_semantics.rs", 95, 20);
+const panicSite9 = Location.at("fixtures/src/issue_value_semantics.rs", 96, 17);
+const panicSite10 = Location.at("fixtures/src/issue_value_semantics.rs", 104, 29);
 type Counter = {
 	value: number;
 };
@@ -67,7 +79,7 @@ export const impl11 = { eq: (arg0: Pair, arg1: Pair) => {
 	return eq2(arg0, arg1);
 } };
 function increment(value: Ref<number>): undefined {
-	value.v = I32.add(value.v, 1);
+	value.v = I32.add(value.v, 1, panicSite0);
 	return;
 }
 function copiedThenMutated(counter: Counter): Counter {
@@ -118,7 +130,7 @@ export function main(): undefined {
 	print(v);
 	const scalarRef: number = scalar;
 	let v2!: Arguments;
-	const args3: [number] = [I32.Add.add(scalarRef, 1)] satisfies [number];
+	const args3: [number] = [I32.Add.add(scalarRef, 1, panicSite1)] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["read scalar ref = ", "\n"], args4, [{
 		arg: 0,
@@ -182,9 +194,9 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let array: Counter[] = [{ value: 1 } satisfies Counter, { value: 2 } satisfies Counter] satisfies Counter[];
-	const copy3: Counter = Vec.index(array, 0);
+	const copy3: Counter = Vec.index(array, 0, panicSite2);
 	const first: Counter = { value: copy3.value } satisfies Counter;
-	Vec.indexMut(array, 0).v.value = 9;
+	Vec.indexMut(array, 0, panicSite3).v.value = 9;
 	let v5!: Arguments;
 	const args9: [Counter, Counter[]] = [first, array] satisfies [Counter, Counter[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], impl3.fmt), Fmt.arg(args9[1], Vec.Debug(impl3).fmt)] satisfies Argument[];
@@ -230,7 +242,7 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [boolean] = [Tuple.PartialEq<[number, string]>([I32.PartialEq, Str.PartialEq]).eq([1, "x"] satisfies [number, string], [1, "x"] satisfies [number, string])] satisfies [boolean];
+	const args13: [boolean] = [Tuple.PartialEq<[number, string]>([I32.PartialEq, RefRecord.sharedPartialEq(Str.PartialEq)]).eq([1, "x"] satisfies [number, string], [1, "x"] satisfies [number, string])] satisfies [boolean];
 	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["tuple equality = ", "\n"], args14, [{
 		arg: 0,
@@ -406,7 +418,7 @@ export function main(): undefined {
 	let counters: Counter[] = [{ value: 1 } satisfies Counter, { value: 2 } satisfies Counter] satisfies Counter[];
 	loop: for (const item of counters) {
 		const counter: Counter = item;
-		counter.value = I32.add(counter.value, 10);
+		counter.value = I32.add(counter.value, 10, panicSite4);
 	}
 	let v12!: Arguments;
 	const args23: [Counter[]] = [counters] satisfies [Counter[]];
@@ -441,7 +453,7 @@ export function main(): undefined {
 	}, (value7: string) => {
 		text = value7;
 	});
-	string_3.v = Str.insert(string_3.v, 1, "-");
+	string_3.v = Str.insert(string_3.v, 1, "-", panicSite5);
 	let v13!: Arguments;
 	const args25: [string] = [text] satisfies [string];
 	const args26: Argument[] = [Fmt.arg(args25[0], Str.Debug.fmt)] satisfies Argument[];
@@ -462,7 +474,7 @@ export function main(): undefined {
 	}, (value8: string) => {
 		text = value8;
 	});
-	string_4.v = Str.truncate(string_4.v, 3);
+	string_4.v = Str.truncate(string_4.v, 3, panicSite6);
 	let v14!: Arguments;
 	const args27: [string] = [text] satisfies [string];
 	const args28: Argument[] = [Fmt.arg(args27[0], Str.Debug.fmt)] satisfies Argument[];
@@ -522,8 +534,8 @@ export function main(): undefined {
 	print(v16);
 	const nestedOriginal: number[][] = [[1, 2] satisfies number[], [3] satisfies number[]] satisfies number[][];
 	let nestedClone: number[][] = Vec.Clone(Vec.Clone(I32.Clone)).clone(nestedOriginal);
-	Vec.indexMut(Vec.index(nestedClone, 0), 1).v = 9;
-	Vec.push(Vec.index(nestedClone, 1), 4);
+	Vec.indexMut(Vec.index(nestedClone, 0, panicSite7), 1, panicSite8).v = 9;
+	Vec.push(Vec.index(nestedClone, 1, panicSite9), 4);
 	let v17!: Arguments;
 	const args33: [number[][], number[][]] = [nestedOriginal, nestedClone] satisfies [number[][], number[][]];
 	const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args33[1], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -568,7 +580,7 @@ export function main(): undefined {
 		identity: "8ad3b8eec384316ab6992ae7307506bb"
 	}, HashMap.WIDE);
 	let clonedMap: HashMap<string, number[], RandomState> = HashMap.Clone(Str.Clone, Vec.Clone(I32.Clone), RandomState.Clone).clone(originalMap);
-	Vec.push(Option.unwrap(HashMap.get(clonedMap, "a")), 9);
+	Vec.push(Option.unwrap(HashMap.get(clonedMap, "a"), panicSite10), 9);
 	HashMap.insert(clonedMap, Fmt.display("c", Str.Display.fmt), [4] satisfies number[]);
 	let originalPairs: [string, number[]][] = Iter.collectVec(HashMap.intoIter(originalMap));
 	Vec.sort(originalPairs, Tuple.PartialOrd<[string, number[]]>([Str.PartialOrd, Vec.PartialOrd(I32.PartialOrd)]), {

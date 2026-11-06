@@ -43,7 +43,7 @@ const KINDS: Kind[] = [
 ];
 
 /** The modules of functions over any integer state, searched in this order. */
-const GENERAL_MODULES = ["basic", "variants", "bits", "utility", "representation"];
+const GENERAL_MODULES = ["basic", "variants", "bits", "utility", "representation", "sites"];
 /** Members whose function has another name than the member. */
 const RENAMED = new Map([["fromStrRadix", "parse"]]);
 /** Members that are a record built once from the state, by the function that builds it. */

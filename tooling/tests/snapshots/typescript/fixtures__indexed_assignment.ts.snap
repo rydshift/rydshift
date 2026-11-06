@@ -1,10 +1,34 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, Str, Fmt, print, Vec, Range } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, Str, Fmt, print, Vec, Range, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/indexed_assignment.rs", 4, 5);
+const panicSite1 = Location.at("fixtures/src/indexed_assignment.rs", 9, 11);
+const panicSite2 = Location.at("fixtures/src/indexed_assignment.rs", 10, 11);
+const panicSite3 = Location.at("fixtures/src/indexed_assignment.rs", 11, 11);
+const panicSite4 = Location.at("fixtures/src/indexed_assignment.rs", 11, 5);
+const panicSite5 = Location.at("fixtures/src/indexed_assignment.rs", 15, 5);
+const panicSite6 = Location.at("fixtures/src/indexed_assignment.rs", 16, 5);
+const panicSite7 = Location.at("fixtures/src/indexed_assignment.rs", 19, 30);
+const panicSite8 = Location.at("fixtures/src/indexed_assignment.rs", 24, 9);
+const panicSite9 = Location.at("fixtures/src/indexed_assignment.rs", 24, 23);
+const panicSite10 = Location.at("fixtures/src/indexed_assignment.rs", 25, 9);
+const panicSite11 = Location.at("fixtures/src/indexed_assignment.rs", 25, 23);
+const panicSite12 = Location.at("fixtures/src/indexed_assignment.rs", 25, 5);
+const panicSite13 = Location.at("fixtures/src/indexed_assignment.rs", 29, 10);
+const panicSite14 = Location.at("fixtures/src/indexed_assignment.rs", 30, 10);
+const panicSite15 = Location.at("fixtures/src/indexed_assignment.rs", 36, 11);
+const panicSite16 = Location.at("fixtures/src/indexed_assignment.rs", 42, 11);
+const panicSite17 = Location.at("fixtures/src/indexed_assignment.rs", 42, 5);
+const panicSite18 = Location.at("fixtures/src/indexed_assignment.rs", 48, 5);
+const panicSite19 = Location.at("fixtures/src/indexed_assignment.rs", 54, 30);
+const panicSite20 = Location.at("fixtures/src/indexed_assignment.rs", 60, 9);
+const panicSite21 = Location.at("fixtures/src/indexed_assignment.rs", 60, 23);
+const panicSite22 = Location.at("fixtures/src/indexed_assignment.rs", 66, 11);
 function storeInSlice(values: number[] | SliceMut<number>, index: number, value: number): undefined {
-	Vec.indexMut(values, index).v = value;
+	Vec.indexMut(values, index, panicSite0).v = value;
 	return;
 }
 export function main(): undefined {
@@ -13,10 +37,10 @@ export function main(): undefined {
 		2,
 		3
 	] satisfies number[];
-	Vec.indexMut(values, 0).v = 10;
-	Vec.indexMut(values, 2).v = 30;
-	const place: Ref<number> = Vec.indexMut(values, 1);
-	place.v = I32.add(place.v, 5);
+	Vec.indexMut(values, 0, panicSite1).v = 10;
+	Vec.indexMut(values, 2, panicSite2).v = 30;
+	const place: Ref<number> = Vec.indexMut(values, 1, panicSite3);
+	place.v = I32.add(place.v, 5, panicSite4);
 	let v!: Arguments;
 	const args: [number, number[]] = [Vec.len(values), values] satisfies [number, number[]];
 	const args2: Argument[] = [Fmt.arg(args[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -50,9 +74,9 @@ export function main(): undefined {
 	let fixed: number[] = Array.from({ length: 4 }, () => {
 		return repeat;
 	});
-	Vec.indexMut(fixed, 3).v = 7;
-	const index = Vec.indexMut(fixed, 0);
-	index.v = I32.sub(index.v, 2);
+	Vec.indexMut(fixed, 3, panicSite5).v = 7;
+	const index = Vec.indexMut(fixed, 0, panicSite6);
+	index.v = I32.sub(index.v, 2, panicSite6);
 	let v2!: Arguments;
 	const args3: [number[]] = [fixed] satisfies [number[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -68,7 +92,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	storeInSlice(Vec.indexMutRange(fixed, Range.new(1, 3)), 1, 9);
+	storeInSlice(Vec.indexMutRange(fixed, Range.new(1, 3), panicSite7), 1, 9);
 	storeInSlice(values, 0, 11);
 	let v3!: Arguments;
 	const args5: [number[], number[]] = [fixed, values] satisfies [number[], number[]];
@@ -100,9 +124,9 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let grid: number[][] = Vec.fromElem(Vec.fromElem(0, 2, U8.Clone), 2, Vec.Clone(U8.Clone));
-	Vec.indexMut(Vec.index(grid, 1), 0).v = 4;
-	const place2: Ref<number> = Vec.indexMut(Vec.index(grid, 0), 1);
-	place2.v = U8.add(place2.v, 2);
+	Vec.indexMut(Vec.index(grid, 1, panicSite8), 0, panicSite9).v = 4;
+	const place2: Ref<number> = Vec.indexMut(Vec.index(grid, 0, panicSite10), 1, panicSite11);
+	place2.v = U8.add(place2.v, 2, panicSite12);
 	let v4!: Arguments;
 	const args7: [number[][]] = [grid] satisfies [number[][]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
@@ -119,8 +143,8 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let names: string[] = ["ann", "bob"] satisfies string[];
-	Vec.indexMut(names, 1).v = "cy";
-	const string_: Ref<string> = Vec.indexMut(names, 0);
+	Vec.indexMut(names, 1, panicSite13).v = "cy";
+	const string_: Ref<string> = Vec.indexMut(names, 0, panicSite14);
 	string_.v = Str.push(string_.v, "e");
 	let v5!: Arguments;
 	const args9: [string[]] = [names] satisfies [string[]];
@@ -145,7 +169,7 @@ export function panicCaseVecStorePastTheEnd(): undefined {
 		2,
 		3
 	] satisfies number[];
-	Vec.indexMut(values, 3).v = 4;
+	Vec.indexMut(values, 3, panicSite15).v = 4;
 	let v!: Arguments;
 	const args: [number[]] = [values] satisfies [number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -169,8 +193,8 @@ export function panicCaseVecCompoundStorePastTheEnd(): undefined {
 		2,
 		3
 	] satisfies number[];
-	const place: Ref<number> = Vec.indexMut(values, 7);
-	place.v = I32.add(place.v, 4);
+	const place: Ref<number> = Vec.indexMut(values, 7, panicSite16);
+	place.v = I32.add(place.v, 4, panicSite17);
 	let v!: Arguments;
 	const args: [number[]] = [values] satisfies [number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -193,7 +217,7 @@ export function panicCaseArrayStorePastTheEnd(): undefined {
 	let fixed: number[] = Array.from({ length: 4 }, () => {
 		return repeat;
 	});
-	Vec.indexMut(fixed, 4).v = 1;
+	Vec.indexMut(fixed, 4, panicSite18).v = 1;
 	let v!: Arguments;
 	const args: [number[]] = [fixed] satisfies [number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -216,7 +240,7 @@ export function panicCaseSliceStorePastTheEnd(): undefined {
 	let fixed: number[] = Array.from({ length: 4 }, () => {
 		return repeat;
 	});
-	storeInSlice(Vec.indexMutRange(fixed, Range.new(1, 3)), 2, 9);
+	storeInSlice(Vec.indexMutRange(fixed, Range.new(1, 3), panicSite19), 2, 9);
 	let v!: Arguments;
 	const args: [number[]] = [fixed] satisfies [number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -236,7 +260,7 @@ export function panicCaseSliceStorePastTheEnd(): undefined {
 }
 export function panicCaseNestedStorePastTheEnd(): undefined {
 	let grid: number[][] = Vec.fromElem(Vec.fromElem(0, 2, U8.Clone), 2, Vec.Clone(U8.Clone));
-	Vec.indexMut(Vec.index(grid, 1), 2).v = 4;
+	Vec.indexMut(Vec.index(grid, 1, panicSite20), 2, panicSite21).v = 4;
 	let v!: Arguments;
 	const args: [number[][]] = [grid] satisfies [number[][]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
@@ -256,7 +280,7 @@ export function panicCaseNestedStorePastTheEnd(): undefined {
 }
 export function panicCaseEmptyVecStore(): undefined {
 	let values: string[] = Vec.new() satisfies string[];
-	Vec.indexMut(values, 0).v = "first";
+	Vec.indexMut(values, 0, panicSite22).v = "first";
 	let v!: Arguments;
 	const args: [string[]] = [values] satisfies [string[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];

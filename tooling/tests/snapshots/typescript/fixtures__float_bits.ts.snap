@@ -1,8 +1,9 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, U64, F32, F64, Bool, Fmt, print, Vec, Ordering } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { U32, U64, F32, F64, Bool, Fmt, print, Vec, Cmp, Ordering } from "@rydshift/mirror";
+import type { Arguments, Argument, OrderingType } from "@rydshift/mirror";
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [bigint, number] = [F64.toBits(-0), F32.toBits(0)] satisfies [bigint, number];
@@ -157,8 +158,7 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const ordering: Option<OrderingType> = F64.PartialOrd.partialCmp(F64.nextUp(1), 1);
-	const args15: [boolean, number] = [false || ordering === "Greater", F32.nextUp(-0)] satisfies [boolean, number];
+	const args15: [boolean, number] = [Cmp.gt(F64.PartialOrd, F64.nextUp(1), 1), F32.nextUp(-0)] satisfies [boolean, number];
 	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt), Fmt.arg(args15[1], F32.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",

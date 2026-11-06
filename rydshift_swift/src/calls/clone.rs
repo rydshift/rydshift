@@ -8,7 +8,6 @@ use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
-use super::located::handed_location;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::body::expressions::tuple_field;
@@ -16,6 +15,7 @@ use crate::body::locations::std_location;
 use crate::runtime::panic_type;
 use crate::swift::{Argument, Catch, Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
+use rydshift_ir::located::handed_location;
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn clone_call(

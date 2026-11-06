@@ -1,8 +1,28 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "./fixtures.std-locations.ts";
 import { I32, U8, U32, U64, Usize, Bool, Char, Str, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Result, Tuple, Range, RefRecord, Cell, Ordering, RangeTo, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/sort_order.rs", 73, 22);
+const panicSite1 = Location.at("fixtures/src/sort_order.rs", 81, 17);
+const panicSite2 = Location.at("fixtures/src/sort_order.rs", 82, 48);
+const panicSite3 = Location.at("fixtures/src/sort_order.rs", 82, 28);
+const panicSite4 = Location.at("fixtures/src/sort_order.rs", 110, 9);
+const panicSite5 = Location.at("fixtures/src/sort_order.rs", 113, 58);
+const panicSite6 = Location.at("fixtures/src/sort_order.rs", 117, 9);
+const panicSite7 = Location.at("fixtures/src/sort_order.rs", 120, 60);
+const panicSite8 = Location.at("fixtures/src/sort_order.rs", 127, 9);
+const panicSite9 = Location.at("fixtures/src/sort_order.rs", 128, 9);
+const panicSite10 = Location.at("fixtures/src/sort_order.rs", 128, 22);
+const panicSite11 = Location.at("fixtures/src/sort_order.rs", 138, 9);
+const panicSite12 = Location.at("fixtures/src/sort_order.rs", 141, 58);
+const panicSite13 = Location.at("fixtures/src/sort_order.rs", 162, 31);
+const panicSite14 = Location.at("fixtures/src/sort_order.rs", 190, 9);
+const panicSite15 = Location.at("fixtures/src/sort_order.rs", 192, 13);
+const panicSite16 = Location.at("fixtures/src/sort_order.rs", 202, 9);
+const panicSite17 = Location.at("fixtures/src/sort_order.rs", 204, 13);
+const panicSite18 = Location.at("fixtures/src/sort_order.rs", 235, 13);
 function dropGlue0(value: Key): void {
 	drop(value);
 }
@@ -65,8 +85,7 @@ export function lt(self: Loud, other: Loud): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self[0], other[0]);
-	return false || ordering === "Less";
+	return Cmp.lt(U32.PartialOrd, self[0], other[0]);
 }
 export function le(self: Loud, other: Loud): boolean {
 	let v!: Arguments;
@@ -98,8 +117,7 @@ export function le(self: Loud, other: Loud): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(self[0], other[0]);
-	return false || ordering === "Less" || ordering === "Equal";
+	return Cmp.le(U32.PartialOrd, self[0], other[0]);
 }
 export const impl4 = {
 	partialCmp: (arg0: Loud, arg1: Loud) => {
@@ -232,12 +250,12 @@ export const impl17 = { cmp: (arg0: Nothing, arg1: Nothing) => {
 } };
 function scrambled(count: number): number[] {
 	return Iter.collectVec(Iter.map(Range.new(0, count), (index: number): number => {
-		return U32.rem(U32.wrappingMul(index, 2654435761), 97);
+		return U32.rem(U32.wrappingMul(index, 2654435761), 97, panicSite0);
 	}));
 }
 function pairs(): [number, string][] {
 	return Iter.collectVec(Iter.map(Range.new(0, 40), (index: number): [number, string] => {
-		return [U32.rem(index, 3), Char.fromU8(U8.Add.add(97, Result.unwrapOr(U8.tryCast(U32.rem(index, 26), "u32"), 0)))] satisfies [number, string];
+		return [U32.rem(index, 3, panicSite1), Char.fromU8(U8.Add.add(97, Result.unwrapOr(U8.tryCast(U32.rem(index, 26, panicSite2), "u32"), 0), panicSite3))] satisfies [number, string];
 	}));
 }
 export function main(): undefined {
@@ -392,7 +410,7 @@ export function main(): undefined {
 	let calls: number = 0;
 	let counted: number[] = scrambled(300);
 	Vec.sortBy(counted, (left2: number, right2: number): OrderingType => {
-		calls = I32.add(calls, 1);
+		calls = I32.add(calls, 1, panicSite4);
 		return U32.Ord.cmp(left2, right2);
 	}, {
 		size: 4,
@@ -403,7 +421,7 @@ export function main(): undefined {
 		identity: "79f19461b401588885a89e43144b08f1"
 	});
 	let v6!: Arguments;
-	const args11: [number[], number] = [Vec.indexRange(counted, RangeTo.new(10)), calls] satisfies [number[], number];
+	const args11: [number[], number] = [Vec.indexRange(counted, RangeTo.new(10), panicSite5), calls] satisfies [number[], number];
 	const args12: Argument[] = [Fmt.arg(args11[1], I32.Display.fmt), Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"stable ",
@@ -434,7 +452,7 @@ export function main(): undefined {
 	calls = 0;
 	let counted2: number[] = scrambled(300);
 	Vec.sortUnstableBy(counted2, (left3: number, right3: number): OrderingType => {
-		calls = I32.add(calls, 1);
+		calls = I32.add(calls, 1, panicSite6);
 		return U32.Ord.cmp(left3, right3);
 	}, {
 		size: 4,
@@ -445,7 +463,7 @@ export function main(): undefined {
 		identity: "79f19461b401588885a89e43144b08f1"
 	});
 	let v7!: Arguments;
-	const args13: [number[], number] = [Vec.indexRange(counted2, RangeTo.new(10)), calls] satisfies [number[], number];
+	const args13: [number[], number] = [Vec.indexRange(counted2, RangeTo.new(10), panicSite7), calls] satisfies [number[], number];
 	const args14: Argument[] = [Fmt.arg(args13[1], I32.Display.fmt), Fmt.arg(args13[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"unstable ",
@@ -481,8 +499,8 @@ export function main(): undefined {
 	}));
 	calls = 0;
 	Vec.sortUnstableBy(wide, (left4: bigint[], right4: bigint[]): OrderingType => {
-		calls = I32.add(calls, 1);
-		return U64.Ord.cmp(Vec.index(left4, 0), Vec.index(right4, 0));
+		calls = I32.add(calls, 1, panicSite8);
+		return U64.Ord.cmp(Vec.index(left4, 0, panicSite9), Vec.index(right4, 0, panicSite10));
 	}, {
 		size: 104,
 		align: 8,
@@ -513,7 +531,7 @@ export function main(): undefined {
 	}
 	calls = 0;
 	Vec.sortBy(cells, (left5: Cell<number>, right5: Cell<number>): OrderingType => {
-		calls = I32.add(calls, 1);
+		calls = I32.add(calls, 1, panicSite11);
 		return U32.Ord.cmp(Cell.get(left5), Cell.get(right5));
 	}, {
 		size: 4,
@@ -524,7 +542,7 @@ export function main(): undefined {
 		identity: "685744f88e5d05ecfa8a7f639dae635a"
 	});
 	let v9!: Arguments;
-	const args17: [number, number] = [Cell.get(Vec.index(cells, 0)), calls] satisfies [number, number];
+	const args17: [number, number] = [Cell.get(Vec.index(cells, 0, panicSite12)), calls] satisfies [number, number];
 	const args18: Argument[] = [Fmt.arg(args17[1], I32.Display.fmt), Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"cells ",
@@ -746,7 +764,7 @@ export function main(): undefined {
 	const value5: [number, string] = [9, "z"] satisfies [number, string];
 	nth2.v = value5;
 	let v14!: Arguments;
-	const args27: [[number, string][]] = [Vec.indexRange(selected2, Range.new(18, 23))] satisfies [[number, string][]];
+	const args27: [[number, string][]] = [Vec.indexRange(selected2, Range.new(18, 23), panicSite13)] satisfies [[number, string][]];
 	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(Tuple.Debug<[number, string]>([U32.Debug, Char.Debug])).fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["", "\n"], args28, [{
 		arg: 0,
@@ -814,7 +832,7 @@ export function main(): undefined {
 	}]);
 	print(v19);
 	let v20!: Arguments;
-	const args33: [boolean] = [Iter.isSorted(Vec.iter(louds4), impl4)] satisfies [boolean];
+	const args33: [boolean] = [Iter.isSorted(Vec.iter(louds4), RefRecord.sharedPartialOrd(impl4))] satisfies [boolean];
 	const args34: Argument[] = [Fmt.arg(args33[0], Bool.Display.fmt)] satisfies Argument[];
 	v20 = Fmt.compose(["", "\n"], args34, [{
 		arg: 0,
@@ -835,7 +853,7 @@ export function main(): undefined {
 		2,
 		5
 	] satisfies number[], (left7: number, right7: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, left7, right7);
+		return Cmp.lt(RefRecord.sharedPartialOrd(I32.PartialOrd), left7, right7);
 	})] satisfies [boolean];
 	const args36: Argument[] = [Fmt.arg(args35[0], Bool.Display.fmt)] satisfies Argument[];
 	v21 = Fmt.compose(["", "\n"], args36, [{
@@ -856,7 +874,7 @@ export function main(): undefined {
 		2,
 		1
 	] satisfies number[]), (left8: number, right8: number): boolean => {
-		return Cmp.ge(I32.PartialOrd, left8, right8);
+		return Cmp.ge(RefRecord.sharedPartialOrd(RefRecord.sharedPartialOrd(I32.PartialOrd)), left8, right8);
 	})] satisfies [boolean];
 	const args38: Argument[] = [Fmt.arg(args37[0], Bool.Display.fmt)] satisfies Argument[];
 	v22 = Fmt.compose(["", "\n"], args38, [{
@@ -924,7 +942,7 @@ export function panicCaseComparisonPanics(): undefined {
 		try {
 			let calls: number = 0;
 			Vec.sortBy(values, (left: Noisy, right: Noisy): OrderingType => {
-				calls = I32.add(calls, 1);
+				calls = I32.add(calls, 1, panicSite14);
 				if (I32.PartialEq.eq(calls, 70)) {
 					let v!: Arguments;
 					const args: [number] = [calls] satisfies [number];
@@ -940,7 +958,7 @@ export function panicCaseComparisonPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/sort_order.rs", 192, 13));
+					panicArguments(v, panicSite15);
 				}
 				return U32.Ord.cmp(left[0], right[0]);
 			}, {
@@ -974,7 +992,7 @@ export function panicCaseUnstableComparisonPanics(): undefined {
 		try {
 			let calls: number = 0;
 			Vec.sortUnstableBy(values, (left: Noisy, right: Noisy): OrderingType => {
-				calls = I32.add(calls, 1);
+				calls = I32.add(calls, 1, panicSite16);
 				if (I32.PartialEq.eq(calls, 90)) {
 					let v!: Arguments;
 					const args: [number] = [calls] satisfies [number];
@@ -990,7 +1008,7 @@ export function panicCaseUnstableComparisonPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, Location.at("fixtures/src/sort_order.rs", 204, 13));
+					panicArguments(v, panicSite17);
 				}
 				return U32.Ord.cmp(left[0], right[0]);
 			}, {
@@ -1076,7 +1094,7 @@ export function panicCaseCachedKeyPanics(): undefined {
 	] satisfies number[];
 	Vec.sortByCachedKey(values, (value: number): Key => {
 		if (U32.PartialEq.eq(value, 9)) {
-			panicArguments(Fmt.compose(["no key for 9"], [], []), Location.at("fixtures/src/sort_order.rs", 235, 13));
+			panicArguments(Fmt.compose(["no key for 9"], [], []), panicSite18);
 		}
 		return { 0: value } satisfies Key;
 	}, impl9, {

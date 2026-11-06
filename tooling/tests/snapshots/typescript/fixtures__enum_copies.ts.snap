@@ -1,8 +1,14 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, Isize, U8, Str, Fmt, Formatter, print, Vec, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, Unit, ref, Ordering } from "@rydshift/mirror";
+import "./fixtures.std-locations.ts";
+import { I32, I64, Isize, U8, Str, Fmt, Formatter, print, Vec, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, Unit, ref, RefRecord, Ordering, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/enum_copies.rs", 112, 5);
+const panicSite1 = Location.at("fixtures/src/enum_copies.rs", 121, 26);
+const panicSite2 = Location.at("fixtures/src/enum_copies.rs", 125, 27);
+const panicSite3 = Location.at("fixtures/src/enum_copies.rs", 130, 57);
+const panicSite4 = Location.at("fixtures/src/enum_copies.rs", 143, 5);
 export type Point = {
 	x: number;
 	y: number;
@@ -98,7 +104,7 @@ export function eq2(self: Light, other: Light): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Blinking" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Blinking" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = U8.PartialEq.eq(__self0, __arg10);
+			v = RefRecord.sharedPartialEq(U8.PartialEq).eq(__self0, __arg10);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -765,11 +771,11 @@ export function eq3(self: Slot, other: Slot): boolean {
 		let matched: boolean = false;
 		if (!matched && true && true && patternValue[0].tag === "Holding" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Holding" && (__arg10 = patternValue[1][0], true)) {
 			matched = true;
-			v = Option.PartialEq(impl5).eq(__self0, __arg10);
+			v = RefRecord.sharedPartialEq(Option.PartialEq(impl5)).eq(__self0, __arg10);
 		}
 		if (!matched && true && true && patternValue[0].tag === "Pair" && (__self0_2 = patternValue[0][0], true) && (__self1 = patternValue[0][1], true) && true && patternValue[1].tag === "Pair" && (__arg10_2 = patternValue[1][0], true) && (__arg11 = patternValue[1][1], true)) {
 			matched = true;
-			v = impl5.eq(__self0_2, __arg10_2) && impl5.eq(__self1, __arg11);
+			v = RefRecord.sharedPartialEq(impl5).eq(__self0_2, __arg10_2) && RefRecord.sharedPartialEq(impl5).eq(__self1, __arg11);
 		}
 		if (!matched && true) {
 			matched = true;
@@ -788,9 +794,9 @@ export const impl21 = { eq: (arg0: Slot, arg1: Slot) => {
 function pick<T>(items: Option<T>[], index: number, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T) => T;
+	readonly clone: (value: T, at?: Location) => T;
 }): Option<T> {
-	const copy: Option<T> = Vec.index(items, index);
+	const copy: Option<T> = Vec.index(items, index, panicSite0);
 	return copy === null ? null : some(dictionary1.clone(unwrapSome(copy) as T));
 }
 export function indexedCopies(): undefined {
@@ -815,7 +821,7 @@ export function indexedCopies(): undefined {
 		} satisfies Slot) as Slot,
 		({ tag: "Empty" } satisfies Slot) as Slot
 	] satisfies Slot[];
-	const copyEnum: Slot = Vec.index(slots, 0);
+	const copyEnum: Slot = Vec.index(slots, 0, panicSite1);
 	let first: Slot = copyEnum.tag === "Empty" ? { tag: "Empty" } satisfies Slot : copyEnum.tag === "Holding" ? function(): Slot {
 		const copy3: Option<Point> = (copyEnum as {
 			readonly 0: Option<Point>;
@@ -854,7 +860,7 @@ export function indexedCopies(): undefined {
 	if (true && patternValue.tag === "Holding" && true && patternValue[0] !== null && (point = patternValue[0], true)) {
 		point.x = 100;
 	}
-	const copyEnum2: Slot = Vec.index(slots, 1);
+	const copyEnum2: Slot = Vec.index(slots, 1, panicSite2);
 	let second: Slot = copyEnum2.tag === "Empty" ? { tag: "Empty" } satisfies Slot : copyEnum2.tag === "Holding" ? function(): Slot {
 		const copy7: Option<Point> = (copyEnum2 as {
 			readonly 0: Option<Point>;
@@ -910,7 +916,7 @@ export function indexedCopies(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [Slot, Slot, Slot] = [
-		Vec.index(slots, 2),
+		Vec.index(slots, 2, panicSite3),
 		first,
 		second
 	] satisfies [Slot, Slot, Slot];
@@ -1032,7 +1038,7 @@ export function indexedCopies(): undefined {
 	let gridCopy: Option<bigint>[][] = grid.map((element: Option<bigint>[]): Option<bigint>[] => {
 		return element.slice();
 	});
-	Vec.indexMut(Vec.indexMut(gridCopy, 0).v, 0).v = null;
+	Vec.indexMut(Vec.indexMut(gridCopy, 0, panicSite4).v, 0, panicSite4).v = null;
 	let v4!: Arguments;
 	const args7: [Option<undefined>, Option<undefined>, Option<bigint>[][], Option<bigint>[][]] = [
 		unitOption,

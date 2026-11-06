@@ -1,8 +1,9 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Usize, Str, Fmt, print, some, panic, LITERAL, unwinding, Option } from "@rydshift/mirror";
-import type { Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import "./fixtures_edition2021.std-locations.ts";
+import { Usize, Str, Fmt, print, Cmp, some, panicLiteral, unwinding, Option } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -171,8 +172,7 @@ export function main(): undefined {
 			const t2: Noisy = make("scrutinee");
 			tmp2 = t2;
 			let patternValue: Option<number> = Option.filter(some(Noisy.len(t2)), (length2: number): boolean => {
-				const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(length2, 100);
-				return false || ordering === "Greater";
+				return Cmp.gt(Usize.PartialOrd, length2, 100);
 			});
 			if (true && patternValue !== null && (length = patternValue, true)) {
 				let v5!: Arguments;
@@ -241,7 +241,7 @@ export function main(): undefined {
 				print(v6);
 			}
 			if (!matched) {
-				panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+				panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 		} catch (thrown4) {
 			unwound4 = true;
