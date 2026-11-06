@@ -4,7 +4,7 @@ import Testing
 @testable import RydshiftMirror
 
 @Test(.stdLocations) func aDequeHashesEachElementAfterItsLength() throws {
-    let deque = VecDeque<UInt8>(elements: [1, 2])
+    let deque = VecDeque<UInt8>(elements: [1, 2], growth: VecGrowth(size: 1, align: 1), cap: 2)
     #expect(try recorded(deque, VecDeque<UInt8>.Hash<Integer<UInt8>.Hash>.self)
         == ["[2, 0, 0, 0, 0, 0, 0, 0]", "[1]", "[2]"])
 }

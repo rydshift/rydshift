@@ -1,29 +1,51 @@
-/// `BinaryHeap`, as Rust's: the same array, sifted with the same comparisons (`<=`, `>=`, `<` of
+/// `BinaryHeap`, as Rust's: a vector, sifted with the same comparisons (`<=`, `>=`, `<` of
 /// `PartialOrd`), so the order it holds its elements in, which iteration and `Debug` show, is
-/// Rust's. A hole that a panicking comparison leaves is filled before the panic goes on. The
-/// heap is made with how its elements compare, as only its construction is handed their impl.
+/// Rust's, and its capacity is the vector's. A hole that a panicking comparison leaves is filled
+/// before the panic goes on. The heap is made with how its elements compare, as only its
+/// construction is handed their impl.
 public final class BinaryHeap<T> {
-    public var values: [T]
+    var data: Vec<T>
     let le: (T, T, Location) throws(Panic) -> Swift.Bool
     let ge: (T, T, Location) throws(Panic) -> Swift.Bool
     let lt: (T, T, Location) throws(Panic) -> Swift.Bool
 
+    /// The vector's elements, changed in place.
+    public var values: [T] {
+        get { data.elements }
+        _modify { yield &data.elements }
+    }
+
     init(
-        _ values: [T], _ le: @escaping (T, T, Location) throws(Panic) -> Swift.Bool,
+        _ data: Vec<T>, _ le: @escaping (T, T, Location) throws(Panic) -> Swift.Bool,
         _ ge: @escaping (T, T, Location) throws(Panic) -> Swift.Bool,
         _ lt: @escaping (T, T, Location) throws(Panic) -> Swift.Bool
     ) {
-        self.values = values
+        self.data = data
         self.le = le
         self.ge = ge
         self.lt = lt
     }
 
-    /// `BinaryHeap::new`.
-    public static func new<Ordered: PartialOrdWitness>(_ ordered: Ordered.Type) -> BinaryHeap<T>
+    /// `BinaryHeap::new`: an empty vector that grows by `growth`.
+    public static func new<Ordered: PartialOrdWitness>(_ ordered: Ordered.Type, _ growth: VecGrowth)
+        -> BinaryHeap<T>
+    where Ordered.Value == T, Ordered.Other == T {
+        made(Vec(growth: growth), ordered)
+    }
+
+    /// `BinaryHeap::with_capacity`.
+    public static func withCapacity<Ordered: PartialOrdWitness>(
+        _ capacity: Swift.UInt, _ ordered: Ordered.Type, _ growth: VecGrowth
+    ) throws(Panic) -> BinaryHeap<T> where Ordered.Value == T, Ordered.Other == T {
+        made(try Vec.withCapacity(capacity, growth), ordered)
+    }
+
+    /// A heap of `data`, compared by `Ordered`.
+    static func made<Ordered: PartialOrdWitness>(_ data: Vec<T>, _ ordered: Ordered.Type)
+        -> BinaryHeap<T>
     where Ordered.Value == T, Ordered.Other == T {
         BinaryHeap(
-            [],
+            data,
             { (value: T, other: T, location: Location) throws(Panic) in
                 try Ordered.le(value, other, at: location)
             },
@@ -39,13 +61,20 @@ public final class BinaryHeap<T> {
     /// `FromIterator` gathers them, then rebuilt. A comparison that panics drops the heap's
     /// values as it unwinds, by `dropElement` where they have glue.
     public static func from<Ordered: PartialOrdWitness>(
-        _ items: Iter<T>, _ ordered: Ordered.Type, _ dropElement: ((T) throws(Panic) -> Void)? = nil
+        _ items: Iter<T>, _ ordered: Ordered.Type, _ growth: VecGrowth,
+        _ dropElement: ((T) throws(Panic) -> Void)? = nil
     ) throws(Panic) -> BinaryHeap<T> where Ordered.Value == T, Ordered.Other == T {
-        let heap = new(ordered)
-        heap.values = try items.collectVec(.unknown).elements
+        let heap = made(try items.collectVec(growth), ordered)
         try heap.dropping(dropElement) { () throws(Panic) in try heap.rebuild() }
         return heap
     }
+
+    /// `capacity`, `reserve`, `reserve_exact`, `shrink_to_fit` and `shrink_to`: the vector's.
+    public var capacity: Swift.UInt { data.capacity }
+    public func reserve(_ additional: Swift.UInt) throws(Panic) { try data.reserve(additional) }
+    public func reserveExact(_ additional: Swift.UInt) throws(Panic) { try data.reserveExact(additional) }
+    public func shrinkToFit() { data.shrinkToFit() }
+    public func shrinkTo(_ minimum: Swift.UInt) { data.shrinkTo(minimum) }
 
     /// Runs `body`; a panic of it drops the values the heap holds, as the heap the method
     /// consumed unwinds.
@@ -155,7 +184,7 @@ public final class BinaryHeap<T> {
     }
 
     public func push(_ value: T) throws(Panic) {
-        values.append(value)
+        try data.push(value)
         try siftUp(0, values.count - 1)
     }
 
@@ -243,24 +272,21 @@ public final class BinaryHeap<T> {
     /// from where they start, however it ends.
     public func extend(_ items: Iter<T>) throws(Panic) {
         try rebuilding({ (_: inout Swift.Int) throws(Panic) in
-            try extending(items) { (item: T) in values.append(item) }
+            try data.extend(items)
         }, from: values.count)
     }
 
     /// `append`: the shorter heap's values added to the longer one's, which the result keeps.
     public func append(_ other: BinaryHeap<T>) throws(Panic) {
-        if values.count < other.values.count { swap(&values, &other.values) }
+        if values.count < other.values.count { swap(&data, &other.data) }
         let start = values.count
-        values.append(contentsOf: other.values)
-        other.values.removeAll()
+        try data.append(other.data)
         try rebuildTail(start)
     }
 
     /// `into_sorted_vec`: the greatest swapped to the end, again and again. A comparison that
     /// panics drops the heap's values as the heap it consumed unwinds.
-    public func intoSortedVec(_ growth: VecGrowth, _ dropElement: ((T) throws(Panic) -> Void)? = nil)
-        throws(Panic) -> Vec<T>
-    {
+    public func intoSortedVec(_ dropElement: ((T) throws(Panic) -> Void)? = nil) throws(Panic) -> Vec<T> {
         try dropping(dropElement) { () throws(Panic) in
             var end = values.count - 1
             while end > 0 {
@@ -269,17 +295,11 @@ public final class BinaryHeap<T> {
                 end -= 1
             }
         }
-        let sorted = values
-        values.removeAll()
-        return Vec(elements: sorted, growth: growth, cap: nil)
+        return data
     }
 
-    /// `into_vec`: the heap's buffer, whose capacity the heap does not keep.
-    public func intoVec(_ growth: VecGrowth) -> Vec<T> {
-        let held = values
-        values.removeAll()
-        return Vec(elements: held, growth: growth, cap: nil)
-    }
+    /// `into_vec`: the heap's vector.
+    public func intoVec() -> Vec<T> { data }
 }
 
 extension BinaryHeap {
@@ -302,16 +322,20 @@ extension BinaryHeap {
             for element in value.values {
                 cloned.append(try Element.clone(element, at: StdLocations.current.collections.vecCloneElement))
             }
-            return BinaryHeap(cloned, value.le, value.ge, value.lt)
+            return BinaryHeap(Vec(elements: cloned, growth: value.data.growth), value.le, value.ge, value.lt)
         }
     }
 }
 
 extension BinaryHeap {
-    /// The heap turned into an iterator of its elements, in the order it holds them.
+    /// The heap turned into an iterator of its elements, in the order it holds them: its
+    /// vector's buffer, which a `collect` gathers in place as Rust's `InPlaceIterable` does,
+    /// though it is not the vector's own `IntoIter`.
     public func intoIter() -> Elements<T> {
-        let taken = values
+        let iterator = Elements(values, .sequential)
+        iterator.buffer = VecBuffer(growth: data.growth, cap: data.cap)
+        iterator.direct = false
         values.removeAll()
-        return Elements(taken, .sequential)
+        return iterator
     }
 }

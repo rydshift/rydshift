@@ -1,35 +1,90 @@
-/// `VecDeque<T>`: its elements in a ring the deque alone holds, from `head` on, wrapping round.
-/// A move of a deque shares the object, so a `&mut` of a deque is the deque itself.
+/// `VecDeque<T>`: its elements in a ring the deque alone holds, from `head` on, wrapping round,
+/// and `RawVec`'s cap, which grows as Rust's does by the layout of its elements (`growth`). The
+/// ring's own size is the runtime's: what the deque shows of its room is the cap. A move of a
+/// deque shares the object, so a `&mut` of a deque is the deque itself.
 public final class VecDeque<T> {
     var ring: [T?]
     var head = 0
     var count = 0
+    var growth: VecGrowth
+    var cap: Cap
 
-    init(ring: [T?], count: Swift.Int) {
+    init(ring: [T?], count: Swift.Int, growth: VecGrowth, cap: Cap) {
         self.ring = ring
         self.count = count
+        self.growth = growth
+        self.cap = cap
     }
 
     /// `VecDeque::new`.
-    public convenience init() {
-        self.init(ring: [], count: 0)
+    public convenience init(growth: VecGrowth) {
+        self.init(ring: [], count: 0, growth: growth, cap: 0)
     }
 
     /// `VecDeque::with_capacity`.
-    public static func withCapacity(_ capacity: Swift.UInt) -> VecDeque<T> {
-        VecDeque(ring: [T?](repeating: nil, count: Swift.Int(clamping: capacity)), count: 0)
+    public static func withCapacity(_ capacity: Swift.UInt, _ growth: VecGrowth) throws(Panic) -> VecDeque<T> {
+        VecDeque(ring: [], count: 0, growth: growth, cap: try growth.checked(capacity))
     }
 
-    /// A deque of `elements` in their order: `From` of an array or a vector, and `collect`.
-    public convenience init(elements: [T]) {
-        self.init(ring: elements.map { (element: T) -> T? in element }, count: elements.count)
+    /// A deque of `elements` in their order, in a buffer of `cap`.
+    convenience init(elements: [T], growth: VecGrowth, cap: Cap) {
+        self.init(
+            ring: elements.map { (element: T) -> T? in element }, count: elements.count, growth: growth,
+            cap: cap)
     }
 
-    /// `FromIterator`: the items gathered into a vector, as `Vec`'s `FromIterator` gathers them,
-    /// which becomes the deque.
-    public static func gathered(_ items: Iter<T>) throws(Panic) -> VecDeque<T> {
-        VecDeque(elements: try items.collectVec(.unknown).elements)
+    /// `FromIterator`, and `From` of an array or a vector: a vector's own `IntoIter`, and a
+    /// deque's, become the deque in the buffer they hold; any other iterator is gathered into a
+    /// vector as `Vec`'s `FromIterator` gathers it, whose buffer the deque takes.
+    public static func gathered(_ items: Iter<T>, _ growth: VecGrowth) throws(Panic) -> VecDeque<T> {
+        if let elements = items as? Elements<T>,
+            let buffer = elements.direct ? elements.buffer : elements.dequeBuffer
+        {
+            let held = Swift.Array(elements.elements[elements.front..<elements.back])
+            elements.front = elements.back
+            return VecDeque(elements: held, growth: buffer.growth, cap: buffer.cap)
+        }
+        let vector = try items.collectVec(growth)
+        return VecDeque(elements: vector.elements, growth: vector.growth, cap: vector.cap)
     }
+
+    /// `Vec::from` of the deque: its elements, made contiguous, in its buffer.
+    public func intoVec() -> Vec<T> {
+        let vector = Vec(elements: elements, growth: growth, cap: cap)
+        forget()
+        return vector
+    }
+
+    /// `capacity`: `usize::MAX` for zero-sized elements.
+    public var capacity: Swift.UInt { growth.capacity(cap, of: "deque") }
+
+    /// `reserve` and `reserve_exact`, whose sum of the length and what is asked for must not
+    /// overflow, as Rust's `expect` checks it.
+    public func reserve(_ additional: Swift.UInt) throws(Panic) {
+        try checkedRoom(additional, at: StdLocations.current.collections.vecDequeReserve)
+        cap = try growth.reserved(cap, len, additional)
+    }
+
+    public func reserveExact(_ additional: Swift.UInt) throws(Panic) {
+        try checkedRoom(additional, at: StdLocations.current.collections.vecDequeReserveExact)
+        cap = try growth.reservedExactly(cap, len, additional)
+    }
+
+    func checkedRoom(_ additional: Swift.UInt, at location: Location) throws(Panic) {
+        if len.addingReportingOverflow(additional).overflow {
+            try Panics.raise("capacity overflow", at: location)
+        }
+    }
+
+    /// How many elements fit before the deque grows, where its layout and cap are known.
+    var room: Swift.UInt? {
+        guard let element = growth.element, let held = cap else { return nil }
+        return element.isZeroSized ? Swift.UInt.max : held
+    }
+
+    /// `shrink_to_fit` and `shrink_to`.
+    public func shrinkToFit() { cap = growth.shrunk(cap, len, to: 0) }
+    public func shrinkTo(_ minimum: Swift.UInt) { cap = growth.shrunk(cap, len, to: minimum) }
 
     /// Where the element `index` from the front is in the ring.
     func slot(_ index: Swift.Int) -> Swift.Int {
@@ -48,8 +103,10 @@ public final class VecDeque<T> {
         (0..<count).map(element)
     }
 
-    /// Makes room for one more, the ring unwound into a larger one.
-    func grow() {
+    /// Makes room for one more: the cap grown as `RawVec::grow_one` grows a full buffer, and the
+    /// ring unwound into a larger one where it is full.
+    func grow() throws(Panic) {
+        cap = try growth.grownByOne(cap, len)
         guard count == ring.count else { return }
         var larger = [T?](repeating: nil, count: Swift.max(4, ring.count * 2))
         for index in 0..<count { larger[index] = ring[slot(index)] }
@@ -60,14 +117,14 @@ public final class VecDeque<T> {
     public var len: Swift.UInt { Swift.UInt(count) }
     public var isEmpty: Swift.Bool { count == 0 }
 
-    public func pushBack(_ value: T) {
-        grow()
+    public func pushBack(_ value: T) throws(Panic) {
+        try grow()
         ring[slot(count)] = value
         count += 1
     }
 
-    public func pushFront(_ value: T) {
-        grow()
+    public func pushFront(_ value: T) throws(Panic) {
+        try grow()
         head = head == 0 ? ring.count - 1 : head - 1
         ring[head] = value
         count += 1
@@ -127,7 +184,13 @@ public final class VecDeque<T> {
 
     public func iterMut() -> Elements<MutRef<T>> { Elements((0..<count).map(place), .coercible) }
 
-    public func intoIter() -> Elements<T> { Elements(elements, .sequential) }
+    /// `into_iter`: an iterator that holds the deque's buffer, which a deque collected from it
+    /// keeps.
+    public func intoIter() -> Elements<T> {
+        let iterator = Elements(elements, .sequential)
+        iterator.dequeBuffer = VecBuffer(growth: growth, cap: cap)
+        return iterator
+    }
 
     /// Whether an element is equal to `value`, each asked of the element, front to back.
     public func contains<Comparing: PartialEqWitness>(_ value: T, _ comparing: Comparing.Type) throws(Panic) -> Swift.Bool
@@ -192,8 +255,32 @@ public final class VecDeque<T> {
         if current != kept { try truncate(Swift.UInt(kept), dropElement) }
     }
 
+    /// `Extend`, as Rust's `SpecExtend` reserves: a vector's own `IntoIter` and a `TrustedLen`
+    /// iterator for all they hold at once, and any other one more than its hint says is left at
+    /// each element that starts filling the room it has. The iterator is dropped once it is done,
+    /// and as a panic unwinds, which leaves what was pushed.
     public func extend(_ items: Iter<T>) throws(Panic) {
-        try extending(items) { (item: T) in pushBack(item) }
+        try items.owning { () throws(Panic) in
+            if let elements = items as? Elements<T>, elements.direct, elements.buffer != nil {
+                try reserve(Swift.UInt(elements.back - elements.front))
+                while let item = try items.next() { try pushBack(item) }
+                return
+            }
+            if items.trustedLen {
+                guard let upper = try items.sizeHint().1 else { try VecGrowth.capacityOverflow() }
+                try reserve(upper)
+                try items.forEach { (item: T) throws(Panic) in try pushBack(item) }
+                return
+            }
+            while let item = try items.next() {
+                try reserve(try items.sizeHint().0.addingReportingOverflow(1).partialValue)
+                try pushBack(item)
+                while let held = room, len < held, let next = try items.next() {
+                    try pushBack(next)
+                }
+            }
+        }
+        try items.drop()
     }
 
     /// The elements from `at` on, moved into a deque of their own.
@@ -201,14 +288,17 @@ public final class VecDeque<T> {
         guard at <= count else {
             try Panics.raise("`at` out of bounds", at: StdLocations.current.collections.vecDequeSplitOff)
         }
-        let split = VecDeque(elements: (Swift.Int(at)..<count).map(element))
+        let moved = (Swift.Int(at)..<count).map(element)
+        let split = VecDeque(elements: moved, growth: growth, cap: try growth.checked(Swift.UInt(moved.count)))
         try truncate(at)
         return split
     }
 
-    /// Moves every element of `other` to the back, leaving `other` empty.
-    public func append(_ other: VecDeque<T>) {
-        for element in other.elements { pushBack(element) }
+    /// Moves every element of `other` to the back, room reserved for them first, leaving `other`
+    /// empty with the buffer it had.
+    public func append(_ other: VecDeque<T>) throws(Panic) {
+        try reserve(other.len)
+        for element in other.elements { try pushBack(element) }
         other.forget()
     }
 
@@ -245,11 +335,13 @@ public final class VecDeque<T> {
 
     /// `mem::replace` of the deque a `&mut` is, and an assignment through one.
     public func replace(with other: VecDeque<T>) -> VecDeque<T> {
-        let old = VecDeque(ring: ring, count: count)
+        let old = VecDeque(ring: ring, count: count, growth: growth, cap: cap)
         old.head = head
         ring = other.ring
         head = other.head
         count = other.count
+        growth = other.growth
+        cap = other.cap
         return old
     }
 

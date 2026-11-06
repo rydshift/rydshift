@@ -46,7 +46,9 @@ public func oracleStdLocationsTable() -> StdLocations {
             vecDrainRange: oraclePanicLocation,
             btreeSetRangeEqualExcluded: oraclePanicLocation,
             btreeSetRangeReversed: oraclePanicLocation,
-            vecDequeDrainRange: oraclePanicLocation),
+            vecDequeDrainRange: oraclePanicLocation,
+            vecDequeReserve: oraclePanicLocation,
+            vecDequeReserveExact: oraclePanicLocation),
         slices: SlicesLocations(
             repeatCapacityOverflow: oraclePanicLocation,
             sortOrderViolation: oraclePanicLocation,

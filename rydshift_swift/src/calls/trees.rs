@@ -77,6 +77,10 @@ impl<'ir> Lowering<'ir, '_> {
         let values = self.operands(arguments.iter(), out)?;
         if operation == CollectionOperation::New {
             let mut handed = vec![self.handed(call, ordered.comparing(), span)?];
+            // A heap grows as its vector does, by the layout of its elements.
+            if ordered == Ordered::Heap {
+                handed.push(self.vec_growth(call.layouts, span)?);
+            }
             if let Some(held) = ordered.held() {
                 handed.extend(
                     self.entry_glue(held, collection_parts(output), span)?
@@ -87,6 +91,17 @@ impl<'ir> Lowering<'ir, '_> {
                 SwiftExpression::TypeName(self.ty(output, span)?)
                     .member("new")
                     .call(handed),
+            );
+        }
+        if operation == CollectionOperation::WithCapacity && ordered == Ordered::Heap {
+            let mut handed = values;
+            handed.push(self.handed(call, ordered.comparing(), span)?);
+            handed.push(self.vec_growth(call.layouts, span)?);
+            return Some(
+                SwiftExpression::TypeName(self.ty(output, span)?)
+                    .member("withCapacity")
+                    .call(handed)
+                    .tried(),
             );
         }
         if operation == CollectionOperation::Range && ordered != Ordered::Heap {
@@ -241,13 +256,18 @@ impl<'ir> Lowering<'ir, '_> {
                 None => called("drain", Vec::new()),
             },
             (Ordered::Heap, CollectionOperation::IntoSortedVec) => {
-                let mut handed = vec![self.vec_growth(call.layouts, span)?];
-                handed.extend(element_drop(self)?);
-                called("intoSortedVec", handed).tried()
+                called("intoSortedVec", element_drop(self)?).tried()
             }
-            (Ordered::Heap, CollectionOperation::IntoVec) => {
-                called("intoVec", vec![self.vec_growth(call.layouts, span)?])
+            (Ordered::Heap, CollectionOperation::IntoVec) => called("intoVec", Vec::new()),
+            (Ordered::Heap, CollectionOperation::Capacity) => receiver.member("capacity"),
+            (Ordered::Heap, CollectionOperation::Reserve) => {
+                called("reserve", values.collect()).tried()
             }
+            (Ordered::Heap, CollectionOperation::ReserveExact) => {
+                called("reserveExact", values.collect()).tried()
+            }
+            (Ordered::Heap, CollectionOperation::ShrinkTo) => called("shrinkTo", values.collect()),
+            (Ordered::Heap, CollectionOperation::ShrinkToFit) => called("shrinkToFit", Vec::new()),
             (
                 Ordered::Map | Ordered::Set | Ordered::Heap,
                 CollectionOperation::New
@@ -256,6 +276,7 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::WithCapacityAndHasher
                 | CollectionOperation::Capacity
                 | CollectionOperation::Reserve
+                | CollectionOperation::ReserveExact
                 | CollectionOperation::ShrinkTo
                 | CollectionOperation::ShrinkToFit
                 | CollectionOperation::Hasher

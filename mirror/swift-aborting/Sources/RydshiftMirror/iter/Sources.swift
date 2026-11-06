@@ -12,6 +12,9 @@ public final class Elements<Item>: Iter<Item> {
     /// whether it is that iterator itself rather than `Copied` or `Cloned` of it.
     var buffer: VecBuffer?
     var direct = true
+    /// The buffer of the deque it gives up the elements of, where it is a deque's `IntoIter`,
+    /// which a deque collected from it keeps; no vector collects in it.
+    var dequeBuffer: VecBuffer?
 
     public init(_ elements: ArraySlice<Item>, _ reading: Access) {
         self.elements = elements

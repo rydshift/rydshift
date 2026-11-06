@@ -270,6 +270,7 @@ pub mod comparison_order;
 pub mod composed_layouts;
 pub mod const_values;
 pub mod cycle_repeats;
+pub mod deque_heap_capacity;
 pub mod destructor_panics;
 pub mod drop_array_moves;
 pub mod drop_assignments;

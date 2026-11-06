@@ -32,8 +32,9 @@ is the standard library's specialization at the value's type, which its `Display
 `join`) has an unknown cap, which reading fails; a `Vec` keeps `RawVec`'s cap beside its elements and moves it as
 each operation of Rust's does, by the layout of its elements (`VecGrowth`, `vec/Capacity.swift`),
 which the code that makes it knows or is handed as a hash map's growth is, and which is unknown
-only where nothing can hand it (a destructor's, an island's, a framework's array or a heap's),
-where reading the capacity fails, saying so; a `collect`
+only where nothing can hand it (a destructor's, an island's, a framework's array), where
+reading the capacity fails, saying so; the same arithmetic grows a deque's cap beside its ring
+and a heap's vector, which `BinaryHeap` holds as Rust's does; a `collect`
 takes the path Rust's `SpecFromIter` takes, a vector's own `IntoIter` kept and an
 `InPlaceIterable` adapter of one gathered in its buffer (`Iter.inPlace`); its iterators (`iter/`) are subclasses of `Iter`, each adapter
 and source ported from the standard library of the pinned toolchain, which is what they are

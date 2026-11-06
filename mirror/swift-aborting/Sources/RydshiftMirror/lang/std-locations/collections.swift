@@ -41,6 +41,8 @@ public struct CollectionsLocations: Sendable {
     public let btreeSetRangeEqualExcluded: Location
     public let btreeSetRangeReversed: Location
     public let vecDequeDrainRange: Location
+    public let vecDequeReserve: Location
+    public let vecDequeReserveExact: Location
 
     public init(
         capacityOverflow: Location,
@@ -80,7 +82,9 @@ public struct CollectionsLocations: Sendable {
         vecDrainRange: Location,
         btreeSetRangeEqualExcluded: Location,
         btreeSetRangeReversed: Location,
-        vecDequeDrainRange: Location
+        vecDequeDrainRange: Location,
+        vecDequeReserve: Location,
+        vecDequeReserveExact: Location
     ) {
         self.capacityOverflow = capacityOverflow
         self.hashTableCapacityOverflow = hashTableCapacityOverflow
@@ -120,5 +124,7 @@ public struct CollectionsLocations: Sendable {
         self.btreeSetRangeEqualExcluded = btreeSetRangeEqualExcluded
         self.btreeSetRangeReversed = btreeSetRangeReversed
         self.vecDequeDrainRange = vecDequeDrainRange
+        self.vecDequeReserve = vecDequeReserve
+        self.vecDequeReserveExact = vecDequeReserveExact
     }
 }

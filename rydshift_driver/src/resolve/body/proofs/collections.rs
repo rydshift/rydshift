@@ -97,7 +97,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
 
     /// What a collection built from values reads the layout of: a map of a tree sorts its
     /// entries, and a set its elements, before it builds its tree; a hash map grows by the size
-    /// of its entries.
+    /// of its entries, and a deque and a heap by the layout of their elements.
     fn building_layouts(
         &self,
         kind: CollectionKind,
@@ -130,7 +130,13 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                         .growth_layout_site(self.owner, span, parts.next()?),
                 );
             }
-            CollectionKind::VecDeque | CollectionKind::BinaryHeap => return None,
+            // A deque and a heap grow as a vector does, by the layout of their elements.
+            CollectionKind::VecDeque | CollectionKind::BinaryHeap => {
+                return Some(
+                    self.resolver
+                        .growth_layout_site(self.owner, span, parts.next()?),
+                );
+            }
         };
         Some(
             self.resolver

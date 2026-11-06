@@ -186,7 +186,7 @@ extension crate {
         }
 
         public static func panic_case_deque_drain() throws(RydshiftMirror.Panic) -> () {
-            let temporary: RydshiftMirror.VecDeque<Swift.UInt8> = try RydshiftMirror.VecDeque<Swift.UInt8>.gathered((try crate.slice_ranges.values()).intoIter(.positional))
+            let temporary: RydshiftMirror.VecDeque<Swift.UInt8> = try RydshiftMirror.VecDeque<Swift.UInt8>.gathered((try crate.slice_ranges.values()).intoIter(.positional), RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             let temporary_1: RydshiftMirror.Iter<Swift.UInt8> = try temporary.drain(try crate.slice_ranges.span((6 as Swift.UInt), (5 as Swift.UInt)))
             _ = temporary_1
             return

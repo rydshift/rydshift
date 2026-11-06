@@ -41,6 +41,23 @@ impl<'a> TsCodegen<'_, 'a> {
             CollectionKind::BinaryHeap => RuntimeValue::BinaryHeap,
         };
         let operation = call.operation;
+        let hash_table = matches!(call.kind, CollectionKind::HashMap | CollectionKind::HashSet);
+        // A deque's and a heap's room follow `RawVec`'s growth, which the runtime does not keep.
+        if !hash_table
+            && matches!(
+                operation,
+                CollectionOperation::Capacity
+                    | CollectionOperation::Reserve
+                    | CollectionOperation::ReserveExact
+                    | CollectionOperation::ShrinkTo
+                    | CollectionOperation::ShrinkToFit
+            )
+        {
+            return self.rejected(
+                span,
+                "rydshift: the TypeScript back end does not translate a deque's or a heap's capacity",
+            );
+        }
         // A collection is built with the records its keys or elements hash and compare by.
         if matches!(
             operation,
@@ -56,11 +73,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     .filter_map(|proof| self.trait_record(proof, span)),
             );
             // An empty hash map grows by the size of its entries, in groups of the target's.
-            if operation != CollectionOperation::From {
+            if operation != CollectionOperation::From && hash_table {
                 values.extend(self.site_layouts(layouts, span));
-                if matches!(call.kind, CollectionKind::HashMap | CollectionKind::HashSet) {
-                    values.push(self.table_group());
-                }
+                values.push(self.table_group());
             }
             let member = collection_member(operation);
             return js.call(self.runtime_member(namespace, member), values);
@@ -164,6 +179,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | CollectionOperation::Extend
                 | CollectionOperation::Append
                 | CollectionOperation::Reserve
+                | CollectionOperation::ReserveExact
         );
         match call.kind {
             CollectionKind::HashMap | CollectionKind::BTreeMap => {

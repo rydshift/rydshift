@@ -72,15 +72,12 @@ impl SwiftCodegen<'_> {
                     .map(|payload| self.swift_type(payload, Some(span)))
                     .collect::<Option<_>>()?)
                 .member("Default", Vec::new()),
-            // An empty vector, made with the layout it grows by.
-            Type::Std(StdType::Vec, _) => self
+            // An empty vector or deque, made with the layout it grows by.
+            Type::Std(StdType::Vec | StdType::VecDeque, _) => self
                 .swift_type(ty, Some(span))?
                 .member("Default", vec![self.table_items_kind(proof, span)?]),
             Type::Std(
-                StdType::BuildHasherDefault
-                | StdType::VecDeque
-                | StdType::PhantomData
-                | StdType::RangeFull,
+                StdType::BuildHasherDefault | StdType::PhantomData | StdType::RangeFull,
                 _,
             ) => self
                 .swift_type(ty, Some(span))?

@@ -4,15 +4,16 @@
 // another such witness builds.
 
 extension VecDeque {
-    /// `FromIterator<T>` of a deque: a vector of the items, as a ring.
-    public enum FromIterator: FromIteratorWitness {
+    /// `FromIterator<T>` of a deque: a vector of the items, as a ring, which grows by the layout
+    /// of its elements `Items` gives.
+    public enum FromIterator<Items: TableItemsKind>: FromIteratorWitness {
         public typealias Value = VecDeque<T>
         public typealias A = T
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
             throws(Panic) -> VecDeque<T> where Witness0.Value == I, Witness0.Item == T
         {
-            try VecDeque<T>.gathered(try madeIterator(iterable, witness0))
+            try VecDeque<T>.gathered(try madeIterator(iterable, witness0), VecGrowth(Items.self))
         }
     }
 }

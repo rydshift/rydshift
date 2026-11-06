@@ -39,5 +39,7 @@ sites! {
         BtreeSetRangeEqualExcluded,
         BtreeSetRangeReversed,
         VecDequeDrainRange,
+        VecDequeReserve,
+        VecDequeReserveExact,
     }
 }

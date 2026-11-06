@@ -4,7 +4,7 @@ import Testing
 
 /// `[3, 1, 4, 1, 5]` rebuilt as Rust's `From<Vec<T>>` rebuilds it: `[5, 3, 4, 1, 1]`.
 private func heap() throws(Panic) -> BinaryHeap<Int32> {
-    try BinaryHeap<Int32>.from(Elements([3, 1, 4, 1, 5], .sequential), Ordered<Int32>.self)
+    try BinaryHeap<Int32>.from(Elements([3, 1, 4, 1, 5], .sequential), Ordered<Int32>.self, VecGrowth(size: 4, align: 4))
 }
 
 @Test(.stdLocations) func aGuardOnlyReadLeavesTheHeapAsItWas() throws {
@@ -54,5 +54,5 @@ private func heap() throws(Panic) -> BinaryHeap<Int32> {
 }
 
 @Test func anEmptyHeapHasNoGuard() {
-    #expect(BinaryHeap<Int32>.new(Ordered<Int32>.self).peekMut() == nil)
+    #expect(BinaryHeap<Int32>.new(Ordered<Int32>.self, VecGrowth(size: 4, align: 4)).peekMut() == nil)
 }

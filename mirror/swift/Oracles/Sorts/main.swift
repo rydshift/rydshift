@@ -11,6 +11,9 @@
 import OracleSupport
 import RydshiftMirror
 
+// The runtime reads where the standard library reports its panics, which an oracle sets.
+StdLocations.set(oracleStdLocationsTable())
+
 func field(_ fields: [Substring], _ index: Int) -> Substring {
     index < fields.count ? fields[index] : ""
 }
@@ -78,13 +81,13 @@ func heapCase(_ fields: [Substring]) -> String {
         return Element(key: key, id: nextId)
     }
     let initial = numbers(field(fields, 2).dropFirst("from:".count)).map(made)
-    var heap = BinaryHeap<Element>.new(Recorded.self)
+    var heap = BinaryHeap<Element>.new(Recorded.self, .unknown)
     func layout() -> String { joined(heap.values.map { (value: Element) in value.id }) }
     func given(_ value: Element?) -> String { value.map { (held: Element) in String(held.id) } ?? "none" }
     var trace: [String] = []
     var outcome = "ok"
     do {
-        heap = try BinaryHeap.from(Elements(initial, .sequential), Recorded.self)
+        heap = try BinaryHeap.from(Elements(initial, .sequential), Recorded.self, .unknown)
         trace.append(layout())
         let script = field(fields, 3)
         for step in script.isEmpty ? [] : script.split(separator: " ") {
@@ -100,11 +103,11 @@ func heapCase(_ fields: [Substring]) -> String {
                 let rejected = Int(argument) ?? 0
                 try heap.retain { (value: Element) throws(Panic) in value.key % 3 != rejected }
             case "extend": try heap.extend(Elements(numbers(argument).map(made), .sequential))
-            case "append": try heap.append(try BinaryHeap.from(Elements(numbers(argument).map(made), .sequential), Recorded.self))
+            case "append": try heap.append(try BinaryHeap.from(Elements(numbers(argument).map(made), .sequential), Recorded.self, .unknown))
             case "sorted":
                 let taken = heap
-                heap = BinaryHeap<Element>.new(Recorded.self)
-                result = joined(try taken.intoSortedVec(.unknown).elements.map { (value: Element) in value.id })
+                heap = BinaryHeap<Element>.new(Recorded.self, .unknown)
+                result = joined(try taken.intoSortedVec().elements.map { (value: Element) in value.id })
             default:
                 print("no step \(step)")
                 exit(1)

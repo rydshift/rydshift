@@ -258,7 +258,7 @@ extension crate {
                                 try crate.collect_fallible.Noisy._drop(payload)
                             }
                         }).collectOption({ (payloads: RydshiftMirror.Iter<crate.collect_fallible.Noisy>) throws(RydshiftMirror.Panic) -> RydshiftMirror.VecDeque<crate.collect_fallible.Noisy> in
-                            return try RydshiftMirror.VecDeque<crate.collect_fallible.Noisy>.gathered(payloads)
+                            return try RydshiftMirror.VecDeque<crate.collect_fallible.Noisy>.gathered(payloads, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                         }, { (dropped: RydshiftMirror.VecDeque<crate.collect_fallible.Noisy>) throws(RydshiftMirror.Panic) -> () in
                             try RydshiftMirror.Panics.dropAll(dropped.elements, { (element: crate.collect_fallible.Noisy) throws(RydshiftMirror.Panic) -> () in
                                 try crate.collect_fallible.Noisy._drop(element)
@@ -277,7 +277,7 @@ extension crate {
                                 try RydshiftMirror.Io.print(value_11)
                             }
                             let heap: Swift.Optional<RydshiftMirror.BinaryHeap<Swift.UInt32>> = try RydshiftMirror.Elements([Swift.Optional<Swift.UInt32>.`some`((4 as Swift.UInt32)), Swift.Optional<Swift.UInt32>.`some`((9 as Swift.UInt32)), Swift.Optional<Swift.UInt32>.`some`((1 as Swift.UInt32))], .positional).collectOption({ (payloads: RydshiftMirror.Iter<Swift.UInt32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.BinaryHeap<Swift.UInt32> in
-                                return try RydshiftMirror.BinaryHeap<Swift.UInt32>.from(payloads, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self)
+                                return try RydshiftMirror.BinaryHeap<Swift.UInt32>.from(payloads, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                             }, nil)
                             do {
                                 var value_13: RydshiftMirror.Arguments

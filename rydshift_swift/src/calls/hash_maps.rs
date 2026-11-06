@@ -254,7 +254,8 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::Peek
                 | CollectionOperation::PeekMut
                 | CollectionOperation::IntoSortedVec
-                | CollectionOperation::IntoVec,
+                | CollectionOperation::IntoVec
+                | CollectionOperation::ReserveExact,
             ) => return unsupported(self),
         })
     }

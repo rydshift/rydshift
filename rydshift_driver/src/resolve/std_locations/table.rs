@@ -340,6 +340,16 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
             2724,
             9,
         ),
+        StdPanicSite::Collections(CollectionsSite::VecDequeReserve) => (
+            File::Library("library/alloc/src/collections/vec_deque/mod.rs"),
+            1142,
+            56,
+        ),
+        StdPanicSite::Collections(CollectionsSite::VecDequeReserveExact) => (
+            File::Library("library/alloc/src/collections/vec_deque/mod.rs"),
+            1111,
+            56,
+        ),
         StdPanicSite::Collections(CollectionsSite::VecDequeRotateLeft) => (
             File::Library("library/alloc/src/collections/vec_deque/mod.rs"),
             3198,

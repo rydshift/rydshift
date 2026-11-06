@@ -48,22 +48,21 @@ struct VecBuffer {
     let cap: Cap
 }
 
-extension Vec {
-    /// `Vec::capacity`: `usize::MAX` for zero-sized elements.
-    public var capacity: Swift.UInt {
-        guard let element = growth.element, let cap else {
-            fatalError(
-                "rydshift: the capacity of a vector made where nothing handed its elements' layout")
+/// `RawVec`'s arithmetic, of a buffer of `cap` that holds `len` elements: a vector's, a deque's
+/// and a heap's. A cap or a layout unknown stays unknown.
+extension VecGrowth {
+    /// `capacity`: `usize::MAX` for zero-sized elements.
+    func capacity(_ cap: Cap, of what: StaticString) -> Swift.UInt {
+        guard let element, let cap else {
+            fatalError("rydshift: the capacity of a \(what) made where nothing handed its elements' layout")
         }
         return element.isZeroSized ? Swift.UInt.max : cap
     }
 
     /// Panics as `RawVec` does where a buffer of `count` elements cannot be laid out.
-    static func checkedCap(_ count: Swift.UInt, _ growth: VecGrowth) throws(Panic) -> Cap {
-        guard let element = growth.element else { return nil }
-        if !element.isZeroSized && VecGrowth.overflows(count, element) {
-            try Vec.capacityOverflow()
-        }
+    func checked(_ count: Swift.UInt) throws(Panic) -> Cap {
+        guard let element else { return nil }
+        if !element.isZeroSized && VecGrowth.overflows(count, element) { try VecGrowth.capacityOverflow() }
         return count
     }
 
@@ -72,48 +71,95 @@ extension Vec {
     }
 
     /// `RawVec::grow_amortized(len, additional)`.
-    func growAmortized(_ additional: Swift.UInt) throws(Panic) {
-        guard let element = growth.element, let held = cap else { return }
+    func amortized(_ cap: Cap, _ len: Swift.UInt, _ additional: Swift.UInt) throws(Panic) -> Cap {
+        guard let element, let held = cap else { return cap }
         let (required, overflow) = len.addingReportingOverflow(additional)
-        if element.isZeroSized || overflow { try Vec.capacityOverflow() }
+        if element.isZeroSized || overflow { try VecGrowth.capacityOverflow() }
         let doubled = held.multipliedReportingOverflow(by: 2).partialValue
         let grown = Swift.max(Swift.max(doubled, required), VecGrowth.minimumNonZero(element))
-        if VecGrowth.overflows(grown, element) { try Vec.capacityOverflow() }
-        cap = grown
+        if VecGrowth.overflows(grown, element) { try VecGrowth.capacityOverflow() }
+        return grown
     }
 
     /// `RawVec::grow_exact(len, additional)`.
-    func growExact(_ additional: Swift.UInt) throws(Panic) {
-        guard let element = growth.element, cap != nil else { return }
+    func exact(_ cap: Cap, _ len: Swift.UInt, _ additional: Swift.UInt) throws(Panic) -> Cap {
+        guard let element, cap != nil else { return cap }
         let (required, overflow) = len.addingReportingOverflow(additional)
-        if element.isZeroSized || overflow { try Vec.capacityOverflow() }
-        if VecGrowth.overflows(required, element) { try Vec.capacityOverflow() }
-        cap = required
+        if element.isZeroSized || overflow { try VecGrowth.capacityOverflow() }
+        if VecGrowth.overflows(required, element) { try VecGrowth.capacityOverflow() }
+        return required
     }
 
-    /// Whether `additional` more elements need more room than the vector has.
-    func needsToGrow(_ additional: Swift.UInt) -> Swift.Bool {
-        guard let element = growth.element, let held = cap else { return false }
+    /// Whether `additional` more elements need more room than the buffer has.
+    func needsToGrow(_ cap: Cap, _ len: Swift.UInt, _ additional: Swift.UInt) -> Swift.Bool {
+        guard let element, let held = cap else { return false }
         let room = (element.isZeroSized ? Swift.UInt.max : held) &- len
         return additional > room
     }
 
+    /// `reserve`.
+    func reserved(_ cap: Cap, _ len: Swift.UInt, _ additional: Swift.UInt) throws(Panic) -> Cap {
+        needsToGrow(cap, len, additional) ? try amortized(cap, len, additional) : cap
+    }
+
+    /// `reserve_exact`.
+    func reservedExactly(_ cap: Cap, _ len: Swift.UInt, _ additional: Swift.UInt) throws(Panic) -> Cap {
+        needsToGrow(cap, len, additional) ? try exact(cap, len, additional) : cap
+    }
+
+    /// `RawVec::grow_one`, as a push grows a full buffer.
+    func grownByOne(_ cap: Cap, _ len: Swift.UInt) throws(Panic) -> Cap {
+        guard let element, let held = cap else { return cap }
+        let full = element.isZeroSized ? len == Swift.UInt.max : len == held
+        return full ? try amortized(cap, len, 1) : cap
+    }
+
+    /// `shrink_to(minimum)`, and `shrink_to_fit` as `shrink_to(0)`.
+    func shrunk(_ cap: Cap, _ len: Swift.UInt, to minimum: Swift.UInt) -> Cap {
+        guard let element, !element.isZeroSized, let held = cap, held > minimum else { return cap }
+        return Swift.max(len, minimum)
+    }
+}
+
+extension Vec {
+    /// `Vec::capacity`: `usize::MAX` for zero-sized elements.
+    public var capacity: Swift.UInt { growth.capacity(cap, of: "vector") }
+
+    /// Panics as `RawVec` does where a buffer of `count` elements cannot be laid out.
+    static func checkedCap(_ count: Swift.UInt, _ growth: VecGrowth) throws(Panic) -> Cap {
+        try growth.checked(count)
+    }
+
+    static func capacityOverflow() throws(Panic) -> Never { try VecGrowth.capacityOverflow() }
+
+    /// `RawVec::grow_amortized(len, additional)`.
+    func growAmortized(_ additional: Swift.UInt) throws(Panic) {
+        cap = try growth.amortized(cap, len, additional)
+    }
+
+    /// `RawVec::grow_exact(len, additional)`.
+    func growExact(_ additional: Swift.UInt) throws(Panic) {
+        cap = try growth.exact(cap, len, additional)
+    }
+
+    /// Whether `additional` more elements need more room than the vector has.
+    func needsToGrow(_ additional: Swift.UInt) -> Swift.Bool {
+        growth.needsToGrow(cap, len, additional)
+    }
+
     /// `Vec::reserve`.
     public func reserve(_ additional: Swift.UInt) throws(Panic) {
-        if needsToGrow(additional) { try growAmortized(additional) }
+        cap = try growth.reserved(cap, len, additional)
     }
 
     /// `Vec::reserve_exact`.
     public func reserveExact(_ additional: Swift.UInt) throws(Panic) {
-        if needsToGrow(additional) { try growExact(additional) }
+        cap = try growth.reservedExactly(cap, len, additional)
     }
 
     /// `RawVec::grow_one`, as `push` and `insert` grow a full vector.
     func growOne() throws(Panic) {
-        guard let element = growth.element, let held = cap else { return }
-        if element.isZeroSized ? len == Swift.UInt.max : len == held {
-            try growAmortized(1)
-        }
+        cap = try growth.grownByOne(cap, len)
     }
 
     /// `into_iter`: an iterator that gives up its elements and holds its buffer, which a
@@ -135,14 +181,8 @@ extension Vec {
     }
 
     /// `Vec::shrink_to_fit`.
-    public func shrinkToFit() {
-        guard let element = growth.element, !element.isZeroSized, let held = cap else { return }
-        if held > len { cap = len }
-    }
+    public func shrinkToFit() { cap = growth.shrunk(cap, len, to: 0) }
 
     /// `Vec::shrink_to`.
-    public func shrinkTo(_ minimum: Swift.UInt) {
-        guard let element = growth.element, !element.isZeroSized, let held = cap else { return }
-        if held > minimum { cap = Swift.max(len, minimum) }
-    }
+    public func shrinkTo(_ minimum: Swift.UInt) { cap = growth.shrunk(cap, len, to: minimum) }
 }

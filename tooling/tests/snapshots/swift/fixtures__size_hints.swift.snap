@@ -111,7 +111,7 @@ extension crate {
                 let value_4 = RydshiftMirror.RustRangeFrom<Swift.Int32>((1 as Swift.Int32), RydshiftMirror.OverflowChecks.checked)
                 try crate.size_hints.show(value_5, try value_3.range(try RydshiftMirror.RustRangeFrom<Swift.Int32>.RangeBounds.startBound(value_4), try RydshiftMirror.RustRangeFrom<Swift.Int32>.RangeBounds.endBound(value_4), RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self, RydshiftMirror.Integer<Swift.Int32>.PartialEq.self), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
             }
-            let deque: RydshiftMirror.VecDeque<Swift.Int32> = try RydshiftMirror.VecDeque<Swift.Int32>.gathered(RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (4 as Swift.Int32)))
+            let deque: RydshiftMirror.VecDeque<Swift.Int32> = try RydshiftMirror.VecDeque<Swift.Int32>.gathered(RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (4 as Swift.Int32)), RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             try crate.size_hints.show(RydshiftMirror.Str("deque"), deque.iter(), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
             return
         }

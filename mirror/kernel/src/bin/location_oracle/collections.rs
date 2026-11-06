@@ -166,6 +166,8 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "btreeSetRangeEqualExcluded" => Some("collections.btreeSetRangeEqualExcluded"),
         "btreeSetRangeReversed" => Some("collections.btreeSetRangeReversed"),
         "vecDequeDrainRange" => Some("collections.vecDequeDrainRange"),
+        "vecDequeReserve" => Some("collections.vecDequeReserve"),
+        "vecDequeReserveExact" => Some("collections.vecDequeReserveExact"),
         _ => None,
     }
 }

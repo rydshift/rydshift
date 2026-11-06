@@ -149,9 +149,9 @@ extension crate {
                 value_25 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                 try RydshiftMirror.Io.print(value_25)
             }
-            let queue: RydshiftMirror.VecDeque<Swift.Optional<Swift.Int8>> = RydshiftMirror.VecDeque<Swift.Optional<Swift.Int8>>()
-            queue.pushBack(Swift.Optional<Swift.Int8>.none)
-            queue.pushFront(Swift.Optional<Swift.Int8>.`some`((-1 as Swift.Int8)))
+            let queue: RydshiftMirror.VecDeque<Swift.Optional<Swift.Int8>> = RydshiftMirror.VecDeque<Swift.Optional<Swift.Int8>>(growth: RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (1 as Swift.Int)))
+            try queue.pushBack(Swift.Optional<Swift.Int8>.none)
+            try queue.pushFront(Swift.Optional<Swift.Int8>.`some`((-1 as Swift.Int8)))
             do {
                 var value_27: RydshiftMirror.Arguments
                 let args_14: (Swift.Optional<Swift.Optional<Swift.Int8>>, Swift.Optional<Swift.Optional<Swift.Int8>>, Swift.Optional<Swift.Optional<Swift.Int8>>) = (queue.popBack(), queue.popBack(), queue.popBack())

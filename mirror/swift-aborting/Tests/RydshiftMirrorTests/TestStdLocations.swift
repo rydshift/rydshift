@@ -44,7 +44,9 @@ func testStdLocationsTable() -> StdLocations {
             vecDrainRange: testPanicLocation,
             btreeSetRangeEqualExcluded: testPanicLocation,
             btreeSetRangeReversed: testPanicLocation,
-            vecDequeDrainRange: testPanicLocation),
+            vecDequeDrainRange: testPanicLocation,
+            vecDequeReserve: testPanicLocation,
+            vecDequeReserveExact: testPanicLocation),
         slices: SlicesLocations(
             repeatCapacityOverflow: testPanicLocation,
             sortOrderViolation: testPanicLocation,

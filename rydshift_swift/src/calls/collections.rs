@@ -267,7 +267,9 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 ("gathered", handed)
             }
-            CollectionKind::VecDeque => ("gathered", vec![iterator]),
+            CollectionKind::VecDeque => {
+                ("gathered", vec![iterator, self.vec_growth(layouts, span)?])
+            }
             // A heap drops what it gathered where a comparison panics as it is built.
             CollectionKind::BinaryHeap => {
                 let mut handed = vec![iterator];
@@ -276,6 +278,7 @@ impl<'ir> Lowering<'ir, '_> {
                     &[StdTrait::PartialOrd],
                     span,
                 )?));
+                handed.push(self.vec_growth(layouts, span)?);
                 if let Some(element) = collection_parts(output).first() {
                     handed.extend(self.glue_drop(element, span)?);
                 }

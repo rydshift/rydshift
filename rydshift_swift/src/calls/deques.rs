@@ -33,14 +33,21 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let values = self.operands(arguments.iter(), out)?;
+        // A deque made empty or with room grows by the layout of its elements.
         if operation == CollectionOperation::New {
-            return Some(SwiftExpression::TypeName(self.ty(output, span)?).call(Vec::new()));
+            let growth = self.vec_growth(call.layouts, span)?;
+            return Some(
+                SwiftExpression::TypeName(self.ty(output, span)?).call_labelled("growth", growth),
+            );
         }
         if operation == CollectionOperation::WithCapacity {
+            let mut handed = values;
+            handed.push(self.vec_growth(call.layouts, span)?);
             return Some(
                 SwiftExpression::TypeName(self.ty(output, span)?)
                     .member("withCapacity")
-                    .call(values),
+                    .call(handed)
+                    .tried(),
             );
         }
         let mut values = values.into_iter();
@@ -67,8 +74,13 @@ impl<'ir> Lowering<'ir, '_> {
         Some(match operation {
             CollectionOperation::Len => receiver.member("len"),
             CollectionOperation::IsEmpty => receiver.member("isEmpty"),
-            CollectionOperation::PushBack => called("pushBack", values.collect()),
-            CollectionOperation::PushFront => called("pushFront", values.collect()),
+            CollectionOperation::PushBack => called("pushBack", values.collect()).tried(),
+            CollectionOperation::PushFront => called("pushFront", values.collect()).tried(),
+            CollectionOperation::Capacity => receiver.member("capacity"),
+            CollectionOperation::Reserve => called("reserve", values.collect()).tried(),
+            CollectionOperation::ReserveExact => called("reserveExact", values.collect()).tried(),
+            CollectionOperation::ShrinkTo => called("shrinkTo", values.collect()),
+            CollectionOperation::ShrinkToFit => called("shrinkToFit", Vec::new()),
             CollectionOperation::PopBack => called("popBack", Vec::new()),
             CollectionOperation::PopFront => called("popFront", Vec::new()),
             CollectionOperation::Front => called("front", Vec::new()),
@@ -101,7 +113,7 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             }
             CollectionOperation::SplitOff => called("splitOff", values.collect()).tried(),
-            CollectionOperation::Append => called("append", values.collect()),
+            CollectionOperation::Append => called("append", values.collect()).tried(),
             CollectionOperation::RotateLeft => called("rotateLeft", values.collect()).tried(),
             CollectionOperation::RotateRight => called("rotateRight", values.collect()).tried(),
             CollectionOperation::Contains => {
@@ -129,10 +141,6 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionOperation::WithCapacity
             | CollectionOperation::WithHasher
             | CollectionOperation::WithCapacityAndHasher
-            | CollectionOperation::Capacity
-            | CollectionOperation::Reserve
-            | CollectionOperation::ShrinkTo
-            | CollectionOperation::ShrinkToFit
             | CollectionOperation::Hasher
             | CollectionOperation::From
             | CollectionOperation::Insert

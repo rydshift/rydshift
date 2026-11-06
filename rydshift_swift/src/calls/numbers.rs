@@ -81,8 +81,9 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// `value`, of `source`, as `target` by the standard library's `From`: a `String` of text or
-    /// of a `char`, a `Vec` of an array, which grows by the layout `layouts` hands on, or a
-    /// primitive of another, which never loses a value.
+    /// of a `char`, a `Vec` of an array, which grows by the layout `layouts` hands on, or of a
+    /// deque or a heap, whose buffer it takes, or a primitive of another, which never loses a
+    /// value.
     pub(crate) fn converted(
         &self,
         value: SwiftExpression,
@@ -119,6 +120,12 @@ impl<'ir> Lowering<'ir, '_> {
                     value: growth,
                 },
             ]));
+        }
+        // A deque's and a heap's buffer become the vector's, the deque's elements made contiguous.
+        if let (Type::Std(StdType::VecDeque | StdType::BinaryHeap, _), Type::Std(StdType::Vec, _)) =
+            (source, target)
+        {
+            return Some(value.member("intoVec").call(Vec::new()));
         }
         if let (Type::Char, Type::Std(StdType::String, _)) = (source, target) {
             return Some(Runtime::RustString.value().call_labelled("char", value));

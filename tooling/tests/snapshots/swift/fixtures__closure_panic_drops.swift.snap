@@ -600,7 +600,7 @@ extension crate {
         public static func panic_case_deque_retain_panics() throws(RydshiftMirror.Panic) -> () {
             let values: RydshiftMirror.VecDeque<crate.closure_panic_drops.Noisy> = try RydshiftMirror.VecDeque<crate.closure_panic_drops.Noisy>.gathered((try crate.closure_panic_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((30 as Swift.UInt8), (35 as Swift.UInt8)))).intoIter(.sequential).dropping({ (dropped: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.closure_panic_drops.Noisy._drop(dropped)
-            }))
+            }), RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 try values.retain({ (noisy: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in

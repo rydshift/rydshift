@@ -274,6 +274,14 @@ fn main() -> io::Result<()> {
         let mut deque = VecDeque::<u8>::new();
         let _other = deque.split_off(std::hint::black_box(1));
     })?;
+    record_caught("vecDequeReserve", || {
+        let mut deque = VecDeque::from([1_u8]);
+        deque.reserve(std::hint::black_box(usize::MAX));
+    })?;
+    record_caught("vecDequeReserveExact", || {
+        let mut deque = VecDeque::from([1_u8]);
+        deque.reserve_exact(std::hint::black_box(usize::MAX));
+    })?;
     record_caught("vecDequeRotateLeft", || {
         VecDeque::<u8>::new().rotate_left(std::hint::black_box(1));
     })?;

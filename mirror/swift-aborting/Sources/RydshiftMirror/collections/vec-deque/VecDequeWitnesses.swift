@@ -21,7 +21,7 @@ extension VecDeque {
         }
     }
 
-    /// Each element cloned, front to back.
+    /// Each element cloned, front to back, into a deque made with room for them alone.
     public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
         public typealias Value = VecDeque<T>
 
@@ -32,7 +32,8 @@ extension VecDeque {
                 elements.append(Element.clone(
                     element, at: StdLocations.current.collections.clonedIteratorElement))
             }
-            return VecDeque(elements: elements)
+            return VecDeque(
+                elements: elements, growth: value.growth, cap: value.growth.checked(value.len))
         }
     }
 
@@ -49,9 +50,10 @@ extension VecDeque {
         }
     }
 
-    public enum Default: DefaultWitness {
+    /// An empty deque, which grows by the layout of its elements `Items` gives.
+    public enum Default<Items: TableItemsKind>: DefaultWitness {
         public typealias Value = VecDeque<T>
 
-        public static func `default`() -> VecDeque<T> { VecDeque() }
+        public static func `default`() -> VecDeque<T> { VecDeque(growth: VecGrowth(Items.self)) }
     }
 }

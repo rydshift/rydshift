@@ -202,7 +202,7 @@ impl SwiftCodegen<'_> {
             }
             Type::Std(StdType::VecDeque, _) => self
                 .swift_type(&proof.trait_ref.self_ty, Some(span))?
-                .member("FromIterator", Vec::new()),
+                .member("FromIterator", vec![self.table_items_kind(proof, span)?]),
             Type::Std(StdType::BTreeSet | StdType::BTreeMap, parts) => {
                 return self.tree_from_iterator(&proof.trait_ref.self_ty, parts, proof, span);
             }

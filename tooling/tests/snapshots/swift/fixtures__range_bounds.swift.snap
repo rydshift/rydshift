@@ -318,7 +318,7 @@ extension crate {
                 value_48 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_25)
                 try RydshiftMirror.Io.print(value_48)
             }
-            let deque: RydshiftMirror.VecDeque<Swift.UInt8> = try RydshiftMirror.VecDeque<Swift.UInt8>.gathered((try crate.range_bounds.values()).intoIter(.positional))
+            let deque: RydshiftMirror.VecDeque<Swift.UInt8> = try RydshiftMirror.VecDeque<Swift.UInt8>.gathered((try crate.range_bounds.values()).intoIter(.positional), RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             do {
                 var value_52: RydshiftMirror.Arguments
                 let temporary_10: RydshiftMirror.Vec<Swift.UInt8> = try (try deque.drain(RydshiftMirror.RangeView<Swift.UInt>((RydshiftMirror.Bound<Swift.UInt>.Unbounded, RydshiftMirror.Bound<Swift.UInt>.Included((1 as Swift.UInt))), RydshiftMirror.PairRangeBounds<Swift.UInt>.self))).collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))

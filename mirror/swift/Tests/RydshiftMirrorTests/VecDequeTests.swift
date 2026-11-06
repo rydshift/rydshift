@@ -3,11 +3,13 @@ import Testing
 @testable import RydshiftMirror
 
 @Test(.stdLocations) func aDequeIsPushedAndPoppedAtBothEnds() throws {
-    let deque = VecDeque<Int8>()
-    deque.pushBack(1)
-    deque.pushFront(0)
-    for value in Int8(2)..<9 { deque.pushBack(value) }
-    deque.pushFront(-1)
+    let deque = VecDeque<Int8>(growth: VecGrowth(size: 1, align: 1))
+    try deque.pushBack(1)
+    #expect(deque.capacity == 8)
+    try deque.pushFront(0)
+    for value in Int8(2)..<9 { try deque.pushBack(value) }
+    #expect(deque.capacity == 16)
+    try deque.pushFront(-1)
     #expect(deque.elements == [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8])
     #expect(deque.popFront() == -1)
     #expect(deque.popBack() == 8)
@@ -18,7 +20,7 @@ import Testing
 }
 
 @Test(.stdLocations) func aDequeRetainsAndRotatesAsRusts() throws {
-    let deque = VecDeque<Int8>(elements: [1, 2, 3, 4, 5, 6])
+    let deque = VecDeque<Int8>(elements: [1, 2, 3, 4, 5, 6], growth: VecGrowth(size: 1, align: 1), cap: 6)
     var asked: [Int8] = []
     try deque.retain { (value: Int8) throws(Panic) in
         asked.append(value)
@@ -39,7 +41,7 @@ import Testing
 }
 
 @Test(.stdLocations) func aDequeHashesEachElementAfterItsLength() throws {
-    let deque = VecDeque<UInt8>(elements: [1, 2])
+    let deque = VecDeque<UInt8>(elements: [1, 2], growth: VecGrowth(size: 1, align: 1), cap: 2)
     #expect(try recorded(deque, VecDeque<UInt8>.Hash<Integer<UInt8>.Hash>.self)
         == ["[2, 0, 0, 0, 0, 0, 0, 0]", "[1]", "[2]"])
 }

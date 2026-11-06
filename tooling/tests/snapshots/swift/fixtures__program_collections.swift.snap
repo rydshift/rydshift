@@ -31,9 +31,9 @@ extension crate {
         }
 
         public static func run_queue() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Str> {
-            let queue: RydshiftMirror.VecDeque<crate.program_collections.Task> = try RydshiftMirror.VecDeque<crate.program_collections.Task>.gathered(RydshiftMirror.Elements([crate.program_collections.Task(name: RydshiftMirror.Str("parse"), priority: (2 as Swift.UInt8)), crate.program_collections.Task(name: RydshiftMirror.Str("render"), priority: (1 as Swift.UInt8)), crate.program_collections.Task(name: RydshiftMirror.Str("save"), priority: (3 as Swift.UInt8))], .sequential))
-            queue.pushFront(crate.program_collections.Task(name: RydshiftMirror.Str("boot"), priority: (9 as Swift.UInt8)))
-            queue.pushBack(crate.program_collections.Task(name: RydshiftMirror.Str("close"), priority: (0 as Swift.UInt8)))
+            let queue: RydshiftMirror.VecDeque<crate.program_collections.Task> = try RydshiftMirror.VecDeque<crate.program_collections.Task>.gathered(RydshiftMirror.Elements([crate.program_collections.Task(name: RydshiftMirror.Str("parse"), priority: (2 as Swift.UInt8)), crate.program_collections.Task(name: RydshiftMirror.Str("render"), priority: (1 as Swift.UInt8)), crate.program_collections.Task(name: RydshiftMirror.Str("save"), priority: (3 as Swift.UInt8))], .sequential), RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
+            try queue.pushFront(crate.program_collections.Task(name: RydshiftMirror.Str("boot"), priority: (9 as Swift.UInt8)))
+            try queue.pushBack(crate.program_collections.Task(name: RydshiftMirror.Str("close"), priority: (0 as Swift.UInt8)))
             try queue.rotateLeft((1 as Swift.UInt))
             let done: RydshiftMirror.Vec<RydshiftMirror.Str> = RydshiftMirror.Vec<RydshiftMirror.Str>(growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             block: while true {
@@ -46,7 +46,7 @@ extension crate {
                         let task: crate.program_collections.Task = value!
                         try done.push(task.name)
                         if task.priority > (2 as Swift.UInt8) {
-                            queue.pushFront(crate.program_collections.Task(name: RydshiftMirror.Str("audit"), priority: (1 as Swift.UInt8)))
+                            try queue.pushFront(crate.program_collections.Task(name: RydshiftMirror.Str("audit"), priority: (1 as Swift.UInt8)))
                         }
                         break block_1
                     }
@@ -57,12 +57,12 @@ extension crate {
         }
 
         public static func sliding_sums(_ values: Swift.ArraySlice<Swift.Int32>, _ width: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Int32> {
-            let window: RydshiftMirror.VecDeque<Swift.Int32> = RydshiftMirror.VecDeque<Swift.Int32>()
+            let window: RydshiftMirror.VecDeque<Swift.Int32> = RydshiftMirror.VecDeque<Swift.Int32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             var sum: Swift.Int32 = (0 as Swift.Int32)
             let sums: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             block: for item: Swift.Int32 in values {
                 let value: Swift.Int32 = item
-                window.pushBack(value)
+                try window.pushBack(value)
                 do {
                     let value_1 = value
                     sum = try RydshiftMirror.Integer<Swift.Int32>.add(sum, value_1, at: RydshiftMirror.Location(file: "fixtures/src/program_collections.rs", line: (53 as Swift.UInt32), column: (9 as Swift.UInt32)))
@@ -81,14 +81,14 @@ extension crate {
         }
 
         public static func top_k(_ values: Swift.ArraySlice<Swift.Int32>, _ count: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Int32> {
-            let heap: RydshiftMirror.BinaryHeap<Swift.Int32> = try RydshiftMirror.BinaryHeap<Swift.Int32>.from((try RydshiftMirror.Vec<Swift.Int32>.cloned(values, RydshiftMirror.Integer<Swift.Int32>.Clone.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))).intoIter(.positional), RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self)
+            let heap: RydshiftMirror.BinaryHeap<Swift.Int32> = try RydshiftMirror.BinaryHeap<Swift.Int32>.from((try RydshiftMirror.Vec<Swift.Int32>.cloned(values, RydshiftMirror.Integer<Swift.Int32>.Clone.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))).intoIter(.positional), RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             return try RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), count).filterMap({ (_: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> in
                 return try heap.pop()
             }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         }
 
         public static func merge_sorted(_ lists: Swift.ArraySlice<RydshiftMirror.Vec<Swift.Int32>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Int32> {
-            let heap: RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<(Swift.Int32, Swift.UInt, Swift.UInt)>> = RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<(Swift.Int32, Swift.UInt, Swift.UInt)>>.new(RydshiftMirror.Reverse<(Swift.Int32, Swift.UInt, Swift.UInt)>.PartialOrd<RydshiftMirror.TuplePartialOrd<RydshiftMirror.Integer<Swift.Int32>.PartialOrd, RydshiftMirror.Integer<Swift.UInt>.PartialOrd, RydshiftMirror.Integer<Swift.UInt>.PartialOrd>>.self)
+            let heap: RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<(Swift.Int32, Swift.UInt, Swift.UInt)>> = RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<(Swift.Int32, Swift.UInt, Swift.UInt)>>.new(RydshiftMirror.Reverse<(Swift.Int32, Swift.UInt, Swift.UInt)>.PartialOrd<RydshiftMirror.TuplePartialOrd<RydshiftMirror.Integer<Swift.Int32>.PartialOrd, RydshiftMirror.Integer<Swift.UInt>.PartialOrd, RydshiftMirror.Integer<Swift.UInt>.PartialOrd>>.self, RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 let value = RydshiftMirror.Elements(lists, .coercible).enumerate()
                 block: while let item: (Swift.UInt, RydshiftMirror.Vec<Swift.Int32>) = try value.next() {

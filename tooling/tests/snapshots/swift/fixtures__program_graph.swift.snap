@@ -289,7 +289,7 @@ extension crate.program_graph.Graph {
 
     public static func bfs(_ this: crate.program_graph.Graph, _ start: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt> {
         let visited: RydshiftMirror.Vec<Swift.Bool> = try RydshiftMirror.Vec<Swift.Bool>.fromElem(false, this.adjacency.len, RydshiftMirror.Copied<Swift.Bool>.self, RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
-        let queue: RydshiftMirror.VecDeque<Swift.UInt> = try RydshiftMirror.VecDeque<Swift.UInt>.gathered(RydshiftMirror.Elements([start], .positional))
+        let queue: RydshiftMirror.VecDeque<Swift.UInt> = try RydshiftMirror.VecDeque<Swift.UInt>.gathered(RydshiftMirror.Elements([start], .positional), RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
         let order: RydshiftMirror.Vec<Swift.UInt> = RydshiftMirror.Vec<Swift.UInt>(growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
         do {
             let value = visited
@@ -327,7 +327,7 @@ extension crate.program_graph.Graph {
                                 })
                                 value_10.value = true
                             }
-                            queue.pushBack(neighbor)
+                            try queue.pushBack(neighbor)
                         }
                     }
                     break block_1
@@ -362,7 +362,7 @@ extension crate.program_graph.Graph {
                 }
             }
         }
-        let ready: RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<Swift.UInt>> = RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<Swift.UInt>>.new(RydshiftMirror.Reverse<Swift.UInt>.PartialOrd<RydshiftMirror.Integer<Swift.UInt>.PartialOrd>.self)
+        let ready: RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<Swift.UInt>> = RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<Swift.UInt>>.new(RydshiftMirror.Reverse<Swift.UInt>.PartialOrd<RydshiftMirror.Integer<Swift.UInt>.PartialOrd>.self, RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
         do {
             let value_3 = RydshiftMirror.Elements(incoming.elements[...], .coercible).enumerate()
             block_2: while let item_1: (Swift.UInt, Swift.Int32) = try value_3.next() {
@@ -413,7 +413,7 @@ extension crate.program_graph.Graph {
 
     public static func dijkstra(_ this: crate.program_graph.Graph, _ start: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Optional<Swift.UInt64>> {
         let distances: RydshiftMirror.Vec<Swift.Optional<Swift.UInt64>> = try RydshiftMirror.Vec<Swift.Optional<Swift.UInt64>>.fromElem(Swift.Optional<Swift.UInt64>.none, this.adjacency.len, RydshiftMirror.Option<Swift.UInt64>.Clone<RydshiftMirror.Integer<Swift.UInt64>.Clone>.self, RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
-        let queue: RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<(Swift.UInt64, Swift.UInt)>> = RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<(Swift.UInt64, Swift.UInt)>>.new(RydshiftMirror.Reverse<(Swift.UInt64, Swift.UInt)>.PartialOrd<RydshiftMirror.TuplePartialOrd<RydshiftMirror.Integer<Swift.UInt64>.PartialOrd, RydshiftMirror.Integer<Swift.UInt>.PartialOrd>>.self)
+        let queue: RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<(Swift.UInt64, Swift.UInt)>> = RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<(Swift.UInt64, Swift.UInt)>>.new(RydshiftMirror.Reverse<(Swift.UInt64, Swift.UInt)>.PartialOrd<RydshiftMirror.TuplePartialOrd<RydshiftMirror.Integer<Swift.UInt64>.PartialOrd, RydshiftMirror.Integer<Swift.UInt>.PartialOrd>>.self, RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
         do {
             let value: Swift.Optional<Swift.UInt64> = Swift.Optional<Swift.UInt64>.`some`((0 as Swift.UInt64))
             let value_1 = distances

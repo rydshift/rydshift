@@ -255,7 +255,7 @@ extension crate {
                                             try crate.collection_drops.marker(RydshiftMirror.Str("vec drain dropped"))
                                             let deque: RydshiftMirror.VecDeque<crate.collection_drops.Noisy> = try RydshiftMirror.VecDeque<crate.collection_drops.Noisy>.gathered(RydshiftMirror.Elements([crate.collection_drops.Noisy(RydshiftMirror.Str("deque-clear-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("deque-clear-b"))], .sequential).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                 try crate.collection_drops.Noisy._drop(dropped)
-                                            }))
+                                            }), RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                                             var live_deque: Swift.Bool = true
                                             do throws(RydshiftMirror.Panic) {
                                                 try deque.clear({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
@@ -264,7 +264,7 @@ extension crate {
                                                 try crate.collection_drops.marker(RydshiftMirror.Str("deque clear"))
                                                 let deque_1: RydshiftMirror.VecDeque<crate.collection_drops.Noisy> = try RydshiftMirror.VecDeque<crate.collection_drops.Noisy>.gathered(RydshiftMirror.Elements([crate.collection_drops.Noisy(RydshiftMirror.Str("deque-keep")), crate.collection_drops.Noisy(RydshiftMirror.Str("deque-truncate"))], .sequential).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                     try crate.collection_drops.Noisy._drop(dropped)
-                                                }))
+                                                }), RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                                                 var live_deque_1: Swift.Bool = true
                                                 do throws(RydshiftMirror.Panic) {
                                                     try deque_1.truncate((1 as Swift.UInt), { (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
@@ -273,7 +273,7 @@ extension crate {
                                                     try crate.collection_drops.marker(RydshiftMirror.Str("deque truncate"))
                                                     let deque_2: RydshiftMirror.VecDeque<crate.collection_drops.Noisy> = try RydshiftMirror.VecDeque<crate.collection_drops.Noisy>.gathered(RydshiftMirror.Elements([crate.collection_drops.Noisy(RydshiftMirror.Str("deque-retain-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("deque-retain-b"))], .sequential).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                         try crate.collection_drops.Noisy._drop(dropped)
-                                                    }))
+                                                    }), RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                                                     var live_deque_2: Swift.Bool = true
                                                     do throws(RydshiftMirror.Panic) {
                                                         try deque_2.retain({ (value_5: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
@@ -285,7 +285,7 @@ extension crate {
                                                         do {
                                                             let deque_3: RydshiftMirror.VecDeque<crate.collection_drops.Noisy> = try RydshiftMirror.VecDeque<crate.collection_drops.Noisy>.gathered(RydshiftMirror.Elements([crate.collection_drops.Noisy(RydshiftMirror.Str("deque-drain-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("deque-drain-b"))], .sequential).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                 try crate.collection_drops.Noisy._drop(dropped)
-                                                            }))
+                                                            }), RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                                                             do throws(RydshiftMirror.Panic) {
                                                                 let drain_1: RydshiftMirror.Iter<crate.collection_drops.Noisy> = (try deque_3.drain(RydshiftMirror.RustRangeFull())).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                     try crate.collection_drops.Noisy._drop(dropped)
@@ -497,7 +497,7 @@ extension crate {
                                                                                                 try crate.collection_drops.marker(RydshiftMirror.Str("set append"))
                                                                                                 let heap: RydshiftMirror.BinaryHeap<crate.collection_drops.Noisy> = try RydshiftMirror.BinaryHeap<crate.collection_drops.Noisy>.from(RydshiftMirror.Elements([crate.collection_drops.Noisy(RydshiftMirror.Str("heap-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("heap-b"))], .sequential).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                                                     try crate.collection_drops.Noisy._drop(dropped)
-                                                                                                }), crate.collection_drops.impl7.self, { (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                                                                }), crate.collection_drops.impl7.self, RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)), { (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                                                     try crate.collection_drops.Noisy._drop(dropped)
                                                                                                 })
                                                                                                 var live_heap: Swift.Bool = true
@@ -515,7 +515,7 @@ extension crate {
                                                                                                     do {
                                                                                                         let heap_1: RydshiftMirror.BinaryHeap<crate.collection_drops.Noisy> = try RydshiftMirror.BinaryHeap<crate.collection_drops.Noisy>.from(RydshiftMirror.Elements([crate.collection_drops.Noisy(RydshiftMirror.Str("heap-drain-a")), crate.collection_drops.Noisy(RydshiftMirror.Str("heap-drain-b"))], .sequential).dropping({ (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                                                             try crate.collection_drops.Noisy._drop(dropped)
-                                                                                                        }), crate.collection_drops.impl7.self, { (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                                                                        }), crate.collection_drops.impl7.self, RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)), { (dropped: crate.collection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                                                             try crate.collection_drops.Noisy._drop(dropped)
                                                                                                         })
                                                                                                         do throws(RydshiftMirror.Panic) {

@@ -114,7 +114,7 @@ extension crate {
         }
 
         public static func panic_case_deque_index() throws(RydshiftMirror.Panic) -> () {
-            let queue: RydshiftMirror.VecDeque<Swift.UInt32> = try RydshiftMirror.VecDeque<Swift.UInt32>.gathered((try crate.collection_panics.sized((2 as Swift.UInt))).intoIter(.positional))
+            let queue: RydshiftMirror.VecDeque<Swift.UInt32> = try RydshiftMirror.VecDeque<Swift.UInt32>.gathered((try crate.collection_panics.sized((2 as Swift.UInt))).intoIter(.positional), RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value: RydshiftMirror.Arguments
                 let value_1 = queue

@@ -60,8 +60,8 @@ private func tree(_ dropped: Dropped, _ keys: ClosedRange<Int32>) throws(Panic) 
 
 @Test(.stdLocations) func aDequeDropsWhatItCutsFrontToBack() throws {
     let dropped = Dropped()
-    let deque = VecDeque<Int32>(elements: [2, 3, 4])
-    deque.pushFront(1)
+    let deque = VecDeque<Int32>(elements: [2, 3, 4], growth: VecGrowth(size: 4, align: 4), cap: 3)
+    try deque.pushFront(1)
     try deque.truncate(2) { (value: Int32) throws(Panic) in try dropped.drop(value) }
     #expect(dropped.log == [3, 4])
     try deque.retain({ (value: Int32) throws(Panic) in value == 2 }) { (value: Int32) throws(Panic) in
@@ -76,7 +76,7 @@ private func tree(_ dropped: Dropped, _ keys: ClosedRange<Int32>) throws(Panic) 
 @Test(.stdLocations) func aHeapDropsWhatItRemoves() throws {
     let dropped = Dropped()
     let drop = { (value: Int32) throws(Panic) in try dropped.drop(value) }
-    let heap = try BinaryHeap<Int32>.from(Elements([3, 1, 4, 1, 5], .sequential), Ordered<Int32>.self, drop)
+    let heap = try BinaryHeap<Int32>.from(Elements([3, 1, 4, 1, 5], .sequential), Ordered<Int32>.self, VecGrowth(size: 4, align: 4), drop)
     try heap.retain({ (value: Int32) throws(Panic) in value != 1 }, drop)
     #expect(dropped.log == [1, 1])
     #expect(try heap.pop(drop) == 5)

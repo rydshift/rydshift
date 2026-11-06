@@ -17,9 +17,11 @@ pub enum CollectionOperation {
     /// A hash map or set given the state that makes its hashers.
     WithHasher,
     WithCapacityAndHasher,
-    /// What a hash map or set holds before it grows, and what changes it.
+    /// What a hash map, a set, a deque or a heap holds before it grows, and what changes it.
     Capacity,
     Reserve,
+    /// A deque's or a heap's room made exactly what it is asked for, as a vector's is.
+    ReserveExact,
     ShrinkTo,
     ShrinkToFit,
     /// The state a hash map or set makes its hashers with.
@@ -93,10 +95,18 @@ impl CollectionCall {
             _ => return None,
         };
         let operation = CollectionOperation::parse(operation)?;
-        // Only a hash map or set models how much room it has.
-        if operation.of_hash_tables()
-            && !matches!(kind, CollectionKind::HashMap | CollectionKind::HashSet)
+        let hash_table = matches!(kind, CollectionKind::HashMap | CollectionKind::HashSet);
+        // Only a hash map or set has a hasher, and a tree has no room of its own.
+        if operation.of_hash_tables() && !hash_table {
+            return None;
+        }
+        if operation.of_room()
+            && matches!(kind, CollectionKind::BTreeMap | CollectionKind::BTreeSet)
         {
+            return None;
+        }
+        // A hash table reserves room by its own rule, and has no exact reservation.
+        if operation == CollectionOperation::ReserveExact && hash_table {
             return None;
         }
         Some(Self { kind, operation })
@@ -124,6 +134,7 @@ impl CollectionCall {
                 | CollectionOperation::Truncate
                 | CollectionOperation::Drain
                 | CollectionOperation::Reserve
+                | CollectionOperation::ReserveExact
         );
         // A keyed collection drops the key or element it already holds, or the one it is
         // given: an entry the key of an occupied one.
@@ -142,17 +153,23 @@ impl CollectionCall {
 }
 
 impl CollectionOperation {
-    /// Whether it is an operation only a hash map or set has here.
+    /// Whether it is an operation only a hash map or set has: of its hasher.
     const fn of_hash_tables(self) -> bool {
         matches!(
             self,
-            Self::WithHasher
-                | Self::WithCapacityAndHasher
-                | Self::Capacity
+            Self::WithHasher | Self::WithCapacityAndHasher | Self::Hasher
+        )
+    }
+
+    /// Whether it reads or changes how much room the collection has.
+    const fn of_room(self) -> bool {
+        matches!(
+            self,
+            Self::Capacity
                 | Self::Reserve
+                | Self::ReserveExact
                 | Self::ShrinkTo
                 | Self::ShrinkToFit
-                | Self::Hasher
         )
     }
 
@@ -164,6 +181,7 @@ impl CollectionOperation {
             "with_capacity_and_hasher" => Self::WithCapacityAndHasher,
             "capacity" => Self::Capacity,
             "reserve" => Self::Reserve,
+            "reserve_exact" => Self::ReserveExact,
             "shrink_to" => Self::ShrinkTo,
             "shrink_to_fit" => Self::ShrinkToFit,
             "hasher" => Self::Hasher,

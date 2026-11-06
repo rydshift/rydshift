@@ -1745,9 +1745,9 @@ extension crate {
         }
 
         public static func collections_lab() throws(RydshiftMirror.Panic) -> (RydshiftMirror.VecDeque<Swift.Int32>, RydshiftMirror.HashSet<RydshiftMirror.RustString, RydshiftMirror.RandomState>, RydshiftMirror.HashMap<RydshiftMirror.RustString, Swift.Int64, RydshiftMirror.RandomState>) {
-            let dq: RydshiftMirror.VecDeque<Swift.Int32> = try RydshiftMirror.VecDeque<Swift.Int32>.gathered(RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], .positional))
-            dq.pushFront((0 as Swift.Int32))
-            dq.pushBack((4 as Swift.Int32))
+            let dq: RydshiftMirror.VecDeque<Swift.Int32> = try RydshiftMirror.VecDeque<Swift.Int32>.gathered(RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], .positional), RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            try dq.pushFront((0 as Swift.Int32))
+            try dq.pushBack((4 as Swift.Int32))
             let set: RydshiftMirror.HashSet<RydshiftMirror.RustString, RydshiftMirror.RandomState> = try RydshiftMirror.HashSet<RydshiftMirror.RustString, RydshiftMirror.RandomState>.new(RydshiftMirror.RustString.Hash.self, RydshiftMirror.RustString.PartialEq.self, (24 as Swift.Int), RydshiftMirror.TableGroup.wide)
             block: for s: RydshiftMirror.Str in [RydshiftMirror.Str("a"), RydshiftMirror.Str("b"), RydshiftMirror.Str("c"), RydshiftMirror.Str("a")] {
                 _ = try set.insert(RydshiftMirror.RustString(s))

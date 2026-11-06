@@ -110,8 +110,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// The elements of each vector `item`, called at `generic_args`, makes, whose layout it grows
-    /// by: a vector made empty or with room, of clones, of a slice's parts or repeats, of what an
-    /// iterator splits, or of a heap's buffer.
+    /// by: a vector, a deque or a heap made empty or with room, of clones, of a slice's parts or
+    /// repeats, or of what an iterator splits.
     fn vector_elements(
         &self,
         item: StdItem,
@@ -138,11 +138,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         ) {
             return Some(vec![types.next()?]);
         }
+        // A deque or a heap made empty or with room grows as a vector does.
         if let StdItem::CollectionMethod(call) = item
-            && call.kind == CollectionKind::BinaryHeap
+            && matches!(
+                call.kind,
+                CollectionKind::VecDeque | CollectionKind::BinaryHeap
+            )
             && matches!(
                 call.operation,
-                CollectionOperation::IntoVec | CollectionOperation::IntoSortedVec
+                CollectionOperation::New | CollectionOperation::WithCapacity
             )
         {
             return Some(vec![types.next()?]);

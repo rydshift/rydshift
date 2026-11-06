@@ -10,6 +10,7 @@ pub fn collection_member(operation: CollectionOperation) -> &'static str {
         CollectionOperation::WithCapacityAndHasher => "withCapacityAndHasher",
         CollectionOperation::Capacity => "capacity",
         CollectionOperation::Reserve => "reserve",
+        CollectionOperation::ReserveExact => "reserveExact",
         CollectionOperation::ShrinkTo => "shrinkTo",
         CollectionOperation::ShrinkToFit => "shrinkToFit",
         CollectionOperation::Hasher => "hasher",

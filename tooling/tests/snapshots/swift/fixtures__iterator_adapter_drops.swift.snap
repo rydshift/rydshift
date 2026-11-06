@@ -1313,7 +1313,7 @@ extension crate {
         public static func collections() throws(RydshiftMirror.Panic) -> () {
             let queue: RydshiftMirror.VecDeque<crate.iterator_adapter_drops.Noisy> = try RydshiftMirror.VecDeque<crate.iterator_adapter_drops.Noisy>.gathered((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((240 as Swift.UInt8), (243 as Swift.UInt8)))).intoIter(.sequential).dropping({ (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
-            }))
+            }), RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             var live_queue: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {

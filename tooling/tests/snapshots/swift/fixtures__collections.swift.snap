@@ -631,8 +631,8 @@ extension crate {
                 value_95 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("btree set = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_71)
                 try RydshiftMirror.Io.print(value_95)
             }
-            let deque: RydshiftMirror.VecDeque<Swift.Int32> = try RydshiftMirror.VecDeque<Swift.Int32>.gathered(RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], .positional))
-            deque.pushFront((0 as Swift.Int32))
+            let deque: RydshiftMirror.VecDeque<Swift.Int32> = try RydshiftMirror.VecDeque<Swift.Int32>.gathered(RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], .positional), RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            try deque.pushFront((0 as Swift.Int32))
             try deque.rotateLeft((1 as Swift.UInt))
             let popped_back: Swift.Optional<Swift.Int32> = deque.popBack()
             do {
@@ -649,7 +649,7 @@ extension crate {
                 value_101 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("deque = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" pop_back "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_73)
                 try RydshiftMirror.Io.print(value_101)
             }
-            let heap: RydshiftMirror.BinaryHeap<Swift.Int32> = RydshiftMirror.BinaryHeap<Swift.Int32>.new(RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self)
+            let heap: RydshiftMirror.BinaryHeap<Swift.Int32> = RydshiftMirror.BinaryHeap<Swift.Int32>.new(RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             try heap.extend(RydshiftMirror.Elements([(3 as Swift.Int32), (1 as Swift.Int32), (4 as Swift.Int32)], .positional))
             do {
                 var value_105: RydshiftMirror.Arguments
@@ -665,7 +665,7 @@ extension crate {
                 value_105 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("heap pops = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_75)
                 try RydshiftMirror.Io.print(value_105)
             }
-            let reverse_heap: RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<Swift.Int32>> = RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<Swift.Int32>>.new(RydshiftMirror.Reverse<Swift.Int32>.PartialOrd<RydshiftMirror.Integer<Swift.Int32>.PartialOrd>.self)
+            let reverse_heap: RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<Swift.Int32>> = RydshiftMirror.BinaryHeap<RydshiftMirror.Reverse<Swift.Int32>>.new(RydshiftMirror.Reverse<Swift.Int32>.PartialOrd<RydshiftMirror.Integer<Swift.Int32>.PartialOrd>.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             try reverse_heap.extend(RydshiftMirror.Elements([RydshiftMirror.Reverse<Swift.Int32>((3 as Swift.Int32)), RydshiftMirror.Reverse<Swift.Int32>((1 as Swift.Int32)), RydshiftMirror.Reverse<Swift.Int32>((4 as Swift.Int32))], .sequential))
             do {
                 var value_109: RydshiftMirror.Arguments
