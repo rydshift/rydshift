@@ -142,7 +142,8 @@ impl<'a> TsCodegen<'_, 'a> {
     /// `DerefMut::deref_mut` on `operand`, whose result has type `output`. A `RefMut` is itself
     /// the reference when the value it guards is written through a reference object, and gives
     /// the value otherwise; a heap's `PeekMut` is that guard once it sets the rest of the heap
-    /// aside. Every other standard `DerefMut` is the value it is called on.
+    /// aside, and an `AssertUnwindSafe` lends its field. Every other standard `DerefMut` is the
+    /// value it is called on.
     pub(crate) fn deref_mut(
         &self,
         operand: Option<&Expression>,
@@ -172,6 +173,18 @@ impl<'a> TsCodegen<'_, 'a> {
             output,
             Type::Reference { mutable: true, pointee } if boxed_mutable_reference(pointee, self.index)
         );
+        // An `AssertUnwindSafe` lends what it holds at `0`, through a reference object onto
+        // that field where the value is value-like.
+        if matches!(operand_ty, Some(Type::Std(StdType::AssertUnwindSafe, _))) {
+            return if through_reference {
+                self.js.call(
+                    self.runtime(RuntimeValue::FieldRef),
+                    [value, self.js.number(0.0)],
+                )
+            } else {
+                self.js.member(value, "0")
+            };
+        }
         if guarded && !through_reference {
             self.js.member(value, GuardMember::Value.as_str())
         } else {

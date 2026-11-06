@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Bool, Str, Fmt, format, print, Vec, some, unwrapSome, panic, unwinding, Option, Tuple, Range, deref, HashMap, BTreeMap, BTreeSet, VecDeque, Iter, RandomState } from "@rydshift/mirror";
+import { I32, U32, Usize, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Tuple, Range, deref, HashMap, BTreeMap, BTreeSet, VecDeque, Iter, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter, MapIter, ChainIter } from "@rydshift/mirror";
 function dropGlue0(value: Books): void {
 	drop_2(value);
@@ -589,7 +589,8 @@ function extended(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "(u32, u32)"
+		name: "(u32, u32)",
+		identity: "92de6572f8073b9fca574f34de45756d"
 	}, HashMap.WIDE);
 	let v5!: Arguments;
 	const args9: [number] = [HashMap.len(map)] satisfies [number];
@@ -827,7 +828,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "(u32, u32)"
+		name: "(u32, u32)",
+		identity: "92de6572f8073b9fca574f34de45756d"
 	});
 	let v10!: Arguments;
 	const args19: [number[]] = [gathered(Iter.copied(BTreeMap.values(map)), {
@@ -1279,7 +1281,7 @@ type Failing = {
 };
 export function next3(self: Failing): Option<number> {
 	if (!!self.given) {
-		panic(format(Fmt.compose(["no second value"], [], [])));
+		panicArguments(Fmt.compose(["no second value"], [], []));
 	}
 	self.given = true;
 	return some(1);

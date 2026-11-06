@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, Usize, Bool, Fmt, format, print, Vec, some, panic, unwinding, Option, Range, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, RandomState } from "@rydshift/mirror";
+import { U8, Usize, Bool, Fmt, print, Vec, some, panicArguments, unwinding, Option, Range, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, Hasher, ArrayIter } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -370,7 +370,8 @@ function sets(): undefined {
 		size: 2,
 		copy: false,
 		freeze: true,
-		name: "fixtures::closure_panic_drops::Tagged"
+		name: "fixtures::closure_panic_drops::Tagged",
+		identity: "7b9556259bf7535e2d98b15b2e5fca0d"
 	}, dropGlue4);
 	let live = true;
 	{
@@ -406,7 +407,8 @@ function sets(): undefined {
 				size: 2,
 				copy: false,
 				freeze: true,
-				name: "fixtures::closure_panic_drops::Tagged"
+				name: "fixtures::closure_panic_drops::Tagged",
+				identity: "7b9556259bf7535e2d98b15b2e5fca0d"
 			}, HashMap.WIDE, dropGlue4);
 			let live2 = true;
 			{
@@ -492,7 +494,7 @@ export function panicCaseVecRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return U8.PartialEq.eq(U8.rem(noisy2[0], 2), 0);
 			}, dropGlue0);
@@ -546,7 +548,7 @@ export function panicCaseVecRetainMutPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return U8.PartialEq.eq(U8.rem(noisy2[0], 2), 0);
 			}, dropGlue0);
@@ -728,7 +730,7 @@ export function panicCaseVecDedupByPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return U8.PartialEq.eq(later[0], earlier[0]);
 			}, dropGlue0);
@@ -782,7 +784,7 @@ export function panicCaseDequeRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return U8.PartialEq.eq(U8.rem(noisy2[0], 2), 0);
 			}, dropGlue0);
@@ -822,7 +824,8 @@ export function panicCaseBtreeMapRetainPanics(): undefined {
 		size: 2,
 		copy: false,
 		freeze: true,
-		name: "(u8, fixtures::closure_panic_drops::Noisy)"
+		name: "(u8, fixtures::closure_panic_drops::Noisy)",
+		identity: "874154ced4b08b4da9d907d98957b3a3"
 	}, { value: dropGlue0 });
 	{
 		let unwound = false;
@@ -843,7 +846,7 @@ export function panicCaseBtreeMapRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return U8.PartialEq.eq(U8.rem(key2, 2), 0);
 			}, { value: dropGlue0 });
@@ -881,7 +884,8 @@ export function panicCaseHashMapRetainPanics(): undefined {
 		size: 2,
 		copy: false,
 		freeze: true,
-		name: "(u8, fixtures::closure_panic_drops::Noisy)"
+		name: "(u8, fixtures::closure_panic_drops::Noisy)",
+		identity: "874154ced4b08b4da9d907d98957b3a3"
 	}, HashMap.WIDE, { value: dropGlue0 });
 	{
 		let unwound = false;
@@ -903,7 +907,7 @@ export function panicCaseHashMapRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return b;
 			}, { value: dropGlue0 });
@@ -946,7 +950,8 @@ export function panicCaseBtreeSetRetainPanics(): undefined {
 		size: 2,
 		copy: false,
 		freeze: true,
-		name: "fixtures::closure_panic_drops::Tagged"
+		name: "fixtures::closure_panic_drops::Tagged",
+		identity: "7b9556259bf7535e2d98b15b2e5fca0d"
 	}, dropGlue4);
 	{
 		let unwound = false;
@@ -967,7 +972,7 @@ export function panicCaseBtreeSetRetainPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return U8.PartialEq.eq(U8.rem(tagged[0], 2), 0);
 			}, dropGlue4);
@@ -1037,7 +1042,7 @@ export function panicCaseMinByPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return U8.Ord.cmp(left[0], right[0]);
 			};
@@ -1114,7 +1119,7 @@ export function panicCaseMinByKeyPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return { 0: noisy2[0] } satisfies Key;
 			};

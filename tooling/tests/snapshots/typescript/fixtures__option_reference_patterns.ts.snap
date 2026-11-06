@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Bool, Str, Fmt, print, Vec, some, unwrapSome, panic, Tuple, ref } from "@rydshift/mirror";
+import { I32, Bool, Str, Fmt, print, Vec, some, unwrapSome, panic, LITERAL, Tuple, ref } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 function bumpFirst(pairs: [number, number][] | SliceMut<[number, number]>): undefined {
 	let left!: Ref<number>;
@@ -34,7 +34,7 @@ function readFirst(pairs: [number, number][]): number {
 		matched = true;
 		return 0;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 function drainStack(stack: [number, number][]): number {
 	let total: number = 0;
@@ -101,7 +101,7 @@ function bumpInner(held: Ref<Option<Option<number>>>): string {
 		matched = true;
 		return "none";
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function main(): undefined {
 	let pairs: [number, number][] = [[1, 2] satisfies [number, number], [3, 4] satisfies [number, number]] satisfies [number, number][];

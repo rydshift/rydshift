@@ -5,6 +5,7 @@ import { panic } from "../src/lang/panic.ts";
 import { PartialOrd as PartialOrdTuple } from "../src/lang/tuple.ts";
 import { collectOptionBTreeMap } from "../src/iter/collect.ts";
 import { of } from "../src/iter/sources.ts";
+import { UNREAD_IDENTITY } from "./layouts.ts";
 
 const order = (left: number, right: number) => left < right ? "Less" : left > right ? "Greater" : "Equal";
 const NumberOrd: Ord<number> & PartialOrd<number> & PartialEq<number> = {
@@ -12,7 +13,7 @@ const NumberOrd: Ord<number> & PartialOrd<number> & PartialEq<number> = {
   partialCmp: order,
   eq: (left, right) => left === right,
 };
-const WORD = { size: 8, copy: true, freeze: true, name: "u64" };
+const WORD = { size: 8, copy: true, freeze: true, name: "u64", identity: UNREAD_IDENTITY };
 
 describe("sorts", () => {
   it("compare by a type's own lt", () => {
@@ -44,8 +45,8 @@ describe("sorts", () => {
 
   it("never compare values of a type with no size", () => {
     const values = [undefined, undefined, undefined];
-    Vec.sortBy(values, () => panic("compared"), { size: 0, copy: true, freeze: true, name: "()" });
-    Vec.sortUnstableBy(values, () => panic("compared"), { size: 0, copy: true, freeze: true, name: "()" });
+    Vec.sortBy(values, () => panic("compared"), { size: 0, copy: true, freeze: true, name: "()", identity: UNREAD_IDENTITY });
+    Vec.sortUnstableBy(values, () => panic("compared"), { size: 0, copy: true, freeze: true, name: "()", identity: UNREAD_IDENTITY });
     expect(values).toHaveLength(3);
   });
 

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Str, Fmt, Vec, some, ok, err, unwrapSome, panic, Option, Result, Iter, Browser } from "@rydshift/mirror";
+import { Str, Fmt, Vec, some, ok, err, unwrapSome, panic, LITERAL, Option, Result, Iter, Browser } from "@rydshift/mirror";
 import type { Host } from "@rydshift/mirror";
 import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
 import { dynInto } from "./deps/rydshift-0.1.0/web/host.ts";
@@ -162,7 +162,7 @@ export function made(document: Host.Document, name: string): string {
 		matched = true;
 		return exception2.name;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function field(document: Host.Document, id: string): Option<[string, boolean]> {
 	const try_: Option<Host.Element> = document.getElementById(id) ?? null;

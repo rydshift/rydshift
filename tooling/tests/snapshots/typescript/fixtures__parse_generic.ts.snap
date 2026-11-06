@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, U8, F32, F64, Bool, Char, Str, Fmt, format, print, Vec, ok, err, panic, unwinding, Option, Result, ParseIntError, ParseFloatError, ParseBoolError, ParseCharError, Never, Iter } from "@rydshift/mirror";
+import { I32, I64, U8, F32, F64, Bool, Char, Str, Fmt, format, print, Vec, ok, err, panic, LITERAL, unwinding, Option, Result, ParseIntError, ParseFloatError, ParseBoolError, ParseCharError, Never, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError, SortLayout } from "@rydshift/mirror";
 function dropGlue0<
 	T,
@@ -193,7 +193,7 @@ function described<
 					}
 				}
 			}
-			return panic("internal error: entered unreachable code: no match arm matched");
+			return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -342,7 +342,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "i64"
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
 	})] satisfies [Result<bigint[], ParseIntError>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(Vec.Debug(I64.Debug), ParseIntError.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
@@ -362,7 +363,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "i64"
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
 	})] satisfies [Result<bigint[], ParseIntError>];
 	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(Vec.Debug(I64.Debug), ParseIntError.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
@@ -382,7 +384,8 @@ export function main(): undefined {
 		size: 8,
 		copy: false,
 		freeze: true,
-		name: "fixtures::parse_generic::Point"
+		name: "fixtures::parse_generic::Point",
+		identity: "e54e2244f76cc0a2514278454be51d94"
 	})] satisfies [Result<Point[], string>];
 	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(Vec.Debug(impl0), Str.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
@@ -558,7 +561,7 @@ export function main(): undefined {
 		print(v20);
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	let error2!: ParseCharError;
 	let patternValue2: Result<string, ParseCharError> = Char.FromStr.fromStr("");

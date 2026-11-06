@@ -1,0 +1,9 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Fmt, print, Process, panicArguments } from "@rydshift/mirror";
+function main(): undefined {
+	print(Fmt.compose(["before panic\n"], [], []));
+	panicArguments(Fmt.compose(["binary main panic"], [], []));
+}
+Process.run(main);

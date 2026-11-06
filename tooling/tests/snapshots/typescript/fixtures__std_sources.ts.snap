@@ -247,7 +247,8 @@ export function main(): undefined {
 		size: 32,
 		copy: false,
 		freeze: true,
-		name: "(alloc::string::String, usize)"
+		name: "(alloc::string::String, usize)",
+		identity: "8520165dd78b244a1e6e808a89c5b167"
 	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
 	const length: number = HashMap.orInsertWithKey(HashMap.entry(scores, Fmt.display("alpha", Str.Display.fmt)), (key: string): number => {
 		return Str.len(key);

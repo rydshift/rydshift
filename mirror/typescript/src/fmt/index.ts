@@ -26,7 +26,7 @@ export type FmtError = FmtErrorObject;
 export { writeStr } from "./fmt.ts";
 export { arg } from "./arguments.ts";
 export { debugStructFieldsFinish, debugTupleFieldsFinish } from "./builders.ts";
-export { format } from "./text.ts";
+export { format, panicArguments } from "./text.ts";
 export type { Alignment, FmtResult, FormatSpec } from "./fmt.ts";
 export type { Argument, Arguments, PlaceholderSpec } from "./arguments.ts";
 export type { WriteRecord } from "./write.ts";

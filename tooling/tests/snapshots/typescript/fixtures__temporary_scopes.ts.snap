@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, format, print, Vec, some, unwrapSome, panic, unwinding, Option, Range, RefCell, BorrowRef, BorrowRefMut, HashMap, Iter } from "@rydshift/mirror";
+import { I32, Usize, Bool, Str, Fmt, format, print, Vec, some, unwrapSome, panic, LITERAL, unwinding, Option, Range, RefCell, BorrowRef, BorrowRefMut, HashMap, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, RandomState } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -514,7 +514,7 @@ function matchArms(items: RefCell<number[]>, pick2: number): number {
 		}
 		return -1;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 function dropOrder(): number {
 	const kept: Noisy = { 0: "kept" } satisfies Noisy;
@@ -739,7 +739,7 @@ function pick(flag: boolean): string {
 				matched = true;
 				return "other";
 			}
-			return panic("internal error: entered unreachable code: no match arm matched");
+			return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -860,7 +860,8 @@ export function main(): undefined {
 		size: 32,
 		copy: false,
 		freeze: true,
-		name: "(alloc::string::String, i32)"
+		name: "(alloc::string::String, i32)",
+		identity: "357aba87ccf40fd77864bef27d0ea6ed"
 	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>);
 	let tmp!: BorrowRefMut<HashMap<string, number, RandomState>> | undefined;
 	{

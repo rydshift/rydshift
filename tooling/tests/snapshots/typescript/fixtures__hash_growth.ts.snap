@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U32, Usize, Bool, Str, Fmt, Closure, format, print, Vec, panic, unwinding, continued, continueUnwinding, Option, Tuple, Range, HashMap, HashSet, Iter, RandomState } from "@rydshift/mirror";
+import { U8, U32, Usize, Bool, Str, Fmt, Closure, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, HashMap, HashSet, Iter, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Entry, Hasher, Remade } from "@rydshift/mirror";
 function dropGlue0(value: Key): void {
 	drop(value);
@@ -96,7 +96,7 @@ function hashed(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panic(format(v));
+		panicArguments(v);
 	}
 }
 function reset(): undefined {
@@ -311,7 +311,8 @@ function sorted(map: HashMap<Key, Value, RandomState>): number[] {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "u32"
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1"
 	});
 	return keys;
 }
@@ -321,7 +322,8 @@ export function main(): undefined {
 		size: 12,
 		copy: false,
 		freeze: true,
-		name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)"
+		name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
+		identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
 	}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
 	{
 		let unwound34 = false;
@@ -629,7 +631,8 @@ export function main(): undefined {
 					size: 12,
 					copy: false,
 					freeze: true,
-					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)"
+					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
+					identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
 				}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
 				{
 					let unwound13 = false;
@@ -845,7 +848,8 @@ export function main(): undefined {
 					size: 12,
 					copy: false,
 					freeze: true,
-					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)"
+					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
+					identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
 				}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
 				{
 					let unwound16 = false;
@@ -958,7 +962,8 @@ export function main(): undefined {
 					size: 12,
 					copy: false,
 					freeze: true,
-					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)"
+					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
+					identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
 				}, HashMap.WIDE);
 				{
 					let unwound19 = false;
@@ -1082,7 +1087,8 @@ export function main(): undefined {
 					size: 12,
 					copy: false,
 					freeze: true,
-					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)"
+					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
+					identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
 				}, HashMap.WIDE, {
 					key: dropGlue0,
 					value: dropGlue1
@@ -1138,7 +1144,8 @@ export function main(): undefined {
 					size: 1,
 					copy: false,
 					freeze: true,
-					name: "fixtures::hash_growth::Tiny"
+					name: "fixtures::hash_growth::Tiny",
+					identity: "4719f858932b17c6e43c45a142670df9"
 				}, HashMap.WIDE) satisfies HashSet<Tiny, RandomState>;
 				loop10: for (const item10 of Range.new(0, 40)) {
 					const byte: number = item10;
@@ -1168,7 +1175,8 @@ export function main(): undefined {
 					size: 1,
 					copy: false,
 					freeze: true,
-					name: "fixtures::hash_growth::Tiny"
+					name: "fixtures::hash_growth::Tiny",
+					identity: "4719f858932b17c6e43c45a142670df9"
 				}, HashMap.WIDE);
 				const right: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new(0, 60), (argument0) => {
 					return { 0: argument0 };
@@ -1176,7 +1184,8 @@ export function main(): undefined {
 					size: 1,
 					copy: false,
 					freeze: true,
-					name: "fixtures::hash_growth::Tiny"
+					name: "fixtures::hash_growth::Tiny",
+					identity: "4719f858932b17c6e43c45a142670df9"
 				}, HashMap.WIDE);
 				const apart: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new(100, 110), (argument0) => {
 					return { 0: argument0 };
@@ -1184,7 +1193,8 @@ export function main(): undefined {
 					size: 1,
 					copy: false,
 					freeze: true,
-					name: "fixtures::hash_growth::Tiny"
+					name: "fixtures::hash_growth::Tiny",
+					identity: "4719f858932b17c6e43c45a142670df9"
 				}, HashMap.WIDE);
 				let v8!: Arguments;
 				const args15: [number, number] = [Iter.count(HashSet.union(left, right)), Iter.count(HashSet.intersection(left, right))] satisfies [number, number];
@@ -1250,7 +1260,8 @@ export function main(): undefined {
 				size: 12,
 				copy: false,
 				freeze: true,
-				name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)"
+				name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
+				identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
 			}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
 			{
 				let unwound33 = false;
@@ -1625,7 +1636,8 @@ export function panicCaseHashPanics(): undefined {
 		size: 12,
 		copy: false,
 		freeze: true,
-		name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)"
+		name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
+		identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
 	}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
 	{
 		let unwound5 = false;
@@ -1757,7 +1769,8 @@ export function panicCaseRehashPanics(): undefined {
 		size: 12,
 		copy: false,
 		freeze: true,
-		name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)"
+		name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
+		identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
 	}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
 	{
 		let unwound5 = false;

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, Usize, Fmt, print, Vec, some, unwrapSome, panic, unwinding, continued, continueUnwinding } from "@rydshift/mirror";
+import { U8, Usize, Fmt, print, Vec, some, unwrapSome, panic, LITERAL, unwinding, continued, continueUnwinding } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -1058,7 +1058,7 @@ function matched(array: Noisy[]): undefined {
 					}
 				}
 			}
-			return panic("internal error: entered unreachable code: no match arm matched");
+			return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -1242,7 +1242,7 @@ function either(pair: [Option<Noisy>, Option<Noisy>]): undefined {
 				print(Fmt.compose(["none\n"], [], []));
 			}
 			if (!matched2) {
-				panic("internal error: entered unreachable code: no match arm matched");
+				panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 			}
 			print(Fmt.compose(["after the match\n"], [], []));
 			return;

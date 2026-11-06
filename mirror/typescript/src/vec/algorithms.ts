@@ -1,6 +1,6 @@
 import type { Clone, Ord, PartialEq } from "../lang/traits.ts";
 import type { Ordering } from "../cmp/index.ts";
-import { panic, unwinding } from "../lang/panic.ts";
+import { LITERAL, panic, unwinding } from "../lang/panic.ts";
 import { dropEach } from "./element.ts";
 import { type ArrayIter, Iter } from "../iter/iter.ts";
 import { extendFromSlice } from "./basics.ts";
@@ -85,7 +85,7 @@ export function fillWith<T>(values: Slice<T>, makeValue: () => T, dropValue?: (v
 }
 
 export function rotateLeft<T>(values: Slice<T>, amount: number): undefined {
-  if (amount > length(values)) panic(`mid > len`);
+  if (amount > length(values)) panic(`mid > len`, LITERAL);
   const copy = arrayOf(values).slice();
   for (let index = 0; index < copy.length; index += 1) {
     const value = copy[(index + amount) % copy.length];
@@ -94,7 +94,7 @@ export function rotateLeft<T>(values: Slice<T>, amount: number): undefined {
 }
 
 export function rotateRight<T>(values: Slice<T>, amount: number): undefined {
-  if (amount > length(values)) panic(`mid > len`);
+  if (amount > length(values)) panic(`mid > len`, LITERAL);
   if (length(values) !== 0) rotateLeft(values, length(values) - amount);
 }
 
@@ -108,7 +108,7 @@ export function windows<T>(values: Slice<T>, size: number): ArrayIter<T[]> {
 }
 
 export function chunks<T>(values: Slice<T>, size: number): ArrayIter<T[]> {
-  if (size === 0) panic("chunk size must be non-zero");
+  if (size === 0) panic("chunk size must be non-zero", LITERAL);
   const result: T[][] = [];
   const array = arrayOf(values);
   for (let index = 0; index < array.length; index += size) {
@@ -118,7 +118,7 @@ export function chunks<T>(values: Slice<T>, size: number): ArrayIter<T[]> {
 }
 
 export function chunksExact<T>(values: Slice<T>, size: number): ArrayIter<T[]> {
-  if (size === 0) panic("chunk size must be non-zero");
+  if (size === 0) panic("chunk size must be non-zero", LITERAL);
   const result: T[][] = [];
   const array = arrayOf(values);
   for (let index = 0; index + size <= array.length; index += size) {

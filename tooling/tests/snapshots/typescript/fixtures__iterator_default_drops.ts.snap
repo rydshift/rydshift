@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Fmt, format, print, Vec, some, unwrapSome, panic, unwinding, Option, Unit, deref, Iter } from "@rydshift/mirror";
+import { U32, Usize, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Unit, deref, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter } from "@rydshift/mirror";
 function dropGlue0(value: Loud): void {
 	drop(value);
@@ -209,7 +209,7 @@ export function drop_4(self: Fragile): undefined {
 	}]);
 	print(v);
 	if (U32.PartialEq.eq(self[0], 2)) {
-		panic(format(Fmt.compose(["fragile 2 broke"], [], [])));
+		panicArguments(Fmt.compose(["fragile 2 broke"], [], []));
 	}
 }
 type Fragiles = {

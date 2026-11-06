@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, F64, Bool, Str, Fmt, Formatter, format, print, Vec, some, panic, Option, Tuple, BTreeMap } from "@rydshift/mirror";
+import { I32, U8, Usize, F64, Bool, Str, Fmt, Formatter, format, print, Vec, some, panic, LITERAL, Option, Tuple, BTreeMap } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 type Child = {
 	name: string;
@@ -38,7 +38,7 @@ export function fmt2(self: State, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Fmt.debugStructFieldsFinish(f, "Failed", ["code"], [__self0_2], [I32.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl1 = { fmt: (arg0: State, arg1: Formatter) => {
 	return fmt2(arg0, arg1);
@@ -129,7 +129,7 @@ export function panicCaseAssertEqMessage(): undefined {
 		}
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return;
 }
@@ -147,7 +147,7 @@ export function panicCaseAssertNeMessage(): undefined {
 		}
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return;
 }
@@ -425,7 +425,8 @@ export function main(): undefined {
 			size: 32,
 			copy: false,
 			freeze: true,
-			name: "(alloc::string::String, i32)"
+			name: "(alloc::string::String, i32)",
+			identity: "357aba87ccf40fd77864bef27d0ea6ed"
 		}),
 		pair: [9, some(Fmt.display("nine", Str.Display.fmt))] satisfies [number, Option<string>]
 	} satisfies Nested;
@@ -502,7 +503,7 @@ export function main(): undefined {
 			print(v27);
 		}
 		if (!matched) {
-			panic("internal error: entered unreachable code: no match arm matched");
+			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 	}
 	let v28!: Arguments;
@@ -753,7 +754,7 @@ export function main(): undefined {
 		}
 	}
 	if (!matched2) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	let patternValue2: [number[], number[]] = [[1, 2] satisfies number[], [2, 1] satisfies number[]] satisfies [number[], number[]];
 	let matched3: boolean = false;
@@ -767,7 +768,7 @@ export function main(): undefined {
 		}
 	}
 	if (!matched3) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	print(Fmt.compose(["assertions passed\n"], [], []));
 	return;

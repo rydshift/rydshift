@@ -14,7 +14,6 @@ use super::super::runtime::javascript::{ArrayMember, ResultField};
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::{RuntimeValue, TupleMethod};
 use super::super::types::is_bigint;
-use super::super::untranslated::Untranslated;
 use super::super::{TsCodegen, index_number};
 use super::copies::{ResultVariantCopy, bound_part};
 
@@ -251,10 +250,6 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Std(StdType::Reverse, arguments) => {
                 self.copy_holder(value, RuntimeValue::Reverse, arguments, bound_parts, span)
-            }
-            Type::Std(StdType::AssertUnwindSafe, _) => {
-                self.reject_untranslated(Untranslated::AssertUnwindSafe, span);
-                value
             }
             Type::Std(StdType::Range, arguments) => {
                 self.copy_holder(value, RuntimeValue::Range, arguments, bound_parts, span)

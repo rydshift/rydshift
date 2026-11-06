@@ -1,4 +1,4 @@
-import { panic } from "../../lang/panic.ts";
+import { LITERAL, panic } from "../../lang/panic.ts";
 import type { Integer } from "./spec.ts";
 import { bigintValue, bounded, checked, checkedNumberProduct, exactNumberProduct, numberBounded, numberChecked, numberOverflowed, numberShiftModulo, numberShl, numberShr, numberWrapped, overflowed, power, represented, shiftAmount, shiftModulo, validShift, wrapped } from "./representation.ts";
 import { divEuclid, remEuclid } from "./bits.ts";
@@ -29,7 +29,7 @@ export function wrappingMul<T extends Integer>(spec: IntegerState<T>, left: T, r
 export function wrappingDiv<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
   const first = bigintValue(spec, left);
   const second = bigintValue(spec, right);
-  if (second === 0n) panic("attempt to divide by zero");
+  if (second === 0n) panic("attempt to divide by zero", LITERAL);
   return first === spec.minimum && second === -1n
     ? represented(spec, spec.minimum)
     : represented(spec, first / second);
@@ -39,7 +39,7 @@ export function wrappingRem<T extends Integer>(spec: IntegerState<T>, left: T, r
   const first = bigintValue(spec, left);
   const second = bigintValue(spec, right);
   if (second === 0n) {
-    panic("attempt to calculate the remainder with a divisor of zero");
+    panic("attempt to calculate the remainder with a divisor of zero", LITERAL);
   }
   return first === spec.minimum && second === -1n
     ? represented(spec, 0n)
@@ -169,7 +169,7 @@ export function saturatingMul<T extends Integer>(spec: IntegerState<T>, left: T,
 export function saturatingDiv<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
   const first = bigintValue(spec, left);
   const second = bigintValue(spec, right);
-  if (second === 0n) panic("attempt to divide by zero");
+  if (second === 0n) panic("attempt to divide by zero", LITERAL);
   return bounded(spec, first / second);
 }
 
@@ -209,7 +209,7 @@ export function overflowingMul<T extends Integer>(spec: IntegerState<T>, left: T
 export function overflowingDiv<T extends Integer>(spec: IntegerState<T>, left: T, right: T): [T, boolean] {
   const first = bigintValue(spec, left);
   const second = bigintValue(spec, right);
-  if (second === 0n) panic("attempt to divide by zero");
+  if (second === 0n) panic("attempt to divide by zero", LITERAL);
   return first === spec.minimum && second === -1n
     ? [represented(spec, spec.minimum), true]
     : [represented(spec, first / second), false];
@@ -219,7 +219,7 @@ export function overflowingRem<T extends Integer>(spec: IntegerState<T>, left: T
   const first = bigintValue(spec, left);
   const second = bigintValue(spec, right);
   if (second === 0n) {
-    panic("attempt to calculate the remainder with a divisor of zero");
+    panic("attempt to calculate the remainder with a divisor of zero", LITERAL);
   }
   return first === spec.minimum && second === -1n
     ? [represented(spec, 0n), true]

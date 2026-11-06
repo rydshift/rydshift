@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Fmt, Formatter, print, panic, Tuple } from "@rydshift/mirror";
+import { Fmt, Formatter, print, panic, LITERAL, Tuple } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 type Pair = "Left" | "Right";
 export function fmt(self: Pair, f: Formatter): Result<undefined, FmtError> {
@@ -17,7 +17,7 @@ export function fmt(self: Pair, f: Formatter): Result<undefined, FmtError> {
 		v = "Right";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -67,7 +67,7 @@ export function fmt2(self: Weekday, f: Formatter): Result<undefined, FmtError> {
 		v = 48;
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.debugCLikeEnumWriteStr(s, "Sunday Monday Tuesday Wednesday Thursday Friday Saturday", v);
 }
@@ -101,7 +101,7 @@ export function fmt3(self: Named, f: Formatter): Result<undefined, FmtError> {
 		v = "Ascii";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.writeStr(s, v);
 }

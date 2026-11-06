@@ -3,6 +3,7 @@ import type { Clone, Ord, PartialEq } from "../src/lang/traits.ts";
 import { unwrapSome } from "../src/option/option.ts";
 import { Vec } from "../src/index.ts";
 import { collectVec } from "../src/iter/collect.ts";
+import { UNREAD_IDENTITY } from "./layouts.ts";
 
 const NumberEq: PartialEq<number> = {
   eq: (left, right) => left === right,
@@ -127,7 +128,7 @@ describe("slice algorithms", () => {
     Vec.sortBy(
       values,
       (left, right) => NumberOrd.cmp(left.key, right.key),
-      { size: 16, copy: false, freeze: true, name: "alloc::string::String" },
+      { size: 16, copy: false, freeze: true, name: "alloc::string::String", identity: UNREAD_IDENTITY },
     );
     expect(values.map((value) => value.tag)).toEqual(["b", "a", "c"]);
     expect(Vec.binarySearch([1, 3, 5], 3, NumberOrd)).toEqual({
@@ -217,6 +218,7 @@ describe("the rest of an array bound by mutable reference", () => {
       copy: true,
       freeze: true,
       name: "i32",
+      identity: UNREAD_IDENTITY,
     });
     expect(values).toEqual([9, 1, 3, 5, 7]);
     tail.reverse();

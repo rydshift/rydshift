@@ -114,6 +114,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 SortLayoutField::Name.as_str().to_string(),
                 js.string(&layout.name),
             ),
+            (
+                SortLayoutField::Identity.as_str().to_string(),
+                js.string(&layout.identity.to_string()),
+            ),
         ])
     }
 }

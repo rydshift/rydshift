@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Str, Fmt, format, print, Vec, panic, unwinding, continued, continueUnwinding } from "@rydshift/mirror";
+import { Str, Fmt, format, print, Vec, panic, LITERAL, unwinding, continued, continueUnwinding } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -157,7 +157,7 @@ const Holder = { names: function(self: Holder): string {
 		matched = true;
 		return only[0];
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 } };
 export function main(): undefined {
 	const _first: Noisy = { 0: "local first" } satisfies Noisy;

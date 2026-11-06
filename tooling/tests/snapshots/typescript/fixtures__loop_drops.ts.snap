@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Fmt, format, print, Vec, some, panic, unwinding, Option, Range, Iter } from "@rydshift/mirror";
+import { U32, Usize, Fmt, print, Vec, some, panicArguments, unwinding, Option, Range, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, ArrayIter, TakeIter } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -736,7 +736,7 @@ export function panicCaseBodyPanics(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							panic(format(v));
+							panicArguments(v);
 						}
 						let v2!: Arguments;
 						const args3: [number] = [value[0]] satisfies [number];

@@ -33,6 +33,7 @@ import {
   tryFoldResult,
 } from "../src/iter/consumers.ts";
 import { empty, fromFn, fromRecord, of, repeatN } from "../src/iter/sources.ts";
+import { UNREAD_IDENTITY } from "./layouts.ts";
 
 const NumberOrd: Ord<number> & PartialEq<number> & PartialOrd<number> = {
   cmp: (left, right) =>
@@ -363,7 +364,7 @@ describe("Iter consumers", () => {
   });
 
   it("collects ordered collections", () => {
-    const set = collectBTreeSet(of([3, 1, 2, 1]), NumberOrd, NumberOrd, NumberOrd, { size: 4, copy: true, freeze: true, name: "i32" });
+    const set = collectBTreeSet(of([3, 1, 2, 1]), NumberOrd, NumberOrd, NumberOrd, { size: 4, copy: true, freeze: true, name: "i32", identity: UNREAD_IDENTITY });
     expect(lenBTreeSet(set)).toBe(3);
     expect(collectVec(iterBTreeSet(set))).toEqual([1, 2, 3]);
   });

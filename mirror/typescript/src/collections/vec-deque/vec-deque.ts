@@ -12,7 +12,7 @@ import { checked } from "../../vec/indexing.ts";
 import type { Formatter } from "../../fmt/fmt.ts";
 import type { Option } from "../../option/index.ts";
 import { some } from "../../option/option.ts";
-import { panic } from "../../lang/panic.ts";
+import { LITERAL, panic } from "../../lang/panic.ts";
 import type { Ref } from "../../lang/ref.ts";
 import { ref } from "../../lang/ref.ts";
 import { type ArrayIter, Iter } from "../../iter/iter.ts";
@@ -133,14 +133,14 @@ export function iterMut<T>(self: VecDeque<T>): ArrayIter<Ref<T>> {
 
 export function rotateLeft<T>(self: VecDeque<T>, middle: number): undefined {
   if (middle > self.values.length) {
-    panic(`assertion failed: n <= self.len()`);
+    panic(`assertion failed: n <= self.len()`, LITERAL);
   }
   self.values.push(...self.values.splice(0, middle));
 }
 
 export function rotateRight<T>(self: VecDeque<T>, middle: number): undefined {
   if (middle > self.values.length) {
-    panic(`assertion failed: n <= self.len()`);
+    panic(`assertion failed: n <= self.len()`, LITERAL);
   }
   rotateLeft(self, self.values.length - middle);
 }
@@ -199,7 +199,7 @@ export function drain<T>(self: VecDeque<T>, bounds: RangeBounds<number>, dropVal
 
 /** The elements from `at` on, moved into a deque of their own. */
 export function splitOff<T>(self: VecDeque<T>, at: number): VecDeque<T> {
-  if (at > self.values.length) panic("`at` out of bounds");
+  if (at > self.values.length) panic("`at` out of bounds", LITERAL);
   return new VecDeque(self.values.splice(at));
 }
 

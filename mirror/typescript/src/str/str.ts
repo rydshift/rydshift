@@ -1,4 +1,4 @@
-import { panic } from "../lang/panic.ts";
+import { LITERAL, panic } from "../lang/panic.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import { codePoint, escapeCharDebug, isAsciiWhitespace, isRustWhitespace } from "../char/char.ts";
@@ -34,7 +34,7 @@ function boundaryOrPanic(value: string, byteIndex: number, position?: "start" | 
 
 function boundaryOrAssert(value: string, byteIndex: number, expression: string): number {
 	const utf16Index = utf16IndexFromByte(value, byteIndex);
-	if (utf16Index === null) panic(`assertion failed: self.is_char_boundary(${expression})`);
+	if (utf16Index === null) panic(`assertion failed: self.is_char_boundary(${expression})`, LITERAL);
 	return utf16Index;
 }
 
@@ -452,8 +452,8 @@ export function drain(value: string, start: number, end: number): [string, strin
 /** `String::drain`: the range checked by `slice::range`, then each end asserted to be a char boundary. */
 export function drainRange(value: string, range: RangeBounds<number>): [string, string] {
 		const [start, end] = checkedSliceRange(range, textLength(value));
-		if (!isCharBoundary(value, start)) panic("assertion failed: self.is_char_boundary(start)");
-		if (!isCharBoundary(value, end)) panic("assertion failed: self.is_char_boundary(end)");
+		if (!isCharBoundary(value, start)) panic("assertion failed: self.is_char_boundary(start)", LITERAL);
+		if (!isCharBoundary(value, end)) panic("assertion failed: self.is_char_boundary(end)", LITERAL);
 		return drain(value, start, end);
 	}
 

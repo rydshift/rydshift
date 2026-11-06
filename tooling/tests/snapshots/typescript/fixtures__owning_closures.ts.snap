@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Str, Fmt, Closure, format, print, Vec, panic, unwinding } from "@rydshift/mirror";
+import { I32, Usize, Str, Fmt, Closure, format, print, Vec, panicArguments, unwinding } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -585,7 +585,7 @@ export function panicCaseClosureBody(): undefined {
 			const closure: () => number = Closure.owning((): number => {
 				const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Str.len(name(held2)), 2);
 				if (false || ordering === "Greater") {
-					panic(format(Fmt.compose(["the closure panicked"], [], [])));
+					panicArguments(Fmt.compose(["the closure panicked"], [], []));
 				}
 				return 0;
 			}, (): void => {

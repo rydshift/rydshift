@@ -1,0 +1,93 @@
+import { describe, expect, it } from "vitest";
+import { Formatter, toString as toStringFormatter, writeStrFormatter } from "../src/fmt/fmt.ts";
+import { panicArguments } from "../src/fmt/text.ts";
+import { owning } from "../src/lang/closure.ts";
+import { DROP_GLUE } from "../src/lang/dyn.ts";
+import { LITERAL, panic } from "../src/lang/panic.ts";
+import type { Debug } from "../src/lang/traits.ts";
+import {
+	AssertUnwindSafe,
+	catchUnwind,
+	DebugAssertUnwindSafe,
+	DefaultAssertUnwindSafe,
+	panicAny,
+	resumeUnwind,
+	type PayloadObject,
+} from "../src/lang/unwind.ts";
+import type { Result } from "../src/result/index.ts";
+
+const IDENTITIES = { literal: "a".repeat(32), formatted: "b".repeat(32) };
+const NUMBER = "c".repeat(32);
+
+function caught<R>(result: Result<R, PayloadObject>): PayloadObject {
+	if (result.ok) throw new Error("the call returned where it should have panicked");
+	return result.error;
+}
+
+describe("catch_unwind", () => {
+	it("gives what the call gives", () => {
+		expect(catchUnwind(() => 4, IDENTITIES)).toStrictEqual({ ok: true, value: 4 });
+	});
+
+	it("gives a literal message as a `&'static str` and a formatted one as a `String`", () => {
+		const literal = caught(catchUnwind(() => panic("plain", LITERAL), IDENTITIES));
+		expect(literal.data).toBe("plain");
+		expect(literal.vtable.typeId).toBe(IDENTITIES.literal);
+		const formatted = caught(catchUnwind(() => panic("formatted 3"), IDENTITIES));
+		expect(formatted.vtable.typeId).toBe(IDENTITIES.formatted);
+	});
+
+	it("tells a template that formats nothing from one that does, as `Arguments::as_str` does", () => {
+		const plain = caught(catchUnwind(() => panicArguments({ pieces: ["plain"], args: [] }), IDENTITIES));
+		expect(plain.vtable.typeId).toBe(IDENTITIES.literal);
+		const render = (formatter: Formatter) => writeStrFormatter(formatter, "3");
+		const filled = caught(catchUnwind(
+			() => panicArguments({ pieces: ["formatted ", ""], args: [{ kind: "render", render, spec: null }] }),
+			IDENTITIES,
+		));
+		expect(filled.data).toBe("formatted 3");
+		expect(filled.vtable.typeId).toBe(IDENTITIES.formatted);
+	});
+
+	it("drops what the closure owns as its call ends, however it ends", () => {
+		const dropped: string[] = [];
+		catchUnwind(owning(() => 1, () => dropped.push("returned")), IDENTITIES);
+		catchUnwind(owning(() => panic("boom"), () => dropped.push("panicked")), IDENTITIES);
+		expect(dropped).toEqual(["returned", "panicked"]);
+	});
+
+	it("lets what is not a panic pass", () => {
+		expect(() => catchUnwind(() => { throw new Error("not Rust's"); }, IDENTITIES)).toThrow("not Rust's");
+	});
+});
+
+describe("panic_any and resume_unwind", () => {
+	it("carry the value, its identity and its glue, and a resumed payload is the same object", () => {
+		const glue = (value: number) => value;
+		const first = caught(catchUnwind(() => panicAny(7, NUMBER, IDENTITIES, glue), IDENTITIES));
+		expect(first.data).toBe(7);
+		expect(first.vtable.typeId).toBe(NUMBER);
+		expect(first.vtable.Any.typeId).toBe(NUMBER);
+		expect(first.vtable[DROP_GLUE]).toBe(glue);
+		const second = caught(catchUnwind(() => resumeUnwind(first, IDENTITIES), IDENTITIES));
+		expect(second).toBe(first);
+	});
+
+	it("report a value as `Box<dyn Any>` and text as itself", () => {
+		const value = catchUnwind(() => panicAny(7, NUMBER, IDENTITIES), IDENTITIES);
+		expect(value.ok).toBe(false);
+		expect(() => panicAny(7, NUMBER, IDENTITIES)).toThrow("Box<dyn Any>");
+		expect(() => panicAny("said", IDENTITIES.literal, IDENTITIES)).toThrow("said");
+	});
+});
+
+describe("AssertUnwindSafe", () => {
+	const NumberDebug: Debug<number> = { fmt: (value, formatter) => writeStrFormatter(formatter, String(value)) };
+
+	it("is written as Rust writes it, and its default holds the default of what it holds", () => {
+		const formatter = new Formatter();
+		DebugAssertUnwindSafe(NumberDebug).fmt(new AssertUnwindSafe(9), formatter);
+		expect(toStringFormatter(formatter)).toBe("AssertUnwindSafe(9)");
+		expect(DefaultAssertUnwindSafe({ default: () => 0 }).default()[0]).toBe(0);
+	});
+});

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I64, Usize, F64, Fmt, Formatter, format, print, Vec, some, ok, err, panic, unwinding, Tuple, Range, deref, assignThrough, asRef, Iter } from "@rydshift/mirror";
+import { I64, Usize, F64, Fmt, Formatter, print, Vec, some, ok, err, panic, panicArguments, LITERAL, unwinding, Tuple, Range, deref, assignThrough, asRef, Iter } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Ref, OrderingType, FmtError, SortLayout } from "@rydshift/mirror";
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -33,7 +33,7 @@ const Matrix = {
 					}
 				}
 				if (!matched) {
-					panic("internal error: entered unreachable code: no match arm matched");
+					panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 				}
 				const s: number = rows;
 				const s2: number = columns;
@@ -219,7 +219,7 @@ export function index<T>(self: Matrix<T>, parameter: [number, number], drop0?: (
 		b = false || ordering2 === "Less";
 	}
 	if (!b) {
-		panic(format(Fmt.compose(["matrix index out of bounds"], [], [])));
+		panicArguments(Fmt.compose(["matrix index out of bounds"], [], []));
 	}
 	return Vec.index(self.values, Usize.Add.add(Usize.Mul.mul(row, self.columns), column));
 }
@@ -249,7 +249,7 @@ export function indexMut<T>(self: Matrix<T>, parameter: [number, number], drop0?
 		b = false || ordering2 === "Less";
 	}
 	if (!b) {
-		panic(format(Fmt.compose(["matrix index out of bounds"], [], [])));
+		panicArguments(Fmt.compose(["matrix index out of bounds"], [], []));
 	}
 	v = Vec.indexMut(self.values, Usize.Add.add(Usize.Mul.mul(row, self.columns), column));
 	return v;
@@ -283,7 +283,7 @@ export function add<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 		}
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	const values: T[] = Iter.collectVec(Iter.map(Iter.zip(Vec.intoIter(self.values), right.values), (parameter: [T, T]): T => {
 		let left!: T;
@@ -339,7 +339,7 @@ export function mul<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 		}
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	let values: T[] = Vec.new();
 	loop: for (const item of Range.new(0, self.rows)) {
@@ -474,7 +474,7 @@ function trace<T>(matrix: Matrix<T>, dictionary1: {
 		}
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Iter.fold(Range.new(0, matrix.rows), dictionary5.default(), (total: T, index2: number): T => {
 		return dictionary3.add(dictionary1.clone(total), dictionary1.clone(index<T>(matrix, [index2, index2] satisfies [number, number])));
@@ -528,7 +528,7 @@ function dot<T>(left: T[], right: T[], dictionary1: {
 		}
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Iter.fold(Iter.zip(Iter.copied(Vec.iter(left), (value: T): T => {
 		return dictionary1.clone(value);
@@ -563,7 +563,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "i64"
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
 	});
 	let v!: Arguments;
 	const args: [number, number, Matrix<bigint>] = [
@@ -622,7 +623,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "i64"
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
 	})] satisfies [Matrix<bigint>];
 	const args4: Argument[] = [Fmt.arg(args3[0], impl11<bigint>(I64.Display).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["transpose\n", "\n"], args4, [{
@@ -672,7 +674,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "i64"
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
 	})] satisfies [bigint[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(I64.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["row sums ", "\n"], args10, [{
@@ -692,12 +695,14 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "i64"
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
 	}), Matrix.row<bigint>(left, 1, I64.Clone, I64.Clone, {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "i64"
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
 	}), I64.Clone, I64.Clone, I64.Add, I64.Mul, I64.Default)] satisfies [bigint];
 	const args12: Argument[] = [Fmt.arg(args11[0], I64.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["dot ", "\n"], args12, [{
@@ -717,7 +722,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "i64"
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
 	})] satisfies [bigint[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(I64.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["second column ", "\n"], args14, [{
@@ -738,7 +744,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "i64"
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
 	});
 	let v8!: Arguments;
 	const args15: [Matrix<bigint>] = [identity] satisfies [Matrix<bigint>];
@@ -760,7 +767,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "i64"
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
 	})] satisfies [Matrix<bigint>];
 	const args18: Argument[] = [Fmt.arg(args17[0], impl11<bigint>(I64.Display).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["product * identity\n", "\n"], args18, [{
@@ -780,7 +788,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "i64"
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
 	})] satisfies [Matrix<bigint>];
 	const args20: Argument[] = [Fmt.arg(args19[0], impl11<bigint>(I64.Display).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["product + identity\n", "\n"], args20, [{
@@ -811,7 +820,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "f64"
+		name: "f64",
+		identity: "ac4203ffdec97ce4180c889da671fbaf"
 	});
 	let v11!: Arguments;
 	const args21: [Matrix<number>] = [floats] satisfies [Matrix<number>];
@@ -865,7 +875,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "f64"
+		name: "f64",
+		identity: "ac4203ffdec97ce4180c889da671fbaf"
 	})] satisfies [Matrix<number>];
 	const args28: Argument[] = [Fmt.arg(args27[0], impl11<number>(F64.Display).fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["rounded\n", "\n"], args28, [{
@@ -886,7 +897,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "f64"
+		name: "f64",
+		identity: "ac4203ffdec97ce4180c889da671fbaf"
 	});
 	asRef(indexMut<number>(edited, [0, 2] satisfies [number, number])).v = 2.5;
 	asRef(indexMut<number>(edited, [2, 0] satisfies [number, number])).v = -1.25;
@@ -928,7 +940,8 @@ export function panicCaseShapeMismatch(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "i64"
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
 	});
 	return;
 }

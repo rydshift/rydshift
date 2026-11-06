@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Str, Fmt, format, print, Vec, panic, unwinding } from "@rydshift/mirror";
+import { I32, Usize, Str, Fmt, format, print, Vec, panicArguments, unwinding } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Loud): void {
 	drop(value);
@@ -265,7 +265,7 @@ export function main(): undefined {
 export function panicCaseDropsWhatWasMade(): undefined {
 	const _louds: Loud[] = Vec.fromFn(4, (index: number): Loud => {
 		if (Usize.PartialEq.eq(index, 2)) {
-			panic(format(Fmt.compose(["the third"], [], [])));
+			panicArguments(Fmt.compose(["the third"], [], []));
 		}
 		return { 0: index } satisfies Loud;
 	}, dropGlue0);

@@ -291,8 +291,8 @@ fn standard_target(ty: &Type) -> Option<(Held, Type)> {
     if *std_type == StdType::Rc {
         return Some((Held::Field(RcField::Value.as_str()), first()?));
     }
-    // What a `Cow` borrows or owns, it holds at `0`.
-    if *std_type == StdType::Cow {
+    // What a `Cow` borrows or owns, and what an `AssertUnwindSafe` holds, is at `0`.
+    if matches!(std_type, StdType::Cow | StdType::AssertUnwindSafe) {
         return Some((Held::Field("0"), first()?));
     }
     if matches!(

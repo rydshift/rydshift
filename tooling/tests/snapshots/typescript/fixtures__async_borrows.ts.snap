@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Bool, Str, Fmt, format, print, panic, unwinding, RangeInclusive, ref, RefRecord, deref, Future, Waker, Context } from "@rydshift/mirror";
+import { I32, U32, Usize, Bool, Str, Fmt, print, panic, panicArguments, LITERAL, unwinding, RangeInclusive, ref, RefRecord, deref, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -176,7 +176,7 @@ function mutableLocal(): Future<undefined> {
 			polled[0];
 		}
 		if (!matched) {
-			panic("internal error: entered unreachable code: no match arm matched");
+			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		borrowed.v = I32.add(borrowed.v, 4);
 		let v!: Arguments;
@@ -225,7 +225,7 @@ function mutableField(): Future<undefined> {
 			polled[0];
 		}
 		if (!matched) {
-			panic("internal error: entered unreachable code: no match arm matched");
+			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		borrowed.v = U32.mul(borrowed.v, 2);
 		let v!: Arguments;
@@ -281,7 +281,7 @@ function sharedLocal(): Future<undefined> {
 			polled[0];
 		}
 		if (!matched) {
-			panic("internal error: entered unreachable code: no match arm matched");
+			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		let v!: Arguments;
 		const args: [number, number, string, number] = [
@@ -376,7 +376,7 @@ function borrowInStruct(): Future<undefined> {
 			polled[0];
 		}
 		if (!matched) {
-			panic("internal error: entered unreachable code: no match arm matched");
+			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const place: Ref<number> = held.value;
 		place.v = U32.add(place.v, 6);
@@ -424,7 +424,7 @@ function borrowedLoop(): Future<undefined> {
 				polled[0];
 			}
 			if (!matched) {
-				panic("internal error: entered unreachable code: no match arm matched");
+				panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 			}
 			borrowed.v = I32.add(borrowed.v, amount);
 			let v!: Arguments;
@@ -536,7 +536,7 @@ function droppedSuspended(): Future<undefined> {
 							polled[0];
 						}
 						if (!matched) {
-							panic("internal error: entered unreachable code: no match arm matched");
+							panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 						}
 						borrowed.v = I32.add(borrowed.v, 1);
 						let v2!: Arguments;
@@ -656,7 +656,7 @@ function panicsWithBorrow(): Future<undefined> {
 							polled[0];
 						}
 						if (!matched) {
-							panic("internal error: entered unreachable code: no match arm matched");
+							panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 						}
 						borrowed.v = I32.add(borrowed.v, 2);
 						let v2!: Arguments;
@@ -688,7 +688,7 @@ function panicsWithBorrow(): Future<undefined> {
 							debugHex: null
 						}]);
 						print(v2);
-						panic(format(Fmt.compose(["panic with async borrow"], [], [])));
+						panicArguments(Fmt.compose(["panic with async borrow"], [], []));
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {

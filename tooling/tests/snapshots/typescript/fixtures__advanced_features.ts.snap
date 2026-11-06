@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, U8, F64, Bool, Str, Fmt, format, print, Vec, panic, unwinding, ref, deref, Future, Waker, Context } from "@rydshift/mirror";
+import { I32, I64, U8, F64, Bool, Str, Fmt, format, print, Vec, panic, LITERAL, unwinding, ref, deref, Future, Waker, Context } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
 import { add, multiply, isEven } from "./advanced_features/math_utils.ts";
 export function testBigintLiterals(): bigint {
@@ -194,7 +194,7 @@ export function processMessage(msg: Message): string {
 		v5 = format(v6);
 		return v5;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function createMoveMessage(x: number, y: number): Message {
 	return ({
@@ -257,7 +257,7 @@ export const TrafficLight = {
 			matched = true;
 			return 45;
 		}
-		return panic("internal error: entered unreachable code: no match arm matched");
+		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	},
 	next: function(self: TrafficLight): TrafficLight {
 		let matched: boolean = false;
@@ -273,7 +273,7 @@ export const TrafficLight = {
 			matched = true;
 			return ("Yellow" satisfies TrafficLight) as TrafficLight;
 		}
-		return panic("internal error: entered unreachable code: no match arm matched");
+		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	},
 	isStop: function(self: TrafficLight): boolean {
 		let matched: boolean = false;
@@ -285,7 +285,7 @@ export const TrafficLight = {
 			matched = true;
 			return false;
 		}
-		return panic("internal error: entered unreachable code: no match arm matched");
+		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 };
 export function testTrafficLight(): number {
@@ -633,7 +633,7 @@ export function describeEvent(event: Event): string {
 		v9 = format(v10);
 		return v9;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function asyncFetchDataFuture(): Future<string> {
 	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, string, Context> {
@@ -668,7 +668,7 @@ export function asyncProcessFuture(): Future<number> {
 			v = polled[0];
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const data: string = v;
 		return I32.cast(Str.len(data), "usize");
@@ -743,7 +743,7 @@ export function blockOn<
 							matched = true;
 						}
 						if (!matched) {
-							panic("internal error: entered unreachable code: no match arm matched");
+							panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 						}
 					}
 				} catch (thrown2) {

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, I128, Isize, U8, U32, U64, U128, Usize, F64, Bool, Char, Str, Fmt, Formatter, format, print, eprint, Vec, some, ok, err, panic, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, RefRecord, deref as mirrorDeref, asRef, Rc, HashMap, HashSet, BTreeMap, VecDeque, Iter } from "@rydshift/mirror";
+import { I32, I64, I128, Isize, U8, U32, U64, U128, Usize, F64, Bool, Char, Str, Fmt, Formatter, format, print, eprint, Vec, some, ok, err, panic, panicArguments, LITERAL, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, RefRecord, deref as mirrorDeref, asRef, Rc, HashMap, HashSet, BTreeMap, VecDeque, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ParseIntError, OrderingType, FmtError, Hasher, RandomState } from "@rydshift/mirror";
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -251,7 +251,7 @@ export function addThree<
 		eprint(v);
 		return dictionary3.clone(tmp);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export type Matrix<T> = {
 	0: T[][];
@@ -616,7 +616,7 @@ export function clone7(self: Status): Status {
 		matched = true;
 		return ("Inactive" satisfies Status) as Status;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl43 = { clone: (arg0: Status) => {
 	return clone7(arg0);
@@ -634,7 +634,7 @@ export function fmt7(self: Status, f: Formatter): Result<undefined, FmtError> {
 		v = "Inactive";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -701,7 +701,7 @@ export function clone8(self: Message): Message {
 			2: U8.Clone.clone(__self2)
 		} satisfies Message) as Message;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl47 = { clone: (arg0: Message) => {
 	return clone8(arg0);
@@ -738,7 +738,7 @@ export function fmt8(self: Message, f: Formatter): Result<undefined, FmtError> {
 			U8.Debug
 		]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl48 = { fmt: (arg0: Message, arg1: Formatter) => {
 	return fmt8(arg0, arg1);
@@ -781,7 +781,7 @@ export function eq8(self: Message, other: Message): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		b = v;
 	}
@@ -824,7 +824,7 @@ export function clone9(self: AppError): AppError {
 			reason: Str.Clone.clone(__self1)
 		} satisfies AppError) as AppError;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl51 = { clone: (arg0: AppError) => {
 	return clone9(arg0);
@@ -846,7 +846,7 @@ export function fmt9(self: AppError, f: Formatter): Result<undefined, FmtError> 
 		matched = true;
 		return Fmt.debugStructFieldsFinish(f, "Io", ["code", "reason"], [__self0_2, __self1], [I32.Debug, Str.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl52 = { fmt: (arg0: AppError, arg1: Formatter) => {
 	return fmt9(arg0, arg1);
@@ -879,7 +879,7 @@ export function eq9(self: AppError, other: AppError): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		b = v;
 	}
@@ -949,7 +949,7 @@ export function fmt10(self: AppError, f: Formatter): Result<undefined, FmtError>
 		}]);
 		return Formatter.writeFmt(s3, v2);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl55 = { fmt: (arg0: AppError, arg1: Formatter) => {
 	return fmt10(arg0, arg1);
@@ -1018,7 +1018,7 @@ export function addGeneric<T>(a: T, b: T, dictionary1: {
 		eprint(v);
 		return dictionary2.clone(tmp);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function histogram(words: string[]): BTreeMap<string, number> {
 	let map: BTreeMap<string, number> = BTreeMap.new(Str.Ord) satisfies BTreeMap<string, number>;
@@ -1260,7 +1260,7 @@ export function handleMessage(msg: Message): string {
 		v5 = format(v6);
 		return v5;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function parsePositive(s: string): Result<number, AppError> {
 	const try_: Result<number, AppError> = Result.mapErr(U32.fromStr(s), (_: ParseIntError): AppError => {
@@ -1336,7 +1336,8 @@ export function collectionsLab(): [VecDeque<number>, HashSet<string, RandomState
 		size: 24,
 		copy: false,
 		freeze: true,
-		name: "alloc::string::String"
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff"
 	}, HashMap.WIDE) satisfies HashSet<string, RandomState>;
 	loop: for (const item of [
 		"a",
@@ -1351,7 +1352,8 @@ export function collectionsLab(): [VecDeque<number>, HashSet<string, RandomState
 		size: 32,
 		copy: false,
 		freeze: true,
-		name: "(alloc::string::String, i64)"
+		name: "(alloc::string::String, i64)",
+		identity: "b11b939fe053163bfd8cc7b15b932307"
 	}, HashMap.WIDE) satisfies HashMap<string, bigint, RandomState>;
 	loop2: for (const item2 of [
 		["x", 1n] satisfies [string, bigint],
@@ -1529,12 +1531,13 @@ export function main(): undefined {
 			size: 48,
 			copy: false,
 			freeze: true,
-			name: "(alloc::string::String, alloc::string::String)"
+			name: "(alloc::string::String, alloc::string::String)",
+			identity: "84efcd552259036f5fe7dd6adaf73d6e"
 		})
 	} satisfies User;
 	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(u.age, 18);
 	if (!(false || ordering === "Greater")) {
-		panic(format(Fmt.compose(["must be adult"], [], [])));
+		panicArguments(Fmt.compose(["must be adult"], [], []));
 	}
 	let v3!: Arguments;
 	const args5: [string] = [summary(u)] satisfies [string];
@@ -1665,7 +1668,7 @@ export function main(): undefined {
 		eprint(v8);
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	const maybe: Option<number> = firstEven([
 		1,
@@ -1730,7 +1733,7 @@ export function main(): undefined {
 		eprint(v11);
 	}
 	if (!matched2) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	const nums: bigint[] = Iter.collectVec(RangeInclusive.new(0n, 20n, I64));
 	const tx: bigint[] = transformNumbers(nums);
@@ -2094,7 +2097,8 @@ export function main(): undefined {
 				size: 128,
 				copy: false,
 				freeze: true,
-				name: "(u128, fixtures::hyper_complex::User)"
+				name: "(u128, fixtures::hyper_complex::User)",
+				identity: "e6baaef0ac9ed0af9ba5a454b9526f5d"
 			}, HashMap.WIDE) satisfies HashMap<bigint, User, RandomState>;
 			HashMap.insert(usersById, Vec.index(users, 0).id, impl25.clone(Vec.index(users, 0)));
 			let v26!: Arguments;
@@ -2244,5 +2248,5 @@ function first<
 	return dictionary1.get(c, 0);
 }
 export function panicCaseUnreachableSanity(): undefined {
-	panic(format(Fmt.compose(["internal error: entered unreachable code: matrix sum cannot be negative"], [], [])));
+	panicArguments(Fmt.compose(["internal error: entered unreachable code: matrix sum cannot be negative"], [], []));
 }

@@ -1,4 +1,4 @@
-//! What of the standard library TypeScript does not translate: threads, waits and unwinding.
+//! What of the standard library TypeScript does not translate: threads, waits and panic hooks.
 //! The runtime has one thread, so some of it would be exact there, but only a thread's own
 //! statics are generated: each other call is rejected where it is, and each type where an item
 //! declares it.
@@ -25,10 +25,8 @@ pub(crate) enum Untranslated {
     Condvars,
     Barriers,
     Channels,
-    Unwinding,
     PanicHooks,
     IoErrors,
-    AssertUnwindSafe,
     /// A trait's method that sorts what its own type parameters build, which each call through
     /// the trait hands the impl that meets it.
     RequiredLayouts,
@@ -43,10 +41,8 @@ impl Untranslated {
             Self::Condvars => "`Condvar`",
             Self::Barriers => "`Barrier`",
             Self::Channels => "the channels of `std::sync::mpsc`",
-            Self::Unwinding => "`catch_unwind`, `resume_unwind` or `panic_any`",
             Self::PanicHooks => "panic hooks",
             Self::IoErrors => "`io::Error`",
-            Self::AssertUnwindSafe => "`AssertUnwindSafe`",
             Self::RequiredLayouts => {
                 "a trait's method that sorts what its own type parameters build"
             }
@@ -127,11 +123,11 @@ impl Untranslated {
         }
     }
 
-    pub(crate) const fn of_unwind(function: UnwindFunction) -> Self {
-        match function {
+    pub(crate) const fn of_unwind(function: UnwindFunction) -> Option<Self> {
+        Some(match function {
             UnwindFunction::CatchUnwind
             | UnwindFunction::ResumeUnwind
-            | UnwindFunction::PanicAny => Self::Unwinding,
+            | UnwindFunction::PanicAny => return None,
             UnwindFunction::SetHook
             | UnwindFunction::TakeHook
             | UnwindFunction::HookInfoPayload
@@ -141,7 +137,7 @@ impl Untranslated {
             | UnwindFunction::LocationFile
             | UnwindFunction::LocationLine
             | UnwindFunction::LocationColumn => Self::PanicHooks,
-        }
+        })
     }
 
     /// The family a call of `item` is of, where TypeScript does not translate it.
@@ -150,7 +146,7 @@ impl Untranslated {
             StdItem::Thread(function) => Self::of_thread(function),
             StdItem::Sync(function) => Some(Self::of_sync(function)),
             StdItem::Atomic(_) => Some(Self::Atomics),
-            StdItem::Unwind(function) => Some(Self::of_unwind(function)),
+            StdItem::Unwind(function) => Self::of_unwind(function),
             StdItem::Any(_)
             | StdItem::Cell(_)
             | StdItem::Char(_)
@@ -198,7 +194,6 @@ impl Untranslated {
             StdType::Atomic | StdType::AtomicOrdering => Self::Atomics,
             StdType::PanicHookInfo | StdType::PanicLocation => Self::PanicHooks,
             StdType::IoError => Self::IoErrors,
-            StdType::AssertUnwindSafe => Self::AssertUnwindSafe,
             StdType::LocalKey
             | StdType::BorrowError
             | StdType::BorrowMutError
@@ -288,6 +283,7 @@ impl Untranslated {
             | StdType::VecDeque
             | StdType::BinaryHeap
             | StdType::Reverse
+            | StdType::AssertUnwindSafe
             | StdType::HashMapIntoIter
             | StdType::HashMapIter
             | StdType::MapValues

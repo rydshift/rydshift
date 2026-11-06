@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, F64, Bool, Char, Str, Fmt, Formatter, format, print, Vec, Cmp, some, unwrapSome, panic, unwinding, continued, continueUnwinding, Tuple, Range } from "@rydshift/mirror";
+import { I32, U32, F64, Bool, Char, Str, Fmt, Formatter, format, print, Vec, Cmp, some, unwrapSome, panic, LITERAL, unwinding, continued, continueUnwinding, Tuple, Range } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, OrderingType, FmtError, SortLayout } from "@rydshift/mirror";
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -731,7 +731,7 @@ export function weight3<T>(self: Option<T>, dictionary1: {
 		matched = true;
 		return 0;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function doubled2<T>(self: Option<T>, dictionary1: {
 	"weight"(arg0: T): number;
@@ -1783,7 +1783,8 @@ export function main(): undefined {
 		size: 4,
 		copy: false,
 		freeze: true,
-		name: "fixtures::impl_selection::Token"
+		name: "fixtures::impl_selection::Token",
+		identity: "ec3ac87d76214ce6f1647cb137aa1529"
 	})] satisfies [string];
 	const args44: Argument[] = [Fmt.arg(args43[0], Str.Display.fmt)] satisfies Argument[];
 	v22 = Fmt.compose(["", "\n"], args44, [{

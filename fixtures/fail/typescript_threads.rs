@@ -1,5 +1,5 @@
 //@ backend: typescript
-// What waits on or reaches across threads, and what catches or reports a panic, is not
+// What waits on or reaches across threads, and the hook that reports a panic, is not
 // translated to TypeScript: each is an error where it is used, and a type of one where it is
 // declared. A function that runs a thread is set aside for an island instead (`threads.rs`).
 // A thread-local is the one thread's static, but for one whose value has a destructor, which
@@ -40,11 +40,6 @@ pub fn notified() {
 pub fn channel() {
     let (_sender, _receiver) = mpsc::channel::<u32>();
     //~^ ERROR rydshift: the TypeScript back end does not translate the channels of `std::sync::mpsc`
-}
-
-pub fn caught() -> bool {
-    std::panic::catch_unwind(|| 1).is_ok()
-    //~^ ERROR rydshift: the TypeScript back end does not translate `catch_unwind`, `resume_unwind` or `panic_any`
 }
 
 pub fn hooked() {

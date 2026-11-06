@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U8, U16, U32, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, some, ok, err, panic, Option, Result, Tuple, ref, ParseIntError, Ordering, HashMap, HashSet, BTreeMap, Iter } from "@rydshift/mirror";
+import { I32, Isize, U8, U16, U32, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, some, ok, err, panic, LITERAL, Option, Result, Tuple, ref, ParseIntError, Ordering, HashMap, HashSet, BTreeMap, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, TryFromIntError, OrderingType, FmtError, Hasher, RandomState } from "@rydshift/mirror";
 type Meters = {
 	0: number;
@@ -349,14 +349,14 @@ export function cmp2(self: Version, other: Version): OrderingType {
 			matched2 = true;
 			return cmp4;
 		}
-		return panic("internal error: entered unreachable code: no match arm matched");
+		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	let cmp5!: OrderingType;
 	if (!matched && (cmp5 = patternValue, true)) {
 		matched = true;
 		return cmp5;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl34 = { cmp: (arg0: Version, arg1: Version) => {
 	return cmp2(arg0, arg1);
@@ -387,7 +387,7 @@ export function fmt6(self: Stability, f: Formatter): Result<undefined, FmtError>
 		v = "Deprecated";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -777,7 +777,8 @@ export function main(): undefined {
 		size: 3,
 		copy: true,
 		freeze: true,
-		name: "fixtures::program_types::Version"
+		name: "fixtures::program_types::Version",
+		identity: "34dbfa82e770e2d04454e0918fad21a7"
 	});
 	const versionNames: BTreeMap<Version, string> = Iter.collectBTreeMap(Iter.zip(Iter.copied(Vec.iter(versions), (value: Version): Version => {
 		const copy: Version = value;
@@ -794,7 +795,8 @@ export function main(): undefined {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(fixtures::program_types::Version, &str)"
+		name: "(fixtures::program_types::Version, &str)",
+		identity: "10b48615927facb3153154b6b6cd731c"
 	});
 	let v7!: Arguments;
 	const args13: [Version[], BTreeMap<Version, string>] = [versions, versionNames] satisfies [Version[], BTreeMap<Version, string>];
@@ -834,7 +836,8 @@ export function main(): undefined {
 		size: 1,
 		copy: true,
 		freeze: true,
-		name: "fixtures::program_types::Stability"
+		name: "fixtures::program_types::Stability",
+		identity: "a54091aab1fdb0520daa57641ec9e243"
 	});
 	let v8!: Arguments;
 	const args15: [Stability[]] = [stability] satisfies [Stability[]];
@@ -859,7 +862,8 @@ export function main(): undefined {
 		size: 48,
 		copy: false,
 		freeze: true,
-		name: "(fixtures::program_types::UserKey, &str)"
+		name: "(fixtures::program_types::UserKey, &str)",
+		identity: "999db143b082669419505f047ef2592d"
 	}, HashMap.WIDE) satisfies HashMap<UserKey, string, RandomState>;
 	HashMap.insert(users, impl46.clone(key), "Ada");
 	const keys: HashSet<UserKey, RandomState> = HashSet.from([impl46.clone(key), {
@@ -869,7 +873,8 @@ export function main(): undefined {
 		size: 32,
 		copy: false,
 		freeze: true,
-		name: "fixtures::program_types::UserKey"
+		name: "fixtures::program_types::UserKey",
+		identity: "ab6a4064f54ec134963883ffb4ad5ac4"
 	}, HashMap.WIDE);
 	let v9!: Arguments;
 	const args17: [Option<string>, boolean, number] = [

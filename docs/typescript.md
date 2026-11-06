@@ -88,6 +88,12 @@ entry into the program (`boundary.ts`: a panic there ends the program as `main` 
 `Browser.promise` is a future over a promise, `Browser.spawnLocal` polls a future on the
 event loop, `Browser.detect*` detect features, and `Browser.gated` reaches a member an engine
 may lack, which generated code reaches only with its feature's token.
+A panic is a thrown `RustPanic` (`lang/panic.ts`). A program's main thread reports each one as
+it begins, as Rust's default hook does, so a panic `catch_unwind` stops is reported too, and
+`resume_unwind` reports nothing. Each carries its payload as Rust's `Box<dyn Any + Send>` does:
+a `&'static str` where the message formats nothing, a `String` where it does, and the value
+`panic_any` or `resume_unwind` is handed, told apart by rustc's identities of `&'static str` and
+`String`, which each call is handed (`lang/unwind.ts`). Panic hooks are not translated.
 `kernels/` is the package's second entry (`@rydshift/mirror/kernels`): its `Kernels` are the
 float functions of `num/libm/` the port computes slowest, as Rust's own compiled to
 WebAssembly, carried as text in the generated `kernels/bytes.ts` and compiled as the entry loads,

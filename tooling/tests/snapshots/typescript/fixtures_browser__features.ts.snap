@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Str, Fmt, Vec, some, ok, err, unwrapSome, panic, Option, Future, Browser } from "@rydshift/mirror";
+import { Str, Fmt, Vec, some, ok, err, unwrapSome, panic, LITERAL, Option, Future, Browser } from "@rydshift/mirror";
 import type { Result, Context, Poll, Host, PromiseFuture } from "@rydshift/mirror";
 import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
 import { Detected } from "./deps/rydshift-0.1.0/web/host.ts";
@@ -62,7 +62,7 @@ export function shareFuture(window: Host.Window, title: string): Future<Result<b
 			v = polled[0];
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const try_: Result<undefined, unknown> = v;
 		if (!try_.ok) {
@@ -110,7 +110,7 @@ export function pickFuture(window: Host.Window): Future<Result<Option<string>, E
 			v = polled[0];
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const try_: Result<ColorSelectionResult, unknown> = v;
 		if (!try_.ok) {
@@ -230,7 +230,7 @@ export function shareFileFuture(window: Host.Window, file: Host.File, text: stri
 			v = polled[0];
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const try_: Result<undefined, unknown> = v;
 		if (!try_.ok) {
@@ -452,7 +452,7 @@ export function decodesFuture(window: Host.Window, contentType: string): Future<
 			v = polled[0];
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const try_: Result<MediaCapabilitiesDecodingInfo, unknown> = v;
 		if (!try_.ok) {
@@ -469,7 +469,7 @@ export function decodesFuture(window: Host.Window, contentType: string): Future<
 				matched2 = true;
 				return false;
 			}
-			return panic("internal error: entered unreachable code: no match arm matched");
+			return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		});
 		return ok([info.supported, webrtc] satisfies [boolean, boolean]);
 	});

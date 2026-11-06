@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U32, Bool, Str, Fmt, Formatter, format, print, Vec, panic, fieldRef } from "@rydshift/mirror";
+import { I32, Isize, U32, Bool, Str, Fmt, Formatter, format, print, Vec, panic, LITERAL, fieldRef } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 type Event = {
 	readonly tag: "Click";
@@ -30,7 +30,7 @@ export function fmt(self: Event, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Formatter.writeStr(f, "Plain");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl0 = { fmt: (arg0: Event, arg1: Formatter) => {
 	return fmt(arg0, arg1);
@@ -59,7 +59,7 @@ export function clone(self: Event): Event {
 		matched = true;
 		return ({ tag: "Plain" } satisfies Event) as Event;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl1 = { clone: (arg0: Event) => {
 	return clone(arg0);
@@ -92,7 +92,7 @@ export function eq(self: Event, other: Event): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		b = v;
 	}
@@ -164,7 +164,7 @@ function tagged(event: Event): string {
 		matched = true;
 		return "plain";
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function main(): undefined {
 	const events: Event[] = [

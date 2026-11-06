@@ -1,7 +1,7 @@
 // What a formatting call gives as text: `format!`, `to_string`, `write!` into a string, and a
 // panic's message, each failing as Rust's does when an implementation fails on its own.
 
-import { panic } from "../lang/panic.ts";
+import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
 import type { Ref } from "../lang/ref.ts";
 import type { Debug } from "../lang/traits.ts";
 import { failed, FmtError, type FmtResult, Formatter, OK_UNIT, toString, writeFmt } from "./fmt.ts";
@@ -52,6 +52,15 @@ export function shown<T>(value: T, formatterFunction: (value: T, formatter: Form
 export function format(argumentsValue: Arguments): string {
 	const { text, failed: failing } = written(argumentsValue);
 	return failing ? panic(`${STREAM_DID_NOT}: Error`) : text;
+}
+
+/**
+ * `panic!` of a template: its payload is a `&'static str` where the template formats nothing, as
+ * `Arguments::as_str` gives one, and a `String` otherwise.
+ */
+export function panicArguments(argumentsValue: Arguments): never {
+	const literal = argumentsValue.args.length === 0 && argumentsValue.pieces.length <= 1;
+	return panic(format(argumentsValue), literal ? LITERAL : FORMATTED);
 }
 
 /** `to_string` of a value by its `Display`, which panics where the implementation fails. */

@@ -213,15 +213,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.rejected(span, "rydshift: black_box without a value"),
             },
             StdItem::Panic(PanicFunction::Format) => match values.next() {
-                Some(arguments) => {
-                    let message = js.call(self.runtime(RuntimeValue::Format), [arguments]);
-                    js.call(self.runtime(RuntimeValue::Panic), [message])
-                }
+                Some(arguments) => js.call(self.runtime(RuntimeValue::PanicArguments), [arguments]),
                 None => self.rejected(span, "rydshift: formatted panic without arguments"),
             },
-            StdItem::Panic(PanicFunction::Message) => {
-                js.call(self.runtime(RuntimeValue::Panic), values)
-            }
+            StdItem::Panic(PanicFunction::Message) => match values.next() {
+                Some(message) => self.literal_panic(message),
+                None => self.rejected(span, "rydshift: a panic without its message"),
+            },
             StdItem::Panic(PanicFunction::AssertFailed) => {
                 let mut arguments: Vec<_> = values.collect();
                 for implementation in impls.iter().take(2) {
@@ -241,14 +239,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::Io, ProcessMethod::Abort.as_str()),
                 values,
             ),
-            StdItem::Panic(PanicFunction::Unreachable) => self.js.call(
-                self.runtime(RuntimeValue::Panic),
-                [self.js.string("internal error: entered unreachable code")],
-            ),
-            StdItem::Panic(PanicFunction::Explicit) => self.js.call(
-                self.runtime(RuntimeValue::Panic),
-                [self.js.string("explicit panic")],
-            ),
+            StdItem::Panic(PanicFunction::Unreachable) => {
+                self.literal_panic(self.js.string("internal error: entered unreachable code"))
+            }
+            StdItem::Panic(PanicFunction::Explicit) => {
+                self.literal_panic(self.js.string("explicit panic"))
+            }
             StdItem::Panic(
                 function @ (PanicFunction::Display | PanicFunction::UnreachableDisplay),
             ) => {
@@ -301,9 +297,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.reject_untranslated(Untranslated::of_sync(function), span)
             }
             StdItem::Atomic(_) => self.reject_untranslated(Untranslated::Atomics, span),
-            StdItem::Unwind(function) => {
-                self.reject_untranslated(Untranslated::of_unwind(function), span)
-            }
+            StdItem::Unwind(function) => self.unwind_call(function, impls, arguments, values, span),
             StdItem::Num(NumFunction::From) => {
                 let (Some(argument), Some(value)) = (arguments.first(), values.next()) else {
                     return self.rejected(span, "rydshift: From conversion without an argument");

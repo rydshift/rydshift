@@ -236,7 +236,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         StdType::Option => RuntimeValue::Option,
         StdType::Result => RuntimeValue::Result,
         StdType::Reverse => RuntimeValue::Reverse,
-        StdType::AssertUnwindSafe => RuntimeValue::Reverse,
+        StdType::AssertUnwindSafe => RuntimeValue::AssertUnwindSafe,
         StdType::Poll => RuntimeValue::Poll,
         StdType::Bound => RuntimeValue::Bound,
         StdType::Cow => RuntimeValue::Cow,

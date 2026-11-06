@@ -1,7 +1,7 @@
 // What Rust's stable and unstable sorts share (`core::slice::sort::shared`): runs, pivots and
 // the small sorts. Every function works on `values` from `start`, its positions absolute, so a
 // comparison that panics leaves the slice exactly as Rust's guards leave it.
-import { panic } from "../../lang/panic.ts";
+import { LITERAL, panic } from "../../lang/panic.ts";
 import { hasElement } from "../../vec/element.ts";
 import type { SortLayout } from "./layout.ts";
 
@@ -50,7 +50,7 @@ export function lengthLog2(length: number): number {
 }
 
 export function panicOnOrdViolation(): never {
-  return panic("user-provided comparison function does not correctly implement a total order");
+  return panic("user-provided comparison function does not correctly implement a total order", LITERAL);
 }
 
 /** `insert_tail`: sorts `begin..=tail`, of which `begin..tail` is sorted. */

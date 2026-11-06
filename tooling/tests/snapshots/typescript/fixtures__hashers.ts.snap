@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, Isize, U8, U16, U32, U64, Bool, Char, Str, Fmt, format, print, Vec, some, ok, panic, Option, Result, Tuple, deref, Ordering, RangeFull, Hasher, DefaultHasher } from "@rydshift/mirror";
+import { I8, Isize, U8, U16, U32, U64, Bool, Char, Str, Fmt, format, print, Vec, some, ok, panic, LITERAL, Option, Result, Tuple, deref, Ordering, RangeFull, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
 type Recorder = {
 	0: string[];
@@ -111,7 +111,7 @@ export function hash2<__H>(self: Shape, state: Hasher, drop0?: (value: __H) => v
 		matched = true;
 		return;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl3 = { hash: <__H>(arg0: Shape, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
 	return hash2(arg0, arg1, drop0);

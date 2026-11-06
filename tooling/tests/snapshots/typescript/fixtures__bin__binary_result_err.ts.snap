@@ -1,0 +1,10 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Str, Fmt, print, Process, err } from "@rydshift/mirror";
+import type { Result } from "@rydshift/mirror";
+function main(): Result<undefined, string> {
+	print(Fmt.compose(["result: err\n"], [], []));
+	return err("requested failure");
+}
+Process.runReporting(main, Process.reportResult(Process.reportUnit, Str.Debug));

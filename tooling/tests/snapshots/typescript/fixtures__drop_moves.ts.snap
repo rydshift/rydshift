@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Bool, Str, Fmt, print, panic, unwinding, Range } from "@rydshift/mirror";
+import { I32, U32, Bool, Str, Fmt, print, panic, LITERAL, unwinding, Range } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -552,7 +552,7 @@ function matchMove(code: number): undefined {
 				matched = true;
 			}
 			if (!matched) {
-				panic("internal error: entered unreachable code: no match arm matched");
+				panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 			}
 			let v2!: Arguments;
 			const args3: [number] = [code] satisfies [number];

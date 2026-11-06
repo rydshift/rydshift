@@ -9,7 +9,7 @@ import type {
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "./index.ts";
-import { panic, unwinding, withCleanup } from "../lang/panic.ts";
+import { LITERAL, panic, unwinding, withCleanup } from "../lang/panic.ts";
 import { dropEach } from "../vec/element.ts";
 import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
 
@@ -138,7 +138,7 @@ export function clamp<T>(value: T, low: T, high: T, ord: Ord<T>, order: PartialO
   if (ord.clamp !== undefined) return ord.clamp(value, low, high);
   const all = [high, low, value];
   if (!holding(all, () => lessOrEqual(order, low, high), dropValue)) {
-    holding(all, () => panic("assertion failed: min <= max"), dropValue);
+    holding(all, () => panic("assertion failed: min <= max", LITERAL), dropValue);
   }
   if (holding(all, () => lessThan(order, value, low), dropValue)) {
     dropRest([high, value], dropValue);

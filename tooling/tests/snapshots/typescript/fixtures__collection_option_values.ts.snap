@@ -1,14 +1,15 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, U8, U32, Usize, Str, Fmt, print, Vec, some, unwrapSome, panic, Option, Unit, HashMap, BTreeMap, VecDeque, Iter } from "@rydshift/mirror";
+import { I8, U8, U32, Usize, Str, Fmt, print, Vec, some, unwrapSome, panic, LITERAL, Option, Unit, HashMap, BTreeMap, VecDeque, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, RandomState } from "@rydshift/mirror";
 export function main(): undefined {
 	let scores: HashMap<string, Option<number>, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(&str, core::option::Option<u32>)"
+		name: "(&str, core::option::Option<u32>)",
+		identity: "6e9b31019259067004571aa381b7d47c"
 	}, HashMap.WIDE) satisfies HashMap<string, Option<number>, RandomState>;
 	HashMap.insert(scores, "ada", some(3));
 	HashMap.insert(scores, "bob", null);
@@ -121,7 +122,7 @@ export function main(): undefined {
 			print(v3);
 		}
 		if (!matched) {
-			panic("internal error: entered unreachable code: no match arm matched");
+			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 	}
 	let v4!: Arguments;

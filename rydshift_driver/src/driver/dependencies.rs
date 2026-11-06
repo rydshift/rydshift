@@ -218,6 +218,7 @@ impl Crates<'_> {
         }
         let name = own.name.clone();
         let source_files = own.source_files.clone();
+        let payload_identities = own.payload_identities;
         let origin = own.origin.clone();
         let decisions = own.decisions.clone();
         let program = own.program.clone();
@@ -232,7 +233,7 @@ impl Crates<'_> {
             key,
             source_files,
             std_locations: Vec::new(),
-            payload_identities: None,
+            payload_identities,
             origin,
             island: IslandHome::None,
             kind: CrateKind::Library,

@@ -1,0 +1,10 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Str, Fmt, print, Process, ok } from "@rydshift/mirror";
+import type { Result } from "@rydshift/mirror";
+function main(): Result<undefined, string> {
+	print(Fmt.compose(["result: ok\n"], [], []));
+	return ok(void 0);
+}
+Process.runReporting(main, Process.reportResult(Process.reportUnit, Str.Debug));

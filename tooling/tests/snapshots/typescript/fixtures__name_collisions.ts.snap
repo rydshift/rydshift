@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Str, Fmt, format as mirrorFormat, print, Vec, some, ok, err, panic, Option, Result, Tuple, Range as MirrorRange, Ordering, Iter } from "@rydshift/mirror";
+import { I32, Usize, Str, Fmt, format as mirrorFormat, print, Vec, some, ok, err, panic, LITERAL, Option, Result, Tuple, Range as MirrorRange, Ordering, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, ParseIntError, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
 import { helper, scale as scale2 } from "./name_collisions/helpers.ts";
 export type Range = {
@@ -100,7 +100,7 @@ function compilerShapedNames(): number {
 		matched2 = true;
 		return I32.Add.add(value, ordering);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 var NCell: {
 	v: number;

@@ -1,0 +1,106 @@
+// `std::panic`'s `catch_unwind`, `resume_unwind` and `panic_any`: a panic's payload as Rust's
+// `Box<dyn Any + Send>` holds it, the `&'static str` or `String` of its message or the value it
+// was handed, told apart by the identities rustc gives those types.
+import type { Formatter } from "../fmt/fmt.ts";
+import { debugTuple, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
+import type { Result } from "../result/index.ts";
+import { DROP_GLUE } from "./dyn.ts";
+import { calledOnce } from "./called-once.ts";
+import { panic, type PanicPayload, RustPanic } from "./panic.ts";
+import type { Debug, Default } from "./traits.ts";
+
+/** rustc's identities of `&'static str` and `String`, a panic's message payloads. */
+export interface PayloadIdentities {
+	readonly literal: string;
+	readonly formatted: string;
+}
+
+/** A `Box<dyn Any + Send>`: the value, and the identity of its type with the glue that drops it. */
+export interface PayloadObject {
+	readonly data: unknown;
+	readonly vtable: { readonly typeId: string; readonly Any: { readonly typeId: string }; readonly [DROP_GLUE]?: (data: never) => unknown };
+}
+
+function object(data: unknown, typeId: string, drop?: (data: never) => unknown): PayloadObject {
+	const vtable = drop === undefined
+		? { typeId, Any: { typeId } }
+		: { typeId, Any: { typeId }, [DROP_GLUE]: drop };
+	return { data, vtable };
+}
+
+/** The payload of `thrown` as Rust's `Box<dyn Any + Send>` holds it. */
+function payloadOf(thrown: RustPanic, identities: PayloadIdentities): PayloadObject {
+	const payload: PanicPayload = thrown.payload;
+	switch (payload.kind) {
+		case "literal":
+			return object(thrown.message, identities.literal);
+		case "formatted":
+			return object(thrown.message, identities.formatted);
+		case "value":
+			return payload.object;
+	}
+}
+
+/**
+ * `catch_unwind`: what `call` gives, or the payload of a panic that unwinds out of it, what the
+ * closure owns dropped as its call ends.
+ */
+export function catchUnwind<R>(call: () => R, identities: PayloadIdentities): Result<R, PayloadObject> {
+	try {
+		return { ok: true, value: calledOnce(call) };
+	} catch (thrown) {
+		if (!(thrown instanceof RustPanic)) throw thrown;
+		return { ok: false, error: payloadOf(thrown, identities) };
+	}
+}
+
+/**
+ * The message a panic of `payload` is reported with: the text it holds, where it is a `&'static
+ * str` or a `String`, and `Box<dyn Any>` otherwise.
+ */
+function messageOf(payload: PayloadObject, identities: PayloadIdentities): string {
+	const { data, vtable } = payload;
+	return (vtable.typeId === identities.literal || vtable.typeId === identities.formatted) && typeof data === "string"
+		? data
+		: "Box<dyn Any>";
+}
+
+/** `resume_unwind`: a panic of `payload`, which the hook does not report again. */
+export function resumeUnwind(payload: PayloadObject, identities: PayloadIdentities): never {
+	return panic(messageOf(payload, identities), { kind: "value", object: payload }, "silent");
+}
+
+/**
+ * `panic_any`: a panic of `value`, of the type `typeId` names, which `drop` drops where it has
+ * glue, reported as the hook reports its payload.
+ */
+export function panicAny(value: unknown, typeId: string, identities: PayloadIdentities, drop?: (data: never) => unknown): never {
+	const payload = object(value, typeId, drop);
+	return panic(messageOf(payload, identities), { kind: "value", object: payload });
+}
+
+/** `AssertUnwindSafe`, which holds its value at `0` and dereferences to it. */
+export class AssertUnwindSafe<T> {
+	0: T;
+	constructor(value: T) {
+		this[0] = value;
+	}
+}
+
+export function newAssertUnwindSafe<T>(value: T): AssertUnwindSafe<T> {
+	return new AssertUnwindSafe(value);
+}
+
+export function DebugAssertUnwindSafe<T>(inner: Debug<T>): Debug<AssertUnwindSafe<T>> {
+	return {
+		fmt: (value, formatter: Formatter) => {
+			const builder = debugTuple(formatter, "AssertUnwindSafe");
+			fieldDebugTuple(builder, value[0], inner);
+			finishDebugTuple(builder);
+		},
+	};
+}
+
+export function DefaultAssertUnwindSafe<T>(inner: Default<T>): Default<AssertUnwindSafe<T>> {
+	return { default: () => new AssertUnwindSafe(inner.default()) };
+}

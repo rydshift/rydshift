@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Bool, Str, Fmt, format, print, some, ok, err, panic, Result, Unit } from "@rydshift/mirror";
+import { U32, Usize, Bool, Str, Fmt, format, print, some, ok, err, panic, LITERAL, Result, Unit } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 export type UserAccount = {
 	userId: number;
@@ -119,7 +119,7 @@ export const UserAccount = {
 			matched = true;
 			return Fmt.display("Guest", Str.Display.fmt);
 		}
-		return panic("internal error: entered unreachable code: no match arm matched");
+		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	},
 	validateEmailFormat: function(self: UserAccount, email: string): boolean {
 		return Str.contains(email, "@") && Str.contains(email, ".");
@@ -237,7 +237,7 @@ export function generateUserSummary(userAccount: UserAccount, userPreferences: U
 		v = "System Default";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	const themeName: string = v;
 	let v2!: string;
@@ -734,7 +734,7 @@ export function main(): undefined {
 			v12 = v21;
 		}
 		if (!matched) {
-			v12 = panic("internal error: entered unreachable code: no match arm matched");
+			v12 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const label: string = v12;
 		let v23!: Arguments;

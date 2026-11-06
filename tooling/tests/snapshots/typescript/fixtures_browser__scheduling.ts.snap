@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Closure, some, ok, err, panic, unwinding, Tuple, deref, Rc, Cell, Future, Browser } from "@rydshift/mirror";
+import { U32, Closure, some, ok, err, panic, LITERAL, unwinding, Tuple, deref, Rc, Cell, Future, Browser } from "@rydshift/mirror";
 import type { Option, Result, Ref, Context, Poll, Host, PromiseFuture, Remade } from "@rydshift/mirror";
 import { AnimationFrame } from "./deps/rydshift-0.1.0/web/render.ts";
 import { impl1109, from90 } from "./deps/rydshift-0.1.0/web/sys.ts";
@@ -221,7 +221,7 @@ export function reveal(window: Host.Window, element: Host.Element): undefined {
 				polled[0];
 			}
 			if (!matched) {
-				panic("internal error: entered unreachable code: no match arm matched");
+				panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 			}
 			return;
 		}

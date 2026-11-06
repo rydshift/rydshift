@@ -1,5 +1,5 @@
 import { exit, ProcessAbort, ProcessExit, programEnded, writeStderr } from "../io/io.ts";
-import { panic, panicReport, RustPanic } from "../lang/panic.ts";
+import { panic, panicReport, reportsPanics, RustPanic } from "../lang/panic.ts";
 
 /** The status a program whose main thread panicked ends with. */
 const PANIC_STATUS = 101;
@@ -34,7 +34,7 @@ export function entry<T>(body: () => T): T {
 		return body();
 	} catch (thrown) {
 		if (thrown instanceof RustPanic) {
-			writeStderr(panicReport(thrown.message));
+			if (!reportsPanics()) writeStderr(panicReport(thrown.message));
 			return exit(PANIC_STATUS);
 		}
 		throw thrown;

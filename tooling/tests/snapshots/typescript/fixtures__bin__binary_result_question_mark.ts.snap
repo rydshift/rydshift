@@ -1,0 +1,53 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Fmt, print, Process, ok, err, ParseIntError } from "@rydshift/mirror";
+import type { Result, Arguments, Argument } from "@rydshift/mirror";
+import { total } from "./binary_result_question_mark/parsing.ts";
+function main(): Result<undefined, ParseIntError> {
+	let v!: Arguments;
+	const try_: Result<number, ParseIntError> = total([
+		"1",
+		"20",
+		"300"
+	] satisfies string[]);
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	const args: [number] = [try_.value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["total ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const try_2: Result<number, ParseIntError> = total(["4", "x5"] satisfies string[]);
+	if (!try_2.ok) {
+		return err(try_2.error);
+	}
+	const args3: [number] = [try_2.value] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["total ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	print(Fmt.compose(["not reached\n"], [], []));
+	return ok(void 0);
+}
+Process.runReporting(main, Process.reportResult(Process.reportUnit, ParseIntError.Debug));

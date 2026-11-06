@@ -50,6 +50,35 @@ impl<'a> TsCodegen<'_, 'a> {
                         .chain(values),
                 )
             }
+            // An `AssertUnwindSafe` polls the future it holds at `0`, by that future's impl.
+            FutureFunction::Poll
+                if impls.first().is_some_and(|proof| {
+                    matches!(
+                        proof.trait_ref.self_ty.peel_references(),
+                        Type::Std(StdType::AssertUnwindSafe, _)
+                    )
+                }) =>
+            {
+                let Some(pinned) = values.next() else {
+                    return self.rejected(span, "rydshift: Future::poll without a future");
+                };
+                let held = impls
+                    .first()
+                    .and_then(|proof| {
+                        proof
+                            .nested
+                            .iter()
+                            .find(|nested| nested.trait_ref.trait_id == proof.trait_ref.trait_id)
+                    })
+                    .and_then(|proof| self.trait_record(proof, span));
+                let record = held.unwrap_or_else(|| {
+                    self.runtime_member(RuntimeValue::Future, FutureMethod::Record.as_str())
+                });
+                js.call(
+                    js.member(record, TraitMethod::Poll.as_str()),
+                    std::iter::once(js.member(pinned, "0")).chain(values),
+                )
+            }
             FutureFunction::Poll => {
                 let record = match impls
                     .first()

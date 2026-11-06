@@ -4,6 +4,7 @@ export {
 	abortImmediatelyOnPanic,
 	abortOnPanic,
 	asRef,
+	AssertUnwindSafe,
 	assignInPlace,
 	assignThrough,
 	cell,
@@ -17,6 +18,7 @@ export {
 	fieldRef,
 	indexRef,
 	isRef,
+	LITERAL,
 	panic,
 	ref,
 	REF_BRAND,
@@ -25,6 +27,7 @@ export {
 	Tuple,
 	TypeId,
 	Unit,
+	Unwind,
 	unwinding,
 } from "./lang/index.ts";
 export type {
@@ -73,6 +76,7 @@ export {
 	FmtError,
 	format,
 	Formatter,
+	panicArguments,
 	writeStr,
 } from "./fmt/index.ts";
 export type { Alignment, Argument, Arguments, FmtResult, FormatSpec, PlaceholderSpec, WriteRecord } from "./fmt/index.ts";

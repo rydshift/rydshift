@@ -483,7 +483,8 @@ export function main(): undefined {
 		size: 1,
 		copy: true,
 		freeze: true,
-		name: "u8"
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25"
 	})] satisfies [number[]];
 	const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["", "\n"], args32, [{
@@ -504,7 +505,8 @@ export function main(): undefined {
 		size: 8,
 		copy: false,
 		freeze: true,
-		name: "fixtures::function_values::Point"
+		name: "fixtures::function_values::Point",
+		identity: "fe459a9964364c1f3828e7a834bd9409"
 	});
 	let v17!: Arguments;
 	const args33: [Point[]] = [points] satisfies [Point[]];
@@ -705,7 +707,8 @@ export function main(): undefined {
 				size: 16,
 				copy: false,
 				freeze: true,
-				name: "core::option::Option<fixtures::function_values::Noisy>"
+				name: "core::option::Option<fixtures::function_values::Noisy>",
+				identity: "a48dbaf9197039e14b0907095f58d3f3"
 			}, dropGlue1, dropGlue3);
 			{
 				let unwound6 = false;

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Usize, Str, Fmt, format, print, some, panic, unwinding, continued, continueUnwinding, Range } from "@rydshift/mirror";
+import { Usize, Str, Fmt, print, some, panic, panicArguments, LITERAL, unwinding, continued, continueUnwinding, Range } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -674,7 +674,7 @@ function conditionChain(limit: number): undefined {
 				print(Fmt.compose(["other length\n"], [], []));
 				return;
 			}
-			return panic("internal error: entered unreachable code: no match arm matched");
+			return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		} catch (thrown4) {
 			unwound4 = true;
 			unwinding(thrown4, () => {
@@ -694,7 +694,7 @@ function conditionChain(limit: number): undefined {
 }
 function boom(): number {
 	print(Fmt.compose(["boom\n"], [], []));
-	panic(format(Fmt.compose(["boom"], [], [])));
+	panicArguments(Fmt.compose(["boom"], [], []));
 }
 export function main(): undefined {
 	let v!: Arguments;

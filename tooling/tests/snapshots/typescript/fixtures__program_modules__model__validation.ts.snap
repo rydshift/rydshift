@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, panic } from "@rydshift/mirror";
+import { I32, panic, LITERAL } from "@rydshift/mirror";
 import type { Option, OrderingType } from "@rydshift/mirror";
 import type { Reading } from "../model.ts";
 var LIMITCell: {
@@ -26,7 +26,7 @@ export function valid(reading: Reading): boolean {
 		v = false;
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	let b: boolean = v;
 	if (!b) {

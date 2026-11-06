@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, U64, Str, Fmt, Formatter, Dyn, format, print, Vec, some, ok, err, panic, unwinding, Option, Result, Tuple, Unit, ParseIntError, Ordering, HashMap, BTreeMap, Reverse, Iter } from "@rydshift/mirror";
+import { U32, U64, Str, Fmt, Formatter, Dyn, format, print, Vec, some, ok, err, panic, panicArguments, LITERAL, unwinding, Option, Result, Tuple, Unit, ParseIntError, Ordering, HashMap, BTreeMap, Reverse, Iter } from "@rydshift/mirror";
 import type { ErrorVtable, Arguments, Argument, Ref, OrderingType, FmtError, RandomState } from "@rydshift/mirror";
 function dropGlue0(value: Result<bigint, Dyn<ErrorVtable>>): void {
 	if (value.ok) {} else {
@@ -170,7 +170,7 @@ export function fmt5(self: InventoryError, f: Formatter): Result<undefined, FmtE
 		matched = true;
 		return Formatter.writeStr(f, "EmptyOrder");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl6 = { fmt: (arg0: InventoryError, arg1: Formatter) => {
 	return fmt5(arg0, arg1);
@@ -209,7 +209,7 @@ export function clone3(self: InventoryError): InventoryError {
 		matched = true;
 		return ({ tag: "EmptyOrder" } satisfies InventoryError) as InventoryError;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl7 = { clone: (arg0: InventoryError) => {
 	return clone3(arg0);
@@ -319,7 +319,7 @@ export function fmt6(self: InventoryError, formatter: Formatter): Result<undefin
 		matched = true;
 		return Formatter.writeFmt(formatter, Fmt.compose(["order contains no items"], [], []));
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl8 = { fmt: (arg0: InventoryError, arg1: Formatter) => {
 	return fmt6(arg0, arg1);
@@ -346,7 +346,7 @@ export function fmt7(self: AppError, f: Formatter): Result<undefined, FmtError> 
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "InvalidInput", [__self0_2], [Str.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl10 = { fmt: (arg0: AppError, arg1: Formatter) => {
 	return fmt7(arg0, arg1);
@@ -393,7 +393,7 @@ export function fmt8(self: AppError, formatter: Formatter): Result<undefined, Fm
 		}]);
 		return Formatter.writeFmt(s2, v2);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl11 = { fmt: (arg0: AppError, arg1: Formatter) => {
 	return fmt8(arg0, arg1);
@@ -418,7 +418,7 @@ export function source(self: AppError): Option<Dyn<ErrorVtable>> {
 		matched = true;
 		return null;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl12 = { source: (arg0: AppError) => {
 	return source(arg0);
@@ -445,7 +445,8 @@ const Inventory = {
 				size: 88,
 				copy: false,
 				freeze: true,
-				name: "(alloc::string::String, fixtures::program_inventory::Product)"
+				name: "(alloc::string::String, fixtures::program_inventory::Product)",
+				identity: "06abd2c7998df183a4d887239ed3dc58"
 			}, HashMap.WIDE) satisfies HashMap<string, Product, RandomState>,
 			orders: Vec.new() satisfies Receipt[],
 			unitsSold: BTreeMap.new(Str.Ord) satisfies BTreeMap<string, number>,
@@ -521,7 +522,8 @@ const Inventory = {
 			size: 40,
 			copy: false,
 			freeze: true,
-			name: "fixtures::program_inventory::ReceiptLine"
+			name: "fixtures::program_inventory::ReceiptLine",
+			identity: "8229b413a021db2e9db2f94bbe04881b"
 		});
 		const receipt: Receipt = {
 			number_: self.nextOrder,
@@ -540,7 +542,8 @@ const Inventory = {
 			size: 8,
 			copy: true,
 			freeze: true,
-			name: "&fixtures::program_inventory::Product"
+			name: "&fixtures::program_inventory::Product",
+			identity: "e3950a2e4ed1f62fa06eb199ee8357d9"
 		});
 		return products;
 	},
@@ -562,7 +565,8 @@ const Inventory = {
 			size: 24,
 			copy: true,
 			freeze: true,
-			name: "(&str, u32)"
+			name: "(&str, u32)",
+			identity: "46fdd87694d36a87dea251b59dcb12e7"
 		});
 		return sold;
 	}
@@ -1105,7 +1109,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "&fixtures::program_inventory::Product"
+		name: "&fixtures::program_inventory::Product",
+		identity: "e3950a2e4ed1f62fa06eb199ee8357d9"
 	});
 	let v11!: Arguments;
 	const args21: [[string, bigint][]] = [Iter.collectVec(Iter.map(Vec.iter(catalog), (product3: Product): [string, bigint] => {
@@ -1150,5 +1155,5 @@ export function panicCaseDuplicateSku(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panic(format(v));
+	panicArguments(v);
 }

@@ -643,14 +643,16 @@ export function main(): undefined {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(i32, &str)"
+		name: "(i32, &str)",
+		identity: "906ed1eb61838cf8d1bb87a141addd68"
 	}, HashMap.WIDE);
 	let pairs: [number, string][] = Iter.collectVec(HashMap.iter(map));
 	Vec.sort(pairs, Tuple.PartialOrd<[number, string]>([I32.PartialOrd, Str.PartialOrd]), {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(i32, &str)"
+		name: "(i32, &str)",
+		identity: "906ed1eb61838cf8d1bb87a141addd68"
 	});
 	let v35!: Arguments;
 	const args69: [[number, string][]] = [pairs] satisfies [[number, string][]];

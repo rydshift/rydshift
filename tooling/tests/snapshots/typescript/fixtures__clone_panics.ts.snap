@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Bool, Str, Fmt, format, print, Vec, some, panic, unwinding, continued, continueUnwinding, Tuple, Range, RefRecord, Cell, Ordering, HashMap, BTreeMap, Iter, RandomState } from "@rydshift/mirror";
+import { I32, U32, Usize, Bool, Str, Fmt, print, Vec, some, panic, panicArguments, LITERAL, unwinding, continued, continueUnwinding, Tuple, Range, RefRecord, Cell, Ordering, HashMap, BTreeMap, Iter, RandomState } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 function dropGlue0(value: Fragile): void {
 	drop(value);
@@ -109,7 +109,7 @@ export function cmp(self: Fragile, other: Fragile): OrderingType {
 		matched = true;
 		return cmp2;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl5 = { cmp: (arg0: Fragile, arg1: Fragile) => {
 	return cmp(arg0, arg1);
@@ -146,7 +146,7 @@ export function clone(self: Fragile): Fragile {
 			precision: null,
 			debugHex: null
 		}]);
-		panic(format(v2));
+		panicArguments(v2);
 	}
 	return {
 		id: self.id,
@@ -699,7 +699,8 @@ export function panicCaseHashMapClone(): undefined {
 		size: 12,
 		copy: false,
 		freeze: true,
-		name: "(i32, fixtures::clone_panics::Fragile)"
+		name: "(i32, fixtures::clone_panics::Fragile)",
+		identity: "f9eb9533227e38d56da07d7dd1b33ea7"
 	}, HashMap.WIDE) satisfies HashMap<number, Fragile, RandomState>;
 	{
 		let unwound3 = false;
@@ -764,7 +765,8 @@ export function panicCaseBtreeMapClone(): undefined {
 		size: 12,
 		copy: false,
 		freeze: true,
-		name: "(u32, fixtures::clone_panics::Fragile)"
+		name: "(u32, fixtures::clone_panics::Fragile)",
+		identity: "3ffe3c4fee334a8f4af0e308f14675b4"
 	}, { value: dropGlue0 });
 	{
 		let unwound2 = false;

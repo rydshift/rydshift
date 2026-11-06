@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Str, Fmt, print, Vec, some, unwrapSome, panic, Option, Tuple, ref, fieldRef } from "@rydshift/mirror";
+import { I32, Str, Fmt, print, Vec, some, unwrapSome, panic, LITERAL, Option, Tuple, ref, fieldRef } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
 type Point = {
 	across: number;
@@ -34,7 +34,7 @@ export function fmt2(self: Shape, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Line", [__self0_2, __self1], [impl0, impl0]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl1 = { fmt: (arg0: Shape, arg1: Formatter) => {
 	return fmt2(arg0, arg1);
@@ -102,7 +102,7 @@ function bumpNested(held: Ref<Option<Option<number>>>): string {
 		matched = true;
 		return "none";
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 function bumpMixed(held: Ref<Option<[number, Option<number>]>>): undefined {
 	let count!: Ref<number>;
@@ -141,7 +141,7 @@ function bumpShape(held: Ref<Option<Shape>>): undefined {
 		matched = true;
 		return;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 function bumpWhole(held: Ref<Option<[number, number]>>): undefined {
 	let pair!: Ref<[number, number]>;

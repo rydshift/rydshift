@@ -1,0 +1,488 @@
+---
+source: tooling/tests/generated.rs
+---
+import { IsizeWide, U32, U64, UsizeWide, IntegerCrossing, F64, Bool, Str, Fmt, print, Vec, Option, Result, Tuple, Range, TryFromIntError, HashMap, BTreeMap, Iter, Hasher, DefaultHasher } from "@rydshift/mirror";
+import type { Arguments, Argument, RandomState } from "@rydshift/mirror";
+export function big(): bigint {
+	return 9007199254740993n;
+}
+export function summed(values: bigint[]): bigint {
+	return Iter.sum(Vec.iter(values), UsizeWide);
+}
+export function hashed(value: bigint): bigint {
+	let hasher: DefaultHasher = DefaultHasher.new();
+	UsizeWide.Hash.hash(value, hasher);
+	return Hasher.finish(hasher);
+}
+export function around(value: bigint): [bigint, bigint] {
+	return [UsizeWide.wrappingSub(value, 1n), UsizeWide.wrappingAdd(value, 1n)] satisfies [bigint, bigint];
+}
+export function main(): undefined {
+	const value: bigint = big();
+	let v!: Arguments;
+	const args: [bigint, bigint] = [value, value] satisfies [bigint, bigint];
+	const args2: Argument[] = [Fmt.arg(args[1], UsizeWide.Display.fmt), Fmt.arg(args[0], UsizeWide.LowerHex.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 0,
+			fill: " ",
+			align: "right",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 24,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[bigint, bigint]] = [around(value)] satisfies [[bigint, bigint]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[bigint, bigint]>([UsizeWide.Debug, UsizeWide.Debug]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [[bigint, bigint]] = [around(18446744073709551615n)] satisfies [[bigint, bigint]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[bigint, bigint]>([UsizeWide.Debug, UsizeWide.Debug]).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [bigint] = [summed([
+		value,
+		value,
+		UsizeWide.shl(1n, 60)
+	] satisfies bigint[])] satisfies [bigint];
+	const args8: Argument[] = [Fmt.arg(args7[0], UsizeWide.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number] = [UsizeWide.countOnes(value)] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Option<bigint>] = [UsizeWide.checkedMul(value, 4096n)] satisfies [Option<bigint>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(UsizeWide.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Option<bigint>] = [UsizeWide.checkedMul(value, UsizeWide.shl(1n, 20))] satisfies [Option<bigint>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(UsizeWide.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [boolean] = [U64.PartialEq.eq(hashed(value), hashed(9007199254740992n))] satisfies [boolean];
+	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [bigint] = [hashed(value)] satisfies [bigint];
+	const args18: Argument[] = [Fmt.arg(args17[0], U64.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const parsed: bigint = Result.unwrapOr(UsizeWide.fromStr("18446744073709551614"), 0n);
+	let v10!: Arguments;
+	const args19: [bigint, bigint] = [UsizeWide.div(parsed, 3n), parsed] satisfies [bigint, bigint];
+	const args20: Argument[] = [Fmt.arg(args19[1], UsizeWide.Display.fmt), Fmt.arg(args19[0], UsizeWide.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const signed: bigint = -9007199254740993n;
+	let v11!: Arguments;
+	const args21: [bigint, bigint, bigint] = [
+		IsizeWide.abs(signed),
+		IsizeWide.remEuclid(signed, IsizeWide.shl(1n, 40)),
+		signed
+	] satisfies [bigint, bigint, bigint];
+	const args22: Argument[] = [
+		Fmt.arg(args21[2], IsizeWide.Display.fmt),
+		Fmt.arg(args21[0], IsizeWide.Display.fmt),
+		Fmt.arg(args21[1], IsizeWide.Display.fmt)
+	] satisfies Argument[];
+	v11 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args22, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [bigint, bigint] = [-9223372036854775808n, 9223372036854775807n] satisfies [bigint, bigint];
+	const args24: Argument[] = [Fmt.arg(args23[0], IsizeWide.Display.fmt), Fmt.arg(args23[1], IsizeWide.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let counts: HashMap<bigint, string, RandomState> = HashMap.new(UsizeWide.Hash, UsizeWide.PartialEq, {
+		size: 24,
+		copy: true,
+		freeze: true,
+		name: "(usize, &str)",
+		identity: "099fea17d9290e468395a673e2400f27"
+	}, HashMap.WIDE) satisfies HashMap<bigint, string, RandomState>;
+	HashMap.insert(counts, value, "past");
+	HashMap.insert(counts, UsizeWide.sub(value, 1n), "at");
+	let keys: bigint[] = Iter.collectVec(Iter.copied(HashMap.keys(counts)));
+	Vec.sortUnstable(keys, UsizeWide.PartialOrd, {
+		size: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+	});
+	let v13!: Arguments;
+	const args25: [Option<string>, bigint[]] = [HashMap.get(counts, value), keys] satisfies [Option<string>, bigint[]];
+	const args26: Argument[] = [Fmt.arg(args25[1], Vec.Debug(UsizeWide.Debug).fmt), Fmt.arg(args25[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v13 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	const ordered: BTreeMap<bigint, bigint> = Iter.collectBTreeMap(Iter.map(Range.new(0n, 4n), (step: bigint): [bigint, bigint] => {
+		return [UsizeWide.Mul.mul(value, step), step] satisfies [bigint, bigint];
+	}), UsizeWide.Ord, UsizeWide.PartialEq, {
+		size: 16,
+		copy: true,
+		freeze: true,
+		name: "(usize, usize)",
+		identity: "ce3c4d08e54167fc7110ce89ed266335"
+	});
+	let v14!: Arguments;
+	const args27: [BTreeMap<bigint, bigint>] = [ordered] satisfies [BTreeMap<bigint, bigint>];
+	const args28: Argument[] = [Fmt.arg(args27[0], BTreeMap.Debug(UsizeWide.Debug, UsizeWide.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let values: bigint[] = [value, 18446744073709551615n] satisfies bigint[];
+	Vec.push(values, 0n);
+	let v15!: Arguments;
+	const args29: [bigint, Option<bigint>] = [IntegerCrossing.wide(Vec.len(values)), Iter.max(Vec.iter(values), UsizeWide.Ord, UsizeWide.PartialOrd)] satisfies [bigint, Option<bigint>];
+	const args30: Argument[] = [Fmt.arg(args29[0], UsizeWide.Display.fmt), Fmt.arg(args29[1], Option.Debug(UsizeWide.Debug).fmt)] satisfies Argument[];
+	v15 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	let v16!: Arguments;
+	const args31: [number] = [F64.fromBigInt(value)] satisfies [number];
+	const args32: Argument[] = [Fmt.arg(args31[0], F64.Display.fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v17!: Arguments;
+	const args33: [bigint] = [Result.mapOr(U64.tryCast(value, "usize"), 0n, (wide: bigint): bigint => {
+		return U64.Add.add(wide, 1n);
+	})] satisfies [bigint];
+	const args34: Argument[] = [Fmt.arg(args33[0], U64.Display.fmt)] satisfies Argument[];
+	v17 = Fmt.compose(["", "\n"], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let v18!: Arguments;
+	const args35: [Result<number, TryFromIntError>] = [U32.tryCast(value, "usize")] satisfies [Result<number, TryFromIntError>];
+	const args36: Argument[] = [Fmt.arg(args35[0], Result.Debug(U32.Debug, TryFromIntError.Debug).fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["", "\n"], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	return;
+}
+export function panicCaseOverflow(): undefined {
+	let v!: Arguments;
+	const args: [bigint] = [summed([18446744073709551615n, 1n] satisfies bigint[])] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], UsizeWide.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseNegation(): undefined {
+	const minimum: bigint = -9223372036854775808n;
+	let v!: Arguments;
+	const args: [bigint] = [IsizeWide.neg(minimum)] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], IsizeWide.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

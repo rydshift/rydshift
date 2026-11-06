@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Str, Fmt, Vec, some, ok, err, unwrapSome, panic, ref, deref, Future, Browser } from "@rydshift/mirror";
+import { Str, Fmt, Vec, some, ok, err, unwrapSome, panic, LITERAL, ref, deref, Future, Browser } from "@rydshift/mirror";
 import type { Option, Result, Ref, Context, Poll, Host, PromiseFuture } from "@rydshift/mirror";
 import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
 import { getFuture } from "./deps/rydshift-0.1.0/web/net.ts";
@@ -154,7 +154,7 @@ export function postFuture(scope: Host.Global, url: string, body: string): Futur
 			v = polled[0];
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const try_: Result<Host.Response, unknown> = v;
 		if (!try_.ok) {
@@ -183,7 +183,7 @@ export function postFuture(scope: Host.Global, url: string, body: string): Futur
 			v2 = polled2[0];
 		}
 		if (!matched2) {
-			v2 = panic("internal error: entered unreachable code: no match arm matched");
+			v2 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const try_2: Result<string, unknown> = v2;
 		if (!try_2.ok) {
@@ -225,7 +225,7 @@ export function jsonFuture(scope: Host.Global, url: string): Future<Result<unkno
 			v = polled[0];
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const try_: Result<Host.Response, Error_> = v;
 		if (!try_.ok) {
@@ -253,7 +253,7 @@ export function jsonFuture(scope: Host.Global, url: string): Future<Result<unkno
 			v2 = polled2[0];
 		}
 		if (!matched2) {
-			v2 = panic("internal error: entered unreachable code: no match arm matched");
+			v2 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const try_2: Result<unknown, unknown> = v2;
 		if (!try_2.ok) {
@@ -419,7 +419,7 @@ export function uploadFuture(scope: Host.Global, url: string, bytes: number[]): 
 			v = polled[0];
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const try_: Result<Host.Response, unknown> = v;
 		if (!try_.ok) {
@@ -447,7 +447,7 @@ export function uploadFuture(scope: Host.Global, url: string, bytes: number[]): 
 			v2 = polled2[0];
 		}
 		if (!matched2) {
-			v2 = panic("internal error: entered unreachable code: no match arm matched");
+			v2 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const try_2: Result<number[], unknown> = v2;
 		if (!try_2.ok) {

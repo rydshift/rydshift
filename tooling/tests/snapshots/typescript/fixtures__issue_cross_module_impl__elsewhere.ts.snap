@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I64, Fmt, format, panic } from "@rydshift/mirror";
+import { I64, Fmt, format, panic, LITERAL } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 export type Level = {
 	readonly tag: "Low";
@@ -36,5 +36,5 @@ export const Level = { described: function(self: Level): string {
 		v = format(v2);
 		return v;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 } };

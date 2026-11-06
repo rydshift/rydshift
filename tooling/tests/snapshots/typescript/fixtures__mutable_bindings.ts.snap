@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Fmt, Formatter, print, Vec, some, unwrapSome, panic, Option, Tuple, ref, fieldRef } from "@rydshift/mirror";
+import { I32, Fmt, Formatter, print, Vec, some, unwrapSome, panic, LITERAL, Option, Tuple, ref, fieldRef } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
 type Shape = {
 	readonly tag: "Circle";
@@ -33,7 +33,7 @@ const Shape = { grow: function(self: Shape, by: number): undefined {
 		matched = true;
 		return;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 } };
 export function fmt(self: Shape, f: Formatter): Result<undefined, FmtError> {
 	let matched: boolean = false;
@@ -52,7 +52,7 @@ export function fmt(self: Shape, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Formatter.writeStr(f, "Empty");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl0 = { fmt: (arg0: Shape, arg1: Formatter) => {
 	return fmt(arg0, arg1);
@@ -160,7 +160,7 @@ export function main(): undefined {
 		matched = true;
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	let v2!: Arguments;
 	const args3: [Option<number>] = [owned] satisfies [Option<number>];

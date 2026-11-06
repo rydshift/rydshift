@@ -1,4 +1,4 @@
-import { unwinding } from "../lang/panic.ts";
+import { LITERAL, unwinding } from "../lang/panic.ts";
 import type { Clone, PartialEq } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
@@ -1212,7 +1212,7 @@ export class ZipIter<T, U> extends Iter<[T, U]> {
     const right = pullBack(this.right);
     if (isPresent(left) && isPresent(right)) return some([unwrapSome(left), unwrapSome(right)]);
     if (!isPresent(left) && !isPresent(right)) return null;
-    return panic("internal error: entered unreachable code");
+    return panic("internal error: entered unreachable code", LITERAL);
   }
   override len(): number {
     return this.positional ? this.length - this.index : Math.min(this.left.len(), this.right.len());

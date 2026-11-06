@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Bool, Str, Fmt, format, print, Thread, Vec, panic, unwinding, Result, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError } from "@rydshift/mirror";
+import { I32, Bool, Str, Fmt, format, print, Thread, Vec, panic, panicArguments, LITERAL, unwinding, Result, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
 function dropGlue0(value: PoisonError<MutexGuard<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
@@ -172,7 +172,7 @@ export function drop(self: Witness): undefined {
 		}
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	let patternValue2: Result<MutexGuard<number>, TryLockError<MutexGuard<number>>> = Mutex.tryLock(self[0]);
 	let matched2: boolean = false;
@@ -259,7 +259,7 @@ export function drop(self: Witness): undefined {
 		}
 	}
 	if (!matched2) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	let v6!: Arguments;
 	const args11: [Mutex<number>] = [self[0]] satisfies [Mutex<number>];
@@ -478,11 +478,11 @@ export function drop_3(self: Reader): undefined {
 			}
 		}
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 type Loud = {};
 export function fmt(self: Loud, _formatter: Formatter): Result<undefined, FmtError> {
-	panic(format(Fmt.compose(["loud"], [], [])));
+	panicArguments(Fmt.compose(["loud"], [], []));
 }
 export const impl3 = { fmt: (arg0: Loud, arg1: Formatter) => {
 	return fmt(arg0, arg1);
@@ -509,7 +509,7 @@ export function drop_4(self: LoudWitness): undefined {
 				print(Fmt.compose(["loud poisoned\n"], [], []));
 				return;
 			}
-			return panic("internal error: entered unreachable code: no match arm matched");
+			return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -664,7 +664,7 @@ export function main(): undefined {
 						}
 					}
 					if (!matched) {
-						panic("internal error: entered unreachable code: no match arm matched");
+						panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 					}
 				} catch (thrown3) {
 					unwound3 = true;
@@ -877,7 +877,7 @@ export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					panic(format(Fmt.compose(["boom"], [], [])));
+					panicArguments(Fmt.compose(["boom"], [], []));
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -913,7 +913,7 @@ export function panicCaseGuardTakenWhileUnwinding(): undefined {
 			{
 				let unwound = false;
 				try {
-					panic(format(Fmt.compose(["boom"], [], [])));
+					panicArguments(Fmt.compose(["boom"], [], []));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -971,7 +971,7 @@ export function panicCaseRwlockPoisonedByWriter(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					panic(format(Fmt.compose(["boom"], [], [])));
+					panicArguments(Fmt.compose(["boom"], [], []));
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -1029,7 +1029,7 @@ export function panicCaseRwlockNeverPoisonedByReader(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					panic(format(Fmt.compose(["boom"], [], [])));
+					panicArguments(Fmt.compose(["boom"], [], []));
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {

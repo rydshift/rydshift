@@ -23,13 +23,14 @@ import { extend as extendHashSet, newHashSet, union as unionHashSet } from "../s
 import { clone as cloneRc, newRc, ptrEq as ptrEqRc, strongCountRc } from "../src/rc/rc.ts";
 import { drain as drainVecDeque, from as fromVecDeque, retain as retainVecDeque, pushBack as pushBackVecDeque, pushFront as pushFrontVecDeque, rotateLeft as rotateLeftVecDeque, rotateRight as rotateRightVecDeque } from "../src/collections/vec-deque/vec-deque.ts";
 import { writeI32 as writeI32Hasher } from "../src/hash/hash.ts";
+import { UNREAD_IDENTITY } from "./layouts.ts";
 
 const NumberOrd: Ord<number> = {
   cmp: (left, right) =>
     left < right ? "Less" : left > right ? "Greater" : "Equal",
 };
 const NumberEq: PartialEq<number> = { eq: (left, right) => left === right };
-const NUMBER_LAYOUT = { size: 4, copy: true, freeze: true, name: "i32" };
+const NUMBER_LAYOUT = { size: 4, copy: true, freeze: true, name: "i32", identity: UNREAD_IDENTITY };
 const NumberPartialOrd: PartialOrd<number> = {
   partialCmp: (left, right) => NumberOrd.cmp(left, right),
 };
@@ -95,7 +96,7 @@ describe("Vec and SliceMut", () => {
     Vec.sortBy(
       values,
       (left, right) => NumberOrd.cmp(left.key, right.key),
-      { size: 16, copy: false, freeze: true, name: "alloc::string::String" },
+      { size: 16, copy: false, freeze: true, name: "alloc::string::String", identity: UNREAD_IDENTITY },
     );
     expect(values.map((value) => value.tag)).toEqual(["b", "a", "c"]);
   });
@@ -278,7 +279,7 @@ describe("collections built from values", () => {
   };
   const TaggedPartialOrd: PartialOrd<Tagged> = { partialCmp: TaggedOrd.cmp };
   const TaggedEq: PartialEq<Tagged> = { eq: (left, right) => left.key === right.key };
-  const TAGGED_LAYOUT = { size: 24, copy: false, freeze: true, name: "(u64, alloc::string::String)" };
+  const TAGGED_LAYOUT = { size: 24, copy: false, freeze: true, name: "(u64, alloc::string::String)", identity: UNREAD_IDENTITY };
   it("keeps the last of equal elements of an ordered set and drops the others in order", () => {
     const dropped: string[] = [];
     const set = fromBTreeSet(
@@ -342,7 +343,7 @@ describe("collections built from values", () => {
       NumberEq,
       DefaultRandomState,
       BuildHasherRandomState,
-      { size: 24, copy: true, freeze: true, name: "(u64, u64, u64)" },
+      { size: 24, copy: true, freeze: true, name: "(u64, u64, u64)", identity: UNREAD_IDENTITY },
       WIDE,
       { key: (key) => events.push(`key ${key}`), value: (value) => events.push(`value ${value}`) },
     );

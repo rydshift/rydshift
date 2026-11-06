@@ -8,7 +8,6 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::body::Dest;
 use super::super::place::PatternPlace;
-use super::super::runtime::RuntimeValue;
 
 impl TsCodegen<'_, '_> {
     fn mark_matched(&self, matched: &str) {
@@ -75,11 +74,9 @@ impl TsCodegen<'_, '_> {
             self.push(self.js.if_stmt(condition, body, None));
         }
         let fallback = self.collect(|| {
-            let unreachable = self.js.call(
-                self.runtime(RuntimeValue::Panic),
-                [self
-                    .js
-                    .string("internal error: entered unreachable code: no match arm matched")],
+            let unreachable = self.literal_panic(
+                self.js
+                    .string("internal error: entered unreachable code: no match arm matched"),
             );
             self.deliver(dest, unreachable, &Type::Never);
         });

@@ -1,0 +1,54 @@
+---
+source: tooling/tests/generated.rs
+---
+import { island } from "./abort_thread.island.ts";
+import { U32, Fmt, print, Process, Island, unwinding, abortOnPanic } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+abortOnPanic();
+function dropGlue0(value: Guard): void {
+	drop(value);
+}
+type Guard = {};
+export function drop(self: Guard): undefined {
+	print(Fmt.compose(["dropped the guard\n"], [], []));
+	return;
+}
+function joined(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:bin:abort_thread:island:3"));
+}
+function main(): undefined {
+	const _guard: Guard = {} satisfies Guard;
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["starting\n"], [], []));
+			let v!: Arguments;
+			const args: [number] = [joined()] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["never printed: ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(_guard);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(_guard);
+			}
+		}
+	}
+}
+Process.run(main);

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, some, panic, unwinding, continued, continueUnwinding, Tuple, ref, deref, Future, Waker, Context } from "@rydshift/mirror";
+import { I32, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, some, panic, panicArguments, LITERAL, unwinding, continued, continueUnwinding, Tuple, ref, deref, Future, Waker, Context } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, OrderingType, Poll, SortLayout } from "@rydshift/mirror";
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -157,7 +157,7 @@ function yieldNow(): Future<undefined> {
 			polled[0];
 		}
 		if (!matched) {
-			panic("internal error: entered unreachable code: no match arm matched");
+			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		return;
 	});
@@ -188,7 +188,7 @@ function doubled(value: number): Future<number> {
 			polled[0];
 		}
 		if (!matched) {
-			panic("internal error: entered unreachable code: no match arm matched");
+			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		return I32.Mul.mul(value3, 2);
 	});
@@ -220,7 +220,7 @@ function pipeline(value: number): Future<string> {
 			v = polled[0];
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const first: number = v;
 		let patternValue2: Future<undefined> = yieldNow();
@@ -245,7 +245,7 @@ function pipeline(value: number): Future<string> {
 			polled2[0];
 		}
 		if (!matched2) {
-			panic("internal error: entered unreachable code: no match arm matched");
+			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		let v2!: number;
 		let patternValue3: Future<number> = doubled(I32.Add.add(first, 1));
@@ -270,7 +270,7 @@ function pipeline(value: number): Future<string> {
 			v2 = polled3[0];
 		}
 		if (!matched3) {
-			v2 = panic("internal error: entered unreachable code: no match arm matched");
+			v2 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const second: number = v2;
 		let v3!: string;
@@ -377,7 +377,7 @@ function join<
 													}
 												}
 												if (!matched) {
-													v = panic("internal error: entered unreachable code: no match arm matched");
+													v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 												}
 												const left4: Associated0 = v;
 												let live5 = true;
@@ -425,7 +425,7 @@ function join<
 															}
 														}
 														if (!matched2) {
-															v2 = panic("internal error: entered unreachable code: no match arm matched");
+															v2 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 														}
 														const right4: Associated1 = v2;
 														let live6 = true;
@@ -728,14 +728,14 @@ function runAll<T>(futures: Dyn<{
 										index = Usize.add(index, 1);
 									}
 									if (!matched) {
-										panic("internal error: entered unreachable code: no match arm matched");
+										panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 									}
 								} else {
 									break loop2;
 								}
 							}
 							if (!(madeProgress || !Vec.isEmpty(futures))) {
-								panic(format(Fmt.compose(["executor stalled"], [], [])));
+								panicArguments(Fmt.compose(["executor stalled"], [], []));
 							}
 						} else {
 							break loop;
@@ -932,7 +932,8 @@ export function main(): undefined {
 				size: 24,
 				copy: false,
 				freeze: true,
-				name: "alloc::string::String"
+				name: "alloc::string::String",
+				identity: "90c70f3e06d18d6052b04a255d7175ff"
 			})] satisfies [string[]];
 			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 			v = Fmt.compose(["completion ", "\n"], args2, [{
@@ -1039,7 +1040,7 @@ export function main(): undefined {
 								polled[0];
 							}
 							if (!matched) {
-								panic("internal error: entered unreachable code: no match arm matched");
+								panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 							}
 							return "block:done";
 						}),
@@ -1089,7 +1090,7 @@ export function main(): undefined {
 										polled2[0];
 									}
 									if (!matched2) {
-										panic("internal error: entered unreachable code: no match arm matched");
+										panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 									}
 									let v2!: string;
 									let v3!: Arguments;
@@ -1181,7 +1182,8 @@ export function main(): undefined {
 						size: 24,
 						copy: false,
 						freeze: true,
-						name: "alloc::string::String"
+						name: "alloc::string::String",
+						identity: "90c70f3e06d18d6052b04a255d7175ff"
 					})] satisfies [string[]];
 					const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 					v4 = Fmt.compose(["async ", "\n"], args6, [{
@@ -1310,7 +1312,8 @@ export function main(): undefined {
 								size: 8,
 								copy: true,
 								freeze: true,
-								name: "(i32, i32)"
+								name: "(i32, i32)",
+								identity: "c58ea643119548ad963125981514395a"
 							})] satisfies [[number, number][]];
 							const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
 							v5 = Fmt.compose(["join ", "\n"], args8, [{
@@ -1412,7 +1415,8 @@ export function panicCaseAsyncAssertion(): undefined {
 		size: 24,
 		copy: false,
 		freeze: true,
-		name: "alloc::string::String"
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff"
 	});
 	let patternValue: [string[], string[]] = [results, ["wrong=1"] satisfies string[]] satisfies [string[], string[]];
 	let matched: boolean = false;
@@ -1426,7 +1430,7 @@ export function panicCaseAsyncAssertion(): undefined {
 		}
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return;
 }

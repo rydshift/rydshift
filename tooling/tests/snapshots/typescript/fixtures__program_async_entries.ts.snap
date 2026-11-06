@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, Usize, Str, Fmt, format, print, panic, unwinding, Result, ref, deref, Future, Waker } from "@rydshift/mirror";
+import { U8, Usize, Str, Fmt, print, panic, panicArguments, LITERAL, unwinding, Result, ref, deref, Future, Waker } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, OrderingType, Context, Poll } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -78,7 +78,7 @@ function doubled(value: number): Future<number> {
 					v = polled[0];
 				}
 				if (!matched) {
-					v = panic("internal error: entered unreachable code: no match arm matched");
+					v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 				}
 				const polls: number = v;
 				let v2!: Arguments;
@@ -150,7 +150,7 @@ export function mainFuture(): Future<undefined> {
 					v = polled[0];
 				}
 				if (!matched) {
-					v = panic("internal error: entered unreachable code: no match arm matched");
+					v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 				}
 				const polls: number = v;
 				let v2!: Arguments;
@@ -206,7 +206,7 @@ export function mainFuture(): Future<undefined> {
 					}
 				}
 				if (!matched2) {
-					v3 = panic("internal error: entered unreachable code: no match arm matched");
+					v3 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 				}
 				const value2: number = v3;
 				let v4!: Arguments;
@@ -245,7 +245,7 @@ export function mainFuture(): Future<undefined> {
 								polled3[0];
 							}
 							if (!matched3) {
-								panic("internal error: entered unreachable code: no match arm matched");
+								panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 							}
 							return Str.len(inner[0]);
 						} catch (thrown2) {
@@ -305,7 +305,7 @@ export function mainFuture(): Future<undefined> {
 							}
 						}
 						if (!matched4) {
-							v6 = panic("internal error: entered unreachable code: no match arm matched");
+							v6 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 						}
 						const args5: [number] = [v6] satisfies [number];
 						const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
@@ -385,7 +385,7 @@ export function panicCaseAfterAnAwaitFuture(): Future<undefined> {
 					v = polled[0];
 				}
 				if (!matched) {
-					v = panic("internal error: entered unreachable code: no match arm matched");
+					v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 				}
 				const polls: number = v;
 				const limit: number = Result.unwrapOr(U8.fromStr("1"), 0);
@@ -405,7 +405,7 @@ export function panicCaseAfterAnAwaitFuture(): Future<undefined> {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v2));
+					panicArguments(v2);
 				}
 				return;
 			} catch (thrown) {

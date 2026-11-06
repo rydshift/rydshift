@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, Isize, U8, Str, Fmt, Formatter, print, Vec, some, ok, err, unwrapSome, panic, Option, Result, Tuple, Unit, ref, Ordering } from "@rydshift/mirror";
+import { I32, I64, Isize, U8, Str, Fmt, Formatter, print, Vec, some, ok, err, unwrapSome, panic, LITERAL, Option, Result, Tuple, Unit, ref, Ordering } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
 export type Point = {
 	x: number;
@@ -59,7 +59,7 @@ export function fmt2(self: Light, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Blinking", [__self0], [U8.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl6 = { fmt: (arg0: Light, arg1: Formatter) => {
 	return fmt2(arg0, arg1);
@@ -105,7 +105,7 @@ export function eq2(self: Light, other: Light): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		b = v;
 	}
@@ -515,7 +515,7 @@ function straightLineMatches(): undefined {
 		print(v);
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	let state: Light = ({ tag: "Red" } satisfies Light) as Light;
 	if (eq2(state, ({ tag: "Red" } satisfies Light) as Light)) {
@@ -610,7 +610,7 @@ function straightLineMatches(): undefined {
 		print(v5);
 	}
 	if (!matched2) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	const order: OrderingType = Ordering.Less;
 	if (Ordering.PartialEq.eq(order, Ordering.Greater)) {
@@ -668,7 +668,7 @@ export function fmt4(self: Slot, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Pair", [__self0_2, __self1], [impl0, impl0]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl16 = { fmt: (arg0: Slot, arg1: Formatter) => {
 	return fmt4(arg0, arg1);
@@ -776,7 +776,7 @@ export function eq3(self: Slot, other: Slot): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		b = v;
 	}

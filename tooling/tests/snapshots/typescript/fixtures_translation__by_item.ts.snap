@@ -1,0 +1,129 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I16, U8, U32, Fmt, print, Vec, Range, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+export function power(base: number, exponent: number): number {
+	return U32.pow(base, exponent);
+}
+export function summed(values: number[]): number {
+	return Iter.sum(Vec.iter(values), U8);
+}
+export function stepped(start: number, step: number, count: number): number[] {
+	let current: number = start;
+	return Iter.collectVec(Iter.map(Range.new(0, count), (_: number): number => {
+		const value: number = current;
+		current = I16.add(current, step);
+		return value;
+	}));
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [power(2, 31)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [summed([
+		100,
+		100,
+		55
+	] satisfies number[])] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number[]] = [stepped(32e3, 300, 3)] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(I16.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function panicCasePower(): undefined {
+	let v!: Arguments;
+	const args: [number] = [power(2, 32)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseSummed(): undefined {
+	let v!: Arguments;
+	const args: [number] = [summed([
+		100,
+		100,
+		56
+	] satisfies number[])] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseStepped(): undefined {
+	let v!: Arguments;
+	const args: [number[]] = [stepped(32e3, 300, 4)] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I16.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

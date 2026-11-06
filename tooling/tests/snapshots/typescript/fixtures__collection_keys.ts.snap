@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U8, U32, Usize, Bool, Char, Str, Fmt, Formatter, print, Vec, some, panic, Option, Tuple, RangeFrom, Ordering, HashMap, HashSet, BTreeMap, BTreeSet, Iter, RandomState } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, Bool, Char, Str, Fmt, Formatter, print, Vec, some, panic, LITERAL, Option, Tuple, RangeFrom, Ordering, HashMap, HashSet, BTreeMap, BTreeSet, Iter, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 type Suit = "Clubs" | "Hearts";
 export function fmt(self: Suit, f: Formatter): Result<undefined, FmtError> {
@@ -17,7 +17,7 @@ export function fmt(self: Suit, f: Formatter): Result<undefined, FmtError> {
 		v = "Hearts";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -117,7 +117,7 @@ export function cmp2(self: Card, other: Card): OrderingType {
 		matched = true;
 		return cmp3;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl17 = { cmp: (arg0: Card, arg1: Card) => {
 	return cmp2(arg0, arg1);
@@ -127,7 +127,8 @@ export function main(): undefined {
 		size: 12,
 		copy: true,
 		freeze: true,
-		name: "((i32, i32), char)"
+		name: "((i32, i32), char)",
+		identity: "1f5849b517cae0d954d49ccc911c9608"
 	}, HashMap.WIDE) satisfies HashMap<[number, number], string, RandomState>;
 	HashMap.insert(grid, [0, 0] satisfies [number, number], "a");
 	HashMap.insert(grid, [0, 1] satisfies [number, number], "b");
@@ -209,7 +210,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "char"
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0"
 	});
 	let v3!: Arguments;
 	const args5: [BTreeSet<string>] = [letters] satisfies [BTreeSet<string>];
@@ -258,7 +260,8 @@ export function main(): undefined {
 		size: 2,
 		copy: false,
 		freeze: true,
-		name: "fixtures::collection_keys::Card"
+		name: "fixtures::collection_keys::Card",
+		identity: "04ca5e327d282f7d16936c1052c80608"
 	}, HashMap.WIDE);
 	let v5!: Arguments;
 	const args9: [boolean, boolean] = [HashSet.contains(seen, {
@@ -319,7 +322,8 @@ export function main(): undefined {
 		size: 32,
 		copy: false,
 		freeze: true,
-		name: "(alloc::string::String, usize)"
+		name: "(alloc::string::String, usize)",
+		identity: "8520165dd78b244a1e6e808a89c5b167"
 	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
 	loop2: for (const item2 of Str.split("a b a c b a", " ")) {
 		const word: string = item2;
@@ -331,7 +335,8 @@ export function main(): undefined {
 		size: 16,
 		copy: true,
 		freeze: true,
-		name: "(&alloc::string::String, &usize)"
+		name: "(&alloc::string::String, &usize)",
+		identity: "de6fe781dfec558ddb2504133673ef8c"
 	});
 	let v7!: Arguments;
 	const args13: [[string, number][]] = [counted] satisfies [[string, number][]];

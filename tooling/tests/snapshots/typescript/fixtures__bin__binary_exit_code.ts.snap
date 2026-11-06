@@ -1,0 +1,47 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Bool, Fmt, print, Process, ExitCode } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function status(failed: boolean, detail: number): number {
+	if (failed) {
+		return detail;
+	} else {
+		return 0;
+	}
+}
+function main(): number {
+	const first: number = status(false, 0);
+	let v!: Arguments;
+	const args: [boolean] = [ExitCode.PartialEq.eq(first, 0)] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["first is success: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [boolean] = [ExitCode.PartialEq.eq(1, 1)] satisfies [boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["failure is failure: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return status(true, 42);
+}
+Process.runReporting(main, Process.reportExitCode);

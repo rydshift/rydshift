@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Str, Fmt, format, print, panic, unwinding } from "@rydshift/mirror";
+import { U32, Str, Fmt, print, panicArguments, unwinding } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -47,7 +47,7 @@ function make(name: string): Noisy {
 }
 function boom(): number {
 	print(Fmt.compose(["boom\n"], [], []));
-	panic(format(Fmt.compose(["boom"], [], [])));
+	panicArguments(Fmt.compose(["boom"], [], []));
 }
 function chosen(value: number): boolean {
 	let v!: Arguments;

@@ -1,0 +1,35 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Fmt, print, eprint, Io, Process, unwinding } from "@rydshift/mirror";
+function dropGlue0(value: Guard): void {
+	drop(value);
+}
+type Guard = {};
+export function drop(self: Guard): undefined {
+	print(Fmt.compose(["dropped the guard\n"], [], []));
+	return;
+}
+function main(): undefined {
+	const _guard: Guard = {} satisfies Guard;
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["a whole line\n"], [], []));
+			eprint(Fmt.compose(["to stderr\n"], [], []));
+			print(Fmt.compose(["a line never ended"], [], []));
+			Io.abort();
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(_guard);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(_guard);
+			}
+		}
+	}
+}
+Process.run(main);

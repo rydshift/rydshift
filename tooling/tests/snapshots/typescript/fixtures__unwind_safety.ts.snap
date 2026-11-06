@@ -1,0 +1,403 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, U16, Usize, Bool, Str, Fmt, Dyn, print, panic, panicArguments, LITERAL, unwinding, Option, Result, fieldRef, deref, AssertUnwindSafe, Unwind, Future, Waker, Context } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
+function dropGlue0(value: Result<number, Dyn<{
+	readonly typeId: string;
+} & {
+	readonly Any: {
+		readonly typeId: string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>>): void {
+	if (value.ok) {} else {
+		Dyn.drop(value.error);
+	}
+}
+function dropGlue1(value: Result<never, Dyn<{
+	readonly typeId: string;
+} & {
+	readonly Any: {
+		readonly typeId: string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>>): void {
+	if (value.ok) {} else {
+		Dyn.drop(value.error);
+	}
+}
+type Marked = {
+	0: number;
+};
+function needsUnwindSafe<Value>(value: Value, drop0?: (value: Value) => void): Value {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return value;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function needsRefUnwindSafe<Value>(value: Value, drop0?: (value: Value) => void): Value {
+	return value;
+}
+function caughtWrite(): undefined {
+	let place: number = 1;
+	const outcome: Result<never, Dyn<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): never => {
+		place = 7;
+		panicArguments(Fmt.compose(["caught after write"], [], []));
+	})[0], {
+		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+	});
+	{
+		let unwound3 = false;
+		try {
+			let v!: Arguments;
+			const args: [boolean, number] = [Result.isErr(outcome), place] satisfies [boolean, number];
+			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"caught ",
+				" place ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let held: number = 2;
+			const wrapped: AssertUnwindSafe<() => number> = AssertUnwindSafe.new((): number => {
+				held = U8.add(held, 3);
+				return held;
+			});
+			const kept: Result<number, Dyn<{
+				readonly typeId: string;
+			} & {
+				readonly Any: {
+					readonly typeId: string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}>> = Unwind.catchUnwind(wrapped[0], {
+				literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+				formatted: "90c70f3e06d18d6052b04a255d7175ff"
+			});
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					let v2!: Arguments;
+					live = false;
+					const operand: Result<number, Dyn<{
+						readonly typeId: string;
+					} & {
+						readonly Any: {
+							readonly typeId: string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+					}>> = kept;
+					let v3!: Option<number>;
+					{
+						let unwound = false;
+						try {
+							v3 = Result.ok(operand);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (!operand.ok) {
+									Dyn.drop(operand.error);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (!operand.ok) {
+									Dyn.drop(operand.error);
+								}
+							}
+						}
+					}
+					const args3: [Option<number>, number] = [v3, held] satisfies [Option<number>, number];
+					const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U8.Debug).fmt), Fmt.arg(args3[1], U8.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose([
+						"held ",
+						" ",
+						"\n"
+					], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					let inner!: () => number;
+					let patternValue: AssertUnwindSafe<() => number> = AssertUnwindSafe.new((): number => {
+						return 4;
+					});
+					true && true && (inner = patternValue[0], true);
+					let v4!: Arguments;
+					const args5: [number] = [inner()] satisfies [number];
+					const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["unwrapped ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					const again: AssertUnwindSafe<() => number> = AssertUnwindSafe.new((): number => {
+						return 5;
+					});
+					let v5!: Arguments;
+					const args7: [number, number] = [again[0](), again[0]()] satisfies [number, number];
+					const args8: Argument[] = [Fmt.arg(args7[0], U8.Display.fmt), Fmt.arg(args7[1], U8.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose([
+						"through deref ",
+						" field ",
+						"\n"
+					], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue0(kept);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue0(kept);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue1(outcome);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue1(outcome);
+			}
+		}
+	}
+}
+function markers(): undefined {
+	const marked: Marked = needsUnwindSafe<Marked>({ 0: 4 } satisfies Marked);
+	let v!: Arguments;
+	const args: [number] = [needsRefUnwindSafe<Marked>(marked)[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["markers ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function wrapperValues(): undefined {
+	let number_: AssertUnwindSafe<number> = AssertUnwindSafe.Default<number>(U16.Default).default() satisfies AssertUnwindSafe<number>;
+	fieldRef(number_, 0).v = 9;
+	let v!: Arguments;
+	const args: [number, AssertUnwindSafe<number>] = [number_[0], number_] satisfies [number, AssertUnwindSafe<number>];
+	const args2: Argument[] = [Fmt.arg(args[1], AssertUnwindSafe.Debug(U16.Debug).fmt), Fmt.arg(args[0], U16.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"default ",
+		" value ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let text: AssertUnwindSafe<string> = AssertUnwindSafe.new("safe");
+	const string_: Ref<string> = fieldRef(text, 0);
+	string_.v = Str.pushStr(string_.v, " wrapper");
+	let v2!: Arguments;
+	const args3: [number, string] = [Str.len(text[0]), text[0]] satisfies [number, string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"deref ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+function wrappedFuture(): undefined {
+	let future: AssertUnwindSafe<Future<number>> = AssertUnwindSafe.new(Future.ready(13));
+	let context: Context = Context.fromWaker(Waker.noop());
+	const polled: Poll<number> = { poll: (value: Future<number> | Ref<Future<number>>, right: Context) => {
+		return Future.Future.poll(value, deref(right));
+	} }.poll(future[0], context);
+	let matched: boolean = false;
+	let value!: number;
+	if (!matched && true && polled.tag === "Ready" && (value = polled[0], true)) {
+		matched = true;
+		let v!: Arguments;
+		const args: [number] = [value] satisfies [number];
+		const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["future ready ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	}
+	if (!matched && true && polled.tag === "Pending") {
+		matched = true;
+		print(Fmt.compose(["future pending\n"], [], []));
+		return;
+	}
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+}
+export function main(): undefined {
+	caughtWrite();
+	markers();
+	wrapperValues();
+	wrappedFuture();
+	return;
+}

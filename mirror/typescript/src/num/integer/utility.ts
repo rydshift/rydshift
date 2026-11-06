@@ -1,4 +1,4 @@
-import { panic } from "../../lang/panic.ts";
+import { LITERAL, panic } from "../../lang/panic.ts";
 import { TryFromIntError } from "./errors.ts";
 import type { Integer } from "./spec.ts";
 import { bigintValue, bounded, bytesOf, checked, exponential, fromBytes, inRange, ord, panicking, parse, represented, unsignedRepresented, wrapped } from "./representation.ts";
@@ -72,7 +72,7 @@ export function wrappingNextPowerOfTwo<T extends Integer>(spec: IntegerState<T>,
 
 export function isqrt<T extends Integer>(spec: IntegerState<T>, value: T): T {
   const raw = bigintValue(spec, value);
-  if (raw < 0n) panic("argument of integer square root cannot be negative");
+  if (raw < 0n) panic("argument of integer square root cannot be negative", LITERAL);
   if (raw < 2n) return represented(spec, raw);
   let result = 1n << BigInt(Math.ceil(raw.toString(2).length / 2));
   let next = (result + raw / result) >> 1n;
@@ -99,8 +99,8 @@ export function checkedIsqrt<T extends Integer>(spec: IntegerState<T>, value: T)
 export function ilog<T extends Integer>(spec: IntegerState<T>, value: T, base: T): number {
   let raw = bigintValue(spec, value);
   const radix = bigintValue(spec, base);
-  if (raw <= 0n) panic("argument of integer logarithm must be positive");
-  if (radix <= 1n) panic("base of integer logarithm must be at least 2");
+  if (raw <= 0n) panic("argument of integer logarithm must be positive", LITERAL);
+  if (radix <= 1n) panic("base of integer logarithm must be at least 2", LITERAL);
   let result = 0;
   while (raw >= radix) {
     raw /= radix;
@@ -111,20 +111,20 @@ export function ilog<T extends Integer>(spec: IntegerState<T>, value: T, base: T
 
 export function ilog2<T extends Integer>(spec: IntegerState<T>, value: T): number {
   const raw = bigintValue(spec, value);
-  if (raw <= 0n) panic("argument of integer logarithm must be positive");
+  if (raw <= 0n) panic("argument of integer logarithm must be positive", LITERAL);
   return raw.toString(2).length - 1;
 }
 
 export function ilog10<T extends Integer>(spec: IntegerState<T>, value: T): number {
   const raw = bigintValue(spec, value);
-  if (raw <= 0n) panic("argument of integer logarithm must be positive");
+  if (raw <= 0n) panic("argument of integer logarithm must be positive", LITERAL);
   return raw.toString().length - 1;
 }
 
 export function checkedIlog<T extends Integer>(spec: IntegerState<T>, value: T, base: T): number | null {
   let raw = bigintValue(spec, value);
   const radix = bigintValue(spec, base);
-  if (radix <= 1n) panic("base of integer logarithm must be at least 2");
+  if (radix <= 1n) panic("base of integer logarithm must be at least 2", LITERAL);
   if (raw <= 0n) return null;
   let result = 0;
   while (raw >= radix) {

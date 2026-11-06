@@ -1,0 +1,97 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U32, Fmt, print, Process, panicArguments, unwinding } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function dropGlue0(value: Bomb): void {
+	drop(value);
+}
+type Bomb = {
+	0: number;
+};
+export function drop(self: Bomb): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	if (U32.PartialEq.eq(self[0], 2)) {
+		let v2!: Arguments;
+		const args3: [number] = [self[0]] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["bomb ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		panicArguments(v2);
+	}
+}
+function main(): undefined {
+	const _first: Bomb = { 0: 1 } satisfies Bomb;
+	{
+		let unwound3 = false;
+		try {
+			const _second: Bomb = { 0: 2 } satisfies Bomb;
+			{
+				let unwound2 = false;
+				try {
+					const _third: Bomb = { 0: 3 } satisfies Bomb;
+					{
+						let unwound = false;
+						try {
+							panicArguments(Fmt.compose(["first panic"], [], []));
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue0(_third);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue0(_third);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue0(_second);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue0(_second);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue0(_first);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue0(_first);
+			}
+		}
+	}
+}
+Process.run(main);

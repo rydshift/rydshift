@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Bool, Str, Fmt, Closure, format, print, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panic, unwinding, Option, Result, ref, RefRecord } from "@rydshift/mirror";
+import { U32, Usize, Bool, Str, Fmt, Closure, print, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, Option, Result, ref, RefRecord } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -1307,7 +1307,7 @@ export function panicCaseMapPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return value;
 			}, (): void => {
@@ -1381,7 +1381,7 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 										precision: null,
 										debugHex: null
 									}]);
-									panic(format(v));
+									panicArguments(v);
 								}
 								return value;
 							}, (): void => {

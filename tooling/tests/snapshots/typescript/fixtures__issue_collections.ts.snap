@@ -448,13 +448,15 @@ export function main(): undefined {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(&str, i32)"
+		name: "(&str, i32)",
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0"
 	}, HashMap.WIDE);
 	const sortedMap: BTreeMap<string, number> = Iter.collectBTreeMap(HashMap.iter(fromMap), Str.Ord, Str.PartialEq, {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(&str, i32)"
+		name: "(&str, i32)",
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0"
 	});
 	let v24!: Arguments;
 	const args47: [BTreeMap<string, number>] = [sortedMap] satisfies [BTreeMap<string, number>];
@@ -475,7 +477,8 @@ export function main(): undefined {
 		size: 40,
 		copy: false,
 		freeze: true,
-		name: "(&str, alloc::vec::Vec<i32>)"
+		name: "(&str, alloc::vec::Vec<i32>)",
+		identity: "e2ccf6f0e2cf7b064e9ff73a2f781c62"
 	}, HashMap.WIDE) satisfies HashMap<string, number[], RandomState>;
 	Vec.push(HashMap.orDefaultValue(HashMap.entry(vectorMap, "items"), Vec.Default<number>()), 3);
 	let v25!: Arguments;
@@ -497,7 +500,8 @@ export function main(): undefined {
 		size: 40,
 		copy: false,
 		freeze: true,
-		name: "(&str, alloc::string::String)"
+		name: "(&str, alloc::string::String)",
+		identity: "e0f0da280f807981fe56ecc912a3ace6"
 	}, HashMap.WIDE) satisfies HashMap<string, string, RandomState>;
 	const string_: Ref<string> = HashMap.orDefault(HashMap.entry(stringMap, "text"), Str.Default);
 	string_.v = Str.pushStr(string_.v, "hello");
@@ -520,7 +524,8 @@ export function main(): undefined {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(&str, i32)"
+		name: "(&str, i32)",
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0"
 	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
 	const place: Ref<number> = HashMap.orDefault(HashMap.entry(numberMap, "count"), I32.Default);
 	place.v = I32.add(place.v, 2);
@@ -543,14 +548,16 @@ export function main(): undefined {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(&str, i32)"
+		name: "(&str, i32)",
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0"
 	}, HashMap.WIDE);
 	let consumedPairs: [string, number][] = Iter.collectVec(HashMap.iter(consumed));
 	Vec.sort(consumedPairs, Tuple.PartialOrd<[string, number]>([Str.PartialOrd, I32.PartialOrd]), {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(&str, i32)"
+		name: "(&str, i32)",
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0"
 	});
 	let v28!: Arguments;
 	const args55: [[string, number][]] = [consumedPairs] satisfies [[string, number][]];

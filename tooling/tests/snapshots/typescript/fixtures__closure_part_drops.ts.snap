@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Usize, Str, Fmt, Closure, format, print, panic, unwinding, continued, continueUnwinding } from "@rydshift/mirror";
+import { Usize, Str, Fmt, Closure, print, panicArguments, unwinding, continued, continueUnwinding } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -602,7 +602,7 @@ export function panicCaseClosurePanics(): undefined {
 			const fail: () => undefined = Closure.owning((): undefined => {
 				const first: Noisy = pair3;
 				if (!Str.isEmpty(first[0])) {
-					panic(format(Fmt.compose(["closure panics"], [], [])));
+					panicArguments(Fmt.compose(["closure panics"], [], []));
 				}
 			}, (): void => {
 				if (owned) {

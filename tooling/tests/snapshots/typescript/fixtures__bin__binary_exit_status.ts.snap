@@ -1,0 +1,9 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Fmt, print, Io, Process } from "@rydshift/mirror";
+function main(): undefined {
+	print(Fmt.compose(["exiting with seven\n"], [], []));
+	Io.exit(7);
+}
+Process.run(main);

@@ -129,7 +129,8 @@ export function panicCaseMapIndex(): undefined {
 		size: 32,
 		copy: false,
 		freeze: true,
-		name: "(alloc::string::String, u32)"
+		name: "(alloc::string::String, u32)",
+		identity: "3540f2fae29374885fd882e7c25a0d8f"
 	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
 	HashMap.insert(map, Fmt.display("present", Str.Display.fmt), 1);
 	let v!: Arguments;
@@ -156,7 +157,8 @@ export function panicCaseBtreeIndex(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "(u32, u32)"
+		name: "(u32, u32)",
+		identity: "92de6572f8073b9fca574f34de45756d"
 	});
 	let v!: Arguments;
 	const args: [number] = [BTreeMap.index(map, 7)] satisfies [number];

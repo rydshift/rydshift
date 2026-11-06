@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, Bool, Fmt, format, print, Vec, some, panic, unwinding, continued, continueUnwinding, Option, Range, HashMap, BTreeMap, Iter, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Range, HashMap, BTreeMap, Iter, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, VecDeque, Peekable, ArrayIter, MapIter, FilterIter, ZipIter, ChainIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, InspectIter, FuseIter } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -1809,7 +1809,8 @@ function collections(): undefined {
 				size: 2,
 				copy: false,
 				freeze: true,
-				name: "(u8, fixtures::iterator_adapter_drops::Noisy)"
+				name: "(u8, fixtures::iterator_adapter_drops::Noisy)",
+				identity: "00022d843edf853a8010a845daf03bfa"
 			}, { value: dropGlue0 });
 			let live2 = true;
 			{
@@ -1913,7 +1914,8 @@ function collections(): undefined {
 						size: 2,
 						copy: false,
 						freeze: true,
-						name: "(u8, fixtures::iterator_adapter_drops::Noisy)"
+						name: "(u8, fixtures::iterator_adapter_drops::Noisy)",
+						identity: "00022d843edf853a8010a845daf03bfa"
 					}, { value: dropGlue0 });
 					let live3 = true;
 					{
@@ -1946,7 +1948,8 @@ function collections(): undefined {
 								size: 2,
 								copy: false,
 								freeze: true,
-								name: "(u8, fixtures::iterator_adapter_drops::Noisy)"
+								name: "(u8, fixtures::iterator_adapter_drops::Noisy)",
+								identity: "00022d843edf853a8010a845daf03bfa"
 							}, HashMap.WIDE, { value: dropGlue0 });
 							let live4 = true;
 							{
@@ -1973,7 +1976,8 @@ function collections(): undefined {
 										size: 8,
 										copy: false,
 										freeze: true,
-										name: "(i32, fixtures::iterator_adapter_drops::Noisy)"
+										name: "(i32, fixtures::iterator_adapter_drops::Noisy)",
+										identity: "f5af6948ccd4bf4e126c32a263b6b110"
 									}, HashMap.WIDE, { value: dropGlue0 }));
 									let taken3 = 0;
 									{
@@ -2295,7 +2299,7 @@ export function panicCaseAdapterClosurePanics(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							panic(format(v));
+							panicArguments(v);
 						}
 						const s: number = noisy2[0];
 						live = false;
@@ -2470,7 +2474,7 @@ export function panicCaseFilterClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return b;
 			};
@@ -2566,7 +2570,7 @@ export function panicCaseTakeWhileClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return b;
 			};
@@ -2662,7 +2666,7 @@ export function panicCaseSkipWhileClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return b;
 			};
@@ -2757,7 +2761,7 @@ export function panicCaseInspectClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 			};
 			live = false;
@@ -2853,7 +2857,7 @@ export function panicCaseFindClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return b;
 			}, dropGlue0);
@@ -2932,7 +2936,7 @@ export function panicCaseForEachClosurePanics(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							panic(format(v));
+							panicArguments(v);
 						}
 					} catch (thrown) {
 						unwound = true;
@@ -2993,7 +2997,7 @@ export function panicCaseFoldClosurePanics(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							panic(format(v));
+							panicArguments(v);
 						}
 						return U8.Add.add(total, noisy2[0]);
 					} catch (thrown) {
@@ -3081,7 +3085,7 @@ export function panicCaseMaxByClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return U8.Ord.cmp(left[0], right[0]);
 			};
@@ -3158,7 +3162,7 @@ export function panicCaseMaxByKeyClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return noisy2[0];
 			};
@@ -3235,7 +3239,7 @@ export function panicCasePartitionClosurePanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panic(format(v));
+					panicArguments(v);
 				}
 				return U8.PartialEq.eq(U8.rem(noisy2[0], 2), 0);
 			};
@@ -3378,7 +3382,7 @@ export function panicCaseNextIfClosurePanics(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							panic(format(v2));
+							panicArguments(v2);
 						}
 						return b;
 					});

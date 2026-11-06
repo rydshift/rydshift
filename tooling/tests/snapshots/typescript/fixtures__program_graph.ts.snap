@@ -30,7 +30,8 @@ const Graph = {
 				size: 16,
 				copy: true,
 				freeze: true,
-				name: "(usize, u64)"
+				name: "(usize, u64)",
+				identity: "2214f9cbb11110bbb5be60764f2d05b6"
 			});
 		}
 		return { adjacency } satisfies Graph;
@@ -264,7 +265,8 @@ const UnionFind = {
 			size: 24,
 			copy: false,
 			freeze: true,
-			name: "alloc::vec::Vec<usize>"
+			name: "alloc::vec::Vec<usize>",
+			identity: "e15ea1fc96db486505d63f921f478d05"
 		});
 		return groups;
 	}
@@ -312,7 +314,8 @@ function minimumSpanningForest(nodeCount: number, edges: [number, number, bigint
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(usize, usize, u64)"
+		name: "(usize, usize, u64)",
+		identity: "f99998bcce3b1af96eb5168b0452fb22"
 	});
 	let sets: UnionFind = UnionFind.make(nodeCount);
 	let chosen: [number, number, bigint][] = Vec.new() satisfies [number, number, bigint][];

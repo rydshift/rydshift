@@ -184,6 +184,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.cow_from(source, arguments, span);
             }
         }
+        // An `AssertUnwindSafe` holds its value at `0`.
+        if let Type::Std(StdType::AssertUnwindSafe, _) = proof.trait_ref.self_ty.peel_references()
+            && method == StdTraitMethodName::Deref
+        {
+            return match self.operands(arguments).into_iter().next() {
+                Some(wrapper) => self.js.member(wrapper, "0"),
+                None => self.rejected(span, "rydshift: `deref` without its `AssertUnwindSafe`"),
+            };
+        }
         let item = match method {
             StdTraitMethodName::From => from_item(&proof.trait_ref.self_ty),
             StdTraitMethodName::Deref => deref_item(&proof.trait_ref.self_ty, self.index),

@@ -31,6 +31,7 @@ mod slices;
 mod std_traits;
 mod string;
 mod traits;
+mod unwind;
 pub(crate) mod vec;
 mod views;
 mod writes;

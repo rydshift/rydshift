@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, Fmt, format, print, Vec, Mem, some, panic, unwinding, continued, continueUnwinding, Option, RangeFrom, ref, deref, RefCell, BorrowRef, BorrowRefMut, HashMap, Reverse } from "@rydshift/mirror";
+import { I32, U8, Usize, Fmt, print, Vec, Mem, some, panicArguments, unwinding, continued, continueUnwinding, Option, RangeFrom, ref, deref, RefCell, BorrowRef, BorrowRefMut, HashMap, Reverse } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, RandomState } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -253,7 +253,7 @@ export function drop_2(self: Fragile): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panic(format(v2));
+		panicArguments(v2);
 	}
 }
 type FragileHolder = {
@@ -388,7 +388,7 @@ function refused(value: number): Noisy {
 			precision: null,
 			debugHex: null
 		}]);
-		panic(format(v));
+		panicArguments(v);
 	}
 	return { 0: value } satisfies Noisy;
 }
@@ -1387,7 +1387,8 @@ export function main(): undefined {
 																				size: 8,
 																				copy: false,
 																				freeze: true,
-																				name: "(i32, fixtures::drop_assignments::Noisy)"
+																				name: "(i32, fixtures::drop_assignments::Noisy)",
+																				identity: "6ff4a5284b3e7d747aeb70525eb4a45f"
 																			}, HashMap.WIDE, { value: dropGlue0 });
 																			let live24 = true;
 																			{

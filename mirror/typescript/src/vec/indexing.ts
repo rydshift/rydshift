@@ -4,7 +4,7 @@ import { some } from "../option/option.ts";
 import type { Ref } from "../lang/ref.ts";
 import { indexRef } from "../lang/ref.ts";
 import { hasElement } from "./element.ts";
-import { panic } from "../lang/panic.ts";
+import { LITERAL, panic } from "../lang/panic.ts";
 import { type Access, type ArrayIter, Iter } from "../iter/iter.ts";
 import { SliceMut } from "./slice-mut.ts";
 import { of } from "../iter/sources.ts";
@@ -212,7 +212,7 @@ export function intoIter<T>(
 
 export function splitAt<T>(values: Slice<T>, middle: number): [T[], T[]] {
   const array = arrayOf(values);
-  if (middle > array.length) panic(`mid > len`);
+  if (middle > array.length) panic(`mid > len`, LITERAL);
   return [array.slice(0, middle), array.slice(middle)];
 }
 
@@ -220,7 +220,7 @@ export function splitAtMut<T>(
   values: T[] | SliceMut<T>,
   middle: number,
 ): [SliceMut<T>, SliceMut<T>] {
-  if (middle > length(values)) panic(`mid > len`);
+  if (middle > length(values)) panic(`mid > len`, LITERAL);
   return [
     sliceMut(values, 0, middle),
     sliceMut(values, middle, length(values)),
@@ -334,7 +334,7 @@ export function cloneFromSlice<T>(
 /** `chunks_mut`: windows of `size` elements that each change the slice in place, the last
  * shorter where the length is not a multiple. */
 export function chunksMut<T>(values: T[] | SliceMut<T>, size: number): ArrayIter<SliceMut<T>> {
-  if (size === 0) panic("chunk size must be non-zero");
+  if (size === 0) panic("chunk size must be non-zero", LITERAL);
   const result: SliceMut<T>[] = [];
   const total = length(values);
   for (let start = 0; start < total; start += size) {

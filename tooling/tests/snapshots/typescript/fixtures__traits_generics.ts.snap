@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U8, Usize, F64, Bool, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, some, panic, unwinding, RangeFrom, deref, Ordering } from "@rydshift/mirror";
+import { I32, Isize, U8, Usize, F64, Bool, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, some, panic, LITERAL, unwinding, RangeFrom, deref, Ordering } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
 function dropGlue0(value: Dyn<{
 	"area"(arg0: unknown): number;
@@ -507,7 +507,7 @@ export function cmp(self: Ranked, other: Ranked): OrderingType {
 		matched = true;
 		return cmp3;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl28 = { cmp: (arg0: Ranked, arg1: Ranked) => {
 	return cmp(arg0, arg1);
@@ -542,7 +542,7 @@ export function fmt5(self: Priority, f: Formatter): Result<undefined, FmtError> 
 		v = "High";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -1141,7 +1141,8 @@ export function main(): undefined {
 				size: 32,
 				copy: false,
 				freeze: true,
-				name: "fixtures::traits_generics::Ranked"
+				name: "fixtures::traits_generics::Ranked",
+				identity: "2710fd913636c60b705e9bf22c285a9c"
 			});
 			loop4: for (const item4 of ranked) {
 				const item5: Ranked = item4;

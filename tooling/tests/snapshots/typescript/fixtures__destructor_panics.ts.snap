@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Fmt, format, print, Vec, panic, unwinding, continued, continueUnwinding, Range, BTreeMap, Iter } from "@rydshift/mirror";
+import { I32, U32, Fmt, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Range, BTreeMap, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, VecDeque } from "@rydshift/mirror";
 function dropGlue0(value: Bomb): void {
 	drop(value);
@@ -107,7 +107,7 @@ export function drop(self: Bomb): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panic(format(v2));
+		panicArguments(v2);
 	}
 }
 function bomb(name: number): Bomb {
@@ -131,7 +131,7 @@ type Guarded = {
 };
 export function drop_2(self: Guarded): undefined {
 	print(Fmt.compose(["drop guarded\n"], [], []));
-	panic(format(Fmt.compose(["guarded"], [], [])));
+	panicArguments(Fmt.compose(["guarded"], [], []));
 }
 export function main(): undefined {
 	let tmp!: Bomb | undefined;
@@ -413,7 +413,8 @@ export function panicCaseEntryPanics(): undefined {
 		size: 12,
 		copy: false,
 		freeze: true,
-		name: "(i32, fixtures::destructor_panics::Bomb)"
+		name: "(i32, fixtures::destructor_panics::Bomb)",
+		identity: "57cb1a54e2809619e28a9eccac3dd49e"
 	}, { value: dropGlue0 });
 	{
 		let unwound3 = false;
@@ -484,7 +485,7 @@ export function panicCaseCollectPanics(): undefined {
 				precision: null,
 				debugHex: null
 			}]);
-			panic(format(v));
+			panicArguments(v);
 		}
 		return quiet(name);
 	}), dropGlue0);
@@ -522,7 +523,7 @@ export function panicCaseCollectDequePanics(): undefined {
 				precision: null,
 				debugHex: null
 			}]);
-			panic(format(v));
+			panicArguments(v);
 		}
 		return quiet(name);
 	}), dropGlue0);
@@ -556,7 +557,7 @@ export function panicCaseDestructorPanicsWhileUnwinding(): undefined {
 					{
 						let unwound = false;
 						try {
-							panic(format(Fmt.compose(["first panic"], [], [])));
+							panicArguments(Fmt.compose(["first panic"], [], []));
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Bool, Str, Fmt, print, Vec, Mem, unwrapSome, panic, unwinding, Tuple, ref, deref, asRef } from "@rydshift/mirror";
+import { I32, Bool, Str, Fmt, print, Vec, Mem, unwrapSome, panic, LITERAL, unwinding, Tuple, ref, deref, asRef } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
 export function bumpTwice<Self>(self: Self | Ref<Self>, dictionary1: {
 	"bump"(arg0: Self | Ref<Self>): undefined;
@@ -264,7 +264,7 @@ function setFirst<T>(items: T[] | SliceMut<T>, value: T, drop0?: (value: T) => v
 				matched = true;
 				return false;
 			}
-			return panic("internal error: entered unreachable code: no match arm matched");
+			return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {

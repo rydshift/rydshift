@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I64, Isize, U64, Usize, F64, Bool, Str, Fmt, Formatter, Dyn, Closure, format, print, Vec, ok, err, panic, unwinding, Option, Result, Tuple, Unit, deref, Iter } from "@rydshift/mirror";
+import { I64, Isize, U64, Usize, F64, Bool, Str, Fmt, Formatter, Dyn, Closure, format, print, Vec, ok, err, panic, panicArguments, LITERAL, unwinding, Option, Result, Tuple, Unit, deref, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
 function dropGlue0(value: AccountRule): void {
 	Closure.drop(value.check);
@@ -70,7 +70,7 @@ const Transaction = {
 			matched = true;
 			return I64.neg(cents2);
 		}
-		return panic("internal error: entered unreachable code: no match arm matched");
+		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	},
 	label: function(self: Transaction): string {
 		let v!: string;
@@ -90,7 +90,7 @@ const Transaction = {
 			v = reason;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		return v;
 	}
@@ -121,7 +121,7 @@ export function fmt(self: Transaction, f: Formatter): Result<undefined, FmtError
 		matched = true;
 		return Fmt.debugStructFieldsFinish(f, "Fee", ["cents", "reason"], [__self0_4, __self1_4], [I64.Debug, Str.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl0 = { fmt: (arg0: Transaction, arg1: Formatter) => {
 	return fmt(arg0, arg1);
@@ -168,7 +168,7 @@ export function clone(self: Transaction): Transaction {
 			reason: Str.Clone.clone(__self1_4)
 		} satisfies Transaction) as Transaction;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl1 = { clone: (arg0: Transaction) => {
 	return clone(arg0);
@@ -200,7 +200,7 @@ export function fmt2(self: BankError, f: Formatter): Result<undefined, FmtError>
 		matched = true;
 		return Formatter.writeStr(f, "BalanceOverflow");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl3 = { fmt: (arg0: BankError, arg1: Formatter) => {
 	return fmt2(arg0, arg1);
@@ -229,7 +229,7 @@ export function clone2(self: BankError): BankError {
 		matched = true;
 		return ({ tag: "BalanceOverflow" } satisfies BankError) as BankError;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl4 = { clone: (arg0: BankError) => {
 	return clone2(arg0);
@@ -262,7 +262,7 @@ export function eq(self: BankError, other: BankError): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		b = v;
 	}
@@ -335,7 +335,7 @@ export function fmt3(self: BankError, formatter: Formatter): Result<undefined, F
 		matched = true;
 		return Formatter.writeFmt(formatter, Fmt.compose(["balance arithmetic overflow"], [], []));
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl8 = { fmt: (arg0: BankError, arg1: Formatter) => {
 	return fmt3(arg0, arg1);
@@ -1495,7 +1495,7 @@ export function main(): undefined {
 								print(v7);
 							}
 							if (!matched) {
-								panic("internal error: entered unreachable code: no match arm matched");
+								panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 							}
 						}
 					}
@@ -1661,5 +1661,5 @@ export function panicCaseOverdraw(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panic(format(v));
+	panicArguments(v);
 }

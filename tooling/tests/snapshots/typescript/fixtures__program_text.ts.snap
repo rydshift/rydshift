@@ -71,7 +71,8 @@ const TextStats = {
 			size: 24,
 			copy: true,
 			freeze: true,
-			name: "(&str, usize)"
+			name: "(&str, usize)",
+			identity: "a50841467abcb5670c8abe4e3b89b2e2"
 		});
 		return words;
 	}
@@ -199,7 +200,8 @@ export function default_(): TextStats {
 			size: 32,
 			copy: false,
 			freeze: true,
-			name: "(alloc::string::String, usize)"
+			name: "(alloc::string::String, usize)",
+			identity: "8520165dd78b244a1e6e808a89c5b167"
 		}, HashMap.WIDE).default() satisfies HashMap<string, number, RandomState>
 	} satisfies TextStats;
 }
@@ -455,7 +457,8 @@ function concordance(text: string): [string, number[]][] {
 		size: 48,
 		copy: false,
 		freeze: true,
-		name: "(alloc::string::String, alloc::vec::Vec<usize>)"
+		name: "(alloc::string::String, alloc::vec::Vec<usize>)",
+		identity: "d844f55acf059a49018b3015b5ad7aa2"
 	}, HashMap.WIDE) satisfies HashMap<string, number[], RandomState>;
 	loop: for (const item of Iter.enumerate(Str.lines(text))) {
 		const item2: [number, string] = item;
@@ -485,7 +488,8 @@ function concordance(text: string): [string, number[]][] {
 		size: 48,
 		copy: false,
 		freeze: true,
-		name: "(alloc::string::String, alloc::vec::Vec<usize>)"
+		name: "(alloc::string::String, alloc::vec::Vec<usize>)",
+		identity: "d844f55acf059a49018b3015b5ad7aa2"
 	});
 	return rows;
 }

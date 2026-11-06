@@ -217,7 +217,8 @@ export function main(): undefined {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(&str, i32)"
+		name: "(&str, i32)",
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0"
 	});
 	let v3!: Arguments;
 	const args5: [[string, number][]] = [Iter.collectVec(Iter.map(BTreeMap.range(scores, RangeInclusive.bounds("ben", "dia"), Str.PartialOrd, Str.PartialEq), (parameter: [string, number]): [string, number] => {
@@ -309,7 +310,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	});
 	const odd: BTreeSet<number> = Iter.collectBTreeSet(Vec.intoIter([
 		1,
@@ -321,7 +323,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	});
 	let v6!: Arguments;
 	const args11: [number[]] = [Iter.collectVec(Iter.copied(BTreeSet.union(primes, odd)))] satisfies [number[]];
@@ -388,7 +391,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	}), primes), BTreeSet.isSubset(primes, odd)] satisfies [boolean, boolean];
 	const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt), Fmt.arg(args19[1], Bool.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
@@ -425,13 +429,15 @@ export function main(): undefined {
 		size: 16,
 		copy: true,
 		freeze: true,
-		name: "&str"
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c"
 	}, HashMap.WIDE);
 	const right: HashSet<string, RandomState> = Iter.collectHashSet(Vec.intoIter(["green", "yellow"] satisfies string[], void 0, "positional"), Str.Hash, Str.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 16,
 		copy: true,
 		freeze: true,
-		name: "&str"
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c"
 	}, HashMap.WIDE);
 	let hashUnion: string[] = Iter.collectVec(Iter.copied(HashSet.union(left, right)));
 	let hashIntersection: string[] = Iter.collectVec(Iter.copied(HashSet.intersection(left, right)));
@@ -441,25 +447,29 @@ export function main(): undefined {
 		size: 16,
 		copy: true,
 		freeze: true,
-		name: "&str"
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c"
 	});
 	Vec.sortUnstable(hashIntersection, Str.PartialOrd, {
 		size: 16,
 		copy: true,
 		freeze: true,
-		name: "&str"
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c"
 	});
 	Vec.sortUnstable(hashDifference, Str.PartialOrd, {
 		size: 16,
 		copy: true,
 		freeze: true,
-		name: "&str"
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c"
 	});
 	Vec.sortUnstable(hashSymmetric, Str.PartialOrd, {
 		size: 16,
 		copy: true,
 		freeze: true,
-		name: "&str"
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c"
 	});
 	let v11!: Arguments;
 	const args21: [string[], string[], string[], string[]] = [
@@ -532,7 +542,8 @@ export function main(): undefined {
 		size: 16,
 		copy: true,
 		freeze: true,
-		name: "&str"
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c"
 	}, HashMap.WIDE), left)] satisfies [boolean];
 	const args24: Argument[] = [Fmt.arg(args23[0], Bool.Display.fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["hash subset ", "\n"], args24, [{
@@ -605,7 +616,8 @@ export function main(): undefined {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(&str, i32)"
+		name: "(&str, i32)",
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0"
 	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
 	loop: for (const item of [
 		"pear",
@@ -638,7 +650,8 @@ export function main(): undefined {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(&str, i32)"
+		name: "(&str, i32)",
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0"
 	});
 	let v15!: Arguments;
 	const args29: [BTreeMap<string, number>, BTreeMap<string, string[]>] = [orderedCounts, grouped] satisfies [BTreeMap<string, number>, BTreeMap<string, string[]>];
@@ -689,7 +702,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	});
 	Vec.reverse(numbers);
 	Vec.dedupByKey(numbers, (value10: Ref<number>): number => {
@@ -817,7 +831,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	});
 	let v21!: Arguments;
 	const args41: [Result<number, number>] = [Vec.binarySearchBy(sequence, (probe: number): OrderingType => {

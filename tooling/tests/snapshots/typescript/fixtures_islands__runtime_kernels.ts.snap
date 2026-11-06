@@ -37,6 +37,10 @@ function shown<
 }, dictionary3: {
 	readonly next: (iterator: Parameter1) => Option<T>;
 	readonly sizeHint?: ((iterator: Parameter1) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: Parameter1) => number) | undefined;
+	readonly last?: ((iterator: Parameter1) => Option<T>) | undefined;
+	readonly nth?: ((iterator: Parameter1, index: number) => Option<T>) | undefined;
+	"fold"?<Folded>(iterator: Parameter1, initial: Folded, folder: (accumulated: Folded, value: T) => Folded): Folded;
 } & {
 	readonly Item_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void, drop1?: (value: Parameter1) => void): string {

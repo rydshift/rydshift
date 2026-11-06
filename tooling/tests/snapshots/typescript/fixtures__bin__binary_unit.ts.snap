@@ -1,0 +1,9 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Fmt, print, Process } from "@rydshift/mirror";
+function main(): undefined {
+	print(Fmt.compose(["unit main\n"], [], []));
+	return;
+}
+Process.run(main);

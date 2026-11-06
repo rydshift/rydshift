@@ -263,9 +263,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::Reverse, CollectionMethod::New.as_str()),
                 values,
             ),
-            StdConstructor::AssertUnwindSafe => {
-                self.reject_untranslated(Untranslated::AssertUnwindSafe, span)
-            }
+            StdConstructor::AssertUnwindSafe => self.js.call(
+                self.runtime_member(
+                    RuntimeValue::AssertUnwindSafe,
+                    CollectionMethod::New.as_str(),
+                ),
+                values,
+            ),
             // Each is the integer it holds.
             StdConstructor::Wrapping | StdConstructor::Saturating => {
                 match values.into_iter().next() {

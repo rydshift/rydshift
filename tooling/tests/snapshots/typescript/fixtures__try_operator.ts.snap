@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I32, Isize, U8, U128, Str, Fmt, Formatter, format, print, some, ok, err, unwrapSome, panic, Option, Result, Tuple, ParseIntError } from "@rydshift/mirror";
+import { I8, I32, Isize, U8, U128, Str, Fmt, Formatter, format, print, some, ok, err, unwrapSome, panic, LITERAL, Option, Result, Tuple, ParseIntError } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
 export type MyError = "Parse" | "Negative";
 export function fmt(self: MyError, f: Formatter): Result<undefined, FmtError> {
@@ -17,7 +17,7 @@ export function fmt(self: MyError, f: Formatter): Result<undefined, FmtError> {
 		v = "Negative";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.writeStr(s, v);
 }

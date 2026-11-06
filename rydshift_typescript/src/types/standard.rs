@@ -257,7 +257,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     StdType::VecDeque => RuntimeType::VecDeque,
                     StdType::BinaryHeap => RuntimeType::BinaryHeap,
                     StdType::Reverse => RuntimeType::Reverse,
-                    StdType::AssertUnwindSafe => RuntimeType::Reverse,
+                    StdType::AssertUnwindSafe => RuntimeType::AssertUnwindSafe,
                     StdType::Rc => RuntimeType::Rc,
                     StdType::LocalKey => RuntimeType::LocalKey,
                     StdType::Option

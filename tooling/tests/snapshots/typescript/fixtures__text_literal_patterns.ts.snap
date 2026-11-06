@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Usize, Str, Fmt, print, some, panic } from "@rydshift/mirror";
+import { Usize, Str, Fmt, print, some, panic, LITERAL } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
 function classify(word: string): string {
 	let matched: boolean = false;
@@ -40,7 +40,7 @@ function classify(word: string): string {
 		matched = true;
 		return "other";
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function main(): undefined {
 	loop: for (const item of [
@@ -112,7 +112,7 @@ export function main(): undefined {
 		print(Fmt.compose(["something else\n"], [], []));
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched");
+		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	const maybe: Option<string> = some("y");
 	if (true && maybe !== null && maybe === "y") {

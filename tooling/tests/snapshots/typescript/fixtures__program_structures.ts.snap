@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, print, Vec, Cmp, some, unwrapSome, panic, unwinding, continued, continueUnwinding, Option, RangeInclusive, ref, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Iter } from "@rydshift/mirror";
+import { I32, Usize, Bool, Str, Fmt, print, Vec, Cmp, some, unwrapSome, panic, LITERAL, unwinding, continued, continueUnwinding, Option, RangeInclusive, ref, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, SortLayout } from "@rydshift/mirror";
 function dropGlue1<T>(value: TreeNode<T>, drop0?: (value: T) => void): void {
 	let failure!: unknown;
@@ -322,7 +322,7 @@ const SearchTree = {
 							return false;
 						}
 						if (!matched2) {
-							panic("internal error: entered unreachable code: no match arm matched");
+							panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 						}
 					}
 					if (!matched && true && link.v === null) {
@@ -339,7 +339,7 @@ const SearchTree = {
 						return true;
 					}
 					if (!matched) {
-						panic("internal error: entered unreachable code: no match arm matched");
+						panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 					}
 				}
 			} catch (thrown) {
@@ -774,7 +774,7 @@ function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 				}
 			}
 			if (!matched) {
-				panic("internal error: entered unreachable code: no match arm matched");
+				panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 			}
 			return true;
 		} catch (thrown5) {
@@ -1330,7 +1330,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "&i32"
+		name: "&i32",
+		identity: "bf167484bafeec4d8f7a3485d060b148"
 	})] satisfies [number[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["tree ", "\n"], args14, [{
@@ -1440,7 +1441,8 @@ export function main(): undefined {
 				size: 8,
 				copy: true,
 				freeze: true,
-				name: "&i32"
+				name: "&i32",
+				identity: "bf167484bafeec4d8f7a3485d060b148"
 			}),
 			value6
 		] satisfies [boolean, number[], number];

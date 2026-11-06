@@ -66,7 +66,8 @@ function groupedTotals(readings: Reading[]): [string, [number, number]][] {
 		size: 32,
 		copy: true,
 		freeze: true,
-		name: "(&str, (i32, usize))"
+		name: "(&str, (i32, usize))",
+		identity: "77e4423ec8736aa3a92a4cb74a6a658f"
 	}, HashMap.WIDE) satisfies HashMap<string, [number, number], RandomState>, (groups: HashMap<string, [number, number], RandomState>, reading: Reading): HashMap<string, [number, number], RandomState> => {
 		const entry: Ref<[number, number]> = HashMap.orDefault(HashMap.entry(groups, reading.station), Tuple.Default<[number, number]>([I32.Default, Usize.Default]));
 		const value: number = Iter.sum(Vec.iter(reading.values), I32);
@@ -87,7 +88,8 @@ function groupedTotals(readings: Reading[]): [string, [number, number]][] {
 		size: 32,
 		copy: true,
 		freeze: true,
-		name: "(&str, (i32, usize))"
+		name: "(&str, (i32, usize))",
+		identity: "77e4423ec8736aa3a92a4cb74a6a658f"
 	});
 	return sorted;
 }
@@ -193,7 +195,8 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 						size: 16,
 						copy: true,
 						freeze: true,
-						name: "(char, usize)"
+						name: "(char, usize)",
+						identity: "ad5d7edf824f5b7fca145670dc4c0f5f"
 					}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
 					s3 = (counts: HashMap<string, number, RandomState>, initial: string): HashMap<string, number, RandomState> => {
 						const place: Ref<number> = HashMap.orDefault(HashMap.entry(counts, initial), Usize.Default);
@@ -228,7 +231,8 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 				size: 16,
 				copy: true,
 				freeze: true,
-				name: "(char, usize)"
+				name: "(char, usize)",
+				identity: "ad5d7edf824f5b7fca145670dc4c0f5f"
 			});
 			return sorted;
 		} catch (thrown3) {
@@ -474,7 +478,8 @@ export function main(): undefined {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(&str, usize)"
+		name: "(&str, usize)",
+		identity: "a50841467abcb5670c8abe4e3b89b2e2"
 	}, HashMap.WIDE);
 	let lookupRows: [string, number][] = Iter.collectVec(HashMap.iter(lookup));
 	Vec.sortByKey(lookupRows, (parameter2: [string, number]): string => {
@@ -486,7 +491,8 @@ export function main(): undefined {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(&str, usize)"
+		name: "(&str, usize)",
+		identity: "a50841467abcb5670c8abe4e3b89b2e2"
 	});
 	let v10!: Arguments;
 	const args19: [[string, number][]] = [lookupRows] satisfies [[string, number][]];
@@ -614,7 +620,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "(i32, i32)"
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a"
 	})] satisfies [[number, number][]];
 	const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["pairs ", "\n"], args32, [{

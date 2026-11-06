@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I16, I32, I64, U8, U16, U32, U64, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, panic, unwinding, Option, ref, Ordering, HashMap, HashSet, Iter, RandomState } from "@rydshift/mirror";
+import { I8, I16, I32, I64, U8, U16, U32, U64, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, panic, LITERAL, unwinding, Option, ref, Ordering, HashMap, HashSet, Iter, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 type Counters = {
 	turns: number;
@@ -57,7 +57,7 @@ export function cmp(self: Counters, other: Counters): OrderingType {
 		matched = true;
 		return cmp2;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl8 = { cmp: (arg0: Counters, arg1: Counters) => {
 	return cmp(arg0, arg1);
@@ -640,7 +640,7 @@ function wrapping(): undefined {
 		print(v13);
 		return;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 function saturating(): undefined {
 	const big: number = 120;
@@ -1591,7 +1591,8 @@ function values(): undefined {
 		size: 1,
 		copy: true,
 		freeze: true,
-		name: "core::num::wrapping::Wrapping<u8>"
+		name: "core::num::wrapping::Wrapping<u8>",
+		identity: "cf98ebda108689027fa28fa26cb7a2d9"
 	});
 	let v!: Arguments;
 	const args: [number[]] = [sorted] satisfies [number[]];
@@ -1697,7 +1698,8 @@ function values(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "core::num::wrapping::Wrapping<u32>"
+		name: "core::num::wrapping::Wrapping<u32>",
+		identity: "18391995f9934e885a4466a1cc711528"
 	}, HashMap.WIDE);
 	let v4!: Arguments;
 	const args7: [number, boolean] = [HashSet.len(seen), HashSet.contains(seen, 2)] satisfies [number, boolean];

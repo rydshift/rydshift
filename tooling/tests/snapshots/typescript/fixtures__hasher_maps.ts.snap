@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U16, U32, U64, Usize, Bool, Str, Fmt, format, print, Vec, panic, unwinding, continued, continueUnwinding, Option, Tuple, Range, RefRecord, deref, HashMap, HashSet, Iter, Hasher, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import { U8, U16, U32, U64, Usize, Bool, Str, Fmt, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RefRecord, deref, HashMap, HashSet, Iter, Hasher, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, BuildHasher, SortLayout } from "@rydshift/mirror";
 function dropGlue0(value: Placed): void {
 	drop_2(value);
@@ -250,7 +250,7 @@ export function hash<H>(self: Placed, state: Hasher, drop0?: (value: H) => void)
 			precision: null,
 			debugHex: null
 		}]);
-		panic(format(v));
+		panicArguments(v);
 	}
 	Hasher.writeU64(state, self.at);
 	return;
@@ -328,7 +328,8 @@ function sipped(): undefined {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(u32, &str)"
+		name: "(u32, &str)",
+		identity: "1c73d9b6082ef1da2486731788e6f7a8"
 	}, HashMap.WIDE).default() satisfies HashMap<number, string, BuildHasherDefault>;
 	let v!: Arguments;
 	const args: [number, number] = [HashMap.len(map), HashMap.capacity(map)] satisfies [number, number];
@@ -368,7 +369,8 @@ function sipped(): undefined {
 				size: 4,
 				copy: true,
 				freeze: true,
-				name: "u32"
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1"
 			})] satisfies [number, number[]];
 			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 			v2 = Fmt.compose([
@@ -461,7 +463,8 @@ function sipped(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "u32"
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1"
 	}), HashMap.capacity(map)] satisfies [number[], number];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args9[1], Usize.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
@@ -552,12 +555,14 @@ function sipped(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "u32"
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1"
 	}), order<number, string, BuildHasherDefault>(map, U32.Clone, U32.Clone, {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "u32"
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1"
 	}))] satisfies [boolean, boolean];
 	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Display.fmt), Fmt.arg(args13[1], Bool.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
@@ -594,7 +599,8 @@ function sipped(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "(u32, u32)"
+		name: "(u32, u32)",
+		identity: "92de6572f8073b9fca574f34de45756d"
 	}, HashMap.WIDE);
 	let v8!: Arguments;
 	const args15: [HashMap<number, number, BuildHasherDefault>] = [gathered] satisfies [HashMap<number, number, BuildHasherDefault>];
@@ -617,7 +623,8 @@ function sipped(): undefined {
 		size: 16,
 		copy: true,
 		freeze: true,
-		name: "&str"
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c"
 	}, HashMap.WIDE).default() satisfies HashSet<string, BuildHasherDefault>;
 	HashSet.extend(set, [
 		"one",
@@ -667,7 +674,8 @@ function sipped(): undefined {
 		size: 16,
 		copy: true,
 		freeze: true,
-		name: "&str"
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c"
 	}, HashMap.WIDE);
 	let v10!: Arguments;
 	const args19: [string[], string[]] = [Iter.collectVec(HashSet.intersection(set, other)), Iter.collectVec(HashSet.difference(set, other))] satisfies [string[], string[]];
@@ -705,7 +713,8 @@ function seeded(): undefined {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(&str, usize)"
+		name: "(&str, usize)",
+		identity: "a50841467abcb5670c8abe4e3b89b2e2"
 	}, HashMap.WIDE);
 	loop: for (const item of [
 		"alpha",
@@ -750,7 +759,8 @@ function seeded(): undefined {
 		size: 2,
 		copy: true,
 		freeze: true,
-		name: "(u16, ())"
+		name: "(u16, ())",
+		identity: "e5019a19a59caba5149bea45a035649c"
 	}, HashMap.WIDE);
 	let v2!: Arguments;
 	const args3: [number] = [HashMap.capacity(sized)] satisfies [number];
@@ -885,7 +895,8 @@ function tombstoned(id: number): HashMap<Placed, number, BuildHasherDefault> {
 		size: 24,
 		copy: false,
 		freeze: true,
-		name: "(fixtures::hasher_maps::Placed, u32)"
+		name: "(fixtures::hasher_maps::Placed, u32)",
+		identity: "e603371c6f7fbc2c36c18ea206961b07"
 	}, HashMap.WIDE).default() satisfies HashMap<Placed, number, BuildHasherDefault>;
 	let live = true;
 	{
@@ -1112,7 +1123,8 @@ function tombstones(): undefined {
 				size: 16,
 				copy: false,
 				freeze: true,
-				name: "(fixtures::hasher_maps::Placed, ())"
+				name: "(fixtures::hasher_maps::Placed, ())",
+				identity: "8d896917f2ee198c5de7ed2a1e9e0f25"
 			}, HashMap.WIDE).default() satisfies HashMap<Placed, undefined, BuildHasherDefault>;
 			{
 				let unwound2 = false;
@@ -1236,7 +1248,8 @@ function announced(): undefined {
 		size: 16,
 		copy: false,
 		freeze: true,
-		name: "(fixtures::hasher_maps::Placed, ())"
+		name: "(fixtures::hasher_maps::Placed, ())",
+		identity: "8d896917f2ee198c5de7ed2a1e9e0f25"
 	}, HashMap.WIDE);
 	{
 		let unwound = false;
@@ -1285,7 +1298,8 @@ function announced(): undefined {
 		size: 1,
 		copy: true,
 		freeze: true,
-		name: "u8"
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25"
 	}, HashMap.WIDE);
 	let live = true;
 	{
@@ -1323,7 +1337,8 @@ function announced(): undefined {
 				size: 16,
 				copy: false,
 				freeze: true,
-				name: "(fixtures::hasher_maps::Placed, ())"
+				name: "(fixtures::hasher_maps::Placed, ())",
+				identity: "8d896917f2ee198c5de7ed2a1e9e0f25"
 			}, HashMap.WIDE).default() satisfies HashMap<Placed, undefined, BuildHasherDefault>;
 			let live2 = true;
 			{
@@ -1450,7 +1465,8 @@ function emptyLookups(): undefined {
 		size: 24,
 		copy: false,
 		freeze: true,
-		name: "(fixtures::hasher_maps::Placed, u32)"
+		name: "(fixtures::hasher_maps::Placed, u32)",
+		identity: "e603371c6f7fbc2c36c18ea206961b07"
 	}, HashMap.WIDE).default() satisfies HashMap<Placed, number, BuildHasherDefault>;
 	{
 		let unwound3 = false;
@@ -1638,7 +1654,8 @@ function made<S>(dictionary1: BuildHasher<S>, dictionary2: {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "(u32, u32)"
+		name: "(u32, u32)",
+		identity: "92de6572f8073b9fca574f34de45756d"
 	}, HashMap.WIDE).default() satisfies HashMap<number, number, S>;
 	let live = true;
 	{
@@ -1674,7 +1691,8 @@ function longRun(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "(u32, u32)"
+		name: "(u32, u32)",
+		identity: "92de6572f8073b9fca574f34de45756d"
 	}, HashMap.WIDE).default() satisfies HashMap<number, number, BuildHasherDefault>;
 	let placing: HashMap<number, number, BuildHasherDefault> = HashMap.Default<number, number, BuildHasherDefault>(BuildHasherDefault.Default, U32.Hash, U32.PartialEq, BuildHasherDefault.BuildHasher(() => {
 		return Hasher.of(impl0.default(), impl1);
@@ -1682,7 +1700,8 @@ function longRun(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "(u32, u32)"
+		name: "(u32, u32)",
+		identity: "92de6572f8073b9fca574f34de45756d"
 	}, HashMap.WIDE).default() satisfies HashMap<number, number, BuildHasherDefault>;
 	let state: number = 12345;
 	loop: for (const item of Range.new(0, 4e3)) {
@@ -1809,7 +1828,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "u32"
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1"
 	})] satisfies [number[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
@@ -1886,7 +1906,8 @@ export function panicCaseResize(): undefined {
 		size: 24,
 		copy: false,
 		freeze: true,
-		name: "(fixtures::hasher_maps::Placed, u32)"
+		name: "(fixtures::hasher_maps::Placed, u32)",
+		identity: "e603371c6f7fbc2c36c18ea206961b07"
 	}, HashMap.WIDE).default() satisfies HashMap<Placed, number, BuildHasherDefault>;
 	{
 		let unwound = false;
@@ -1926,7 +1947,8 @@ export function panicCaseClear(): undefined {
 		size: 8,
 		copy: false,
 		freeze: true,
-		name: "(u32, fixtures::hasher_maps::panic_case_clear::Loud)"
+		name: "(u32, fixtures::hasher_maps::panic_case_clear::Loud)",
+		identity: "93b64aa225933ed870b433cf77e7f65c"
 	}, HashMap.WIDE).default() satisfies HashMap<number, Loud, BuildHasherDefault>;
 	{
 		let unwound2 = false;
@@ -1961,7 +1983,8 @@ export function panicCaseClear(): undefined {
 				size: 4,
 				copy: true,
 				freeze: true,
-				name: "u32"
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1"
 			}, dropGlue8)] satisfies [number[]];
 			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
@@ -2011,6 +2034,6 @@ export function drop_3(self: Loud): undefined {
 	}]);
 	print(v);
 	if (U32.PartialEq.eq(self[0], 4)) {
-		panic(format(Fmt.compose(["drop 4 panics"], [], [])));
+		panicArguments(Fmt.compose(["drop 4 panics"], [], []));
 	}
 }

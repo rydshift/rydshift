@@ -1,5 +1,5 @@
 import { Hasher, writeIsize as writeIsizeHasher } from "../hash/hash.ts";
-import { panic, withCleanup } from "../lang/panic.ts";
+import { LITERAL, panic, withCleanup } from "../lang/panic.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
 import { calledOnce } from "../lang/called-once.ts";
 import { type Ref, ref } from "../lang/ref.ts";
@@ -46,7 +46,7 @@ export function unwrapSome<T>(present: Option<T>): T;
 export function unwrapSome<O extends Option<unknown>>(present: O): Payload<O>;
 export function unwrapSome(present: unknown): unknown {
 	if (present === null) {
-		return panic("called `Option::unwrap()` on a `None` value");
+		return panic("called `Option::unwrap()` on a `None` value", LITERAL);
 	}
 	return present instanceof Some ? present.value : present;
 }

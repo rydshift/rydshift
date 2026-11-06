@@ -19,7 +19,6 @@ use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::iterator::IterMethod;
 use super::super::types::boxed_mutable_reference;
 use crate::index::CrateIndex;
-use crate::untranslated::Untranslated;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The glue a keyed collection `output` built from values drops the values with that an
@@ -184,7 +183,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 );
             }
             CollectionFunction::AssertUnwindSafeNew => {
-                return self.reject_untranslated(Untranslated::AssertUnwindSafe, span);
+                return self.js.call(
+                    self.runtime_member(
+                        RuntimeValue::AssertUnwindSafe,
+                        CollectionMethod::New.as_str(),
+                    ),
+                    values,
+                );
             }
             // A heap's guard: its greatest taken out, which a comparison that panics drops by the
             // element's glue, or sifted down while the guard lives.

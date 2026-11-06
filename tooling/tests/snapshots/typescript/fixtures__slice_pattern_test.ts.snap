@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Str, Fmt, format, print, Vec, panic } from "@rydshift/mirror";
+import { I32, Usize, Str, Fmt, format, print, Vec, panic, LITERAL } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 export function testSlicePatterns(arr: number[]): string {
 	let matched: boolean = false;
@@ -103,7 +103,7 @@ export function testSlicePatterns(arr: number[]): string {
 		v5 = format(v6);
 		return v5;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function testSliceFirstLast(arr: number[]): string {
 	let matched: boolean = false;
@@ -168,7 +168,7 @@ export function testSliceFirstLast(arr: number[]): string {
 		matched = true;
 		return Fmt.display("empty", Str.Display.fmt);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function main(): undefined {
 	const a: number[] = [

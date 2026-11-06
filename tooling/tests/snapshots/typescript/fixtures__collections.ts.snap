@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, Bool, Str, Fmt, print, Vec, some, panic, Option, Result, Tuple, RangeInclusive, Range, Ordering, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Str, Fmt, print, Vec, some, panic, LITERAL, Option, Result, Tuple, RangeInclusive, Range, Ordering, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 export type Key = {
 	group: number;
@@ -50,7 +50,7 @@ export function cmp(self: Key, other: Key): OrderingType {
 		matched = true;
 		return cmp2;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl6 = { cmp: (arg0: Key, arg1: Key) => {
 	return cmp(arg0, arg1);
@@ -105,7 +105,8 @@ export function wordCounts(text: string): [string, number][] {
 		size: 32,
 		copy: false,
 		freeze: true,
-		name: "(alloc::string::String, i32)"
+		name: "(alloc::string::String, i32)",
+		identity: "357aba87ccf40fd77864bef27d0ea6ed"
 	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
 	loop: for (const item of Str.splitWhitespace(text)) {
 		const word: string = item;
@@ -121,7 +122,8 @@ export function wordCounts(text: string): [string, number][] {
 		size: 32,
 		copy: false,
 		freeze: true,
-		name: "(alloc::string::String, i32)"
+		name: "(alloc::string::String, i32)",
+		identity: "357aba87ccf40fd77864bef27d0ea6ed"
 	});
 	return pairs;
 }
@@ -251,7 +253,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	});
 	let v6!: Arguments;
 	const args11: [number[]] = [sorted] satisfies [number[]];
@@ -274,7 +277,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	});
 	let v7!: Arguments;
 	const args13: [number[]] = [sorted] satisfies [number[]];
@@ -302,7 +306,8 @@ export function main(): undefined {
 		size: 16,
 		copy: true,
 		freeze: true,
-		name: "&str"
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c"
 	});
 	let v8!: Arguments;
 	const args15: [string[]] = [keyed] satisfies [string[]];
@@ -329,7 +334,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	});
 	let v9!: Arguments;
 	const args17: [number[]] = [unstable] satisfies [number[]];
@@ -592,7 +598,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	});
 	let v21!: Arguments;
 	const args41: [number[]] = [mutableSlice] satisfies [number[]];
@@ -628,7 +635,8 @@ export function main(): undefined {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(&str, i32)"
+		name: "(&str, i32)",
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0"
 	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
 	HashMap.insert(map, "a", 1);
 	HashMap.insert(map, "b", 2);
@@ -703,7 +711,8 @@ export function main(): undefined {
 		size: 40,
 		copy: false,
 		freeze: true,
-		name: "(&str, alloc::vec::Vec<i32>)"
+		name: "(&str, alloc::vec::Vec<i32>)",
+		identity: "e2ccf6f0e2cf7b064e9ff73a2f781c62"
 	}, HashMap.WIDE) satisfies HashMap<string, number[], RandomState>;
 	Vec.push(HashMap.orDefaultValue(HashMap.entry(defaultMap, "x"), Vec.Default<number>()), 3);
 	let v25!: Arguments;
@@ -725,7 +734,8 @@ export function main(): undefined {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "((i32, i32), &str)"
+		name: "((i32, i32), &str)",
+		identity: "5ff40e4bbac52971acc5e0632c8d8a82"
 	}, HashMap.WIDE) satisfies HashMap<[number, number], string, RandomState>;
 	HashMap.insert(tupleMap, [1, 2] satisfies [number, number], "point");
 	let v26!: Arguments;
@@ -747,7 +757,8 @@ export function main(): undefined {
 		size: 24,
 		copy: false,
 		freeze: true,
-		name: "(fixtures::collections::Key, &str)"
+		name: "(fixtures::collections::Key, &str)",
+		identity: "2c6ce92cbee2b736f03a302f7dc81b30"
 	}, HashMap.WIDE) satisfies HashMap<Key, string, RandomState>;
 	HashMap.insert(structMap, {
 		group: 1,
@@ -779,20 +790,23 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	}, HashMap.WIDE);
 	const right2: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter([3, 4] satisfies number[], void 0, "positional"), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	}, HashMap.WIDE);
 	let union: number[] = Iter.collectVec(Iter.copied(HashSet.union(left2, right2)));
 	Vec.sort(union, I32.PartialOrd, {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	});
 	let v28!: Arguments;
 	const args55: [number[]] = [union] satisfies [number[]];
@@ -814,7 +828,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	});
 	let v29!: Arguments;
 	const args57: [number[]] = [intersection] satisfies [number[]];
@@ -836,7 +851,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	});
 	let v30!: Arguments;
 	const args59: [number[]] = [difference] satisfies [number[]];
@@ -875,7 +891,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	}, HashMap.WIDE))] satisfies [boolean];
 	const args64: Argument[] = [Fmt.arg(args63[0], Bool.Debug.fmt)] satisfies Argument[];
 	v32 = Fmt.compose(["set disjoint = ", "\n"], args64, [{
@@ -961,7 +978,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	});
 	let v36!: Arguments;
 	const args71: [BTreeSet<number>, Option<number>, Option<number>] = [
@@ -1112,7 +1130,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	}, HashMap.WIDE);
 	let v40!: Arguments;
 	const args79: [HashMap<string, number, RandomState>, HashSet<number, RandomState>, BTreeMap<number, string>, VecDeque<number>] = [

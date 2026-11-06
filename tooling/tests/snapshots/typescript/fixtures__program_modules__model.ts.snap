@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Str, Fmt, Formatter, panic } from "@rydshift/mirror";
+import { I32, Str, Fmt, Formatter, panic, LITERAL } from "@rydshift/mirror";
 import type { Result, FmtError } from "@rydshift/mirror";
 import { normalized } from "./model/validation.ts";
 var DEFAULT_RATECell: {
@@ -40,7 +40,7 @@ export function fmt(self: Level, f: Formatter): Result<undefined, FmtError> {
 		v = "High";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.writeStr(s, v);
 }

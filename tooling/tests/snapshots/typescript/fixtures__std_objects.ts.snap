@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U16, U32, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, some, ok, err, panic, unwinding, Option, Range, deref, TypeId, Iter } from "@rydshift/mirror";
+import { U8, U16, U32, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, some, ok, err, panic, LITERAL, unwinding, Option, Range, deref, TypeId, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
 function dropGlue0(value: Loud): void {
 	drop(value);
@@ -1072,7 +1072,7 @@ export function main(): undefined {
 																		}
 																	}
 																	if (!matched) {
-																		panic("internal error: entered unreachable code: no match arm matched");
+																		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 																	}
 																	const vt6 = { typeId: "90c70f3e06d18d6052b04a255d7175ff" };
 																	const text2: Dyn<{

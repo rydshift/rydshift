@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, ok, err, unwrapSome, panic, unwinding, Option, Result, Tuple, ParseIntError, TryFromIntError, Ordering, HashMap, HashSet, Iter, Hasher, DefaultHasher } from "@rydshift/mirror";
+import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, ok, err, unwrapSome, panic, LITERAL, unwinding, Option, Result, Tuple, ParseIntError, TryFromIntError, Ordering, HashMap, HashSet, Iter, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, OrderingType, FmtError, RandomState } from "@rydshift/mirror";
 function dropGlue0<
 	T,
@@ -81,7 +81,7 @@ export function cmp(self: Ticket, other: Ticket): OrderingType {
 		matched = true;
 		return cmp2;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl8 = { cmp: (arg0: Ticket, arg1: Ticket) => {
 	return cmp(arg0, arg1);
@@ -605,7 +605,7 @@ function made(): undefined {
 		print(v6);
 		return;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 function formatted(): undefined {
 	const five: number = Option.unwrap(((value: number): Option<number> => {
@@ -1809,7 +1809,8 @@ function compared(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "core::num::nonzero::NonZero<u32>"
+		name: "core::num::nonzero::NonZero<u32>",
+		identity: "0ce48a6a8c215c5be0d812f2f2e7b90a"
 	});
 	let v3!: Arguments;
 	const args5: [Option<number>, Option<number>, number[]] = [
@@ -1903,7 +1904,8 @@ function compared(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "fixtures::non_zero::Ticket"
+		name: "fixtures::non_zero::Ticket",
+		identity: "3adf0f65f2501f41edec13fd44e02b70"
 	});
 	let v5!: Arguments;
 	const args9: [Ticket[]] = [tickets] satisfies [Ticket[]];
@@ -1996,7 +1998,8 @@ function hashes(): undefined {
 		size: 2,
 		copy: true,
 		freeze: true,
-		name: "core::num::nonzero::NonZero<u16>"
+		name: "core::num::nonzero::NonZero<u16>",
+		identity: "34a14a3314946a1b80499a15229fe435"
 	}, HashMap.WIDE) satisfies HashSet<number, RandomState>;
 	loop: for (const item of [
 		3,
@@ -2017,7 +2020,8 @@ function hashes(): undefined {
 		size: 2,
 		copy: true,
 		freeze: true,
-		name: "u16"
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14"
 	});
 	let v2!: Arguments;
 	const args3: [number, boolean, boolean, number[]] = [

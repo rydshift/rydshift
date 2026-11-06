@@ -1,6 +1,6 @@
 // `fmt::DebugStruct`, `DebugTuple`, `DebugList`, `DebugSet` and `DebugMap`, as Rust's write them:
 // each part written as it comes, and under `{:#?}` each field through a `PadAdapter`.
-import { panic } from "../lang/panic.ts";
+import { LITERAL, panic } from "../lang/panic.ts";
 import type { Debug } from "../lang/traits.ts";
 import { consume } from "../iter/consume.ts";
 import { failed, type FmtResult, Formatter, type FormatSink, OK_UNIT, outcome, pretty, written, writeStrFormatter } from "./fmt.ts";
@@ -269,7 +269,7 @@ export function entryDebugMap<K, V>(self: DebugMap, key: K, value: V, keyRecord?
 
 export function keyDebugMap<K>(self: DebugMap, key: K, record?: Debug<K>): DebugMap {
 	if (failed(self.result)) return self;
-	if (self.hasKey) panic("attempted to begin a new map entry without completing the previous one");
+	if (self.hasKey) panic("attempted to begin a new map entry without completing the previous one", LITERAL);
 	const formatter = self.formatter;
 	if (pretty(formatter)) {
 		self.adapter = new PadAdapter(formatter.sink);
@@ -292,7 +292,7 @@ export function keyDebugMap<K>(self: DebugMap, key: K, record?: Debug<K>): Debug
 
 export function valueDebugMap<V>(self: DebugMap, value: V, record?: Debug<V>): DebugMap {
 	if (!failed(self.result)) {
-		if (!self.hasKey) panic("attempted to format a map value before its key");
+		if (!self.hasKey) panic("attempted to format a map value before its key", LITERAL);
 		const formatter = self.formatter;
 		if (pretty(formatter)) {
 			const writer = wrapped(formatter, self.adapter);
@@ -311,7 +311,7 @@ export function entriesDebugMap<K, V>(self: DebugMap, values: Iterable<readonly 
 
 export function finishDebugMap(self: DebugMap): FmtResult {
 	if (failed(self.result)) return self.result;
-	if (self.hasKey) panic("attempted to finish a map with a partial entry");
+	if (self.hasKey) panic("attempted to finish a map with a partial entry", LITERAL);
 	self.result = writeStrFormatter(self.formatter, "}");
 	return self.result;
 }
@@ -319,7 +319,7 @@ export function finishDebugMap(self: DebugMap): FmtResult {
 /** `finish_non_exhaustive`: `..` where the entries end. */
 export function finishNonExhaustiveDebugMap(self: DebugMap): FmtResult {
 	if (failed(self.result)) return self.result;
-	if (self.hasKey) panic("attempted to finish a map with a partial entry");
+	if (self.hasKey) panic("attempted to finish a map with a partial entry", LITERAL);
 	const formatter = self.formatter;
 	if (!self.hasFields) self.result = writeStrFormatter(formatter, "..}");
 	else if (pretty(formatter)) {

@@ -25,7 +25,8 @@ export function main(): undefined {
 		size: 1,
 		copy: true,
 		freeze: true,
-		name: "u8"
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25"
 	}), BTreeSet.Hash(U8.Hash))] satisfies [[bigint, string[]]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[bigint, string[]]>([U64.Debug, Vec.Debug(Str.Debug)]).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
@@ -45,7 +46,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "(u8, char)"
+		name: "(u8, char)",
+		identity: "0e8103475a21d0a976e6b4c677a259f8"
 	}), BTreeMap.Hash(U8.Hash, Char.Hash))] satisfies [[bigint, string[]]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[bigint, string[]]>([U64.Debug, Vec.Debug(Str.Debug)]).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{

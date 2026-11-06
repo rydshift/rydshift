@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, Usize, Bool, Char, Str, Fmt, format, print, Vec, panic, unwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, BTreeMap, BTreeSet, VecDeque, RangeToInclusive, Iter, Bound } from "@rydshift/mirror";
+import { U8, Usize, Bool, Char, Str, Fmt, format, print, Vec, panic, LITERAL, unwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, BTreeMap, BTreeSet, VecDeque, RangeToInclusive, Iter, Bound } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, RangeBoundsRecord } from "@rydshift/mirror";
 function described(bound: Bound<number>): string {
 	let matched: boolean = false;
@@ -51,7 +51,7 @@ function described(bound: Bound<number>): string {
 		matched = true;
 		return Fmt.display("open", Str.Display.fmt);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 function ends<R>(range: R, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): [string, string] {
 	return [described(dictionary1.startBound(range)), described(dictionary1.endBound(range))] satisfies [string, string];
@@ -679,7 +679,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "(u8, char)"
+		name: "(u8, char)",
+		identity: "0e8103475a21d0a976e6b4c677a259f8"
 	});
 	let v16!: Arguments;
 	const args31: [[number, string][]] = [Iter.collectVec(BTreeMap.range(map, Bound.range([{
@@ -724,7 +725,8 @@ export function main(): undefined {
 		size: 1,
 		copy: true,
 		freeze: true,
-		name: "u8"
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25"
 	});
 	let v18!: Arguments;
 	const args35: [number[]] = [Iter.collectVec(BTreeSet.range(set, Bound.range([{
@@ -819,7 +821,8 @@ export function panicCaseTreeEqualExcluded(): undefined {
 		size: 2,
 		copy: true,
 		freeze: true,
-		name: "(u8, u8)"
+		name: "(u8, u8)",
+		identity: "7d311253455a5117c9570c9455e07dcc"
 	});
 	BTreeMap.range(map, Bound.range([{
 		tag: "Excluded",
@@ -835,7 +838,8 @@ export function panicCaseTreeStartPastEnd(): undefined {
 		size: 1,
 		copy: true,
 		freeze: true,
-		name: "u8"
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25"
 	});
 	BTreeSet.range(set, Bound.range([{
 		tag: "Excluded",

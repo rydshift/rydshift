@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Str, Fmt, Dyn, format, print, Vec, Mem, panic, unwinding, ref } from "@rydshift/mirror";
+import { I32, U32, Str, Fmt, Dyn, print, Vec, Mem, panicArguments, unwinding, ref } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, OrderingType, SliceMut } from "@rydshift/mirror";
 function dropGlue0(value: Counted): void {
 	drop(value);
@@ -41,7 +41,7 @@ function addThenPanic(value: Ref<number>, by: number): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panic(format(v));
+		panicArguments(v);
 	}
 	value.v = I32.add(value.v, by);
 	return;

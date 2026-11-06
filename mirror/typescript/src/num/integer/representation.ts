@@ -16,7 +16,7 @@ import {
 	writeUsize as writeUsizeHasher,
 } from "../../hash/hash.ts";
 import type { Ordering } from "../../cmp/index.ts";
-import { panic } from "../../lang/panic.ts";
+import { LITERAL, panic } from "../../lang/panic.ts";
 import type { Result } from "../../result/index.ts";
 import type {
   Binary,
@@ -107,7 +107,7 @@ export function checked<T extends Integer>(spec: IntegerState<T>, value: bigint)
 }
 
 export function panicking<T extends Integer>(spec: IntegerState<T>, value: bigint, operation: string): T {
-  return checked(spec, value) ?? panic(`attempt to ${operation} with overflow`);
+  return checked(spec, value) ?? panic(`attempt to ${operation} with overflow`, LITERAL);
 }
 
 export function wrapped<T extends Integer>(spec: IntegerState<T>, value: bigint): T {
@@ -150,7 +150,7 @@ export function numberChecked<T extends Integer>(spec: IntegerState<T>, value: n
 
 export function numberPanicking<T extends Integer>(spec: IntegerState<T>, value: number, operation: string, exact: () => bigint): T {
   return numberChecked(spec, value, exact) ??
-    panic(`attempt to ${operation} with overflow`);
+    panic(`attempt to ${operation} with overflow`, LITERAL);
 }
 
 export function exactNumberProduct<T extends Integer>(spec: IntegerState<T>, left: T, right: T): number | null {
@@ -236,18 +236,18 @@ export function truncDiv(left: bigint, right: bigint): bigint {
 }
 
 export function divGuard<T extends Integer>(spec: IntegerState<T>, left: bigint, right: bigint): undefined {
-  if (right === 0n) panic("attempt to divide by zero");
+  if (right === 0n) panic("attempt to divide by zero", LITERAL);
   if (spec.signed && left === spec.minimum && right === -1n) {
-    panic("attempt to divide with overflow");
+    panic("attempt to divide with overflow", LITERAL);
   }
 }
 
 export function remGuard<T extends Integer>(spec: IntegerState<T>, left: bigint, right: bigint): undefined {
   if (right === 0n) {
-    panic("attempt to calculate the remainder with a divisor of zero");
+    panic("attempt to calculate the remainder with a divisor of zero", LITERAL);
   }
   if (spec.signed && left === spec.minimum && right === -1n) {
-    panic("attempt to calculate the remainder with overflow");
+    panic("attempt to calculate the remainder with overflow", LITERAL);
   }
 }
 

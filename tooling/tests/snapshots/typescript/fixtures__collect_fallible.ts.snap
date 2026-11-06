@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, Bool, Char, Str, Fmt, Formatter, print, Vec, some, ok, err, panic, unwinding, Option, Result, Unit, ref, deref, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Future, Waker, Context, RandomState } from "@rydshift/mirror";
+import { I32, U8, U32, Bool, Char, Str, Fmt, Formatter, print, Vec, some, ok, err, panic, LITERAL, unwinding, Option, Result, Unit, ref, deref, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Future, Waker, Context, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, FmtError, Poll, MapIter, EnumerateIter } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -214,7 +214,8 @@ export function main(): undefined {
 		size: 8,
 		copy: false,
 		freeze: true,
-		name: "(u32, fixtures::collect_fallible::Noisy)"
+		name: "(u32, fixtures::collect_fallible::Noisy)",
+		identity: "6df8b3354f5f6b2b9916fd55af3d9126"
 	}, { value: dropGlue0 });
 	let live = true;
 	{
@@ -241,7 +242,8 @@ export function main(): undefined {
 				size: 8,
 				copy: false,
 				freeze: true,
-				name: "(u32, fixtures::collect_fallible::Noisy)"
+				name: "(u32, fixtures::collect_fallible::Noisy)",
+				identity: "6df8b3354f5f6b2b9916fd55af3d9126"
 			}, { value: dropGlue0 });
 			{
 				let unwound11 = false;
@@ -265,7 +267,8 @@ export function main(): undefined {
 						size: 8,
 						copy: false,
 						freeze: true,
-						name: "(u32, fixtures::collect_fallible::Noisy)"
+						name: "(u32, fixtures::collect_fallible::Noisy)",
+						identity: "6df8b3354f5f6b2b9916fd55af3d9126"
 					}, HashMap.WIDE, { value: dropGlue0 });
 					{
 						let unwound10 = false;
@@ -293,7 +296,8 @@ export function main(): undefined {
 								size: 4,
 								copy: true,
 								freeze: true,
-								name: "u32"
+								name: "u32",
+								identity: "79f19461b401588885a89e43144b08f1"
 							});
 							let v4!: Arguments;
 							const args7: [Option<BTreeSet<number>>] = [set] satisfies [Option<BTreeSet<number>>];
@@ -314,7 +318,8 @@ export function main(): undefined {
 								size: 4,
 								copy: true,
 								freeze: true,
-								name: "u32"
+								name: "u32",
+								identity: "79f19461b401588885a89e43144b08f1"
 							}, HashMap.WIDE);
 							let v5!: Arguments;
 							const args9: [Option<HashSet<number, RandomState>>] = [hashed] satisfies [Option<HashSet<number, RandomState>>];
@@ -432,7 +437,8 @@ export function main(): undefined {
 										size: 4,
 										copy: true,
 										freeze: true,
-										name: "u32"
+										name: "u32",
+										identity: "79f19461b401588885a89e43144b08f1"
 									});
 									let v8!: Arguments;
 									const args15: [Result<BTreeSet<number>, string>] = [result] satisfies [Result<BTreeSet<number>, string>];
@@ -609,7 +615,8 @@ export function main(): undefined {
 												size: 8,
 												copy: false,
 												freeze: true,
-												name: "(fixtures::collect_fallible::Loud, u32)"
+												name: "(fixtures::collect_fallible::Loud, u32)",
+												identity: "02e963f6b60287b79d6096dd2182f6a9"
 											});
 											let v14!: Arguments;
 											const args27: [BTreeMap<Loud, number>] = [tree] satisfies [BTreeMap<Loud, number>];
@@ -630,7 +637,8 @@ export function main(): undefined {
 												size: 8,
 												copy: false,
 												freeze: true,
-												name: "(fixtures::collect_fallible::Loud, char)"
+												name: "(fixtures::collect_fallible::Loud, char)",
+												identity: "395869d7c8c12d69ab43d37f28c9097b"
 											});
 											let v15!: Arguments;
 											const args29: [BTreeMap<Loud, string>] = [tree2] satisfies [BTreeMap<Loud, string>];
@@ -655,7 +663,8 @@ export function main(): undefined {
 												size: 4,
 												copy: false,
 												freeze: true,
-												name: "fixtures::collect_fallible::Loud"
+												name: "fixtures::collect_fallible::Loud",
+												identity: "60456e7ef082a401f55d2979fc5ecfd6"
 											});
 											let v16!: Arguments;
 											const args31: [BTreeSet<Loud>] = [set2] satisfies [BTreeSet<Loud>];
@@ -875,7 +884,7 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 			v2 = polled[0];
 		}
 		if (!matched) {
-			v2 = panic("internal error: entered unreachable code: no match arm matched");
+			v2 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const s: number = v2;
 		let v3!: number;
@@ -901,7 +910,7 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 			v3 = polled2[0];
 		}
 		if (!matched2) {
-			v3 = panic("internal error: entered unreachable code: no match arm matched");
+			v3 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const args: [number] = [I32.Add.add(s, v3)] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -941,7 +950,7 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 			v6 = false;
 		}
 		if (!matched3) {
-			v6 = panic("internal error: entered unreachable code: no match arm matched");
+			v6 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		const args3: [boolean] = [v6] satisfies [boolean];
 		const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];

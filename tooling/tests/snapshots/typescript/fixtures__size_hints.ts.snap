@@ -303,7 +303,8 @@ function collections(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "(i32, i32)"
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a"
 	}, HashMap.WIDE);
 	show("hash map", HashMap.iter(map), {
 		next: (iterator: ArrayIter<[number, number]>) => {
@@ -325,13 +326,15 @@ function collections(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	}, HashMap.WIDE);
 	const other: HashSet<number, RandomState> = Iter.collectHashSet(Range.new(3, 9), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	}, HashMap.WIDE);
 	show("hash set", HashSet.iter(set), {
 		next: (iterator: ArrayIter<number>) => {
@@ -379,7 +382,8 @@ function collections(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "(i32, i32)"
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a"
 	});
 	show("btree map", BTreeMap.iter(tree), {
 		next: (iterator: ArrayIter<[number, number]>) => {
@@ -401,7 +405,8 @@ function collections(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "i32"
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0"
 	});
 	show("btree set range", BTreeSet.range(ordered, RangeFrom.new(1, I32.MAX), I32.PartialOrd, I32.PartialEq), {
 		next: (iterator: UncountedIter<number>) => {

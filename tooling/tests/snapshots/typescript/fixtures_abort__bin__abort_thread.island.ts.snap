@@ -1,0 +1,6 @@
+---
+source: tooling/tests/generated.rs
+---
+import { Island } from "@rydshift/mirror";
+
+export const island = await Island.claim(new URL("./abort_thread.wasm", import.meta.url), "bin:abort_thread");

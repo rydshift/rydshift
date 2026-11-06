@@ -5,7 +5,7 @@ import { err, ok } from "../result/result.ts";
 import type { Result } from "../result/index.ts";
 import type { Ordering } from "../cmp/index.ts";
 import { REF_BRAND, type Ref } from "../lang/ref.ts";
-import { panic } from "../lang/panic.ts";
+import { LITERAL, panic } from "../lang/panic.ts";
 import type {
   Clone,
   Debug,
@@ -396,12 +396,12 @@ export function DefaultRefCell<T>(inner: Default<T>): Default<RefCell<T>> {
 
 export function borrowRefCell<T>(self: RefCell<T>): BorrowRef<T> {
   const attempt = tryBorrow(self);
-  return attempt.ok ? attempt.value : panic("RefCell already mutably borrowed");
+  return attempt.ok ? attempt.value : panic("RefCell already mutably borrowed", LITERAL);
 }
 
 export function borrowMut<T>(self: RefCell<T>): BorrowRefMut<T> {
   const attempt = tryBorrowMut(self);
-  return attempt.ok ? attempt.value : panic("RefCell already borrowed");
+  return attempt.ok ? attempt.value : panic("RefCell already borrowed", LITERAL);
 }
 
 export function tryBorrow<T>(self: RefCell<T>): Result<BorrowRef<T>, BorrowError> {

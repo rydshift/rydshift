@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, Bool, Fmt, Formatter, print, Vec, Mem, some, unwrapSome, panic, Option, Tuple, ref } from "@rydshift/mirror";
+import { I32, Isize, Bool, Fmt, Formatter, print, Vec, Mem, some, unwrapSome, panic, LITERAL, Option, Tuple, ref } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
 type Direction = "North" | "East" | "South" | "West";
 export function fmt(self: Direction, f: Formatter): Result<undefined, FmtError> {
@@ -25,7 +25,7 @@ export function fmt(self: Direction, f: Formatter): Result<undefined, FmtError> 
 		v = "West";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -102,7 +102,7 @@ function turn(direction: Ref<Direction>): undefined {
 		v = ("North" satisfies Direction) as Direction;
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	direction.v = v;
 	return;

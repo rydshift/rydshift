@@ -787,7 +787,8 @@ export function impl9(supertrait0: {
 				size: 4,
 				copy: false,
 				freeze: true,
-				name: "fixtures::generic_sorts::Loud"
+				name: "fixtures::generic_sorts::Loud",
+				identity: "386efe1307400b794c8af5ad67eb18eb"
 			});
 		},
 		Ord: supertrait0
@@ -858,7 +859,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "u32"
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1"
 	})] satisfies [number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
@@ -880,7 +882,8 @@ export function main(): undefined {
 		size: 4,
 		copy: false,
 		freeze: true,
-		name: "fixtures::generic_sorts::Loud"
+		name: "fixtures::generic_sorts::Loud",
+		identity: "386efe1307400b794c8af5ad67eb18eb"
 	})] satisfies [Loud[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
@@ -904,7 +907,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "(u32, char)"
+		name: "(u32, char)",
+		identity: "9066146f83a22ac66ffc2f6071eff148"
 	});
 	let v3!: Arguments;
 	const args5: [[number, string][]] = [pairs] satisfies [[number, string][]];
@@ -946,13 +950,15 @@ export function main(): undefined {
 		size: 104,
 		copy: true,
 		freeze: true,
-		name: "[u64; 13]"
+		name: "[u64; 13]",
+		identity: "84c870bcf69b814282c93ae1482de7aa"
 	});
 	unstable<bigint[]>(wide, Vec.Ord(U64.Ord), Vec.PartialOrd(U64.PartialOrd), Vec.PartialEq(U64.PartialEq), {
 		size: 104,
 		copy: true,
 		freeze: true,
-		name: "[u64; 13]"
+		name: "[u64; 13]",
+		identity: "84c870bcf69b814282c93ae1482de7aa"
 	});
 	let v4!: Arguments;
 	const args7: [bigint[], number] = [Iter.collectVec(Iter.map(Vec.iter(wide), (value2: bigint[]): bigint => {
@@ -990,7 +996,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "u32"
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1"
 	})] satisfies [number[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
@@ -1012,7 +1019,8 @@ export function main(): undefined {
 		size: 4,
 		copy: false,
 		freeze: true,
-		name: "fixtures::generic_sorts::Loud"
+		name: "fixtures::generic_sorts::Loud",
+		identity: "386efe1307400b794c8af5ad67eb18eb"
 	});
 	let v6!: Arguments;
 	const args11: [Option<Loud>] = [Vec.first(stack.items)] satisfies [Option<Loud>];
@@ -1039,12 +1047,14 @@ export function main(): undefined {
 		size: 8,
 		copy: false,
 		freeze: true,
-		name: "(fixtures::generic_sorts::Loud, u32)"
+		name: "(fixtures::generic_sorts::Loud, u32)",
+		identity: "958db4c1b1214f2528631b587c142437"
 	}, {
 		size: 4,
 		copy: false,
 		freeze: true,
-		name: "fixtures::generic_sorts::Loud"
+		name: "fixtures::generic_sorts::Loud",
+		identity: "386efe1307400b794c8af5ad67eb18eb"
 	})] satisfies [Loud[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
@@ -1064,7 +1074,8 @@ export function main(): undefined {
 		size: 16,
 		copy: false,
 		freeze: true,
-		name: "(fixtures::generic_sorts::Loud, usize)"
+		name: "(fixtures::generic_sorts::Loud, usize)",
+		identity: "6eec105057f768c4fec1d874e3e06f75"
 	})] satisfies [[Loud, number][]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Tuple.Debug<[Loud, number]>([impl0, Usize.Debug])).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
@@ -1086,7 +1097,8 @@ export function main(): undefined {
 		size: 8,
 		copy: false,
 		freeze: true,
-		name: "core::option::Option<fixtures::generic_sorts::Loud>"
+		name: "core::option::Option<fixtures::generic_sorts::Loud>",
+		identity: "ac25212c1b7a852a6de0cb4c0c4023b0"
 	})] satisfies [Option<Loud>[]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(Option.Debug(impl0)).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
@@ -1107,7 +1119,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "&fixtures::generic_sorts::Loud"
+		name: "&fixtures::generic_sorts::Loud",
+		identity: "94828a1f7ee0cfacdb2c98d42d5c18f5"
 	})] satisfies [Loud[]];
 	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
@@ -1129,12 +1142,14 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "(core::cmp::Reverse<u32>, u32)"
+		name: "(core::cmp::Reverse<u32>, u32)",
+		identity: "2b1e3042d5f6380c71d63585a55948a6"
 	}, {
 		size: 16,
 		copy: true,
 		freeze: true,
-		name: "(core::cmp::Reverse<u32>, usize)"
+		name: "(core::cmp::Reverse<u32>, usize)",
+		identity: "cc012a1026762ea51ea72067f139d22a"
 	});
 	let v11!: Arguments;
 	const args21: [number[]] = [Iter.collectVec(Iter.map(Vec.iter(keyed), (value5: Loud): number => {
@@ -1158,7 +1173,8 @@ export function main(): undefined {
 		size: 4,
 		copy: false,
 		freeze: true,
-		name: "fixtures::generic_sorts::Loud"
+		name: "fixtures::generic_sorts::Loud",
+		identity: "386efe1307400b794c8af5ad67eb18eb"
 	})] satisfies [BTreeSet<Loud>];
 	const args24: Argument[] = [Fmt.arg(args23[0], BTreeSet.Debug(impl0).fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["", "\n"], args24, [{
@@ -1178,7 +1194,8 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "u32"
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1"
 	});
 	let v13!: Arguments;
 	const args25: [number[]] = [halved] satisfies [number[]];
@@ -1200,7 +1217,8 @@ export function main(): undefined {
 		size: 4,
 		copy: false,
 		freeze: true,
-		name: "fixtures::generic_sorts::Loud"
+		name: "fixtures::generic_sorts::Loud",
+		identity: "386efe1307400b794c8af5ad67eb18eb"
 	}));
 	let v14!: Arguments;
 	const args27: [Loud[]] = [arranged] satisfies [Loud[]];
@@ -1228,12 +1246,14 @@ export function main(): undefined {
 		size: 4,
 		copy: true,
 		freeze: true,
-		name: "u32"
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1"
 	}, {
 		size: 8,
 		copy: false,
 		freeze: true,
-		name: "(fixtures::generic_sorts::Loud, u32)"
+		name: "(fixtures::generic_sorts::Loud, u32)",
+		identity: "958db4c1b1214f2528631b587c142437"
 	}));
 	let v15!: Arguments;
 	const args29: [number[], [Loud, number][]] = [both[0], both[1]] satisfies [number[], [Loud, number][]];
@@ -1285,7 +1305,8 @@ export function main(): undefined {
 		size: 4,
 		copy: false,
 		freeze: true,
-		name: "fixtures::generic_sorts::Loud"
+		name: "fixtures::generic_sorts::Loud",
+		identity: "386efe1307400b794c8af5ad67eb18eb"
 	});
 	const held: Dyn<{
 		"arrange"(arg0: unknown): undefined;
@@ -1319,7 +1340,8 @@ export function main(): undefined {
 				size: 4,
 				copy: true,
 				freeze: true,
-				name: "u32"
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1"
 			});
 			s = {
 				data: scrambled(12),
@@ -1410,7 +1432,8 @@ export function main(): undefined {
 				size: 8,
 				copy: true,
 				freeze: true,
-				name: "core::option::Option<i32>"
+				name: "core::option::Option<i32>",
+				identity: "58007e93074af5c9c2186a3e395e9fab"
 			}))] satisfies [Option<number>[]];
 			const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(Option.Debug(I32.Debug)).fmt)] satisfies Argument[];
 			v17 = Fmt.compose(["", "\n"], args34, [{
@@ -1430,7 +1453,8 @@ export function main(): undefined {
 					size: 8,
 					copy: false,
 					freeze: true,
-					name: "(fixtures::generic_sorts::Loud, u8)"
+					name: "(fixtures::generic_sorts::Loud, u8)",
+					identity: "231790c4eda40339eac6f58ae4a7a4be"
 				});
 			};
 			let v18!: Arguments;
@@ -1458,7 +1482,8 @@ export function main(): undefined {
 					size: 4,
 					copy: true,
 					freeze: true,
-					name: "u32"
+					name: "u32",
+					identity: "79f19461b401588885a89e43144b08f1"
 				});
 			}))] satisfies [number[][]];
 			const args38: Argument[] = [Fmt.arg(args37[0], Vec.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];

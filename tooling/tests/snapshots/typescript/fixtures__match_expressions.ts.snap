@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Char, Str, Fmt, format, print, some, ok, err, panic, Option, Tuple } from "@rydshift/mirror";
+import { I32, U8, Char, Str, Fmt, format, print, some, ok, err, panic, LITERAL, Option, Tuple } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, OrderingType } from "@rydshift/mirror";
 export type Color = {
 	readonly tag: "Red";
@@ -40,7 +40,7 @@ export function testBasicMatch(value: number): string {
 		matched = true;
 		return Fmt.display("other", Str.Display.fmt);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function testEnumMatch(color: Color): string {
 	let matched: boolean = false;
@@ -137,7 +137,7 @@ export function testEnumMatch(color: Color): string {
 		v3 = format(v4);
 		return v3;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function testTupleMatch(point: [number, number]): string {
 	let matched: boolean = false;
@@ -223,7 +223,7 @@ export function testTupleMatch(point: [number, number]): string {
 		v5 = format(v6);
 		return v5;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function testStructMatch(point: Point): string {
 	let matched: boolean = false;
@@ -309,7 +309,7 @@ export function testStructMatch(point: Point): string {
 		v5 = format(v6);
 		return v5;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function testGuardClauses(value: number): string {
 	let matched: boolean = false;
@@ -353,7 +353,7 @@ export function testGuardClauses(value: number): string {
 		matched = true;
 		return Fmt.display("unknown", Str.Display.fmt);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function testRangeMatch(value: number): string {
 	let matched: boolean = false;
@@ -373,7 +373,7 @@ export function testRangeMatch(value: number): string {
 		matched = true;
 		return Fmt.display("out of range", Str.Display.fmt);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function testOrPatterns(value: string): string {
 	let matched: boolean = false;
@@ -393,7 +393,7 @@ export function testOrPatterns(value: string): string {
 		matched = true;
 		return Fmt.display("other", Str.Display.fmt);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function testNestedMatch(optionTuple: Option<[number, number]>): string {
 	let matched: boolean = false;
@@ -465,7 +465,7 @@ export function testNestedMatch(optionTuple: Option<[number, number]>): string {
 		v3 = format(v4);
 		return v3;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function testComplexEnumMatch(result: Result<Point, string>): string {
 	let matched: boolean = false;
@@ -543,7 +543,7 @@ export function testComplexEnumMatch(result: Result<Point, string>): string {
 		v3 = format(v4);
 		return v3;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function testWildcardWithBinding(values: [number, number, number]): number {
 	let matched: boolean = false;
@@ -578,7 +578,7 @@ export function testWildcardWithBinding(values: [number, number, number]): numbe
 		matched = true;
 		return I32.Add.add(I32.Add.add(x2, y2), z2);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function main(): undefined {
 	loop: for (const item of [

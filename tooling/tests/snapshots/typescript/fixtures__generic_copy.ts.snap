@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, Fmt, Formatter, print, Vec, panic, Tuple, Range, ref } from "@rydshift/mirror";
+import { I32, Isize, Fmt, Formatter, print, Vec, panic, LITERAL, Tuple, Range, ref } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError, SortLayout } from "@rydshift/mirror";
 export type Point = {
 	x: number;
@@ -151,7 +151,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "fixtures::generic_copy::Point"
+		name: "fixtures::generic_copy::Point",
+		identity: "0d354bb36cc5250eb3b98ae841748a6c"
 	});
 	Vec.index(points, 0).x = 7;
 	let v2!: Arguments;
@@ -533,7 +534,7 @@ export function fmt2(self: Shape, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Formatter.writeStr(f, "Empty");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl7 = { fmt: (arg0: Shape, arg1: Formatter) => {
 	return fmt2(arg0, arg1);
@@ -635,7 +636,7 @@ export function eq2(self: Shape, other: Shape): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		b = v;
 	}

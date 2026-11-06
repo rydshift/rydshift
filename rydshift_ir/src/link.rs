@@ -9,6 +9,7 @@ use std::path::Path;
 use serde::{Deserialize, Serialize};
 
 use crate::Program;
+use crate::call::PayloadIdentities;
 use crate::crossing::{IntegerSites, StdCallee};
 use crate::decisions::Decisions;
 use crate::island::manifest::IslandBuild;
@@ -159,6 +160,8 @@ pub struct Library {
     pub name: String,
     /// The files its panic locations name, in the order they were interned.
     pub source_files: Vec<String>,
+    /// rustc's identities of a panic's message payloads, where it reaches `String`.
+    pub payload_identities: Option<PayloadIdentities>,
     pub origin: Origin,
     /// What its items are translated with.
     pub decisions: Decisions,
@@ -227,6 +230,7 @@ pub struct LibraryRef<'ir> {
     pub key: CrateKey,
     pub name: &'ir str,
     pub source_files: &'ir [String],
+    pub payload_identities: Option<PayloadIdentities>,
     pub origin: &'ir Origin,
     pub decisions: &'ir Decisions,
     pub program: &'ir Program,

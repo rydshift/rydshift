@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Isize, U32, Usize, Str, Fmt, Formatter, Dyn, format, print, Vec, some, ok, err, panic, unwinding, Option, Result, Tuple, ref, deref, Rc, RefCell, BorrowRef, BorrowRefMut } from "@rydshift/mirror";
+import { Isize, U32, Usize, Str, Fmt, Formatter, Dyn, format, print, Vec, some, ok, err, panic, LITERAL, unwinding, Option, Result, Tuple, ref, deref, Rc, RefCell, BorrowRef, BorrowRefMut } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
 function dropGlue1(value: Dyn<{
 	"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -164,7 +164,7 @@ export function fmt3(self: TrafficState, f: Formatter): Result<undefined, FmtErr
 		v = "Flashing";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -215,7 +215,7 @@ export function fmt4(self: TrafficState, formatter: Formatter): Result<undefined
 		v = "flashing";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	const name: string = v;
 	return Formatter.writeStr(formatter, name);
@@ -241,7 +241,7 @@ export function fmt5(self: TrafficEvent, f: Formatter): Result<undefined, FmtErr
 		v = "Reset";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -354,7 +354,7 @@ const TrafficLight = {
 			v = state;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		self.state = v;
 		let v2!: string;
@@ -594,7 +594,7 @@ export function fmt7(self: VendingState, f: Formatter): Result<undefined, FmtErr
 		matched = true;
 		return Formatter.writeStr(f, "OutOfService");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl22 = { fmt: (arg0: VendingState, arg1: Formatter) => {
 	return fmt7(arg0, arg1);
@@ -633,7 +633,7 @@ export function clone3(self: VendingState): VendingState {
 		matched = true;
 		return ({ tag: "OutOfService" } satisfies VendingState) as VendingState;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl24 = { clone: (arg0: VendingState) => {
 	return clone3(arg0);
@@ -666,7 +666,7 @@ export function eq2(self: VendingState, other: VendingState): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		b = v;
 	}
@@ -723,7 +723,7 @@ export function fmt8(self: VendingEvent, f: Formatter): Result<undefined, FmtErr
 		matched = true;
 		return Formatter.writeStr(f, "Repair");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl28 = { fmt: (arg0: VendingEvent, arg1: Formatter) => {
 	return fmt8(arg0, arg1);
@@ -759,7 +759,7 @@ export function fmt9(self: VendingError, f: Formatter): Result<undefined, FmtErr
 		matched = true;
 		return Formatter.writeStr(f, "Unavailable");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl29 = { fmt: (arg0: VendingError, arg1: Formatter) => {
 	return fmt9(arg0, arg1);
@@ -786,7 +786,7 @@ export function eq3(self: VendingError, other: VendingError): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		b = v;
 	}
@@ -932,7 +932,7 @@ const VendingMachine = {
 			return err(({ tag: "Busy" } satisfies VendingError) as VendingError);
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		let next!: VendingState;
 		let returned!: number;

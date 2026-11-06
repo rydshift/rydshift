@@ -1,0 +1,82 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, Str, Fmt, print, Io, Process, unwinding } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function dropGlue0(value: Guard): void {
+	drop(value);
+}
+type Guard = {
+	0: string;
+};
+export function drop(self: Guard): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["dropped ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function leave(code: number): never {
+	let v!: Arguments;
+	const args: [number] = [code] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["leaving with ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return Io.exit(code);
+}
+function main(): undefined {
+	const _outer: Guard = { 0: "outer" } satisfies Guard;
+	{
+		let unwound2 = false;
+		try {
+			const _inner: Guard = { 0: "inner" } satisfies Guard;
+			{
+				let unwound = false;
+				try {} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue0(_inner);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue0(_inner);
+					}
+				}
+			}
+			leave(2);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(_outer);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(_outer);
+			}
+		}
+	}
+}
+Process.run(main);

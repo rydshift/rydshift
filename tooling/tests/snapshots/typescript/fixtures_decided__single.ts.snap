@@ -1,0 +1,79 @@
+---
+source: tooling/tests/generated.rs
+---
+import { F32, F64, Fmt, print, Range } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+function scaled(value: number): number {
+	return F64.Mul.mul(value, 2.5) - 1.25;
+}
+function drifted(): number {
+	let total: number = 0;
+	loop: for (const item of Range.new(0, 10)) {
+		const _: number = item;
+		total = Math.fround(total + .10000000149011612);
+	}
+	return total;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [scaled(3)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], F32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [F64.Add.add(.5, .25)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], F32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [F64.Mul.mul(16777216, .5)] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], F32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [drifted()] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], F32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}

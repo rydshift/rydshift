@@ -10,6 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::{AnyMember, DynField};
+use super::super::runtime::vec::SortLayoutField;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The record of `Any` for a type a call names: its identity.
@@ -28,6 +29,20 @@ impl<'a> TsCodegen<'_, 'a> {
         arguments: &[&Expression],
         span: SpanId,
     ) -> JsExpression<'a> {
+        // A trait object's identity is its vtable's, of the trait at `supertraits` from its own.
+        if let ProofSource::Vtable { supertraits } = &proof.source {
+            let Some(object) = self.operands(arguments).into_iter().next() else {
+                return self.rejected(span, "rydshift: `type_id` without its trait object");
+            };
+            let mut holder = self.js.member(object, DynField::Vtable.as_str());
+            if let Some(step) = supertraits.last() {
+                let Some(member) = self.vtable_member(*step, span) else {
+                    return self.js.undefined();
+                };
+                holder = self.js.member(holder, &member);
+            }
+            return self.js.member(holder, AnyMember::TypeId.as_str());
+        }
         // What is borrowed is still evaluated, whatever it is.
         for operand in self.operands(arguments) {
             if !matches!(operand, JsExpression::Identifier(_)) {
@@ -102,15 +117,13 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The identity of the type `proof` proves `Any` of: what the record of a bound holds, or the
     /// identity of a type the program names.
-    fn type_identity(&self, proof: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+    pub(super) fn type_identity(&self, proof: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         match proof.source {
             ProofSource::TypeIdentity(identity) => Some(self.js.string(&identity.to_string())),
-            ProofSource::HandedTypeIdentity(_) => {
-                self.error(
-                    span,
-                    "rydshift: the TypeScript back end does not translate the identity of a type generic code builds",
-                );
-                None
+            // Generic code is handed the layout of the whole type, which holds its identity.
+            ProofSource::HandedTypeIdentity(site) => {
+                let handed = self.site_layouts(Some(site), span).into_iter().next()?;
+                Some(self.js.member(handed, SortLayoutField::Identity.as_str()))
             }
             ProofSource::Standard | ProofSource::Builtin | ProofSource::OpaqueZip => {
                 self.error(span, "rydshift: an `Any` proof without its type's identity");

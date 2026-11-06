@@ -1,0 +1,17 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, ok, err } from "@rydshift/mirror";
+import type { Result, ParseIntError } from "@rydshift/mirror";
+export function total(parts: string[]): Result<number, ParseIntError> {
+	let sum: number = 0;
+	loop: for (const item of parts) {
+		const part: string = item;
+		const try_: Result<number, ParseIntError> = I32.fromStr(part);
+		if (!try_.ok) {
+			return err(try_.error);
+		}
+		sum = I32.add(sum, try_.value);
+	}
+	return ok(sum);
+}

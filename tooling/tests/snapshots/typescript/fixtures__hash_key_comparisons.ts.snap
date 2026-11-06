@@ -60,7 +60,8 @@ export function main(): undefined {
 		size: 32,
 		copy: false,
 		freeze: true,
-		name: "(fixtures::hash_key_comparisons::Key, i32)"
+		name: "(fixtures::hash_key_comparisons::Key, i32)",
+		identity: "210d2de6b77a3d23a7f7dd9a0b773e16"
 	}, HashMap.WIDE) satisfies HashMap<Key, number, RandomState>;
 	HashMap.insert(map, key("stored"), 10);
 	print(Fmt.compose(["insert\n"], [], []));
@@ -134,7 +135,8 @@ export function main(): undefined {
 		size: 24,
 		copy: false,
 		freeze: true,
-		name: "fixtures::hash_key_comparisons::Key"
+		name: "fixtures::hash_key_comparisons::Key",
+		identity: "18c73f0683bc5acee627c6294dacd65a"
 	}, HashMap.WIDE) satisfies HashSet<Key, RandomState>;
 	HashSet.insert(set, key("member"));
 	print(Fmt.compose(["set\n"], [], []));

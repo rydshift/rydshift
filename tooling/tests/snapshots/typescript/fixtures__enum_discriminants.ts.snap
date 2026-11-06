@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I32, I64, Isize, U8, U16, U64, Usize, F64, Bool, Fmt, Formatter, print, Vec, Cmp, some, panic, Ordering, Discriminant, HashMap, HashSet, Iter, RandomState } from "@rydshift/mirror";
+import { I8, I32, I64, Isize, U8, U16, U64, Usize, F64, Bool, Fmt, Formatter, print, Vec, Cmp, some, panic, LITERAL, Ordering, Discriminant, HashMap, HashSet, Iter, RandomState } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
 type Shape = {
 	readonly tag: "Circle";
@@ -28,7 +28,7 @@ function size(shape: Shape): number {
 		matched = true;
 		return 0;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 type Level = "Low" | "Middle" | "High";
 export function clone(self: Level): Level {
@@ -57,7 +57,7 @@ export function fmt(self: Level, f: Formatter): Result<undefined, FmtError> {
 		v = "High";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -115,7 +115,7 @@ export function fmt2(self: Signed, f: Formatter): Result<undefined, FmtError> {
 		v = "Big";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -145,7 +145,7 @@ export function fmt3(self: Wide, f: Formatter): Result<undefined, FmtError> {
 		v = "Huge";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -250,7 +250,8 @@ export function main(): undefined {
 		size: 1,
 		copy: true,
 		freeze: true,
-		name: "fixtures::enum_discriminants::Level"
+		name: "fixtures::enum_discriminants::Level",
+		identity: "a41e1778b78a832a4269a30e441f8793"
 	});
 	let v2!: Arguments;
 	const args3: [Level[]] = [sorted] satisfies [Level[]];
@@ -558,7 +559,8 @@ export function main(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "core::mem::Discriminant<fixtures::enum_discriminants::Shape>"
+		name: "core::mem::Discriminant<fixtures::enum_discriminants::Shape>",
+		identity: "77fea377ddfa76503f100e61ba6eaa62"
 	}, HashMap.WIDE);
 	let v9!: Arguments;
 	const s13: number = HashSet.len(kinds);

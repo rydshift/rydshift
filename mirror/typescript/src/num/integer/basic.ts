@@ -1,4 +1,4 @@
-import { panic } from "../../lang/panic.ts";
+import { LITERAL, panic } from "../../lang/panic.ts";
 import type { Integer } from "./spec.ts";
 import { bigintValue, bounded, checked, divGuard, exactNumberProduct, numberPanicking, numberShl, numberShr, numberWrapped, overflowed, panicking, power, remGuard, represented, shiftAmount, truncDiv, validShift, wrapped } from "./representation.ts";
 import type { IntegerState } from "./state.ts";
@@ -28,10 +28,10 @@ export function mul<T extends Integer>(spec: IntegerState<T>, left: T, right: T)
 export function div<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
   if (!spec.useBigInt && spec.bits <= 32) {
     const divisor = Number(right);
-    if (divisor === 0) panic("attempt to divide by zero");
+    if (divisor === 0) panic("attempt to divide by zero", LITERAL);
     if (
       spec.signed && Number(left) === spec.minimumNumber && divisor === -1
-    ) panic("attempt to divide with overflow");
+    ) panic("attempt to divide with overflow", LITERAL);
     return spec.convertNumber(Math.trunc(Number(left) / divisor));
   }
   const first = bigintValue(spec, left);
@@ -44,11 +44,11 @@ export function rem<T extends Integer>(spec: IntegerState<T>, left: T, right: T)
   if (!spec.useBigInt && spec.bits <= 32) {
     const divisor = Number(right);
     if (divisor === 0) {
-      panic("attempt to calculate the remainder with a divisor of zero");
+      panic("attempt to calculate the remainder with a divisor of zero", LITERAL);
     }
     if (
       spec.signed && Number(left) === spec.minimumNumber && divisor === -1
-    ) panic("attempt to calculate the remainder with overflow");
+    ) panic("attempt to calculate the remainder with overflow", LITERAL);
     return spec.convertNumber(Number(left) % divisor);
   }
   const first = bigintValue(spec, left);
@@ -104,7 +104,7 @@ export function shl<T extends Integer>(spec: IntegerState<T>, value: T, amount: 
     ? !spec.useBigInt && spec.bits <= 32
       ? numberShl(spec, value, Number(amount))
       : wrapped(spec, bigintValue(spec, value) << shiftAmount(amount))
-    : panic("attempt to shift left with overflow");
+    : panic("attempt to shift left with overflow", LITERAL);
 }
 
 export function shr<T extends Integer>(spec: IntegerState<T>, value: T, amount: number | bigint): T {
@@ -115,12 +115,12 @@ export function shr<T extends Integer>(spec: IntegerState<T>, value: T, amount: 
         (spec.signed ? bigintValue(spec, value) : bigintValue(spec, value) & spec.mask) >>
           shiftAmount(amount),
       )
-    : panic("attempt to shift right with overflow");
+    : panic("attempt to shift right with overflow", LITERAL);
 }
 
 export function pow<T extends Integer>(spec: IntegerState<T>, value: T, exponent: number): T {
   return exponent < 0 || !Number.isInteger(exponent)
-    ? panic("attempt to exponentiate with overflow")
+    ? panic("attempt to exponentiate with overflow", LITERAL)
     : panicking(spec, power(spec, value, exponent), "exponentiate");
 }
 

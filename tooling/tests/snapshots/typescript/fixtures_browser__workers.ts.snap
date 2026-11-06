@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Str, Fmt, Closure, Island, Vec, ok, err, panic, unwinding, Tuple, Rc, RefCell, BorrowRefMut, Iter, Browser } from "@rydshift/mirror";
+import { U32, Str, Fmt, Closure, Island, Vec, ok, err, panic, LITERAL, unwinding, Tuple, Rc, RefCell, BorrowRefMut, Iter, Browser } from "@rydshift/mirror";
 import type { Result, Host, SpawnedWorker, WorkerScope, Remade } from "@rydshift/mirror";
 import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
 import { EventListener, drop } from "./deps/rydshift-0.1.0/web/events.ts";
@@ -47,7 +47,7 @@ export function answer(scope: WorkerScope<Job, Answer>): undefined {
 				v = text;
 			}
 			if (!matched) {
-				v = panic("internal error: entered unreachable code: no match arm matched");
+				v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 			}
 			const text2: string = v;
 			Browser.postMessage(replying2, {

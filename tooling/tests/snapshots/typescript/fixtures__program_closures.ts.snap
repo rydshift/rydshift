@@ -199,7 +199,8 @@ const Memoizer = {
 							size: 16,
 							copy: true,
 							freeze: true,
-							name: "(u64, u64)"
+							name: "(u64, u64)",
+							identity: "306d468460d1fadd7f686dc9df234713"
 						}, HashMap.WIDE) satisfies HashMap<bigint, bigint, RandomState>;
 						live2 = false;
 					} catch (thrown) {
@@ -483,7 +484,8 @@ export function main(): undefined {
 						size: 40,
 						copy: false,
 						freeze: true,
-						name: "(alloc::string::String, alloc::boxed::Box<dyn core::ops::function::Fn(f64, f64) -> f64>)"
+						name: "(alloc::string::String, alloc::boxed::Box<dyn core::ops::function::Fn(f64, f64) -> f64>)",
+						identity: "ee02cb548e28a95cb0eed009bfbafb2e"
 					}, HashMap.WIDE) satisfies HashMap<string, (arg0: number, arg1: number) => number, RandomState>;
 					{
 						let unwound14 = false;
@@ -827,7 +829,8 @@ export function main(): undefined {
 										size: 16,
 										copy: true,
 										freeze: true,
-										name: "&str"
+										name: "&str",
+										identity: "24c161f26c70c1f1b9f602dc5fe9f65c"
 									});
 									let v12!: Arguments;
 									const args21: [string[]] = [words] satisfies [string[]];
@@ -850,7 +853,8 @@ export function main(): undefined {
 										size: 16,
 										copy: true,
 										freeze: true,
-										name: "&str"
+										name: "&str",
+										identity: "24c161f26c70c1f1b9f602dc5fe9f65c"
 									});
 									let v13!: Arguments;
 									const args23: [string[]] = [words] satisfies [string[]];
@@ -1133,7 +1137,8 @@ export function panicCaseMissingOperation(): undefined {
 		size: 40,
 		copy: false,
 		freeze: true,
-		name: "(alloc::string::String, alloc::boxed::Box<dyn core::ops::function::Fn(f64, f64) -> f64>)"
+		name: "(alloc::string::String, alloc::boxed::Box<dyn core::ops::function::Fn(f64, f64) -> f64>)",
+		identity: "ee02cb548e28a95cb0eed009bfbafb2e"
 	}, HashMap.WIDE) satisfies HashMap<string, (arg0: number, arg1: number) => number, RandomState>;
 	{
 		let unwound = false;

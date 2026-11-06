@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U16, U32, Bool, Char, Str, Fmt, print, Island, Vec, some, ok, err, panic, Option, Result, Tuple, Unit } from "@rydshift/mirror";
+import { I32, U8, U16, U32, Bool, Char, Str, Fmt, print, Island, Vec, some, ok, err, panic, LITERAL, Option, Result, Tuple, Unit } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
 function half(value: number): Option<number> {
@@ -673,7 +673,7 @@ export function main(): undefined {
 		print(v17);
 		return;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export function panicCaseUnwrapOfNone(): undefined {
 	Option.unwrap(half(3));

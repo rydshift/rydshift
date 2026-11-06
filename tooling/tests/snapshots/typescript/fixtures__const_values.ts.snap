@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U8, U32, Bool, Str, Fmt, Formatter, format, print, Vec, panic, Tuple, Iter } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Bool, Str, Fmt, Formatter, format, print, Vec, panic, LITERAL, Tuple, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 export type Mode = {
 	readonly tag: "Fast";
@@ -29,7 +29,7 @@ export function eq(self: Mode, other: Mode): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched");
+			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 		}
 		b = v;
 	}
@@ -52,7 +52,7 @@ export function fmt(self: Mode, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Careful", [__self0], [U8.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl4 = { fmt: (arg0: Mode, arg1: Formatter) => {
 	return fmt(arg0, arg1);
@@ -142,7 +142,7 @@ function moded(MODE: Mode): string {
 		v = format(v2);
 		return v;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 function clamped(value: number, LIMITS: Limits): number {
 	return I32.clamp(value, LIMITS.low, LIMITS.high);

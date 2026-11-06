@@ -916,7 +916,8 @@ function sources(): undefined {
 		size: 24,
 		copy: true,
 		freeze: true,
-		name: "(u32, &str)"
+		name: "(u32, &str)",
+		identity: "1c73d9b6082ef1da2486731788e6f7a8"
 	});
 	let range: UncountedIter<[number, string]> = BTreeMap.range(map, RangeFrom.new(1, U32.MAX), U32.PartialOrd, U32.PartialEq);
 	Iter.next(range);
@@ -953,7 +954,8 @@ function sources(): undefined {
 		size: 8,
 		copy: true,
 		freeze: true,
-		name: "(u32, u32)"
+		name: "(u32, u32)",
+		identity: "92de6572f8073b9fca574f34de45756d"
 	}, HashMap.WIDE);
 	let v6!: Arguments;
 	const args11: [number] = [Iter.sum(Iter.map(Iter.cloneArray<[number, number]>().clone(HashMap.iter(hashed)), (parameter: [number, number]): number => {

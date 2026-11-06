@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, Isize, U8, U16, U32, F64, Bool, Str, Fmt, Formatter, print, Island, Vec, some, ok, panic, unwinding, Option, Result, Tuple, Range, ref, assignInPlace } from "@rydshift/mirror";
+import { I32, I64, Isize, U8, U16, U32, F64, Bool, Str, Fmt, Formatter, print, Island, Vec, some, ok, panic, LITERAL, unwinding, Option, Result, Tuple, Range, ref, assignInPlace } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
 function dropGlue0(value: Holder): void {
@@ -48,7 +48,7 @@ export function fmt2(self: Direction, f: Formatter): Result<undefined, FmtError>
 		v = "West";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched");
+		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -98,7 +98,7 @@ export function fmt3(self: Shape, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Label", [__self0_2], [Str.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched");
+	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 }
 export const impl8 = { fmt: (arg0: Shape, arg1: Formatter) => {
 	return fmt3(arg0, arg1);
