@@ -14,7 +14,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type}
 use super::super::TsCodegen;
 use super::super::calls::records::members::runtime_bound;
 use super::super::drops::carries_associated_glue;
-use super::super::js::{Param as JsParam, TypeParam};
+use super::super::js::Param as JsParam;
 use super::super::names::value_case;
 use super::super::naming::associated_bound_member;
 use super::super::runtime::dynamic::{AnyMember, DynDrop};
@@ -297,7 +297,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 trait_item.generics.bounds.len(),
                 Self::glue_parameter_count(&trait_item.generics),
             );
-            let type_params = TypeParam::unconstrained(&own.type_params);
+            // A parameter that stands for a callable is one of its signature.
+            let type_params = self.callable_type_params(
+                &own.type_params,
+                Some(&trait_item.generics),
+                &generics,
+                |ty| substitute_trait_type(ty, trait_item, bound),
+            );
             params.extend(own.into_params());
             // A method signature checks its parameters both ways, so the record of an impl,
             // whose `&mut Self` is one representation, fits a parameter that allows either.

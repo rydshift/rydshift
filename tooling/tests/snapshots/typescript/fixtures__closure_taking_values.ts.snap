@@ -1,0 +1,539 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, U32, Usize, Str, Fmt, Closure, print, Vec, unwinding, Range, Iter } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, OrderingType, ArrayIter } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function applied<F extends (arg0: number) => number>(function_: F, value: number, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [number] = [value] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["applying to ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return function_(value);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			}
+		}
+	}
+}
+function twice<F extends (arg0: number) => number>(function_: F, value: number, drop0?: (value: F) => void): number {
+	return function_(function_(value));
+}
+function repeated<F extends () => number>(function_: F, times: number, drop0?: (value: F) => void): number {
+	return Iter.sum(Iter.map(Range.new(0, times), (_: number): number => {
+		return function_();
+	}), U32);
+}
+type Calls<F> = {
+	function_: F;
+};
+const Calls = {
+	make: function<F extends () => number>(function_: F, drop0?: (value: F) => void): Calls<F> {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				live = false;
+				return { function_ } satisfies Calls<F>;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(function_);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(function_);
+						}
+					}
+				}
+			}
+		}
+	},
+	call: function<F extends () => number>(self: Calls<F>, drop0?: (value: F) => void): number {
+		return self.function_();
+	}
+};
+export function summed<
+	Self,
+	F extends (arg0: number) => number
+>(self: Self, function_: F, dictionary1: {
+	"values"(arg0: Self): number[];
+	"summed"<F extends (arg0: number) => number>(arg0: Self, arg1: F, drop1?: (value: F) => void): number;
+}, drop0?: (value: Self) => void, drop1?: (value: F) => void): number {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: ArrayIter<number> = Vec.intoIter(dictionary1.values(self), void 0, "positional");
+			live = false;
+			return Iter.sum(Iter.map(s, function_), U32);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(function_);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(function_);
+					}
+				}
+			}
+		}
+	}
+}
+type Numbers = {
+	0: number[];
+};
+export function values(self: Numbers): number[] {
+	return Vec.Clone(U32.Clone).clone(self[0]);
+}
+export const impl2 = {
+	values: (arg0: Numbers) => {
+		return values(arg0);
+	},
+	summed: <F extends (arg0: number) => number>(arg0: Numbers, arg1: F, drop0?: (value: F) => void): number => {
+		return summed<Numbers, F>(arg0, arg1, impl2, void 0, drop0);
+	}
+};
+type Doubled = {
+	0: number[];
+};
+export function values2(self: Doubled): number[] {
+	return Vec.Clone(U32.Clone).clone(self[0]);
+}
+export function summed2<F extends (arg0: number) => number>(self: Doubled, function_: F, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return Iter.sum(Iter.map(Vec.iter(self[0]), (value: number): number => {
+				return function_(U32.mul(value, 2));
+			}), U32);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			}
+		}
+	}
+}
+export const impl3 = {
+	values: (arg0: Doubled) => {
+		return values2(arg0);
+	},
+	summed: <F extends (arg0: number) => number>(arg0: Doubled, arg1: F, drop0?: (value: F) => void): number => {
+		return summed2(arg0, arg1, drop0);
+	}
+};
+function plusOne(value: number): number {
+	return U32.Add.add(value, 1);
+}
+function throughBound<S>(summing: S, dictionary1: {
+	"values"(arg0: S): number[];
+	"summed"<F extends (arg0: number) => number>(arg0: S, arg1: F, drop1?: (value: F) => void): number;
+}, drop0?: (value: S) => void): number {
+	const taken: (arg0: S, arg1: (arg0: number) => number) => number = (argument0: S, argument1: (arg0: number) => number): number => {
+		return dictionary1.summed(argument0, argument1);
+	};
+	return dictionary1.summed(summing, plusOne);
+}
+function handedValue<
+	S,
+	Parameter1 extends (arg0: S, arg1: (arg0: number) => number) => number
+>(taken: Parameter1, summing: S, drop0?: (value: S) => void, drop1?: (value: Parameter1) => void): number {
+	{
+		let unwound2 = false;
+		try {
+			const held: Noisy = { 0: "handed" } satisfies Noisy;
+			{
+				let unwound = false;
+				try {
+					const s2: S = summing;
+					const held2: string = held[0];
+					return taken(s2, (value: number): number => {
+						const s: number = value;
+						const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Str.len(held2), 3);
+						return U32.Add.add(s, U32.cast(false || ordering === "Greater", "bool"));
+					});
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue0(held);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue0(held);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (drop1 !== void 0) {
+					drop1(taken);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (drop1 !== void 0) {
+					drop1(taken);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const taken: (arg0: (arg0: number) => number, arg1: number) => number = applied;
+	let v!: Arguments;
+	const args: [number] = [applied<(arg0: number) => number>(plusOne, 4)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const held: Noisy = { 0: "owned" } satisfies Noisy;
+	{
+		let unwound2 = false;
+		try {
+			const owning: (arg0: (arg0: number) => number, arg1: number) => number = applied;
+			let v2!: Arguments;
+			const held2: string = held[0];
+			const args3: [number] = [applied<(arg0: number) => number>((value: number): number => {
+				const s: number = U32.Mul.mul(value, 10);
+				const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(Str.len(held2), 3);
+				return U32.Add.add(s, U32.cast(false || ordering === "Greater", "bool"));
+			}, 2)] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			print(Fmt.compose(["after the owning call\n"], [], []));
+			const pointer: (arg0: (arg0: number) => number, arg1: number) => number = applied;
+			let v3!: Arguments;
+			const args5: [number] = [pointer(plusOne, 9)] satisfies [number];
+			const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			const doubled: (arg0: number) => number = (value2: number): number => {
+				return U32.Mul.mul(value2, 2);
+			};
+			const takenTwice: (arg0: (arg0: number) => number, arg1: number) => number = twice;
+			let v4!: Arguments;
+			const args7: [number] = [twice<(arg0: number) => number>(doubled, 3)] satisfies [number];
+			const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			let count: number = 0;
+			let counter: () => number = (): number => {
+				count = U32.add(count, 1);
+				return count;
+			};
+			const takenRepeated: (arg0: () => number, arg1: number) => number = repeated;
+			let v5!: Arguments;
+			const args9: [number] = [repeated<() => number>(counter, 4)] satisfies [number];
+			const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			let v6!: Arguments;
+			const args11: [number] = [count] satisfies [number];
+			const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+			v6 = Fmt.compose(["count ", "\n"], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+			const make: (arg0: () => number) => Calls<() => number> = Calls.make;
+			const calls: Calls<() => number> = Calls.make<() => number>((): number => {
+				return 7;
+			});
+			let v7!: Arguments;
+			const args13: [number] = [Calls.call<() => number>(calls)] satisfies [number];
+			const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt)] satisfies Argument[];
+			v7 = Fmt.compose(["", "\n"], args14, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v7);
+			const numbers: Numbers = { 0: [
+				1,
+				2,
+				3
+			] satisfies number[] } satisfies Numbers;
+			const summed3: (arg0: Numbers, arg1: (arg0: number) => number) => number = (argument0: Numbers, argument1: (arg0: number) => number): number => {
+				return impl2.summed(argument0, argument1);
+			};
+			let v8!: Arguments;
+			const args15: [number] = [summed<Numbers, (arg0: number) => number>(numbers, plusOne, impl2)] satisfies [number];
+			const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
+			v8 = Fmt.compose(["", "\n"], args16, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+			const held3: Noisy = { 0: "summed" } satisfies Noisy;
+			{
+				let unwound = false;
+				try {
+					const summedOwning: (arg0: Numbers, arg1: (arg0: number) => number) => number = (argument0: Numbers, argument1: (arg0: number) => number): number => {
+						return impl2.summed(argument0, argument1);
+					};
+					let v9!: Arguments;
+					const s3: Numbers = numbers;
+					const held4: string = held3[0];
+					const args17: [number] = [summed<Numbers, (arg0: number) => number>(s3, (value3: number): number => {
+						const s2: number = value3;
+						const ordering2: Option<OrderingType> = Usize.PartialOrd.partialCmp(Str.len(held4), 3);
+						return U32.Add.add(s2, U32.cast(false || ordering2 === "Greater", "bool"));
+					}, impl2)] satisfies [number];
+					const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
+					v9 = Fmt.compose(["", "\n"], args18, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v9);
+					let v10!: Arguments;
+					const args19: [number] = [throughBound<Numbers>(numbers, impl2)] satisfies [number];
+					const args20: Argument[] = [Fmt.arg(args19[0], U32.Display.fmt)] satisfies Argument[];
+					v10 = Fmt.compose(["", "\n"], args20, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v10);
+					let v11!: Arguments;
+					const args21: [number] = [throughBound<Doubled>({ 0: [
+						1,
+						2,
+						3
+					] satisfies number[] } satisfies Doubled, impl3)] satisfies [number];
+					const args22: Argument[] = [Fmt.arg(args21[0], U32.Display.fmt)] satisfies Argument[];
+					v11 = Fmt.compose(["", "\n"], args22, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v11);
+					let v12!: Arguments;
+					const args23: [number] = [handedValue<Numbers, (arg0: Numbers, arg1: (arg0: number) => number) => number>((argument0: Numbers, argument1: (arg0: number) => number): number => {
+						return impl2.summed(argument0, argument1, (value: (arg0: number) => number): void => {
+							Closure.drop(value);
+						});
+					}, numbers)] satisfies [number];
+					const args24: Argument[] = [Fmt.arg(args23[0], U32.Display.fmt)] satisfies Argument[];
+					v12 = Fmt.compose(["", "\n"], args24, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v12);
+					let v13!: Arguments;
+					const args25: [number] = [handedValue<Doubled, (arg0: Doubled, arg1: (arg0: number) => number) => number>((argument0: Doubled, argument1: (arg0: number) => number): number => {
+						return impl3.summed(argument0, argument1, (value: (arg0: number) => number): void => {
+							Closure.drop(value);
+						});
+					}, { 0: [4, 5] satisfies number[] } satisfies Doubled)] satisfies [number];
+					const args26: Argument[] = [Fmt.arg(args25[0], U32.Display.fmt)] satisfies Argument[];
+					v13 = Fmt.compose(["", "\n"], args26, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v13);
+					print(Fmt.compose(["end\n"], [], []));
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue0(held3);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue0(held3);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(held);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(held);
+			}
+		}
+	}
+}

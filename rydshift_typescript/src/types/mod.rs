@@ -173,10 +173,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 trait_ref,
                 associated: AssociatedTypeId::Std(StdAssociatedType::IntoIter),
             } if trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator) => true,
+            // An iterator by a bound of the function's, or by what its trait declares of the
+            // associated type (`type Bytes: Iterator`).
             Type::Parameter(_) | Type::Projection { .. } => {
                 self.bounds.borrow().iter().any(|bound| {
                     bound.trait_id == TraitId::Std(StdTrait::Iterator) && bound.self_ty == *peeled
-                })
+                }) || self.declared_iterator(peeled)
             }
             Type::Unit
             | Type::Never
@@ -199,6 +201,32 @@ impl<'a> TsCodegen<'_, 'a> {
             return false;
         }
         boxed_mutable_reference(pointee, self.index)
+    }
+
+    /// Whether `ty` is an associated type of a trait of the crate's that its declaration bounds
+    /// by `Iterator`.
+    fn declared_iterator(&self, ty: &Type) -> bool {
+        let Type::Projection {
+            trait_ref,
+            associated,
+        } = ty
+        else {
+            return false;
+        };
+        self.index
+            .user_trait(trait_ref.trait_id)
+            .and_then(|declaration| {
+                declaration
+                    .associated_types
+                    .iter()
+                    .find(|declared| declared.id == *associated)
+            })
+            .is_some_and(|declared| {
+                declared
+                    .bounds
+                    .iter()
+                    .any(|bound| bound.trait_id == TraitId::Std(StdTrait::Iterator))
+            })
     }
 
     /// The type of a method's receiver parameter whose declared type is `declared` and which

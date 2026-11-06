@@ -56,6 +56,35 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         ))
     }
 
+    /// The type parameters `names` a member declares at `own`, each that stands for a callable
+    /// constrained by its signature as `selected` gives it where the member is.
+    pub(super) fn callable_type_params(
+        &self,
+        names: &[String],
+        parent: Option<&Generics>,
+        own: &Generics,
+        selected: impl Fn(&Type) -> Type,
+    ) -> Vec<TypeParam<'a>> {
+        names
+            .iter()
+            .map(|name| TypeParam {
+                name: name.clone(),
+                constraint: own
+                    .params
+                    .iter()
+                    .find(|param| self.generic_parameter(&param.id) == *name)
+                    .and_then(|param| {
+                        self.callable_parameter_type(
+                            &Type::Parameter(param.id.clone()),
+                            parent,
+                            own,
+                        )
+                    })
+                    .map(|callable| self.compile_type(&selected(&callable))),
+            })
+            .collect()
+    }
+
     fn callable_parameter_type(
         &self,
         ty: &Type,

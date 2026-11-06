@@ -1,0 +1,692 @@
+---
+source: tooling/tests/generated.rs
+---
+import { U8, U16, Usize, Str, Fmt, format, print, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, MapIter } from "@rydshift/mirror";
+function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue2<
+	T,
+	Associated0
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as Associated0);
+		}
+	}
+}
+function dropGlue1<
+	T,
+	Associated0
+>(value: [number, Option<Associated0>], drop0?: (value: Associated0) => void): void {
+	dropGlue2(value[1], drop0);
+}
+function dropGlue3<
+	First,
+	Second
+>(value: [First, Second], drop0?: (value: First) => void, drop1?: (value: Second) => void): void {
+	let failure!: unknown;
+	try {
+		if (drop0 !== void 0) {
+			drop0(value[0]);
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		if (drop1 !== void 0) {
+			drop1(value[1]);
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue4<
+	First,
+	Second,
+	Associated0,
+	Associated1
+>(value: [Associated0, Associated1], drop0?: (value: Associated0) => void, drop1?: (value: Associated1) => void): void {
+	let failure2!: unknown;
+	try {
+		if (drop0 !== void 0) {
+			drop0(value[0]);
+		}
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		if (drop1 !== void 0) {
+			drop1(value[1]);
+		}
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function withShape<
+	Y,
+	F extends (arg0: Associated0) => R,
+	R,
+	Associated0
+>(value: Y, f: F, dictionary3: {
+	"shape"(arg0: Y): Associated0;
+	"described"(arg0: Y): string;
+	readonly output_0: {
+		readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: Y) => void, drop1?: (value: F) => void, drop2?: (value: R) => void): R {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			let tmp!: Associated0 | undefined;
+			{
+				let unwound2 = false;
+				try {
+					live = false;
+					const once: F = f;
+					const t: Associated0 = dictionary3.shape(value);
+					tmp = t;
+					let v!: R;
+					{
+						let unwound = false;
+						try {
+							v = once(t);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (drop1 !== void 0) {
+									drop1(once);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (drop1 !== void 0) {
+									drop1(once);
+								}
+							}
+						}
+					}
+					return v;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							if (dictionary3.Output_drop !== void 0) {
+								dictionary3.Output_drop(tmp);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							if (dictionary3.Output_drop !== void 0) {
+								dictionary3.Output_drop(tmp);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(f);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(f);
+					}
+				}
+			}
+		}
+	}
+}
+export function shape(self: number): number {
+	return U16.Mul.mul(U16.cast(self, "u8"), 2);
+}
+export function described(self: number): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number] = [self] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["byte ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export const impl0 = {
+	shape: (arg0: number) => {
+		return shape(arg0);
+	},
+	described: (arg0: number) => {
+		return described(arg0);
+	},
+	output_0: U16.Debug
+};
+export function shape2<
+	T,
+	Associated0
+>(self: T[], N: number, dictionary1: {
+	"shape"(arg0: T): Associated0;
+	"described"(arg0: T): string;
+	readonly output_0: {
+		readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: T) => void): [number, Option<Associated0>] {
+	return [N, Option.map(Vec.first(self), (argument0: T): Associated0 => {
+		return dictionary1.shape(argument0);
+	})] satisfies [number, Option<Associated0>];
+}
+export function described2<
+	T,
+	Associated0
+>(self: T[], N: number, dictionary1: {
+	"shape"(arg0: T): Associated0;
+	"described"(arg0: T): string;
+	readonly output_0: {
+		readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: T) => void): string {
+	return withShape(self, (shape4: [number, Option<Associated0>]): string => {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [number, [number, Option<Associated0>]] = [N, shape4] satisfies [number, [number, Option<Associated0>]];
+		const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Tuple.Debug<[number, Option<Associated0>]>([Usize.Debug, Option.Debug(dictionary1.output_0)]).fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" of ",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}, impl1(N, dictionary1, drop0), (value: T[]): void => {
+		dropGlue0(value, drop0);
+	});
+}
+export function impl1<
+	T,
+	Associated1
+>(N: number, dictionary1: {
+	"shape"(arg0: T): Associated1;
+	"described"(arg0: T): string;
+	readonly output_0: {
+		readonly fmt: (value: Associated1, formatter: Formatter) => unknown;
+	};
+	readonly Output_drop?: ((value: Associated1) => void) | undefined;
+}, drop0?: (value: T) => void): {
+	"shape"(arg0: T[]): [number, Option<Associated1>];
+	"described"(arg0: T[]): string;
+	readonly output_0: {
+		readonly fmt: (value: [number, Option<Associated1>], formatter: Formatter) => unknown;
+	};
+	readonly Output_drop?: ((value: [number, Option<Associated1>]) => void) | undefined;
+} {
+	const record = {
+		shape: (arg0: T[]) => {
+			return shape2(arg0, N, dictionary1, drop0);
+		},
+		described: (arg0: T[]) => {
+			return described2(arg0, N, dictionary1, drop0);
+		},
+		Output_drop: (value: [number, Option<Associated1>]): void => {
+			dropGlue1(value, dictionary1.Output_drop);
+		},
+		output_0: Tuple.Debug<[number, Option<Associated1>]>([Usize.Debug, Option.Debug(dictionary1.output_0)])
+	};
+	return record;
+}
+export function shape3<
+	First,
+	Second,
+	Associated0,
+	Associated1
+>(self: [First, Second], dictionary2: {
+	"shape"(arg0: First): Associated0;
+	"described"(arg0: First): string;
+	readonly output_0: {
+		readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary3: {
+	"shape"(arg0: Second): Associated1;
+	"described"(arg0: Second): string;
+	readonly output_0: {
+		readonly fmt: (value: Associated1, formatter: Formatter) => unknown;
+	};
+	readonly Output_drop?: ((value: Associated1) => void) | undefined;
+}, drop0?: (value: First) => void, drop1?: (value: Second) => void): [Associated0, Associated1] {
+	const held: Associated0 = dictionary2.shape(self[0]);
+	let s!: Associated1;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = dictionary3.shape(self[1]);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (dictionary2.Output_drop !== void 0) {
+						dictionary2.Output_drop(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (dictionary2.Output_drop !== void 0) {
+						dictionary2.Output_drop(held);
+					}
+				}
+			}
+		}
+	}
+	return [held, s] satisfies [Associated0, Associated1];
+}
+export function described3<
+	First,
+	Second,
+	Associated0,
+	Associated1
+>(self: [First, Second], dictionary2: {
+	"shape"(arg0: First): Associated0;
+	"described"(arg0: First): string;
+	readonly output_0: {
+		readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary3: {
+	"shape"(arg0: Second): Associated1;
+	"described"(arg0: Second): string;
+	readonly output_0: {
+		readonly fmt: (value: Associated1, formatter: Formatter) => unknown;
+	};
+	readonly Output_drop?: ((value: Associated1) => void) | undefined;
+}, drop0?: (value: First) => void, drop1?: (value: Second) => void): string {
+	return withShape(self, (shape4: [Associated0, Associated1]): string => {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [[Associated0, Associated1]] = [shape4] satisfies [[Associated0, Associated1]];
+		const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[Associated0, Associated1]>([dictionary2.output_0, dictionary3.output_0]).fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["pair of ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
+	}, impl2(dictionary2, dictionary3, drop0, drop1), (value: [First, Second]): void => {
+		dropGlue3(value, drop0, drop1);
+	});
+}
+export function impl2<
+	First,
+	Second,
+	Associated2,
+	Associated3
+>(dictionary2: {
+	"shape"(arg0: First): Associated2;
+	"described"(arg0: First): string;
+	readonly output_0: {
+		readonly fmt: (value: Associated2, formatter: Formatter) => unknown;
+	};
+	readonly Output_drop?: ((value: Associated2) => void) | undefined;
+}, dictionary3: {
+	"shape"(arg0: Second): Associated3;
+	"described"(arg0: Second): string;
+	readonly output_0: {
+		readonly fmt: (value: Associated3, formatter: Formatter) => unknown;
+	};
+	readonly Output_drop?: ((value: Associated3) => void) | undefined;
+}, drop0?: (value: First) => void, drop1?: (value: Second) => void): {
+	"shape"(arg0: [First, Second]): [Associated2, Associated3];
+	"described"(arg0: [First, Second]): string;
+	readonly output_0: {
+		readonly fmt: (value: [Associated2, Associated3], formatter: Formatter) => unknown;
+	};
+	readonly Output_drop?: ((value: [Associated2, Associated3]) => void) | undefined;
+} {
+	const record = {
+		shape: (arg0: [First, Second]) => {
+			return shape3(arg0, dictionary2, dictionary3, drop0, drop1);
+		},
+		described: (arg0: [First, Second]) => {
+			return described3(arg0, dictionary2, dictionary3, drop0, drop1);
+		},
+		Output_drop: (value: [Associated2, Associated3]): void => {
+			dropGlue4(value, dictionary2.Output_drop, dictionary3.Output_drop);
+		},
+		output_0: Tuple.Debug<[Associated2, Associated3]>([dictionary2.output_0, dictionary3.output_0])
+	};
+	return record;
+}
+function shown<
+	T,
+	Associated0
+>(value: T, dictionary1: {
+	"shape"(arg0: T): Associated0;
+	"described"(arg0: T): string;
+	readonly output_0: {
+		readonly fmt: (value: Associated0, formatter: Formatter) => unknown;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: T) => void): string {
+	let v!: string;
+	let tmp!: Associated0 | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const t: Associated0 = dictionary1.shape(value);
+			tmp = t;
+			const args: [Associated0] = [t] satisfies [Associated0];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.output_0.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = format(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					if (dictionary1.Output_drop !== void 0) {
+						dictionary1.Output_drop(tmp);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					if (dictionary1.Output_drop !== void 0) {
+						dictionary1.Output_drop(tmp);
+					}
+				}
+			}
+		}
+	}
+	return v;
+}
+type Held = {
+	0: number[];
+};
+export function bytes(self: Held): MapIter<number, number> {
+	return Iter.copied(Vec.iter(self[0]));
+}
+export const impl3 = {
+	bytes: (arg0: Held) => {
+		return bytes(arg0);
+	},
+	bytes_0: {
+		next: (iterator: MapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<number, number>) => {
+			return Iter.sizeHint(iterator);
+		}
+	}
+};
+function first<
+	S,
+	Associated0
+>(source: S, dictionary1: {
+	"bytes"(arg0: S): Associated0;
+	readonly bytes_0: {
+		readonly next: (iterator: Associated0) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Bytes_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: S) => void): Option<number> {
+	let tmp!: Associated0 | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: Associated0 = dictionary1.bytes(source);
+			tmp = t;
+			return Iter.next(Iter.fromRecord(t, dictionary1.bytes_0));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					if (dictionary1.Bytes_drop !== void 0) {
+						dictionary1.Bytes_drop(tmp);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					if (dictionary1.Bytes_drop !== void 0) {
+						dictionary1.Bytes_drop(tmp);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [shape(7)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U16.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[number, Option<number>]] = [shape2([
+		3,
+		4,
+		5
+	] satisfies number[], 3, impl0)] satisfies [[number, Option<number>]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(U16.Debug)]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [[number, [number, Option<number>]]] = [shape3([1, [2, 6] satisfies number[]] satisfies [number, number[]], impl0, impl1(2, impl0))] satisfies [[number, [number, Option<number>]]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number, [number, Option<number>]]>([U16.Debug, Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(U16.Debug)])]).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const repeat: number = 9;
+	const args7: [string] = [shown(Array.from({ length: 2 }, () => {
+		return repeat;
+	}), impl1(2, impl0))] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [string] = [shown([4, 8] satisfies [number, number], impl2(impl0, impl0))] satisfies [string];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [string] = [described2([3, 1] satisfies number[], 2, impl0)] satisfies [string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [string] = [described3([5, [7] satisfies number[]] satisfies [number, number[]], impl0, impl1(1, impl0))] satisfies [string];
+	const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const held: Held = { 0: [
+		1,
+		2,
+		3,
+		250
+	] satisfies number[] } satisfies Held;
+	let v8!: Arguments;
+	const args15: [Option<number>] = [first(held, impl3)] satisfies [Option<number>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [number[]] = [Iter.collectVec(Iter.rev(bytes(held)))] satisfies [number[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return;
+}

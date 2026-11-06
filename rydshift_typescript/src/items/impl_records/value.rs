@@ -15,7 +15,7 @@ use crate::index::CrateIndex;
 use crate::items::substitutions::{
     mentions_self, substitute_self, substitute_trait_ref, substitute_trait_type,
 };
-use crate::js::{Param as JsParam, TypeParam};
+use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
 use crate::runtime::ordering::TraitMethod;
 use crate::runtime::records::RecordParameter;
@@ -230,25 +230,12 @@ impl<'a> TsCodegen<'_, 'a> {
             // often an argument of the call it makes, which leaves nothing to infer from.
             let output = (!own_type_params.is_empty()).then(|| self.compile_type(&function.output));
             // A parameter that stands for a callable is one of its signature, as the function's.
-            let type_params = own_type_params
-                .iter()
-                .map(|name| TypeParam {
-                    name: name.clone(),
-                    constraint: function
-                        .generics
-                        .params
-                        .iter()
-                        .find(|param| self.generic_parameter(&param.id) == *name)
-                        .and_then(|param| {
-                            self.callable_parameter_type(
-                                &Type::Parameter(param.id.clone()),
-                                Some(&implementation.generics),
-                                &function.generics,
-                            )
-                        })
-                        .map(|callable| self.compile_type(&callable)),
-                })
-                .collect();
+            let type_params = self.callable_type_params(
+                &own_type_params,
+                Some(&implementation.generics),
+                &function.generics,
+                Clone::clone,
+            );
             properties.push((
                 value_case(&symbol.name),
                 self.js
@@ -400,10 +387,17 @@ impl<'a> TsCodegen<'_, 'a> {
                     trait_ref,
                 ))
             });
+            // A parameter that stands for a callable is one of its signature, as the default's.
+            let type_params = self.callable_type_params(
+                &own_type_params,
+                Some(&declaration.generics),
+                &default.generics,
+                |ty| substitute_trait_type(ty, declaration, trait_ref),
+            );
             properties.push((
                 value_case(&declared.name),
                 self.js
-                    .typed_arrow_expr(&own_type_params, params, output, call),
+                    .constrained_arrow_expr(type_params, params, output, call),
             ));
         }
 
