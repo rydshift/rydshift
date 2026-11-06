@@ -4,6 +4,7 @@ mod calls;
 mod discards;
 mod futures;
 mod helpers;
+mod iterator_debug;
 mod library_calls;
 mod option_result;
 mod ranges;

@@ -39,7 +39,9 @@ chains them; the iterator class keeps only what an adapter overrides (`next`, `n
 (`types/iterators.rs`). A record of `Clone` of an iterator or a closure is a function of
 its namespace (`iter/clone.ts`: `Iter.cloneMap(source, mapper)`; `Closure.cloneRemade`),
 handed the records the Rust type's `Clone` impl asks for, in its order
-(`StdIterator::clone_parts`). A function that consumes an `impl IntoIterator` (an `extend`, a
+(`StdIterator::clone_parts`). A record of `Debug` of an iterator is likewise a function of
+`IterDebug` (`iter/debug.ts`), handed the records of what the iterator holds, its source or its
+items, and writes the state Rust's type keeps (`format/iterator_debug.rs`). A function that consumes an `impl IntoIterator` (an `extend`, a
 formatter's `entries`) takes it through `consume` (`iter/consume.ts`), which drops an iterator
 once it ends. No namespace exports a function named `then`: a module with
 one is a promise to whatever awaits it. The numeric

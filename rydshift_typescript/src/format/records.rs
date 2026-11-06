@@ -139,6 +139,11 @@ impl<'a> TsCodegen<'_, 'a> {
                         self.js.arrow_expr(vec![value, formatter], body),
                     )]));
                 }
+                if formatting == FmtTrait::Debug
+                    && let Some(record) = self.iterator_debug_record(bound, span)
+                {
+                    return record;
+                }
                 if let Some(record) = self.nested_std_record(bound, fmt_record(formatting), span) {
                     return Some(record);
                 }

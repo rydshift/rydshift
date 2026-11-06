@@ -141,6 +141,7 @@ runtime_names! {
         RangeTo => "RangeTo",
         RangeToInclusive => "RangeToInclusive",
         Iter => "Iter",
+        IterDebug => "IterDebug",
         Future => "Future",
         Waker => "Waker",
         Context => "Context",

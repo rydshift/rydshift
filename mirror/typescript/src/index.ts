@@ -113,7 +113,7 @@ export type { CastSourceKind, IntegerNamespace, IntKindName, ParseIntErrorKind }
 export { F32, F64, ParseFloatError } from "./num/float/index.ts";
 export type { FloatNamespace } from "./num/float/index.ts";
 
-export { Iter, Peekable } from "./iter/index.ts";
+export { Iter, IterDebug, Peekable } from "./iter/index.ts";
 export type {
 	DoubleEndedIter,
 	ArrayIter,
