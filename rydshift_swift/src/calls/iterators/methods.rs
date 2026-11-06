@@ -12,7 +12,7 @@ use super::receivers::iterable_item;
 use super::{Panics, gathers_vectors};
 use crate::body::Lowering;
 use crate::calls::proof_of;
-use crate::swift::{Argument, Expression as SwiftExpression};
+use crate::swift::{Argument, Expression as SwiftExpression, Literal};
 use crate::types::{changed_in_place, yielded};
 
 /// A method of an iterator: which, the iterator it is called on, the second it walks beside it,
@@ -90,9 +90,8 @@ impl<'ir> Lowering<'ir, '_> {
             IterFunction::StepBy => call_method("stepBy", rest, Panics::May),
             IterFunction::Rev => call_method("rev", rest, Panics::Never),
             IterFunction::Inspect => call_method("inspect", rest, Panics::Never),
-            IterFunction::Fuse | IterFunction::FuseFused => {
-                call_method("fuse", rest, Panics::Never)
-            }
+            IterFunction::Fuse => call_method("fuse", rest, Panics::Never),
+            IterFunction::FuseFused => call_method("fuseFused", rest, Panics::Never),
             IterFunction::Peekable => call_method("peekable", rest, Panics::Never),
             IterFunction::Copied => call_method("copied", rest, Panics::Never),
             IterFunction::Cloned => call_method(
@@ -139,6 +138,14 @@ impl<'ir> Lowering<'ir, '_> {
                     .collect::<Vec<_>>();
                 called.push(Argument::unlabelled(into));
                 called.push(Argument::unlabelled(holds));
+                // The flattening's fuse keeps a `FusedIterator` once it ends, as Rust's does.
+                called.push(Argument {
+                    label: Some("keeps".to_owned()),
+                    value: SwiftExpression::Literal(Literal::Bool(matches!(
+                        function,
+                        IterFunction::FlattenFused | IterFunction::FlatMapFused
+                    ))),
+                });
                 let name = if function.maps_then_flattens() {
                     "flatMap"
                 } else {

@@ -103,35 +103,43 @@ extension Iter {
     }
 
     public func fuse() -> FuseIter<Item> {
-        FuseIter(self)
+        FuseIter(self, keeps: false)
+    }
+
+    /// `fuse` of a `FusedIterator`, which is kept and asked again once it ends.
+    public func fuseFused() -> FuseIter<Item> {
+        FuseIter(self, keeps: true)
     }
 
     public func peekable() -> Peekable<Item> {
         Peekable(self)
     }
 
-    /// `flatten`, each item made an iterator by `into`, holding as many as `holds` says.
-    public func flatten<Inner>(_ into: @escaping (Item) throws(Panic) -> Iter<Inner>, _ holds: Holds)
-        -> FlattenIter<Item, Inner>
-    {
-        FlattenIter(self, into, holds)
+    /// `flatten`, each item made an iterator by `into`, holding as many as `holds` says; `keeps`
+    /// where the iterator is a `FusedIterator`, which the flattening's fuse keeps once it ends.
+    public func flatten<Inner>(
+        _ into: @escaping (Item) throws(Panic) -> Iter<Inner>, _ holds: Holds, keeps: Swift.Bool
+    ) -> FlattenIter<Item, Inner> {
+        FlattenIter(self, into, holds, keeps: keeps)
     }
 
     /// `flat_map`: `flatten` of the closure mapped over the iterator, as Rust's is.
     public func flatMap<Mapped, Inner>(
         _ mapper: @escaping (Item) throws(Panic) -> Mapped,
         _ into: @escaping (Mapped) throws(Panic) -> Iter<Inner>,
-        _ holds: Holds
+        _ holds: Holds,
+        keeps: Swift.Bool
     ) -> FlattenIter<Mapped, Inner> {
-        FlattenIter(MapIter(self, mapper), into, holds)
+        FlattenIter(MapIter(self, mapper), into, holds, keeps: keeps)
     }
 
     public func flatMap<Mapped, Inner>(
         _ mapper: Owning<Item, Mapped>,
         _ into: @escaping (Mapped) throws(Panic) -> Iter<Inner>,
-        _ holds: Holds
+        _ holds: Holds,
+        keeps: Swift.Bool
     ) -> FlattenIter<Mapped, Inner> {
-        FlattenIter(MapIter(self, mapper), into, holds)
+        FlattenIter(MapIter(self, mapper), into, holds, keeps: keeps)
     }
 
     /// `by_ref`, and an iterator a method that takes it by value is handed through a `&mut`.
@@ -140,10 +148,10 @@ extension Iter {
     }
 
     /// `cloned`, by `Cloning`.
-    public func cloned<Cloning: CloneWitness>(_ cloning: Cloning.Type) -> MapIter<Item, Item>
+    public func cloned<Cloning: CloneWitness>(_ cloning: Cloning.Type) -> ClonedIter<Item>
     where Cloning.Value == Item {
-        MapIter(self, tracked: { (value: Item, location: Location) throws(Panic) in
+        ClonedIter(MapIter(self, tracked: { (value: Item, location: Location) throws(Panic) in
             try Cloning.clone(value, at: location)
-        })
+        }))
     }
 }

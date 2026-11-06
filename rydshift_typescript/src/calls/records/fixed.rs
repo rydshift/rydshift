@@ -195,7 +195,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | ProofSource::Builtin
                 | ProofSource::TypeName(_)
                 | ProofSource::HandedTypeName(_)
-                | ProofSource::TypeIdentity(_) => {}
+                | ProofSource::TypeIdentity(_)
+                | ProofSource::OpaqueZip => {}
             }
         }
         let method = if self.unchecked() {

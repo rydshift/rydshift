@@ -31,7 +31,7 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
 
 @Test(.stdLocations) func aFlattenOfArraysCountsWhatItsSourceHolds() throws {
     let arrays = Elements<[Int32]>([[1, 2], [3, 4], [5, 6]], .coercible)
-    let flattened = arrays.flatten({ (inner: [Int32]) in Elements(inner, .positional) }, .fixed(2))
+    let flattened = arrays.flatten({ (inner: [Int32]) in Elements(inner, .positional) }, .fixed(2), keeps: false)
     #expect(try hinted(flattened) == [6, 6])
     _ = flattened.next()
     #expect(try hinted(flattened) == [5, 5])
@@ -183,7 +183,7 @@ enum KeyTotal: OrdWitness {
 
 @Test(.stdLocations) func statesAfterSteppingAreRusts() throws {
     let options = Elements<Int32?>([1, nil, 2], .coercible)
-    let flattened = options.flatten({ (item: Int32?) in Elements(optional: item) }, .atMostOne(fixed: nil))
+    let flattened = options.flatten({ (item: Int32?) in Elements(optional: item) }, .atMostOne(fixed: nil), keeps: false)
     #expect(try hinted(flattened) == [0, 3])
     let peekable = Elements<Int32>([1, 2], .positional).peekable()
     _ = peekable.peek()

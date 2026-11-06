@@ -10,9 +10,8 @@ use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
 
 use crate::body::Lowering;
-use crate::runtime::Runtime;
-use crate::swift::{Cast, Expression as SwiftExpression, Literal, Statement};
-use crate::types::{changed_in_place, yielded};
+use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::types::changed_in_place;
 
 /// Whether the impl `proof` selects is one a bound hands in or the crate writes, whose methods
 /// its witness has.
@@ -62,39 +61,34 @@ fn witnessed_name(method: StdTraitMethodName) -> Option<&'static str> {
     })
 }
 
-/// Whether `method` takes what it is made of or takes in as an iterable, or as an iterator.
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum Taking {
-    Iterable,
-    Iterator,
-}
-
-impl Taking {
-    fn of(method: StdTraitMethodName) -> Option<Taking> {
-        match method {
-            StdTraitMethodName::FromIterator | StdTraitMethodName::Extend => Some(Taking::Iterable),
-            StdTraitMethodName::Sum | StdTraitMethodName::Product => Some(Taking::Iterator),
-            StdTraitMethodName::From
-            | StdTraitMethodName::Into
-            | StdTraitMethodName::Deref
-            | StdTraitMethodName::DerefMut
-            | StdTraitMethodName::IndexMut
-            | StdTraitMethodName::TryFrom
-            | StdTraitMethodName::TryInto
-            | StdTraitMethodName::IntoIterator
-            | StdTraitMethodName::Index
-            | StdTraitMethodName::Hash
-            | StdTraitMethodName::FromStr
-            | StdTraitMethodName::Format(_)
-            | StdTraitMethodName::View(_)
-            | StdTraitMethodName::ToString
-            | StdTraitMethodName::ToOwned
-            | StdTraitMethodName::TypeId
-            | StdTraitMethodName::Source
-            | StdTraitMethodName::Hasher(_)
-            | StdTraitMethodName::Write(_)
-            | StdTraitMethodName::RangeBounds(_) => None,
-        }
+/// Whether `method` makes what it gives, or extends it, of what it takes in: a collection, a
+/// sum or a product, which is handed how that is iterated.
+fn takes_iterated(method: StdTraitMethodName) -> bool {
+    match method {
+        StdTraitMethodName::FromIterator
+        | StdTraitMethodName::Extend
+        | StdTraitMethodName::Sum
+        | StdTraitMethodName::Product => true,
+        StdTraitMethodName::From
+        | StdTraitMethodName::Into
+        | StdTraitMethodName::Deref
+        | StdTraitMethodName::DerefMut
+        | StdTraitMethodName::IndexMut
+        | StdTraitMethodName::TryFrom
+        | StdTraitMethodName::TryInto
+        | StdTraitMethodName::IntoIterator
+        | StdTraitMethodName::Index
+        | StdTraitMethodName::Hash
+        | StdTraitMethodName::FromStr
+        | StdTraitMethodName::Format(_)
+        | StdTraitMethodName::View(_)
+        | StdTraitMethodName::ToString
+        | StdTraitMethodName::ToOwned
+        | StdTraitMethodName::TypeId
+        | StdTraitMethodName::Source
+        | StdTraitMethodName::Hasher(_)
+        | StdTraitMethodName::Write(_)
+        | StdTraitMethodName::RangeBounds(_) => false,
     }
 }
 
@@ -177,7 +171,7 @@ impl<'ir> Lowering<'ir, '_> {
         }
         // What makes a collection, a sum or a product, or extends one, is handed how what it takes
         // is iterated.
-        if let Some(taking) = Taking::of(method) {
+        if takes_iterated(method) {
             let (Some(taken), Some(value)) = (call.proofs.get(1), values.pop()) else {
                 self.module.error(
                     span,
@@ -185,7 +179,6 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             };
-            let value = self.iterated_by(value, taken, taking, span)?;
             values.push(value);
             values.push(SwiftExpression::Metatype(
                 self.module.witness_type(taken, span)?,
@@ -212,33 +205,6 @@ impl<'ir> Lowering<'ir, '_> {
         Some(Some(
             self.witness(proof, span)?.member(name).call(values).tried(),
         ))
-    }
-
-    /// `value`, what a collection, a sum or a product is made of or a collection takes in, as the
-    /// impl `taken` hands it. The impl drops it, and the iterator it makes of it, through the
-    /// witness it is handed with it.
-    fn iterated_by(
-        &self,
-        value: SwiftExpression,
-        taken: &Proof,
-        taking: Taking,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        // A standard iterator is stepped by the runtime's witness of an `Iter` of its items.
-        let held = &taken.trait_ref.self_ty;
-        if taking == Taking::Iterator
-            && let Some(item) = yielded(held)
-        {
-            let stepped = Runtime::Iter.ty(vec![self.module.swift_type(&item, Some(span))?]);
-            if self.module.swift_type(held, Some(span))? != stepped {
-                return Some(SwiftExpression::Cast {
-                    value: Box::new(value),
-                    ty: stepped,
-                    cast: Cast::Up,
-                });
-            }
-        }
-        Some(value)
     }
 
     /// `Any::type_id` of what `arguments` borrows: the identity the witness of `proof` gives,

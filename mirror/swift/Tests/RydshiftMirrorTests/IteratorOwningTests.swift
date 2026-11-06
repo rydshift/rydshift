@@ -63,7 +63,7 @@ private enum CountingDown: IteratorImplWitness {
             RydshiftMirror.SteppedOwning<CountingDown>(count) { (left: Int32) throws(Panic) in
                 drops.log.append("inner at \(left)")
             }
-        }, .many
+        }, .many, keeps: false
     ).holding(doubling)
     #expect(try flattened.next() == 1)
     try flattened.drop()
@@ -77,7 +77,7 @@ private enum CountingDown: IteratorImplWitness {
             RydshiftMirror.SteppedOwning<CountingDown>(count) { (left: Int32) throws(Panic) in
                 drops.log.append("inner at \(left)")
             }
-        }, .many)
+        }, .many, keeps: false)
     #expect(try flattened.next() == 0)
     #expect(try flattened.next() == 1)
     #expect(drops.log == ["inner at 0"])
@@ -88,7 +88,7 @@ private enum CountingDown: IteratorImplWitness {
             RydshiftMirror.SteppedOwning<CountingDown>(count) { (left: Int32) throws(Panic) in
                 drops.log.append("folded at \(left)")
             }
-        }, .many)
+        }, .many, keeps: false)
     CountingDown.taken = []
     #expect(try folded.count() == 3)
     #expect(CountingDown.taken == [0, 0])

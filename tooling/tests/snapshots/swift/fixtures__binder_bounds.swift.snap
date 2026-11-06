@@ -398,14 +398,14 @@ extension crate {
         public enum impl3: crate.binder_bounds.Source {
             public typealias Value = crate.binder_bounds.Held
 
-            public typealias Bytes = RydshiftMirror.Iter<Swift.UInt8>
+            public typealias Bytes = RydshiftMirror.CopiedIter<Swift.UInt8>
 
-            public typealias BytesBound0 = RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>
+            public typealias BytesBound0 = RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.CopiedIter<Swift.UInt8>>
 
-            public static func _dropBytes(_ dropped: RydshiftMirror.Iter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+            public static func _dropBytes(_ dropped: RydshiftMirror.CopiedIter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
             }
 
-            public static func bytes(_ this: crate.binder_bounds.Held) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.UInt8> {
+            public static func bytes(_ this: crate.binder_bounds.Held) throws(RydshiftMirror.Panic) -> RydshiftMirror.CopiedIter<Swift.UInt8> {
                 return RydshiftMirror.Elements(this._0.elements[...], .coercible).copied()
             }
         }

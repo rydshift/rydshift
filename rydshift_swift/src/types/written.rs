@@ -375,12 +375,27 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Iterated(StdIterator::StrEscapeDebug), _) => {
                 Runtime::StrEscapeDebug.ty(Vec::new())
             }
+            Type::Std(StdType::SliceIter | StdType::SliceIterMut | StdType::Bytes, _)
+                if let Some(item) = yielded(ty) =>
+            {
+                Runtime::Elements.ty(vec![self.swift_type(&item, span)?])
+            }
+            Type::Std(StdType::Chars, _) => Runtime::Chars.ty(Vec::new()),
+            Type::Std(StdType::CharIndices, _) => Runtime::CharIndices.ty(Vec::new()),
+            Type::Std(StdType::OptionIter, _) if let Some(item) = yielded(ty) => {
+                Runtime::Elements.ty(vec![self.swift_type(&item, span)?])
+            }
             Type::Std(StdType::Peekable, arguments) => {
                 let Some(item) = arguments.first() else {
                     self.error_at(span, "rydshift: a `Peekable` without the type of its items");
                     return None;
                 };
                 Runtime::Peekable.ty(vec![self.swift_type(item, span)?])
+            }
+            Type::Std(StdType::Iterated(kind), arguments)
+                if let Some(iterator) = self.precise_iterator_type(*kind, arguments, span) =>
+            {
+                iterator
             }
             Type::Std(..) if let Some(item) = yielded(ty) => {
                 Runtime::Iter.ty(vec![self.swift_type(&item, span)?])

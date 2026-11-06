@@ -423,7 +423,7 @@ extension crate {
                 }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                 var live_handles: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    var temporary: Swift.Optional<RydshiftMirror.Iter<RydshiftMirror.ScopedJoinHandle<Swift.UInt64>>> = nil
+                    var temporary: Swift.Optional<RydshiftMirror.Elements<RydshiftMirror.ScopedJoinHandle<Swift.UInt64>>> = nil
                     do throws(RydshiftMirror.Panic) {
                         live_handles = false
                         temporary = .`some`(handles.intoIter(.sequential).dropping({ (dropped: RydshiftMirror.ScopedJoinHandle<Swift.UInt64>) throws(RydshiftMirror.Panic) -> () in

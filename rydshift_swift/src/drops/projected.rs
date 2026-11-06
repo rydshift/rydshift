@@ -429,7 +429,8 @@ impl SwiftCodegen<'_> {
             | ProofSource::Vtable { .. }
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
-            | ProofSource::TypeIdentity(_) => self.unsupported(
+            | ProofSource::TypeIdentity(_)
+            | ProofSource::OpaqueZip => self.unsupported(
                 Some(span),
                 "generic code handed what this impl of the standard library's gives",
             ),

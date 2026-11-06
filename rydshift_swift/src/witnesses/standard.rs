@@ -17,6 +17,7 @@ use crate::swift::Type as SwiftType;
 use crate::types;
 
 mod errors;
+mod iterator_debug;
 mod plain;
 mod references;
 
@@ -53,6 +54,11 @@ impl SwiftCodegen<'_> {
         let plain = |plain: Plain| self.plain_witness(plain, witnessed, ty, proof, span);
         // A pointer's, a cell's or a lock's, over what it holds.
         let shared = |kind: Shared| self.shared_witness(kind, witnessed, ty, proof, span);
+        if witnessed == Witnessed::Format(FmtTrait::Debug)
+            && let Some(iterator) = self.iterator_debug_witness(ty, proof, span)
+        {
+            return Some(iterator);
+        }
         Some(match ty {
             Type::Reference { .. } => return self.reference_witness(witnessed, ty, proof, span),
             Type::Int(_) if witnessed == Witnessed::Hasher => return unsupported(),

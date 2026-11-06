@@ -1,0 +1,299 @@
+use rydshift_ir::call::Proof;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::super::runtime_type;
+use crate::SwiftCodegen;
+use crate::runtime::Runtime;
+use crate::swift::Type as SwiftType;
+use crate::types;
+
+impl SwiftCodegen<'_> {
+    pub(super) fn iterator_debug_witness(
+        &self,
+        ty: &Type,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let nested = |index: usize| -> Option<SwiftType> {
+            let Some(inner) = proof.nested.get(index) else {
+                self.error(
+                    span,
+                    "rydshift: an iterator's `Debug` without its nested proof",
+                );
+                return None;
+            };
+            self.witness_type(inner, span)
+        };
+        match ty {
+            Type::Std(StdType::SliceIter | StdType::SliceIterMut, _) => {
+                let Some(item_type) = types::yielded(ty) else {
+                    self.error(
+                        span,
+                        "rydshift: an iterator's `Debug` without its item type",
+                    );
+                    return None;
+                };
+                let item = self.swift_type(&item_type, Some(span))?;
+                let member = if matches!(ty, Type::Std(StdType::SliceIter, _)) {
+                    "SliceIterDebug"
+                } else {
+                    "SliceIterMutDebug"
+                };
+                Some(runtime_type(Runtime::Elements, vec![item]).member(member, vec![nested(0)?]))
+            }
+            Type::Std(StdType::Chars, _) => {
+                Some(Runtime::Chars.ty(Vec::new()).member("Debug", Vec::new()))
+            }
+            Type::Std(StdType::CharIndices, _) => Some(
+                Runtime::CharIndices
+                    .ty(Vec::new())
+                    .member("Debug", Vec::new()),
+            ),
+            Type::Std(StdType::Bytes, _) => Some(
+                runtime_type(
+                    Runtime::Elements,
+                    vec![types::integer(rydshift_ir::types::IntType::U8)],
+                )
+                .member("BytesDebug", Vec::new()),
+            ),
+            Type::Std(StdType::OptionIter, _) => {
+                let Some(item_type) = types::yielded(ty) else {
+                    self.error(
+                        span,
+                        "rydshift: an iterator's `Debug` without its item type",
+                    );
+                    return None;
+                };
+                Some(
+                    runtime_type(
+                        Runtime::Elements,
+                        vec![self.swift_type(&item_type, Some(span))?],
+                    )
+                    .member("OptionIterDebug", vec![nested(0)?]),
+                )
+            }
+            Type::Std(StdType::Peekable, arguments) => {
+                let Some(item_type) = arguments.first() else {
+                    self.error(
+                        span,
+                        "rydshift: an iterator's `Debug` without its item type",
+                    );
+                    return None;
+                };
+                Some(
+                    Runtime::Peekable
+                        .ty(vec![self.swift_type(item_type, Some(span))?])
+                        .member(
+                            "Debug",
+                            vec![self.held_iterator_debug(proof, 0, span)?, nested(2)?],
+                        ),
+                )
+            }
+            Type::Std(StdType::Iterated(kind), arguments) => {
+                self.iterated_debug(*kind, arguments, proof, span)
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Function { .. }
+            | Type::Host(_) => None,
+        }
+    }
+
+    fn iterated_debug(
+        &self,
+        kind: StdIterator,
+        arguments: &[Type],
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let Some(item_type) = arguments.first() else {
+            self.error(
+                span,
+                "rydshift: an iterator's `Debug` without its item type",
+            );
+            return None;
+        };
+        let item = self.swift_type(item_type, Some(span))?;
+        let source = |index: usize| {
+            let Some(source_type) = arguments.get(index) else {
+                self.error(
+                    span,
+                    "rydshift: an iterator's `Debug` without its source type",
+                );
+                return None;
+            };
+            self.swift_type(source_type, Some(span))
+        };
+        let nested = |index: usize| {
+            let Some(inner) = proof.nested.get(index) else {
+                self.error(
+                    span,
+                    "rydshift: an iterator's `Debug` without its nested proof",
+                );
+                return None;
+            };
+            self.witness_type(inner, span)
+        };
+        let held = |index: usize| self.held_iterator_debug(proof, index, span);
+        let one = |runtime: Runtime| {
+            Some(runtime_type(runtime, vec![item.clone()]).member("Debug", vec![held(0)?]))
+        };
+        match kind {
+            StdIterator::Owning(Owner::Vec) => Some(
+                runtime_type(Runtime::Elements, vec![item])
+                    .member("VecIntoIterDebug", vec![nested(0)?]),
+            ),
+            StdIterator::Owning(Owner::Array) => Some(
+                runtime_type(Runtime::Elements, vec![item])
+                    .member("ArrayIntoIterDebug", vec![nested(0)?]),
+            ),
+            StdIterator::Owning(Owner::Option) => Some(
+                runtime_type(Runtime::Elements, vec![item])
+                    .member("OptionIntoIterDebug", vec![nested(0)?]),
+            ),
+            StdIterator::Once => Some(
+                runtime_type(Runtime::Elements, vec![item]).member("OnceDebug", vec![nested(0)?]),
+            ),
+            StdIterator::Empty => {
+                Some(runtime_type(Runtime::Elements, vec![item]).member("EmptyDebug", Vec::new()))
+            }
+            StdIterator::Map => Some(
+                runtime_type(Runtime::MapIter, vec![source(1)?, item])
+                    .member("Debug", vec![held(0)?]),
+            ),
+            StdIterator::Filter => one(Runtime::FilterIter),
+            StdIterator::FilterMap => Some(
+                runtime_type(Runtime::FilterMapIter, vec![source(1)?, item])
+                    .member("Debug", vec![held(0)?]),
+            ),
+            StdIterator::Enumerate => Some(
+                runtime_type(
+                    Runtime::EnumerateIter,
+                    vec![self.held_iterator_item(proof, 0, span)?],
+                )
+                .member("Debug", vec![held(0)?]),
+            ),
+            StdIterator::Take => one(Runtime::TakeIter),
+            StdIterator::Skip => one(Runtime::SkipIter),
+            StdIterator::TakeWhile => one(Runtime::TakeWhileIter),
+            StdIterator::SkipWhile => one(Runtime::SkipWhileIter),
+            StdIterator::Rev => one(Runtime::RevIter),
+            StdIterator::Fuse => one(Runtime::FuseIter),
+            StdIterator::Inspect => one(Runtime::InspectIter),
+            StdIterator::StepBy => one(Runtime::StepByIter),
+            StdIterator::Repeat => Some(
+                runtime_type(Runtime::Repeat, vec![item.clone()]).member("Debug", vec![nested(0)?]),
+            ),
+            StdIterator::RepeatN => Some(
+                runtime_type(Runtime::RepeatN, vec![item.clone()])
+                    .member("Debug", vec![nested(0)?]),
+            ),
+            StdIterator::Chain => Some(
+                runtime_type(Runtime::ChainIter, vec![item])
+                    .member("Debug", vec![held(0)?, held(1)?]),
+            ),
+            StdIterator::Zip => {
+                let yielded = |index: usize| -> Option<SwiftType> {
+                    let Some(iterator) = proof.nested.get(index) else {
+                        self.error(
+                            span,
+                            "rydshift: an iterator's `Debug` without its nested proof",
+                        );
+                        return None;
+                    };
+                    let Some(item) = types::yielded(&iterator.trait_ref.self_ty) else {
+                        self.error(
+                            span,
+                            "rydshift: an iterator's `Debug` without its nested item type",
+                        );
+                        return None;
+                    };
+                    self.swift_type(&item, Some(span))
+                };
+                Some(
+                    runtime_type(Runtime::ZipIter, vec![yielded(0)?, yielded(1)?])
+                        .member("Debug", vec![held(0)?, held(1)?]),
+                )
+            }
+            StdIterator::Cloned => {
+                Some(runtime_type(Runtime::ClonedIter, vec![item]).member("Debug", vec![held(0)?]))
+            }
+            StdIterator::Copied => {
+                Some(runtime_type(Runtime::CopiedIter, vec![item]).member("Debug", vec![held(0)?]))
+            }
+            StdIterator::Cycle
+            | StdIterator::MapWhile
+            | StdIterator::Scan
+            | StdIterator::FromFn
+            | StdIterator::Successors
+            | StdIterator::FlatMap
+            | StdIterator::Flatten
+            | StdIterator::Owning(Owner::Result | Owner::VecDeque | Owner::BinaryHeap)
+            | StdIterator::Borrowing(_)
+            | StdIterator::HashDrain
+            | StdIterator::BTreeSetRange
+            | StdIterator::StrPieces
+            | StdIterator::HashSetDifference
+            | StdIterator::HashSetIntersection
+            | StdIterator::HashSetUnion
+            | StdIterator::HashSetSymmetricDifference
+            | StdIterator::BTreeSetDifference
+            | StdIterator::BTreeSetIntersection
+            | StdIterator::BTreeSetUnion
+            | StdIterator::BTreeSetSymmetricDifference
+            | StdIterator::StrEscapeDebug => None,
+        }
+    }
+
+    fn held_iterator_debug(&self, proof: &Proof, index: usize, span: SpanId) -> Option<SwiftType> {
+        let Some(inner) = proof.nested.get(index) else {
+            self.error(
+                span,
+                "rydshift: an iterator's `Debug` without its nested proof",
+            );
+            return None;
+        };
+        Some(runtime_type(
+            Runtime::IterDebug,
+            vec![
+                self.held_iterator_item(proof, index, span)?,
+                self.witness_type(inner, span)?,
+            ],
+        ))
+    }
+
+    fn held_iterator_item(&self, proof: &Proof, index: usize, span: SpanId) -> Option<SwiftType> {
+        let Some(inner) = proof.nested.get(index) else {
+            self.error(
+                span,
+                "rydshift: an iterator's `Debug` without its nested proof",
+            );
+            return None;
+        };
+        let Some(item) = types::yielded(&inner.trait_ref.self_ty) else {
+            self.error(
+                span,
+                "rydshift: an iterator's `Debug` without its nested item type",
+            );
+            return None;
+        };
+        self.swift_type(&item, Some(span))
+    }
+}

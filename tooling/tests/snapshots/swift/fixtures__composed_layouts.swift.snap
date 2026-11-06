@@ -1176,7 +1176,7 @@ extension crate {
             }
             do {
                 var value_12: RydshiftMirror.Arguments
-                let temporary_3: RydshiftMirror.Vec<(Swift.UInt, crate.composed_layouts.Logged)> = try crate.composed_layouts.impl37<RydshiftMirror.Iter<crate.composed_layouts.Logged>, RydshiftMirror.IteratingAs<crate.composed_layouts.Logged, RydshiftMirror.Iter<crate.composed_layouts.Logged>>, crate.composed_layouts._Layout3, RydshiftMirror.NoGlue<RydshiftMirror.Iter<crate.composed_layouts.Logged>>, RydshiftMirror.NoGlue<crate.composed_layouts.Logged>>.sorted_positions((try crate.composed_layouts.keys(RydshiftMirror.Owning({ (value_13: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged in
+                let temporary_3: RydshiftMirror.Vec<(Swift.UInt, crate.composed_layouts.Logged)> = try crate.composed_layouts.impl37<RydshiftMirror.Elements<crate.composed_layouts.Logged>, RydshiftMirror.IteratingAs<crate.composed_layouts.Logged, RydshiftMirror.Elements<crate.composed_layouts.Logged>>, crate.composed_layouts._Layout3, RydshiftMirror.NoGlue<RydshiftMirror.Elements<crate.composed_layouts.Logged>>, RydshiftMirror.NoGlue<crate.composed_layouts.Logged>>.sorted_positions((try crate.composed_layouts.keys(RydshiftMirror.Owning({ (value_13: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged in
                     return crate.composed_layouts.Logged(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_13, (6 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (200 as Swift.UInt32), column: (29 as Swift.UInt32))))
                 }, drop: nil), RydshiftMirror.TableItems.Of<crate.composed_layouts._Layout3>.self, RydshiftMirror.NoGlue<crate.composed_layouts.Logged>.self)).intoIter(.positional), crate.composed_layouts.impl8.self, crate.composed_layouts.impl7.self, crate.composed_layouts.impl5.self)
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(Swift.UInt, crate.composed_layouts.Logged)>> = RydshiftMirror.Tuple1(temporary_3)
@@ -1189,7 +1189,7 @@ extension crate {
             }
             do {
                 var value_15: RydshiftMirror.Arguments
-                let temporary_4: RydshiftMirror.Vec<(Swift.UInt, crate.composed_layouts.Wide)> = try crate.composed_layouts.impl37<RydshiftMirror.Iter<crate.composed_layouts.Wide>, RydshiftMirror.IteratingAs<crate.composed_layouts.Wide, RydshiftMirror.Iter<crate.composed_layouts.Wide>>, crate.composed_layouts._Layout4, RydshiftMirror.NoGlue<RydshiftMirror.Iter<crate.composed_layouts.Wide>>, RydshiftMirror.NoGlue<crate.composed_layouts.Wide>>.sorted_positions((try crate.composed_layouts.keys(RydshiftMirror.Owning({ (value_16: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Wide in
+                let temporary_4: RydshiftMirror.Vec<(Swift.UInt, crate.composed_layouts.Wide)> = try crate.composed_layouts.impl37<RydshiftMirror.Elements<crate.composed_layouts.Wide>, RydshiftMirror.IteratingAs<crate.composed_layouts.Wide, RydshiftMirror.Elements<crate.composed_layouts.Wide>>, crate.composed_layouts._Layout4, RydshiftMirror.NoGlue<RydshiftMirror.Elements<crate.composed_layouts.Wide>>, RydshiftMirror.NoGlue<crate.composed_layouts.Wide>>.sorted_positions((try crate.composed_layouts.keys(RydshiftMirror.Owning({ (value_16: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Wide in
                     let value_18 = Swift.UInt64(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_16, (4 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (206 as Swift.UInt32), column: (37 as Swift.UInt32))))
                     let value_17: Swift.UInt64 = (0 as Swift.UInt64)
                     return crate.composed_layouts.Wide(value_18, Swift.Array<Swift.UInt64>(repeating: value_17, count: (6 as Swift.Int)))
@@ -1206,9 +1206,9 @@ extension crate {
         }
 
         public enum drop_glue_0<Projected0, DropProjected0: RydshiftMirror.DropGlue, Value, DropValue: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where DropProjected0.Value == Projected0, DropValue.Value == Value {
-            public typealias Value = RydshiftMirror.Iter<(Swift.UInt, Projected0)>
+            public typealias Value = RydshiftMirror.MapIter<(Swift.UInt, Projected0), (Swift.UInt, Projected0)>
 
-            public static func drop(_ value: RydshiftMirror.Iter<(Swift.UInt, Projected0)>) throws(RydshiftMirror.Panic) -> () {
+            public static func drop(_ value: RydshiftMirror.MapIter<(Swift.UInt, Projected0), (Swift.UInt, Projected0)>) throws(RydshiftMirror.Panic) -> () {
                 try value.drop()
             }
         }
@@ -1498,7 +1498,7 @@ extension crate.composed_layouts.Ranked {
         var live_this: Swift.Bool = true
         do throws(RydshiftMirror.Panic) {
             live_this = false
-            let result_1: RydshiftMirror.Vec<(Swift.UInt, Self.Bound1.Item)> = try crate.composed_layouts.impl37<RydshiftMirror.Iter<(Swift.UInt, Self.Bound1.Item)>, RydshiftMirror.IteratingAs<(Swift.UInt, Self.Bound1.Item), RydshiftMirror.Iter<(Swift.UInt, Self.Bound1.Item)>>, crate.composed_layouts._Composed0<crate.composed_layouts._Layout2, Layout0>, crate.composed_layouts.drop_glue_0<Self.Bound1.Item, crate.composed_layouts.Ranked_Bound1Item_Glue<Self>, Value, crate.composed_layouts.Ranked_Glue<Self>>, crate.composed_layouts.drop_glue_1<Self.Bound1.Item, crate.composed_layouts.Ranked_Bound1Item_Glue<Self>>>.sorted_items(RydshiftMirror.SteppedOwning<Self.Bound1>(this, { (dropped: Value) throws(RydshiftMirror.Panic) -> () in
+            let result_1: RydshiftMirror.Vec<(Swift.UInt, Self.Bound1.Item)> = try crate.composed_layouts.impl37<RydshiftMirror.MapIter<(Swift.UInt, Self.Bound1.Item), (Swift.UInt, Self.Bound1.Item)>, RydshiftMirror.IteratingAs<(Swift.UInt, Self.Bound1.Item), RydshiftMirror.MapIter<(Swift.UInt, Self.Bound1.Item), (Swift.UInt, Self.Bound1.Item)>>, crate.composed_layouts._Composed0<crate.composed_layouts._Layout2, Layout0>, crate.composed_layouts.drop_glue_0<Self.Bound1.Item, crate.composed_layouts.Ranked_Bound1Item_Glue<Self>, Value, crate.composed_layouts.Ranked_Glue<Self>>, crate.composed_layouts.drop_glue_1<Self.Bound1.Item, crate.composed_layouts.Ranked_Bound1Item_Glue<Self>>>.sorted_items(RydshiftMirror.SteppedOwning<Self.Bound1>(this, { (dropped: Value) throws(RydshiftMirror.Panic) -> () in
                 try crate.composed_layouts.Ranked_Glue<Self>.drop(dropped)
             }).dropping({ (dropped: Self.Bound1.Item) throws(RydshiftMirror.Panic) -> () in
                 try crate.composed_layouts.Ranked_Bound1Item_Glue<Self>.drop(dropped)

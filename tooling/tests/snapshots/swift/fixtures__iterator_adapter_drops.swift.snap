@@ -522,7 +522,7 @@ extension crate {
                 return inner.intoIter(.sequential).dropping({ (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.iterator_adapter_drops.Noisy._drop(dropped)
                 })
-            }, RydshiftMirror.Holds.many).dropping({ (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+            }, RydshiftMirror.Holds.many, keeps: true).dropping({ (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             })
             do throws(RydshiftMirror.Panic) {
@@ -707,7 +707,7 @@ extension crate {
                 return inner.intoIter(.sequential).dropping({ (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.iterator_adapter_drops.Noisy._drop(dropped)
                 })
-            }, RydshiftMirror.Holds.many).dropping({ (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+            }, RydshiftMirror.Holds.many, keeps: true).dropping({ (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             })
             do throws(RydshiftMirror.Panic) {
@@ -924,7 +924,7 @@ extension crate {
                 return
             }).dropping({ (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
-            }).fuse().dropping({ (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+            }).fuseFused().dropping({ (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             })
             do throws(RydshiftMirror.Panic) {
@@ -1137,7 +1137,7 @@ extension crate {
         }
 
         public static func by_reference() throws(RydshiftMirror.Panic) -> () {
-            let values: RydshiftMirror.Iter<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((220 as Swift.UInt8), (225 as Swift.UInt8)))).intoIter(.sequential).dropping({ (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+            let values: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((220 as Swift.UInt8), (225 as Swift.UInt8)))).intoIter(.sequential).dropping({ (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             })
             var live_values: Swift.Bool = true
@@ -1733,7 +1733,7 @@ extension crate {
         }
 
         public static func panic_case_adapter_closure_panics() throws(RydshiftMirror.Panic) -> () {
-            let mapped: RydshiftMirror.Iter<(Swift.UInt8, crate.iterator_adapter_drops.Noisy)> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((0 as Swift.UInt8), (4 as Swift.UInt8)))).intoIter(.sequential).dropping({ (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+            let mapped: RydshiftMirror.MapIter<crate.iterator_adapter_drops.Noisy, (Swift.UInt8, crate.iterator_adapter_drops.Noisy)> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((0 as Swift.UInt8), (4 as Swift.UInt8)))).intoIter(.sequential).dropping({ (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }).map({ (noisy: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> (Swift.UInt8, crate.iterator_adapter_drops.Noisy) in
                 var live_noisy: Swift.Bool = true
@@ -2046,7 +2046,7 @@ extension crate {
 
         public static func panic_case_find_closure_panics() throws(RydshiftMirror.Panic) -> () {
             let found: Swift.Optional<crate.iterator_adapter_drops.Noisy>
-            var temporary: Swift.Optional<RydshiftMirror.Iter<crate.iterator_adapter_drops.Noisy>> = nil
+            var temporary: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = nil
             do throws(RydshiftMirror.Panic) {
                 temporary = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((50 as Swift.UInt8), (54 as Swift.UInt8)))).intoIter(.sequential).dropping({ (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.iterator_adapter_drops.Noisy._drop(dropped)

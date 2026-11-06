@@ -1,5 +1,6 @@
 //! What a standard impl specializes on. `Rc`'s `PartialEq` first asks whether both point to one
-//! allocation when what it holds is `Eq`, and its proof then holds the proof that it is.
+//! allocation when what it holds is `Eq`, and its proof then holds the proof that it is; `Zip`'s
+//! `Debug` writes `Zip` alone where both its iterators are `TrustedRandomAccessNoCoerce`.
 
 use rustc_middle::ty::{TraitRef as RustTraitRef, TyKind, TypeVisitableExt};
 use rustc_span::Span;
@@ -7,7 +8,7 @@ use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::super::super::paths::std_path;
-use super::super::super::selection::{select_impl, std_trait_def};
+use super::super::super::selection::{core_trait_at, select_impl, std_trait_def};
 use super::ProofCx;
 
 impl<'tcx> ProofCx<'_, 'tcx> {
@@ -40,4 +41,46 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         }
         None
     }
+
+    /// Whether `Zip`'s `Debug` writes `Zip` alone, as Rust's does where both its iterators are
+    /// `TrustedRandomAccessNoCoerce`, whose state it does not read mid-iteration. Generic code that
+    /// cannot tell is an error: what is written depends on it.
+    pub(super) fn zip_written_alone(&self, selected: RustTraitRef<'tcx>, span: Span) -> bool {
+        let tcx = self.resolver.tcx;
+        let TyKind::Adt(_, arguments) = selected.self_ty().kind() else {
+            return false;
+        };
+        let Some(trusted) = core_trait_at(tcx, TRUSTED_RANDOM_ACCESS) else {
+            self.resolver.error(
+                span,
+                "rydshift: the standard library has no `TrustedRandomAccessNoCoerce`, which a `Zip`'s `Debug` asks of its iterators",
+            );
+            return false;
+        };
+        let mut iterators = arguments.types().take(2);
+        let (Some(first), Some(second)) = (iterators.next(), iterators.next()) else {
+            return false;
+        };
+        if [first, second]
+            .iter()
+            .any(|iterator| iterator.has_param() || iterator.has_aliases())
+        {
+            self.resolver.error(
+                span,
+                "rydshift: a `Zip`'s `Debug` writes its iterators unless both are `TrustedRandomAccessNoCoerce`, which generic code is not told",
+            );
+            return false;
+        }
+        [first, second].iter().all(|iterator| {
+            select_impl(
+                tcx,
+                self.typing_env,
+                RustTraitRef::new(tcx, trusted, [*iterator]),
+            )
+            .is_some()
+        })
+    }
 }
+
+/// The trait `Zip`'s `Debug` specializes on.
+const TRUSTED_RANDOM_ACCESS: &str = "core::iter::adapters::zip::TrustedRandomAccessNoCoerce";

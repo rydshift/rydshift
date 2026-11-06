@@ -27,8 +27,8 @@ public enum IntoIteratedGlue<Witness: IntoIteratorWitness>: DropGlue {
 
 /// What `into_iter` makes of a collection of the standard library's is one of the runtime's
 /// iterators, which drops what it still holds.
-extension IntoIteratorWitness where IntoIter == Iter<Item> {
-    public static func _dropIntoIter(_ iterator: Iter<Item>) throws(Panic) { try iterator.drop() }
+extension IntoIteratorWitness where IntoIter: Iter<Item> {
+    public static func _dropIntoIter(_ iterator: IntoIter) throws(Panic) { try iterator.drop() }
 }
 
 /// `DoubleEndedIterator` of `Value`, beside `Bound0`, its impl of `Iterator`. A method the impl
@@ -229,10 +229,10 @@ extension Vec {
     public enum IntoIterator: IntoIteratorWitness {
         public typealias Value = Vec<T>
         public typealias Item = T
-        public typealias IntoIter = Iter<T>
-        public typealias IntoIterBound0 = Iterating<T>
+        public typealias IntoIter = Elements<T>
+        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
 
-        public static func intoIter(_ value: Vec<T>) throws(Panic) -> Iter<T> {
+        public static func intoIter(_ value: Vec<T>) throws(Panic) -> Elements<T> {
             Elements(value.elements, .sequential)
         }
 
@@ -245,10 +245,10 @@ extension Vec {
     public enum IntoIteratorCopy: IntoIteratorWitness {
         public typealias Value = Vec<T>
         public typealias Item = T
-        public typealias IntoIter = Iter<T>
-        public typealias IntoIterBound0 = Iterating<T>
+        public typealias IntoIter = Elements<T>
+        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
 
-        public static func intoIter(_ value: Vec<T>) throws(Panic) -> Iter<T> {
+        public static func intoIter(_ value: Vec<T>) throws(Panic) -> Elements<T> {
             Elements(value.elements, .positional)
         }
 
@@ -261,10 +261,10 @@ extension Vec {
     public enum IntoIteratorDropping<Glue: DropGlue>: IntoIteratorWitness where Glue.Value == T {
         public typealias Value = Vec<T>
         public typealias Item = T
-        public typealias IntoIter = Iter<T>
-        public typealias IntoIterBound0 = Iterating<T>
+        public typealias IntoIter = Elements<T>
+        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
 
-        public static func intoIter(_ value: Vec<T>) throws(Panic) -> Iter<T> {
+        public static func intoIter(_ value: Vec<T>) throws(Panic) -> Elements<T> {
             Elements(value.elements, .sequential).dropping { (element: T) throws(Panic) in
                 try Glue.drop(element)
             }
@@ -282,10 +282,10 @@ extension Arrays {
     public enum IntoIterator: IntoIteratorWitness {
         public typealias Value = [T]
         public typealias Item = T
-        public typealias IntoIter = Iter<T>
-        public typealias IntoIterBound0 = Iterating<T>
+        public typealias IntoIter = Elements<T>
+        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
 
-        public static func intoIter(_ value: [T]) throws(Panic) -> Iter<T> {
+        public static func intoIter(_ value: [T]) throws(Panic) -> Elements<T> {
             Elements(value, .sequential)
         }
 
@@ -297,10 +297,10 @@ extension Arrays {
     public enum IntoIteratorCopy: IntoIteratorWitness {
         public typealias Value = [T]
         public typealias Item = T
-        public typealias IntoIter = Iter<T>
-        public typealias IntoIterBound0 = Iterating<T>
+        public typealias IntoIter = Elements<T>
+        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
 
-        public static func intoIter(_ value: [T]) throws(Panic) -> Iter<T> {
+        public static func intoIter(_ value: [T]) throws(Panic) -> Elements<T> {
             Elements(value, .positional)
         }
 
@@ -313,10 +313,10 @@ extension Arrays {
     public enum IntoIteratorDropping<Glue: DropGlue>: IntoIteratorWitness where Glue.Value == T {
         public typealias Value = [T]
         public typealias Item = T
-        public typealias IntoIter = Iter<T>
-        public typealias IntoIterBound0 = Iterating<T>
+        public typealias IntoIter = Elements<T>
+        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
 
-        public static func intoIter(_ value: [T]) throws(Panic) -> Iter<T> {
+        public static func intoIter(_ value: [T]) throws(Panic) -> Elements<T> {
             Elements(value, .sequential).dropping { (element: T) throws(Panic) in
                 try Glue.drop(element)
             }
@@ -334,10 +334,10 @@ extension Option {
     public enum IntoIterator: IntoIteratorWitness {
         public typealias Value = T?
         public typealias Item = T
-        public typealias IntoIter = Iter<T>
-        public typealias IntoIterBound0 = Iterating<T>
+        public typealias IntoIter = Elements<T>
+        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
 
-        public static func intoIter(_ value: T?) throws(Panic) -> Iter<T> {
+        public static func intoIter(_ value: T?) throws(Panic) -> Elements<T> {
             Elements(optional: value)
         }
 

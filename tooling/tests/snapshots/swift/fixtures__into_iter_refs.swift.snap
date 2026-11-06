@@ -37,7 +37,7 @@ extension crate {
         }
 
         public static func total(_ values: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            let iterator: RydshiftMirror.Iter<Swift.Int32> = RydshiftMirror.Elements(values.elements, .coercible)
+            let iterator: RydshiftMirror.Elements<Swift.Int32> = RydshiftMirror.Elements(values.elements, .coercible)
             let first: Swift.Optional<Swift.Int32> = try iterator.next()
             var sum: Swift.Int32 = first.unwrapOr((0 as Swift.Int32))
             do {
@@ -167,7 +167,7 @@ extension crate {
                         var live_more: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             live_more = false
-                            let iterator: RydshiftMirror.Iter<crate.into_iter_refs.Noisy> = more.intoIter(.sequential).dropping({ (dropped: crate.into_iter_refs.Noisy) throws(RydshiftMirror.Panic) -> () in
+                            let iterator: RydshiftMirror.Elements<crate.into_iter_refs.Noisy> = more.intoIter(.sequential).dropping({ (dropped: crate.into_iter_refs.Noisy) throws(RydshiftMirror.Panic) -> () in
                                 try crate.into_iter_refs.Noisy._drop(dropped)
                             })
                             var live_iterator: Swift.Bool = true
@@ -189,7 +189,7 @@ extension crate {
                                     }
                                     do {
                                         live_iterator = false
-                                        let value_13: RydshiftMirror.Iter<crate.into_iter_refs.Noisy> = iterator
+                                        let value_13: RydshiftMirror.Elements<crate.into_iter_refs.Noisy> = iterator
                                         try value_13.drop()
                                     }
                                     try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("end\n")))

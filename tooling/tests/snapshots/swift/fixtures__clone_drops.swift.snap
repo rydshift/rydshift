@@ -349,7 +349,7 @@ extension crate {
 
         public static func panic_case_step_by_zero() throws(RydshiftMirror.Panic) -> () {
             let step: Swift.UInt = (0 as Swift.UInt)
-            let stepped: RydshiftMirror.Iter<crate.clone_drops.Noisy> = (try RydshiftMirror.Vec<crate.clone_drops.Noisy>(elements: [crate.clone_drops.Noisy((1 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.sequential).dropping({ (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+            let stepped: RydshiftMirror.StepByIter<crate.clone_drops.Noisy> = (try RydshiftMirror.Vec<crate.clone_drops.Noisy>(elements: [crate.clone_drops.Noisy((1 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.sequential).dropping({ (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.clone_drops.Noisy._drop(dropped)
             }).stepBy(step)).dropping({ (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.clone_drops.Noisy._drop(dropped)

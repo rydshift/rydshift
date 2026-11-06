@@ -342,7 +342,7 @@ extension crate {
             var value_1: RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>>
             if even {
                 var value_2: RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>>
-                value_2 = RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>>(RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>>(RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), (6 as Swift.UInt32)).filter({ (value_3: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                value_2 = RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>>(RydshiftMirror.Box<RydshiftMirror.FilterIter<Swift.UInt32>>(RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), (6 as Swift.UInt32)).filter({ (value_3: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool in
                     return (try RydshiftMirror.Integer<Swift.UInt32>.rem(value_3, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/std_objects.rs", line: (104 as Swift.UInt32), column: (40 as Swift.UInt32)))) == (0 as Swift.UInt32)
                 })).value)
                 value_1 = value_2
@@ -426,7 +426,7 @@ extension crate {
                     value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                     try RydshiftMirror.Io.print(value_8)
                 }
-                let owning: RydshiftMirror.Box<RydshiftMirror.Iter<crate.std_objects.Loud>> = RydshiftMirror.Box<RydshiftMirror.Iter<crate.std_objects.Loud>>(RydshiftMirror.Box<RydshiftMirror.Iter<crate.std_objects.Loud>>(RydshiftMirror.Vec<crate.std_objects.Loud>(elements: [crate.std_objects.Loud(RydshiftMirror.Str("first")), crate.std_objects.Loud(RydshiftMirror.Str("second")), crate.std_objects.Loud(RydshiftMirror.Str("third"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping({ (dropped: crate.std_objects.Loud) throws(RydshiftMirror.Panic) -> () in
+                let owning: RydshiftMirror.Box<RydshiftMirror.Iter<crate.std_objects.Loud>> = RydshiftMirror.Box<RydshiftMirror.Iter<crate.std_objects.Loud>>(RydshiftMirror.Box<RydshiftMirror.Elements<crate.std_objects.Loud>>(RydshiftMirror.Vec<crate.std_objects.Loud>(elements: [crate.std_objects.Loud(RydshiftMirror.Str("first")), crate.std_objects.Loud(RydshiftMirror.Str("second")), crate.std_objects.Loud(RydshiftMirror.Str("third"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping({ (dropped: crate.std_objects.Loud) throws(RydshiftMirror.Panic) -> () in
                     try crate.std_objects.Loud._drop(dropped)
                 })).value)
                 var live_owning: Swift.Bool = true
@@ -465,7 +465,7 @@ extension crate {
                         try value_15.value.drop()
                     }
                     try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("dropped\n")))
-                    let back: RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>> = RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>>(RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>>(RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32), (3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.positional)).value)
+                    let back: RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>> = RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>>(RydshiftMirror.Box<RydshiftMirror.Elements<Swift.UInt32>>(RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32), (3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.positional)).value)
                     var live_back: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {

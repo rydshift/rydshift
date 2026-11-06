@@ -138,7 +138,11 @@ impl<'tcx> TypeFolder<TyCtxt<'tcx>> for NonRigid<'tcx> {
 /// A trait of `core` found by its path among the crate's traits, for one with no item that
 /// names it.
 fn core_trait(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId> {
-    let path = trait_id.core_path()?;
+    core_trait_at(tcx, trait_id.core_path()?)
+}
+
+/// The trait of `core` at `path`, as `std_path` writes it.
+pub(super) fn core_trait_at(tcx: TyCtxt<'_>, path: &str) -> Option<DefId> {
     let core = tcx
         .crates(())
         .iter()

@@ -2040,7 +2040,7 @@ extension crate {
                                                                                     var value_51: RydshiftMirror.Arguments
                                                                                     let args_36: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.generic_drops.drain(RydshiftMirror.Vec<crate.generic_drops.Noisy>(elements: [crate.generic_drops.Noisy(RydshiftMirror.Str("d1")), crate.generic_drops.Noisy(RydshiftMirror.Str("d2"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping({ (dropped: crate.generic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                                         try crate.generic_drops.Noisy._drop(dropped)
-                                                                                    }), RydshiftMirror.IteratingAs<crate.generic_drops.Noisy, RydshiftMirror.Iter<crate.generic_drops.Noisy>>.self, crate.generic_drops.drop_glue_3.self, crate.generic_drops.drop_glue_0.self))
+                                                                                    }), RydshiftMirror.IteratingAs<crate.generic_drops.Noisy, RydshiftMirror.Elements<crate.generic_drops.Noisy>>.self, crate.generic_drops.drop_glue_3.self, crate.generic_drops.drop_glue_0.self))
                                                                                     let value_52: Swift.UInt = args_36._0
                                                                                     let args_37: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_20: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                                                                         return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_52, formatter_20)
@@ -2060,7 +2060,7 @@ extension crate {
                                                                                 }
                                                                                 do {
                                                                                     var value_55: RydshiftMirror.Arguments
-                                                                                    let args_40: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.generic_drops.drain(RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], .positional), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self))
+                                                                                    let args_40: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.generic_drops.drain(RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], .positional), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.Int32>>.self, RydshiftMirror.NoGlue<Swift.Int32>.self))
                                                                                     let value_56: Swift.UInt = args_40._0
                                                                                     let args_41: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_22: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                                                                         return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_56, formatter_22)
@@ -2070,7 +2070,7 @@ extension crate {
                                                                                 }
                                                                                 let first_1: Swift.Optional<crate.generic_drops.Noisy> = try crate.generic_drops.first_item(RydshiftMirror.Vec<crate.generic_drops.Noisy>(elements: [crate.generic_drops.Noisy(RydshiftMirror.Str("f1")), crate.generic_drops.Noisy(RydshiftMirror.Str("f2")), crate.generic_drops.Noisy(RydshiftMirror.Str("f3"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping({ (dropped: crate.generic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                                     try crate.generic_drops.Noisy._drop(dropped)
-                                                                                }), RydshiftMirror.IteratingAs<crate.generic_drops.Noisy, RydshiftMirror.Iter<crate.generic_drops.Noisy>>.self, crate.generic_drops.drop_glue_3.self, crate.generic_drops.drop_glue_0.self)
+                                                                                }), RydshiftMirror.IteratingAs<crate.generic_drops.Noisy, RydshiftMirror.Elements<crate.generic_drops.Noisy>>.self, crate.generic_drops.drop_glue_3.self, crate.generic_drops.drop_glue_0.self)
                                                                                 var live_first_1: Swift.Bool = true
                                                                                 do throws(RydshiftMirror.Panic) {
                                                                                     do {
@@ -2378,9 +2378,9 @@ extension crate {
         }
 
         public enum drop_glue_3: RydshiftMirror.DropGlue {
-            public typealias Value = RydshiftMirror.Iter<crate.generic_drops.Noisy>
+            public typealias Value = RydshiftMirror.Elements<crate.generic_drops.Noisy>
 
-            public static func drop(_ value: RydshiftMirror.Iter<crate.generic_drops.Noisy>) throws(RydshiftMirror.Panic) -> () {
+            public static func drop(_ value: RydshiftMirror.Elements<crate.generic_drops.Noisy>) throws(RydshiftMirror.Panic) -> () {
                 try value.drop()
             }
         }

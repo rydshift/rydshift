@@ -18,8 +18,11 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
     var front: Iter<Item>?
     var back: Iter<Item>?
 
-    init(_ source: Iter<Source>, _ into: @escaping (Source) throws(Panic) -> Iter<Item>, _ holds: Holds) {
-        self.source = FuseIter(source)
+    init(
+        _ source: Iter<Source>, _ into: @escaping (Source) throws(Panic) -> Iter<Item>, _ holds: Holds,
+        keeps: Swift.Bool
+    ) {
+        self.source = FuseIter(source, keeps: keeps)
         self.into = into
         self.holds = holds
     }

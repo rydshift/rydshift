@@ -1773,7 +1773,7 @@ extension crate {
             }
             let s: Swift.Int32 = try RydshiftMirror.Elements(m._0[...], .coercible).flatten({ (inner: Swift.Array<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> in
                 return RydshiftMirror.Elements(inner, .coercible)
-            }, RydshiftMirror.Holds.fixed((3 as Swift.UInt))).copied().accumulate((0 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.sumAdd)
+            }, RydshiftMirror.Holds.fixed((3 as Swift.UInt)), keeps: true).copied().accumulate((0 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.sumAdd)
             return s
         }
 

@@ -103,7 +103,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | ProofSource::EnclosingBound { .. }
                     | ProofSource::AssociatedTypeBound { .. }
                     | ProofSource::Vtable { .. }
-                    | ProofSource::TypeIdentity(_) => None,
+                    | ProofSource::TypeIdentity(_)
+                    | ProofSource::OpaqueZip => None,
                 };
                 if let Some(name) = name {
                     let value = JsParam {

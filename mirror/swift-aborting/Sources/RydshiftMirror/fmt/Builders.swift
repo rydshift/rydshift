@@ -151,6 +151,10 @@ public final class DebugStruct {
         result = formatter.writeStr(name)
     }
 
+    convenience init(_ formatter: Formatter, _ name: StaticString) {
+        self.init(formatter, Str(name))
+    }
+
     @discardableResult
     public func field(_ name: Str, _ value: DynDebug) -> DebugStruct {
         if case .ok = result {
@@ -158,6 +162,11 @@ public final class DebugStruct {
         }
         hasFields = true
         return self
+    }
+
+    @discardableResult
+    public func field(_ name: StaticString, _ value: DynDebug) -> DebugStruct {
+        field(Str(name), value)
     }
 
     func written(_ name: Str, _ value: DynDebug) -> FmtResult {
@@ -209,6 +218,10 @@ public final class DebugTuple {
         self.formatter = formatter
         result = formatter.writeStr(name)
         emptyName = name.bytes.isEmpty
+    }
+
+    convenience init(_ formatter: Formatter, _ name: StaticString) {
+        self.init(formatter, Str(name))
     }
 
     @discardableResult

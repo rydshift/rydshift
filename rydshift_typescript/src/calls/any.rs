@@ -105,7 +105,7 @@ impl<'a> TsCodegen<'_, 'a> {
     fn type_identity(&self, proof: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         match proof.source {
             ProofSource::TypeIdentity(identity) => Some(self.js.string(&identity.to_string())),
-            ProofSource::Standard | ProofSource::Builtin => {
+            ProofSource::Standard | ProofSource::Builtin | ProofSource::OpaqueZip => {
                 self.error(span, "rydshift: an `Any` proof without its type's identity");
                 None
             }

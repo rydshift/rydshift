@@ -279,6 +279,10 @@ internal: rydshift: an integer of 32 bits or fewer, which every program holds as
 internal: rydshift: an integer operator written inline that is not
 internal: rydshift: an item of `{}` the build reaches is not in its IR; this is a bug in rydshift
 internal: rydshift: an item the IR names has no symbol
+internal: rydshift: an iterator's `Debug` without its item type
+internal: rydshift: an iterator's `Debug` without its nested item type
+internal: rydshift: an iterator's `Debug` without its nested proof
+internal: rydshift: an iterator's `Debug` without its source type
 internal: rydshift: an iterator method generated as a source of iterators
 internal: rydshift: an iterator method without its iterator
 internal: rydshift: an iterator method without the impl it handles its items by
@@ -682,3 +686,4 @@ internal: rydshift: a sum or a product by an impl without the items it takes
 internal: rydshift: a sum or a product into an option or a result of items that are neither
 internal: rydshift: a call of what meets a trait's method without the layouts the method's calls hand
 internal: rydshift: a layout a call of a trait's method hands, read where nothing meets the method
+environment: rydshift: the standard library has no `TrustedRandomAccessNoCoerce`, which a `Zip`'s `Debug` asks of its iterators

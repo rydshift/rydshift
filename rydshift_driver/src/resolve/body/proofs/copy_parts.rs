@@ -46,7 +46,8 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 ProofSource::Vtable { .. }
                 | ProofSource::TypeName(_)
                 | ProofSource::HandedTypeName(_)
-                | ProofSource::TypeIdentity(_) => {}
+                | ProofSource::TypeIdentity(_)
+                | ProofSource::OpaqueZip => {}
             }
         }
         let _frame = stack.pop();

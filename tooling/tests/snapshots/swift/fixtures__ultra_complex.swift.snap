@@ -987,14 +987,14 @@ extension crate {
             return crate.ultra_complex.Future_1(xs, xs_1)
         }
 
-        public static func even_len_strings(_ v: RydshiftMirror.Vec<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<RydshiftMirror.RustString> {
+        public static func even_len_strings(_ v: RydshiftMirror.Vec<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> RydshiftMirror.FilterIter<RydshiftMirror.RustString> {
             return v.intoIter(.sequential).filter({ (x: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 let temporary: RydshiftMirror.RustString = RydshiftMirror.RustString(x.str)
                 return (try RydshiftMirror.Integer<Swift.UInt>.rem(temporary.len, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/ultra_complex.rs", line: (248 as Swift.UInt32), column: (1 as Swift.UInt32)))) == (0 as Swift.UInt)
             })
         }
 
-        public static func even_len_ints(_ v: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> {
+        public static func even_len_ints(_ v: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.FilterIter<Swift.Int32> {
             return v.intoIter(.positional).filter({ (x: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 let temporary: RydshiftMirror.RustString = try RydshiftMirror.RustString.displayed(x, RydshiftMirror.Integer<Swift.Int32>.Display.self)
                 return (try RydshiftMirror.Integer<Swift.UInt>.rem(temporary.len, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/ultra_complex.rs", line: (249 as Swift.UInt32), column: (1 as Swift.UInt32)))) == (0 as Swift.UInt)

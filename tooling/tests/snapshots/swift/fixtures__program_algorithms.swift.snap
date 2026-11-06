@@ -43,13 +43,13 @@ extension crate {
         }
 
         public static func run_length_decode(_ encoded: Swift.ArraySlice<(Swift.Unicode.Scalar, Swift.UInt)>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-            return try RydshiftMirror.Elements(encoded, .coercible).flatMap({ (parameter: (Swift.Unicode.Scalar, Swift.UInt)) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Unicode.Scalar> in
+            return try RydshiftMirror.Elements(encoded, .coercible).flatMap({ (parameter: (Swift.Unicode.Scalar, Swift.UInt)) throws(RydshiftMirror.Panic) -> RydshiftMirror.RepeatN<Swift.Unicode.Scalar> in
                 let character: Swift.Unicode.Scalar = parameter.0
                 let count: Swift.UInt = parameter.1
                 return RydshiftMirror.Iter<Swift.Unicode.Scalar>.repeatN(character, count, RydshiftMirror.Copied<Swift.Unicode.Scalar>.self)
-            }, { (inner: RydshiftMirror.Iter<Swift.Unicode.Scalar>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Unicode.Scalar> in
+            }, { (inner: RydshiftMirror.RepeatN<Swift.Unicode.Scalar>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Unicode.Scalar> in
                 return inner
-            }, RydshiftMirror.Holds.many).collectString()
+            }, RydshiftMirror.Holds.many, keeps: true).collectString()
         }
 
         public static func shift_ascii(_ character: Swift.Unicode.Scalar, _ amount: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar {
@@ -100,7 +100,7 @@ extension crate {
                 return RydshiftMirror.Char.toLowercase(argument0)
             }, { (inner: RydshiftMirror.Elements<Swift.Unicode.Scalar>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Unicode.Scalar> in
                 return inner
-            }, RydshiftMirror.Holds.many).filter({ (character: Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> Swift.Bool in
+            }, RydshiftMirror.Holds.many, keeps: true).filter({ (character: Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 return RydshiftMirror.Char.isAlphanumeric(character)
             }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         }

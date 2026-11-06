@@ -211,13 +211,9 @@ public class Iter<Item> {
         last()
     }
 
-    /// `copied`: a copy of a value Swift holds is the value, so the iterator is its own, but for
-    /// a vector's `IntoIter`, which a `collect` reads apart from `Copied` of it.
-    public func copied() -> Iter<Item> {
-        if let elements = self as? Elements<Item>, elements.buffer != nil {
-            return elements.adapted()
-        }
-        return self
+    /// `copied`: a copy of a value Swift holds is the value, in its distinct adapter type.
+    public func copied() -> CopiedIter<Item> {
+        CopiedIter(self)
     }
 
     public func fold<Accumulated>(

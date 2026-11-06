@@ -46,7 +46,7 @@ extension crate {
                     return
                 }
                 let name_1: RydshiftMirror.Str = value!
-                let noisy_1: Swift.Optional<Swift.UInt32> = try info.payload.downcastRef(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_name_0>.typeId(), crate.threads_payloads.Noisy.self).map({ (noisy: crate.threads_payloads.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                let noisy_1: Swift.Optional<Swift.UInt32> = try info.payload.downcastRef(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_identity_0>.typeId(), crate.threads_payloads.Noisy.self).map({ (noisy: crate.threads_payloads.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                     return noisy._0
                 })
                 do {
@@ -130,7 +130,7 @@ extension crate {
         public static func dropped_payload() throws(RydshiftMirror.Panic) -> Swift.Bool {
             let caught: RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.Box<RydshiftMirror.DynAny>> = RydshiftMirror.Panics.catchUnwind({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 let value = RydshiftMirror.Box<crate.threads_payloads.Noisy>(crate.threads_payloads.Noisy((1 as Swift.UInt32)))
-                try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_name_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
+                try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_identity_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
                     return value.value
                 }, set: { (written: crate.threads_payloads.Noisy) -> () in
                     value.value = written
@@ -173,7 +173,7 @@ extension crate {
         public static func downcast_payload() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
             let payload: RydshiftMirror.Box<RydshiftMirror.DynAny> = try RydshiftMirror.Panics.catchUnwind({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 let value = RydshiftMirror.Box<crate.threads_payloads.Noisy>(crate.threads_payloads.Noisy((2 as Swift.UInt32)))
-                try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_name_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
+                try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_identity_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
                     return value.value
                 }, set: { (written: crate.threads_payloads.Noisy) -> () in
                     value.value = written
@@ -185,7 +185,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 var value_1: Swift.UInt32
                 live_payload = false
-                let value_2: RydshiftMirror.RustResult<RydshiftMirror.Box<crate.threads_payloads.Noisy>, RydshiftMirror.Box<RydshiftMirror.DynAny>> = payload.downcast(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_name_0>.typeId(), crate.threads_payloads.Noisy.self)
+                let value_2: RydshiftMirror.RustResult<RydshiftMirror.Box<crate.threads_payloads.Noisy>, RydshiftMirror.Box<RydshiftMirror.DynAny>> = payload.downcast(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_identity_0>.typeId(), crate.threads_payloads.Noisy.self)
                 block: do {
                     block_1: do {
                         if !value_2.isOk {
@@ -262,7 +262,7 @@ extension crate {
         public static func failed_downcast() throws(RydshiftMirror.Panic) -> Swift.Bool {
             let payload: RydshiftMirror.Box<RydshiftMirror.DynAny> = try RydshiftMirror.Panics.catchUnwind({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 let value = RydshiftMirror.Box<crate.threads_payloads.Noisy>(crate.threads_payloads.Noisy((3 as Swift.UInt32)))
-                try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_name_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
+                try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_identity_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
                     return value.value
                 }, set: { (written: crate.threads_payloads.Noisy) -> () in
                     value.value = written
@@ -304,7 +304,7 @@ extension crate {
                         let payload_1: RydshiftMirror.Box<RydshiftMirror.DynAny> = value_1.errValue
                         var live_payload_1: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
-                            let held: Swift.Optional<Swift.UInt32> = try payload_1.value.downcastRef(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_name_0>.typeId(), crate.threads_payloads.Noisy.self).map({ (noisy: crate.threads_payloads.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                            let held: Swift.Optional<Swift.UInt32> = try payload_1.value.downcastRef(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_identity_0>.typeId(), crate.threads_payloads.Noisy.self).map({ (noisy: crate.threads_payloads.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                                 return noisy._0
                             })
                             do {
@@ -358,7 +358,7 @@ extension crate {
             let second: RydshiftMirror.Box<RydshiftMirror.DynAny> = try RydshiftMirror.Panics.catchUnwind({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 let first: RydshiftMirror.Box<RydshiftMirror.DynAny> = try RydshiftMirror.Panics.catchUnwind({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                     let value = RydshiftMirror.Box<crate.threads_payloads.Noisy>(crate.threads_payloads.Noisy((4 as Swift.UInt32)))
-                    try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_name_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
+                    try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_identity_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
                         return value.value
                     }, set: { (written: crate.threads_payloads.Noisy) -> () in
                         value.value = written
@@ -382,7 +382,7 @@ extension crate {
             }).unwrapErr(RydshiftMirror.Integer<Swift.UInt32>.Debug.self, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_payloads.rs", line: (95 as Swift.UInt32), column: (6 as Swift.UInt32)))
             var live_second: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let held: Swift.Optional<Swift.UInt32> = try second.value.downcastRef(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_name_0>.typeId(), crate.threads_payloads.Noisy.self).map({ (noisy: crate.threads_payloads.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                let held: Swift.Optional<Swift.UInt32> = try second.value.downcastRef(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_identity_0>.typeId(), crate.threads_payloads.Noisy.self).map({ (noisy: crate.threads_payloads.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                     return noisy._0
                 })
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("caught noisy 4 again\n")))
@@ -412,7 +412,7 @@ extension crate {
             return try crate.threads_payloads.reported(RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 let joined: RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.Box<RydshiftMirror.DynAny>> = (try (try RydshiftMirror.ThreadBuilder().name(RydshiftMirror.RustString(RydshiftMirror.Str("joined"))).spawn({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                     let value = RydshiftMirror.Box<crate.threads_payloads.Noisy>(crate.threads_payloads.Noisy((5 as Swift.UInt32)))
-                    try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_name_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
+                    try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_identity_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
                         return value.value
                     }, set: { (written: crate.threads_payloads.Noisy) -> () in
                         value.value = written
@@ -438,7 +438,7 @@ extension crate {
                                 break block_2
                             }
                             let payload: RydshiftMirror.Box<RydshiftMirror.DynAny> = value_2.errValue
-                            value_1 = try payload.value.downcastRef(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_name_0>.typeId(), crate.threads_payloads.Noisy.self).mapOr((0 as Swift.UInt32), { (noisy: crate.threads_payloads.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                            value_1 = try payload.value.downcastRef(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_identity_0>.typeId(), crate.threads_payloads.Noisy.self).mapOr((0 as Swift.UInt32), { (noisy: crate.threads_payloads.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                                 return noisy._0
                             })
                             break block
@@ -489,7 +489,7 @@ extension crate {
             return try crate.threads_payloads.reported(RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> Swift.Bool in
                 let finished: RydshiftMirror.JoinHandle<Swift.UInt32> = try (try RydshiftMirror.ThreadBuilder().name(RydshiftMirror.RustString(RydshiftMirror.Str("finished"))).spawn({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                     let value = RydshiftMirror.Box<crate.threads_payloads.Noisy>(crate.threads_payloads.Noisy((6 as Swift.UInt32)))
-                    try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_name_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
+                    try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_identity_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
                         return value.value
                     }, set: { (written: crate.threads_payloads.Noisy) -> () in
                         value.value = written
@@ -517,7 +517,7 @@ extension crate {
                         try RydshiftMirror.Threads.scope({ (scope: RydshiftMirror.ThreadScope) throws(RydshiftMirror.Panic) -> () in
                             let handle: RydshiftMirror.ScopedJoinHandle<Swift.UInt32> = try (try RydshiftMirror.ThreadBuilder().name(RydshiftMirror.RustString(RydshiftMirror.Str("scoped"))).spawnScoped(scope, { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                                 let value_2 = RydshiftMirror.Box<crate.threads_payloads.Noisy>(crate.threads_payloads.Noisy((7 as Swift.UInt32)))
-                                try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_name_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
+                                try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_identity_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
                                     return value_2.value
                                 }, set: { (written_1: crate.threads_payloads.Noisy) -> () in
                                     value_2.value = written_1
@@ -643,7 +643,7 @@ extension crate {
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("panicking with noisy 8\n")))
             do {
                 let value = RydshiftMirror.Box<crate.threads_payloads.Noisy>(crate.threads_payloads.Noisy((8 as Swift.UInt32)))
-                try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_name_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
+                try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.threads_payloads.Noisy, crate.threads_payloads.type_identity_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.threads_payloads.Noisy in
                     return value.value
                 }, set: { (written: crate.threads_payloads.Noisy) -> () in
                     value.value = written
@@ -653,9 +653,9 @@ extension crate {
             }
         }
 
-        public enum type_name_0: RydshiftMirror.TypeName {
-            public static func name() -> RydshiftMirror.Str {
-                return RydshiftMirror.Str("d064b7412f570bd09b85c50b6de94463")
+        public enum type_identity_0: RydshiftMirror.TypeIdentity {
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 11206579900660663395, high: 15016328548155067344)
             }
         }
     }

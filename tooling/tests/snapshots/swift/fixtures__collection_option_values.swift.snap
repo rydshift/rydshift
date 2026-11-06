@@ -94,9 +94,9 @@ extension crate {
                 var value_15: RydshiftMirror.Arguments
                 let args_6: (Swift.UInt, RydshiftMirror.Vec<Swift.Optional<Swift.Optional<Swift.UInt8>>>) = (try RydshiftMirror.Elements(nested.elements[...], .coercible).flatten({ (inner_1: Swift.Optional<Swift.Optional<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Optional<Swift.UInt8>> in
                     return RydshiftMirror.Elements(optional: inner_1)
-                }, RydshiftMirror.Holds.atMostOne(fixed: nil)).flatten({ (inner_2: Swift.Optional<Swift.UInt8>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.UInt8> in
+                }, RydshiftMirror.Holds.atMostOne(fixed: nil), keeps: true).flatten({ (inner_2: Swift.Optional<Swift.UInt8>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.UInt8> in
                     return RydshiftMirror.Elements(optional: inner_2)
-                }, RydshiftMirror.Holds.atMostOne(fixed: nil)).count(), nested)
+                }, RydshiftMirror.Holds.atMostOne(fixed: nil), keeps: true).count(), nested)
                 let value_16: RydshiftMirror.Vec<Swift.Optional<Swift.Optional<Swift.UInt8>>> = args_6.1
                 let value_18 = RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Vec<Swift.Optional<Swift.Optional<Swift.UInt8>>>.Debug<RydshiftMirror.Option<Swift.Optional<Swift.UInt8>>.Debug<RydshiftMirror.Option<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>.fmt(value_16, formatter_5)

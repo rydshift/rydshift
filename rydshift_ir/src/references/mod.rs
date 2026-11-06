@@ -435,7 +435,8 @@ fn proof_symbols(proof: &Proof, symbols: &mut dyn References) {
         | ProofSource::Vtable { .. }
         | ProofSource::TypeName(_)
         | ProofSource::HandedTypeName(_)
-        | ProofSource::TypeIdentity(_) => {}
+        | ProofSource::TypeIdentity(_)
+        | ProofSource::OpaqueZip => {}
     }
     for nested in proof.nested.iter().chain(&proof.supertraits) {
         proof_symbols(nested, symbols);

@@ -124,15 +124,6 @@ extension Elements {
         return vector
     }
 
-    /// `Copied` of a vector's `IntoIter`: the same elements, no longer the iterator itself.
-    func adapted() -> Elements<Item> {
-        let made = Elements(elements, reading).dropsAs(self)
-        made.front = front
-        made.back = back
-        made.buffer = buffer
-        made.direct = false
-        return made
-    }
 }
 
 /// `iter::from_fn`: what the closure gives, until it gives `None`, and after.
@@ -203,8 +194,8 @@ public final class Repeat<Item>: Iter<Item> {
         }
     }
 
-    override public func copied() -> Iter<Item> {
-        Repeat(value, clone, reached: .copied)
+    override public func copied() -> CopiedIter<Item> {
+        CopiedIter(Repeat(value, clone, reached: .copied))
     }
 }
 

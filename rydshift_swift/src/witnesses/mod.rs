@@ -300,6 +300,11 @@ impl SwiftCodegen<'_> {
             ProofSource::TypeIdentity(identity) => {
                 self.any_witness(&proof.trait_ref.self_ty, *identity, span)
             }
+            // A `Zip` of iterators Rust does not read mid-iteration writes its name alone.
+            ProofSource::OpaqueZip => Some(
+                self.swift_type(&proof.trait_ref.self_ty, Some(span))?
+                    .member("OpaqueDebug", Vec::new()),
+            ),
         }
     }
 

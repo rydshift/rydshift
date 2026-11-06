@@ -34,6 +34,31 @@ extension Iter {
     }
 }
 
+extension CopiedIter {
+    public enum Clone<SourceClone: CloneWitness>: CloneWitness
+        where SourceClone.Value == Iter<Item>
+    {
+        public typealias Value = CopiedIter<Item>
+
+        public static func clone(_ value: Value, at location: Location) throws(Panic) -> Value {
+            CopiedIter(try SourceClone.clone(value.source, at: location)).dropsAs(value)
+        }
+    }
+}
+
+extension ClonedIter {
+    public enum Clone<SourceClone: CloneWitness>: CloneWitness
+        where SourceClone.Value == Iter<Item>
+    {
+        public typealias Value = ClonedIter<Item>
+
+        public static func clone(_ value: Value, at location: Location) throws(Panic) -> Value {
+            ClonedIter(try MapIter<Item, Item>.Clone<SourceClone>.clone(
+                value.mapped, at: location)).dropsAs(value)
+        }
+    }
+}
+
 extension Elements {
     /// `Clone` of what lends its elements, a slice's iterator or what holds none: what it has
     /// left, lent again.

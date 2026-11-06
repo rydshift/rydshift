@@ -140,11 +140,11 @@ extension crate {
         }
 
         public static func optional<C, Witness1: RydshiftMirror.FromIteratorWitness, DropC: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<Swift.Optional<Swift.UInt8>>, _ witness1: Witness1.Type, _ dropC: DropC.Type) throws(RydshiftMirror.Panic) -> C where Witness1.Value == C, Witness1.A == Swift.Optional<Swift.UInt8>, DropC.Value == C {
-            return try Witness1.fromIter(values.intoIter(.positional), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.Optional<Swift.UInt8>, RydshiftMirror.Iter<Swift.Optional<Swift.UInt8>>>>.self)
+            return try Witness1.fromIter(values.intoIter(.positional), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.Optional<Swift.UInt8>, RydshiftMirror.Elements<Swift.Optional<Swift.UInt8>>>>.self)
         }
 
         public static func paired<C, Witness1: RydshiftMirror.FromIteratorWitness, DropC: RydshiftMirror.DropGlue>(_ witness1: Witness1.Type, _ dropC: DropC.Type) throws(RydshiftMirror.Panic) -> C where Witness1.Value == C, Witness1.A == (Swift.UInt8, Swift.Unicode.Scalar), DropC.Value == C {
-            return try Witness1.fromIter(RydshiftMirror.Elements([((2 as Swift.UInt8), ("b" as Swift.Unicode.Scalar)), ((1 as Swift.UInt8), ("a" as Swift.Unicode.Scalar)), ((2 as Swift.UInt8), ("c" as Swift.Unicode.Scalar))], .positional), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<(Swift.UInt8, Swift.Unicode.Scalar), RydshiftMirror.Iter<(Swift.UInt8, Swift.Unicode.Scalar)>>>.self)
+            return try Witness1.fromIter(RydshiftMirror.Elements([((2 as Swift.UInt8), ("b" as Swift.Unicode.Scalar)), ((1 as Swift.UInt8), ("a" as Swift.Unicode.Scalar)), ((2 as Swift.UInt8), ("c" as Swift.Unicode.Scalar))], .positional), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<(Swift.UInt8, Swift.Unicode.Scalar), RydshiftMirror.Elements<(Swift.UInt8, Swift.Unicode.Scalar)>>>.self)
         }
 
         public struct Tally {
@@ -531,7 +531,7 @@ extension crate {
             }
             let tally: crate.std_bounds_more.Tally = try crate.std_bounds_more.gathered((4 as Swift.UInt8), crate.std_bounds_more.impl5.self, RydshiftMirror.NoGlue<crate.std_bounds_more.Tally>.self)
             let direct: crate.std_bounds_more.Tally = try crate.std_bounds_more.impl5.fromIter(RydshiftMirror.Vec<Swift.UInt8>(elements: [(5 as Swift.UInt8), (6 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt8>.IntoIteratorCopy.self)
-            let collected: crate.std_bounds_more.Tally = try crate.std_bounds_more.impl5.fromIter(RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8), (1 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))).intoIter(.positional), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>>.self)
+            let collected: crate.std_bounds_more.Tally = try crate.std_bounds_more.impl5.fromIter(RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8), (1 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))).intoIter(.positional), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>>>.self)
             let through: crate.std_bounds_more.Tally = try crate.std_bounds_more.built(RydshiftMirror.Vec<Swift.UInt8>(elements: [(3 as Swift.UInt8), (4 as Swift.UInt8), (5 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))), crate.std_bounds_more.impl5.self, RydshiftMirror.NoGlue<crate.std_bounds_more.Tally>.self)
             do {
                 var value_40: RydshiftMirror.Arguments

@@ -411,7 +411,7 @@ extension crate {
                     try value_17.drop()
                 }
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("borrowed\n")))
-                let iterator: RydshiftMirror.Iter<crate.loop_drops.Noisy> = (try crate.loop_drops.noisy((60 as Swift.UInt32), (4 as Swift.UInt32))).intoIter(.sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                let iterator: RydshiftMirror.Elements<crate.loop_drops.Noisy> = (try crate.loop_drops.noisy((60 as Swift.UInt32), (4 as Swift.UInt32))).intoIter(.sequential).dropping({ (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.loop_drops.Noisy._drop(dropped)
                 })
                 var live_iterator_4: Swift.Bool = true
@@ -453,7 +453,7 @@ extension crate {
                     }
                     do {
                         live_iterator_4 = false
-                        let value_25: RydshiftMirror.Iter<crate.loop_drops.Noisy> = iterator
+                        let value_25: RydshiftMirror.Elements<crate.loop_drops.Noisy> = iterator
                         try value_25.drop()
                     }
                     try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("labelled\n")))

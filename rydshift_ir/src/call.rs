@@ -262,6 +262,9 @@ pub enum ProofSource {
     HandedTypeName(super::layout::LayoutSite),
     /// The standard library's `Any` of a type the program names: the type's identity.
     TypeIdentity(TypeIdentity),
+    /// The standard library's `Debug` of a `Zip` of two `TrustedRandomAccessNoCoerce` iterators,
+    /// which writes `Zip` alone.
+    OpaqueZip,
 }
 
 /// What rustc's `TypeId` of a type holds: a hash of the type, the same in every crate and every

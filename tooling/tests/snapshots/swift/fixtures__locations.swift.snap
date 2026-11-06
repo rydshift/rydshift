@@ -476,17 +476,17 @@ extension crate {
         }
 
         public static func panic_case_repeat_count_through_bound() throws(RydshiftMirror.Panic) -> () {
-            _ = try crate.locations.count_through_bound(RydshiftMirror.Iter<Swift.UInt8>.`repeat`((1 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            _ = try crate.locations.count_through_bound(RydshiftMirror.Iter<Swift.UInt8>.`repeat`((1 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Repeat<Swift.UInt8>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Repeat<Swift.UInt8>>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
             return
         }
 
         public static func panic_case_repeat_last_through_bound() throws(RydshiftMirror.Panic) -> () {
-            _ = try crate.locations.last_through_bound(RydshiftMirror.Iter<RydshiftMirror.RustString>.`repeat`(RydshiftMirror.RustString(RydshiftMirror.Str("held")), RydshiftMirror.RustString.Clone.self), RydshiftMirror.IteratingAs<RydshiftMirror.RustString, RydshiftMirror.Iter<RydshiftMirror.RustString>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<RydshiftMirror.RustString>>.self, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
+            _ = try crate.locations.last_through_bound(RydshiftMirror.Iter<RydshiftMirror.RustString>.`repeat`(RydshiftMirror.RustString(RydshiftMirror.Str("held")), RydshiftMirror.RustString.Clone.self), RydshiftMirror.IteratingAs<RydshiftMirror.RustString, RydshiftMirror.Repeat<RydshiftMirror.RustString>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Repeat<RydshiftMirror.RustString>>.self, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
             return
         }
 
         public static func panic_case_repeat_count_through_fuse() throws(RydshiftMirror.Panic) -> () {
-            _ = try RydshiftMirror.Iter<Swift.UInt8>.`repeat`((1 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self).fuse().count()
+            _ = try RydshiftMirror.Iter<Swift.UInt8>.`repeat`((1 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self).fuseFused().count()
             return
         }
 
@@ -513,9 +513,9 @@ extension crate {
         }
 
         public static func panic_case_repeat_count_inside_flatten() throws(RydshiftMirror.Panic) -> () {
-            _ = try RydshiftMirror.Elements([RydshiftMirror.Iter<Swift.UInt8>.`repeat`((1 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self)], .sequential).flatten({ (inner: RydshiftMirror.Iter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.UInt8> in
+            _ = try RydshiftMirror.Elements([RydshiftMirror.Iter<Swift.UInt8>.`repeat`((1 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self)], .sequential).flatten({ (inner: RydshiftMirror.Repeat<Swift.UInt8>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.UInt8> in
                 return inner
-            }, RydshiftMirror.Holds.many).count()
+            }, RydshiftMirror.Holds.many, keeps: true).count()
             return
         }
 
@@ -526,7 +526,7 @@ extension crate {
         }
 
         public static func panic_case_repeat_last_boxed() throws(RydshiftMirror.Panic) -> () {
-            _ = try RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt8>>(RydshiftMirror.Iter<Swift.UInt8>.`repeat`((1 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self)).value.last(at: RydshiftMirror.StdLocations.current.iterators.boxLastSource)
+            _ = try RydshiftMirror.Box<RydshiftMirror.Repeat<Swift.UInt8>>(RydshiftMirror.Iter<Swift.UInt8>.`repeat`((1 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self)).value.last(at: RydshiftMirror.StdLocations.current.iterators.boxLastSource)
             return
         }
 

@@ -137,7 +137,7 @@ extension crate {
             }
         }
 
-        public static func items(_ stop: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Optional<(Swift.UInt32, crate.collect_fallible.Noisy)>> {
+        public static func items(_ stop: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.MapIter<(Swift.UInt, Swift.UInt32), Swift.Optional<(Swift.UInt32, crate.collect_fallible.Noisy)>> {
             let value_1 = RydshiftMirror.Elements([(5 as Swift.UInt32), (2 as Swift.UInt32), (7 as Swift.UInt32), (2 as Swift.UInt32), (9 as Swift.UInt32), (4 as Swift.UInt32)], .positional).enumerate()
             let stop_1: Swift.UInt32 = stop
             return value_1.map({ (parameter: (Swift.UInt, Swift.UInt32)) throws(RydshiftMirror.Panic) -> Swift.Optional<(Swift.UInt32, crate.collect_fallible.Noisy)> in

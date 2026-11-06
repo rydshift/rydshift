@@ -286,13 +286,8 @@ impl SwiftCodegen<'_> {
             StdIterator::Enumerate => {
                 class(Runtime::EnumerateIter, vec![source(0)?], vec![held(0)?])
             }
-            // A copy of a borrowed item is the item, so the iterator it copies is itself.
-            StdIterator::Copied => {
-                let copied = part(0)?;
-                self.class_clone(&copied.trait_ref.self_ty, copied, span)
-            }
-            // `cloned` maps each item by its `Clone`, which holds nothing.
-            StdIterator::Cloned => class(Runtime::MapIter, vec![source(0)?, item], vec![held(0)?]),
+            StdIterator::Copied => class(Runtime::CopiedIter, vec![item], vec![held(0)?]),
+            StdIterator::Cloned => class(Runtime::ClonedIter, vec![item], vec![held(0)?]),
             StdIterator::Map => {
                 callable(1)?;
                 class(Runtime::MapIter, vec![source(0)?, item], vec![held(0)?])

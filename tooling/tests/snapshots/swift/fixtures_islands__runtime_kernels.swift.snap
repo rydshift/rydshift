@@ -98,7 +98,7 @@ extension crate {
                     var value: RydshiftMirror.Arguments
                     let temporary: RydshiftMirror.RustString = try crate.runtime_kernels.shown(RydshiftMirror.Elements(values.elements[...], .coercible).map({ (value_1: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float in
                         return try function(value_1)
-                    }), RydshiftMirror.Floating<Swift.Float>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Float, RydshiftMirror.Iter<Swift.Float>>.self, RydshiftMirror.NoGlue<Swift.Float>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Float>>.self)
+                    }), RydshiftMirror.Floating<Swift.Float>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Float, RydshiftMirror.MapIter<Swift.Float, Swift.Float>>.self, RydshiftMirror.NoGlue<Swift.Float>.self, RydshiftMirror.NoGlue<RydshiftMirror.MapIter<Swift.Float, Swift.Float>>.self)
                     let args: (RydshiftMirror.RustString, RydshiftMirror.Str) = (temporary, name)
                     let value_2: RydshiftMirror.Str = args.1
                     let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -112,20 +112,20 @@ extension crate {
                     try RydshiftMirror.Io.print(value)
                 }
             }
-            let pairs: RydshiftMirror.Vec<(Swift.Float, Swift.Float)> = try (try RydshiftMirror.Elements(values.elements[...], .coercible).stepBy((5 as Swift.UInt))).flatMap({ (value_5: Swift.Float) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<(Swift.Float, Swift.Float)> in
+            let pairs: RydshiftMirror.Vec<(Swift.Float, Swift.Float)> = try (try RydshiftMirror.Elements(values.elements[...], .coercible).stepBy((5 as Swift.UInt))).flatMap({ (value_5: Swift.Float) throws(RydshiftMirror.Panic) -> RydshiftMirror.MapIter<Swift.Float, (Swift.Float, Swift.Float)> in
                 return (try RydshiftMirror.Elements(values.elements[...], .coercible).stepBy((7 as Swift.UInt))).map({ (other: Swift.Float) throws(RydshiftMirror.Panic) -> (Swift.Float, Swift.Float) in
                     return (value_5, other)
                 })
-            }, { (inner: RydshiftMirror.Iter<(Swift.Float, Swift.Float)>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<(Swift.Float, Swift.Float)> in
+            }, { (inner: RydshiftMirror.MapIter<Swift.Float, (Swift.Float, Swift.Float)>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<(Swift.Float, Swift.Float)> in
                 return inner
-            }, RydshiftMirror.Holds.many).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
+            }, RydshiftMirror.Holds.many, keeps: true).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_6: RydshiftMirror.Arguments
                 let temporary_1: RydshiftMirror.RustString = try crate.runtime_kernels.shown(RydshiftMirror.Elements(pairs.elements[...], .coercible).map({ (parameter: (Swift.Float, Swift.Float)) throws(RydshiftMirror.Panic) -> Swift.Float in
                     let value_7: Swift.Float = parameter.0
                     let other_1: Swift.Float = parameter.1
                     return RydshiftMirror.Floating<Swift.Float>.atan2(value_7, other_1)
-                }), RydshiftMirror.Floating<Swift.Float>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Float, RydshiftMirror.Iter<Swift.Float>>.self, RydshiftMirror.NoGlue<Swift.Float>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Float>>.self)
+                }), RydshiftMirror.Floating<Swift.Float>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Float, RydshiftMirror.MapIter<(Swift.Float, Swift.Float), Swift.Float>>.self, RydshiftMirror.NoGlue<Swift.Float>.self, RydshiftMirror.NoGlue<RydshiftMirror.MapIter<(Swift.Float, Swift.Float), Swift.Float>>.self)
                 let args_2: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_1)
                 let value_8: RydshiftMirror.RustString = args_2._0
                 let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -140,7 +140,7 @@ extension crate {
                     let value_10: Swift.Float = parameter_1.0
                     let other_2: Swift.Float = parameter_1.1
                     return RydshiftMirror.Floating<Swift.Float>.log(value_10, other_2)
-                }), RydshiftMirror.Floating<Swift.Float>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Float, RydshiftMirror.Iter<Swift.Float>>.self, RydshiftMirror.NoGlue<Swift.Float>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Float>>.self)
+                }), RydshiftMirror.Floating<Swift.Float>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Float, RydshiftMirror.MapIter<(Swift.Float, Swift.Float), Swift.Float>>.self, RydshiftMirror.NoGlue<Swift.Float>.self, RydshiftMirror.NoGlue<RydshiftMirror.MapIter<(Swift.Float, Swift.Float), Swift.Float>>.self)
                 let args_4: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_2)
                 let value_11: RydshiftMirror.RustString = args_4._0
                 let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -155,7 +155,7 @@ extension crate {
                     let value_13: Swift.Float = parameter_2.0
                     let other_3: Swift.Float = parameter_2.1
                     return RydshiftMirror.Floating<Swift.Float>.powf(value_13, other_3)
-                }), RydshiftMirror.Floating<Swift.Float>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Float, RydshiftMirror.Iter<Swift.Float>>.self, RydshiftMirror.NoGlue<Swift.Float>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Float>>.self)
+                }), RydshiftMirror.Floating<Swift.Float>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Float, RydshiftMirror.MapIter<(Swift.Float, Swift.Float), Swift.Float>>.self, RydshiftMirror.NoGlue<Swift.Float>.self, RydshiftMirror.NoGlue<RydshiftMirror.MapIter<(Swift.Float, Swift.Float), Swift.Float>>.self)
                 let args_6: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_3)
                 let value_14: RydshiftMirror.RustString = args_6._0
                 let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -171,7 +171,7 @@ extension crate {
                 var value_16: RydshiftMirror.Arguments
                 let temporary_4: RydshiftMirror.RustString = try crate.runtime_kernels.shown(RydshiftMirror.Elements(wide.elements[...], .coercible).map({ (value_17: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double in
                     return RydshiftMirror.Floating<Swift.Double>.exp2(value_17)
-                }), RydshiftMirror.Floating<Swift.Double>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Double, RydshiftMirror.Iter<Swift.Double>>.self, RydshiftMirror.NoGlue<Swift.Double>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Double>>.self)
+                }), RydshiftMirror.Floating<Swift.Double>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Double, RydshiftMirror.MapIter<Swift.Double, Swift.Double>>.self, RydshiftMirror.NoGlue<Swift.Double>.self, RydshiftMirror.NoGlue<RydshiftMirror.MapIter<Swift.Double, Swift.Double>>.self)
                 let args_8: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_4)
                 let value_18: RydshiftMirror.RustString = args_8._0
                 let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -184,7 +184,7 @@ extension crate {
                 var value_19: RydshiftMirror.Arguments
                 let temporary_5: RydshiftMirror.RustString = try crate.runtime_kernels.shown((try RydshiftMirror.Elements(wide.elements[...], .coercible).stepBy((3 as Swift.UInt))).map({ (value_20: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double in
                     return RydshiftMirror.Floating<Swift.Double>.mulAdd(value_20, (1.0 as Swift.Double) / (3.0 as Swift.Double), (-0.1 as Swift.Double))
-                }), RydshiftMirror.Floating<Swift.Double>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Double, RydshiftMirror.Iter<Swift.Double>>.self, RydshiftMirror.NoGlue<Swift.Double>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Double>>.self)
+                }), RydshiftMirror.Floating<Swift.Double>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Double, RydshiftMirror.MapIter<Swift.Double, Swift.Double>>.self, RydshiftMirror.NoGlue<Swift.Double>.self, RydshiftMirror.NoGlue<RydshiftMirror.MapIter<Swift.Double, Swift.Double>>.self)
                 let args_10: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_5)
                 let value_21: RydshiftMirror.RustString = args_10._0
                 let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -198,7 +198,7 @@ extension crate {
             }
             do {
                 var value_22: RydshiftMirror.Arguments
-                let temporary_6: RydshiftMirror.RustString = try crate.runtime_kernels.shown(RydshiftMirror.Elements(try [(0.25 as Swift.Float), (3.0 as Swift.Float)].map(tanh), .positional), RydshiftMirror.Floating<Swift.Float>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Float, RydshiftMirror.Iter<Swift.Float>>.self, RydshiftMirror.NoGlue<Swift.Float>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Float>>.self)
+                let temporary_6: RydshiftMirror.RustString = try crate.runtime_kernels.shown(RydshiftMirror.Elements(try [(0.25 as Swift.Float), (3.0 as Swift.Float)].map(tanh), .positional), RydshiftMirror.Floating<Swift.Float>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Float, RydshiftMirror.Elements<Swift.Float>>.self, RydshiftMirror.NoGlue<Swift.Float>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.Float>>.self)
                 let args_12: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_6)
                 let value_23: RydshiftMirror.RustString = args_12._0
                 let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

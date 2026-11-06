@@ -177,7 +177,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | ProofSource::Builtin
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
-            | ProofSource::TypeIdentity(_) => {}
+            | ProofSource::TypeIdentity(_)
+            | ProofSource::OpaqueZip => {}
         }
         if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Clone)
             && let Some(record) = self.runtime_clone_record(bound, span)

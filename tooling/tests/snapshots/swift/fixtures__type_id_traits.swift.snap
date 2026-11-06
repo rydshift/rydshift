@@ -214,7 +214,7 @@ extension crate {
                         return RydshiftMirror.Elements(optional: inner).dropping({ (dropped: RydshiftMirror.Box<RydshiftMirror.DynAny>) throws(RydshiftMirror.Panic) -> () in
                             try dropped.value.drop()
                         })
-                    }, RydshiftMirror.Holds.atMostOne(fixed: nil)).dropping({ (dropped: RydshiftMirror.Box<RydshiftMirror.DynAny>) throws(RydshiftMirror.Panic) -> () in
+                    }, RydshiftMirror.Holds.atMostOne(fixed: nil), keeps: true).dropping({ (dropped: RydshiftMirror.Box<RydshiftMirror.DynAny>) throws(RydshiftMirror.Panic) -> () in
                         try dropped.value.drop()
                     })
                     do throws(RydshiftMirror.Panic) {

@@ -375,12 +375,15 @@ public final class FuseIter<Item>: Iter<Item> {
     let trusted: Swift.Bool
     let reading: Access
     let effects: Swift.Bool
+    /// Whether it fuses a `FusedIterator`, which Rust's keeps and asks again once it ends.
+    let keeps: Swift.Bool
 
-    init(_ source: Iter<Item>) {
+    init(_ source: Iter<Item>, keeps: Swift.Bool) {
         self.source = source
         trusted = source.trustedLen
         reading = source.access
         effects = source.sideEffects
+        self.keeps = keeps
     }
 
     /// A clone's: the clone of what `original` adapts while it still does.
@@ -389,6 +392,7 @@ public final class FuseIter<Item>: Iter<Item> {
         trusted = original.trusted
         reading = original.reading
         effects = original.effects
+        keeps = original.keeps
     }
 
     /// `and_then_or_clear`: what `step` gives of the source, which is let go of once it gives
@@ -396,9 +400,15 @@ public final class FuseIter<Item>: Iter<Item> {
     private func stepped(_ step: (Iter<Item>) throws(Panic) -> Item?) throws(Panic) -> Item? {
         guard let running = source else { return nil }
         if let value = try step(running) { return value }
+        try clear(running)
+        return nil
+    }
+
+    /// Lets go of the ended source, unless it is fused and kept.
+    private func clear(_ running: Iter<Item>) throws(Panic) {
+        if keeps { return }
         source = nil
         try running.drop()
-        return nil
     }
 
     /// The drop: what it adapts, as its Rust type's fields drop.
@@ -425,10 +435,7 @@ public final class FuseIter<Item>: Iter<Item> {
     override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         guard let running = source else { return count }
         let left = try running.advanceBy(count)
-        if left != 0 {
-            source = nil
-            try running.drop()
-        }
+        if left != 0 { try clear(running) }
         return left
     }
 
@@ -469,10 +476,7 @@ public final class FuseIter<Item>: Iter<Item> {
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         guard let running = source else { return .proceed(initial) }
         let flow = try running.tryFold(initial, folder)
-        if case .proceed = flow {
-            source = nil
-            try running.drop()
-        }
+        if case .proceed = flow { try clear(running) }
         return flow
     }
 
@@ -481,10 +485,7 @@ public final class FuseIter<Item>: Iter<Item> {
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         guard let running = source else { return .proceed(initial) }
         let flow = try running.tryRfold(initial, folder)
-        if case .proceed = flow {
-            source = nil
-            try running.drop()
-        }
+        if case .proceed = flow { try clear(running) }
         return flow
     }
 }

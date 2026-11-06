@@ -188,7 +188,7 @@ extension crate {
                 return RydshiftMirror.Char.toUppercase(argument0)
             }, { (inner: RydshiftMirror.Elements<Swift.Unicode.Scalar>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Unicode.Scalar> in
                 return inner
-            }, RydshiftMirror.Holds.many).collectString()
+            }, RydshiftMirror.Holds.many, keeps: true).collectString()
         }
 
         public static func concordance(_ text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)> {
@@ -206,7 +206,7 @@ extension crate {
                             return RydshiftMirror.Char.toLowercase(argument0)
                         }, { (inner: RydshiftMirror.Elements<Swift.Unicode.Scalar>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Unicode.Scalar> in
                             return inner
-                        }, RydshiftMirror.Holds.many).collectString()
+                        }, RydshiftMirror.Holds.many, keeps: true).collectString()
                         if !word.isEmpty {
                             let line_numbers: RydshiftMirror.Vec<Swift.UInt> = (try (try positions.entry(word)).orDefault(RydshiftMirror.Vec<Swift.UInt>.Default<RydshiftMirror.TableItems.Of<crate.program_text._Layout1>>.self)).value
                             if try RydshiftMirror.Option<Swift.UInt>.PartialEq<RydshiftMirror.Referred<Swift.UInt, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Integer<Swift.UInt>.PartialEq>>.ne(line_numbers.elements[...].last, Swift.Optional<Swift.UInt>.`some`(try RydshiftMirror.Integer<Swift.UInt>.add(line_number, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_text.rs", line: (117 as Swift.UInt32), column: (49 as Swift.UInt32))))) {
@@ -515,7 +515,7 @@ extension crate.program_text.TextStats {
                     return RydshiftMirror.Char.toLowercase(argument0)
                 }, { (inner: RydshiftMirror.Elements<Swift.Unicode.Scalar>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Unicode.Scalar> in
                     return inner
-                }, RydshiftMirror.Holds.many).collectString()
+                }, RydshiftMirror.Holds.many, keeps: true).collectString()
                 if !word.isEmpty {
                     stats.words = try RydshiftMirror.Integer<Swift.UInt>.add(stats.words, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_text.rs", line: (41 as Swift.UInt32), column: (17 as Swift.UInt32)))
                     do {

@@ -429,14 +429,14 @@ extension crate {
         public enum impl7: crate.extension_traits.Source {
             public typealias Value = crate.extension_traits.Held
 
-            public typealias Bytes = RydshiftMirror.Iter<Swift.UInt8>
+            public typealias Bytes = RydshiftMirror.CopiedIter<Swift.UInt8>
 
-            public typealias BytesBound0 = RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>
+            public typealias BytesBound0 = RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.CopiedIter<Swift.UInt8>>
 
-            public static func _dropBytes(_ dropped: RydshiftMirror.Iter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+            public static func _dropBytes(_ dropped: RydshiftMirror.CopiedIter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
             }
 
-            public static func bytes(_ this: crate.extension_traits.Held) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.UInt8> {
+            public static func bytes(_ this: crate.extension_traits.Held) throws(RydshiftMirror.Panic) -> RydshiftMirror.CopiedIter<Swift.UInt8> {
                 return RydshiftMirror.Elements(this._0.elements[...], .coercible).copied()
             }
         }
@@ -454,7 +454,7 @@ extension crate {
             })
         }
 
-        public static func noisy(_ names: Swift.ArraySlice<RydshiftMirror.Str>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<crate.extension_traits.Noisy> {
+        public static func noisy(_ names: Swift.ArraySlice<RydshiftMirror.Str>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Elements<crate.extension_traits.Noisy> {
             return (try RydshiftMirror.Elements(names, .coercible).map({ (name: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.extension_traits.Noisy in
                 return crate.extension_traits.Noisy(name)
             }).dropping({ (dropped: crate.extension_traits.Noisy) throws(RydshiftMirror.Panic) -> () in
@@ -467,7 +467,7 @@ extension crate {
         public static func main() throws(RydshiftMirror.Panic) -> () {
             do {
                 var value: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt8>> = RydshiftMirror.Tuple1(try crate.extension_traits.impl2<RydshiftMirror.Iter<Swift.UInt8>, RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.UInt8>>, RydshiftMirror.NoGlue<Swift.UInt8>>.largest_item(RydshiftMirror.Elements([(3 as Swift.UInt8), (9 as Swift.UInt8), (4 as Swift.UInt8)], .positional), RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, RydshiftMirror.Integer<Swift.UInt8>.PartialEq.self))
+                let args: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt8>> = RydshiftMirror.Tuple1(try crate.extension_traits.impl2<RydshiftMirror.Elements<Swift.UInt8>, RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>>, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.UInt8>>, RydshiftMirror.NoGlue<Swift.UInt8>>.largest_item(RydshiftMirror.Elements([(3 as Swift.UInt8), (9 as Swift.UInt8), (4 as Swift.UInt8)], .positional), RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.self, RydshiftMirror.Integer<Swift.UInt8>.PartialEq.self))
                 let value_1: Swift.Optional<Swift.UInt8> = args._0
                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_1, formatter)
@@ -475,7 +475,7 @@ extension crate {
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
-            let largest: Swift.Optional<crate.extension_traits.Noisy> = try crate.extension_traits.impl2<RydshiftMirror.Iter<crate.extension_traits.Noisy>, RydshiftMirror.IteratingAs<crate.extension_traits.Noisy, RydshiftMirror.Iter<crate.extension_traits.Noisy>>, crate.extension_traits.drop_glue_0, crate.extension_traits.drop_glue_1>.largest_item(try crate.extension_traits.noisy([RydshiftMirror.Str("b"), RydshiftMirror.Str("d"), RydshiftMirror.Str("a")][...]), crate.extension_traits.impl4.self, crate.extension_traits.impl3.self)
+            let largest: Swift.Optional<crate.extension_traits.Noisy> = try crate.extension_traits.impl2<RydshiftMirror.Elements<crate.extension_traits.Noisy>, RydshiftMirror.IteratingAs<crate.extension_traits.Noisy, RydshiftMirror.Elements<crate.extension_traits.Noisy>>, crate.extension_traits.drop_glue_0, crate.extension_traits.drop_glue_1>.largest_item(try crate.extension_traits.noisy([RydshiftMirror.Str("b"), RydshiftMirror.Str("d"), RydshiftMirror.Str("a")][...]), crate.extension_traits.impl4.self, crate.extension_traits.impl3.self)
             var live_largest: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -497,7 +497,7 @@ extension crate {
                         try crate.extension_traits.Noisy._drop(payload)
                     }
                 }
-                let at: Swift.Optional<crate.extension_traits.Noisy> = try crate.extension_traits.impl2<RydshiftMirror.Iter<crate.extension_traits.Noisy>, RydshiftMirror.IteratingAs<crate.extension_traits.Noisy, RydshiftMirror.Iter<crate.extension_traits.Noisy>>, crate.extension_traits.drop_glue_0, crate.extension_traits.drop_glue_1>.item_at(try crate.extension_traits.noisy([RydshiftMirror.Str("x"), RydshiftMirror.Str("y"), RydshiftMirror.Str("z")][...]), (1 as Swift.UInt))
+                let at: Swift.Optional<crate.extension_traits.Noisy> = try crate.extension_traits.impl2<RydshiftMirror.Elements<crate.extension_traits.Noisy>, RydshiftMirror.IteratingAs<crate.extension_traits.Noisy, RydshiftMirror.Elements<crate.extension_traits.Noisy>>, crate.extension_traits.drop_glue_0, crate.extension_traits.drop_glue_1>.item_at(try crate.extension_traits.noisy([RydshiftMirror.Str("x"), RydshiftMirror.Str("y"), RydshiftMirror.Str("z")][...]), (1 as Swift.UInt))
                 var live_at: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
@@ -521,7 +521,7 @@ extension crate {
                     }
                     do {
                         var value_8: RydshiftMirror.Arguments
-                        let temporary: RydshiftMirror.RustString = try crate.extension_traits.impl2<RydshiftMirror.Iter<crate.extension_traits.Noisy>, RydshiftMirror.IteratingAs<crate.extension_traits.Noisy, RydshiftMirror.Iter<crate.extension_traits.Noisy>>, crate.extension_traits.drop_glue_0, crate.extension_traits.drop_glue_1>.joined(try crate.extension_traits.noisy([RydshiftMirror.Str("p"), RydshiftMirror.Str("q")][...]), RydshiftMirror.Str(", "), crate.extension_traits.impl1.self)
+                        let temporary: RydshiftMirror.RustString = try crate.extension_traits.impl2<RydshiftMirror.Elements<crate.extension_traits.Noisy>, RydshiftMirror.IteratingAs<crate.extension_traits.Noisy, RydshiftMirror.Elements<crate.extension_traits.Noisy>>, crate.extension_traits.drop_glue_0, crate.extension_traits.drop_glue_1>.joined(try crate.extension_traits.noisy([RydshiftMirror.Str("p"), RydshiftMirror.Str("q")][...]), RydshiftMirror.Str(", "), crate.extension_traits.impl1.self)
                         let args_6: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
                         let value_9: RydshiftMirror.RustString = args_6._0
                         let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -532,7 +532,7 @@ extension crate {
                     }
                     do {
                         var value_10: RydshiftMirror.Arguments
-                        let args_8: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try crate.extension_traits.impl2<RydshiftMirror.Iter<Swift.UInt32>, RydshiftMirror.IteratingAs<Swift.UInt32, RydshiftMirror.Iter<Swift.UInt32>>, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>.sum1(RydshiftMirror.Elements([(3 as Swift.UInt32), (9 as Swift.UInt32), (4 as Swift.UInt32)], .positional), RydshiftMirror.IntegerSum<RydshiftMirror.Integer<Swift.UInt32>.Add>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self))
+                        let args_8: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try crate.extension_traits.impl2<RydshiftMirror.Elements<Swift.UInt32>, RydshiftMirror.IteratingAs<Swift.UInt32, RydshiftMirror.Elements<Swift.UInt32>>, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>.sum1(RydshiftMirror.Elements([(3 as Swift.UInt32), (9 as Swift.UInt32), (4 as Swift.UInt32)], .positional), RydshiftMirror.IntegerSum<RydshiftMirror.Integer<Swift.UInt32>.Add>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self))
                         let value_11: Swift.Optional<Swift.UInt32> = args_8._0
                         let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_11, formatter_4)
@@ -542,7 +542,7 @@ extension crate {
                     }
                     do {
                         var value_12: RydshiftMirror.Arguments
-                        let args_10: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try crate.extension_traits.impl2<RydshiftMirror.Iter<Swift.UInt32>, RydshiftMirror.IteratingAs<Swift.UInt32, RydshiftMirror.Iter<Swift.UInt32>>, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>.sum1(RydshiftMirror.Iter<Swift.UInt32>.empty(), RydshiftMirror.IntegerSum<RydshiftMirror.Integer<Swift.UInt32>.Add>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self))
+                        let args_10: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try crate.extension_traits.impl2<RydshiftMirror.Elements<Swift.UInt32>, RydshiftMirror.IteratingAs<Swift.UInt32, RydshiftMirror.Elements<Swift.UInt32>>, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>.sum1(RydshiftMirror.Iter<Swift.UInt32>.empty(), RydshiftMirror.IntegerSum<RydshiftMirror.Integer<Swift.UInt32>.Add>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self))
                         let value_13: Swift.Optional<Swift.UInt32> = args_10._0
                         let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_13, formatter_5)
@@ -552,7 +552,7 @@ extension crate {
                     }
                     do {
                         var value_14: RydshiftMirror.Arguments
-                        let args_12: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt>> = RydshiftMirror.Tuple1(try crate.extension_traits.impl2<RydshiftMirror.Iter<Swift.UInt>, RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.Iter<Swift.UInt>>, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.UInt>>, RydshiftMirror.NoGlue<Swift.UInt>>.sum1(RydshiftMirror.Stepped<crate.extension_traits.impl5>(crate.extension_traits.Names(RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("s"), RydshiftMirror.Str("t")], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))))).dropping({ (dropped: crate.extension_traits.Noisy) throws(RydshiftMirror.Panic) -> () in
+                        let args_12: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt>> = RydshiftMirror.Tuple1(try crate.extension_traits.impl2<RydshiftMirror.MapIter<crate.extension_traits.Noisy, Swift.UInt>, RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.extension_traits.Noisy, Swift.UInt>>, RydshiftMirror.NoGlue<RydshiftMirror.MapIter<crate.extension_traits.Noisy, Swift.UInt>>, RydshiftMirror.NoGlue<Swift.UInt>>.sum1(RydshiftMirror.Stepped<crate.extension_traits.impl5>(crate.extension_traits.Names(RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("s"), RydshiftMirror.Str("t")], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))))).dropping({ (dropped: crate.extension_traits.Noisy) throws(RydshiftMirror.Panic) -> () in
                             try crate.extension_traits.Noisy._drop(dropped)
                         }).map({ (item_2: crate.extension_traits.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt in
                             var live_item_2: Swift.Bool = true
@@ -614,7 +614,7 @@ extension crate {
                         }
                         do {
                             var value_21: RydshiftMirror.Arguments
-                            let temporary_2: Swift.Optional<RydshiftMirror.RustString> = try crate.extension_traits.impl6<RydshiftMirror.Iter<crate.extension_traits.Noisy>, RydshiftMirror.IteratingAs<crate.extension_traits.Noisy, RydshiftMirror.Iter<crate.extension_traits.Noisy>>, crate.extension_traits.impl1, crate.extension_traits.drop_glue_0, crate.extension_traits.drop_glue_1>.pick((1 as Swift.UInt), try crate.extension_traits.noisy([RydshiftMirror.Str("first"), RydshiftMirror.Str("second"), RydshiftMirror.Str("third")][...]))
+                            let temporary_2: Swift.Optional<RydshiftMirror.RustString> = try crate.extension_traits.impl6<RydshiftMirror.Elements<crate.extension_traits.Noisy>, RydshiftMirror.IteratingAs<crate.extension_traits.Noisy, RydshiftMirror.Elements<crate.extension_traits.Noisy>>, crate.extension_traits.impl1, crate.extension_traits.drop_glue_0, crate.extension_traits.drop_glue_1>.pick((1 as Swift.UInt), try crate.extension_traits.noisy([RydshiftMirror.Str("first"), RydshiftMirror.Str("second"), RydshiftMirror.Str("third")][...]))
                             let args_18: RydshiftMirror.Tuple1<Swift.Optional<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_2)
                             let value_22: Swift.Optional<RydshiftMirror.RustString> = args_18._0
                             let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -686,9 +686,9 @@ extension crate {
         }
 
         public enum drop_glue_0: RydshiftMirror.DropGlue {
-            public typealias Value = RydshiftMirror.Iter<crate.extension_traits.Noisy>
+            public typealias Value = RydshiftMirror.Elements<crate.extension_traits.Noisy>
 
-            public static func drop(_ value: RydshiftMirror.Iter<crate.extension_traits.Noisy>) throws(RydshiftMirror.Panic) -> () {
+            public static func drop(_ value: RydshiftMirror.Elements<crate.extension_traits.Noisy>) throws(RydshiftMirror.Panic) -> () {
                 try value.drop()
             }
         }
@@ -776,7 +776,7 @@ extension crate.extension_traits.Extra {
                         try crate.extension_traits.Extra_Bound1Item_Glue<Self>.drop(dropped)
                     })).dropping({ (dropped: Self.Bound1.Item) throws(RydshiftMirror.Panic) -> () in
                         try crate.extension_traits.Extra_Bound1Item_Glue<Self>.drop(dropped)
-                    }), RydshiftMirror.IteratingAs<Self.Bound1.Item, RydshiftMirror.Iter<Self.Bound1.Item>>.self)
+                    }), RydshiftMirror.IteratingAs<Self.Bound1.Item, RydshiftMirror.ChainIter<Self.Bound1.Item>>.self)
                     if RydshiftMirror.Live.holds(live_first) {
                         live_first = false
                         try crate.extension_traits.Extra_Bound1Item_Glue<Self>.drop(first)

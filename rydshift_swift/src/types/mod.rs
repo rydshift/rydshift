@@ -1,6 +1,7 @@
 //! Rust's types as Swift writes them.
 
 mod copied;
+mod iterators;
 mod threads;
 mod written;
 

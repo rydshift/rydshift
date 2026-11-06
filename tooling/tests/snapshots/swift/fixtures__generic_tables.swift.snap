@@ -289,9 +289,9 @@ extension crate {
         public static func tallied_one<T, Witness1: RydshiftMirror.HashWitness, Witness3: RydshiftMirror.PartialEqWitness, Witness4: RydshiftMirror.OrdWitness, Witness5: RydshiftMirror.PartialOrdWitness, Witness6: RydshiftMirror.CopyWitness, Witness7: RydshiftMirror.CloneWitness, Witness8: RydshiftMirror.DebugWitness, Layout0: RydshiftMirror.TypeLayoutKind>(_ item: T, _ witness1: Witness1.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ witness7: Witness7.Type, _ witness8: Witness8.Type, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness3.Value == T, Witness3.Other == T, Witness4.Value == T, Witness5.Value == T, Witness5.Other == T, Witness6.Value == T, Witness7.Value == T, Witness8.Value == T {
             do {
                 var value: RydshiftMirror.Arguments
-                let temporary: RydshiftMirror.HashSet<T, RydshiftMirror.RandomState> = try crate.generic_tables.impl1<RydshiftMirror.Iter<T>, RydshiftMirror.IteratingAs<T, RydshiftMirror.Iter<T>>, Layout0, RydshiftMirror.NoGlue<RydshiftMirror.Iter<T>>, RydshiftMirror.NoGlue<T>>.distinct(RydshiftMirror.Elements([item], .sequential), Witness1.self, Witness3.self)
+                let temporary: RydshiftMirror.HashSet<T, RydshiftMirror.RandomState> = try crate.generic_tables.impl1<RydshiftMirror.Elements<T>, RydshiftMirror.IteratingAs<T, RydshiftMirror.Elements<T>>, Layout0, RydshiftMirror.NoGlue<RydshiftMirror.Elements<T>>, RydshiftMirror.NoGlue<T>>.distinct(RydshiftMirror.Elements([item], .sequential), Witness1.self, Witness3.self)
                 let value_1 = temporary.capacity
-                let temporary_1: RydshiftMirror.HashMap<T, Swift.UInt, RydshiftMirror.RandomState> = try crate.generic_tables.impl1<RydshiftMirror.Iter<T>, RydshiftMirror.IteratingAs<T, RydshiftMirror.Iter<T>>, Layout0, RydshiftMirror.NoGlue<RydshiftMirror.Iter<T>>, RydshiftMirror.NoGlue<T>>.tallied(RydshiftMirror.Elements([item], .sequential), Witness1.self, Witness3.self)
+                let temporary_1: RydshiftMirror.HashMap<T, Swift.UInt, RydshiftMirror.RandomState> = try crate.generic_tables.impl1<RydshiftMirror.Elements<T>, RydshiftMirror.IteratingAs<T, RydshiftMirror.Elements<T>>, Layout0, RydshiftMirror.NoGlue<RydshiftMirror.Elements<T>>, RydshiftMirror.NoGlue<T>>.tallied(RydshiftMirror.Elements([item], .sequential), Witness1.self, Witness3.self)
                 let args: (Swift.UInt, Swift.UInt) = (value_1, temporary_1.capacity)
                 let value_2: Swift.UInt = args.0
                 let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -306,7 +306,7 @@ extension crate {
             }
             do {
                 var value_5: RydshiftMirror.Arguments
-                let temporary_2: RydshiftMirror.Vec<((Swift.UInt, T), Swift.UInt)> = try crate.generic_tables.impl1<RydshiftMirror.Iter<T>, RydshiftMirror.IteratingAs<T, RydshiftMirror.Iter<T>>, Layout0, RydshiftMirror.NoGlue<RydshiftMirror.Iter<T>>, RydshiftMirror.NoGlue<T>>.tallied_positions(RydshiftMirror.Elements([item, item], .sequential), Witness1.self, Witness3.self, Witness4.self, Witness5.self)
+                let temporary_2: RydshiftMirror.Vec<((Swift.UInt, T), Swift.UInt)> = try crate.generic_tables.impl1<RydshiftMirror.Elements<T>, RydshiftMirror.IteratingAs<T, RydshiftMirror.Elements<T>>, Layout0, RydshiftMirror.NoGlue<RydshiftMirror.Elements<T>>, RydshiftMirror.NoGlue<T>>.tallied_positions(RydshiftMirror.Elements([item, item], .sequential), Witness1.self, Witness3.self, Witness4.self, Witness5.self)
                 let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Vec<((Swift.UInt, T), Swift.UInt)>> = RydshiftMirror.Tuple1(temporary_2)
                 let value_6: RydshiftMirror.Vec<((Swift.UInt, T), Swift.UInt)> = args_2._0
                 let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -377,9 +377,9 @@ extension crate {
         }
 
         public enum drop_glue_0<Projected0, DropProjected0: RydshiftMirror.DropGlue, Value, DropValue: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where DropProjected0.Value == Projected0, DropValue.Value == Value {
-            public typealias Value = RydshiftMirror.Iter<(Swift.UInt, Projected0)>
+            public typealias Value = RydshiftMirror.EnumerateIter<Projected0>
 
-            public static func drop(_ value: RydshiftMirror.Iter<(Swift.UInt, Projected0)>) throws(RydshiftMirror.Panic) -> () {
+            public static func drop(_ value: RydshiftMirror.EnumerateIter<Projected0>) throws(RydshiftMirror.Panic) -> () {
                 try value.drop()
             }
         }
@@ -688,7 +688,7 @@ extension crate.generic_tables.Tallied {
         var live_this: Swift.Bool = true
         do throws(RydshiftMirror.Panic) {
             live_this = false
-            let tallies: RydshiftMirror.HashMap<(Swift.UInt, Self.Bound1.Item), Swift.UInt, RydshiftMirror.RandomState> = try crate.generic_tables.impl1<RydshiftMirror.Iter<(Swift.UInt, Self.Bound1.Item)>, RydshiftMirror.IteratingAs<(Swift.UInt, Self.Bound1.Item), RydshiftMirror.Iter<(Swift.UInt, Self.Bound1.Item)>>, crate.generic_tables._Composed0<crate.generic_tables._Layout2, Layout0>, crate.generic_tables.drop_glue_0<Self.Bound1.Item, crate.generic_tables.Tallied_Bound1Item_Glue<Self>, Value, crate.generic_tables.Tallied_Glue<Self>>, crate.generic_tables.drop_glue_1<Self.Bound1.Item, crate.generic_tables.Tallied_Bound1Item_Glue<Self>>>.tallied(RydshiftMirror.SteppedOwning<Self.Bound1>(this, { (dropped: Value) throws(RydshiftMirror.Panic) -> () in
+            let tallies: RydshiftMirror.HashMap<(Swift.UInt, Self.Bound1.Item), Swift.UInt, RydshiftMirror.RandomState> = try crate.generic_tables.impl1<RydshiftMirror.EnumerateIter<Self.Bound1.Item>, RydshiftMirror.IteratingAs<(Swift.UInt, Self.Bound1.Item), RydshiftMirror.EnumerateIter<Self.Bound1.Item>>, crate.generic_tables._Composed0<crate.generic_tables._Layout2, Layout0>, crate.generic_tables.drop_glue_0<Self.Bound1.Item, crate.generic_tables.Tallied_Bound1Item_Glue<Self>, Value, crate.generic_tables.Tallied_Glue<Self>>, crate.generic_tables.drop_glue_1<Self.Bound1.Item, crate.generic_tables.Tallied_Bound1Item_Glue<Self>>>.tallied(RydshiftMirror.SteppedOwning<Self.Bound1>(this, { (dropped: Value) throws(RydshiftMirror.Panic) -> () in
                 try crate.generic_tables.Tallied_Glue<Self>.drop(dropped)
             }).dropping({ (dropped: Self.Bound1.Item) throws(RydshiftMirror.Panic) -> () in
                 try crate.generic_tables.Tallied_Bound1Item_Glue<Self>.drop(dropped)

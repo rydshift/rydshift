@@ -11,7 +11,9 @@ use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind, Typ
 use rustc_span::Span;
 use rydshift_ir::call::{Proof, ProofSource, TraitId, TypeIdentity};
 use rydshift_ir::generics::TraitRef;
-use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::iterator_type::StdIterator;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
 
 use super::super::Resolver;
@@ -175,6 +177,16 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     );
                     source
                 }
+            }
+            ProofSource::Standard
+                if trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug))
+                    && matches!(
+                        trait_ref.self_ty,
+                        Type::Std(StdType::Iterated(StdIterator::Zip), _)
+                    )
+                    && self.zip_written_alone(selected, span) =>
+            {
+                ProofSource::OpaqueZip
             }
             source => source,
         };

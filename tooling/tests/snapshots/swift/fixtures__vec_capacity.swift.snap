@@ -302,7 +302,7 @@ extension crate {
                                     try DropT.drop(dropped)
                                 }))
                                 live_source = false
-                                let given: RydshiftMirror.Iter<T> = source.intoIter(.sequential).dropping({ (dropped: T) throws(RydshiftMirror.Panic) -> () in
+                                let given: RydshiftMirror.Elements<T> = source.intoIter(.sequential).dropping({ (dropped: T) throws(RydshiftMirror.Panic) -> () in
                                     try DropT.drop(dropped)
                                 })
                                 var live_given: Swift.Bool = true

@@ -134,8 +134,13 @@ otherwise the runtime's. One over values with glue (`loops/owned.rs`) steps an i
 loop owns, which its scope drops once the loop ends, as a panic unwinds and on each way out,
 and each item is owned by the body it runs. What a parameter's, a closure parameter's or a
 loop item's pattern binds is owned inside what owns the parameter, so it is dropped before what
-the pattern leaves of it (`owned.rs`'s `owning_layers`). Every iterator of the standard library is the runtime's `Iter` of its
-items (`Peekable` its own class, and an integer range the runtime's `RustRange`, and `start..`
+the pattern leaves of it (`owned.rs`'s `owning_layers`). Every iterator of the standard library
+is a subclass of the runtime's `Iter` of its items. An iterator whose concrete class is
+observable through `Debug` keeps that class as its generated type (`Peekable` does too), while
+other iterators are written as `Iter`. Their `Debug` is Rust's (`iter/Debug.swift`): a `Zip`
+of two `TrustedRandomAccessNoCoerce` iterators writes `Zip` alone, as rustc's specialization
+decides of the concrete types (`ProofSource::OpaqueZip`), and a `Fuse` of a `FusedIterator`
+keeps it once it ends (`fuseFused`); an integer range is the runtime's `RustRange`, and `start..`
 its `RustRangeFrom`, which steps on as the crate checks overflow, each its own iterator), an
 object, so a `&mut` of one is the iterator; a range of anything else is a value of the
 runtime's that holds its ends (`ValueRange`, `ValueRangeInclusive`, `ValueRangeFrom`), and

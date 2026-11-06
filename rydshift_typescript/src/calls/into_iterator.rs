@@ -129,9 +129,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | ProofSource::Vtable { .. }
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
-            | ProofSource::TypeIdentity(_) => {
-                Some(member(self.associated_drop_member_name(&made)?))
-            }
+            | ProofSource::TypeIdentity(_)
+            | ProofSource::OpaqueZip => Some(member(self.associated_drop_member_name(&made)?)),
         };
         Some(
             js.call(

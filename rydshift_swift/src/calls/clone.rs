@@ -293,7 +293,8 @@ impl SwiftCodegen<'_> {
             | ProofSource::Vtable { .. }
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
-            | ProofSource::TypeIdentity(_) => false,
+            | ProofSource::TypeIdentity(_)
+            | ProofSource::OpaqueZip => false,
         }
     }
 
