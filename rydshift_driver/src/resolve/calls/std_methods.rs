@@ -1,7 +1,7 @@
 //! A call of a method of a standard trait, through the proof of the impl it selects.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef};
+use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, TyKind};
 use rustc_span::sym;
 use rydshift_ir::call::{
     Call, CallItem, ProofSource, RangeBoundsMethod, StdTraitMethod, StdTraitMethodName, TraitId,
@@ -9,14 +9,38 @@ use rydshift_ir::call::{
 };
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::generics::TraitRef;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::collection::CollectionFunction;
+use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::super::body::BodyResolver;
+use super::super::paths::std_path;
 use super::non_zero::non_zero_function;
 use super::site::{CallOperands, CallSite};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// Whether `method` is one of `fmt::Write` on a `String` or a `Formatter`, a writer of the
+    /// standard library's, which is a formatting function of its own rather than a call through
+    /// the impl a bound or the crate hands.
+    pub(super) fn writes_to_std_writer(
+        &self,
+        method: StdTraitMethod,
+        generic_args: GenericArgsRef<'tcx>,
+    ) -> bool {
+        if method.trait_id != StdTrait::FmtWrite {
+            return false;
+        }
+        let Some(writer) = generic_args.types().next() else {
+            return false;
+        };
+        let TyKind::Adt(adt, _) = writer.peel_refs().kind() else {
+            return false;
+        };
+        matches!(
+            StdType::parse(&std_path(self.resolver.tcx, adt.did())),
+            Some(StdType::String | StdType::Formatter)
+        )
+    }
+
     /// The call of `method`, the method `def_id` of a standard trait, at `generic_args`: the
     /// unsupported call it is reported as where it cannot be made.
     pub(super) fn std_trait_method_call(

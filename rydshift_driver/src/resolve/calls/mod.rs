@@ -211,7 +211,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     Some(kind) => kind,
                     None => return self.unsupported_call(site, "this format template"),
                 }
-            } else if let Some(method) = StdTraitMethod::parse(&path) {
+            } else if let Some(method) = StdTraitMethod::parse(&path)
+                && !self.writes_to_std_writer(method, generic_args)
+            {
                 match self.std_trait_method_call(method, def_id, generic_args, site, operands) {
                     Ok(kind) => kind,
                     Err(unsupported) => return *unsupported,
