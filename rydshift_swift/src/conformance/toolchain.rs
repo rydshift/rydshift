@@ -103,8 +103,15 @@ fn swift_build(root: &Path, package: RuntimePackage) -> Command {
         .arg(root.join(package.package()))
         .arg("--scratch-path")
         .arg(root.join(SUPPORT).join(package.build()));
+    // SwiftPM's own sandbox cannot start inside another one, such as an agent's.
+    if std::env::var_os(SWIFTPM_SANDBOX).is_some_and(|setting| setting == "off") {
+        command.arg("--disable-sandbox");
+    }
     command
 }
+
+/// Set to `off`, the runtimes are built without SwiftPM's sandbox.
+const SWIFTPM_SANDBOX: &str = "RYDSHIFT_SWIFTPM_SANDBOX";
 
 /// The directory of `package`'s library and module, as SwiftPM lays out its build.
 pub(super) fn runtime(root: &Path, package: RuntimePackage) -> Result<PathBuf, String> {

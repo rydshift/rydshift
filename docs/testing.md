@@ -10,7 +10,8 @@ Each run records, per back end, what failed: the module, binary or part of each 
 the record says of everything it covered and keeps the rest, and `--failed` runs exactly what it
 names again: a part that failed by what belongs to no one module, a build failure or a type
 error outside every fixture, is built whole. A run with `--no-run` clears nothing it did not
-run. The run ends with the parts that took longest.
+run. The run ends with the parts that took longest. `RYDSHIFT_SWIFTPM_SANDBOX=off` builds the
+Swift runtimes without SwiftPM's sandbox, which cannot start inside another one.
 
 Each run also keeps the generated code of each module and binary of a suite's plain build that
 matched the native run, in `target/test-runner/<back end>.generated/<package>/`, laid out as the
