@@ -253,6 +253,7 @@ pub mod wide_derives;
 
 // Names a program chooses that the generated code also has a use for
 pub mod impl_names;
+pub mod inherent_projection_drops;
 pub mod name_collisions;
 
 // The pressure-test campaign

@@ -111,8 +111,10 @@ glue of what they drop, as an iterator's `max` and `min` of items with glue do, 
 the crate's), and an impl that takes a runtime object where its trait takes a `&mut` of a type
 parameter meets the requirement with an overload that reads the `MutRef` (`items/lent.rs`).
 A function generic code is handed as a value is a closure that hands it what the call chose
-(`generics/values.rs`), and an inherent impl at given types extends the type
-(`items/inherent.rs`). `PhantomData`'s `Debug` writes the name of the type
+(`generics/values.rs`), and an inherent impl at given types extends the type, each function
+declaring the impl's type parameters the type does not hold in their places, which the type the
+call names gives (`items/inherent.rs`); what a projection a type holds gives is dropped by the
+glue the type is handed for it, whatever trait the projection is of. `PhantomData`'s `Debug` writes the name of the type
 it marks, which a caseless enum of the module gives (`witnesses/names.rs`).
 A trait impl is its witness, a caseless enum named for the impl's place among its module's
 impls (`impl0`, renumbered where an item of the module has the name) that

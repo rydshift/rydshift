@@ -203,6 +203,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The names of types the module's witnesses format, each a type of its own
     /// (`witnesses/names.rs`).
     pub(crate) type_names: RefCell<Vec<String>>,
+    /// The type parameters of the inherent impl being generated that are not its type's own in
+    /// their places, which each of its functions declares (`items/inherent.rs`).
+    pub(crate) unplaced: RefCell<Vec<rydshift_ir::generics::GenericParamId>>,
     /// The identities of the types the module's `Any` witnesses name, each a type of its own
     /// (`witnesses/names.rs`).
     pub(crate) type_identities: RefCell<Vec<rydshift_ir::call::TypeIdentity>>,
@@ -240,6 +243,7 @@ impl<'ir> SwiftCodegen<'ir> {
             layouts: RefCell::new(layouts::LayoutScope::None),
             required: RefCell::new(Vec::new()),
             type_names: RefCell::new(Vec::new()),
+            unplaced: RefCell::new(Vec::new()),
             type_identities: RefCell::new(Vec::new()),
             known_layouts: RefCell::new(Vec::new()),
             composed_layouts: RefCell::new(Vec::new()),

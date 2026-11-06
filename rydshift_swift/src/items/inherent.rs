@@ -1,6 +1,7 @@
 //! Impls of no trait: one adds its functions to its type, an extension of it, and one of a type
 //! of the platform's is a namespace of its own. One of a type at some types its own parameters
-//! are not adds to every instance of the type, whose functions a call names at those types.
+//! are not adds to every instance of the type, whose functions a call names at those types, each
+//! declaring the impl's type parameters that are not the type's own in their places.
 
 use rydshift_ir::generics::{GenericParamKind, Generics};
 use rydshift_ir::item::{Impl, Item};
@@ -46,27 +47,26 @@ impl<'ir> SwiftCodegen<'ir> {
         let Type::Adt(symbol, arguments) = &implementation.self_ty else {
             return self.unsupported(span, "an impl of a type that is not the crate's");
         };
-        // An impl of a generic type adds to the type as Swift declares it, so it is of the type's
-        // own type parameters, each in its place, or of types of none, and of a const parameter
-        // of each of the type's, which its functions are handed.
+        // An impl of a generic type adds to the type as Swift declares it: a type parameter of the
+        // impl's in its place is the type's own, and any other each function declares itself, as
+        // the type it is called on names it; a const parameter of each of the type's its functions
+        // are handed.
         let Some(adt) = self.context.index.adt(*symbol) else {
             self.error_at(span, "rydshift: an impl of a type the crate does not have");
             return None;
         };
-        let declared = type_params(&adt.generics).map(|param| parameter(&param.id));
-        let placed = arguments.iter().zip(declared).all(|(argument, declared)| {
-            let mut named = Vec::new();
-            argument.collect_parameters(&mut named);
-            if let Type::Parameter(id) = argument {
-                parameter(id) == declared
-            } else {
-                named.is_empty()
-            }
-        });
-        let own = arguments
-            .iter()
-            .filter(|argument| matches!(argument, Type::Parameter(_)))
-            .count();
+        let declared: Vec<String> = type_params(&adt.generics)
+            .map(|param| parameter(&param.id))
+            .collect();
+        let placed: Vec<_> = type_params(&implementation.generics)
+            .filter(|param| {
+                arguments.iter().zip(&declared).any(|(argument, declared)| {
+                    matches!(argument, Type::Parameter(id) if *id == param.id)
+                        && parameter(&param.id) == *declared
+                })
+            })
+            .map(|param| param.id.clone())
+            .collect();
         let consts = |generics: &Generics| {
             generics
                 .params
@@ -74,16 +74,18 @@ impl<'ir> SwiftCodegen<'ir> {
                 .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
                 .count()
         };
-        if !placed
-            || arguments.len()
-                != adt
-                    .type_argument_count()
-                    .saturating_add(adt.projections.len())
-            || type_params(&implementation.generics).count() != own
+        if arguments.len()
+            != adt
+                .type_argument_count()
+                .saturating_add(adt.projections.len())
             || consts(&implementation.generics) != consts(&adt.generics)
         {
             return self.unsupported(span, "an impl of a type at other than its own parameters");
         }
+        let unplaced: Vec<_> = type_params(&implementation.generics)
+            .map(|param| param.id.clone())
+            .filter(|id| !placed.contains(id))
+            .collect();
         // An impl of the type at some types adds to every instance of it, which a call names at
         // those types, and nothing else of its can be named.
         if self.specializes(implementation) {
@@ -115,6 +117,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let projections = arguments
             .get(adt.type_argument_count()..)
             .unwrap_or_default();
+        let outer_unplaced = self.unplaced.replace(unplaced);
         let members = self.holding_projections(projections, || {
             let mut members = Vec::new();
             for function in implementation
@@ -132,7 +135,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 members.push(self.constant(constant)?);
             }
             Some(members)
-        })?;
+        });
+        self.unplaced.replace(outer_unplaced);
+        let members = members?;
         Some(vec![Placed::FileScope(Declaration::Extension {
             path,
             members,

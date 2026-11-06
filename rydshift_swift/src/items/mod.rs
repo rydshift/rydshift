@@ -32,11 +32,13 @@ use crate::body::references::mut_ref;
 use crate::body::{Dest, Lowering, MachineScope};
 use crate::drops::glues::drop_glue_parameter;
 use crate::generics::callables::{ErasedOf, erased};
+use crate::generics::type_params;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{
-    Declaration, Expression as SwiftExpression, Function as SwiftFunction, Param, Relation,
-    Requirement, Statement, Type as SwiftType,
+    Declaration, Expression as SwiftExpression, Function as SwiftFunction, Generic, Param,
+    Relation, Requirement, Statement, Type as SwiftType,
 };
+use crate::types::parameter;
 
 /// Where a declaration of an item goes in its module's file.
 pub(crate) enum Placed {
@@ -169,6 +171,19 @@ impl<'ir> SwiftCodegen<'ir> {
         let parent = match member {
             Member::Module => None,
             Member::Inherent(parent) => {
+                // The impl's type parameters its type does not hold in their places.
+                let mut declared: Vec<Generic> = {
+                    let unplaced = self.unplaced.borrow();
+                    type_params(parent)
+                        .filter(|param| unplaced.contains(&param.id))
+                        .map(|param| Generic {
+                            name: parameter(&param.id),
+                            conforms: None,
+                        })
+                        .collect()
+                };
+                declared.append(&mut witnesses.generics);
+                witnesses.generics = declared;
                 self.bound_witnesses(parent, 0, place, &mut witnesses)?;
                 // A projection of its type's a bound proves is the parameter the type holds it as.
                 for (projection, parameter) in self.held_projections.borrow().iter() {

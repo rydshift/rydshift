@@ -118,6 +118,9 @@ impl SwiftCodegen<'_> {
                     )
                 }
             }
+            // What a bound by a trait of the crate's gives is dropped by the glue the code is
+            // handed for it, as a type holds it, or by the witness of the bound.
+            Type::Projection { .. } if self.projected_drop_glue(ty).is_some() => Glue::Runs,
             Type::Projection {
                 trait_ref,
                 associated,
@@ -305,6 +308,14 @@ impl SwiftCodegen<'_> {
                     );
                     return None;
                 }
+            }
+            Type::Projection { .. } if let Some(glue) = self.projected_drop_glue(ty) => {
+                vec![Statement::Expression(
+                    Expression::TypeName(glue)
+                        .member("drop")
+                        .call(vec![value])
+                        .tried(),
+                )]
             }
             Type::Projection {
                 trait_ref,
