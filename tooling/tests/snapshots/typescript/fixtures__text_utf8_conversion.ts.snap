@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, Usize, Str, Fmt, print, Vec, panic, LITERAL, Option, ParseIntError, Utf8Error, FromUtf8Error, Iter } from "@rydshift/mirror";
+import { U8, Usize, Str, Fmt, print, Vec, panicLiteral, Option, ParseIntError, Utf8Error, FromUtf8Error, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument } from "@rydshift/mirror";
 function describe(bytes: number[]): undefined {
 	let patternValue: Result<string, Utf8Error> = Str.fromUtf8Str(bytes);
@@ -147,7 +147,7 @@ function describe(bytes: number[]): undefined {
 		print(v2);
 		return;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function main(): undefined {
 	const cases: number[][] = [
@@ -264,7 +264,7 @@ export function main(): undefined {
 		print(v2);
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let patternValue: Result<string, FromUtf8Error> = Str.fromUtf8([
 		111,
@@ -357,7 +357,7 @@ export function main(): undefined {
 		print(v6);
 	}
 	if (!matched2) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const lossy: string = Str.fromUtf8Lossy([
 		97,

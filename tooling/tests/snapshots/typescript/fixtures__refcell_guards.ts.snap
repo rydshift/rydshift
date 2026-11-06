@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Str, Fmt, print, Vec, some, panic, LITERAL, unwinding, continued, continueUnwinding, Option, RefCell, BorrowRef, BorrowRefMut, Iter } from "@rydshift/mirror";
+import { I32, U32, Usize, Str, Fmt, print, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, RefCell, BorrowRef, BorrowRefMut, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType } from "@rydshift/mirror";
 type Counter = {
 	hits: number;
@@ -215,7 +215,7 @@ function pick(values: RefCell<number[]>, which: number): number {
 		}
 		return -1;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function firstEven(values: RefCell<number[]>): Option<number> {
 	let tmp!: BorrowRef<number[]> | undefined;

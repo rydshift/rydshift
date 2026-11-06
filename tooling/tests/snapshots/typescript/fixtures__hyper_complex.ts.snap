@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, I128, Isize, U8, U32, U64, U128, Usize, F64, Bool, Char, Str, Fmt, Formatter, format, print, eprint, Vec, some, ok, err, panic, panicArguments, LITERAL, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, RefRecord, deref as mirrorDeref, asRef, Rc, HashMap, HashSet, BTreeMap, VecDeque, Iter } from "@rydshift/mirror";
+import { I32, I64, I128, Isize, U8, U32, U64, U128, Usize, F64, Bool, Char, Str, Fmt, Formatter, format, print, eprint, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, RefRecord, deref as mirrorDeref, asRef, Rc, HashMap, HashSet, BTreeMap, VecDeque, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ParseIntError, OrderingType, FmtError, Hasher, RandomState } from "@rydshift/mirror";
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -251,7 +251,7 @@ export function addThree<
 		eprint(v);
 		return dictionary3.clone(tmp);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export type Matrix<T> = {
 	0: T[][];
@@ -333,7 +333,7 @@ export function impl21<T>(R: number, C: number, dictionary1: {
 	} };
 	return record;
 }
-export function index<T>(self: Matrix<T>, idx: [number, number], R: number, C: number, drop0?: (value: T) => void): T {
+export function index<T>(self: Matrix<T>, idx: [number, number], R: number, C: number, caller0: Location, drop0?: (value: T) => void): T {
 	return Vec.index(Vec.index(self[0], idx[0]), idx[1]);
 }
 export function impl23<T>(R: number, C: number, drop0?: (value: T) => void): {
@@ -343,13 +343,13 @@ export function impl23<T>(R: number, C: number, drop0?: (value: T) => void): {
 } {
 	const record = {
 		index: (arg0: Matrix<T>, arg1: [number, number]) => {
-			return index<T>(arg0, arg1, R, C, drop0);
+			return index<T>(arg0, arg1, R, C, Location.at("fixtures/src/hyper_complex.rs", 79, 5), drop0);
 		},
 		Output_drop: drop0
 	};
 	return record;
 }
-export function indexMut<T>(self: Matrix<T>, idx: [number, number], R: number, C: number, drop0?: (value: T) => void): T | Ref<T> {
+export function indexMut<T>(self: Matrix<T>, idx: [number, number], R: number, C: number, caller0: Location, drop0?: (value: T) => void): T | Ref<T> {
 	let v!: T | Ref<T>;
 	v = Vec.indexMut(Vec.indexMut(self[0], idx[0]).v, idx[1]);
 	return v;
@@ -358,7 +358,7 @@ export function impl24<T>(R: number, C: number, drop0?: (value: T) => void): {
 	"indexMut"(left: Matrix<T>, right: [number, number]): T | Ref<T>;
 } {
 	const record = { indexMut: (arg0: Matrix<T> | Ref<Matrix<T>>, arg1: [number, number]) => {
-		return indexMut<T>(mirrorDeref(arg0), arg1, R, C, drop0);
+		return indexMut<T>(mirrorDeref(arg0), arg1, R, C, Location.at("fixtures/src/hyper_complex.rs", 85, 5), drop0);
 	} };
 	return record;
 }
@@ -616,7 +616,7 @@ export function clone7(self: Status): Status {
 		matched = true;
 		return ("Inactive" satisfies Status) as Status;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl43 = { clone: (arg0: Status) => {
 	return clone7(arg0);
@@ -634,7 +634,7 @@ export function fmt7(self: Status, f: Formatter): Result<undefined, FmtError> {
 		v = "Inactive";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -701,7 +701,7 @@ export function clone8(self: Message): Message {
 			2: U8.Clone.clone(__self2)
 		} satisfies Message) as Message;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl47 = { clone: (arg0: Message) => {
 	return clone8(arg0);
@@ -738,7 +738,7 @@ export function fmt8(self: Message, f: Formatter): Result<undefined, FmtError> {
 			U8.Debug
 		]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl48 = { fmt: (arg0: Message, arg1: Formatter) => {
 	return fmt8(arg0, arg1);
@@ -781,7 +781,7 @@ export function eq8(self: Message, other: Message): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		b = v;
 	}
@@ -824,7 +824,7 @@ export function clone9(self: AppError): AppError {
 			reason: Str.Clone.clone(__self1)
 		} satisfies AppError) as AppError;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl51 = { clone: (arg0: AppError) => {
 	return clone9(arg0);
@@ -846,7 +846,7 @@ export function fmt9(self: AppError, f: Formatter): Result<undefined, FmtError> 
 		matched = true;
 		return Fmt.debugStructFieldsFinish(f, "Io", ["code", "reason"], [__self0_2, __self1], [I32.Debug, Str.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl52 = { fmt: (arg0: AppError, arg1: Formatter) => {
 	return fmt9(arg0, arg1);
@@ -879,7 +879,7 @@ export function eq9(self: AppError, other: AppError): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		b = v;
 	}
@@ -949,7 +949,7 @@ export function fmt10(self: AppError, f: Formatter): Result<undefined, FmtError>
 		}]);
 		return Formatter.writeFmt(s3, v2);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl55 = { fmt: (arg0: AppError, arg1: Formatter) => {
 	return fmt10(arg0, arg1);
@@ -1018,7 +1018,7 @@ export function addGeneric<T>(a: T, b: T, dictionary1: {
 		eprint(v);
 		return dictionary2.clone(tmp);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function histogram(words: string[]): BTreeMap<string, number> {
 	let map: BTreeMap<string, number> = BTreeMap.new(Str.Ord) satisfies BTreeMap<string, number>;
@@ -1260,7 +1260,7 @@ export function handleMessage(msg: Message): string {
 		v5 = format(v6);
 		return v5;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function parsePositive(s: string): Result<number, AppError> {
 	const try_: Result<number, AppError> = Result.mapErr(U32.fromStr(s), (_: ParseIntError): AppError => {
@@ -1397,7 +1397,7 @@ export function matrixDemo(): number {
 		5,
 		6
 	] satisfies number[]] satisfies number[][] } satisfies Matrix<number>;
-	const place: Ref<number> = asRef(indexMut<number>(m, [1, 2] satisfies [number, number], 2, 3));
+	const place: Ref<number> = asRef(indexMut<number>(m, [1, 2] satisfies [number, number], 2, 3, Location.at("fixtures/src/hyper_complex.rs", 302, 6)));
 	place.v = I32.add(place.v, 10);
 	const s: number = Iter.sum(Iter.copied(Iter.flatten<number[], number>(Vec.iter(m[0]), "keeps")), I32);
 	return s;
@@ -1558,7 +1558,7 @@ export function main(): undefined {
 	} satisfies User;
 	const ordering: Option<OrderingType> = U32.PartialOrd.partialCmp(u.age, 18);
 	if (!(false || ordering === "Greater")) {
-		panicArguments(Fmt.compose(["must be adult"], [], []));
+		panicArguments(Fmt.compose(["must be adult"], [], []), Location.at("fixtures/src/hyper_complex.rs", 336, 5));
 	}
 	let v3!: Arguments;
 	const args5: [string] = [summary(u)] satisfies [string];
@@ -1689,7 +1689,7 @@ export function main(): undefined {
 		eprint(v8);
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const maybe: Option<number> = firstEven([
 		1,
@@ -1754,7 +1754,7 @@ export function main(): undefined {
 		eprint(v11);
 	}
 	if (!matched2) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const nums: bigint[] = Iter.collectVec(RangeInclusive.new(0n, 20n, I64));
 	const tx: bigint[] = transformNumbers(nums);
@@ -2276,5 +2276,5 @@ function first<
 	return dictionary1.get(c, 0);
 }
 export function panicCaseUnreachableSanity(): undefined {
-	panicArguments(Fmt.compose(["internal error: entered unreachable code: matrix sum cannot be negative"], [], []));
+	panicArguments(Fmt.compose(["internal error: entered unreachable code: matrix sum cannot be negative"], [], []), Location.at("fixtures/src/hyper_complex.rs", 448, 5));
 }

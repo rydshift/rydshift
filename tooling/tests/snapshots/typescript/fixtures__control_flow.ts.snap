@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Bool, Str, Fmt, print, Vec, some, panic, LITERAL, Option, Tuple, Range, Iter } from "@rydshift/mirror";
+import { I32, Bool, Str, Fmt, print, Vec, some, panicLiteral, Option, Tuple, Range, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType } from "@rydshift/mirror";
 export function findFor(values: number[], target: number): number {
 	loop: for (const item of values) {
@@ -57,7 +57,7 @@ export function classifyReturn(value: number): string {
 		matched = true;
 		return "other";
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function nestedReturn(enabled: boolean): number {
 	if (enabled) {
@@ -189,7 +189,7 @@ export function expressionValues(condition: boolean, value: number): [number, nu
 		v5 = 20;
 	}
 	if (!matched) {
-		v5 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		v5 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const matched2: number = consume(v5);
 	return [
@@ -895,7 +895,7 @@ export function main(): undefined {
 		v22 = 20;
 	}
 	if (!matched) {
-		v22 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		v22 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const args39: [number] = [I32.Add.add(2, v22)] satisfies [number];
 	const args40: Argument[] = [Fmt.arg(args39[0], I32.Debug.fmt)] satisfies Argument[];

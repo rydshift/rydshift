@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, print, Vec, Cmp, some, unwrapSome, panic, LITERAL, unwinding, continued, continueUnwinding, Option, RangeInclusive, ref, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Iter } from "@rydshift/mirror";
+import { I32, Usize, Bool, Str, Fmt, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, RangeInclusive, ref, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, SortLayout } from "@rydshift/mirror";
 function dropGlue1<T>(value: TreeNode<T>, drop0?: (value: T) => void): void {
 	let failure!: unknown;
@@ -322,7 +322,7 @@ const SearchTree = {
 							return false;
 						}
 						if (!matched2) {
-							panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+							panicLiteral("internal error: entered unreachable code: no match arm matched");
 						}
 					}
 					if (!matched && true && link.v === null) {
@@ -339,7 +339,7 @@ const SearchTree = {
 						return true;
 					}
 					if (!matched) {
-						panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+						panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
 				}
 			} catch (thrown) {
@@ -774,7 +774,7 @@ function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 				}
 			}
 			if (!matched) {
-				panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+				panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			return true;
 		} catch (thrown5) {

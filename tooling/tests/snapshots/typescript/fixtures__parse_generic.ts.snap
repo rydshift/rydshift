@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, U8, F32, F64, Bool, Char, Str, Fmt, format, print, Vec, ok, err, panic, LITERAL, unwinding, Option, Result, ParseIntError, ParseFloatError, ParseBoolError, ParseCharError, Never, Iter } from "@rydshift/mirror";
+import { I32, I64, U8, F32, F64, Bool, Char, Str, Fmt, format, print, Vec, ok, err, panicLiteral, unwinding, Option, Result, ParseIntError, ParseFloatError, ParseBoolError, ParseCharError, Never, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError, SortLayout } from "@rydshift/mirror";
 function dropGlue0<
 	T,
@@ -193,7 +193,7 @@ function described<
 					}
 				}
 			}
-			return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -564,7 +564,7 @@ export function main(): undefined {
 		print(v20);
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let error2!: ParseCharError;
 	let patternValue2: Result<string, ParseCharError> = Char.FromStr.fromStr("");

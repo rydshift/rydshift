@@ -2,7 +2,10 @@
 
 A translated program reports a panic at the file, line and column Rust reports it at. The Swift
 back end reports them (`PanicLocations::Reported` in its conformance description), and the
-conformance runner holds each panic's header to Rust's.
+conformance runner holds each panic's header to Rust's. The TypeScript back end hands the
+program's own locations, as `#[track_caller]` hands them on, to hooks and `Location::caller`;
+until its runtime's own panics carry theirs it omits them from the header
+(`PanicLocations::Omitted`).
 
 ## Where a location comes from
 

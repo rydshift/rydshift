@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Str, Fmt, Closure, format, print, panicArguments, unwinding, Tuple } from "@rydshift/mirror";
+import { I32, U32, Usize, Str, Fmt, Closure, format, print, panicArguments, unwinding, Tuple, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError, Remade } from "@rydshift/mirror";
 function dropGlue0(value: Loud): void {
 	drop(value);
@@ -45,7 +45,7 @@ export function clone(self: Loud): Loud {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2);
+		panicArguments(v2, Location.at("fixtures/src/closure_clones.rs", 14, 13));
 	}
 	let v3!: Arguments;
 	const args3: [number] = [self[0]] satisfies [number];

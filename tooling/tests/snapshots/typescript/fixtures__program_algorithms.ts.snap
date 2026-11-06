@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, U64, U128, Usize, Bool, Char, Ascii, Str, Fmt, print, Vec, Mem, Cmp, some, unwrapSome, panic, panicArguments, LITERAL, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, Ordering, BTreeMap, RangeTo, Iter } from "@rydshift/mirror";
+import { I32, U8, U32, U64, U128, Usize, Bool, Char, Ascii, Str, Fmt, print, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, Ordering, BTreeMap, RangeTo, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, ToLowercase, SortLayout, RepeatNIter } from "@rydshift/mirror";
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -258,7 +258,7 @@ function value(character: string): Option<number> {
 		matched = true;
 		return null;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function convertBaseU64(value2: bigint, base: number): string {
 	if (U64.PartialEq.eq(value2, 0n)) {
@@ -703,7 +703,7 @@ function binarySearch<T>(values: T[], target: T, dictionary1: {
 				return some(middle);
 			}
 			if (!matched) {
-				panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+				panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 		} else {
 			break loop;
@@ -1421,7 +1421,7 @@ export function main(): undefined {
 }
 export function panicCaseInvalidBase(): undefined {
 	if (!RangeInclusive.containsWith(RangeInclusive.new(2, 36, I32), 1, I32.PartialOrd)) {
-		panicArguments(Fmt.compose(["base must be between 2 and 36"], [], []));
+		panicArguments(Fmt.compose(["base must be between 2 and 36"], [], []), Location.at("fixtures/src/program_algorithms.rs", 491, 5));
 	}
 	return;
 }

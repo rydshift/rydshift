@@ -1,9 +1,9 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Fmt, print, Process, panicArguments } from "@rydshift/mirror";
+import { Fmt, print, Process, panicArguments, Location } from "@rydshift/mirror";
 function main(): undefined {
 	print(Fmt.compose(["before panic\n"], [], []));
-	panicArguments(Fmt.compose(["binary main panic"], [], []));
+	panicArguments(Fmt.compose(["binary main panic"], [], []), Location.at("fixtures/src/bin/binary_panic.rs", 3, 5));
 }
 Process.run(main);

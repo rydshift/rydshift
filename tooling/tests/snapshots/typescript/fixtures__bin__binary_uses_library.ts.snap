@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Bool, Str, Fmt, print, Process, Vec, panic, LITERAL, unwinding, Mutex, MutexGuard, Iter } from "@rydshift/mirror";
+import { I32, U32, Usize, Bool, Str, Fmt, print, Process, Vec, panicLiteral, unwinding, Mutex, MutexGuard, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, PoisonError } from "@rydshift/mirror";
 import { LIMIT, GREETINGS, Point, impl0 as impl0_2, impl1 as impl1_2, eq, impl5, impl6, describe, impl12, area as area2, totalArea, drop, open, clampToLimit, VISITS, visit, produceAll, applyTwice, next } from "../library_api.ts";
 import type { Shape, Logger, Countdown } from "../library_api.ts";
@@ -213,7 +213,7 @@ function main(): undefined {
 			print(v4);
 		}
 		if (!matched) {
-			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let v5!: Arguments;

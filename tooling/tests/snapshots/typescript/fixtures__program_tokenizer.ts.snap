@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I64, Isize, Usize, Char, Str, Fmt, Formatter, print, Vec, ok, err, panic, panicArguments, LITERAL, Option, Result, Range, HashMap, Iter } from "@rydshift/mirror";
+import { I64, Isize, Usize, Char, Str, Fmt, Formatter, print, Vec, ok, err, panicArguments, panicLiteral, Option, Result, Range, HashMap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ParseIntError, OrderingType, FmtError, RandomState } from "@rydshift/mirror";
 type Token = {
 	readonly tag: "Number";
@@ -58,7 +58,7 @@ export function fmt(self: Token, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Formatter.writeStr(f, "RightParen");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl0 = { fmt: (arg0: Token, arg1: Formatter) => {
 	return fmt(arg0, arg1);
@@ -105,7 +105,7 @@ export function clone(self: Token): Token {
 		matched = true;
 		return ({ tag: "RightParen" } satisfies Token) as Token;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl1 = { clone: (arg0: Token) => {
 	return clone(arg0);
@@ -136,7 +136,7 @@ export function eq(self: Token, other: Token): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		b = v;
 	}
@@ -194,7 +194,7 @@ export function fmt2(self: ParseError, f: Formatter): Result<undefined, FmtError
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "UnknownVariable", [__self0_4], [Str.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl4 = { fmt: (arg0: ParseError, arg1: Formatter) => {
 	return fmt2(arg0, arg1);
@@ -243,7 +243,7 @@ export function clone2(self: ParseError): ParseError {
 			0: Str.Clone.clone(__self0_4)
 		} satisfies ParseError) as ParseError;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl5 = { clone: (arg0: ParseError) => {
 	return clone2(arg0);
@@ -288,7 +288,7 @@ export function eq2(self: ParseError, other: ParseError): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		b = v;
 	}
@@ -402,7 +402,7 @@ export function fmt3(self: ParseError, formatter: Formatter): Result<undefined, 
 		}]);
 		return Formatter.writeFmt(s4, v4);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl8 = { fmt: (arg0: ParseError, arg1: Formatter) => {
 	return fmt3(arg0, arg1);
@@ -446,7 +446,7 @@ function tokenName(token: Token): string {
 		matched = true;
 		return ")";
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function lex(source: string): Result<Token[], ParseError> {
 	const characters: string[] = Iter.collectVec(Str.chars(source));
@@ -533,7 +533,7 @@ function lex(source: string): Result<Token[], ParseError> {
 					} satisfies ParseError) as ParseError);
 				}
 				if (!matched) {
-					v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+					v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 				}
 				const token: Token = v;
 				Vec.push(tokens, token);
@@ -596,7 +596,7 @@ export function fmt4(self: Expr, f: Formatter): Result<undefined, FmtError> {
 			impl10
 		]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl10 = { fmt: (arg0: Expr, arg1: Formatter) => {
 	return fmt4(arg0, arg1);
@@ -639,7 +639,7 @@ export function clone3(self: Expr): Expr {
 			right: impl11.clone(__self2)
 		} satisfies Expr) as Expr;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl11 = { clone: (arg0: Expr) => {
 	return clone3(arg0);
@@ -683,10 +683,10 @@ export function eq3(self: Expr, other: Expr): boolean {
 		}
 		if (!matched && true) {
 			matched = true;
-			v = panic("internal error: entered unreachable code", LITERAL);
+			v = panicLiteral("internal error: entered unreachable code");
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		b = v;
 	}
@@ -741,7 +741,7 @@ const Parser = {
 				v = false;
 			}
 			if (!matched) {
-				v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+				v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			if (v) {
 				const try_2: Result<Token, ParseError> = Option.okOr(Parser.take(self), ({ tag: "UnexpectedEnd" } satisfies ParseError) as ParseError);
@@ -785,7 +785,7 @@ const Parser = {
 				v = false;
 			}
 			if (!matched) {
-				v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+				v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			if (v) {
 				const try_2: Result<Token, ParseError> = Option.okOr(Parser.take(self), ({ tag: "UnexpectedEnd" } satisfies ParseError) as ParseError);
@@ -823,7 +823,7 @@ const Parser = {
 			v = false;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		if (v) {
 			Parser.take(self);
@@ -882,7 +882,7 @@ const Parser = {
 				matched2 = true;
 				return err(({ tag: "UnexpectedEnd" } satisfies ParseError) as ParseError);
 			}
-			return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		let token2!: Token;
 		if (!matched && true && patternValue !== null && (token2 = patternValue, true)) {
@@ -896,7 +896,7 @@ const Parser = {
 			matched = true;
 			return err(({ tag: "UnexpectedEnd" } satisfies ParseError) as ParseError);
 		}
-		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	},
 	peek: function(self: Parser): Option<Token> {
 		return Vec.get(self.tokens, self.position);
@@ -974,11 +974,11 @@ function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomS
 		}
 		if (!matched2 && true) {
 			matched2 = true;
-			panicArguments(Fmt.compose(["internal error: entered unreachable code: parser only builds binary operator nodes"], [], []));
+			panicArguments(Fmt.compose(["internal error: entered unreachable code: parser only builds binary operator nodes"], [], []), Location.at("fixtures/src/program_tokenizer.rs", 220, 22));
 		}
-		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function calculate(source: string, environment: HashMap<string, bigint, RandomState>): Result<bigint, ParseError> {
 	const try_: Result<Token[], ParseError> = lex(source);
@@ -1119,5 +1119,5 @@ export function panicCaseParseError(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v);
+	panicArguments(v, Location.at("fixtures/src/program_tokenizer.rs", 254, 5));
 }

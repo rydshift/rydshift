@@ -3,8 +3,8 @@
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::call::{MethodArguments, Proof};
 use rydshift_ir::expression::{CallReceiver, Capture, ClosureKind, Expression};
-use rydshift_ir::item::Param;
-use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
+use rydshift_ir::item::{Item, Param};
+use rydshift_ir::symbol::{CallerLocation, LocalId, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::body::Dest;
@@ -15,7 +15,7 @@ use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::ordering::TraitRecordMember;
 use super::super::runtime::{FutureMethod, RuntimeType, RuntimeValue};
 use super::super::{TsCodegen, index_number};
-use super::calls::OwnArguments;
+use super::trait_calls::OwnArguments;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn trait_function(
@@ -36,6 +36,28 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(symbol) => value_case(&symbol.name),
             None => return self.rejected(span, "rydshift: trait method without its name"),
         };
+        // A value made before its call carries no location of the call to hand a method whose
+        // calls hand theirs.
+        let handed = match self.index.item_of(method) {
+            Some(Item::Trait(declaration)) => declaration
+                .methods
+                .iter()
+                .any(|declared| declared.symbol == method && declared.caller.handed()),
+            Some(
+                Item::Adt(_)
+                | Item::TypeAlias(_)
+                | Item::Constant(_)
+                | Item::Function(_)
+                | Item::Impl(_),
+            )
+            | None => false,
+        };
+        if handed {
+            return self.rejected(
+                span,
+                "rydshift: the TypeScript back end does not translate a `#[track_caller]` method of a trait as a value",
+            );
+        }
         let Some(record) = self.trait_record(proof, span) else {
             return self.js.undefined();
         };
@@ -59,6 +81,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 const_arguments: &own.const_arguments,
                 proofs: &own.proofs,
                 layouts: own.layouts,
+                caller: None,
                 type_arguments: &own.type_arguments,
             },
             span,
@@ -157,10 +180,11 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         // An async block drops what it took when its body is over, after the body's own
         // locals. One that is never polled drops it when the future is dropped.
+        let tracks = matches!(ty, Type::Function { caller, .. } if caller.tracks());
         let function = match kind {
-            ClosureKind::Function => self.closure_function(kind, params, body, Vec::new()),
+            ClosureKind::Function => self.closure_function(kind, params, body, Vec::new(), tracks),
             ClosureKind::Coroutine { .. } => {
-                let generator = self.closure_function(kind, params, body, owned_drops());
+                let generator = self.closure_function(kind, params, body, owned_drops(), false);
                 let mut arguments = vec![generator];
                 if !owned.is_empty() {
                     arguments.push(js.arrow(Vec::new(), Some(js.ty_void()), owned_drops()));
@@ -299,16 +323,23 @@ impl<'a> TsCodegen<'_, 'a> {
         callee: &Expression,
         arguments: &[Expression],
         receiver: CallReceiver,
+        caller: Option<CallerLocation>,
         output: &Type,
+        span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
         let called = self.compile_expr(callee);
         let arguments: Vec<&Expression> = arguments.iter().collect();
+        // A `#[track_caller]` closure is handed the location of its call.
+        let located = |mut values: Vec<JsExpression<'a>>| {
+            values.extend(self.handed_caller(caller, span));
+            values
+        };
         if receiver == CallReceiver::Borrowed || !self.needs_drop(&callee.ty) {
-            return js.call(called, self.operands(&arguments));
+            return js.call(called, located(self.operands(&arguments)));
         }
         let name = self.spill("once", called, &callee.ty);
-        let values = self.operands(&arguments);
+        let values = located(self.operands(&arguments));
         let call = js.call(js.ident(&name), values);
         let finalizer: Vec<_> = self
             .drop_call(&callee.ty, js.ident(&name))
@@ -333,8 +364,9 @@ impl<'a> TsCodegen<'_, 'a> {
         params: &[Param],
         body: &Expression,
         finally: Vec<Statement<'a>>,
+        tracks: bool,
     ) -> JsExpression<'a> {
-        let emitted: Vec<JsParam<'a>> = params
+        let mut emitted: Vec<JsParam<'a>> = params
             .iter()
             .map(|param| {
                 let wanted = self
@@ -349,6 +381,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             })
             .collect();
+        if tracks {
+            emitted.push(self.caller_param());
+        }
         let statements = self.bind_parameters(params, || self.expression_into(body, &Dest::Return));
         let statements = if finally.is_empty() {
             statements

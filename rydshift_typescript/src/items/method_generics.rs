@@ -4,6 +4,7 @@
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind, Generics, TraitRef};
+use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
@@ -21,6 +22,9 @@ pub(super) struct MemberGenerics<'a> {
     pub consts: Vec<JsParam<'a>>,
     pub dictionaries: Vec<JsParam<'a>>,
     pub required: Vec<JsParam<'a>>,
+    /// The caller's location each call through the trait hands, where it hands one: a call
+    /// through a trait object hands none of a method only an impl tracks.
+    pub caller: Option<JsParam<'a>>,
     pub glue: Vec<(GenericParamId, JsParam<'a>)>,
 }
 
@@ -50,6 +54,7 @@ impl<'a> MemberGenerics<'a> {
             .into_iter()
             .chain(self.dictionaries)
             .chain(self.required)
+            .chain(self.caller)
             .chain(self.glue.into_iter().map(|(_, param)| param))
             .collect()
     }
@@ -68,7 +73,8 @@ impl<'a> TsCodegen<'_, 'a> {
     /// the impl in a bound that names the trait's parameters. A dictionary is named by the
     /// index of its bound from `first_dictionary` on, and a glue parameter from `first_glue`
     /// on, so that neither takes a name of the item the member is written in. `required` are the
-    /// layouts each call of the method hands what meets it.
+    /// layouts each call of the method hands what meets it, and `caller` whether each hands the
+    /// caller's location.
     pub(super) fn member_generics(
         &self,
         own: &Generics,
@@ -76,6 +82,7 @@ impl<'a> TsCodegen<'_, 'a> {
         first_dictionary: usize,
         first_glue: usize,
         required: &[bool],
+        caller: RequirementCaller,
     ) -> MemberGenerics<'a> {
         let type_parameters = || {
             own.params
@@ -109,6 +116,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
                 .collect(),
             required: self.bind_required(required),
+            caller: match caller {
+                RequirementCaller::Own => None,
+                RequirementCaller::Tracked => Some(self.caller_param()),
+                RequirementCaller::ImplTracked => Some(JsParam {
+                    optional: true,
+                    ..self.caller_param()
+                }),
+            },
             glue: type_parameters()
                 .filter(|param| param.may_need_drop)
                 .enumerate()

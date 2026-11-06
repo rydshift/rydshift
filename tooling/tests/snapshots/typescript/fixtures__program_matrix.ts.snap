@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I64, Usize, F64, Fmt, Formatter, print, Vec, some, ok, err, panic, panicArguments, LITERAL, unwinding, Tuple, Range, deref, assignThrough, asRef, Iter } from "@rydshift/mirror";
+import { I64, Usize, F64, Fmt, Formatter, print, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, Tuple, Range, deref, assignThrough, asRef, Iter, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Ref, OrderingType, FmtError, SortLayout } from "@rydshift/mirror";
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -29,11 +29,11 @@ const Matrix = {
 					matched = true;
 					if (!Usize.PartialEq.eq(leftVal, rightVal)) {
 						const kind: "Eq" | "Ne" | "Match" = "Eq";
-						Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix shape mismatch"], [], [])), Usize.Debug, Usize.Debug);
+						Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix shape mismatch"], [], [])), Usize.Debug, Usize.Debug, Location.at("fixtures/src/program_matrix.rs", 13, 9));
 					}
 				}
 				if (!matched) {
-					panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+					panicLiteral("internal error: entered unreachable code: no match arm matched");
 				}
 				const s: number = rows;
 				const s2: number = columns;
@@ -73,7 +73,7 @@ const Matrix = {
 			const column: number = item;
 			loop2: for (const item2 of Range.new(0, self.rows)) {
 				const row: number = item2;
-				Vec.push(values, dictionary1.clone(index<T>(self, [row, column] satisfies [number, number])));
+				Vec.push(values, dictionary1.clone(index<T>(self, [row, column] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 31, 33))));
 			}
 		}
 		return Matrix.make<T>(self.columns, self.rows, values);
@@ -84,7 +84,7 @@ const Matrix = {
 		readonly clone: (value: T) => T;
 	}, layout0: SortLayout | undefined): T[] {
 		return Iter.collectVec(Iter.map(Range.new(0, self.columns), (column: number): T => {
-			return dictionary1.clone(index<T>(self, [row, column] satisfies [number, number]));
+			return dictionary1.clone(index<T>(self, [row, column] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 39, 31)));
 		}));
 	},
 	column: function<T>(self: Matrix<T>, column: number, dictionary1: {
@@ -93,7 +93,7 @@ const Matrix = {
 		readonly clone: (value: T) => T;
 	}, layout0: SortLayout | undefined): T[] {
 		return Iter.collectVec(Iter.map(Range.new(0, self.rows), (row: number): T => {
-			return dictionary1.clone(index<T>(self, [row, column] satisfies [number, number]));
+			return dictionary1.clone(index<T>(self, [row, column] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 44, 38)));
 		}));
 	},
 	map: function<
@@ -141,7 +141,7 @@ const Matrix = {
 		loop: for (const item of Range.new(0, size)) {
 			const index2: number = item;
 			const value: T = dictionary4.from(1);
-			assignThrough(indexMut<T>(matrix, [index2, index2] satisfies [number, number]), value);
+			assignThrough(indexMut<T>(matrix, [index2, index2] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 135, 19)), value);
 		}
 		return matrix;
 	}
@@ -207,7 +207,7 @@ export function impl3<T>(dictionary1: {
 	} };
 	return record;
 }
-export function index<T>(self: Matrix<T>, parameter: [number, number], drop0?: (value: T) => void): T {
+export function index<T>(self: Matrix<T>, parameter: [number, number], caller0: Location, drop0?: (value: T) => void): T {
 	let row!: number;
 	let column!: number;
 	const patternValue = parameter;
@@ -219,7 +219,7 @@ export function index<T>(self: Matrix<T>, parameter: [number, number], drop0?: (
 		b = false || ordering2 === "Less";
 	}
 	if (!b) {
-		panicArguments(Fmt.compose(["matrix index out of bounds"], [], []));
+		panicArguments(Fmt.compose(["matrix index out of bounds"], [], []), caller0);
 	}
 	return Vec.index(self.values, Usize.Add.add(Usize.Mul.mul(row, self.columns), column));
 }
@@ -230,13 +230,13 @@ export function impl6<T>(drop0?: (value: T) => void): {
 } {
 	const record = {
 		index: (arg0: Matrix<T>, arg1: [number, number]) => {
-			return index<T>(arg0, arg1, drop0);
+			return index<T>(arg0, arg1, Location.at("fixtures/src/program_matrix.rs", 62, 5), drop0);
 		},
 		Output_drop: drop0
 	};
 	return record;
 }
-export function indexMut<T>(self: Matrix<T>, parameter: [number, number], drop0?: (value: T) => void): T | Ref<T> {
+export function indexMut<T>(self: Matrix<T>, parameter: [number, number], caller0: Location, drop0?: (value: T) => void): T | Ref<T> {
 	let row!: number;
 	let column!: number;
 	const patternValue = parameter;
@@ -249,7 +249,7 @@ export function indexMut<T>(self: Matrix<T>, parameter: [number, number], drop0?
 		b = false || ordering2 === "Less";
 	}
 	if (!b) {
-		panicArguments(Fmt.compose(["matrix index out of bounds"], [], []));
+		panicArguments(Fmt.compose(["matrix index out of bounds"], [], []), caller0);
 	}
 	v = Vec.indexMut(self.values, Usize.Add.add(Usize.Mul.mul(row, self.columns), column));
 	return v;
@@ -258,7 +258,7 @@ export function impl7<T>(drop0?: (value: T) => void): {
 	"indexMut"(left: Matrix<T>, right: [number, number]): T | Ref<T>;
 } {
 	const record = { indexMut: (arg0: Matrix<T> | Ref<Matrix<T>>, arg1: [number, number]) => {
-		return indexMut<T>(deref(arg0), arg1, drop0);
+		return indexMut<T>(deref(arg0), arg1, Location.at("fixtures/src/program_matrix.rs", 72, 5), drop0);
 	} };
 	return record;
 }
@@ -279,11 +279,11 @@ export function add<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 		matched = true;
 		if (!Tuple.PartialEq<[number, number]>([Usize.PartialEq, Usize.PartialEq]).eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix addition shape mismatch"], [], [])), Tuple.Debug<[number, number]>([Usize.Debug, Usize.Debug]), Tuple.Debug<[number, number]>([Usize.Debug, Usize.Debug]));
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix addition shape mismatch"], [], [])), Tuple.Debug<[number, number]>([Usize.Debug, Usize.Debug]), Tuple.Debug<[number, number]>([Usize.Debug, Usize.Debug]), Location.at("fixtures/src/program_matrix.rs", 88, 9));
 		}
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const values: T[] = Iter.collectVec(Iter.map(Iter.zip(Vec.intoIter(self.values), right.values), (parameter: [T, T]): T => {
 		let left!: T;
@@ -335,11 +335,11 @@ export function mul<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 		matched = true;
 		if (!Usize.PartialEq.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix multiplication shape mismatch"], [], [])), Usize.Debug, Usize.Debug);
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix multiplication shape mismatch"], [], [])), Usize.Debug, Usize.Debug, Location.at("fixtures/src/program_matrix.rs", 110, 9));
 		}
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let values: T[] = Vec.withCapacity(Usize.Mul.mul(self.rows, right.columns), layout0);
 	loop: for (const item of Range.new(0, self.rows)) {
@@ -349,7 +349,7 @@ export function mul<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 			let total: T = dictionary5.default();
 			loop3: for (const item3 of Range.new(0, self.columns)) {
 				const offset: number = item3;
-				total = dictionary0.add(dictionary3.clone(total), dictionary2.mul(dictionary3.clone(index<T>(self, [row, offset] satisfies [number, number])), dictionary3.clone(index<T>(right, [offset, column] satisfies [number, number]))));
+				total = dictionary0.add(dictionary3.clone(total), dictionary2.mul(dictionary3.clone(index<T>(self, [row, offset] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 119, 41))), dictionary3.clone(index<T>(right, [offset, column] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 119, 64)))));
 			}
 			Vec.push(values, dictionary3.clone(total));
 		}
@@ -402,7 +402,7 @@ export function fmt2<T>(self: Matrix<T>, formatter: Formatter, dictionary1: {
 			}
 			const s: Formatter = formatter;
 			let v!: Arguments;
-			const args: [T] = [index<T>(self, [row, column] satisfies [number, number], drop0)] satisfies [T];
+			const args: [T] = [index<T>(self, [row, column] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 149, 45), drop0)] satisfies [T];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
 			v = Fmt.compose(["", ""], args2, [{
 				arg: 0,
@@ -470,14 +470,14 @@ function trace<T>(matrix: Matrix<T>, dictionary1: {
 		matched = true;
 		if (!Usize.PartialEq.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["trace requires a square matrix"], [], [])), Usize.Debug, Usize.Debug);
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["trace requires a square matrix"], [], [])), Usize.Debug, Usize.Debug, Location.at("fixtures/src/program_matrix.rs", 164, 5));
 		}
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return Iter.fold(Range.new(0, matrix.rows), dictionary5.default(), (total: T, index2: number): T => {
-		return dictionary3.add(dictionary1.clone(total), dictionary1.clone(index<T>(matrix, [index2, index2] satisfies [number, number])));
+		return dictionary3.add(dictionary1.clone(total), dictionary1.clone(index<T>(matrix, [index2, index2] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 168, 70))));
 	});
 }
 function rowSums<T>(matrix: Matrix<T>, dictionary1: {
@@ -524,11 +524,11 @@ function dot<T>(left: T[], right: T[], dictionary1: {
 		matched = true;
 		if (!Usize.PartialEq.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["dot product shape mismatch"], [], [])), Usize.Debug, Usize.Debug);
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["dot product shape mismatch"], [], [])), Usize.Debug, Usize.Debug, Location.at("fixtures/src/program_matrix.rs", 189, 5));
 		}
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return Iter.fold(Iter.zip(Iter.copied(Vec.iter(left), (value: T): T => {
 		return dictionary1.clone(value);
@@ -912,8 +912,8 @@ export function main(): undefined {
 		name: "f64",
 		identity: "ac4203ffdec97ce4180c889da671fbaf"
 	});
-	asRef(indexMut<number>(edited, [0, 2] satisfies [number, number])).v = 2.5;
-	asRef(indexMut<number>(edited, [2, 0] satisfies [number, number])).v = -1.25;
+	asRef(indexMut<number>(edited, [0, 2] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 222, 11))).v = 2.5;
+	asRef(indexMut<number>(edited, [2, 0] satisfies [number, number], Location.at("fixtures/src/program_matrix.rs", 223, 11))).v = -1.25;
 	let v15!: Arguments;
 	const args29: [[number, number], Matrix<number>] = [Matrix.shape<number>(edited), edited] satisfies [[number, number], Matrix<number>];
 	const args30: Argument[] = [Fmt.arg(args29[0], Tuple.Debug<[number, number]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args29[1], impl11<number>(F64.Display).fmt)] satisfies Argument[];

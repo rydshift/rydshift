@@ -7,12 +7,12 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::unwind::UnwindFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::locations::LocationMember;
 use super::super::runtime::RuntimeValue;
-use super::super::untranslated::Untranslated;
 
 /// A function of the runtime's `Unwind` namespace.
 #[derive(Clone, Copy)]
@@ -20,6 +20,11 @@ enum UnwindMember {
     CatchUnwind,
     ResumeUnwind,
     PanicAny,
+    SetHook,
+    TakeHook,
+    HookPayload,
+    HookPayloadAsStr,
+    HookLocation,
 }
 
 impl UnwindMember {
@@ -28,34 +33,96 @@ impl UnwindMember {
             Self::CatchUnwind => "catchUnwind",
             Self::ResumeUnwind => "resumeUnwind",
             Self::PanicAny => "panicAny",
+            Self::SetHook => "setHook",
+            Self::TakeHook => "takeHook",
+            Self::HookPayload => "hookPayload",
+            Self::HookPayloadAsStr => "hookPayloadAsStr",
+            Self::HookLocation => "hookLocation",
+        }
+    }
+}
+
+/// A call of `std::panic` that is handed or gives a panic's payload.
+#[derive(Clone, Copy)]
+enum Caught {
+    CatchUnwind,
+    ResumeUnwind,
+    PanicAny,
+}
+
+impl Caught {
+    const fn member(self) -> UnwindMember {
+        match self {
+            Self::CatchUnwind => UnwindMember::CatchUnwind,
+            Self::ResumeUnwind => UnwindMember::ResumeUnwind,
+            Self::PanicAny => UnwindMember::PanicAny,
         }
     }
 }
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// A call of `std::panic`: the hook and what it is handed are not translated.
+    /// A call of `std::panic`, or of `Location`: a hook, what it is handed, and where a panic
+    /// began.
     pub(crate) fn unwind_call(
         &self,
         function: UnwindFunction,
         impls: &[Proof],
         arguments: &[&Expression],
         mut values: std::vec::IntoIter<JsExpression<'a>>,
+        caller: Option<CallerLocation>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let member = match function {
-            UnwindFunction::CatchUnwind => UnwindMember::CatchUnwind,
-            UnwindFunction::ResumeUnwind => UnwindMember::ResumeUnwind,
-            UnwindFunction::PanicAny => UnwindMember::PanicAny,
-            UnwindFunction::SetHook
-            | UnwindFunction::TakeHook
-            | UnwindFunction::HookInfoPayload
-            | UnwindFunction::HookInfoPayloadAsStr
-            | UnwindFunction::HookInfoLocation
-            | UnwindFunction::LocationCaller
-            | UnwindFunction::LocationFile
-            | UnwindFunction::LocationLine
-            | UnwindFunction::LocationColumn => {
-                return self.reject_untranslated(Untranslated::PanicHooks, span);
+        let unwind = |member: UnwindMember, arguments: Vec<JsExpression<'a>>| {
+            self.js.call(
+                self.runtime_member(RuntimeValue::Unwind, member.as_str()),
+                arguments,
+            )
+        };
+        let location = |member: LocationMember, arguments: Vec<JsExpression<'a>>| {
+            self.js.call(
+                self.runtime_member(RuntimeValue::Location, member.as_str()),
+                arguments,
+            )
+        };
+        let caught = match function {
+            UnwindFunction::CatchUnwind => Caught::CatchUnwind,
+            UnwindFunction::ResumeUnwind => Caught::ResumeUnwind,
+            UnwindFunction::PanicAny => Caught::PanicAny,
+            UnwindFunction::SetHook => return unwind(UnwindMember::SetHook, values.collect()),
+            UnwindFunction::TakeHook => return unwind(UnwindMember::TakeHook, Vec::new()),
+            UnwindFunction::HookInfoLocation => {
+                return unwind(UnwindMember::HookLocation, values.collect());
+            }
+            UnwindFunction::HookInfoPayload | UnwindFunction::HookInfoPayloadAsStr => {
+                let Some(identities) = self.payload_identities(span) else {
+                    return self.js.undefined();
+                };
+                let member = if function == UnwindFunction::HookInfoPayload {
+                    UnwindMember::HookPayload
+                } else {
+                    UnwindMember::HookPayloadAsStr
+                };
+                return unwind(member, values.chain([identities]).collect());
+            }
+            // Where `caller` is called: its own site, or what a `#[track_caller]` function was
+            // handed.
+            UnwindFunction::LocationCaller => {
+                return match self.handed_caller(caller, span) {
+                    Some(location) => location,
+                    None => self.rejected(
+                        span,
+                        "rydshift: `Location::caller` without its caller location",
+                    ),
+                };
+            }
+            UnwindFunction::LocationFile => {
+                return location(LocationMember::File, values.collect());
+            }
+            UnwindFunction::LocationLine => {
+                return location(LocationMember::Line, values.collect());
+            }
+            UnwindFunction::LocationColumn => {
+                return location(LocationMember::Column, values.collect());
             }
         };
         let (Some(argument), Some(value)) = (arguments.first(), values.next()) else {
@@ -67,9 +134,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(identities) = self.payload_identities(span) else {
             return self.js.undefined();
         };
-        let arguments = match member {
+        let arguments = match caught {
             // An `AssertUnwindSafe` called calls what it holds.
-            UnwindMember::CatchUnwind => {
+            Caught::CatchUnwind => {
                 let call = if matches!(argument.ty, Type::Std(StdType::AssertUnwindSafe, _)) {
                     self.js.member(value, "0")
                 } else {
@@ -77,8 +144,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 vec![call, identities]
             }
-            UnwindMember::ResumeUnwind => vec![value, identities],
-            UnwindMember::PanicAny => {
+            Caught::ResumeUnwind => vec![value, identities],
+            Caught::PanicAny => {
                 let Some(identity) = impls
                     .iter()
                     .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Any))
@@ -89,22 +156,40 @@ impl<'a> TsCodegen<'_, 'a> {
                         "rydshift: a `panic_any` without the `Any` of its payload",
                     );
                 };
-                let mut arguments = vec![value, identity, identities];
+                // `panic_any` tracks its caller, which is where the panic begins.
+                let Some(location) = self.handed_caller(caller, span) else {
+                    return self
+                        .rejected(span, "rydshift: a `panic_any` without its caller location");
+                };
+                let mut arguments = vec![value, identity, identities, location];
                 arguments.extend(self.drop_function(&argument.ty));
                 arguments
             }
         };
+        unwind(caught.member(), arguments)
+    }
+
+    /// A panic of `message`, a `&'static str`, which is its payload, begun at `location`.
+    pub(crate) fn literal_panic(
+        &self,
+        message: JsExpression<'a>,
+        location: Option<JsExpression<'a>>,
+    ) -> JsExpression<'a> {
         self.js.call(
-            self.runtime_member(RuntimeValue::Unwind, member.as_str()),
-            arguments,
+            self.runtime(RuntimeValue::PanicLiteral),
+            std::iter::once(message).chain(location),
         )
     }
 
-    /// A panic of `message`, a `&'static str`, which is its payload.
-    pub(crate) fn literal_panic(&self, message: JsExpression<'a>) -> JsExpression<'a> {
+    /// A panic of `message`, a `String`, which is its payload, begun at `location`.
+    pub(crate) fn formatted_panic(
+        &self,
+        message: JsExpression<'a>,
+        location: Option<JsExpression<'a>>,
+    ) -> JsExpression<'a> {
         self.js.call(
-            self.runtime(RuntimeValue::Panic),
-            [message, self.runtime(RuntimeValue::LiteralPayload)],
+            self.runtime(RuntimeValue::PanicFormatted),
+            std::iter::once(message).chain(location),
         )
     }
 

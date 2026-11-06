@@ -696,3 +696,7 @@ internal: rydshift: `type_id` without its trait object
 internal: rydshift: a map by value without the types of its keys and values
 internal: rydshift: a reservation without the layout of what it holds
 internal: rydshift: a reservation without its operands
+internal: rydshift: a `panic_any` without its caller location
+internal: rydshift: a call of a `#[track_caller]` function without its caller location
+internal: rydshift: a call of a trait's method whose calls hand their caller's location, without it
+internal: rydshift: a site of the standard library's handed where the TypeScript back end reads only the program's locations

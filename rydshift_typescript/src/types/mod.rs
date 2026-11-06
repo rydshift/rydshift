@@ -327,9 +327,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 params,
                 output,
                 cloning,
+                caller,
                 ..
             } => {
-                let parameters = params
+                let mut parameters: Vec<JsParam<'a>> = params
                     .iter()
                     .enumerate()
                     .map(|(index, param)| JsParam {
@@ -338,6 +339,10 @@ impl<'a> TsCodegen<'_, 'a> {
                         optional: false,
                     })
                     .collect();
+                // A `#[track_caller]` closure is handed its caller's location last.
+                if caller.tracks() {
+                    parameters.push(self.caller_param());
+                }
                 let output = self.compile_type(output);
                 let function = if params.iter().any(|param| self.generic_reference(param)) {
                     // A function handed to generic code takes a reference in the one form its

@@ -113,6 +113,8 @@ pub enum Positional {
     /// A layout each call of a trait's method hands what meets it, by its position among what
     /// the method requires.
     Required,
+    /// The location a `#[track_caller]` function or closure is handed for its caller.
+    Caller,
     /// A type parameter standing for an associated type that is not known.
     Associated,
     /// A type parameter Rust gives no usable name.
@@ -120,7 +122,7 @@ pub enum Positional {
 }
 
 impl Positional {
-    const ALL: [Self; 9] = [
+    const ALL: [Self; 10] = [
         Self::Dictionary,
         Self::Supertrait,
         Self::Argument,
@@ -128,6 +130,7 @@ impl Positional {
         Self::Drop,
         Self::Layout,
         Self::Required,
+        Self::Caller,
         Self::Associated,
         Self::Parameter,
     ];
@@ -141,6 +144,7 @@ impl Positional {
             Self::Drop => "drop",
             Self::Layout => "layout",
             Self::Required => "required",
+            Self::Caller => "caller",
             Self::Associated => "Associated",
             Self::Parameter => "Parameter",
         }

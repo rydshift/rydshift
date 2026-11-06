@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, F64, Bool, Char, Str, Fmt, Formatter, format, print, Vec, Cmp, some, unwrapSome, panic, LITERAL, unwinding, continued, continueUnwinding, Tuple, Range } from "@rydshift/mirror";
+import { I32, U32, F64, Bool, Char, Str, Fmt, Formatter, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, OrderingType, FmtError, SortLayout } from "@rydshift/mirror";
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -731,7 +731,7 @@ export function weight3<T>(self: Option<T>, dictionary1: {
 		matched = true;
 		return 0;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function doubled2<T>(self: Option<T>, dictionary1: {
 	"weight"(arg0: T): number;

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Str, Fmt, format as mirrorFormat, print, Vec, some, ok, err, panic, LITERAL, Option, Result, Tuple, Range as MirrorRange, Ordering, Iter } from "@rydshift/mirror";
+import { I32, Usize, Str, Fmt, format as mirrorFormat, print, Vec, some, ok, err, panicLiteral, Option, Result, Tuple, Range as MirrorRange, Ordering, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, ParseIntError, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
 import { helper, scale as scale2 } from "./name_collisions/helpers.ts";
 export type Range = {
@@ -56,7 +56,7 @@ function runtimeNamesAsLocals(input: string): Result<number, string> {
 	const ok2: number = Str.len(input);
 	const err2: string = "no digits";
 	const some2: Option<number> = some(ok2);
-	const panic2: number = 2;
+	const panic: number = 2;
 	const try_: Result<number, string> = Result.mapErr(I32.fromStr(input), (_: ParseIntError): string => {
 		return Fmt.display(err2, Str.Display.fmt);
 	});
@@ -64,7 +64,7 @@ function runtimeNamesAsLocals(input: string): Result<number, string> {
 		return err(try_.error);
 	}
 	const parsed: number = try_.value;
-	const total: number = I32.Add.add(I32.Add.add(parsed, panic2), Result.unwrapOr(I32.tryCast(Option.unwrapOr(some2, 0), "usize"), 0));
+	const total: number = I32.Add.add(I32.Add.add(parsed, panic), Result.unwrapOr(I32.tryCast(Option.unwrapOr(some2, 0), "usize"), 0));
 	return ok(total);
 }
 function firstUse(): number {
@@ -100,7 +100,7 @@ function compilerShapedNames(): number {
 		matched2 = true;
 		return I32.Add.add(value, ordering);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 var NCell: {
 	v: number;

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, U64, Usize, Bool, Char, Str, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Result, Tuple, Range, RefRecord, Cell, Ordering, RangeTo, Iter } from "@rydshift/mirror";
+import { I32, U8, U32, U64, Usize, Bool, Char, Str, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Result, Tuple, Range, RefRecord, Cell, Ordering, RangeTo, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
 function dropGlue0(value: Key): void {
 	drop(value);
@@ -940,7 +940,7 @@ export function panicCaseComparisonPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v);
+					panicArguments(v, Location.at("fixtures/src/sort_order.rs", 192, 13));
 				}
 				return U32.Ord.cmp(left[0], right[0]);
 			}, {
@@ -990,7 +990,7 @@ export function panicCaseUnstableComparisonPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v);
+					panicArguments(v, Location.at("fixtures/src/sort_order.rs", 204, 13));
 				}
 				return U32.Ord.cmp(left[0], right[0]);
 			}, {
@@ -1076,7 +1076,7 @@ export function panicCaseCachedKeyPanics(): undefined {
 	] satisfies number[];
 	Vec.sortByCachedKey(values, (value: number): Key => {
 		if (U32.PartialEq.eq(value, 9)) {
-			panicArguments(Fmt.compose(["no key for 9"], [], []));
+			panicArguments(Fmt.compose(["no key for 9"], [], []), Location.at("fixtures/src/sort_order.rs", 235, 13));
 		}
 		return { 0: value } satisfies Key;
 	}, impl9, {

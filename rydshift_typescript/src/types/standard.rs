@@ -471,11 +471,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::RecvTimeoutError
                 | StdType::Atomic
                 | StdType::AtomicOrdering
-                | StdType::IoError
-                | StdType::PanicHookInfo
-                | StdType::PanicLocation,
+                | StdType::IoError,
                 _,
             ) => js.ty_never(),
+            Type::Std(StdType::PanicLocation, _) => self.runtime_type(RuntimeType::Location),
+            Type::Std(StdType::PanicHookInfo, _) => self.runtime_type(RuntimeType::PanicHookInfo),
             Type::Unit
             | Type::Never
             | Type::Bool

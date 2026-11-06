@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, U8, U32, Usize, F64, Bool, Char, Str, Fmt, print, Vec, some, ok, err, panic, LITERAL, Option, Result, Range, ParseIntError, TryFromIntError, CharTryFromError, Reverse, Iter } from "@rydshift/mirror";
+import { I32, I64, U8, U32, Usize, F64, Bool, Char, Str, Fmt, print, Vec, some, ok, err, panicLiteral, Option, Result, Range, ParseIntError, TryFromIntError, CharTryFromError, Reverse, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Poll, ArrayIter } from "@rydshift/mirror";
 type Name = {
 	0: string;
@@ -183,7 +183,7 @@ function polled(): undefined {
 			print(Fmt.compose(["pending\n"], [], []));
 		}
 		if (!matched) {
-			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	return;

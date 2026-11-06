@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Usize, Str, Fmt, print, Vec, some, panicArguments, unwinding, Option, deref, Iter } from "@rydshift/mirror";
+import { Usize, Str, Fmt, print, Vec, some, panicArguments, unwinding, Option, deref, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter, MapIter } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -206,7 +206,7 @@ export function product<I>(iter: I, dictionary1: {
 					loop: for (const item of Iter.fromRecord(iterator, dictionary1)) {
 						const item2: number = item;
 						if (Usize.PartialEq.eq(item2, 0)) {
-							panicArguments(Fmt.compose(["a zero"], [], []));
+							panicArguments(Fmt.compose(["a zero"], [], []), Location.at("fixtures/src/sum_drops.rs", 62, 17));
 						}
 						total = Usize.mul(total, item2);
 					}

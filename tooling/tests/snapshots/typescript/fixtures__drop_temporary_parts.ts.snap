@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, Fmt, print, some, unwrapSome, panic, LITERAL, unwinding, continued, continueUnwinding } from "@rydshift/mirror";
+import { U8, Fmt, print, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Poll } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -365,7 +365,7 @@ export function main(): undefined {
 						}
 					}
 					if (!matched) {
-						panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+						panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
 				} catch (thrown6) {
 					unwound6 = true;

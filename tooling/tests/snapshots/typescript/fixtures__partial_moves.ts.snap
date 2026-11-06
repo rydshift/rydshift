@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Bool, Str, Fmt, print, some, ok, err, panic, LITERAL, unwinding, continued, continueUnwinding } from "@rydshift/mirror";
+import { Bool, Str, Fmt, print, some, ok, err, panicLiteral, unwinding, continued, continueUnwinding } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -823,7 +823,7 @@ function matchOption(slot: Option<Noisy>): undefined {
 				print(Fmt.compose(["none\n"], [], []));
 			}
 			if (!matched) {
-				panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+				panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			print(Fmt.compose(["end match_option\n"], [], []));
 			return;
@@ -898,7 +898,7 @@ function matchResult(result: Result<Noisy, Noisy>): undefined {
 				print(Fmt.compose(["err kept\n"], [], []));
 			}
 			if (!matched) {
-				panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+				panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			print(Fmt.compose(["end match_result\n"], [], []));
 			return;
@@ -938,7 +938,7 @@ function second(slot: Slot): string {
 		matched = true;
 		return "nothing";
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function matchEnum(slot: Slot): undefined {
 	let moved = false;
@@ -1001,7 +1001,7 @@ function matchEnum(slot: Slot): undefined {
 				print(Fmt.compose(["empty\n"], [], []));
 			}
 			if (!matched) {
-				panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+				panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			print(Fmt.compose(["end match_enum\n"], [], []));
 			return;

@@ -401,6 +401,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
             );
         }
+        // A pin, as the pointer it holds, is the future that pointer leads to: `Pin<P>` and a box
+        // are what they hold, so the record is the future's own.
+        if member == TraitRecordMember::Future
+            && matches!(
+                bound.trait_ref.self_ty.peel_references(),
+                Type::Std(StdType::Pin, _)
+            )
+            && let Some(future) = bound
+                .nested
+                .iter()
+                .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Future))
+        {
+            return self.trait_record(future, span);
+        }
         if let Some(record) = self.nested_std_record(bound, member, span) {
             return Some(record);
         }

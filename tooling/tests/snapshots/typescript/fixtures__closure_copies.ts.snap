@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Str, Fmt, Closure, print, panic, LITERAL, Tuple, ref, deref, Future } from "@rydshift/mirror";
+import { I32, U32, Str, Fmt, Closure, print, panicLiteral, Tuple, ref, deref, Future } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError, Context, Poll, Remade } from "@rydshift/mirror";
 type Point = {
 	x: number;
@@ -763,7 +763,7 @@ export function mainFuture(): Future<undefined> {
 				v = polled[0];
 			}
 			if (!matched) {
-				v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+				v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			total2 = I32.add(total2, v);
 			return total2;
@@ -793,7 +793,7 @@ export function mainFuture(): Future<undefined> {
 			v3 = polled2[0];
 		}
 		if (!matched2) {
-			v3 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v3 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const args: [number, number] = [v3, total] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];

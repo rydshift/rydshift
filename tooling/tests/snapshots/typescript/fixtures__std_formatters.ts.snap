@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I64, U64, Usize, Bool, Char, Str, Fmt, Formatter, print, err, panic, LITERAL, Option, Result, ref, FmtError } from "@rydshift/mirror";
+import { I64, U64, Usize, Bool, Char, Str, Fmt, Formatter, print, err, panicLiteral, Option, Result, ref, FmtError } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, Alignment } from "@rydshift/mirror";
 type Flags = {};
 export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtError> {
@@ -28,7 +28,7 @@ export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtErr
 		v2 = "none";
 	}
 	if (!matched) {
-		v2 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		v2 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const args: [string, string, Option<number>, Option<number>, boolean, boolean, boolean, boolean] = [
 		s,

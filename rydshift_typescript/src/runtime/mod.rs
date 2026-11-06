@@ -69,9 +69,10 @@ runtime_names! {
         Ok => "ok",
         Err => "err",
         UnwrapSome => "unwrapSome",
-        Panic => "panic",
         PanicArguments => "panicArguments",
         LiteralPayload => "LITERAL",
+        PanicLiteral => "panicLiteral",
+        PanicFormatted => "panicFormatted",
         Unwinding => "unwinding",
         AbortOnPanic => "abortOnPanic",
         AbortImmediatelyOnPanic => "abortImmediatelyOnPanic",
@@ -143,6 +144,7 @@ runtime_names! {
         Iter => "Iter",
         IterDebug => "IterDebug",
         Layouts => "Layouts",
+        Location => "Location",
         Future => "Future",
         Waker => "Waker",
         Context => "Context",
@@ -283,6 +285,9 @@ runtime_names! {
         BTreeSetSymmetricDifference => "BTreeSetSymmetricDifference",
         Remade => "Remade",
         Glue => "Glue",
+        Location => "Location",
+        PanicHookInfo => "PanicHookInfo",
+        PanicHook => "PanicHook",
     }
 }
 

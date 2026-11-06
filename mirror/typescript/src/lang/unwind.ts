@@ -6,7 +6,10 @@ import { debugTuple, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.t
 import type { Result } from "../result/index.ts";
 import { DROP_GLUE } from "./dyn.ts";
 import { calledOnce } from "./called-once.ts";
-import { panic, type PanicPayload, RustPanic } from "./panic.ts";
+import type { Location } from "./location.ts";
+import { panic, type PanicHookInfo, type PanicPayload, RustPanic } from "./panic.ts";
+import type { Option } from "../option/index.ts";
+import { some } from "../option/option.ts";
 import type { Debug, Default } from "./traits.ts";
 
 /** rustc's identities of `&'static str` and `String`, a panic's message payloads. */
@@ -28,17 +31,33 @@ function object(data: unknown, typeId: string, drop?: (data: never) => unknown):
 	return { data, vtable };
 }
 
-/** The payload of `thrown` as Rust's `Box<dyn Any + Send>` holds it. */
-function payloadOf(thrown: RustPanic, identities: PayloadIdentities): PayloadObject {
-	const payload: PanicPayload = thrown.payload;
+/** The payload of a panic of `message` as Rust's `Box<dyn Any + Send>` holds it. */
+function payloadOf(message: string, payload: PanicPayload, identities: PayloadIdentities): PayloadObject {
 	switch (payload.kind) {
 		case "literal":
-			return object(thrown.message, identities.literal);
+			return object(message, identities.literal);
 		case "formatted":
-			return object(thrown.message, identities.formatted);
+			return object(message, identities.formatted);
 		case "value":
 			return payload.object;
 	}
+}
+
+/** `PanicHookInfo::payload`: the payload of the panic the hook was handed. */
+export function hookPayload(info: PanicHookInfo, identities: PayloadIdentities): PayloadObject {
+	return payloadOf(info.message, info.payload, identities);
+}
+
+/** `PanicHookInfo::payload_as_str`: the payload, where it is a `&'static str` or a `String`. */
+export function hookPayloadAsStr(info: PanicHookInfo, identities: PayloadIdentities): Option<string> {
+	const { data, vtable } = hookPayload(info, identities);
+	const text = (vtable.typeId === identities.literal || vtable.typeId === identities.formatted) && typeof data === "string";
+	return text ? some(data) : null;
+}
+
+/** `PanicHookInfo::location`: where the panic began. */
+export function hookLocation(info: PanicHookInfo): Option<Location> {
+	return info.location === undefined ? null : some(info.location);
 }
 
 /**
@@ -50,7 +69,7 @@ export function catchUnwind<R>(call: () => R, identities: PayloadIdentities): Re
 		return { ok: true, value: calledOnce(call) };
 	} catch (thrown) {
 		if (!(thrown instanceof RustPanic)) throw thrown;
-		return { ok: false, error: payloadOf(thrown, identities) };
+		return { ok: false, error: payloadOf(thrown.message, thrown.payload, identities) };
 	}
 }
 
@@ -74,9 +93,9 @@ export function resumeUnwind(payload: PayloadObject, identities: PayloadIdentiti
  * `panic_any`: a panic of `value`, of the type `typeId` names, which `drop` drops where it has
  * glue, reported as the hook reports its payload.
  */
-export function panicAny(value: unknown, typeId: string, identities: PayloadIdentities, drop?: (data: never) => unknown): never {
+export function panicAny(value: unknown, typeId: string, identities: PayloadIdentities, location: Location, drop?: (data: never) => unknown): never {
 	const payload = object(value, typeId, drop);
-	return panic(messageOf(payload, identities), { kind: "value", object: payload });
+	return panic(messageOf(payload, identities), { kind: "value", object: payload }, "report", location);
 }
 
 /** `AssertUnwindSafe`, which holds its value at `0` and dereferences to it. */

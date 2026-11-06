@@ -1,4 +1,5 @@
 import type { AssertUnwindSafe as AssertUnwindSafeObject } from "./unwind.ts";
+import type { Location as LocationObject } from "./location.ts";
 
 export * as Unit from "./namespaces/unit.ts";
 export * as Tuple from "./namespaces/tuple.ts";
@@ -11,6 +12,9 @@ export * as TypeId from "./namespaces/type-id.ts";
 export * as Unwind from "./namespaces/unwind.ts";
 export * as AssertUnwindSafe from "./namespaces/assert-unwind-safe.ts";
 export type AssertUnwindSafe<T> = AssertUnwindSafeObject<T>;
+export * as Location from "./namespaces/location.ts";
+export type Location = LocationObject;
+export type { PanicHook, PanicHookInfo } from "./panic.ts";
 /**
  * A pointer to a trait object: the value and its vtable. For `&dyn Trait` and `Box<dyn Trait>`
  * the data is the concrete value; for a trait object behind runtime wrappers
@@ -20,7 +24,7 @@ export type AssertUnwindSafe<T> = AssertUnwindSafeObject<T>;
  */
 export interface Dyn<Vtable, Data = unknown> { readonly data: Data; readonly vtable: Vtable; }
 
-export { abortImmediatelyOnPanic, abortOnPanic, continued, continueUnwinding, LITERAL, panic, RustPanic, unwinding } from "./panic.ts";
+export { abortImmediatelyOnPanic, abortOnPanic, continued, continueUnwinding, LITERAL, panic, panicFormatted, panicLiteral, RustPanic, unwinding } from "./panic.ts";
 export { asRef, assignInPlace, assignThrough, cell, deref, fieldRef, indexRef, isRef, ref, REF_BRAND } from "./ref.ts";
 export type { Ref } from "./ref.ts";
 export type { DynVtable, ErrorVtable } from "./dyn.ts";

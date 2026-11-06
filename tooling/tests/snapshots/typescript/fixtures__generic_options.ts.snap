@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, F64, Bool, Str, Fmt, print, Vec, some, unwrapSome, panic, LITERAL, unwinding, Option, Result, Tuple, Unit, Iter } from "@rydshift/mirror";
+import { I32, Usize, F64, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, Unit, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0<T>(value: Option<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
@@ -365,7 +365,7 @@ function byMatch<T>(value: Option<T>, fallback: T, drop0?: (value: T) => void): 
 						live = false;
 						return fallback;
 					}
-					return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+					return panicLiteral("internal error: entered unreachable code: no match arm matched");
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {

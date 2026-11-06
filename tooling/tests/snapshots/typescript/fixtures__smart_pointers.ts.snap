@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, Formatter, print, Vec, panic, LITERAL, unwinding, Option, Tuple, RangeInclusive, Range, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Iter } from "@rydshift/mirror";
+import { I32, Usize, Bool, Str, Fmt, Formatter, print, Vec, panicLiteral, unwinding, Option, Tuple, RangeInclusive, Range, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 function dropGlue0(value: Rc<RefCell<number>>): void {
 	Rc.drop(value);
@@ -39,7 +39,7 @@ export const List = { sum: function(self: List): number {
 		matched = true;
 		return 0;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 } };
 export function fmt(self: List, f: Formatter): Result<undefined, FmtError> {
 	let matched: boolean = false;
@@ -53,7 +53,7 @@ export function fmt(self: List, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Formatter.writeStr(f, "Nil");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl0 = { fmt: (arg0: List, arg1: Formatter) => {
 	return fmt(arg0, arg1);
@@ -89,7 +89,7 @@ export const Expression = { eval_: function(self: Expression): number {
 		matched = true;
 		return I32.Mul.mul(Expression.eval_(left2), Expression.eval_(right2));
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 } };
 export function fmt2(self: Expression, f: Formatter): Result<undefined, FmtError> {
 	let matched: boolean = false;
@@ -110,7 +110,7 @@ export function fmt2(self: Expression, f: Formatter): Result<undefined, FmtError
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Multiply", [__self0_3, __self1_2], [impl2, impl2]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl2 = { fmt: (arg0: Expression, arg1: Formatter) => {
 	return fmt2(arg0, arg1);

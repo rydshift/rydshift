@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U32, Usize, Str, Fmt, Dyn, format, print, Vec, some, panic, LITERAL, unwinding, Option, ref, deref, Rc, Future, Waker, Context } from "@rydshift/mirror";
+import { U8, U32, Usize, Str, Fmt, Dyn, format, print, Vec, some, panicLiteral, unwinding, Option, ref, deref, Rc, Future, Waker, Context } from "@rydshift/mirror";
 import type { ErrorVtable, Arguments, Argument, Ref, Formatter, Poll } from "@rydshift/mirror";
 function dropGlue0(value: Loud): void {
 	drop(value);
@@ -183,7 +183,7 @@ function polled<F>(future: F | Ref<F>, dictionary1: {
 		matched = true;
 		return null;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function described(labelled: Dyn<{
 	"show"(arg0: unknown): string;

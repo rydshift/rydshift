@@ -2,7 +2,7 @@ import type { Clone } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import type { Ref } from "../lang/ref.ts";
 import { LITERAL, panic, withCleanup } from "../lang/panic.ts";
-import { ByRefIter, ChainIter, CycleIter, EnumerateIter, FilterIter, FilterMapIter, FlatMapIter, FlattenIter, FuseIter, InspectIter, Iter, MapIter, MapWhileIter, Peekable, RevIter, ScanIter, SkipIter, SkipWhileIter, StepByIter, TakeIter, TakeWhileIter, ZipIter, isDoubleEnded, type DoubleEndedIter, type FuseEnd, type Holds, type Access } from "./iter.ts";
+import { ByRefIter, ChainIter, CopiedIter, CycleIter, EnumerateIter, FilterIter, FilterMapIter, FlatMapIter, FlattenIter, FuseIter, InspectIter, Iter, MapIter, MapWhileIter, Peekable, RevIter, ScanIter, SkipIter, SkipWhileIter, StepByIter, TakeIter, TakeWhileIter, ZipIter, isDoubleEnded, type DoubleEndedIter, type FuseEnd, type Holds, type Access } from "./iter.ts";
 import { from } from "./sources.ts";
 
 /** An iterable the runtime iterates as it is. */
@@ -151,7 +151,7 @@ export function cloned<U>(self: Iter<U>, cloneRecord: Clone<U>): MapIter<U, U> {
 
 /** `copied`: each item copied by `copy`, where a copy of it is not the value itself. */
 export function copied<T>(self: Iter<T>, copy?: (value: T) => T): MapIter<T, T> {
-  return map(self, copy ?? ((value: T) => value));
+  return new CopiedIter(self, copy ?? ((value: T) => value));
 }
 
 export function byRef<T>(self: Iter<T>): ByRefIter<T> {

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, Bool, Char, Str, Fmt, Formatter, print, Vec, some, unwrapSome, panic, LITERAL, unwinding, continued, continueUnwinding, Option, Tuple, deref, Iter } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Char, Str, Fmt, Formatter, print, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, deref, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, SortLayout, ArrayIter, TextIter, FuseIter } from "@rydshift/mirror";
 function dropGlue0<
 	I,
@@ -351,7 +351,7 @@ export function next<
 				}
 			}
 		}
-		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	} else {
 		let patternValue2: Option<Associated0> = Iter.next(self.right);
 		let matched2: boolean = false;
@@ -385,7 +385,7 @@ export function next<
 				}
 			}
 		}
-		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 }
 export function impl1<
@@ -699,7 +699,7 @@ export function fmt3<
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Held", [__self0], [dictionary3]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function impl7<
 	I,
@@ -780,7 +780,7 @@ function firstSlot<
 				matched = true;
 				return ({ tag: "Empty" } satisfies Slot<I, Associated0>) as Slot<I, Associated0>;
 			}
-			return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {

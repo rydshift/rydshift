@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, F64, Bool, Str, Fmt, Formatter, format, print, Vec, some, panic, LITERAL, Option, Tuple, BTreeMap } from "@rydshift/mirror";
+import { I32, U8, Usize, F64, Bool, Str, Fmt, Formatter, format, print, Vec, some, panicLiteral, Option, Tuple, BTreeMap, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 type Child = {
 	name: string;
@@ -38,7 +38,7 @@ export function fmt2(self: State, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Fmt.debugStructFieldsFinish(f, "Failed", ["code"], [__self0_2], [I32.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl1 = { fmt: (arg0: State, arg1: Formatter) => {
 	return fmt2(arg0, arg1);
@@ -125,11 +125,11 @@ export function panicCaseAssertEqMessage(): undefined {
 		matched = true;
 		if (!I32.PartialEq.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom equality message: 17"], [], [])), I32.Debug, I32.Debug);
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom equality message: 17"], [], [])), I32.Debug, I32.Debug, Location.at("fixtures/src/issue_formatting.rs", 48, 5));
 		}
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return;
 }
@@ -143,11 +143,11 @@ export function panicCaseAssertNeMessage(): undefined {
 		matched = true;
 		if (I32.PartialEq.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Ne";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom inequality message: same"], [], [])), I32.Debug, I32.Debug);
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom inequality message: same"], [], [])), I32.Debug, I32.Debug, Location.at("fixtures/src/issue_formatting.rs", 53, 5));
 		}
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return;
 }
@@ -510,7 +510,7 @@ export function main(): undefined {
 			print(v27);
 		}
 		if (!matched) {
-			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let v28!: Arguments;
@@ -757,11 +757,11 @@ export function main(): undefined {
 		matched2 = true;
 		if (!Vec.PartialEq(I32.PartialEq).eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["successful custom equality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug));
+			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["successful custom equality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), Location.at("fixtures/src/issue_formatting.rs", 115, 5));
 		}
 	}
 	if (!matched2) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let patternValue2: [number[], number[]] = [[1, 2] satisfies number[], [2, 1] satisfies number[]] satisfies [number[], number[]];
 	let matched3: boolean = false;
@@ -771,11 +771,11 @@ export function main(): undefined {
 		matched3 = true;
 		if (Vec.PartialEq(I32.PartialEq).eq(leftVal2, rightVal2)) {
 			const kind2: "Eq" | "Ne" | "Match" = "Ne";
-			Fmt.assertFailed(kind2, leftVal2, rightVal2, some(Fmt.compose(["successful custom inequality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug));
+			Fmt.assertFailed(kind2, leftVal2, rightVal2, some(Fmt.compose(["successful custom inequality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), Location.at("fixtures/src/issue_formatting.rs", 116, 5));
 		}
 	}
 	if (!matched3) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	print(Fmt.compose(["assertions passed\n"], [], []));
 	return;

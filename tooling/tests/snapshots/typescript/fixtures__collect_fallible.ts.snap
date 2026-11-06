@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, Bool, Char, Str, Fmt, Formatter, print, Vec, some, ok, err, panic, LITERAL, unwinding, Option, Result, Unit, ref, deref, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Future, Waker, Context, RandomState } from "@rydshift/mirror";
+import { I32, U8, U32, Bool, Char, Str, Fmt, Formatter, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Unit, ref, deref, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Future, Waker, Context, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, FmtError, Poll, MapIter, EnumerateIter } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -899,7 +899,7 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 			v2 = polled[0];
 		}
 		if (!matched) {
-			v2 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v2 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const s: number = v2;
 		let v3!: number;
@@ -925,7 +925,7 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 			v3 = polled2[0];
 		}
 		if (!matched2) {
-			v3 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v3 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const args: [number] = [I32.Add.add(s, v3)] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -965,7 +965,7 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 			v6 = false;
 		}
 		if (!matched3) {
-			v6 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v6 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const args3: [boolean] = [v6] satisfies [boolean];
 		const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];

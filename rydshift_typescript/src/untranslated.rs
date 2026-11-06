@@ -7,7 +7,6 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::item::{Code, Constant, ConstantKind, Function, Item};
 use rydshift_ir::std_item::sync::SyncFunction;
 use rydshift_ir::std_item::thread::ThreadFunction;
-use rydshift_ir::std_item::unwind::UnwindFunction;
 use rydshift_ir::std_item::{StdItem, StdType};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{Captures, Type};
@@ -25,7 +24,6 @@ pub(crate) enum Untranslated {
     Condvars,
     Barriers,
     Channels,
-    PanicHooks,
     IoErrors,
 }
 
@@ -38,7 +36,6 @@ impl Untranslated {
             Self::Condvars => "`Condvar`",
             Self::Barriers => "`Barrier`",
             Self::Channels => "the channels of `std::sync::mpsc`",
-            Self::PanicHooks => "panic hooks",
             Self::IoErrors => "`io::Error`",
         }
     }
@@ -117,31 +114,14 @@ impl Untranslated {
         }
     }
 
-    pub(crate) const fn of_unwind(function: UnwindFunction) -> Option<Self> {
-        Some(match function {
-            UnwindFunction::CatchUnwind
-            | UnwindFunction::ResumeUnwind
-            | UnwindFunction::PanicAny => return None,
-            UnwindFunction::SetHook
-            | UnwindFunction::TakeHook
-            | UnwindFunction::HookInfoPayload
-            | UnwindFunction::HookInfoPayloadAsStr
-            | UnwindFunction::HookInfoLocation
-            | UnwindFunction::LocationCaller
-            | UnwindFunction::LocationFile
-            | UnwindFunction::LocationLine
-            | UnwindFunction::LocationColumn => Self::PanicHooks,
-        })
-    }
-
     /// The family a call of `item` is of, where TypeScript does not translate it.
     pub(crate) const fn of_item(item: StdItem) -> Option<Self> {
         match item {
             StdItem::Thread(function) => Self::of_thread(function),
             StdItem::Sync(function) => Some(Self::of_sync(function)),
             StdItem::Atomic(_) => Some(Self::Atomics),
-            StdItem::Unwind(function) => Self::of_unwind(function),
-            StdItem::Any(_)
+            StdItem::Unwind(_)
+            | StdItem::Any(_)
             | StdItem::Cell(_)
             | StdItem::Char(_)
             | StdItem::Clone(_)
@@ -186,9 +166,10 @@ impl Untranslated {
             | StdType::TryRecvError
             | StdType::RecvTimeoutError => Self::Channels,
             StdType::Atomic | StdType::AtomicOrdering => Self::Atomics,
-            StdType::PanicHookInfo | StdType::PanicLocation => Self::PanicHooks,
             StdType::IoError => Self::IoErrors,
             StdType::LocalKey
+            | StdType::PanicHookInfo
+            | StdType::PanicLocation
             | StdType::BorrowError
             | StdType::BorrowMutError
             | StdType::PeekMut

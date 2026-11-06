@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U8, Usize, F64, Bool, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, some, panic, LITERAL, unwinding, RangeFrom, deref, Ordering } from "@rydshift/mirror";
+import { I32, Isize, U8, Usize, F64, Bool, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, some, panicLiteral, unwinding, RangeFrom, deref, Ordering, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
 function dropGlue0(value: Dyn<{
 	"area"(arg0: unknown): number;
@@ -399,11 +399,11 @@ export const impl21 = {
 export type Bag = {
 	0: number[];
 };
-export function index(self: Bag, index2: number): number {
+export function index(self: Bag, index2: number, caller0: Location): number {
 	return Vec.index(self[0], index2);
 }
 export const impl22 = { index: (arg0: Bag, arg1: number) => {
-	return index(arg0, arg1);
+	return index(arg0, arg1, Location.at("fixtures/src/traits_generics.rs", 145, 5));
 } };
 export function describeValue(self: number): string {
 	let v!: string;
@@ -507,7 +507,7 @@ export function cmp(self: Ranked, other: Ranked): OrderingType {
 		matched = true;
 		return cmp3;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl28 = { cmp: (arg0: Ranked, arg1: Ranked) => {
 	return cmp(arg0, arg1);
@@ -542,7 +542,7 @@ export function fmt5(self: Priority, f: Formatter): Result<undefined, FmtError> 
 		v = "High";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -1036,7 +1036,7 @@ export function main(): undefined {
 				4,
 				5,
 				6
-			] satisfies number[] } satisfies Bag, 1)] satisfies [number];
+			] satisfies number[] } satisfies Bag, 1, Location.at("fixtures/src/traits_generics.rs", 213, 48))] satisfies [number];
 			const args40: Argument[] = [Fmt.arg(args39[0], I32.Debug.fmt)] satisfies Argument[];
 			v20 = Fmt.compose(["index = ", "\n"], args40, [{
 				arg: 0,

@@ -1,14 +1,14 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Fmt, print, eprint, panic, panicArguments, LITERAL, Unit } from "@rydshift/mirror";
+import { I32, Fmt, print, eprint, panicArguments, panicLiteral, Unit, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 export function panicCasePanicMacro(): undefined {
-	panicArguments(Fmt.compose(["This is a panic message"], [], []));
+	panicArguments(Fmt.compose(["This is a panic message"], [], []), Location.at("fixtures/src/simple_macro_test.rs", 2, 5));
 }
 export function testAssert(): undefined {
 	if (!true) {
-		panic("assertion failed: std::hint::black_box(true)", LITERAL);
+		panicLiteral("assertion failed: std::hint::black_box(true)", Location.at("fixtures/src/simple_macro_test.rs", 6, 5));
 	}
 	return;
 }
@@ -36,10 +36,10 @@ export function testDbg(): number {
 		eprint(v);
 		return tmp;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function panicCaseUnreachableMacro(): undefined {
-	panic("internal error: entered unreachable code", LITERAL);
+	panicLiteral("internal error: entered unreachable code", Location.at("fixtures/src/simple_macro_test.rs", 15, 5));
 }
 export function main(): undefined {
 	testAssert();

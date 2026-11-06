@@ -10,6 +10,7 @@ use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperati
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
+use rydshift_ir::std_item::unwind::UnwindFunction;
 use rydshift_ir::std_item::{StdItem, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -325,6 +326,9 @@ pub(crate) fn hands_drop_glue(item: StdItem) -> bool {
                 | CmpFunction::MinMethod
                 | CmpFunction::Clamp
         ),
+        // A hook `set_hook` replaces is a closure, which drops what it owns through the
+        // runtime's own record of it.
+        StdItem::Unwind(function) => function == UnwindFunction::SetHook,
         StdItem::Library(function) => matches!(
             function,
             LibraryFunction::CmpMaxBy
@@ -350,7 +354,6 @@ pub(crate) fn hands_drop_glue(item: StdItem) -> bool {
         | StdItem::String(_)
         | StdItem::Thread(_)
         | StdItem::Sync(_)
-        | StdItem::Atomic(_)
-        | StdItem::Unwind(_) => false,
+        | StdItem::Atomic(_) => false,
     }
 }

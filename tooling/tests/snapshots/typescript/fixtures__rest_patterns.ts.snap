@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Fmt, print, Vec, some, unwrapSome, panic, LITERAL, Option, Result, RangeFrom, ref, RangeTo } from "@rydshift/mirror";
+import { I32, Usize, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Result, RangeFrom, ref, RangeTo } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 function sharedRest(held: Option<number[]>): number {
 	let first!: number;
@@ -58,7 +58,7 @@ function vecRest(held: Ref<Option<number[]>>): number {
 		matched = true;
 		return -3;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function sharedRestOfMutable(values: number[] | SliceMut<number>): number {
 	let first!: number;
@@ -114,13 +114,13 @@ function tailOfTail(values: number[] | SliceMut<number>): number {
 			matched2 = true;
 			return -1;
 		}
-		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	if (!matched && true) {
 		matched = true;
 		return -2;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function main(): undefined {
 	let whole: number[] = [

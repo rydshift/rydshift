@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Str, Fmt, format, print, Vec, some, panic, LITERAL, Iter } from "@rydshift/mirror";
+import { I32, Str, Fmt, format, print, Vec, some, panicLiteral, Iter } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
 export function add(a: number, b: number): number {
 	return I32.Add.add(a, b);
@@ -176,7 +176,7 @@ export function main(): undefined {
 			v6 = "blue";
 		}
 		if (!matched) {
-			v6 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v6 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const label: string = v6;
 		let v7!: Arguments;
@@ -272,7 +272,7 @@ export function main(): undefined {
 			v8 = v11;
 		}
 		if (!matched2) {
-			v8 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v8 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const label2: string = v8;
 		let v13!: Arguments;

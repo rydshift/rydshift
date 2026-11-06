@@ -307,6 +307,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 trait_item.generics.bounds.len(),
                 Self::glue_parameter_count(&trait_item.generics),
                 &self.required_layouts(method.symbol),
+                method.caller,
             );
             let selected_callables: Vec<_> = callables
                 .iter()

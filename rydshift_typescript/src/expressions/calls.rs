@@ -3,12 +3,11 @@
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use oxc_span::SPAN;
 use rydshift_ir::call::{
-    Call, CallItem, ConstArgument, Proof, ProofSource, StdTraitMethodName, TraitId, TraitMethodId,
+    Call, CallItem, ConstArgument, ProofSource, StdTraitMethodName, TraitId, TraitMethodId,
 };
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::host::HostCall;
-use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -19,19 +18,9 @@ use super::super::js::Param as JsParam;
 use super::super::names::Positional;
 use super::super::names::value_case;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::dynamic::DynField;
 use super::super::runtime::ordering::TraitMethod;
+use super::trait_calls::OwnArguments;
 use crate::calls::records::members::runtime_dictionary;
-
-/// What a call of a trait's method hands for the generics the method declares itself: its const
-/// arguments, the proofs of its bounds, the layouts its type parameters build, and the type
-/// arguments whose glue it is handed.
-pub(crate) struct OwnArguments<'c> {
-    pub const_arguments: &'c [ConstArgument],
-    pub proofs: &'c [Proof],
-    pub layouts: Option<LayoutSite>,
-    pub type_arguments: &'c [Type],
-}
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn call_expression(
@@ -121,6 +110,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         item: *item,
                         impls: &call.proofs,
                         layouts: call.layouts,
+                        caller: call.caller,
                     },
                     &arguments,
                     output,
@@ -153,7 +143,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     return self.rejected(span, "rydshift: trait method without its proof");
                 };
                 if let ProofSource::Vtable { supertraits } = &proof.source {
-                    return self.call_vtable_method(*method, supertraits, &arguments, span);
+                    return self.call_vtable_method(
+                        *method,
+                        supertraits,
+                        &arguments,
+                        call.caller,
+                        span,
+                    );
                 }
                 let Some(record) = self.trait_record(proof, span) else {
                     return self.js.undefined();
@@ -169,6 +165,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         const_arguments: &call.const_arguments,
                         proofs: call.proofs.get(1..).unwrap_or_default(),
                         layouts: call.layouts,
+                        caller: call.caller,
                         type_arguments: &call.type_arguments,
                     },
                     span,
@@ -287,7 +284,23 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             values.extend(handed.into_iter().take(own));
         }
-        if let Some(callee) = self.index.function(symbol) {
+        let callee = self.index.function(symbol);
+        if callee
+            .as_ref()
+            .is_some_and(|callee| callee.function.caller.tracks())
+        {
+            values.push(match call.caller {
+                // A location that cannot be made is reported where it is made.
+                Some(caller) => self
+                    .caller_location(caller, span)
+                    .unwrap_or_else(|| self.js.undefined()),
+                None => self.rejected(
+                    span,
+                    "rydshift: a call of a `#[track_caller]` function without its caller location",
+                ),
+            });
+        }
+        if let Some(callee) = callee {
             values.extend(self.glue_arguments(
                 callee.parent_generics,
                 &callee.function.generics,
@@ -365,84 +378,6 @@ impl<'a> TsCodegen<'_, 'a> {
             parameters,
             Some(self.compile_type(output)),
             vec![self.js.ret(Some(called))],
-        )
-    }
-
-    /// What a trait method is handed after its operands for the generics it declares itself:
-    /// its const arguments, the record of each of its bounds, and the glue of its type
-    /// arguments, which follow the trait's in `type_arguments`.
-    pub(crate) fn method_generic_arguments(
-        &self,
-        trait_id: TraitId,
-        method: SymbolId,
-        own: OwnArguments<'_>,
-        span: SpanId,
-    ) -> Vec<JsExpression<'a>> {
-        let mut values: Vec<JsExpression<'a>> = own
-            .const_arguments
-            .iter()
-            .map(|argument| self.const_argument(argument, span))
-            .collect();
-        values.extend(
-            own.proofs
-                .iter()
-                .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
-                .filter_map(|proof| self.trait_record(proof, span)),
-        );
-        // What the method's own type parameters build that what meets it sorts by.
-        values.extend(self.site_layouts(own.layouts, span));
-        let declared = self.index.user_trait(trait_id).and_then(|declaration| {
-            declaration
-                .methods
-                .iter()
-                .find(|declared| declared.symbol == method)
-                .map(|declared| (declaration, declared))
-        });
-        if let Some((declaration, declared)) = declared {
-            values.extend(self.own_glue_arguments(
-                &declaration.generics,
-                &declared.generics,
-                own.type_arguments,
-            ));
-        }
-        values
-    }
-
-    fn call_vtable_method(
-        &self,
-        method: SymbolId,
-        supertraits: &[TraitId],
-        arguments: &[&Expression],
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        let mut values = self.operands(arguments).into_iter();
-        let Some(receiver) = values.next() else {
-            return self.rejected(span, "rydshift: virtual call without a receiver");
-        };
-        let Some(receiver_ir) = arguments.first() else {
-            return self.rejected(span, "rydshift: virtual call without a receiver");
-        };
-        let object = self.spill("dyn", receiver, &receiver_ir.ty);
-        let mut call_arguments = vec![
-            self.js
-                .member(self.js.ident(&object), DynField::Data.as_str()),
-        ];
-        call_arguments.extend(values);
-        let mut holder = self
-            .js
-            .member(self.js.ident(&object), DynField::Vtable.as_str());
-        if let Some(supertrait) = supertraits.last() {
-            let Some(member) = self.vtable_member(*supertrait, span) else {
-                return self.js.undefined();
-            };
-            holder = self.js.member(holder, &member);
-        }
-        let Some(symbol) = self.krate.symbols.get(method) else {
-            return self.rejected(span, "rydshift: trait method without its name");
-        };
-        self.js.call(
-            self.js.member(holder, &value_case(&symbol.name)),
-            call_arguments,
         )
     }
 

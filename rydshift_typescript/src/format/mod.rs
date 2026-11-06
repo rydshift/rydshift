@@ -27,7 +27,7 @@ use rydshift_ir::std_item::ownership::Drops;
 use rydshift_ir::std_item::panic::PanicFunction;
 use rydshift_ir::std_item::range::RangeFunction;
 use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::{IntType, Type};
 
 use super::TsCodegen;
@@ -50,6 +50,8 @@ pub struct StdCall<'c> {
     pub item: StdItem,
     pub impls: &'c [Proof],
     pub layouts: Option<LayoutSite>,
+    /// The location the call hands what it calls that may panic, where it hands one.
+    pub caller: Option<CallerLocation>,
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -159,6 +161,7 @@ impl<'a> TsCodegen<'_, 'a> {
             item,
             impls,
             layouts,
+            caller,
         } = call;
         let js = &self.js;
         let mut values = values.into_iter();
@@ -181,6 +184,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     item,
                     impls,
                     layouts,
+                    caller,
                 };
                 self.collection_call(function, call, arguments, output, span, values)
             }
@@ -210,11 +214,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.rejected(span, "rydshift: black_box without a value"),
             },
             StdItem::Panic(PanicFunction::Format) => match values.next() {
-                Some(arguments) => js.call(self.runtime(RuntimeValue::PanicArguments), [arguments]),
+                Some(arguments) => js.call(
+                    self.runtime(RuntimeValue::PanicArguments),
+                    std::iter::once(arguments).chain(self.handed_caller(caller, span)),
+                ),
                 None => self.rejected(span, "rydshift: formatted panic without arguments"),
             },
             StdItem::Panic(PanicFunction::Message) => match values.next() {
-                Some(message) => self.literal_panic(message),
+                Some(message) => self.literal_panic(message, self.handed_caller(caller, span)),
                 None => self.rejected(span, "rydshift: a panic without its message"),
             },
             StdItem::Panic(PanicFunction::AssertFailed) => {
@@ -226,6 +233,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     };
                     arguments.push(record);
                 }
+                arguments.extend(self.handed_caller(caller, span));
                 self.fmt_call(FmtMethod::AssertFailed, arguments)
             }
             StdItem::Panic(PanicFunction::Exit) => self.js.call(
@@ -236,12 +244,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::Io, ProcessMethod::Abort.as_str()),
                 values,
             ),
-            StdItem::Panic(PanicFunction::Unreachable) => {
-                self.literal_panic(self.js.string("internal error: entered unreachable code"))
-            }
-            StdItem::Panic(PanicFunction::Explicit) => {
-                self.literal_panic(self.js.string("explicit panic"))
-            }
+            StdItem::Panic(PanicFunction::Unreachable) => self.literal_panic(
+                self.js.string("internal error: entered unreachable code"),
+                self.handed_caller(caller, span),
+            ),
+            StdItem::Panic(PanicFunction::Explicit) => self.literal_panic(
+                self.js.string("explicit panic"),
+                self.handed_caller(caller, span),
+            ),
             StdItem::Panic(
                 function @ (PanicFunction::Display | PanicFunction::UnreachableDisplay),
             ) => {
@@ -263,7 +273,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else {
                     shown
                 };
-                js.call(self.runtime(RuntimeValue::Panic), [message])
+                self.formatted_panic(message, self.handed_caller(caller, span))
             }
             StdItem::Clone(CloneFunction::Clone) => self.clone_call(impls, arguments, span, values),
             StdItem::Clone(CloneFunction::CloneFrom) => {
@@ -296,7 +306,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.reject_untranslated(Untranslated::of_sync(function), span)
             }
             StdItem::Atomic(_) => self.reject_untranslated(Untranslated::Atomics, span),
-            StdItem::Unwind(function) => self.unwind_call(function, impls, arguments, values, span),
+            StdItem::Unwind(function) => {
+                self.unwind_call(function, impls, arguments, values, caller, span)
+            }
             StdItem::Num(NumFunction::From) => {
                 let (Some(argument), Some(value)) = (arguments.first(), values.next()) else {
                     return self.rejected(span, "rydshift: From conversion without an argument");

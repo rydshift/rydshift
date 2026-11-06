@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I16, I32, U8, U16, F32, F64, Bool, Char, Str, Fmt, Formatter, print, Vec, some, panic, LITERAL, Option, Tuple } from "@rydshift/mirror";
+import { I8, I16, I32, U8, U16, F32, F64, Bool, Char, Str, Fmt, Formatter, print, Vec, some, panicLiteral, Option, Tuple } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 export type Celsius = {
 	0: number;
@@ -392,7 +392,7 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 		] satisfies unknown[];
 		return Formatter.debugTupleFieldsFinish(f, "Front", values2);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl3 = { fmt: (arg0: Event, arg1: Formatter) => {
 	return fmt4(arg0, arg1);

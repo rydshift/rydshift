@@ -18,6 +18,7 @@ mod items;
 pub(crate) mod js;
 mod kernels;
 mod layouts;
+mod locations;
 mod lowering;
 pub(crate) mod names;
 mod naming;

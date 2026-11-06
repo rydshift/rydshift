@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Str, Fmt, format, print, ok, err, panic, LITERAL } from "@rydshift/mirror";
+import { I32, Str, Fmt, format, print, ok, err, panicLiteral } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, OrderingType } from "@rydshift/mirror";
 export type TestClass = {
 	value: number;
@@ -58,7 +58,7 @@ export const TestClass = {
 			matched = true;
 			return err(e);
 		}
-		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 };
 export function testConstructorCalls(): TestClass {
@@ -100,7 +100,7 @@ export function testVoidResult(): string {
 		v = format(v2);
 		return v;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testValueResult(): string {
 	const instance: TestClass = TestClass.make(25);
@@ -148,7 +148,7 @@ export function testValueResult(): string {
 		v3 = format(v4);
 		return v3;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testResultChain(): string {
 	let instance: TestClass = TestClass.make(-5);
@@ -179,7 +179,7 @@ export function testResultChain(): string {
 		v = format(v2);
 		return v;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function main(): undefined {
 	const testInstance: TestClass = testConstructorCalls();

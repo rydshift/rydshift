@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, Usize, Bool, Char, Str, Fmt, format, print, Vec, panic, LITERAL, unwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, BTreeMap, BTreeSet, VecDeque, RangeToInclusive, Iter, Bound } from "@rydshift/mirror";
+import { U8, Usize, Bool, Char, Str, Fmt, format, print, Vec, panicLiteral, unwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, BTreeMap, BTreeSet, VecDeque, RangeToInclusive, Iter, Bound } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, RangeBoundsRecord } from "@rydshift/mirror";
 function described(bound: Bound<number>): string {
 	let matched: boolean = false;
@@ -51,7 +51,7 @@ function described(bound: Bound<number>): string {
 		matched = true;
 		return Fmt.display("open", Str.Display.fmt);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function ends<R>(range: R, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): [string, string] {
 	return [described(dictionary1.startBound(range)), described(dictionary1.endBound(range))] satisfies [string, string];

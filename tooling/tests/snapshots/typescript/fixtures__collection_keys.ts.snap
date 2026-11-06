@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U8, U32, Usize, Bool, Char, Str, Fmt, Formatter, print, Vec, some, panic, LITERAL, Option, Tuple, RangeFrom, Ordering, HashMap, HashSet, BTreeMap, BTreeSet, Iter, RandomState } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, Bool, Char, Str, Fmt, Formatter, print, Vec, some, panicLiteral, Option, Tuple, RangeFrom, Ordering, HashMap, HashSet, BTreeMap, BTreeSet, Iter, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 type Suit = "Clubs" | "Hearts";
 export function fmt(self: Suit, f: Formatter): Result<undefined, FmtError> {
@@ -17,7 +17,7 @@ export function fmt(self: Suit, f: Formatter): Result<undefined, FmtError> {
 		v = "Hearts";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -117,7 +117,7 @@ export function cmp2(self: Card, other: Card): OrderingType {
 		matched = true;
 		return cmp3;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl17 = { cmp: (arg0: Card, arg1: Card) => {
 	return cmp2(arg0, arg1);

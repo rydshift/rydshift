@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, panic, LITERAL, unwinding, RangeFull, Iter, Cow } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, panicLiteral, unwinding, RangeFull, Iter, Cow } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 function dropGlue0(value: Loud): void {
 	drop(value);
@@ -161,7 +161,7 @@ export function kind<
 		matched = true;
 		return "owned";
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function shown<
 	B,

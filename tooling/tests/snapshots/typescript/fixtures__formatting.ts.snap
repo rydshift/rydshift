@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, F64, Char, Str, Fmt, Formatter, format, print, eprint, Vec, some, err, panic, panicArguments, LITERAL, Option, Result, Tuple, ref, FmtError } from "@rydshift/mirror";
+import { I32, U8, F64, Char, Str, Fmt, Formatter, format, print, eprint, Vec, some, err, panicArguments, panicLiteral, Option, Result, Tuple, ref, FmtError, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 export type Person = {
 	name: string;
@@ -38,7 +38,7 @@ export function fmt2(self: Status, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Fmt.debugStructFieldsFinish(f, "Failed", ["code"], [__self0_2], [I32.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl1 = { fmt: (arg0: Status, arg1: Formatter) => {
 	return fmt2(arg0, arg1);
@@ -109,7 +109,7 @@ export function panicCaseFormattedMessage(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v);
+	panicArguments(v, Location.at("fixtures/src/formatting.rs", 28, 5));
 }
 export function main(): undefined {
 	let v!: Arguments;

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, F64, Bool, Str, Fmt, format, print, some, ok, err, panic, LITERAL, Result } from "@rydshift/mirror";
+import { I32, U32, Usize, F64, Bool, Str, Fmt, format, print, some, ok, err, panicLiteral, Result } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
 export function calculateUserScore(basePoints: number, bonusMultiplier: number, timeFactor: number): number {
 	const calculatedBonus: number = I32.cast(F64.Mul.mul(F64.Mul.mul(basePoints, bonusMultiplier), timeFactor), "f64");
@@ -165,7 +165,7 @@ export const UserAccount = {
 			v = 3;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const multiplier: number = v;
 		return I32.cast(F64.Mul.mul(basePoints, multiplier), "f64");
@@ -191,7 +191,7 @@ export const UserAccount = {
 			v = false;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const canUpgrade: boolean = v;
 		if (canUpgrade) {
@@ -834,7 +834,7 @@ export function main(): undefined {
 		print(v22);
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const invalidRegistration: UserRegistrationData = {
 		preferredUsername: Fmt.display("ab", Str.Display.fmt),
@@ -1040,7 +1040,7 @@ export function main(): undefined {
 			v24 = v29;
 		}
 		if (!matched2) {
-			v24 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v24 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const description: string = v24;
 		let v31!: Arguments;
@@ -1085,7 +1085,7 @@ export function main(): undefined {
 			v32 = "pending";
 		}
 		if (!matched3) {
-			v32 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v32 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const label: string = v32;
 		let v33!: Arguments;
@@ -1228,7 +1228,7 @@ export function main(): undefined {
 				v39 = "admin";
 			}
 			if (!matched5) {
-				v39 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+				v39 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			const kind: string = v39;
 			let v40!: string;
@@ -1347,7 +1347,7 @@ export function main(): undefined {
 			v34 = v42;
 		}
 		if (!matched4) {
-			v34 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v34 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const label2: string = v34;
 		let v44!: Arguments;

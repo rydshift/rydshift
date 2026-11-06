@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Str, Fmt, Formatter, format, print, ok, err, panic, LITERAL, Result, Unit, ref, FmtError } from "@rydshift/mirror";
+import { Str, Fmt, Formatter, format, print, ok, err, panicLiteral, Result, Unit, ref, FmtError } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 type Failing = {};
 export function fmt(self: Failing, f: Formatter): Result<undefined, FmtError> {
@@ -114,7 +114,7 @@ export function main(): undefined {
 		print(Fmt.compose(["never printed\n"], [], []));
 		return;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function panicCaseFormat(): undefined {
 	let v!: string;

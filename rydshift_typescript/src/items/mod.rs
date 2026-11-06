@@ -361,6 +361,11 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             &mut params,
         );
         params.extend(self.bind_layouts(function.symbol));
+        // A `#[track_caller]` function is handed its caller's location, before the glue a caller
+        // may leave out.
+        if function.caller.tracks() {
+            params.push(self.caller_param());
+        }
         params.extend(self.bind_parameter_glue(parent, &function.generics));
         let body = self.bind_parameters(parameters, || {
             self.expression_into(&function_body.value, &Dest::Return);

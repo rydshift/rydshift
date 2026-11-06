@@ -1,4 +1,6 @@
 import { abort, ProcessAbort, ProcessExit, writeStderr } from "../io/io.ts";
+import { drop as dropClosure } from "./closure.ts";
+import type { Location } from "./location.ts";
 
 /**
  * What a panic carries, as Rust's payload is chosen: the message of a `panic!` that formats
@@ -52,21 +54,92 @@ export function abortImmediatelyOnPanic(): undefined {
 }
 
 /**
- * A panic of `message`, which Rust's hook reports as it begins, in a program's main thread, so a
- * panic `catch_unwind` stops is reported too.
+ * A panic of `message`, begun at `location`, which the panic hook is handed as it begins: Rust's
+ * default hook reports it in a program's main thread, so a panic `catch_unwind` stops is
+ * reported too, and a hook of the program's runs wherever it panics.
  */
-export function panic(message: string, payload: PanicPayload = FORMATTED, hook: Hook = "report"): never {
+export function panic(message: string, payload: PanicPayload = FORMATTED, hook: Hook = "report", location?: Location): never {
 	const reports = hook === "report";
 	switch (strategy) {
 		case "unwind":
-			if (reports && reporting) writeStderr(panicReport(message));
+			if (reports) runHook(new PanicHookInfo(message, payload, location), reporting);
 			throw new RustPanic(message, payload);
 		case "abort":
-			if (reports) writeStderr(panicReport(message));
+			if (reports) runHook(new PanicHookInfo(message, payload, location), true);
 			return abort();
 		case "immediate-abort":
 			return abort();
 	}
+}
+
+/** A panic of `message`, a `&'static str` that is its payload, begun at `location`. */
+export function panicLiteral(message: string, location?: Location): never {
+	return panic(message, LITERAL, "report", location);
+}
+
+/** A panic of `message`, a `String` that is its payload, begun at `location`. */
+export function panicFormatted(message: string, location?: Location): never {
+	return panic(message, FORMATTED, "report", location);
+}
+
+/** `std::panic::PanicHookInfo`: what a panic hook is handed of the panic that began. */
+export class PanicHookInfo {
+	constructor(
+		readonly message: string,
+		readonly payload: PanicPayload,
+		readonly location: Location | undefined,
+	) {}
+}
+
+/** A panic hook of the program's: what `set_hook` is handed. */
+export type PanicHook = (info: PanicHookInfo) => undefined;
+
+/** The hook `set_hook` installed, or none for Rust's default one. */
+let installed: PanicHook | null = null;
+
+/** Whether a hook runs, which a panic out of it aborts. */
+let hooking = false;
+
+/** Rust's default hook: the report of a panic, where the program's main thread reports them. */
+const defaultHook: PanicHook = (info) => {
+	if (reporting) writeStderr(panicReport(info.message));
+	return undefined;
+};
+
+/** Runs the installed hook, or the default one where `reports`, handed `info`. */
+function runHook(info: PanicHookInfo, reports: boolean): undefined {
+	if (hooking) {
+		writeStderr("thread panicked while processing panic. aborting.\n");
+		abort();
+	}
+	if (installed === null) {
+		if (reports) writeStderr(panicReport(info.message));
+		return undefined;
+	}
+	hooking = true;
+	try {
+		installed(info);
+	} finally {
+		hooking = false;
+	}
+	return undefined;
+}
+
+/** `panic::set_hook`, which a thread that is panicking may not call: drops the hook it replaces. */
+export function setHook(hook: PanicHook, location?: Location): undefined {
+	if (panicking()) panic("cannot modify the panic hook from a panicking thread", LITERAL, "report", location);
+	const replaced = installed;
+	installed = hook === defaultHook ? null : hook;
+	dropClosure(replaced);
+	return undefined;
+}
+
+/** `panic::take_hook`: the installed hook, or the default one, leaving the default installed. */
+export function takeHook(location?: Location): PanicHook {
+	if (panicking()) panic("cannot modify the panic hook from a panicking thread", LITERAL, "report", location);
+	const taken = installed ?? defaultHook;
+	installed = null;
+	return taken;
 }
 
 /** Whether panics are reported as Rust's default hook reports them: in a program's main thread. */

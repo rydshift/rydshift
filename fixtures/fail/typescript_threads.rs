@@ -1,7 +1,6 @@
 //@ backend: typescript
-// What waits on or reaches across threads, and the hook that reports a panic, is not
-// translated to TypeScript: each is an error where it is used, and a type of one where it is
-// declared. A function that runs a thread is set aside for an island instead (`threads.rs`).
+// What waits on or reaches across threads is not translated to TypeScript: each is an error
+// where it is used, and a type of one where it is declared. A function that runs a thread is set aside for an island instead (`threads.rs`).
 // A thread-local is the one thread's static, but for one whose value has a destructor, which
 // Rust runs as the thread ends, and on the main thread only where the platform does at exit.
 
@@ -42,7 +41,3 @@ pub fn channel() {
     //~^ ERROR rydshift: the TypeScript back end does not translate the channels of `std::sync::mpsc`
 }
 
-pub fn hooked() {
-    std::panic::set_hook(Box::new(|_| {}));
-    //~^ ERROR rydshift: the TypeScript back end does not translate panic hooks
-}

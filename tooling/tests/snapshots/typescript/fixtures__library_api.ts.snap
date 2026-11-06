@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U32, Str, Fmt, Formatter, format, print, Vec, some, panic, LITERAL, unwinding, Result, deref, Mutex, MutexGuard, PoisonError, Iter } from "@rydshift/mirror";
+import { I32, Isize, U32, Str, Fmt, Formatter, format, print, Vec, some, panicLiteral, unwinding, Result, deref, Mutex, MutexGuard, PoisonError, Iter } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, FmtError, SortLayout } from "@rydshift/mirror";
 function dropGlue0(value: PoisonError<MutexGuard<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
@@ -130,7 +130,7 @@ export function fmt3(self: Shape, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Formatter.writeStr(f, "Empty");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl6 = { fmt: (arg0: Shape, arg1: Formatter) => {
 	return fmt3(arg0, arg1);
@@ -192,7 +192,7 @@ export function eq2(self: Shape, other: Shape): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		b = v;
 	}
@@ -239,7 +239,7 @@ export function area(self: Shape): number {
 		matched = true;
 		return 0;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl12 = {
 	area: (arg0: Shape) => {

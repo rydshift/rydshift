@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U32, Usize, Bool, Str, Fmt, Closure, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, HashMap, HashSet, Iter, RandomState } from "@rydshift/mirror";
+import { U8, U32, Usize, Bool, Str, Fmt, Closure, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Entry, Hasher, Remade } from "@rydshift/mirror";
 function dropGlue0(value: Key): void {
 	drop(value);
@@ -96,7 +96,7 @@ function hashed(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v);
+		panicArguments(v, Location.at("fixtures/src/hash_growth.rs", 23, 13));
 	}
 }
 function reset(): undefined {

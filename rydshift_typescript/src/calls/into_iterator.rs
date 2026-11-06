@@ -59,6 +59,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     item,
                     impls: &[],
                     layouts: None,
+                    caller: None,
                 },
                 &[&operand],
                 iterator,

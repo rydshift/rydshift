@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, U8, U32, Usize, Str, Fmt, print, Vec, some, unwrapSome, panic, LITERAL, Option, Unit, HashMap, BTreeMap, VecDeque, Iter } from "@rydshift/mirror";
+import { I8, U8, U32, Usize, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Unit, HashMap, BTreeMap, VecDeque, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, RandomState } from "@rydshift/mirror";
 export function main(): undefined {
 	let scores: HashMap<string, Option<number>, RandomState> = HashMap.new(Str.Hash, Str.PartialEq, {
@@ -129,7 +129,7 @@ export function main(): undefined {
 			print(v3);
 		}
 		if (!matched) {
-			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let v4!: Arguments;

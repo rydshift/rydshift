@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Bool, Str, Fmt, Closure, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, Ordering, BTreeMap, BTreeSet, Iter } from "@rydshift/mirror";
+import { U32, Usize, Bool, Str, Fmt, Closure, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, Ordering, BTreeMap, BTreeSet, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, OrderingType, FmtError, BTreeEntry, Remade } from "@rydshift/mirror";
 function dropGlue0(value: Key): void {
 	drop(value);
@@ -125,7 +125,7 @@ export function cmp(self: Key, other: Key): OrderingType {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2);
+		panicArguments(v2, Location.at("fixtures/src/btree_order.rs", 61, 13));
 	}
 	return U32.Ord.cmp(self.key, other.key);
 }

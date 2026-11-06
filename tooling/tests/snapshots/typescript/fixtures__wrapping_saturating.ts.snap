@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I16, I32, I64, U8, U16, U32, U64, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, panic, LITERAL, unwinding, Option, ref, Ordering, HashMap, HashSet, Iter, RandomState } from "@rydshift/mirror";
+import { I8, I16, I32, I64, U8, U16, U32, U64, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, panicLiteral, unwinding, Option, ref, Ordering, HashMap, HashSet, Iter, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 type Counters = {
 	turns: number;
@@ -57,7 +57,7 @@ export function cmp(self: Counters, other: Counters): OrderingType {
 		matched = true;
 		return cmp2;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl8 = { cmp: (arg0: Counters, arg1: Counters) => {
 	return cmp(arg0, arg1);
@@ -640,7 +640,7 @@ function wrapping(): undefined {
 		print(v13);
 		return;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function saturating(): undefined {
 	const big: number = 120;

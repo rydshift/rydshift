@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Isize, U8, U16, U32, U64, Usize, Bool, Fmt, Formatter, print, Vec, some, unwrapSome, panic, LITERAL, unwinding, continued, continueUnwinding, Option, Tuple, deref, Cell, Ordering, Iter, Layouts } from "@rydshift/mirror";
+import { Isize, U8, U16, U32, U64, Usize, Bool, Fmt, Formatter, print, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, deref, Cell, Ordering, Iter, Layouts } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, SortLayout, ArrayIter, MapIter, EnumerateIter } from "@rydshift/mirror";
 function dropGlue0<
 	K,
@@ -432,7 +432,7 @@ export function partialCmp4<T>(self: Tagged<T>, other: Tagged<T>, dictionary1: {
 		matched = true;
 		return cmp6;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function impl27<T>(dictionary1: {
 	readonly partialCmp: (left: T, right: T) => Option<OrderingType>;
@@ -464,7 +464,7 @@ export function cmp4<T>(self: Tagged<T>, other: Tagged<T>, dictionary1: {
 		matched = true;
 		return cmp6;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function impl28<T>(dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
@@ -511,7 +511,7 @@ export function fmt5<
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Right", [__self0_2, __self1], [dictionary3, U8.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function impl29<
 	L,
@@ -583,7 +583,7 @@ export function clone5<
 			1: s
 		} satisfies Either<L, R>) as Either<L, R>;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function impl30<
 	L,
@@ -632,10 +632,10 @@ export function eq5<
 		}
 		if (!matched && true) {
 			matched = true;
-			v = panic("internal error: entered unreachable code", LITERAL);
+			v = panicLiteral("internal error: entered unreachable code");
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		b = v;
 	}
@@ -703,7 +703,7 @@ export function partialCmp5<
 			matched2 = true;
 			return cmp6;
 		}
-		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	if (!matched && true) {
 		matched = true;
@@ -712,7 +712,7 @@ export function partialCmp5<
 		const enum_2: Either<L, R> = other;
 		return Isize.PartialOrd.partialCmp(s, enum_2.tag === "Left" ? 0 : 1);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function impl34<
 	L,
@@ -774,7 +774,7 @@ export function cmp5<
 			matched2 = true;
 			return cmp6;
 		}
-		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	if (!matched && true) {
 		matched = true;
@@ -783,7 +783,7 @@ export function cmp5<
 		const enum_2: Either<L, R> = other;
 		return Isize.Ord.cmp(s, enum_2.tag === "Left" ? 0 : 1);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function impl35<
 	L,

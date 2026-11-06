@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, Usize, Char, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Cell, BinaryHeap, Iter } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, Char, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Cell, BinaryHeap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
 function dropGlue1(value: Rc<Cell<number>>): void {
 	Rc.drop(value);
@@ -523,7 +523,7 @@ export const impl13 = { partialCmp: (arg0: Counted, arg1: Counted) => {
 export function cmp3(self: Counted, other: Counted): OrderingType {
 	const left: number = Cell.get(self.budget.value);
 	if (U32.PartialEq.eq(left, 0)) {
-		panicArguments(Fmt.compose(["out of comparisons"], [], []));
+		panicArguments(Fmt.compose(["out of comparisons"], [], []), Location.at("fixtures/src/heap_order.rs", 128, 13));
 	}
 	Cell.set(self.budget.value, U32.sub(left, 1));
 	return U32.Ord.cmp(self.value, other.value);

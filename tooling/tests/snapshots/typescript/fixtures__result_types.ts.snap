@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, format, print, Vec, some, ok, err, panic, LITERAL, Result, Tuple, Iter } from "@rydshift/mirror";
+import { I32, Usize, Bool, Str, Fmt, format, print, Vec, some, ok, err, panicLiteral, Result, Tuple, Iter } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
 export function testBasicIfLetOk(result: Result<number, string>): string {
 	let value!: number;
@@ -95,7 +95,7 @@ export function testMatchResultSimple(result: Result<string, string>): string {
 		v3 = format(v4);
 		return v3;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testMatchResultWithGuards(result: Result<number, string>): string {
 	let matched: boolean = false;
@@ -164,7 +164,7 @@ export function testMatchResultWithGuards(result: Result<number, string>): strin
 		v3 = format(v4);
 		return v3;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testNestedResult(result: Result<Result<number, string>, string>): string {
 	let matched: boolean = false;
@@ -231,7 +231,7 @@ export function testNestedResult(result: Result<Result<number, string>, string>)
 		v5 = format(v6);
 		return v5;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testResultWithTuple(result: Result<[number, string], number>): string {
 	let matched: boolean = false;
@@ -292,7 +292,7 @@ export function testResultWithTuple(result: Result<[number, string], number>): s
 		v3 = format(v4);
 		return v3;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testResultWithStruct(result: Result<User, string>): string {
 	let matched: boolean = false;
@@ -353,7 +353,7 @@ export function testResultWithStruct(result: Result<User, string>): string {
 		v3 = format(v4);
 		return v3;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export type User = {
 	name: string;
@@ -429,7 +429,7 @@ export function testResultParameterDestructuringOk(result: Result<number, string
 		matched = true;
 		return 0;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testResultParameterDestructuringErr(result: Result<number, string>): string {
 	let matched: boolean = false;
@@ -458,7 +458,7 @@ export function testResultParameterDestructuringErr(result: Result<number, strin
 		v = format(v2);
 		return v;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testResultUnwrapOr(result: Result<number, string>): number {
 	return Result.unwrapOr(result, 0);
@@ -475,7 +475,7 @@ export function testResultMapLike(result: Result<string, string>): Result<number
 		matched = true;
 		return err(e);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testResultAndThenLike(result: Result<number, string>): Result<string, string> {
 	let matched: boolean = false;
@@ -512,7 +512,7 @@ export function testResultAndThenLike(result: Result<number, string>): Result<st
 		matched = true;
 		return err(e);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testResultWithOption(result: Result<Option<number>, string>): string {
 	let matched: boolean = false;
@@ -562,7 +562,7 @@ export function testResultWithOption(result: Result<Option<number>, string>): st
 		v3 = format(v4);
 		return v3;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testMultipleResultMatch(first: Result<number, string>, second: Result<number, string>): string {
 	let patternValue: [Result<number, string>, Result<number, string>] = [first, second] satisfies [Result<number, string>, Result<number, string>];
@@ -711,7 +711,7 @@ export function testMultipleResultMatch(first: Result<number, string>, second: R
 		v7 = format(v8);
 		return v7;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testResultIsOkErr(result: Result<number, string>): [boolean, boolean] {
 	const isOk: boolean = Result.isOk(result);
@@ -815,7 +815,7 @@ export function testResultWithCustomTypes(result: Result<SuccessData, ErrorData>
 		v3 = format(v4);
 		return v3;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export type SuccessData = {
 	value: number;

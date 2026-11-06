@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, Bool, Str, Fmt, print, Vec, some, panic, LITERAL, Option, Result, Tuple, RangeInclusive, Range, Ordering, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Str, Fmt, print, Vec, some, panicLiteral, Option, Result, Tuple, RangeInclusive, Range, Ordering, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 export type Key = {
 	group: number;
@@ -50,7 +50,7 @@ export function cmp(self: Key, other: Key): OrderingType {
 		matched = true;
 		return cmp2;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl6 = { cmp: (arg0: Key, arg1: Key) => {
 	return cmp(arg0, arg1);

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, U64, Str, Fmt, Formatter, Dyn, format, print, Vec, some, ok, err, panic, panicArguments, LITERAL, unwinding, Option, Result, Tuple, Unit, ParseIntError, Ordering, HashMap, BTreeMap, Reverse, Iter } from "@rydshift/mirror";
+import { U32, U64, Str, Fmt, Formatter, Dyn, format, print, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, ParseIntError, Ordering, HashMap, BTreeMap, Reverse, Iter, Location } from "@rydshift/mirror";
 import type { ErrorVtable, Arguments, Argument, Ref, OrderingType, FmtError, RandomState } from "@rydshift/mirror";
 function dropGlue0(value: Result<bigint, Dyn<ErrorVtable>>): void {
 	if (value.ok) {} else {
@@ -170,7 +170,7 @@ export function fmt5(self: InventoryError, f: Formatter): Result<undefined, FmtE
 		matched = true;
 		return Formatter.writeStr(f, "EmptyOrder");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl6 = { fmt: (arg0: InventoryError, arg1: Formatter) => {
 	return fmt5(arg0, arg1);
@@ -209,7 +209,7 @@ export function clone3(self: InventoryError): InventoryError {
 		matched = true;
 		return ({ tag: "EmptyOrder" } satisfies InventoryError) as InventoryError;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl7 = { clone: (arg0: InventoryError) => {
 	return clone3(arg0);
@@ -319,7 +319,7 @@ export function fmt6(self: InventoryError, formatter: Formatter): Result<undefin
 		matched = true;
 		return Formatter.writeFmt(formatter, Fmt.compose(["order contains no items"], [], []));
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl8 = { fmt: (arg0: InventoryError, arg1: Formatter) => {
 	return fmt6(arg0, arg1);
@@ -346,7 +346,7 @@ export function fmt7(self: AppError, f: Formatter): Result<undefined, FmtError> 
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "InvalidInput", [__self0_2], [Str.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl10 = { fmt: (arg0: AppError, arg1: Formatter) => {
 	return fmt7(arg0, arg1);
@@ -393,7 +393,7 @@ export function fmt8(self: AppError, formatter: Formatter): Result<undefined, Fm
 		}]);
 		return Formatter.writeFmt(s2, v2);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl11 = { fmt: (arg0: AppError, arg1: Formatter) => {
 	return fmt8(arg0, arg1);
@@ -418,7 +418,7 @@ export function source(self: AppError): Option<Dyn<ErrorVtable>> {
 		matched = true;
 		return null;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl12 = { source: (arg0: AppError) => {
 	return source(arg0);
@@ -1190,5 +1190,5 @@ export function panicCaseDuplicateSku(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v);
+	panicArguments(v, Location.at("fixtures/src/program_inventory.rs", 297, 5));
 }

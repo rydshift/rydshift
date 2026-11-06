@@ -14,6 +14,7 @@ mod operands;
 mod places;
 pub(crate) mod properties;
 mod ranges;
+mod trait_calls;
 mod tries;
 mod values;
 
@@ -216,8 +217,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 callee,
                 arguments,
                 receiver,
-                ..
-            } => self.call_value(callee, arguments, *receiver, &expression.ty),
+                caller,
+            } => self.call_value(
+                callee,
+                arguments,
+                *receiver,
+                *caller,
+                &expression.ty,
+                expression.span,
+            ),
             ExpressionKind::Closure {
                 kind,
                 params,

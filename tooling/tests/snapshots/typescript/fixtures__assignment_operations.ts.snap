@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, F64, Str, Fmt, format, print, Vec, some, panic, LITERAL, Iter } from "@rydshift/mirror";
+import { I32, Usize, F64, Str, Fmt, format, print, Vec, some, panicLiteral, Iter } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, OrderingType } from "@rydshift/mirror";
 export function testAssignmentOperators(counterValue: number, incrementAmount: number): number {
 	let totalScore: number = 0;
@@ -78,7 +78,7 @@ export const CalculationState = {
 			self.currentValue = value;
 		}
 		if (!matched) {
-			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const value2: Option<number> = some(previousValue);
 		self.lastResult = value2;

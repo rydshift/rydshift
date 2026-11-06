@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, F64, Char, Str, Fmt, Destructor, format, print, Vec, panic, LITERAL, unwinding, continued, continueUnwinding, Range, fieldRef, RefRecord, Reverse, Iter } from "@rydshift/mirror";
+import { I32, U8, U32, F64, Char, Str, Fmt, Destructor, format, print, Vec, panicLiteral, unwinding, continued, continueUnwinding, Range, fieldRef, RefRecord, Reverse, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
 function dropGlue0<T>(value: Guard<T>, drop0?: (value: T) => void): void {
 	let failure!: unknown;
@@ -268,7 +268,7 @@ export function drop_3<T>(self: Slot<T>, dictionary1: {
 		print(v);
 		return;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export type Holder<T> = {
 	fixed: Guard<number>;

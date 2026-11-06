@@ -19,7 +19,10 @@ export {
 	indexRef,
 	isRef,
 	LITERAL,
+	Location,
 	panic,
+	panicFormatted,
+	panicLiteral,
 	ref,
 	REF_BRAND,
 	RefRecord,
@@ -31,6 +34,8 @@ export {
 	unwinding,
 } from "./lang/index.ts";
 export type {
+	PanicHook,
+	PanicHookInfo,
 	Binary,
 	Clone,
 	Debug,

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Fmt, print, Vec, panicArguments, unwinding, Iter } from "@rydshift/mirror";
+import { U32, Usize, Fmt, print, Vec, panicArguments, unwinding, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, StepByIter } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -39,7 +39,7 @@ export function drop(self: Noisy): undefined {
 }
 export function clone(self: Noisy): Noisy {
 	if (U32.PartialEq.eq(self[0], 0)) {
-		panicArguments(Fmt.compose(["no clone of 0"], [], []));
+		panicArguments(Fmt.compose(["no clone of 0"], [], []), Location.at("fixtures/src/clone_drops.rs", 15, 13));
 	}
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];

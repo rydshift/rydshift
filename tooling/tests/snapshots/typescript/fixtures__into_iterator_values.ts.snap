@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Tuple, Range, deref, HashMap, BTreeMap, BTreeSet, VecDeque, Iter, RandomState } from "@rydshift/mirror";
+import { I32, U32, Usize, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Tuple, Range, deref, HashMap, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter, MapIter, ChainIter } from "@rydshift/mirror";
 function dropGlue0(value: Books): void {
 	drop_2(value);
@@ -1283,7 +1283,7 @@ type Failing = {
 };
 export function next3(self: Failing): Option<number> {
 	if (!!self.given) {
-		panicArguments(Fmt.compose(["no second value"], [], []));
+		panicArguments(Fmt.compose(["no second value"], [], []), Location.at("fixtures/src/into_iterator_values.rs", 165, 9));
 	}
 	self.given = true;
 	return some(1);

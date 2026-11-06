@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Str, Fmt, Formatter, Dyn, format, print, Vec, ok, err, panic, LITERAL, unwinding, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Iter } from "@rydshift/mirror";
+import { I32, U32, Usize, Str, Fmt, Formatter, Dyn, format, print, Vec, ok, err, panicLiteral, unwinding, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Iter } from "@rydshift/mirror";
 import type { ErrorVtable, Option, Result, Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
 function dropGlue0(value: Person): void {
 	drop(value);
@@ -1600,7 +1600,7 @@ function boxedErrors(): undefined {
 			}
 		}
 		if (!matched) {
-			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	return;

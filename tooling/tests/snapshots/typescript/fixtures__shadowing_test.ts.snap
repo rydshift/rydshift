@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Fmt, print, some, panic, LITERAL, Result, ParseIntError } from "@rydshift/mirror";
+import { I32, Fmt, print, some, panicLiteral, Result, ParseIntError } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 export function basicShadow(): number {
 	const x: number = 5;
@@ -65,7 +65,7 @@ export function matchShadow(opt: Option<number>): number {
 		matched = true;
 		return x;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function runTests(): undefined {
 	let v!: Arguments;

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U8, U16, U32, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, some, ok, err, panic, LITERAL, Option, Result, Tuple, ref, ParseIntError, Ordering, HashMap, HashSet, BTreeMap, Iter } from "@rydshift/mirror";
+import { I32, Isize, U8, U16, U32, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, some, ok, err, panicLiteral, Option, Result, Tuple, ref, ParseIntError, Ordering, HashMap, HashSet, BTreeMap, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, TryFromIntError, OrderingType, FmtError, Hasher, RandomState } from "@rydshift/mirror";
 type Meters = {
 	0: number;
@@ -349,14 +349,14 @@ export function cmp2(self: Version, other: Version): OrderingType {
 			matched2 = true;
 			return cmp4;
 		}
-		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let cmp5!: OrderingType;
 	if (!matched && (cmp5 = patternValue, true)) {
 		matched = true;
 		return cmp5;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl34 = { cmp: (arg0: Version, arg1: Version) => {
 	return cmp2(arg0, arg1);
@@ -387,7 +387,7 @@ export function fmt6(self: Stability, f: Formatter): Result<undefined, FmtError>
 		v = "Deprecated";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return Formatter.writeStr(s, v);
 }

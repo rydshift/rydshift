@@ -600,13 +600,18 @@ export class RecordIter<I, T> extends Iter<T> {
   override len(): number {
     return this.record.len === undefined ? super.len() : this.record.len(this.iterator);
   }
-  /** The iterator's own `count`, which takes it, or Rust's. */
+  /**
+   * The iterator's own `count`, which takes it, or Rust's. One of the runtime's is its own
+   * record of it, as `Repeat`'s, which panics.
+   */
   override count(dropItem?: (value: T) => void): number {
-    return this.record.count === undefined ? super.count(dropItem) : this.record.count(this.iterator);
+    if (this.record.count !== undefined) return this.record.count(this.iterator);
+    return this.iterator instanceof Iter ? this.iterator.count(dropItem) : super.count(dropItem);
   }
-  /** The iterator's own `last`, which takes it, or Rust's. */
+  /** The iterator's own `last`, which takes it, or Rust's: one of the runtime's is its own. */
   override last(dropItem?: (value: T) => void): Option<T> {
-    return this.record.last === undefined ? super.last(dropItem) : this.record.last(this.iterator);
+    if (this.record.last !== undefined) return this.record.last(this.iterator);
+    return this.iterator instanceof Iter ? this.iterator.last(dropItem) : super.last(dropItem);
   }
   /** The iterator's own `fold`, which takes it, or Rust's. */
   override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
@@ -854,6 +859,24 @@ export class MapIter<T, U> extends Iter<U> {
   }
   override drop(): undefined {
     return this.source.drop();
+  }
+}
+
+/**
+ * `copied`: a map that copies each item, which counts and takes the last and the `n`th of what
+ * it copies as the iterator it copies does, as Rust's `Copied` hands each on.
+ */
+export class CopiedIter<T> extends MapIter<T, T> {
+  override count(dropItem?: (value: T) => void): number {
+    return this.source.count(dropItem);
+  }
+  override last(dropItem?: (value: T) => void): Option<T> {
+    const value = this.source.last(dropItem);
+    return isPresent(value) ? some(this.mapper(unwrapSome(value))) : null;
+  }
+  override nth(index: number, dropItem?: (value: T) => void): Option<T> {
+    const value = this.source.nth(index, dropItem);
+    return isPresent(value) ? some(this.mapper(unwrapSome(value))) : null;
   }
 }
 

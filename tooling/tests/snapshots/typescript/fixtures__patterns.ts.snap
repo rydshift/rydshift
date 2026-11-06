@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Isize, U8, Usize, Bool, Char, Str, Fmt, Formatter, format, print, Vec, some, unwrapSome, panic, LITERAL, Option, Tuple, Unit, ref } from "@rydshift/mirror";
+import { I32, Isize, U8, Usize, Bool, Char, Str, Fmt, Formatter, format, print, Vec, some, unwrapSome, panicLiteral, Option, Tuple, Unit, ref } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
 var SPECIALCell: {
 	v: number;
@@ -39,7 +39,7 @@ export function fmt(self: Shape, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Fmt.debugStructFieldsFinish(f, "Rectangle", ["width", "height"], [__self0_2, __self1], [I32.Debug, I32.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl0 = { fmt: (arg0: Shape, arg1: Formatter) => {
 	return fmt(arg0, arg1);
@@ -72,7 +72,7 @@ export function eq(self: Shape, other: Shape): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		b = v;
 	}
@@ -108,7 +108,7 @@ export function fmt2(self: Token, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Formatter.writeStr(f, "End");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl3 = { fmt: (arg0: Token, arg1: Formatter) => {
 	return fmt2(arg0, arg1);
@@ -155,7 +155,7 @@ export function optionValue(value: Option<number>): number {
 		matched = true;
 		return number_2;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function popAll(stack: number[]): number[] {
 	let output: number[] = Vec.new() satisfies number[];
@@ -187,7 +187,7 @@ export function area(shape: Shape): number {
 		matched = true;
 		return I32.mul(width, height);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function unitOption(value: Option<undefined>): string {
 	let matched: boolean = false;
@@ -199,7 +199,7 @@ export function unitOption(value: Option<undefined>): string {
 		matched = true;
 		return "none";
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function classifyNumber(value: number): string {
 	let matched: boolean = false;
@@ -230,7 +230,7 @@ export function classifyNumber(value: number): string {
 		matched = true;
 		return "other";
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function classifyChar(value: string): string {
 	let matched: boolean = false;
@@ -246,7 +246,7 @@ export function classifyChar(value: string): string {
 		matched = true;
 		return "other";
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function nested(token: Token): number {
 	let matched: boolean = false;
@@ -270,7 +270,7 @@ export function nested(token: Token): number {
 		matched = true;
 		return 0;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function personSummary(person: Person): string {
 	let name!: string;
@@ -321,7 +321,7 @@ export function sliceEnds(values: number[]): Option<[number, number]> {
 		matched = true;
 		return null;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function sliceRest(values: number[]): [number, number[]] {
 	let matched: boolean = false;
@@ -336,7 +336,7 @@ export function sliceRest(values: number[]): [number, number[]] {
 		matched = true;
 		return [0, Vec.new() satisfies number[]] satisfies [number, number[]];
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function guarded(value: number): string {
 	let matched: boolean = false;
@@ -369,7 +369,7 @@ export function guarded(value: number): string {
 		matched = true;
 		return "other";
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function nestedTuple(value: [Option<number>, Shape]): number {
 	let matched: boolean = false;
@@ -399,7 +399,7 @@ export function nestedTuple(value: [Option<number>, Shape]): number {
 		matched = true;
 		return radius2;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function ifLetElse(value: Option<number>): number {
 	let number_!: number;
@@ -443,7 +443,7 @@ export function refBindings(value: Option<string>): [number, string] {
 		v = 0;
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const length: number = v;
 	let text2!: Ref<string>;
@@ -1016,7 +1016,7 @@ export function main(): undefined {
 		v20 = false;
 	}
 	if (!matched) {
-		v20 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		v20 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const args37: [boolean] = [v20] satisfies [boolean];
 	const args38: Argument[] = [Fmt.arg(args37[0], Bool.Debug.fmt)] satisfies Argument[];
@@ -1049,7 +1049,7 @@ export function main(): undefined {
 		v22 = false;
 	}
 	if (!matched2) {
-		v22 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		v22 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const args39: [boolean] = [v22] satisfies [boolean];
 	const args40: Argument[] = [Fmt.arg(args39[0], Bool.Debug.fmt)] satisfies Argument[];

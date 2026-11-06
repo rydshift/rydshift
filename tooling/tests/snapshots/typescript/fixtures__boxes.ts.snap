@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, panic, panicArguments, LITERAL, unwinding, continued, continueUnwinding, Option, Tuple, Ordering, Iter } from "@rydshift/mirror";
+import { I32, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, Ordering, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
 function dropGlue1(value: Noisy): void {
 	drop(value);
@@ -44,7 +44,7 @@ export function fmt(self: List, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Formatter.writeStr(f, "Nil");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl0 = { fmt: (arg0: List, arg1: Formatter) => {
 	return fmt(arg0, arg1);
@@ -73,7 +73,7 @@ function sum(list2: List): number {
 		matched = true;
 		return 0;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 type Tree = {
 	value: number;
@@ -150,7 +150,7 @@ function insert(tree: Option<Tree>, value: number): Option<Tree> {
 			right: right2
 		} satisfies Tree);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function inOrder(tree: Option<Tree>, into: number[]): undefined {
 	let node!: Tree;
@@ -627,7 +627,7 @@ export function panicCaseBoxedValueDroppedWhileUnwinding(): undefined {
 					precision: null,
 					debugHex: null
 				}]);
-				panicArguments(v);
+				panicArguments(v, Location.at("fixtures/src/boxes.rs", 141, 9));
 			}
 		} catch (thrown) {
 			unwound = true;

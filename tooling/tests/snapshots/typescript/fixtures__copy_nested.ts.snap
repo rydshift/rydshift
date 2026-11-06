@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Fmt, Formatter, print, Vec, ok, err, panic, LITERAL, unwinding, Result, Tuple, ref, fieldRef, deref, assignThrough } from "@rydshift/mirror";
+import { I32, Fmt, Formatter, print, Vec, ok, err, panicLiteral, unwinding, Result, Tuple, ref, fieldRef, deref, assignThrough } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 function dropGlue0<T>(value: [T, number], drop0?: (value: T) => void): void {
 	if (drop0 !== void 0) {
@@ -209,7 +209,7 @@ export function clone3<T>(self: Slot<T>, dictionary1: {
 			pair: Tuple.Clone<[T, T]>([dictionary1, dictionary1], [drop0, drop0]).clone(__self0_2)
 		} satisfies Slot<T>) as Slot<T>;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function impl10<T>(dictionary1: {
 	readonly clone: (value: T) => T;
@@ -271,7 +271,7 @@ export function fmt3<T>(self: Slot<T>, f: Formatter, dictionary1: {
 		matched = true;
 		return Fmt.debugStructFieldsFinish(f, "Paired", ["pair"], [__self0_2], [Tuple.Debug<[T, T]>([dictionary1, dictionary1])]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function impl12<T>(dictionary1: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
@@ -377,7 +377,7 @@ function slotTwice<T>(slot: Slot<T>, dictionary1: {
 		pair.v[1] = value3;
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const copyEnum2: Slot<T> = slot;
 	const s: Slot<T> = copyEnum2.tag === "Empty" ? { tag: "Empty" } satisfies Slot<T> : copyEnum2.tag === "Held" ? {
@@ -489,7 +489,7 @@ function outcomeTwice<T>(outcome: Result<T, [T, T]>, dictionary1: {
 		pair.v[0] = value4;
 	}
 	if (!matched) {
-		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const result2: Result<T, [T, T]> = outcome;
 	const s: Result<T, [T, T]> = result2.ok ? ok(dictionary1.Copy.clone((result2 as {

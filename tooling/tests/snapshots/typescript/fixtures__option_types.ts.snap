@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, format, print, some, unwrapSome, panic, LITERAL, Option, Tuple, ref } from "@rydshift/mirror";
+import { I32, Usize, Bool, Str, Fmt, format, print, some, unwrapSome, panicLiteral, Option, Tuple, ref } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
 export function testBasicIfLetSome(maybeNumber: Option<number>): string {
 	let value!: number;
@@ -61,7 +61,7 @@ export function testMatchOptionSimple(maybeText: Option<string>): string {
 		matched = true;
 		return Fmt.display("No text", Str.Display.fmt);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testMatchOptionWithGuard(maybeAge: Option<number>): string {
 	let matched: boolean = false;
@@ -106,7 +106,7 @@ export function testMatchOptionWithGuard(maybeAge: Option<number>): string {
 		matched = true;
 		return Fmt.display("Age unknown", Str.Display.fmt);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testNestedOption(maybeMaybeValue: Option<Option<number>>): string {
 	let matched: boolean = false;
@@ -139,7 +139,7 @@ export function testNestedOption(maybeMaybeValue: Option<Option<number>>): strin
 		matched = true;
 		return Fmt.display("Outer None", Str.Display.fmt);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testOptionTuple(maybePair: Option<[number, string]>): string {
 	let matched: boolean = false;
@@ -183,7 +183,7 @@ export function testOptionTuple(maybePair: Option<[number, string]>): string {
 		matched = true;
 		return Fmt.display("No pair", Str.Display.fmt);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testOptionInIfLetChain(first: Option<number>, second: Option<string>): string {
 	let num!: number;
@@ -255,7 +255,7 @@ export function testOptionParameterDestructuring(option: Option<number>): number
 		matched = true;
 		return 0;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testMultipleOptionMatch(first: Option<number>, second: Option<number>): string {
 	let patternValue: [Option<number>, Option<number>] = [first, second] satisfies [Option<number>, Option<number>];
@@ -342,7 +342,7 @@ export function testMultipleOptionMatch(first: Option<number>, second: Option<nu
 		matched = true;
 		return Fmt.display("No values", Str.Display.fmt);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testOptionUnwrapOr(maybeValue: Option<number>): number {
 	return Option.unwrapOr(maybeValue, 0);
@@ -386,7 +386,7 @@ export function testOptionAndThenLike(maybeNum: Option<number>): Option<string> 
 		matched = true;
 		return null;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function testOptionWithStruct(maybeUser: Option<User>): string {
 	let matched: boolean = false;
@@ -430,7 +430,7 @@ export function testOptionWithStruct(maybeUser: Option<User>): string {
 		matched = true;
 		return Fmt.display("No user", Str.Display.fmt);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export type User = {
 	name: string;
@@ -453,7 +453,7 @@ export function testOptionTakeLike(maybeValue: Ref<Option<number>>): Option<numb
 		matched = true;
 		return null;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function main(): undefined {
 	loop: for (const item of [some(42), null] satisfies Option<number>[]) {

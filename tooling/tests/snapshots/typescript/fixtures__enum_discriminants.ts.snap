@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I32, I64, Isize, U8, U16, U64, Usize, F64, Bool, Fmt, Formatter, print, Vec, Cmp, some, panic, LITERAL, Ordering, Discriminant, HashMap, HashSet, Iter, RandomState } from "@rydshift/mirror";
+import { I8, I32, I64, Isize, U8, U16, U64, Usize, F64, Bool, Fmt, Formatter, print, Vec, Cmp, some, panicLiteral, Ordering, Discriminant, HashMap, HashSet, Iter, RandomState } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
 type Shape = {
 	readonly tag: "Circle";
@@ -28,7 +28,7 @@ function size(shape: Shape): number {
 		matched = true;
 		return 0;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 type Level = "Low" | "Middle" | "High";
 export function clone(self: Level): Level {
@@ -57,7 +57,7 @@ export function fmt(self: Level, f: Formatter): Result<undefined, FmtError> {
 		v = "High";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -115,7 +115,7 @@ export function fmt2(self: Signed, f: Formatter): Result<undefined, FmtError> {
 		v = "Big";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -145,7 +145,7 @@ export function fmt3(self: Wide, f: Formatter): Result<undefined, FmtError> {
 		v = "Huge";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return Formatter.writeStr(s, v);
 }

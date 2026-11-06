@@ -2,6 +2,7 @@
 // panic's message, each failing as Rust's does when an implementation fails on its own.
 
 import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
+import type { Location } from "../lang/location.ts";
 import type { Ref } from "../lang/ref.ts";
 import type { Debug } from "../lang/traits.ts";
 import { failed, FmtError, type FmtResult, Formatter, OK_UNIT, toString, writeFmt } from "./fmt.ts";
@@ -58,9 +59,9 @@ export function format(argumentsValue: Arguments): string {
  * `panic!` of a template: its payload is a `&'static str` where the template formats nothing, as
  * `Arguments::as_str` gives one, and a `String` otherwise.
  */
-export function panicArguments(argumentsValue: Arguments): never {
+export function panicArguments(argumentsValue: Arguments, location?: Location): never {
 	const literal = argumentsValue.args.length === 0 && argumentsValue.pieces.length <= 1;
-	return panic(format(argumentsValue), literal ? LITERAL : FORMATTED);
+	return panic(format(argumentsValue), literal ? LITERAL : FORMATTED, "report", location);
 }
 
 /** `to_string` of a value by its `Display`, which panics where the implementation fails. */
@@ -77,8 +78,16 @@ export function render<T>(value: T, formatterFunction: (value: T, formatter: For
 	return toString(formatter);
 }
 
-export function assertFailed<L, R>(kind: "Eq" | "Ne" | "Match", left: L, right: R, message: Arguments | null, leftDebug: Debug<L>, rightDebug: Debug<R>): never {
+export function assertFailed<L, R>(
+	kind: "Eq" | "Ne" | "Match",
+	left: L,
+	right: R,
+	message: Arguments | null,
+	leftDebug: Debug<L>,
+	rightDebug: Debug<R>,
+	location?: Location,
+): never {
 	const operator = kind === "Eq" ? "==" : kind === "Ne" ? "!=" : "matches";
 	const detail = message === null ? "" : `: ${format(message)}`;
-	return panic(`assertion \`left ${operator} right\` failed${detail}\n  left: ${render(left, leftDebug.fmt)}\n right: ${render(right, rightDebug.fmt)}`);
+	return panic(`assertion \`left ${operator} right\` failed${detail}\n  left: ${render(left, leftDebug.fmt)}\n right: ${render(right, rightDebug.fmt)}`, FORMATTED, "report", location);
 }

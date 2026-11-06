@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U32, Usize, Bool, Str, Fmt, print, Vec, some, panic, panicArguments, LITERAL, unwinding, continued, continueUnwinding, Tuple, Range, RefRecord, Cell, Ordering, HashMap, BTreeMap, Iter, RandomState } from "@rydshift/mirror";
+import { I32, U32, Usize, Bool, Str, Fmt, print, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, RefRecord, Cell, Ordering, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 function dropGlue0(value: Fragile): void {
 	drop(value);
@@ -109,7 +109,7 @@ export function cmp(self: Fragile, other: Fragile): OrderingType {
 		matched = true;
 		return cmp2;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl5 = { cmp: (arg0: Fragile, arg1: Fragile) => {
 	return cmp(arg0, arg1);
@@ -146,7 +146,7 @@ export function clone(self: Fragile): Fragile {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2);
+		panicArguments(v2, Location.at("fixtures/src/clone_panics.rs", 31, 13));
 	}
 	return {
 		id: self.id,

@@ -74,9 +74,11 @@ impl TsCodegen<'_, '_> {
             self.push(self.js.if_stmt(condition, body, None));
         }
         let fallback = self.collect(|| {
+            // A match the type checker proved exhaustive has no site of its own to panic at.
             let unreachable = self.literal_panic(
                 self.js
                     .string("internal error: entered unreachable code: no match arm matched"),
+                None,
             );
             self.deliver(dest, unreachable, &Type::Never);
         });

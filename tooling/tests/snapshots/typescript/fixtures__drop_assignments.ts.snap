@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, Usize, Fmt, print, Vec, Mem, some, panicArguments, unwinding, continued, continueUnwinding, Option, RangeFrom, ref, deref, RefCell, BorrowRef, BorrowRefMut, HashMap, Reverse } from "@rydshift/mirror";
+import { I32, U8, Usize, Fmt, print, Vec, Mem, some, panicArguments, unwinding, continued, continueUnwinding, Option, RangeFrom, ref, deref, RefCell, BorrowRef, BorrowRefMut, HashMap, Reverse, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, RandomState } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -153,16 +153,16 @@ function at(index2: number): number {
 type Shelf = {
 	slots: Noisy[];
 };
-export function index(self: Shelf, index2: number): Noisy {
+export function index(self: Shelf, index2: number, caller0: Location): Noisy {
 	return Vec.index(self.slots, index2);
 }
 export const impl1 = {
 	index: (arg0: Shelf, arg1: number) => {
-		return index(arg0, arg1);
+		return index(arg0, arg1, Location.at("fixtures/src/drop_assignments.rs", 39, 5));
 	},
 	Output_drop: dropGlue0
 };
-export function indexMut(self: Shelf, index2: number): Noisy {
+export function indexMut(self: Shelf, index2: number, caller0: Location): Noisy {
 	let v!: Noisy;
 	let v2!: Arguments;
 	const args: [number] = [index2] satisfies [number];
@@ -183,7 +183,7 @@ export function indexMut(self: Shelf, index2: number): Noisy {
 	return v;
 }
 export const impl2 = { indexMut: (arg0: Shelf | Ref<Shelf>, arg1: number) => {
-	return indexMut(deref(arg0), arg1);
+	return indexMut(deref(arg0), arg1, Location.at("fixtures/src/drop_assignments.rs", 45, 5));
 } };
 type Holder = {
 	inner: Noisy;
@@ -253,7 +253,7 @@ export function drop_2(self: Fragile): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2);
+		panicArguments(v2, Location.at("fixtures/src/drop_assignments.rs", 73, 13));
 	}
 }
 type FragileHolder = {
@@ -388,7 +388,7 @@ function refused(value: number): Noisy {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v);
+		panicArguments(v, Location.at("fixtures/src/drop_assignments.rs", 96, 9));
 	}
 	return { 0: value } satisfies Noisy;
 }
@@ -926,7 +926,7 @@ export function main(): undefined {
 							{
 								let unwound12 = false;
 								try {
-									const place3: Noisy = indexMut(shelf, at(1));
+									const place3: Noisy = indexMut(shelf, at(1), Location.at("fixtures/src/drop_assignments.rs", 147, 10));
 									live12 = false;
 									{
 										let unwound11 = false;
@@ -961,7 +961,7 @@ export function main(): undefined {
 								}
 							}
 							let v5!: Arguments;
-							const args9: [number] = [index(shelf, 1)[0]] satisfies [number];
+							const args9: [number] = [index(shelf, 1, Location.at("fixtures/src/drop_assignments.rs", 148, 31))[0]] satisfies [number];
 							const args10: Argument[] = [Fmt.arg(args9[0], U8.Display.fmt)] satisfies Argument[];
 							v5 = Fmt.compose(["shelf ", "\n"], args10, [{
 								arg: 0,

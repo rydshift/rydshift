@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Bool, Str, Fmt, format, print, Vec, some, ok, err, panic, LITERAL, unwinding, Option, Result, Range, Ordering, Iter } from "@rydshift/mirror";
+import { U32, Usize, Bool, Str, Fmt, format, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Range, Ordering, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, ArrayIter } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -854,7 +854,7 @@ export function main(): undefined {
 										print(v17);
 									}
 									if (!matched) {
-										panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+										panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
 									const wrapped: Result<number, string>[] = Iter.collectVec(Iter.map(Vec.intoIter([1, 2] satisfies number[], void 0, "positional"), (value2: number): Result<number, string> => {
 										return ok(value2);

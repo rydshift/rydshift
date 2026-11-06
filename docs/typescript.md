@@ -95,7 +95,12 @@ it begins, as Rust's default hook does, so a panic `catch_unwind` stops is repor
 `resume_unwind` reports nothing. Each carries its payload as Rust's `Box<dyn Any + Send>` does:
 a `&'static str` where the message formats nothing, a `String` where it does, and the value
 `panic_any` or `resume_unwind` is handed, told apart by rustc's identities of `&'static str` and
-`String`, which each call is handed (`lang/unwind.ts`). Panic hooks are not translated.
+`String`, which each call is handed (`lang/unwind.ts`). A hook `set_hook` installs is handed
+each panic as it begins, with where it began (`PanicHookInfo`, `lang/panic.ts`): the program's
+own `panic!`, `panic_any` and assertions hand their location, a `#[track_caller]` function or
+closure takes its caller's as its last parameter before its glue (`caller0`, `locations.rs`),
+and `Location::caller` is that location. The runtime's own panics carry none yet, and the
+conformance description omits panic locations (`docs/panic-locations.md`).
 A vector, a string, a deque or a heap keeps no capacity: room asked for is granted, as an
 allocation that succeeds, and refused with Rust's capacity overflow where its layout cannot
 hold it (`vec/room.ts`), and reading the capacity is rejected.

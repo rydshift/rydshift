@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { at } from "../src/lang/location.ts";
 import { Formatter, toString as toStringFormatter, writeStrFormatter } from "../src/fmt/fmt.ts";
 import { panicArguments } from "../src/fmt/text.ts";
 import { owning } from "../src/lang/closure.ts";
@@ -17,6 +18,8 @@ import {
 import type { Result } from "../src/result/index.ts";
 
 const IDENTITIES = { literal: "a".repeat(32), formatted: "b".repeat(32) };
+/** Where the panics these tests begin are said to begin. */
+const HERE = at("src/lib.rs", 1, 1);
 const NUMBER = "c".repeat(32);
 
 function caught<R>(result: Result<R, PayloadObject>): PayloadObject {
@@ -64,7 +67,7 @@ describe("catch_unwind", () => {
 describe("panic_any and resume_unwind", () => {
 	it("carry the value, its identity and its glue, and a resumed payload is the same object", () => {
 		const glue = (value: number) => value;
-		const first = caught(catchUnwind(() => panicAny(7, NUMBER, IDENTITIES, glue), IDENTITIES));
+		const first = caught(catchUnwind(() => panicAny(7, NUMBER, IDENTITIES, HERE, glue), IDENTITIES));
 		expect(first.data).toBe(7);
 		expect(first.vtable.typeId).toBe(NUMBER);
 		expect(first.vtable.Any.typeId).toBe(NUMBER);
@@ -74,10 +77,10 @@ describe("panic_any and resume_unwind", () => {
 	});
 
 	it("report a value as `Box<dyn Any>` and text as itself", () => {
-		const value = catchUnwind(() => panicAny(7, NUMBER, IDENTITIES), IDENTITIES);
+		const value = catchUnwind(() => panicAny(7, NUMBER, IDENTITIES, HERE), IDENTITIES);
 		expect(value.ok).toBe(false);
-		expect(() => panicAny(7, NUMBER, IDENTITIES)).toThrow("Box<dyn Any>");
-		expect(() => panicAny("said", IDENTITIES.literal, IDENTITIES)).toThrow("said");
+		expect(() => panicAny(7, NUMBER, IDENTITIES, HERE)).toThrow("Box<dyn Any>");
+		expect(() => panicAny("said", IDENTITIES.literal, IDENTITIES, HERE)).toThrow("said");
 	});
 });
 

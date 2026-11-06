@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, F64, Str, Fmt, Dyn, Closure, format, print, Vec, some, unwrapSome, panic, LITERAL, unwinding, continued, continueUnwinding, Result, Tuple, ref, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Iter, Future, Waker, Context } from "@rydshift/mirror";
+import { I32, Usize, F64, Str, Fmt, Dyn, Closure, format, print, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Result, Tuple, ref, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Iter, Future, Waker, Context } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Poll, FilterIter, Remade } from "@rydshift/mirror";
 function dropGlue0<U>(value: Expr<U>, drop0?: (value: U) => void): void {
 	let failure3!: unknown;
@@ -323,7 +323,7 @@ const Expr = {
 				0: name
 			} satisfies Expr<U>) as Expr<U>;
 		}
-		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 };
 export function clone<T>(self: Expr<T>, dictionary1: {
@@ -422,7 +422,7 @@ export function clone<T>(self: Expr<T>, dictionary1: {
 			0: Str.Clone.clone(__self0_5)
 		} satisfies Expr<T>) as Expr<T>;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function impl0<T>(dictionary1: {
 	readonly clone: (value: T) => T;
@@ -465,7 +465,7 @@ export function fmt<T>(self: Expr<T>, f: Formatter, dictionary1: {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Var", [__self0_5], [Str.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function impl1<T>(dictionary1: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
@@ -973,7 +973,7 @@ function asyncChain(xs: number[]): Future<number> {
 			v = polled[0];
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const sum1: number = v;
 		let patternValue2: Future<number> = asyncAdd(sum1, I32.cast(Vec.len(xs3), "usize"));
@@ -997,7 +997,7 @@ function asyncChain(xs: number[]): Future<number> {
 			}
 			return polled2[0];
 		}
-		return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	});
 }
 function evenLenStrings(v: string[]): FilterIter<string> {
@@ -1123,7 +1123,7 @@ export function blockOn<
 							matched = true;
 						}
 						if (!matched) {
-							panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+							panicLiteral("internal error: entered unreachable code: no match arm matched");
 						}
 					}
 				} catch (thrown2) {
@@ -1615,7 +1615,7 @@ export function main(): undefined {
 										v14 = Fmt.display("none", Str.Display.fmt);
 									}
 									if (!matched) {
-										v14 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+										v14 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
 									const args29: [string] = [v14] satisfies [string];
 									const args30: Argument[] = [Fmt.arg(args29[0], Str.Display.fmt)] satisfies Argument[];
@@ -1689,7 +1689,7 @@ export function main(): undefined {
 										v20 = Fmt.display("none", Str.Display.fmt);
 									}
 									if (!matched2) {
-										v20 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+										v20 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
 									const args35: [string] = [v20] satisfies [string];
 									const args36: Argument[] = [Fmt.arg(args35[0], Str.Display.fmt)] satisfies Argument[];
@@ -1763,7 +1763,7 @@ export function main(): undefined {
 										v26 = Fmt.display("none", Str.Display.fmt);
 									}
 									if (!matched3) {
-										v26 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+										v26 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
 									const args41: [string] = [v26] satisfies [string];
 									const args42: Argument[] = [Fmt.arg(args41[0], Str.Display.fmt)] satisfies Argument[];
@@ -1885,7 +1885,7 @@ export function main(): undefined {
 										print(v35);
 									}
 									if (!matched4) {
-										panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+										panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
 									let v36!: Arguments;
 									const args53: [Result<number, string>] = [parseAndSum(["1", "bad"] satisfies string[])] satisfies [Result<number, string>];

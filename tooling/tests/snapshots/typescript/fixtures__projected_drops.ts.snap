@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Bool, Fmt, print, Vec, unwrapSome, panicArguments, unwinding, Option, ref, deref, Iter, Future, Waker, Context } from "@rydshift/mirror";
+import { U32, Usize, Bool, Fmt, print, Vec, unwrapSome, panicArguments, unwinding, Option, ref, deref, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll, ArrayIter } from "@rydshift/mirror";
 function dropGlue0<
 	I,
@@ -375,7 +375,7 @@ function leftWhilePanicking<
 			{
 				let unwound = false;
 				try {
-					panicArguments(Fmt.compose(["after the output"], [], []));
+					panicArguments(Fmt.compose(["after the output"], [], []), Location.at("fixtures/src/projected_drops.rs", 48, 5));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {

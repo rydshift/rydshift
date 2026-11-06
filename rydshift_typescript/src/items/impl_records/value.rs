@@ -3,7 +3,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
-use rydshift_ir::item::{Impl, Trait};
+use rydshift_ir::item::{Impl, RequirementCaller, Trait};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -108,7 +108,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 implementation.generics.bounds.len(),
                 impl_glue,
                 &self.met_required(function.symbol),
+                declared.map_or(RequirementCaller::Own, |method| method.caller),
             );
+            let own_caller = own.caller.is_some();
             if declared.is_some_and(|method| {
                 self.member_shape(&method.generics) != self.member_shape(&function.generics)
             }) {
@@ -185,6 +187,7 @@ impl<'a> TsCodegen<'_, 'a> {
             );
             arguments.extend(own_dictionaries.iter().map(|name| self.js.ident(name)));
             arguments.extend(self.member_layouts(implementation.symbol, function.symbol, span));
+            arguments.extend(self.forwarded_caller(function, own_caller, span));
             arguments.extend(self.forwarded_glue(
                 &implementation.generics,
                 &function.generics,

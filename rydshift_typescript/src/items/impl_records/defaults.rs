@@ -67,7 +67,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 implementation.generics.bounds.len(),
                 Self::glue_parameter_count(&implementation.generics),
                 &self.required_layouts(method.symbol),
+                method.caller,
             );
+            let own_caller = own.caller.is_some();
             let own_dictionaries = own.dictionary_names();
             let own_glue = own.glue_names();
             let own_type_params = own.type_params.clone();
@@ -104,6 +106,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             arguments.extend(own_dictionaries.iter().map(|name| self.js.ident(name)));
             arguments.extend(self.member_layouts(implementation.symbol, default.symbol, span));
+            arguments.extend(self.forwarded_caller(default, own_caller, span));
             // The glue of `Self` and of the trait's other parameters is that of the types this
             // impl gives them.
             arguments.extend(self.forwarded_glue(

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, Usize, Bool, Str, Fmt, format, print, Vec, some, unwrapSome, panic, LITERAL, unwinding, Option, Range, RefCell, BorrowRef, BorrowRefMut, HashMap, Iter } from "@rydshift/mirror";
+import { I32, Usize, Bool, Str, Fmt, format, print, Vec, some, unwrapSome, panicLiteral, unwinding, Option, Range, RefCell, BorrowRef, BorrowRefMut, HashMap, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, RandomState } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -514,7 +514,7 @@ function matchArms(items: RefCell<number[]>, pick2: number): number {
 		}
 		return -1;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function dropOrder(): number {
 	const kept: Noisy = { 0: "kept" } satisfies Noisy;
@@ -739,7 +739,7 @@ function pick(flag: boolean): string {
 				matched = true;
 				return "other";
 			}
-			return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {

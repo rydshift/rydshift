@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U8, U32, Usize, Str, Fmt, Formatter, Closure, print, Vec, Cmp, some, unwrapSome, panic, LITERAL, unwinding, Option, ref, deref, Iter } from "@rydshift/mirror";
+import { U8, U32, Usize, Str, Fmt, Formatter, Closure, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, ref, deref, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, ArrayIter, MapIter, EnumerateIter, ChainIter } from "@rydshift/mirror";
 function dropGlue0<
 	Self,
@@ -722,7 +722,7 @@ function largest<
 											v = some(item2);
 										}
 										if (!matched) {
-											v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+											v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 										}
 										const old: Option<Associated1> = best;
 										const was = live2;

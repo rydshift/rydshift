@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I8, I32, Isize, U8, U32, Usize, F64, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, panic, LITERAL, Option, Tuple, Ordering, Iter } from "@rydshift/mirror";
+import { I8, I32, Isize, U8, U32, Usize, F64, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, panicLiteral, Option, Tuple, Ordering, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
 var BELOWCell: {
 	v: string;
@@ -91,7 +91,7 @@ export function partialCmp(self: Version, other: Version): Option<OrderingType> 
 		matched = true;
 		return cmp2;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl11 = { partialCmp: (arg0: Version, arg1: Version) => {
 	return partialCmp(arg0, arg1);
@@ -121,7 +121,7 @@ export function fmt4(self: Level, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Fmt.debugStructFieldsFinish(f, "High", ["boost"], [__self0_2], [I8.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl12 = { fmt: (arg0: Level, arg1: Formatter) => {
 	return fmt4(arg0, arg1);
@@ -152,7 +152,7 @@ export function eq4(self: Level, other: Level): boolean {
 			v = true;
 		}
 		if (!matched) {
-			v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		b = v;
 	}
@@ -192,7 +192,7 @@ export function cmp(self: Level, other: Level): OrderingType {
 		const enum_2: Level = other;
 		return Isize.Ord.cmp(s, enum_2.tag === "Low" ? 0 : enum_2.tag === "Mid" ? 1 : 2);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl17 = { cmp: (arg0: Level, arg1: Level) => {
 	return cmp(arg0, arg1);

@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U64, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Result, TypeId, Ordering, HashMap, HashSet, BTreeSet, Unwind, Iter, Hasher, DefaultHasher } from "@rydshift/mirror";
+import { U64, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Result, TypeId, Ordering, HashMap, HashSet, BTreeSet, Unwind, Iter, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, RandomState, SortLayout, FlattenIter } from "@rydshift/mirror";
 function dropGlue0<T>(value: Option<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
@@ -699,7 +699,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 	}>> = Result.err(Unwind.catchUnwind((): never => {
-		panicArguments(Fmt.compose(["plain"], [], []));
+		panicArguments(Fmt.compose(["plain"], [], []), Location.at("fixtures/src/type_id_traits.rs", 130, 47));
 	}, {
 		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
 		formatted: "90c70f3e06d18d6052b04a255d7175ff"
@@ -717,7 +717,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 			}>> = Result.err(Unwind.catchUnwind((): never => {
-				panicArguments(Fmt.compose(["formatted 3"], [], []));
+				panicArguments(Fmt.compose(["formatted 3"], [], []), Location.at("fixtures/src/type_id_traits.rs", 131, 49));
 			}, {
 				literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
 				formatted: "90c70f3e06d18d6052b04a255d7175ff"

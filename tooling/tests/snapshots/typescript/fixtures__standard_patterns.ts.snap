@@ -1,7 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, U8, U32, Usize, Str, Fmt, print, Vec, some, panic, LITERAL, unwinding, Option, Tuple, ref, RefRecord, deref as mirrorDeref, Rc, HashMap, BTreeMap, Iter } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, Str, Fmt, print, Vec, some, panicLiteral, unwinding, Option, Tuple, ref, RefRecord, deref as mirrorDeref, Rc, HashMap, BTreeMap, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Entry, BTreeEntry, Hasher, RandomState } from "@rydshift/mirror";
 function dropGlue0(value: Key): void {
 	drop(value);
@@ -138,7 +138,7 @@ function tally(words: string[]): [string, number][] {
 			HashMap.orInsert(vacant, 1);
 		}
 		if (!matched) {
-			panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let sorted: [string, number][] = Iter.collectVec(HashMap.intoIter(counts));
@@ -326,7 +326,7 @@ function hashEntries(): undefined {
 				print(Fmt.compose(["unexpected\n"], [], []));
 			}
 			if (!matched) {
-				panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+				panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			let temporary!: Entry<Key, string>;
 			let live3 = false;
@@ -433,7 +433,7 @@ function hashEntries(): undefined {
 						print(Fmt.compose(["unexpected\n"], [], []));
 					}
 					if (!matched2) {
-						panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+						panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
 				} catch (thrown6) {
 					unwound6 = true;
@@ -526,7 +526,7 @@ function hashEntries(): undefined {
 				print(Fmt.compose(["unexpected\n"], [], []));
 			}
 			if (!matched3) {
-				panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+				panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			let vacant3!: Entry<Key, string>;
 			let patternValue6: Entry<Key, string> = HashMap.entry(map, { 0: "unused" } satisfies Key, { key: dropGlue0 });
@@ -601,7 +601,7 @@ function hashEntries(): undefined {
 						v8 = null;
 					}
 					if (!matched4) {
-						v8 = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+						v8 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
 					const removed: Option<string> = v8;
 					let v9!: Arguments;
@@ -736,7 +736,7 @@ function treeEntries(): undefined {
 					}
 				}
 				if (!matched) {
-					panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+					panicLiteral("internal error: entered unreachable code: no match arm matched");
 				}
 			}
 			let v!: Arguments;
@@ -996,7 +996,7 @@ function sortedTail(held: number[]): number {
 		matched = true;
 		return 0;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function summed(values: number[] | SliceMut<number>): number {
 	Iter.forEach(Vec.iterMut(values), (value: Ref<number>): undefined => {
@@ -1314,7 +1314,7 @@ function greeting(text: string): string {
 		matched = true;
 		return "other";
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function firstByte(values: number[]): number {
 	let matched: boolean = false;
@@ -1331,7 +1331,7 @@ function firstByte(values: number[]): number {
 		matched = true;
 		return 0;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 type Parcel = {
 	contents: Option<string>;
@@ -1347,7 +1347,7 @@ function unboxed(parcel: Parcel): string {
 		matched = true;
 		return "none";
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function shared(value: Rc<[number, string]>): number {
 	{
@@ -1368,7 +1368,7 @@ function shared(value: Rc<[number, string]>): number {
 				matched = true;
 				return Usize.Add.add(Usize.cast(count, "u8"), Str.len(text));
 			}
-			return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -1400,7 +1400,7 @@ function stacked(stack: Stack): number {
 		Vec.push(values, 4);
 		return I32.cast(Vec.len(values), "usize");
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function top(stack: Stack): Option<number> {
 	let matched: boolean = false;
@@ -1417,7 +1417,7 @@ function top(stack: Stack): Option<number> {
 		matched = true;
 		return null;
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function derefs(): undefined {
 	let v!: Arguments;
