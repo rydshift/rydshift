@@ -120,6 +120,7 @@ pub fn resolve_crate<'tcx>(
     let program = resolver.program();
     let integer_sites = resolver.integer_sites.take().into_iter().collect();
     let std_locations = super::std_locations::resolve(&resolver);
+    let payload_identities = super::std_locations::payload_identities(tcx);
     let spans = resolver.spans.into_inner();
     let source_files = spans.source_files().to_vec();
     Resolution {
@@ -134,6 +135,7 @@ pub fn resolve_crate<'tcx>(
             key: local_crate_key(tcx),
             source_files,
             std_locations,
+            payload_identities,
             origin,
             island: IslandHome::None,
             kind,

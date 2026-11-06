@@ -70,7 +70,10 @@ a closure per method. The object protocol refines each crate supertrait's object
 Swift performs an upcast itself; its requirements include formatting and `Any` where those are
 supertraits. An object of one of the standard library's traits is the runtime's (`DynDisplay`, `DynError`, `DynAuto`,
 `items/objects/standard.rs`, a `dyn Any` the runtime's `DynAny`, which an `Any` supertrait is
-held as and downcasts by the identity of its type, `items/objects/any.rs`, and a `dyn Iterator`
+held as and downcasts by the identity of its type (rustc's `TypeId` hash, a caseless enum of the
+module per type, `witnesses/names.rs`; `&'static str`'s and `String`'s, the payloads the runtime
+makes, are handed the runtime in the program's standard-library table), `items/objects/any.rs`,
+and a `dyn Iterator`
 the runtime's `Iter` of its items); one held in the last field of a struct of the crate's makes
 the struct again around it (`items/objects/fields.rs`), and a `self: Box<Self>` method is handed
 the box it was made of. Associated types fixed by the object are primary associated types of

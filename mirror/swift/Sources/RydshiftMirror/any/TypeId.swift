@@ -1,18 +1,60 @@
 // `Any` as a witness, `TypeId`, the identity of a type, and `dyn Any`, a value told apart by it.
 
-/// `any::TypeId`: the identity of a type, the hash rustc's holds of it written as text, which names
-/// each type of the program apart. Its `Debug`, its order and its `Hash`, which Rust's has of the
-/// hash itself, are not had here.
-public struct TypeId: Equatable {
-    let identity: Str
+/// `any::TypeId`: the identity of a type, rustc's 128-bit hash of it, held as the two words
+/// Rust's holds on a little-endian target: the low half, then the high half.
+public struct TypeId: Equatable, Comparable, Sendable {
+    let low: Swift.UInt64
+    let high: Swift.UInt64
 
-    public init(_ identity: Str) {
-        self.identity = identity
+    public init(low: Swift.UInt64, high: Swift.UInt64) {
+        self.low = low
+        self.high = high
+    }
+
+    /// As Rust's derive orders the two words: the low half first.
+    public static func < (left: TypeId, right: TypeId) -> Swift.Bool {
+        (left.low, left.high) < (right.low, right.high)
     }
 
     public typealias Clone = Copied<TypeId>
     public typealias Copy = Copied<TypeId>
     public typealias PartialEq = Primitive<TypeId>
+    public typealias PartialOrd = Ordered<TypeId>
+    public typealias Ord = Ordered<TypeId>
+
+    /// Rust's hashes the second word alone, the high half.
+    public enum Hash: HashWitness {
+        public typealias Value = TypeId
+
+        public static func hash<State, Hashing: HasherWitness>(
+            _ value: TypeId, _ state: MutRef<State>, _ hashing: Hashing.Type
+        ) throws(Panic) where Hashing.Value == State {
+            try Hashing.writeU64(state, value.high)
+        }
+    }
+
+    /// `TypeId({:#034x})` of the hash, written whatever the formatter's flags.
+    public enum Debug: DebugWitness {
+        public typealias Value = TypeId
+
+        public static func fmt(_ value: TypeId, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            var text = Array("TypeId(0x".utf8)
+            text.append(contentsOf: hexDigits(value.high))
+            text.append(contentsOf: hexDigits(value.low))
+            text.append(UInt8(ascii: ")"))
+            return try formatter.writeStr(Str(bytes: text[...]))
+        }
+
+        static func hexDigits(_ word: Swift.UInt64) -> [UInt8] {
+            let digits = Array(Swift.String(word, radix: 16).utf8)
+            return [UInt8](repeating: UInt8(ascii: "0"), count: 16 - digits.count) + digits
+        }
+    }
+}
+
+/// The identity of a type the program names: generated code declares a caseless enum of each.
+public protocol TypeIdentity {
+    static func id() -> TypeId
 }
 
 /// `Any` of `Value`: the identity of its type.
@@ -23,10 +65,10 @@ public protocol AnyWitness {
 
 /// `impl<T: 'static + ?Sized> Any for T` of a type the program names, whose identity `Identity`
 /// gives.
-public enum Identified<Held, Identity: TypeName>: AnyWitness {
+public enum Identified<Held, Identity: TypeIdentity>: AnyWitness {
     public typealias Value = Held
 
-    public static func typeId() -> TypeId { TypeId(Identity.name()) }
+    public static func typeId() -> TypeId { Identity.id() }
 }
 
 /// `dyn Any`: the value it was made of, read as Swift's `Any` and told apart by the identity of

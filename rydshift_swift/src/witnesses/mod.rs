@@ -12,7 +12,7 @@ mod defaults;
 mod identity;
 mod iterables;
 mod iterators;
-mod names;
+pub(crate) mod names;
 mod operators;
 mod owning;
 mod places;

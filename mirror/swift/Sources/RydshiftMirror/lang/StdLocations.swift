@@ -1,25 +1,29 @@
 import Synchronization
 
-/// The standard library's untracked panic locations for the program.
+/// What the program's build placed of the standard library that the runtime reads: its untracked
+/// panic locations, and the identities of the types a panic's payload is made of.
 public struct StdLocations: Sendable {
     public let collections: CollectionsLocations
     public let slices: SlicesLocations
     public let iterators: IteratorsLocations
     public let text: TextLocations
     public let library: LibraryLocations
+    public let payloads: PayloadIdentities
 
     public init(
         collections: CollectionsLocations,
         slices: SlicesLocations,
         iterators: IteratorsLocations,
         text: TextLocations,
-        library: LibraryLocations
+        library: LibraryLocations,
+        payloads: PayloadIdentities = .apart
     ) {
         self.collections = collections
         self.slices = slices
         self.iterators = iterators
         self.text = text
         self.library = library
+        self.payloads = payloads
     }
 
     private static let storage = Synchronization.Mutex<StdLocations?>(nil)

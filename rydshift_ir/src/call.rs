@@ -260,6 +260,26 @@ impl std::fmt::Display for TypeIdentity {
     }
 }
 
+impl TypeIdentity {
+    /// The word `TypeId` holds first on a little-endian target: the hash's low half.
+    pub fn low(self) -> u64 {
+        u64::try_from(self.0 & u128::from(u64::MAX)).unwrap_or(u64::MAX)
+    }
+
+    /// The word it holds second: the hash's high half.
+    pub fn high(self) -> u64 {
+        u64::try_from(self.0 >> 64).unwrap_or(u64::MAX)
+    }
+}
+
+/// The identities of the types the runtime makes a panic's payload of, which the program's
+/// build hands the runtime.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub struct PayloadIdentities {
+    pub static_str: TypeIdentity,
+    pub string: TypeIdentity,
+}
+
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum ConstArgument {
     Parameter(super::generics::GenericParamId),

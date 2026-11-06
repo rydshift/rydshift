@@ -30,7 +30,7 @@ impl SwiftCodegen<'_> {
         } else if matches!(held, Type::Std(StdType::String, arguments) if arguments.is_empty()) {
             Runtime::StringIdentity.ty(Vec::new())
         } else {
-            self.type_name_witness(&identity.to_string())
+            self.type_identity_witness(identity)
         };
         Some(runtime_type(
             Runtime::Identified,

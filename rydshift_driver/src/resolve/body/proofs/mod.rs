@@ -11,7 +11,7 @@ use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind, Typ
 use rustc_span::Span;
 use rydshift_ir::call::{Proof, ProofSource, TraitId, TypeIdentity};
 use rydshift_ir::generics::TraitRef;
-use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::Type;
 
 use super::super::Resolver;
@@ -65,21 +65,6 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 self_ty: Type::Never,
                 arguments: Vec::new(),
             });
-        // A `TypeId` is its hash written as text, which hashes, orders and writes otherwise than
-        // Rust's does.
-        if trait_ref.self_ty.peel_references() == &Type::Std(StdType::TypeId, Vec::new())
-            && matches!(
-                trait_ref.trait_id,
-                TraitId::Std(
-                    StdTrait::Hash | StdTrait::PartialOrd | StdTrait::Ord | StdTrait::Fmt(_)
-                )
-            )
-        {
-            self.resolver.error(
-                span,
-                "rydshift: a `TypeId` is compared for equality alone: its hash, its order and its formatting are not supported",
-            );
-        }
         let mut type_arguments = Vec::new();
         let mut const_arguments = Vec::new();
         let mut nested = Vec::new();

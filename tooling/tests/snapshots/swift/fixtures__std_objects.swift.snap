@@ -151,7 +151,7 @@ extension crate {
         public static func described(_ value: RydshiftMirror.DynAny) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
             block: do {
                 block_1: do {
-                    let value_1: Swift.Optional<Swift.UInt32> = value.downcastRef(RydshiftMirror.Identified<Swift.UInt32, crate.std_objects.type_name_0>.typeId(), Swift.UInt32.self)
+                    let value_1: Swift.Optional<Swift.UInt32> = value.downcastRef(RydshiftMirror.Identified<Swift.UInt32, crate.std_objects.type_identity_0>.typeId(), Swift.UInt32.self)
                     if !(value_1 != nil) {
                         break block_1
                     }
@@ -185,7 +185,7 @@ extension crate {
                         value_6 = try RydshiftMirror.RustString.format(value_7)
                         return value_6
                     }
-                    if value.holds(RydshiftMirror.Identified<crate.std_objects.Countdown, crate.std_objects.type_name_1>.typeId()) {
+                    if value.holds(RydshiftMirror.Identified<crate.std_objects.Countdown, crate.std_objects.type_identity_1>.typeId()) {
                         return RydshiftMirror.RustString(RydshiftMirror.Str("a countdown"))
                     } else {
                         return RydshiftMirror.RustString(RydshiftMirror.Str("something else"))
@@ -321,7 +321,7 @@ extension crate {
         public enum impl4: crate.std_objects.Component {
             public typealias Value = crate.std_objects.Health
 
-            public typealias Bound1 = RydshiftMirror.Identified<crate.std_objects.Health, crate.std_objects.type_name_2>
+            public typealias Bound1 = RydshiftMirror.Identified<crate.std_objects.Health, crate.std_objects.type_identity_2>
 
             public static func name(_ this: crate.std_objects.Health) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                 return RydshiftMirror.RustString(RydshiftMirror.Str("health"))
@@ -332,7 +332,7 @@ extension crate {
                 let value_1: crate.std_objects.Health = this
                 let value_2 = { () throws(RydshiftMirror.Panic) -> () in
                 }
-                value = RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.std_objects.Health, crate.std_objects.type_name_2>.typeId(), shared: value_1, value_2)
+                value = RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.std_objects.Health, crate.std_objects.type_identity_2>.typeId(), shared: value_1, value_2)
                 return value
             }
         }
@@ -549,7 +549,7 @@ extension crate {
                                     let value_31: RydshiftMirror.Box<Swift.UInt32> = RydshiftMirror.Box<Swift.UInt32>((7 as Swift.UInt32))
                                     let value_32 = { () throws(RydshiftMirror.Panic) -> () in
                                     }
-                                    let value_35 = RydshiftMirror.Box<RydshiftMirror.DynAny>(RydshiftMirror.DynAny(RydshiftMirror.Identified<Swift.UInt32, crate.std_objects.type_name_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> Swift.UInt32 in
+                                    let value_35 = RydshiftMirror.Box<RydshiftMirror.DynAny>(RydshiftMirror.DynAny(RydshiftMirror.Identified<Swift.UInt32, crate.std_objects.type_identity_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> Swift.UInt32 in
                                         return value_31.value
                                     }, set: { (written_2: Swift.UInt32) -> () in
                                         value_31.value = written_2
@@ -561,7 +561,7 @@ extension crate {
                                     let value_36: RydshiftMirror.Box<crate.std_objects.Countdown> = RydshiftMirror.Box<crate.std_objects.Countdown>(crate.std_objects.Countdown((1 as Swift.UInt32)))
                                     let value_37 = { () throws(RydshiftMirror.Panic) -> () in
                                     }
-                                    let value_41 = RydshiftMirror.Box<RydshiftMirror.DynAny>(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.std_objects.Countdown, crate.std_objects.type_name_1>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.std_objects.Countdown in
+                                    let value_41 = RydshiftMirror.Box<RydshiftMirror.DynAny>(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.std_objects.Countdown, crate.std_objects.type_identity_1>.typeId(), place: RydshiftMirror.MutRef(get: { () -> crate.std_objects.Countdown in
                                         return value_36.value
                                     }, set: { (written_3: crate.std_objects.Countdown) -> () in
                                         value_36.value = written_3
@@ -569,7 +569,7 @@ extension crate {
                                     let value_39: RydshiftMirror.Box<Swift.Double> = RydshiftMirror.Box<Swift.Double>((1.5 as Swift.Double))
                                     let value_40 = { () throws(RydshiftMirror.Panic) -> () in
                                     }
-                                    let values: RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.DynAny>> = RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.DynAny>>(elements: [value_35, value_38, value_41, RydshiftMirror.Box<RydshiftMirror.DynAny>(RydshiftMirror.DynAny(RydshiftMirror.Identified<Swift.Double, crate.std_objects.type_name_3>.typeId(), place: RydshiftMirror.MutRef(get: { () -> Swift.Double in
+                                    let values: RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.DynAny>> = RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.DynAny>>(elements: [value_35, value_38, value_41, RydshiftMirror.Box<RydshiftMirror.DynAny>(RydshiftMirror.DynAny(RydshiftMirror.Identified<Swift.Double, crate.std_objects.type_identity_3>.typeId(), place: RydshiftMirror.MutRef(get: { () -> Swift.Double in
                                         return value_39.value
                                     }, set: { (written_4: Swift.Double) -> () in
                                         value_39.value = written_4
@@ -592,7 +592,7 @@ extension crate {
                                         let value_45: RydshiftMirror.Box<Swift.UInt32> = RydshiftMirror.Box<Swift.UInt32>((41 as Swift.UInt32))
                                         let value_46 = { () throws(RydshiftMirror.Panic) -> () in
                                         }
-                                        let counter: RydshiftMirror.Box<RydshiftMirror.DynAny> = RydshiftMirror.Box<RydshiftMirror.DynAny>(RydshiftMirror.DynAny(RydshiftMirror.Identified<Swift.UInt32, crate.std_objects.type_name_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> Swift.UInt32 in
+                                        let counter: RydshiftMirror.Box<RydshiftMirror.DynAny> = RydshiftMirror.Box<RydshiftMirror.DynAny>(RydshiftMirror.DynAny(RydshiftMirror.Identified<Swift.UInt32, crate.std_objects.type_identity_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> Swift.UInt32 in
                                             return value_45.value
                                         }, set: { (written_5: Swift.UInt32) -> () in
                                             value_45.value = written_5
@@ -601,7 +601,7 @@ extension crate {
                                         do throws(RydshiftMirror.Panic) {
                                             block_4: do {
                                                 block_5: do {
-                                                    let value_47: Swift.Optional<RydshiftMirror.MutRef<Swift.UInt32>> = counter.value.downcastMut(RydshiftMirror.Identified<Swift.UInt32, crate.std_objects.type_name_0>.typeId(), Swift.UInt32.self)
+                                                    let value_47: Swift.Optional<RydshiftMirror.MutRef<Swift.UInt32>> = counter.value.downcastMut(RydshiftMirror.Identified<Swift.UInt32, crate.std_objects.type_identity_0>.typeId(), Swift.UInt32.self)
                                                     if !(value_47 != nil) {
                                                         break block_5
                                                     }
@@ -703,7 +703,7 @@ extension crate {
                                                 }
                                                 do {
                                                     var value_61: RydshiftMirror.Arguments
-                                                    let args_26: (Swift.Bool, Swift.Bool, Swift.Bool) = (try crate.std_objects.same(RydshiftMirror.Identified<Swift.UInt32, crate.std_objects.type_name_0>.self, RydshiftMirror.Identified<Swift.UInt32, crate.std_objects.type_name_0>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self), try crate.std_objects.same(RydshiftMirror.Identified<Swift.UInt32, crate.std_objects.type_name_0>.self, RydshiftMirror.Identified<Swift.Int32, crate.std_objects.type_name_4>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.NoGlue<Swift.Int32>.self), try crate.std_objects.own_identity(crate.std_objects.Health((3 as Swift.UInt32)), RydshiftMirror.Identified<crate.std_objects.Health, crate.std_objects.type_name_2>.self, RydshiftMirror.NoGlue<crate.std_objects.Health>.self))
+                                                    let args_26: (Swift.Bool, Swift.Bool, Swift.Bool) = (try crate.std_objects.same(RydshiftMirror.Identified<Swift.UInt32, crate.std_objects.type_identity_0>.self, RydshiftMirror.Identified<Swift.UInt32, crate.std_objects.type_identity_0>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self), try crate.std_objects.same(RydshiftMirror.Identified<Swift.UInt32, crate.std_objects.type_identity_0>.self, RydshiftMirror.Identified<Swift.Int32, crate.std_objects.type_identity_4>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.NoGlue<Swift.Int32>.self), try crate.std_objects.own_identity(crate.std_objects.Health((3 as Swift.UInt32)), RydshiftMirror.Identified<crate.std_objects.Health, crate.std_objects.type_identity_2>.self, RydshiftMirror.NoGlue<crate.std_objects.Health>.self))
                                                     let value_62: Swift.Bool = args_26.0
                                                     let value_64 = RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                                         return try RydshiftMirror.Boolean.Display.fmt(value_62, formatter_15)
@@ -728,7 +728,7 @@ extension crate {
                                                     block_11: for component: RydshiftMirror.Box<any crate.std_objects.Object_Component> in components.elements {
                                                         block_12: do {
                                                             block_13: do {
-                                                                let value_69: Swift.Optional<crate.std_objects.Health> = (try component.value.Component_as_any()).downcastRef(RydshiftMirror.Identified<crate.std_objects.Health, crate.std_objects.type_name_2>.typeId(), crate.std_objects.Health.self)
+                                                                let value_69: Swift.Optional<crate.std_objects.Health> = (try component.value.Component_as_any()).downcastRef(RydshiftMirror.Identified<crate.std_objects.Health, crate.std_objects.type_identity_2>.typeId(), crate.std_objects.Health.self)
                                                                 if !(value_69 != nil) {
                                                                     break block_13
                                                                 }
@@ -755,7 +755,7 @@ extension crate {
                                                     let value_74: RydshiftMirror.Box<Swift.UInt8> = RydshiftMirror.Box<Swift.UInt8>((5 as Swift.UInt8))
                                                     let value_75 = { () throws(RydshiftMirror.Panic) -> () in
                                                     }
-                                                    let sendable: RydshiftMirror.Box<RydshiftMirror.DynAny> = RydshiftMirror.Box<RydshiftMirror.DynAny>(RydshiftMirror.DynAny(RydshiftMirror.Identified<Swift.UInt8, crate.std_objects.type_name_5>.typeId(), place: RydshiftMirror.MutRef(get: { () -> Swift.UInt8 in
+                                                    let sendable: RydshiftMirror.Box<RydshiftMirror.DynAny> = RydshiftMirror.Box<RydshiftMirror.DynAny>(RydshiftMirror.DynAny(RydshiftMirror.Identified<Swift.UInt8, crate.std_objects.type_identity_5>.typeId(), place: RydshiftMirror.MutRef(get: { () -> Swift.UInt8 in
                                                         return value_74.value
                                                     }, set: { (written_6: Swift.UInt8) -> () in
                                                         value_74.value = written_6
@@ -764,7 +764,7 @@ extension crate {
                                                     do throws(RydshiftMirror.Panic) {
                                                         do {
                                                             var value_76: RydshiftMirror.Arguments
-                                                            let args_30: (Swift.Optional<Swift.UInt8>, Swift.Optional<Swift.UInt16>) = (sendable.value.downcastRef(RydshiftMirror.Identified<Swift.UInt8, crate.std_objects.type_name_5>.typeId(), Swift.UInt8.self), sendable.value.downcastRef(RydshiftMirror.Identified<Swift.UInt16, crate.std_objects.type_name_6>.typeId(), Swift.UInt16.self))
+                                                            let args_30: (Swift.Optional<Swift.UInt8>, Swift.Optional<Swift.UInt16>) = (sendable.value.downcastRef(RydshiftMirror.Identified<Swift.UInt8, crate.std_objects.type_identity_5>.typeId(), Swift.UInt8.self), sendable.value.downcastRef(RydshiftMirror.Identified<Swift.UInt16, crate.std_objects.type_identity_6>.typeId(), Swift.UInt16.self))
                                                             let value_77: Swift.Optional<Swift.UInt8> = args_30.0
                                                             let value_79 = RydshiftMirror.Argument({ (formatter_20: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                                                 return try RydshiftMirror.Option<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_77, formatter_20)
@@ -923,45 +923,45 @@ extension crate {
             }
         }
 
-        public enum type_name_0: RydshiftMirror.TypeName {
-            public static func name() -> RydshiftMirror.Str {
-                return RydshiftMirror.Str("79f19461b401588885a89e43144b08f1")
+        public enum type_identity_0: RydshiftMirror.TypeIdentity {
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 9631121814072264945, high: 8786967495329273992)
             }
         }
 
-        public enum type_name_1: RydshiftMirror.TypeName {
-            public static func name() -> RydshiftMirror.Str {
-                return RydshiftMirror.Str("f1f794fbdf88eb735d009cda67bd043f")
+        public enum type_identity_1: RydshiftMirror.TypeIdentity {
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 6701528707384542271, high: 17435568291896159091)
             }
         }
 
-        public enum type_name_2: RydshiftMirror.TypeName {
-            public static func name() -> RydshiftMirror.Str {
-                return RydshiftMirror.Str("f9203512991764b9c8302aa0bad08d0e")
+        public enum type_identity_2: RydshiftMirror.TypeIdentity {
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 14425076476285062414, high: 17951406468692927673)
             }
         }
 
-        public enum type_name_3: RydshiftMirror.TypeName {
-            public static func name() -> RydshiftMirror.Str {
-                return RydshiftMirror.Str("ac4203ffdec97ce4180c889da671fbaf")
+        public enum type_identity_3: RydshiftMirror.TypeIdentity {
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 1732910167314529199, high: 12412487920475798756)
             }
         }
 
-        public enum type_name_4: RydshiftMirror.TypeName {
-            public static func name() -> RydshiftMirror.Str {
-                return RydshiftMirror.Str("a77070c6165673104bf2e9da707ee6e0")
+        public enum type_identity_4: RydshiftMirror.TypeIdentity {
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 5472693621608081120, high: 12065267397806158608)
             }
         }
 
-        public enum type_name_5: RydshiftMirror.TypeName {
-            public static func name() -> RydshiftMirror.Str {
-                return RydshiftMirror.Str("cfb1622e7734f8af272d8d182905dc25")
+        public enum type_identity_5: RydshiftMirror.TypeIdentity {
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 2823067676338150437, high: 14965850988436846767)
             }
         }
 
-        public enum type_name_6: RydshiftMirror.TypeName {
-            public static func name() -> RydshiftMirror.Str {
-                return RydshiftMirror.Str("20eff0baf1c4a6b94cfebd6565ec4c14")
+        public enum type_identity_6: RydshiftMirror.TypeIdentity {
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 5548080034166361108, high: 2373380214358320825)
             }
         }
     }

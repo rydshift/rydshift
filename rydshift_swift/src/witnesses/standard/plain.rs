@@ -22,7 +22,7 @@ pub(super) enum Plain {
     Error(Runtime),
     /// What `SystemTime::duration_since` reports: formatted and cloned.
     SystemTimeError,
-    /// A `TypeId`, compared alone: its order, hash and text are the compiler's hash's.
+    /// A `TypeId`: compared, ordered, hashed and formatted as Rust's, by rustc's hash.
     TypeId,
     Ordering,
     /// A `Discriminant`, its discriminant's: compared, hashed and formatted as it.
@@ -248,12 +248,14 @@ impl SwiftCodegen<'_> {
                 | Witnessed::Hasher => unsupported(),
             },
             Plain::TypeId => match witnessed {
-                Witnessed::Clone | Witnessed::Copy | Witnessed::PartialEq => own(Runtime::TypeId),
-                Witnessed::Format(_)
+                Witnessed::Format(FmtTrait::Debug)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
-                | Witnessed::Hash
-                | Witnessed::Hasher => unsupported(),
+                | Witnessed::Hash => own(Runtime::TypeId),
+                Witnessed::Format(_) | Witnessed::Hasher => unsupported(),
             },
             Plain::Ordering => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)

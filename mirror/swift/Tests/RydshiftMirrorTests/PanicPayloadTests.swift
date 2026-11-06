@@ -2,7 +2,7 @@ import Testing
 
 @testable import RydshiftMirror
 
-private var payloadTestIdentity: TypeId { TypeId(Str("Adt(PayloadTestNoisy)")) }
+private var payloadTestIdentity: TypeId { TypeId(low: 0x5041_594c_4f41_4400, high: 0x4e4f_4953_5900) }
 
 /// A `DynAny` that owns `value`, as a `Box<dyn Any>` made of a box of it does, whose glue records
 /// the value in `dropped`.

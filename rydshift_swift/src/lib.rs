@@ -203,6 +203,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The names of types the module's witnesses format, each a type of its own
     /// (`witnesses/names.rs`).
     pub(crate) type_names: RefCell<Vec<String>>,
+    /// The identities of the types the module's `Any` witnesses name, each a type of its own
+    /// (`witnesses/names.rs`).
+    pub(crate) type_identities: RefCell<Vec<rydshift_ir::call::TypeIdentity>>,
     /// The layouts the module hands on whole and composes, each a type of its own
     /// (`layouts/kinds.rs`).
     pub(crate) known_layouts: RefCell<Vec<rydshift_ir::layout::TypeLayout>>,
@@ -237,6 +240,7 @@ impl<'ir> SwiftCodegen<'ir> {
             layouts: RefCell::new(layouts::LayoutScope::None),
             required: RefCell::new(Vec::new()),
             type_names: RefCell::new(Vec::new()),
+            type_identities: RefCell::new(Vec::new()),
             known_layouts: RefCell::new(Vec::new()),
             composed_layouts: RefCell::new(Vec::new()),
             imports: RefCell::new(BTreeSet::new()),
@@ -267,6 +271,7 @@ impl<'ir> SwiftCodegen<'ir> {
         members.extend(self.isolated_glues());
         members.extend(self.const_value_declarations());
         members.extend(self.type_name_declarations());
+        members.extend(self.type_identity_declarations());
         members.extend(self.layout_declarations());
         members.extend(self.machines.take());
         let namespace = paths::namespace(self.module);

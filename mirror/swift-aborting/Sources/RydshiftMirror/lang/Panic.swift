@@ -90,19 +90,37 @@ public final class PanicValue: @unchecked Sendable {
 }
 
 /// The identity of `&'static str`, a literal panic message's payload: the runtime makes payloads
-/// of it, so the runtime names it, and the back end hands this to the program's `Any` of it.
-public enum StaticStrIdentity: TypeName {
-    public static func name() -> Str { Str("&'static str") }
+/// of it, so the program hands the runtime its hash, and the back end hands this to the program's
+/// `Any` of it.
+public enum StaticStrIdentity: TypeIdentity {
+    public static func id() -> TypeId { StdLocations.current.payloads.staticStr }
 }
 
-/// The identity of `String`, a formatted panic message's payload, named as `&'static str`'s is.
-public enum StringIdentity: TypeName {
-    public static func name() -> Str { Str("String") }
+/// The identity of `String`, a formatted panic message's payload, handed on as `&'static str`'s is.
+public enum StringIdentity: TypeIdentity {
+    public static func id() -> TypeId { StdLocations.current.payloads.string }
 }
 
 extension TypeId {
-    static var staticStr: TypeId { TypeId(StaticStrIdentity.name()) }
-    static var string: TypeId { TypeId(StringIdentity.name()) }
+    static var staticStr: TypeId { StaticStrIdentity.id() }
+    static var string: TypeId { StringIdentity.id() }
+}
+
+/// The identities of the types the runtime makes a panic's payload of, rustc's hashes of them,
+/// which only the program's build knows.
+public struct PayloadIdentities: Sendable {
+    public let staticStr: TypeId
+    public let string: TypeId
+
+    public init(staticStr: TypeId, string: TypeId) {
+        self.staticStr = staticStr
+        self.string = string
+    }
+
+    /// Two identities apart from each other, for a table no build wrote: the runtime's own tests
+    /// and oracles, which tell payloads apart and never read their hash.
+    public static let apart = PayloadIdentities(
+        staticStr: TypeId(low: 0, high: 0), string: TypeId(low: 1, high: 0))
 }
 
 /// A panic's message as the runtime writes it: a literal is Rust's `&'static str` payload, and

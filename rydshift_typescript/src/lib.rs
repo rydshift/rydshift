@@ -28,6 +28,7 @@ mod place;
 mod prologue;
 mod references;
 mod runtime;
+mod type_ids;
 mod types;
 mod untranslated;
 
@@ -384,6 +385,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// One item, by its kind.
     fn generate_item(&self, item: &'ir Item) -> Vec<Statement<'a>> {
         self.reject_untranslated_declarations(item);
+        self.reject_type_id_uses(item);
         match item {
             Item::Adt(adt) => self.generate_adt(adt),
             Item::TypeAlias(alias) => self.generate_type_alias(alias),

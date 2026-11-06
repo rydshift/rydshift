@@ -232,6 +232,7 @@ impl Crates<'_> {
             key,
             source_files,
             std_locations: Vec::new(),
+            payload_identities: None,
             origin,
             island: IslandHome::None,
             kind: CrateKind::Library,

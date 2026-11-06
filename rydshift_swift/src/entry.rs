@@ -9,6 +9,7 @@ use crate::body::locations::location_literal;
 use crate::paths;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{Argument, Declaration, Expression, Function, Statement, Type as SwiftType};
+use crate::witnesses::names::type_id_value;
 
 /// The static of a crate's root module that holds its table of the standard library's panic
 /// locations.
@@ -134,7 +135,7 @@ impl SwiftCodegen<'_> {
             let ty = SwiftType::named(crate::runtime::MODULE, &[name]);
             Expression::TypeName(ty).call_with(fields)
         };
-        let fields = vec![
+        let mut fields = vec![
             Argument {
                 label: Some("collections".to_owned()),
                 value: family("CollectionsLocations", collections),
@@ -156,6 +157,24 @@ impl SwiftCodegen<'_> {
                 value: family("LibraryLocations", library),
             },
         ];
+        // The payloads' identities, which the crate has where it reaches `String`.
+        if let Some(identities) = self.context.krate.payload_identities {
+            let payloads = Expression::TypeName(Runtime::PayloadIdentities.ty(Vec::new()))
+                .call_with(vec![
+                    Argument {
+                        label: Some("staticStr".to_owned()),
+                        value: type_id_value(identities.static_str),
+                    },
+                    Argument {
+                        label: Some("string".to_owned()),
+                        value: type_id_value(identities.string),
+                    },
+                ]);
+            fields.push(Argument {
+                label: Some("payloads".to_owned()),
+                value: payloads,
+            });
+        }
         let ty = Runtime::StdLocations.ty(Vec::new());
         Some(Declaration::Static {
             name: STD_LOCATIONS.to_owned(),

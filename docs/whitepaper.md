@@ -378,9 +378,10 @@ one that keeps exact parity.
   an iterator trait is the runtime's iterator of its items, behind a box or a
   reference; one of auto traits alone (`dyn Send`) is a pair whose vtable holds
   only drop glue. `dyn Any`'s vtable holds the identity of its value's type: the
-  hash rustc's `TypeId` holds of the type, written as text, which `TypeId::of`,
-  `is` and the downcasts compare, and which a bound by `Any` hands generic code. A
-  `TypeId` is compared for equality alone. The vtable holds the trait's methods, each supertrait's record by
+  hash rustc's `TypeId` holds of the type, which `TypeId::of`, `is` and the
+  downcasts compare, and which a bound by `Any` hands generic code. Swift holds it
+  as Rust's two words, so a `TypeId` hashes, orders and writes as Rust's; the
+  TypeScript runtime holds it as text and refuses those. The vtable holds the trait's methods, each supertrait's record by
   name (which makes upcasting a spread), and the concrete type's drop glue. A
   standard type has the record of each trait it implements that a bound can ask
   for, `FromStr` among them, so `text.parse::<T>()` and `T::from_str` in generic

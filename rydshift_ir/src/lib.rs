@@ -143,6 +143,9 @@ pub struct Crate {
     pub source_files: Vec<String>,
     /// Panics raised inside the standard library that the program's runtime may raise.
     pub std_locations: Vec<(symbol::StdPanicSite, symbol::PanicLocation)>,
+    /// The identities of the types a panic's payload is made of, which the crate that builds the
+    /// program hands the runtime with its panic locations.
+    pub payload_identities: Option<call::PayloadIdentities>,
     /// Where the crate's generated code goes.
     pub origin: Origin,
     /// Where the island its generated code calls into is.

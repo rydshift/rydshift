@@ -90,9 +90,14 @@ private func holds<Witness: RangeBoundsWitness>(_ range: Witness.Value, _ item: 
     #expect(values.elements == [0, 1, 2])
 }
 
-@Test(.stdLocations) func aTypeIsToldApartByItsIdentity() {
-    #expect(TypeId(Str("Int(U8)")) == TypeId(Str("Int(U8)")))
-    #expect(TypeId(Str("Int(U8)")) != TypeId(Str("Int(U16)")))
+@Test(.stdLocations) func aTypeIsToldApartByItsIdentity() throws {
+    let byte = TypeId(low: 0x0123_4567_89ab_cdef, high: 0x0000_0000_0000_00ff)
+    let wide = TypeId(low: 0x0123_4567_89ab_cdee, high: 0xffff_0000_0000_0000)
+    #expect(byte == TypeId(low: 0x0123_4567_89ab_cdef, high: 0xff))
+    #expect(byte != wide)
+    // Rust's derive orders the low word first, whatever the high words are.
+    #expect(try TypeId.Ord.cmp(wide, byte) == .Less)
+    #expect(try debugged(byte, TypeId.Debug.self) == "TypeId(0x00000000000000ff0123456789abcdef)")
 }
 
 @Test(.stdLocations) func anErrorIsWrittenThroughItsSupertraits() throws {
