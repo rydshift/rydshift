@@ -7,7 +7,7 @@ use rydshift_ir::symbol::SpanId;
 use super::super::super::TsCodegen;
 use super::super::super::names::value_case;
 use super::super::super::runtime::fmt::fmt_record;
-use super::super::super::runtime::ordering::TraitRecordMember;
+use super::super::super::runtime::ordering::{IteratorSupertrait, TraitRecordMember};
 
 impl TsCodegen<'_, '_> {
     pub(crate) fn vtable_member(&self, trait_id: TraitId, span: SpanId) -> Option<String> {
@@ -104,12 +104,14 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::FromStr) => TraitRecordMember::FromStr.as_str(),
             TraitId::Std(StdTrait::Future) => TraitRecordMember::Future.as_str(),
             TraitId::Std(StdTrait::Any) => TraitRecordMember::Any.as_str(),
+            TraitId::Std(StdTrait::Iterator) => IteratorSupertrait::Iterator.as_str(),
+            TraitId::Std(StdTrait::DoubleEndedIterator) => IteratorSupertrait::DoubleEnded.as_str(),
+            TraitId::Std(StdTrait::ExactSizeIterator) => IteratorSupertrait::ExactSize.as_str(),
             TraitId::Std(
                 StdTrait::Eq
                 | StdTrait::Hasher
                 | StdTrait::StructuralPartialEq
                 | StdTrait::TrivialClone
-                | StdTrait::Iterator
                 | StdTrait::Sized
                 | StdTrait::MetaSized
                 | StdTrait::Send
@@ -139,8 +141,6 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::View(_)
                 | StdTrait::ToString
                 | StdTrait::ToOwned
-                | StdTrait::DoubleEndedIterator
-                | StdTrait::ExactSizeIterator
                 | StdTrait::Sum
                 | StdTrait::Product
                 | StdTrait::Extend

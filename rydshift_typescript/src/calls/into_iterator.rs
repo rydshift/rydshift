@@ -86,10 +86,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.iterator_record(made, span)?,
             ),
         ];
-        let item = iterator.iterator_item();
+        // What an iterator generic code holds or the crate wrote yields is its bound's or its
+        // impl's `Item`.
+        let item = iterator
+            .iterator_item()
+            .cloned()
+            .or_else(|| self.iterated_item(std::slice::from_ref(made)));
         for (associated, ty) in [
             (StdAssociatedType::IntoIter, Some(iterator)),
-            (StdAssociatedType::Item, item),
+            (StdAssociatedType::Item, item.as_ref()),
         ] {
             if let Some(glue) = ty.and_then(|ty| self.drop_function(ty, span))
                 && let Some(member) =

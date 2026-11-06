@@ -26,6 +26,7 @@ mod places;
 mod positional;
 mod range_bounds;
 pub(crate) mod records;
+pub(crate) mod shunted;
 mod slices;
 mod std_traits;
 mod string;

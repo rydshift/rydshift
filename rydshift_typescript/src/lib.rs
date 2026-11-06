@@ -235,6 +235,9 @@ pub struct TsCodegen<'ir, 'a> {
     /// Whether types are being written for the inside of a fat pointer, where a trait object
     /// is the concrete value.
     erase_dyn: Cell<bool>,
+    /// Whether a pattern binds for a guard, which borrows what it binds until it passes, so the
+    /// binding owns nothing to drop yet.
+    guarded_bindings: Cell<bool>,
     /// The binding that formats the trait object inside the wrappers of a fat pointer, while
     /// the record of those wrappers is being built.
     dyn_record: RefCell<Option<String>>,
@@ -295,6 +298,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             block_temporaries: RefCell::default(),
             waiting_operands: RefCell::default(),
             erase_dyn: Cell::new(false),
+            guarded_bindings: Cell::new(false),
             expanding_records: RefCell::default(),
             beside: Cell::new(false),
             dyn_record: RefCell::default(),

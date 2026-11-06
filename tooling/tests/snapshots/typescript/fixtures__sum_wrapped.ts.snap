@@ -1,0 +1,1240 @@
+---
+source: tooling/tests/generated.rs
+---
+import { I32, I64, U8, Usize, F64, Str, Fmt, print, Vec, some, ok, err, unwrapSome, unwinding, Option, Result, Duration, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, FmtError, ArrayIter } from "@rydshift/mirror";
+function dropGlue0(value: Money): void {
+	drop(value);
+}
+function dropGlue1(value: Noisy): void {
+	drop_2(value);
+}
+function dropGlue2<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		if (drop0 !== void 0) {
+			drop0(unwrapSome(value) as T);
+		}
+	}
+}
+function dropGlue3<T>(value: Option<T>[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue2(element, drop0);
+	});
+}
+function dropGlue4(value: Option<Money>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue5(value: Result<Money, string>): void {
+	if (value.ok) {
+		dropGlue0(value.value);
+	} else {}
+}
+function dropGlue6(value: Money[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+type Money = {
+	0: bigint;
+};
+export function fmt(self: Money, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Money", [self[0]], [I64.Debug]);
+}
+export const impl0 = { fmt: (arg0: Money, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function drop(self: Money): undefined {
+	let v!: Arguments;
+	const args: [bigint] = [self[0]] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], I64.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop money ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function sum<I>(iter: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Money>;
+	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: I) => number) | undefined;
+	readonly last?: ((iterator: I) => Option<Money>) | undefined;
+	readonly nth?: ((iterator: I, index: number) => Option<Money>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Money) => void) | undefined;
+}, drop0?: (value: I) => void): Money {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			print(Fmt.compose(["summing money\n"], [], []));
+			live = false;
+			const held: I = iter;
+			let s!: (arg0: Money) => bigint;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s = (money: Money): bigint => {
+						{
+							let unwound = false;
+							try {
+								return money[0];
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									dropGlue0(money);
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									dropGlue0(money);
+								}
+							}
+						}
+					};
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					}
+				}
+			}
+			return { 0: Iter.sum(Iter.map(Iter.fromRecord(held, dictionary1, drop0), s), I64) } satisfies Money;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iter);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iter);
+					}
+				}
+			}
+		}
+	}
+}
+export const impl2 = { sum: <I>(arg0: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Money>;
+	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: I) => number) | undefined;
+	readonly last?: ((iterator: I) => Option<Money>) | undefined;
+	readonly nth?: ((iterator: I, index: number) => Option<Money>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Money) => void) | undefined;
+}, drop0?: (value: I) => void): Money => {
+	return sum(arg0, dictionary1, drop0);
+} };
+export function sum2<I>(iter: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Money>;
+	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: I) => number) | undefined;
+	readonly last?: ((iterator: I) => Option<Money>) | undefined;
+	readonly nth?: ((iterator: I, index: number) => Option<Money>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Money) => void) | undefined;
+}, drop0?: (value: I) => void): Money {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			print(Fmt.compose(["summing borrowed money\n"], [], []));
+			live = false;
+			const held: I = iter;
+			let s!: (arg0: Money) => bigint;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = (money: Money): bigint => {
+						return money[0];
+					};
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					}
+				}
+			}
+			return { 0: Iter.sum(Iter.map(Iter.fromRecord(held, dictionary1, drop0), s), I64) } satisfies Money;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iter);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iter);
+					}
+				}
+			}
+		}
+	}
+}
+export const impl3 = { sum: <I>(arg0: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Money>;
+	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: I) => number) | undefined;
+	readonly last?: ((iterator: I) => Option<Money>) | undefined;
+	readonly nth?: ((iterator: I, index: number) => Option<Money>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Money) => void) | undefined;
+}, drop0?: (value: I) => void): Money => {
+	return sum2(arg0, dictionary1, drop0);
+} };
+export function product<I>(iter: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Money>;
+	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: I) => number) | undefined;
+	readonly last?: ((iterator: I) => Option<Money>) | undefined;
+	readonly nth?: ((iterator: I, index: number) => Option<Money>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Money) => void) | undefined;
+}, drop0?: (value: I) => void): Money {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			print(Fmt.compose(["multiplying money\n"], [], []));
+			live = false;
+			const held: I = iter;
+			let s!: (arg0: Money) => bigint;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s = (money: Money): bigint => {
+						{
+							let unwound = false;
+							try {
+								return money[0];
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									dropGlue0(money);
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									dropGlue0(money);
+								}
+							}
+						}
+					};
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					}
+				}
+			}
+			return { 0: Iter.product(Iter.map(Iter.fromRecord(held, dictionary1, drop0), s), I64) } satisfies Money;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iter);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(iter);
+					}
+				}
+			}
+		}
+	}
+}
+export const impl4 = { product: <I>(arg0: I, dictionary1: {
+	readonly next: (iterator: I) => Option<Money>;
+	readonly sizeHint?: ((iterator: I) => [number, Option<number>]) | undefined;
+	readonly count?: ((iterator: I) => number) | undefined;
+	readonly last?: ((iterator: I) => Option<Money>) | undefined;
+	readonly nth?: ((iterator: I, index: number) => Option<Money>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Money) => Folded): Folded;
+} & {
+	readonly Item_drop?: ((value: Money) => void) | undefined;
+}, drop0?: (value: I) => void): Money => {
+	return product(arg0, dictionary1, drop0);
+} };
+type Noisy = {
+	0: string;
+};
+export function drop_2(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function noisy(names: string[]): Noisy[] {
+	return Iter.collectVec(Iter.map(Vec.iter(names), (name: string): Noisy => {
+		return { 0: name } satisfies Noisy;
+	}), dropGlue1);
+}
+function summed<T>(values: Option<T>[], dictionary1: {
+	"sum"<Taken>(iterator: Taken, takenRecord: {
+		readonly next: (iterator: Taken) => Option<T>;
+		readonly sizeHint?: ((iterator: Taken) => [number, Option<number>]) | undefined;
+		readonly Item_drop?: ((value: T) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): T;
+}, drop0?: (value: T) => void): Option<T> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Iter.shuntedSome<T, T>(Vec.intoIter(values, (value: Option<T>): void => {
+				dropGlue2(value, drop0);
+			}), (payloads: Iter<T>) => {
+				return dictionary1.sum(payloads, {
+					next: (iterator: Iter<T>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: Iter<T>) => {
+						return Iter.sizeHint(iterator);
+					},
+					Item_drop: drop0
+				}, Iter.drop);
+			}, drop0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue3(values, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue3(values, drop0);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const s2: Option<Money>[] = Vec.new() satisfies Option<Money>[];
+	const held: Option<Money> = some({ 0: 1n } satisfies Money);
+	let s!: Option<Money>;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = some({ 0: 2n } satisfies Money);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue4(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue4(held);
+				}
+			}
+		}
+	}
+	const some2: Option<Money> = Iter.shuntedSome<Money, Money>(Vec.intoIter([held, s] satisfies Option<Money>[], dropGlue4), (payloads: Iter<Money>) => {
+		return impl2.sum(payloads, {
+			next: (iterator: Iter<Money>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: Iter<Money>) => {
+				return Iter.sizeHint(iterator);
+			},
+			Item_drop: dropGlue0
+		}, Iter.drop);
+	}, dropGlue0);
+	let live2 = true;
+	{
+		let unwound20 = false;
+		try {
+			let v!: Arguments;
+			const args: [Option<Money>] = [some2] satisfies [Option<Money>];
+			const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(impl0).fmt)] satisfies Argument[];
+			v = Fmt.compose(["some ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live2 = false;
+			dropGlue4(some2);
+			const s6: Option<Money>[] = Vec.new() satisfies Option<Money>[];
+			const held3: Option<Money> = some({ 0: 3n } satisfies Money);
+			let s4!: Option<Money>;
+			let s5!: Option<Money>;
+			let live4 = true;
+			{
+				let unwound3 = false;
+				try {
+					const held2: Option<Money> = null;
+					let s3!: Option<Money>;
+					let live3 = true;
+					{
+						let unwound2 = false;
+						try {
+							s3 = some({ 0: 4n } satisfies Money);
+							live3 = false;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live3) {
+									dropGlue4(held2);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live3) {
+									dropGlue4(held2);
+								}
+							}
+						}
+					}
+					s4 = held2;
+					s5 = s3;
+					live4 = false;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live4) {
+							dropGlue4(held3);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live4) {
+							dropGlue4(held3);
+						}
+					}
+				}
+			}
+			const none: Option<Money> = Iter.shuntedSome<Money, Money>(Vec.intoIter([
+				held3,
+				s4,
+				s5
+			] satisfies Option<Money>[], dropGlue4), (payloads: Iter<Money>) => {
+				return impl2.sum(payloads, {
+					next: (iterator: Iter<Money>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: Iter<Money>) => {
+						return Iter.sizeHint(iterator);
+					},
+					Item_drop: dropGlue0
+				}, Iter.drop);
+			}, dropGlue0);
+			{
+				let unwound19 = false;
+				try {
+					let v2!: Arguments;
+					const args3: [Option<Money>] = [none] satisfies [Option<Money>];
+					const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(impl0).fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["none ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					const s10: Result<Money, string>[] = Vec.new() satisfies Result<Money, string>[];
+					const held5: Result<Money, string> = ok({ 0: 5n } satisfies Money);
+					let s8!: Result<Money, string>;
+					let s9!: Result<Money, string>;
+					let live6 = true;
+					{
+						let unwound5 = false;
+						try {
+							const held4: Result<Money, string> = err(Fmt.display("short", Str.Display.fmt));
+							let s7!: Result<Money, string>;
+							let live5 = true;
+							{
+								let unwound4 = false;
+								try {
+									s7 = ok({ 0: 6n } satisfies Money);
+									live5 = false;
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (live5) {
+											dropGlue5(held4);
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (live5) {
+											dropGlue5(held4);
+										}
+									}
+								}
+							}
+							s8 = held4;
+							s9 = s7;
+							live6 = false;
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								if (live6) {
+									dropGlue5(held5);
+								}
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								if (live6) {
+									dropGlue5(held5);
+								}
+							}
+						}
+					}
+					const failed: Result<Money, string> = Iter.shuntedOk<Money, string, Money>(Vec.intoIter([
+						held5,
+						s8,
+						s9
+					] satisfies Result<Money, string>[], dropGlue5), (payloads: Iter<Money>) => {
+						return impl2.sum(payloads, {
+							next: (iterator: Iter<Money>) => {
+								return Iter.next(iterator);
+							},
+							sizeHint: (iterator: Iter<Money>) => {
+								return Iter.sizeHint(iterator);
+							},
+							Item_drop: dropGlue0
+						}, Iter.drop);
+					}, dropGlue0);
+					let live7 = true;
+					{
+						let unwound18 = false;
+						try {
+							let v3!: Arguments;
+							const args5: [Result<Money, string>] = [failed] satisfies [Result<Money, string>];
+							const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(impl0, Str.Debug).fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["failed ", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							live7 = false;
+							dropGlue5(failed);
+							const s12: Option<Money>[] = Vec.new() satisfies Option<Money>[];
+							const held6: Option<Money> = some({ 0: 2n } satisfies Money);
+							let s11!: Option<Money>;
+							let live8 = true;
+							{
+								let unwound6 = false;
+								try {
+									s11 = some({ 0: 7n } satisfies Money);
+									live8 = false;
+								} catch (thrown6) {
+									unwound6 = true;
+									unwinding(thrown6, () => {
+										if (live8) {
+											dropGlue4(held6);
+										}
+									});
+									throw thrown6;
+								} finally {
+									if (!unwound6) {
+										if (live8) {
+											dropGlue4(held6);
+										}
+									}
+								}
+							}
+							const product2: Option<Money> = Iter.shuntedSome<Money, Money>(Vec.intoIter([held6, s11] satisfies Option<Money>[], dropGlue4), (payloads: Iter<Money>) => {
+								return impl4.product(payloads, {
+									next: (iterator: Iter<Money>) => {
+										return Iter.next(iterator);
+									},
+									sizeHint: (iterator: Iter<Money>) => {
+										return Iter.sizeHint(iterator);
+									},
+									Item_drop: dropGlue0
+								}, Iter.drop);
+							}, dropGlue0);
+							let live9 = true;
+							{
+								let unwound17 = false;
+								try {
+									let v4!: Arguments;
+									const args7: [Option<Money>] = [product2] satisfies [Option<Money>];
+									const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(impl0).fmt)] satisfies Argument[];
+									v4 = Fmt.compose(["product ", "\n"], args8, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v4);
+									live9 = false;
+									dropGlue4(product2);
+									const held7: Money = { 0: 8n } satisfies Money;
+									let s13!: Money;
+									let live10 = true;
+									{
+										let unwound7 = false;
+										try {
+											s13 = { 0: 9n } satisfies Money;
+											live10 = false;
+										} catch (thrown7) {
+											unwound7 = true;
+											unwinding(thrown7, () => {
+												if (live10) {
+													dropGlue0(held7);
+												}
+											});
+											throw thrown7;
+										} finally {
+											if (!unwound7) {
+												if (live10) {
+													dropGlue0(held7);
+												}
+											}
+										}
+									}
+									const held8: Money[] = [held7, s13] satisfies Money[];
+									let live11 = true;
+									{
+										let unwound16 = false;
+										try {
+											const borrowed: Option<Money> = Iter.shuntedSome<Money, Money>(Iter.map(Vec.iter(held8), (value: Money): Option<Money> => {
+												return some(value);
+											}), (payloads: Iter<Money>) => {
+												return impl3.sum(payloads, {
+													next: (iterator: Iter<Money>) => {
+														return Iter.next(iterator);
+													},
+													sizeHint: (iterator: Iter<Money>) => {
+														return Iter.sizeHint(iterator);
+													}
+												}, Iter.drop);
+											}, dropGlue0);
+											let live12 = true;
+											{
+												let unwound15 = false;
+												try {
+													let v5!: Arguments;
+													const args9: [Option<Money>] = [borrowed] satisfies [Option<Money>];
+													const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(impl0).fmt)] satisfies Argument[];
+													v5 = Fmt.compose(["borrowed ", "\n"], args10, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v5);
+													live12 = false;
+													dropGlue4(borrowed);
+													live11 = false;
+													dropGlue6(held8);
+													const nested: Option<Option<number>> = Iter.shuntedSome<Option<number>, Option<number>>(Vec.intoIter([
+														some(some(1)),
+														some(null),
+														some(some(2))
+													] satisfies Option<Option<number>>[], void 0, "positional"), (payloads: Iter<Option<number>>) => {
+														return Iter.shuntedSome<number, number>(payloads, (payloads: Iter<number>) => {
+															return Iter.sum(payloads, I32);
+														});
+													});
+													let v6!: Arguments;
+													const args11: [Option<Option<number>>] = [nested] satisfies [Option<Option<number>>];
+													const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Option.Debug(I32.Debug)).fmt)] satisfies Argument[];
+													v6 = Fmt.compose(["nested ", "\n"], args12, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v6);
+													const outer: Option<Option<number>> = Iter.shuntedSome<Option<number>, Option<number>>(Vec.intoIter([some(some(1)), null] satisfies Option<Option<number>>[], void 0, "positional"), (payloads: Iter<Option<number>>) => {
+														return Iter.shuntedSome<number, number>(payloads, (payloads: Iter<number>) => {
+															return Iter.sum(payloads, I32);
+														});
+													});
+													let v7!: Arguments;
+													const args13: [Option<Option<number>>] = [outer] satisfies [Option<Option<number>>];
+													const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Option.Debug(I32.Debug)).fmt)] satisfies Argument[];
+													v7 = Fmt.compose(["outer ", "\n"], args14, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v7);
+													const mixed: Result<Option<number>, string> = Iter.shuntedOk<Option<number>, string, Option<number>>(Vec.intoIter([ok(some(200)), ok(some(50))] satisfies Result<Option<number>, string>[]), (payloads: Iter<Option<number>>) => {
+														return Iter.shuntedSome<number, number>(payloads, (payloads: Iter<number>) => {
+															return Iter.sum(payloads, U8);
+														});
+													});
+													let v8!: Arguments;
+													const args15: [Result<Option<number>, string>] = [mixed] satisfies [Result<Option<number>, string>];
+													const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(Option.Debug(U8.Debug), Str.Debug).fmt)] satisfies Argument[];
+													v8 = Fmt.compose(["mixed ", "\n"], args16, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v8);
+													const durations: Option<Option<Duration>> = Iter.shuntedSome<Option<Duration>, Option<Duration>>(Vec.intoIter([some(some(Duration.fromMillis(1500n))), some(some(Duration.fromMillis(700n)))] satisfies Option<Option<Duration>>[]), (payloads: Iter<Option<Duration>>) => {
+														return Iter.shuntedSome<Duration, Duration>(payloads, (payloads: Iter<Duration>) => {
+															return Duration.sum(payloads);
+														});
+													});
+													let v9!: Arguments;
+													const args17: [Option<Option<Duration>>] = [durations] satisfies [Option<Option<Duration>>];
+													const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(Option.Debug(Duration.Debug)).fmt)] satisfies Argument[];
+													v9 = Fmt.compose(["durations ", "\n"], args18, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v9);
+													const held9: ArrayIter<Noisy> = Vec.intoIter(noisy([
+														"ab",
+														"",
+														"cde"
+													] satisfies string[]), dropGlue1);
+													let s14!: (arg0: Noisy) => Option<number>;
+													let live13 = true;
+													{
+														let unwound9 = false;
+														try {
+															s14 = (name: Noisy): Option<number> => {
+																{
+																	let unwound8 = false;
+																	try {
+																		return !Str.isEmpty(name[0]) ? some(Str.len(name[0])) : null;
+																	} catch (thrown8) {
+																		unwound8 = true;
+																		unwinding(thrown8, () => {
+																			dropGlue1(name);
+																		});
+																		throw thrown8;
+																	} finally {
+																		if (!unwound8) {
+																			dropGlue1(name);
+																		}
+																	}
+																}
+															};
+															live13 = false;
+														} catch (thrown9) {
+															unwound9 = true;
+															unwinding(thrown9, () => {
+																if (live13) {
+																	Iter.drop(held9);
+																}
+															});
+															throw thrown9;
+														} finally {
+															if (!unwound9) {
+																if (live13) {
+																	Iter.drop(held9);
+																}
+															}
+														}
+													}
+													const lengths: Option<number> = Iter.sumOptions(Iter.map(held9, s14), Usize);
+													let v10!: Arguments;
+													const args19: [Option<number>] = [lengths] satisfies [Option<number>];
+													const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
+													v10 = Fmt.compose(["lengths ", "\n"], args20, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v10);
+													const held10: ArrayIter<Noisy> = Vec.intoIter(noisy(["f", "gh"] satisfies string[]), dropGlue1);
+													let s15!: (arg0: Noisy) => number;
+													let live14 = true;
+													{
+														let unwound11 = false;
+														try {
+															s15 = (name2: Noisy): number => {
+																{
+																	let unwound10 = false;
+																	try {
+																		return Str.len(name2[0]);
+																	} catch (thrown10) {
+																		unwound10 = true;
+																		unwinding(thrown10, () => {
+																			dropGlue1(name2);
+																		});
+																		throw thrown10;
+																	} finally {
+																		if (!unwound10) {
+																			dropGlue1(name2);
+																		}
+																	}
+																}
+															};
+															live14 = false;
+														} catch (thrown11) {
+															unwound11 = true;
+															unwinding(thrown11, () => {
+																if (live14) {
+																	Iter.drop(held10);
+																}
+															});
+															throw thrown11;
+														} finally {
+															if (!unwound11) {
+																if (live14) {
+																	Iter.drop(held10);
+																}
+															}
+														}
+													}
+													const total: number = Iter.sum(Iter.map(held10, s15), Usize);
+													let v11!: Arguments;
+													const args21: [number] = [total] satisfies [number];
+													const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
+													v11 = Fmt.compose(["total ", "\n"], args22, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v11);
+													let tmp!: Option<Money> | undefined;
+													{
+														let unwound13 = false;
+														try {
+															let v12!: Arguments;
+															const s17: Option<Money>[] = Vec.new() satisfies Option<Money>[];
+															const held11: Option<Money> = some({ 0: 10n } satisfies Money);
+															let s16!: Option<Money>;
+															let live15 = true;
+															{
+																let unwound12 = false;
+																try {
+																	s16 = some({ 0: 11n } satisfies Money);
+																	live15 = false;
+																} catch (thrown12) {
+																	unwound12 = true;
+																	unwinding(thrown12, () => {
+																		if (live15) {
+																			dropGlue4(held11);
+																		}
+																	});
+																	throw thrown12;
+																} finally {
+																	if (!unwound12) {
+																		if (live15) {
+																			dropGlue4(held11);
+																		}
+																	}
+																}
+															}
+															const t: Option<Money> = summed<Money>([held11, s16] satisfies Option<Money>[], impl2, dropGlue0);
+															tmp = t;
+															const args23: [Option<Money>] = [t] satisfies [Option<Money>];
+															const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(impl0).fmt)] satisfies Argument[];
+															v12 = Fmt.compose(["bound ", "\n"], args24, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v12);
+														} catch (thrown13) {
+															unwound13 = true;
+															unwinding(thrown13, () => {
+																if (tmp !== void 0) {
+																	dropGlue4(tmp);
+																}
+															});
+															throw thrown13;
+														} finally {
+															if (!unwound13) {
+																if (tmp !== void 0) {
+																	dropGlue4(tmp);
+																}
+															}
+														}
+													}
+													let tmp2!: Option<Money> | undefined;
+													{
+														let unwound14 = false;
+														try {
+															let v13!: Arguments;
+															const t2: Option<Money> = summed<Money>([some({ 0: 12n } satisfies Money), null] satisfies Option<Money>[], impl2, dropGlue0);
+															tmp2 = t2;
+															const args25: [Option<Money>] = [t2] satisfies [Option<Money>];
+															const args26: Argument[] = [Fmt.arg(args25[0], Option.Debug(impl0).fmt)] satisfies Argument[];
+															v13 = Fmt.compose(["bound none ", "\n"], args26, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v13);
+														} catch (thrown14) {
+															unwound14 = true;
+															unwinding(thrown14, () => {
+																if (tmp2 !== void 0) {
+																	dropGlue4(tmp2);
+																}
+															});
+															throw thrown14;
+														} finally {
+															if (!unwound14) {
+																if (tmp2 !== void 0) {
+																	dropGlue4(tmp2);
+																}
+															}
+														}
+													}
+													let v14!: Arguments;
+													const args27: [Option<number>] = [summed<number>([some(1.5), some(2.25)] satisfies Option<number>[], { sum: <Taken>(iterator: Taken, takenRecord: {
+														readonly next: (iterator: Taken) => Option<number>;
+														readonly sizeHint?: ((iterator: Taken) => [number, Option<number>]) | undefined;
+														readonly Item_drop?: ((value: number) => void) | undefined;
+													}, dropTaken?: (value: Taken) => void): number => {
+														return Iter.sum(Iter.fromRecord(iterator, takenRecord, dropTaken), F64);
+													} })] satisfies [Option<number>];
+													const args28: Argument[] = [Fmt.arg(args27[0], Option.Debug(F64.Debug).fmt)] satisfies Argument[];
+													v14 = Fmt.compose(["bound numbers ", "\n"], args28, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v14);
+													return;
+												} catch (thrown15) {
+													unwound15 = true;
+													unwinding(thrown15, () => {
+														if (live12) {
+															dropGlue4(borrowed);
+														}
+													});
+													throw thrown15;
+												} finally {
+													if (!unwound15) {
+														if (live12) {
+															dropGlue4(borrowed);
+														}
+													}
+												}
+											}
+										} catch (thrown16) {
+											unwound16 = true;
+											unwinding(thrown16, () => {
+												if (live11) {
+													dropGlue6(held8);
+												}
+											});
+											throw thrown16;
+										} finally {
+											if (!unwound16) {
+												if (live11) {
+													dropGlue6(held8);
+												}
+											}
+										}
+									}
+								} catch (thrown17) {
+									unwound17 = true;
+									unwinding(thrown17, () => {
+										if (live9) {
+											dropGlue4(product2);
+										}
+									});
+									throw thrown17;
+								} finally {
+									if (!unwound17) {
+										if (live9) {
+											dropGlue4(product2);
+										}
+									}
+								}
+							}
+						} catch (thrown18) {
+							unwound18 = true;
+							unwinding(thrown18, () => {
+								if (live7) {
+									dropGlue5(failed);
+								}
+							});
+							throw thrown18;
+						} finally {
+							if (!unwound18) {
+								if (live7) {
+									dropGlue5(failed);
+								}
+							}
+						}
+					}
+				} catch (thrown19) {
+					unwound19 = true;
+					unwinding(thrown19, () => {
+						dropGlue4(none);
+					});
+					throw thrown19;
+				} finally {
+					if (!unwound19) {
+						dropGlue4(none);
+					}
+				}
+			}
+		} catch (thrown20) {
+			unwound20 = true;
+			unwinding(thrown20, () => {
+				if (live2) {
+					dropGlue4(some2);
+				}
+			});
+			throw thrown20;
+		} finally {
+			if (!unwound20) {
+				if (live2) {
+					dropGlue4(some2);
+				}
+			}
+		}
+	}
+}
+export function panicCaseOverflowDropsWhatTheIteratorHolds(): undefined {
+	const held: ArrayIter<Noisy> = Vec.intoIter(noisy([
+		"x",
+		"y",
+		"z"
+	] satisfies string[]), dropGlue1);
+	let s!: (arg0: Noisy) => Option<number>;
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			s = (name: Noisy): Option<number> => {
+				{
+					let unwound = false;
+					try {
+						const c: boolean = Str.PartialEq.eq(name[0], "y");
+						let v3!: number;
+						if (c) {
+							v3 = 250;
+						} else {
+							v3 = 10;
+						}
+						return some(v3);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue1(name);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue1(name);
+						}
+					}
+				}
+			};
+			live = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					Iter.drop(held);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					Iter.drop(held);
+				}
+			}
+		}
+	}
+	const total: Option<number> = Iter.sumOptions(Iter.map(held, s), U8);
+	let v4!: Arguments;
+	const args: [Option<number>] = [total] satisfies [Option<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["unreached ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}

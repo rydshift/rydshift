@@ -166,3 +166,4 @@ export {
 	fromRecordWide,
 	repeatN,
 } from "../sources.ts";
+export { shuntedSome, shuntedOk } from "../shunt.ts";

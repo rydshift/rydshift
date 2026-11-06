@@ -838,8 +838,7 @@ export function main(): undefined {
 					},
 					sizeHint: (iterator: ArrayIter<Noisy>) => {
 						return Iter.sizeHint(iterator);
-					},
-					Item_drop: dropGlue0
+					}
 				}
 			});
 			print(Fmt.compose(["after ignored borrows\n"], [], []));

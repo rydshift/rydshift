@@ -34,29 +34,43 @@ impl TsCodegen<'_, '_> {
         ));
         for arm in arms {
             self.declare_pattern_bindings(&arm.pattern);
+            let outer = self.guarded_bindings.replace(arm.guard.is_some());
             let pattern = self.pattern_place_condition(&arm.pattern, &scrutinee_place);
+            self.guarded_bindings.set(outer);
+            let mut drop_locals = Vec::new();
+            self.pattern_drop_locals(&arm.pattern, &mut drop_locals);
             let condition = self.js.logical(
                 self.js.not(self.js.ident(&matched)),
                 LogicalOperator::And,
                 pattern,
             );
-            let body = self.collect(|| {
-                if let Some(guard) = &arm.guard {
-                    let guard = self.compile_expr(guard);
-                    let guarded = self.collect(|| {
+            let body =
+                self.collect(|| {
+                    if let Some(guard) = &arm.guard {
+                        let guard = self.compile_expr(guard);
+                        let guarded =
+                            self.collect(|| {
+                                // What the guard borrowed, the arm owns once it passes.
+                                for local in &drop_locals {
+                                    let flag = self.drop_flags.borrow().get(local).cloned();
+                                    if let Some(flag) = flag {
+                                        self.push(self.js.expr_stmt(self.js.assign(
+                                            self.js.target_ident(&flag),
+                                            self.js.bool(true),
+                                        )));
+                                    }
+                                }
+                                self.mark_matched(&matched);
+                                self.mark_moved_parts(MoveSite::Matched(arm.body.span));
+                                self.expression_into(&arm.body, dest);
+                            });
+                        self.push(self.js.if_stmt(guard, guarded, None));
+                    } else {
                         self.mark_matched(&matched);
                         self.mark_moved_parts(MoveSite::Matched(arm.body.span));
                         self.expression_into(&arm.body, dest);
-                    });
-                    self.push(self.js.if_stmt(guard, guarded, None));
-                } else {
-                    self.mark_matched(&matched);
-                    self.mark_moved_parts(MoveSite::Matched(arm.body.span));
-                    self.expression_into(&arm.body, dest);
-                }
-            });
-            let mut drop_locals = Vec::new();
-            self.pattern_drop_locals(&arm.pattern, &mut drop_locals);
+                    }
+                });
             let body = self.wrap_local_drops(&drop_locals, body);
             self.push(self.js.if_stmt(condition, body, None));
         }

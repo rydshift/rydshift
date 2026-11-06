@@ -250,6 +250,13 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .chain(&function.generics.projections)
                 .map(|equality| (equality.projection.clone(), equality.value.clone())),
         );
+        let fixed = self.fixed_by_traits(
+            parent
+                .into_iter()
+                .flat_map(|generics| &generics.bounds)
+                .chain(&function.generics.bounds),
+        );
+        self.projections.borrow_mut().extend(fixed);
         self.projection_names.borrow_mut().clear();
         let unresolved = self.unresolved_projections(
             parent,

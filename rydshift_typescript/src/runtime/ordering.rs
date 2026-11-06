@@ -402,3 +402,22 @@ impl TraitMethod {
         }
     }
 }
+
+/// The member under which the record of a trait that extends one of the iterator traits, as
+/// `itertools`'s do, holds the record of that supertrait.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum IteratorSupertrait {
+    Iterator,
+    DoubleEnded,
+    ExactSize,
+}
+
+impl IteratorSupertrait {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Iterator => "Iterator",
+            Self::DoubleEnded => "DoubleEndedIterator",
+            Self::ExactSize => "ExactSizeIterator",
+        }
+    }
+}

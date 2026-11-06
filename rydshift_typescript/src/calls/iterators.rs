@@ -17,6 +17,7 @@ use super::iterator_functions::{
     compares_iterators, consumes_iterator, hands_item_glue, is_source, iter_method,
 };
 use super::numeric::Numeric;
+use super::shunted::shunted;
 use super::vec::element_of;
 use crate::decisions::IntegerHolding;
 
@@ -203,6 +204,30 @@ impl<'a> TsCodegen<'_, 'a> {
             *callback = self.js.member(reference, ReferenceField::Value.as_str());
         }
         let mut method = method;
+        // A sum into an option or a result of what no number makes is a shunt's.
+        if matches!(function, IterFunction::Sum | IterFunction::Product) && shunted(output) {
+            let accumulating = TraitId::Std(if function == IterFunction::Sum {
+                StdTrait::Sum
+            } else {
+                StdTrait::Product
+            });
+            let proof = impls
+                .iter()
+                .find(|bound| bound.trait_ref.trait_id == accumulating);
+            let item = source_arguments
+                .first()
+                .and_then(|iterator| iterator.ty.iterator_item())
+                .cloned()
+                .or_else(|| self.iterated_item(impls));
+            return self
+                .shunted_total(function, receiver, output, item.as_ref(), proof, span)
+                .unwrap_or_else(|| {
+                    self.rejected(
+                        span,
+                        "rydshift: a sum or a product of what the resolver never hands on",
+                    )
+                });
+        }
         if matches!(function, IterFunction::Sum | IterFunction::Product) {
             match self.numeric_consumer(function, output, span) {
                 Some(Numeric::Operations(numeric_method, numeric)) => {
@@ -407,7 +432,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// What the iterator `impls` proves `Iterator` of yields, where it is no standard iterator:
     /// the bound's `Item` of one generic code holds, and the `Item` the impl of one of the
     /// crate's names.
-    fn iterated_item(&self, impls: &[Proof]) -> Option<Type> {
+    pub(crate) fn iterated_item(&self, impls: &[Proof]) -> Option<Type> {
         let bound = impls
             .iter()
             .find(|bound| bound.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator))?;

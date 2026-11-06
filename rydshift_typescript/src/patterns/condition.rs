@@ -215,7 +215,9 @@ impl<'a> TsCodegen<'_, 'a> {
             },
         };
         let mut assignments = vec![self.js.assign(self.js.target_ident(&name), value)];
-        if let Some(flag) = self.drop_flags.borrow().get(&local) {
+        if let Some(flag) = self.drop_flags.borrow().get(&local)
+            && !self.guarded_bindings.get()
+        {
             assignments.push(
                 self.js
                     .assign(self.js.target_ident(flag), self.js.bool(true)),

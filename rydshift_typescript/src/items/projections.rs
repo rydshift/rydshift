@@ -11,7 +11,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use super::super::TsCodegen;
 use super::super::calls::records::members::runtime_bound;
 use super::super::names::Positional;
-use super::substitutions::substitute_trait_ref;
+use super::substitutions::{substitute_trait_ref, substitute_trait_type};
 
 /// How far a dictionary's type is followed through the bounds a trait declares on its
 /// associated types. A trait whose associated type is bound by the trait itself never ends.
@@ -115,6 +115,30 @@ impl TsCodegen<'_, '_> {
         (before, names)
     }
 
+    /// What the bounds of a crate's traits among `bounds` fix their associated types' own
+    /// associated types as, of the types the bounds name: `Item = u8` of `type Bytes: Iterator<Item =
+    /// u8>` makes `<<S as Source>::Bytes as Iterator>::Item` a `u8` wherever `S: Source`.
+    pub(crate) fn fixed_by_traits<'t>(
+        &self,
+        bounds: impl IntoIterator<Item = &'t TraitRef>,
+    ) -> Vec<(Type, Type)> {
+        let mut fixed = Vec::new();
+        for bound in bounds {
+            let Some(declaration) = self.index.user_trait(bound.trait_id) else {
+                continue;
+            };
+            for associated in &declaration.associated_types {
+                for equality in &associated.projections {
+                    fixed.push((
+                        substitute_trait_type(&equality.projection, declaration, bound),
+                        substitute_trait_type(&equality.value, declaration, bound),
+                    ));
+                }
+            }
+        }
+        fixed
+    }
+
     /// The associated types a function's signature names that no equality of its generics or
     /// of those around it binds, in the order the function declares a type parameter for each.
     pub(super) fn unresolved_projections<'t>(
@@ -123,11 +147,18 @@ impl TsCodegen<'_, '_> {
         own: &Generics,
         signature: impl IntoIterator<Item = &'t Type>,
     ) -> Vec<Type> {
+        let fixed = self.fixed_by_traits(
+            parent
+                .into_iter()
+                .flat_map(|generics| &generics.bounds)
+                .chain(&own.bounds),
+        );
         let bound: Vec<&Type> = parent
             .into_iter()
             .flat_map(|generics| &generics.projections)
             .chain(&own.projections)
             .map(|equality| &equality.projection)
+            .chain(fixed.iter().map(|(projection, _)| projection))
             .collect();
         let mut unresolved = Vec::new();
         for ty in signature {

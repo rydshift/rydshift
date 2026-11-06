@@ -4,6 +4,7 @@ mod calls;
 mod discards;
 mod futures;
 mod helpers;
+mod library_calls;
 mod option_result;
 mod ranges;
 mod records;
@@ -17,6 +18,7 @@ use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::clone::CloneFunction;
 use rydshift_ir::std_item::duration::DurationFunction;
 use rydshift_ir::std_item::hint::HintFunction;
+use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
@@ -29,11 +31,9 @@ use rydshift_ir::types::{IntType, Type};
 
 use super::TsCodegen;
 use super::calls::collection_methods::hands_drop_glue;
-use super::calls::cows::CowMember;
-use super::calls::vec::element_of;
+use super::calls::shunted::shunted;
 use super::runtime::dynamic::DynField;
 use super::runtime::fmt::FmtMethod;
-use super::runtime::library::library_member_held;
 use super::runtime::methods::member_case;
 use super::runtime::ordering::TraitMethod;
 use super::runtime::process::ProcessMethod;
@@ -91,7 +91,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => receiver.is_some_and(|receiver| self.needs_drop(receiver)),
             },
         };
-        if drops_glue && !hands_drop_glue(item) {
+        // A shunted sum drops what the iterator still holds by the iterator's own glue, and its
+        // total by the glue it is handed.
+        let shunted_sum = matches!(
+            item,
+            StdItem::Iter(IterFunction::Sum | IterFunction::Product)
+        ) && shunted(output);
+        if drops_glue && !hands_drop_glue(item) && !shunted_sum {
             if let Some(result) = self.discarding_call(call, arguments, output, span) {
                 return result;
             }
@@ -171,51 +177,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 "rydshift: the TypeScript back end does not translate a string's capacity",
             ),
             StdItem::Library(function) => {
-                let mut values = values.peekable();
-                let (namespace, member) = match self.cow_member(function, arguments) {
-                    Some(CowMember::Runtime(member)) => (RuntimeValue::Cow, member),
-                    // `to_mut` of a `Cow` of `str` is the borrow of its text.
-                    Some(CowMember::Itself) => {
-                        return values.next().unwrap_or_else(|| {
-                            self.rejected(span, "rydshift: `to_mut` without its `Cow`")
-                        });
-                    }
-                    None => library_member_held(function, self.program.integers),
-                };
-                let mut operands: Vec<_> = values.collect();
-                for proof in impls {
-                    let Some(record) = self.trait_record(proof, span) else {
-                        return js.undefined();
-                    };
-                    operands.push(record);
-                }
-                // `fill_with` drops each element it writes over.
-                if function == LibraryFunction::SliceFillWith {
-                    operands.extend(
-                        arguments
-                            .first()
-                            .and_then(|slice| element_of(&slice.ty))
-                            .and_then(|element| self.drop_function(element, span)),
-                    );
-                    return js.call(self.runtime_member(namespace, member), operands);
-                }
-                // An ordered choice drops the value it does not give back, and the keys it
-                // makes.
-                if hands_drop_glue(item) {
-                    let value_glue = arguments
-                        .first()
-                        .and_then(|value| self.drop_function(&value.ty, span));
-                    let key_glue = impls
-                        .first()
-                        .and_then(|key| self.drop_function(&key.trait_ref.self_ty, span));
-                    if key_glue.is_some() {
-                        operands.push(value_glue.unwrap_or_else(|| js.undefined()));
-                        operands.extend(key_glue);
-                    } else {
-                        operands.extend(value_glue);
-                    }
-                }
-                js.call(self.runtime_member(namespace, member), operands)
+                self.library_call(item, function, impls, arguments, values, span)
             }
             StdItem::Collection(function) => {
                 let call = StdCall {
