@@ -26,16 +26,23 @@ final class PadAdapter: FormatSink {
         self.inner = inner
     }
 
-    func write(_ bytes: ArraySlice<UInt8>) -> Bool {
+    func writeStr(_ text: Str) -> FmtResult {
+        let bytes = text.bytes
         var start = bytes.startIndex
         while start < bytes.endIndex {
             let end = bytes[start...].firstIndex(of: 0x0A).map { newline in newline + 1 } ?? bytes.endIndex
-            if onNewline, !(inner.write(Array("    ".utf8)[...])) { return false }
+            if onNewline, case .err(let error) = inner.writeStr(Str("    ")) { return .err(error) }
             onNewline = bytes[end - 1] == 0x0A
-            if !(inner.write(bytes[start..<end])) { return false }
+            if case .err(let error) = inner.writeStr(Str(bytes: bytes[start..<end])) {
+                return .err(error)
+            }
             start = end
         }
-        return true
+        return .ok(())
+    }
+
+    func writeChar(_ character: Unicode.Scalar) -> FmtResult {
+        writeStr(Str(bytes: Char.utf8(character)[...]))
     }
 }
 

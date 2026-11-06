@@ -38,6 +38,12 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.rejected(span, "rydshift: standard trait method without its proof");
         };
         match method {
+            StdTraitMethodName::Write(_) => {
+                return self.rejected(
+                    span,
+                    "rydshift: the TypeScript back end does not translate a crate's `fmt::Write`",
+                );
+            }
             StdTraitMethodName::View(view) => return self.view_call(view, proof, arguments, span),
             StdTraitMethodName::ToString => return self.text_call(proof, arguments, span),
             StdTraitMethodName::ToOwned => return self.owned_call(proof, arguments, span),
@@ -112,6 +118,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 StdTraitMethodName::Hasher(_) | StdTraitMethodName::RangeBounds(_) => {
                     return self.rejected(span, "rydshift: this method dispatches before its impl");
+                }
+                StdTraitMethodName::Write(_) => {
+                    return self.rejected(span, "rydshift: the TypeScript back end does not translate a crate's `fmt::Write`");
                 }
             };
             return self
@@ -204,6 +213,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::RangeBounds(_) => None,
+            StdTraitMethodName::Write(_) => None,
         };
         let Some(item) = item else {
             return self.rejected(
@@ -273,6 +283,7 @@ fn bound_member(method: StdTraitMethodName) -> Option<TraitMethod> {
         | StdTraitMethodName::Source
         | StdTraitMethodName::Hasher(_)
         | StdTraitMethodName::RangeBounds(_) => None,
+        StdTraitMethodName::Write(_) => None,
     }
 }
 

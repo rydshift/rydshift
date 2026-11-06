@@ -317,6 +317,8 @@ pub enum StdTrait {
     Ord,
     Hash,
     Hasher,
+    /// `fmt::Write`: formatted text written into a program's value.
+    FmtWrite,
     /// `BuildHasher`: what a hash map makes its hashers with.
     BuildHasher,
     Default,

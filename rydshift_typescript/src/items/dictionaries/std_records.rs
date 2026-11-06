@@ -408,7 +408,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce
-                | StdTrait::Destruct,
+                | StdTrait::Destruct
+                | StdTrait::FmtWrite,
             ) => self.js.ty_never(),
             // This function only types standard dictionaries.
             TraitId::User(_) => self.js.ty_never(),

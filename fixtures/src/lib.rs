@@ -285,6 +285,7 @@ pub mod float_bits;
 pub mod float_parsing;
 pub mod float_precision_ties;
 pub mod float_single_precision;
+pub mod fmt_write;
 pub mod formatter_debug_builders;
 pub mod from_iterator_drops;
 pub mod function_values;

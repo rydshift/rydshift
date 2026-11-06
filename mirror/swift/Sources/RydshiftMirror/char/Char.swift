@@ -29,9 +29,16 @@ public enum Char {
             -> FmtResult
         {
             if formatter.width == nil && formatter.precision == nil {
-                return try formatter.written(utf8(value))
+                return try formatter.writeChar(value)
             }
-            return try formatter.pad(utf8(value))
+            let width = formatter.width ?? 1
+            let after: Swift.Int
+            switch try formatter.padding(max(width - 1, 0), .left) {
+            case .ok(let count): after = count
+            case .err(let error): return .err(error)
+            }
+            if case .err(let error) = try formatter.writeChar(value) { return .err(error) }
+            return try formatter.fills(after)
         }
     }
 
@@ -41,7 +48,13 @@ public enum Char {
         public static func fmt(_ value: Unicode.Scalar, _ formatter: Formatter) throws(Panic)
             -> FmtResult
         {
-            try formatter.written([0x27] + escapedDebug(value, quote: "'") + [0x27])
+            if case .err(let error) = try formatter.writeChar("'") { return .err(error) }
+            if case .err(let error) = try formatter.writeStr(
+                Str(bytes: escapedDebug(value, quote: "'")[...]))
+            {
+                return .err(error)
+            }
+            return try formatter.writeChar("'")
         }
     }
 }

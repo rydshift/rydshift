@@ -28,6 +28,7 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Ord
                 | StdTrait::Hash
                 | StdTrait::Hasher
+                | StdTrait::FmtWrite
                 | StdTrait::BuildHasher
                 | StdTrait::Default
                 | StdTrait::StructuralPartialEq
@@ -88,6 +89,13 @@ impl TsCodegen<'_, '_> {
                 return Some(value_case(&symbol.name));
             }
             TraitId::Std(StdTrait::Fmt(formatting)) => fmt_record(formatting).as_str(),
+            TraitId::Std(StdTrait::FmtWrite) => {
+                self.error(
+                    span,
+                    "rydshift: the TypeScript back end does not translate a crate's `fmt::Write`",
+                );
+                return None;
+            }
             TraitId::Std(StdTrait::Error) => TraitRecordMember::Error.as_str(),
             TraitId::Std(StdTrait::Clone) => TraitRecordMember::Clone.as_str(),
             TraitId::Std(StdTrait::Copy) => TraitRecordMember::Copy.as_str(),
@@ -223,6 +231,7 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
             | StdTrait::Index
             | StdTrait::Future
             | StdTrait::Fmt(_)
+            | StdTrait::FmtWrite
             | StdTrait::Any
             | StdTrait::View(_)
             | StdTrait::ToString

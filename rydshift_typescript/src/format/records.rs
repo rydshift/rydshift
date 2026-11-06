@@ -150,6 +150,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Ord
                 | StdTrait::Hash
                 | StdTrait::Hasher
+                | StdTrait::FmtWrite
                 | StdTrait::BuildHasher
                 | StdTrait::Default
                 | StdTrait::StructuralPartialEq

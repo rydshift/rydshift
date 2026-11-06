@@ -65,6 +65,7 @@ fn reached(item: &CallItem) -> Reached {
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
+            | StdTraitMethodName::Write(_)
             | StdTraitMethodName::RangeBounds(_) => Reached::Unlocated,
         },
         CallItem::Std(

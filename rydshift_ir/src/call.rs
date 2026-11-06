@@ -3,6 +3,7 @@
 use super::generics::TraitRef;
 use super::layout::LayoutSite;
 use super::std_item::fmt::FmtTrait;
+use super::std_item::fmt::Written;
 use super::std_item::hasher::HasherMethod;
 use super::std_item::traits::ViewTrait;
 use super::std_item::{StdItem, StdTrait};
@@ -94,6 +95,8 @@ pub enum StdTraitMethodName {
     Source,
     /// A method of `Hasher`.
     Hasher(HasherMethod),
+    /// A method of `fmt::Write`.
+    Write(Written),
     /// `RangeBounds::start_bound`, `end_bound` or `contains`.
     RangeBounds(RangeBoundsMethod),
 }
@@ -182,6 +185,18 @@ impl StdTraitMethod {
             "core::fmt::Debug::fmt" => Self {
                 trait_id: StdTrait::Fmt(FmtTrait::Debug),
                 method: StdTraitMethodName::Format(FmtTrait::Debug),
+            },
+            "core::fmt::Write::write_fmt" => Self {
+                trait_id: StdTrait::FmtWrite,
+                method: StdTraitMethodName::Write(Written::Arguments),
+            },
+            "core::fmt::Write::write_str" => Self {
+                trait_id: StdTrait::FmtWrite,
+                method: StdTraitMethodName::Write(Written::Text),
+            },
+            "core::fmt::Write::write_char" => Self {
+                trait_id: StdTrait::FmtWrite,
+                method: StdTraitMethodName::Write(Written::Char),
             },
             "core::ops::range::RangeBounds::start_bound" => Self {
                 trait_id: StdTrait::RangeBounds,

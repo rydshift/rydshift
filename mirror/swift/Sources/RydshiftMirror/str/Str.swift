@@ -26,12 +26,26 @@ public struct Str: Equatable {
         /// Between double quotes, each character as `char`'s `Debug` escapes it, but for a
         /// single quote, which needs none there.
         public static func fmt(_ value: Str, _ formatter: Formatter) throws(Panic) -> FmtResult {
-            var escaped: [UInt8] = [0x22]
+            if case .err(let error) = try formatter.writeChar("\"") { return .err(error) }
+            var plain: [UInt8] = []
             for character in Swift.String(decoding: value.bytes, as: UTF8.self).unicodeScalars {
-                escaped.append(contentsOf: Char.escapedDebug(character, quote: "\""))
+                let escaped = Char.escapedDebug(character, quote: "\"")
+                if escaped == Char.utf8(character) {
+                    plain.append(contentsOf: escaped)
+                } else {
+                    if case .err(let error) = try formatter.writeStr(Str(bytes: plain[...])) {
+                        return .err(error)
+                    }
+                    plain.removeAll(keepingCapacity: true)
+                    if case .err(let error) = try formatter.writeStr(Str(bytes: escaped[...])) {
+                        return .err(error)
+                    }
+                }
             }
-            escaped.append(0x22)
-            return try formatter.written(escaped)
+            if case .err(let error) = try formatter.writeStr(Str(bytes: plain[...])) {
+                return .err(error)
+            }
+            return try formatter.writeChar("\"")
         }
     }
 

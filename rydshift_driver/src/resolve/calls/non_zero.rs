@@ -186,6 +186,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::RangeBounds(_) => return None,
+            StdTraitMethodName::Write(_) => return None,
         };
         let mut types = generic_args.types();
         let (implementer, argument) = (types.next()?, types.next()?);

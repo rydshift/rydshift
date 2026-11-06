@@ -189,6 +189,7 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::Future) => Runtime::FutureWitness,
             TraitId::Std(StdTrait::Hash) => Runtime::HashWitness,
             TraitId::Std(StdTrait::Hasher) => Runtime::HasherWitness,
+            TraitId::Std(StdTrait::FmtWrite) => Runtime::FmtWriteWitness,
             TraitId::Std(StdTrait::BuildHasher) => Runtime::BuildHasherWitness,
             TraitId::Std(StdTrait::Binary(_) | StdTrait::Assign(_) | StdTrait::Unary(_)) => {
                 return self.operator_protocol(trait_id, span).map(Protocol::Of);

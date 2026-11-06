@@ -4,6 +4,7 @@
 use rydshift_ir::call::{Call, Proof, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::fmt::Written;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -205,6 +206,20 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             }
             StdTraitMethodName::Format(_) => self.formatted(call, arguments, span, out),
+            StdTraitMethodName::Write(written) => {
+                let mut values = self.operands(arguments.iter(), out)?.into_iter();
+                let (Some(writer), Some(value)) = (values.next(), values.next()) else {
+                    self.module
+                        .error(span, "rydshift: a write without its writer and value");
+                    return None;
+                };
+                let name = match written {
+                    Written::Arguments => "writeFmt",
+                    Written::Text => "writeStr",
+                    Written::Char => "writeChar",
+                };
+                Some(writer.member(name).call(vec![value]).tried())
+            }
             StdTraitMethodName::Deref | StdTraitMethodName::DerefMut
                 if matches!(self_type, Some(Type::Std(StdType::String, _))) =>
             {

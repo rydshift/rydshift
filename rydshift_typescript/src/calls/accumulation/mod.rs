@@ -73,6 +73,9 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::RangeBounds(_) => {
                 return self.rejected(span, "rydshift: an accumulation of another trait");
             }
+            StdTraitMethodName::Write(_) => {
+                return self.rejected(span, "rydshift: an accumulation of another trait");
+            }
         };
         self.js
             .call(self.js.member(record, member.as_str()), values)

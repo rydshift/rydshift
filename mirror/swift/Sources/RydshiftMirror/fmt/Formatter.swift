@@ -51,8 +51,47 @@ public enum DebugHex {
 
 /// Where a formatter's text goes.
 public protocol FormatSink: AnyObject {
-    /// Writes `bytes`, which are UTF-8; false when the sink fails, as `fmt::Error`.
-    func write(_ bytes: ArraySlice<UInt8>) throws(Panic) -> Bool
+    func writeStr(_ text: Str) throws(Panic) -> FmtResult
+    func writeChar(_ character: Unicode.Scalar) throws(Panic) -> FmtResult
+}
+
+/// The witness of a crate's `fmt::Write` impl. Its defaults are Rust's defaults.
+public protocol FmtWriteWitness {
+    associatedtype Value
+    static func writeStr(_ writer: MutRef<Value>, _ text: Str) throws(Panic) -> FmtResult
+    static func writeChar(_ writer: MutRef<Value>, _ character: Unicode.Scalar) throws(Panic) -> FmtResult
+    static func writeFmt(_ writer: MutRef<Value>, _ arguments: Arguments) throws(Panic) -> FmtResult
+}
+
+extension FmtWriteWitness {
+    public static func writeChar(
+        _ writer: MutRef<Value>, _ character: Unicode.Scalar
+    ) throws(Panic) -> FmtResult {
+        try writeStr(writer, Str(bytes: Char.utf8(character)[...]))
+    }
+
+    public static func writeFmt(
+        _ writer: MutRef<Value>, _ arguments: Arguments
+    ) throws(Panic) -> FmtResult {
+        if let text = arguments.asStr() { return try writeStr(writer, text) }
+        return try arguments.write(to: WitnessFormatSink(writer, Self.self))
+    }
+}
+
+final class WitnessFormatSink<Writing: FmtWriteWitness>: FormatSink {
+    let writer: MutRef<Writing.Value>
+
+    init(_ writer: MutRef<Writing.Value>, _ writing: Writing.Type) {
+        self.writer = writer
+    }
+
+    func writeStr(_ text: Str) throws(Panic) -> FmtResult {
+        try Writing.writeStr(writer, text)
+    }
+
+    func writeChar(_ character: Unicode.Scalar) throws(Panic) -> FmtResult {
+        try Writing.writeChar(writer, character)
+    }
 }
 
 /// A sink that keeps what it is written, as a `String` written to by `format!` does.
@@ -61,9 +100,18 @@ public final class ByteSink: FormatSink {
 
     public init() {}
 
-    public func write(_ bytes: ArraySlice<UInt8>) throws(Panic) -> Bool {
+    public func writeStr(_ text: Str) throws(Panic) -> FmtResult {
+        self.bytes.append(contentsOf: text.bytes)
+        return .ok(())
+    }
+
+    public func writeChar(_ character: Unicode.Scalar) throws(Panic) -> FmtResult {
+        self.bytes.append(contentsOf: Char.utf8(character))
+        return .ok(())
+    }
+
+    func write(_ bytes: ArraySlice<UInt8>) {
         self.bytes.append(contentsOf: bytes)
-        return true
     }
 }
 
@@ -100,7 +148,7 @@ public final class Formatter {
     }
 
     func written(_ bytes: ArraySlice<UInt8>) throws(Panic) -> FmtResult {
-        try sink.write(bytes) ? .ok(()) : .err(FmtError())
+        try sink.writeStr(Str(bytes: bytes))
     }
 
     func written(_ bytes: [UInt8]) throws(Panic) -> FmtResult {
@@ -109,9 +157,8 @@ public final class Formatter {
 
     /// Writes `count` fills.
     func fills(_ count: Int) throws(Panic) -> FmtResult {
-        let fill = Array(Swift.String(Character(fill)).utf8)
         for _ in 0..<max(count, 0) {
-            if case .err(let error) = try written(fill) { return .err(error) }
+            if case .err(let error) = try sink.writeChar(fill) { return .err(error) }
         }
         return .ok(())
     }
@@ -154,18 +201,19 @@ public final class Formatter {
         -> FmtResult
     {
         var length = digits.count
-        var sign: [UInt8] = []
+        var sign: Unicode.Scalar?
         if !nonNegative {
-            sign = [0x2D]
+            sign = "-"
             length += 1
         } else if signPlus {
-            sign = [0x2B]
+            sign = "+"
             length += 1
         }
         let shownPrefix = alternate ? prefix : []
         length += Utf8.characters(shownPrefix[...])
         func head() throws(Panic) -> FmtResult {
-            try written(sign + shownPrefix)
+            if let sign, case .err(let error) = try sink.writeChar(sign) { return .err(error) }
+            return shownPrefix.isEmpty ? .ok(()) : try written(shownPrefix)
         }
         guard let width, length < width else {
             if case .err(let error) = try head() { return .err(error) }
@@ -224,6 +272,6 @@ enum Utf8 {
 extension Formatter {
     /// `Formatter::write_char`.
     public func writeChar(_ character: Unicode.Scalar) throws(Panic) -> FmtResult {
-        try written(Char.utf8(character))
+        try sink.writeChar(character)
     }
 }

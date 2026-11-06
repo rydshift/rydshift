@@ -5,6 +5,7 @@
 use rydshift_ir::call::{Call, Proof, ProofSource, RangeBoundsMethod, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::fmt::Written;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
 
@@ -48,6 +49,9 @@ fn witnessed_name(method: StdTraitMethodName) -> Option<&'static str> {
         StdTraitMethodName::Product => "product",
         StdTraitMethodName::Extend => "extend",
         StdTraitMethodName::Source => "source",
+        StdTraitMethodName::Write(Written::Arguments) => "writeFmt",
+        StdTraitMethodName::Write(Written::Text) => "writeStr",
+        StdTraitMethodName::Write(Written::Char) => "writeChar",
         StdTraitMethodName::RangeBounds(RangeBoundsMethod::StartBound) => "startBound",
         StdTraitMethodName::RangeBounds(RangeBoundsMethod::EndBound) => "endBound",
         StdTraitMethodName::RangeBounds(RangeBoundsMethod::Contains) => "contains",
@@ -88,6 +92,7 @@ impl Taking {
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
+            | StdTraitMethodName::Write(_)
             | StdTraitMethodName::RangeBounds(_) => None,
         }
     }
@@ -124,6 +129,11 @@ impl<'ir> Lowering<'ir, '_> {
             proof.source,
             ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
         );
+        let forwarded_write = matches!(method, StdTraitMethodName::Write(_))
+            && matches!(
+                proof.trait_ref.self_ty,
+                rydshift_ir::types::Type::Reference { mutable: true, .. }
+            );
         let (proof, name) = if method == StdTraitMethodName::Source {
             // An error's source is the object's or the impl's own (`error_source`), but for a
             // bound's, which its witness gives.
@@ -151,10 +161,20 @@ impl<'ir> Lowering<'ir, '_> {
         {
             self.caller_consumed = true;
             (from, "tryFrom")
+        } else if matches!(method, StdTraitMethodName::Write(_))
+            && let Some(writing) = proof
+                .nested
+                .iter()
+                .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::FmtWrite))
+        {
+            (writing, name)
         } else {
             return Some(None);
         };
         let mut values = self.operands(arguments.iter(), out)?;
+        if forwarded_write && let Some(writer) = values.first_mut() {
+            *writer = writer.clone().member("value");
+        }
         // What makes a collection, a sum or a product, or extends one, is handed how what it takes
         // is iterated.
         if let Some(taking) = Taking::of(method) {

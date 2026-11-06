@@ -90,9 +90,9 @@ public struct Arguments {
             switch piece {
             case .literal(let text):
                 let bytes = text.withUTF8Buffer { buffer in Array(buffer) }
-                if !(try sink.write(bytes[...])) { return .err(FmtError()) }
+                if case .err(let error) = try sink.writeStr(Str(bytes: bytes[...])) { return .err(error) }
             case .text(let text):
-                if !(try sink.write(text.bytes)) { return .err(FmtError()) }
+                if case .err(let error) = try sink.writeStr(text) { return .err(error) }
             case .placeholder(let placeholder):
                 formatter.fill = placeholder.fill
                 formatter.align = placeholder.align

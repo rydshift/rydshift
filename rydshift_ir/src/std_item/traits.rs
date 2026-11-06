@@ -34,6 +34,7 @@ impl StdTrait {
             | Self::Ord
             | Self::Hash
             | Self::Hasher
+            | Self::FmtWrite
             | Self::BuildHasher
             | Self::Default
             | Self::Iterator
@@ -88,6 +89,7 @@ impl StdTrait {
             "core::cmp::Ord" => Self::Ord,
             "core::hash::Hash" => Self::Hash,
             "core::hash::Hasher" => Self::Hasher,
+            "core::fmt::Write" => Self::FmtWrite,
             "core::hash::BuildHasher" => Self::BuildHasher,
             "core::default::Default" => Self::Default,
             "core::marker::StructuralPartialEq" => Self::StructuralPartialEq,
@@ -207,6 +209,7 @@ impl StdTrait {
             Self::Product => "core::iter::traits::accum::Product",
             Self::Extend => "core::iter::traits::collect::Extend",
             Self::Hasher => "core::hash::Hasher",
+            Self::FmtWrite => "core::fmt::Write",
             Self::RangeBounds => "core::ops::range::RangeBounds",
             Self::AtomicPrimitive => "core::sync::atomic::AtomicPrimitive",
             Self::Fmt(_)

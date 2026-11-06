@@ -84,7 +84,9 @@ stream, as Rust's `Stdout` and `Stderr` are (`io/Io.swift`); its `Duration` (`ti
 Rust's, its float seconds rounded on the float's bits and its `Debug` Rust's `fmt_decimal`, and
 its `Instant` and `SystemTime` read the clocks Rust's do, as Rust's Unix `Timespec`; its
 `Formatter` writes to a sink as
-Rust's does, its builders (`fmt/Builders.swift`) too, and text is searched by a pattern as
+Rust's does, including through a crate's `FmtWriteWitness`, so fills, signs and character
+formatting call `write_char` while text calls `write_str`, its builders (`fmt/Builders.swift`)
+too, and text is searched by a pattern as
 Rust's `Pattern` searches it, a char, a set of chars, a closure or text each a searcher of
 Rust's (`str/Pattern.swift`), which its splits and matches step (`str/Split.swift`), and a float
 as Rust's does (`num/float/`): the shortest digits from Swift's own, of two as near the one

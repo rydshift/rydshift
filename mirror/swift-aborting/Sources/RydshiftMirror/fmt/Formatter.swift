@@ -52,8 +52,47 @@ public enum DebugHex {
 
 /// Where a formatter's text goes.
 public protocol FormatSink: AnyObject {
-    /// Writes `bytes`, which are UTF-8; false when the sink fails, as `fmt::Error`.
-    func write(_ bytes: ArraySlice<UInt8>) -> Bool
+    func writeStr(_ text: Str) -> FmtResult
+    func writeChar(_ character: Unicode.Scalar) -> FmtResult
+}
+
+/// The witness of a crate's `fmt::Write` impl. Its defaults are Rust's defaults.
+public protocol FmtWriteWitness {
+    associatedtype Value
+    static func writeStr(_ writer: MutRef<Value>, _ text: Str) -> FmtResult
+    static func writeChar(_ writer: MutRef<Value>, _ character: Unicode.Scalar) -> FmtResult
+    static func writeFmt(_ writer: MutRef<Value>, _ arguments: Arguments) -> FmtResult
+}
+
+extension FmtWriteWitness {
+    public static func writeChar(
+        _ writer: MutRef<Value>, _ character: Unicode.Scalar
+    ) -> FmtResult {
+        writeStr(writer, Str(bytes: Char.utf8(character)[...]))
+    }
+
+    public static func writeFmt(
+        _ writer: MutRef<Value>, _ arguments: Arguments
+    ) -> FmtResult {
+        if let text = arguments.asStr() { return writeStr(writer, text) }
+        return arguments.write(to: WitnessFormatSink(writer, Self.self))
+    }
+}
+
+final class WitnessFormatSink<Writing: FmtWriteWitness>: FormatSink {
+    let writer: MutRef<Writing.Value>
+
+    init(_ writer: MutRef<Writing.Value>, _ writing: Writing.Type) {
+        self.writer = writer
+    }
+
+    func writeStr(_ text: Str) -> FmtResult {
+        Writing.writeStr(writer, text)
+    }
+
+    func writeChar(_ character: Unicode.Scalar) -> FmtResult {
+        Writing.writeChar(writer, character)
+    }
 }
 
 /// A sink that keeps what it is written, as a `String` written to by `format!` does.
@@ -62,9 +101,18 @@ public final class ByteSink: FormatSink {
 
     public init() {}
 
-    public func write(_ bytes: ArraySlice<UInt8>) -> Bool {
+    public func writeStr(_ text: Str) -> FmtResult {
+        self.bytes.append(contentsOf: text.bytes)
+        return .ok(())
+    }
+
+    public func writeChar(_ character: Unicode.Scalar) -> FmtResult {
+        self.bytes.append(contentsOf: Char.utf8(character))
+        return .ok(())
+    }
+
+    func write(_ bytes: ArraySlice<UInt8>) {
         self.bytes.append(contentsOf: bytes)
-        return true
     }
 }
 
@@ -101,7 +149,7 @@ public final class Formatter {
     }
 
     func written(_ bytes: ArraySlice<UInt8>) -> FmtResult {
-        sink.write(bytes) ? .ok(()) : .err(FmtError())
+        sink.writeStr(Str(bytes: bytes))
     }
 
     func written(_ bytes: [UInt8]) -> FmtResult {
@@ -110,9 +158,8 @@ public final class Formatter {
 
     /// Writes `count` fills.
     func fills(_ count: Int) -> FmtResult {
-        let fill = Array(Swift.String(Character(fill)).utf8)
         for _ in 0..<max(count, 0) {
-            if case .err(let error) = written(fill) { return .err(error) }
+            if case .err(let error) = sink.writeChar(fill) { return .err(error) }
         }
         return .ok(())
     }
@@ -155,18 +202,19 @@ public final class Formatter {
         -> FmtResult
     {
         var length = digits.count
-        var sign: [UInt8] = []
+        var sign: Unicode.Scalar?
         if !nonNegative {
-            sign = [0x2D]
+            sign = "-"
             length += 1
         } else if signPlus {
-            sign = [0x2B]
+            sign = "+"
             length += 1
         }
         let shownPrefix = alternate ? prefix : []
         length += Utf8.characters(shownPrefix[...])
         func head() -> FmtResult {
-            written(sign + shownPrefix)
+            if let sign, case .err(let error) = sink.writeChar(sign) { return .err(error) }
+            return shownPrefix.isEmpty ? .ok(()) : written(shownPrefix)
         }
         guard let width, length < width else {
             if case .err(let error) = head() { return .err(error) }
@@ -225,6 +273,6 @@ enum Utf8 {
 extension Formatter {
     /// `Formatter::write_char`.
     public func writeChar(_ character: Unicode.Scalar) -> FmtResult {
-        written(Char.utf8(character))
+        sink.writeChar(character)
     }
 }

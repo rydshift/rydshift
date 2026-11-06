@@ -57,6 +57,7 @@ pub(crate) fn carries_associated_glue(trait_id: TraitId) -> bool {
             | StdTrait::Fmt(_)
             | StdTrait::Eq
             | StdTrait::Hasher
+            | StdTrait::FmtWrite
             | StdTrait::BuildHasher
             | StdTrait::StructuralPartialEq
             | StdTrait::TrivialClone

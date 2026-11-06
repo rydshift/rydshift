@@ -52,6 +52,7 @@ pub(crate) enum Runtime {
     HasherWitness,
     FmtError,
     FmtResult,
+    FmtWriteWitness,
     Formatter,
     Holds,
     FromFn,

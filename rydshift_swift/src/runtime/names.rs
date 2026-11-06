@@ -58,6 +58,7 @@ impl Runtime {
             Runtime::HasherWitness => "HasherWitness",
             Runtime::FmtError => "FmtError",
             Runtime::FmtResult => "FmtResult",
+            Runtime::FmtWriteWitness => "FmtWriteWitness",
             Runtime::Formatter => "Formatter",
             Runtime::Holds => "Holds",
             Runtime::FromFn => "FromFn",

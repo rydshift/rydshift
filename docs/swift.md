@@ -52,6 +52,8 @@ default methods an extension of the protocol, in which the witness of the trait'
 is `Self`, and which drops a value of `Self` through the witness's `_dropValue`, a requirement
 of every trait with a default, which a trait object's witness meets too), and the standard library's the runtime's (`DebugWitness`, `PartialOrdWitness`,
 and an operator's `AddWitness`, of what it takes on its right and gives, `ops/Operators.swift`,
+a crate's `fmt::Write` its `FmtWriteWitness`, whose provided methods are Rust's defaults and
+whose formatter sink dispatches each string and character write through the impl,
 a compound assignment's the `AddAssigning` of its operator; a conversion's `FromWitness`,
 `IntoWitness` and `FromStrWitness`, `convert/`; a view's `AsRefWitness`, `BorrowWitness` and
 `DerefWitness`, `borrow/Views.swift`; and `IntoIteratorWitness`, `FromIteratorWitness`,

@@ -203,8 +203,8 @@ extension crate {
             }
             let text: RydshiftMirror.RustString = RydshiftMirror.RustString()
             try (try text.writeFmt(RydshiftMirror.Arguments(text: RydshiftMirror.Str("1-2")))).unwrap(RydshiftMirror.FmtError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/std_formatters.rs", line: (60 as Swift.UInt32), column: (33 as Swift.UInt32)))
-            try text.writeStr(RydshiftMirror.Str("!")).unwrap(RydshiftMirror.FmtError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/std_formatters.rs", line: (61 as Swift.UInt32), column: (25 as Swift.UInt32)))
-            try text.writeChar(("?" as Swift.Unicode.Scalar)).unwrap(RydshiftMirror.FmtError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/std_formatters.rs", line: (62 as Swift.UInt32), column: (26 as Swift.UInt32)))
+            try (try text.writeStr(RydshiftMirror.Str("!"))).unwrap(RydshiftMirror.FmtError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/std_formatters.rs", line: (61 as Swift.UInt32), column: (25 as Swift.UInt32)))
+            try (try text.writeChar(("?" as Swift.Unicode.Scalar))).unwrap(RydshiftMirror.FmtError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/std_formatters.rs", line: (62 as Swift.UInt32), column: (26 as Swift.UInt32)))
             try (try text.writeFmt(RydshiftMirror.Arguments(text: RydshiftMirror.Str(" done\n")))).unwrap(RydshiftMirror.FmtError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/std_formatters.rs", line: (63 as Swift.UInt32), column: (29 as Swift.UInt32)))
             do {
                 var value_20: RydshiftMirror.Arguments

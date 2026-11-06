@@ -75,6 +75,7 @@ pub(crate) fn tracked_requirement(trait_id: TraitId, method: &str) -> bool {
             | StdTrait::Eq
             | StdTrait::Hash
             | StdTrait::Hasher
+            | StdTrait::FmtWrite
             | StdTrait::BuildHasher
             | StdTrait::Default
             | StdTrait::StructuralPartialEq

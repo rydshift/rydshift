@@ -75,6 +75,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
+            | StdTraitMethodName::Write(_)
             | StdTraitMethodName::RangeBounds(_) => self.ty(self_ty, span),
         };
         let trait_ref = TraitRef {
@@ -152,6 +153,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StdTraitMethodName::TypeId
                 | StdTraitMethodName::Source
                 | StdTraitMethodName::Hasher(_)
+                | StdTraitMethodName::Write(_)
                 | StdTraitMethodName::RangeBounds(_),
                 _,
             ) => {}
