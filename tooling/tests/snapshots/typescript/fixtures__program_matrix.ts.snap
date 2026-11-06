@@ -68,7 +68,7 @@ const Matrix = {
 	}, dictionary2: {
 		readonly clone: (value: T) => T;
 	}, layout0: SortLayout | undefined): Matrix<T> {
-		let values: T[] = Vec.new();
+		let values: T[] = Vec.withCapacity(Vec.len(self.values), layout0);
 		loop: for (const item of Range.new(0, self.columns)) {
 			const column: number = item;
 			loop2: for (const item2 of Range.new(0, self.rows)) {
@@ -341,7 +341,7 @@ export function mul<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 	if (!matched) {
 		panic("internal error: entered unreachable code: no match arm matched", LITERAL);
 	}
-	let values: T[] = Vec.new();
+	let values: T[] = Vec.withCapacity(Usize.Mul.mul(self.rows, right.columns), layout0);
 	loop: for (const item of Range.new(0, self.rows)) {
 		const row: number = item;
 		loop2: for (const item2 of Range.new(0, right.columns)) {

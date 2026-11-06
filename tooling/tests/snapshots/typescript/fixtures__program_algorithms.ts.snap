@@ -561,7 +561,7 @@ function mergeSort<T>(values: T[], dictionary1: {
 					let rightIndex!: number;
 					let patternValue: [number, number] = [0, 0] satisfies [number, number];
 					true && (leftIndex = patternValue[0], true) && (rightIndex = patternValue[1], true);
-					let merged: T[] = Vec.new();
+					let merged: T[] = Vec.withCapacity(Vec.len(values), layout0);
 					let live = true;
 					{
 						let unwound = false;

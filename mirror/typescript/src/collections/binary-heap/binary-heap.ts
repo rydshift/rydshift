@@ -14,6 +14,9 @@ import { type ArrayIter, Iter } from "../../iter/iter.ts";
 import { of } from "../../iter/sources.ts";
 import { debugList as debugListFormatter, debugTuple as debugTupleFormatter, entriesDebugList, fieldDebugTuple, finishDebugList, finishDebugTuple } from "../../fmt/builders.ts";
 import { consume } from "../../iter/consume.ts";
+import { wide } from "../../num/integer/crossing.ts";
+import type { SortLayout } from "../../slice/sort/layout.ts";
+import { reserve as reserveVec, room } from "../../vec/room.ts";
 
 export class BinaryHeap<T> implements Iterable<T> {
   values: T[] = [];
@@ -27,8 +30,15 @@ export function newBinaryHeap<T>(order: PartialOrd<T>): BinaryHeap<T> {
   return new BinaryHeap(order);
 }
 
-export function withCapacity<T>(_capacity: number, order: PartialOrd<T>): BinaryHeap<T> {
+/** `with_capacity`: room as its vector's, laid out as `layout` says. */
+export function withCapacity<T>(capacity: number, order: PartialOrd<T>, layout: SortLayout | undefined): BinaryHeap<T> {
+  if (layout !== undefined) room(wide(capacity), layout.size);
   return newBinaryHeap(order);
+}
+
+/** `reserve` and `reserve_exact`: its vector's. */
+export function reserve<T>(heap: BinaryHeap<T>, additional: number, layout: SortLayout | undefined): undefined {
+  return reserveVec(heap.values, additional, layout);
 }
 
 function at<T>(heap: BinaryHeap<T>, index: number): T {

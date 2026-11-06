@@ -260,6 +260,7 @@ pub mod name_collisions;
 pub mod array_from_fn;
 pub mod assignment_order;
 pub mod btree_order;
+pub mod capacity_requests;
 pub mod clone_drops;
 pub mod clone_panics;
 pub mod collect_fallible;

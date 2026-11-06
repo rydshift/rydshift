@@ -24,10 +24,6 @@ export function newVec<T>(): T[] {
   return [];
 }
 
-export function withCapacity<T>(_capacity: number): T[] {
-  return [];
-}
-
 export function from<T>(values: Iterable<T>): T[] {
   return Array.from(values);
 }

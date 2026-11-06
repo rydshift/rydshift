@@ -2,7 +2,6 @@
 export {
 	checkIndex,
 	newVec as new,
-	withCapacity,
 	from,
 	fromStringBytes,
 	len,
@@ -120,3 +119,4 @@ export {
 	Default,
 } from "../records.ts";
 export { dropEach } from "../element.ts";
+export { reserve, withCapacity } from "../room.ts";

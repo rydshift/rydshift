@@ -19,8 +19,12 @@ use crate::decisions::IntegerHolding;
 
 /// How a string function reaches the runtime.
 enum StrCall {
-    /// A string buffer operation TypeScript cannot represent.
+    /// `capacity`, which the runtime does not keep.
     Capacity,
+    /// `reserve` and `reserve_exact`: room granted, and refused where Rust's is.
+    Reserve,
+    /// Room given back, which only the capacity observes.
+    Unobserved,
     /// `Str.method(operands)`.
     Value(StrMethod),
     /// `text = Str.method(text, operands)`: the runtime returns the text as it is afterwards.
@@ -37,11 +41,9 @@ enum StrCall {
 
 fn str_call(function: StringFunction) -> StrCall {
     match function {
-        StringFunction::Capacity
-        | StringFunction::Reserve
-        | StringFunction::ReserveExact
-        | StringFunction::ShrinkToFit
-        | StringFunction::ShrinkTo => StrCall::Capacity,
+        StringFunction::Capacity => StrCall::Capacity,
+        StringFunction::Reserve | StringFunction::ReserveExact => StrCall::Reserve,
+        StringFunction::ShrinkToFit | StringFunction::ShrinkTo => StrCall::Unobserved,
         StringFunction::New => StrCall::Empty,
         StringFunction::Deref => StrCall::Identity,
         StringFunction::Parse => StrCall::Parse,
@@ -113,6 +115,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 span,
                 "rydshift: the TypeScript back end does not translate a string's capacity",
             ),
+            // The text a `&mut String` refers to is read for its length in bytes.
+            StrCall::Reserve => {
+                let (Some(receiver), Some(additional)) = (values.next(), values.next()) else {
+                    return self.rejected(span, "rydshift: a reservation without its operands");
+                };
+                js.call(
+                    self.runtime_member(RuntimeValue::Str, StrMethod::Reserve.as_str()),
+                    [
+                        js.member(receiver, ReferenceField::Value.as_str()),
+                        additional,
+                    ],
+                )
+            }
+            StrCall::Unobserved => self.unobserved(values.collect()),
             // A slice of text is read at the range it is indexed by.
             StrCall::Value(StrMethod::SliceRange) => js.call(
                 self.runtime_member(RuntimeValue::Str, StrMethod::SliceRange.as_str()),

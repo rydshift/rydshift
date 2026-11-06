@@ -110,6 +110,7 @@ impl FloatMethod {
 impl StrMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
+            Self::Reserve => "reserve",
             Self::Contains => "contains",
             Self::Trim => "trim",
             Self::IsEmpty => "isEmpty",

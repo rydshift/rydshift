@@ -24,6 +24,9 @@ import { SliceMut } from "../../vec/slice-mut.ts";
 import { of } from "../../iter/sources.ts";
 import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../../fmt/builders.ts";
 import { consume } from "../../iter/consume.ts";
+import { wide } from "../../num/integer/crossing.ts";
+import type { SortLayout } from "../../slice/sort/layout.ts";
+import { reserveRing, room } from "../../vec/room.ts";
 
 export class VecDeque<T> implements Iterable<T> {
   values: T[];
@@ -39,8 +42,15 @@ export function newVecDeque<T>(): VecDeque<T> {
   return new VecDeque([]);
 }
 
-export function withCapacity<T>(_capacity: number): VecDeque<T> {
+/** `with_capacity`: room as a vector's, laid out as `layout` says. */
+export function withCapacity<T>(capacity: number, layout: SortLayout | undefined): VecDeque<T> {
+  if (layout !== undefined) room(wide(capacity), layout.size);
   return newVecDeque();
+}
+
+/** `reserve` and `reserve_exact`: room granted, and refused where Rust's is. */
+export function reserve<T>(deque: VecDeque<T>, additional: number, layout: SortLayout | undefined): undefined {
+  return reserveRing(deque.values.length, additional, layout);
 }
 
 export function from<T>(values: Iterable<T>): VecDeque<T> {

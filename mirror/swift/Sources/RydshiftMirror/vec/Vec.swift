@@ -43,7 +43,10 @@ public final class Vec<T> {
     /// `Vec::with_capacity`.
     public static func withCapacity(_ capacity: Swift.UInt, _ growth: VecGrowth) throws(Panic) -> Vec<T> {
         let vector = Vec<T>(elements: [], growth: growth, cap: try checkedCap(capacity, growth))
-        vector.elements.reserveCapacity(Swift.Int(clamping: capacity))
+        // Zero-sized elements take no room, however many are asked for.
+        if growth.element?.isZeroSized != true {
+            vector.elements.reserveCapacity(Swift.Int(clamping: capacity))
+        }
         return vector
     }
 

@@ -94,6 +94,9 @@ it begins, as Rust's default hook does, so a panic `catch_unwind` stops is repor
 a `&'static str` where the message formats nothing, a `String` where it does, and the value
 `panic_any` or `resume_unwind` is handed, told apart by rustc's identities of `&'static str` and
 `String`, which each call is handed (`lang/unwind.ts`). Panic hooks are not translated.
+A vector, a string, a deque or a heap keeps no capacity: room asked for is granted, as an
+allocation that succeeds, and refused with Rust's capacity overflow where its layout cannot
+hold it (`vec/room.ts`), and reading the capacity is rejected.
 `kernels/` is the package's second entry (`@rydshift/mirror/kernels`): its `Kernels` are the
 float functions of `num/libm/` the port computes slowest, as Rust's own compiled to
 WebAssembly, carried as text in the generated `kernels/bytes.ts` and compiled as the entry loads,

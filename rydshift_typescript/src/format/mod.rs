@@ -172,10 +172,6 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Library(LibraryFunction::ArrayFromFn) => {
                 self.array_from_fn(values.collect(), output, span)
             }
-            StdItem::Library(LibraryFunction::StringWithCapacity) => self.rejected(
-                span,
-                "rydshift: the TypeScript back end does not translate a string's capacity",
-            ),
             StdItem::Library(function) => {
                 self.library_call(item, function, impls, arguments, values, span)
             }
@@ -287,7 +283,9 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::String(function) => {
                 self.string_call(function, impls, arguments, output, span, values)
             }
-            StdItem::Vec(function) => self.vec_call(function, impls, arguments, values, span),
+            StdItem::Vec(function) => {
+                self.vec_call(function, impls, layouts, arguments, values, span)
+            }
             StdItem::Iter(function) => {
                 self.iter_call(function, impls, arguments, output, span, values)
             }

@@ -43,21 +43,31 @@ impl<'a> TsCodegen<'_, 'a> {
         let operation = call.operation;
         let hash_table = matches!(call.kind, CollectionKind::HashMap | CollectionKind::HashSet);
         // A deque's and a heap's room follow `RawVec`'s growth, which the runtime does not keep.
-        if !hash_table
-            && matches!(
-                operation,
-                CollectionOperation::Capacity
-                    | CollectionOperation::Reserve
-                    | CollectionOperation::ReserveExact
-                    | CollectionOperation::ShrinkTo
-                    | CollectionOperation::ShrinkToFit
-            )
-        {
+        // A deque's or a heap's room is granted, and refused where Rust's is; only its capacity,
+        // which the runtime does not keep, is not translated, and room given back observes none.
+        if !hash_table && operation == CollectionOperation::Capacity {
             return self.rejected(
                 span,
                 "rydshift: the TypeScript back end does not translate a deque's or a heap's capacity",
             );
         }
+        if !hash_table
+            && matches!(
+                operation,
+                CollectionOperation::ShrinkTo | CollectionOperation::ShrinkToFit
+            )
+        {
+            return self.unobserved(values);
+        }
+        let rooms = matches!(
+            call.kind,
+            CollectionKind::VecDeque | CollectionKind::BinaryHeap
+        ) && matches!(
+            operation,
+            CollectionOperation::WithCapacity
+                | CollectionOperation::Reserve
+                | CollectionOperation::ReserveExact
+        );
         // A collection is built with the records its keys or elements hash and compare by.
         if matches!(
             operation,
@@ -72,10 +82,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     .iter()
                     .filter_map(|proof| self.trait_record(proof, span)),
             );
-            // An empty hash map grows by the size of its entries, in groups of the target's.
+            // An empty hash map grows by the size of its entries, in groups of the target's, and
+            // a deque or a heap made with room is refused room as a vector is.
             if operation != CollectionOperation::From && hash_table {
                 values.extend(self.site_layouts(layouts, span));
                 values.push(self.table_group());
+            } else if rooms {
+                values.extend(self.site_layouts(layouts, span));
             }
             let member = collection_member(operation);
             return js.call(self.runtime_member(namespace, member), values);
@@ -227,6 +240,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
             CollectionKind::VecDeque | CollectionKind::BinaryHeap => {
+                if rooms {
+                    values.extend(self.site_layouts(layouts, span));
+                }
                 // A heap's pop drops the greatest, and `into_sorted_vec` the heap, when a
                 // comparison panics.
                 let heap_drops = call.kind == CollectionKind::BinaryHeap

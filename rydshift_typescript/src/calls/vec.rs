@@ -3,6 +3,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use rydshift_ir::std_item::vec::VecFunction;
@@ -10,6 +11,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{ArrayLength, IntType, Type};
 
+use super::super::expressions::properties::is_inert;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::vec::VecMethod;
@@ -30,6 +32,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         function: VecFunction,
         impls: &[Proof],
+        layouts: Option<LayoutSite>,
         arguments: &[&Expression],
         values: std::vec::IntoIter<JsExpression<'a>>,
         span: SpanId,
@@ -46,12 +49,6 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             return self.collection_method(call, impls, None, arguments, values, span);
         }
-        if function == VecFunction::WithCapacity {
-            return self.js.call(
-                self.runtime_member(RuntimeValue::Vec, VecMethod::New.as_str()),
-                [],
-            );
-        }
         let receiver_ty = arguments.first().map(|receiver| &receiver.ty);
         if let (Some(receiver_ty), Some(receiver)) = (receiver_ty, values.first_mut())
             && matches!(
@@ -63,6 +60,28 @@ impl<'a> TsCodegen<'_, 'a> {
             let taken = std::mem::replace(receiver, self.js.null());
             *receiver = self.js.member(taken, ReferenceField::Value.as_str());
         }
+        // Room is granted, and refused where the layout of the elements cannot hold it.
+        if matches!(
+            function,
+            VecFunction::WithCapacity | VecFunction::Reserve | VecFunction::ReserveExact
+        ) {
+            let method = if function == VecFunction::WithCapacity {
+                VecMethod::WithCapacity
+            } else {
+                VecMethod::Reserve
+            };
+            let Some(layout) = self.site_layouts(layouts, span).into_iter().next() else {
+                return self.rejected(
+                    span,
+                    "rydshift: a reservation without the layout of what it holds",
+                );
+            };
+            values.push(layout);
+            return self.js.call(
+                self.runtime_member(RuntimeValue::Vec, method.as_str()),
+                values,
+            );
+        }
         // `from_elem` is given the element itself.
         let element = if function == VecFunction::FromElem {
             receiver_ty
@@ -73,14 +92,20 @@ impl<'a> TsCodegen<'_, 'a> {
         let objects = element.is_some_and(|element| !boxed_mutable_reference(element, self.index));
         let method = match function {
             // A vector's capacity follows `RawVec`'s growth, which the runtime does not keep yet.
-            VecFunction::Capacity
-            | VecFunction::Reserve
-            | VecFunction::ReserveExact
-            | VecFunction::ShrinkToFit
-            | VecFunction::ShrinkTo => {
+            VecFunction::Capacity => {
                 return self.rejected(
                     span,
                     "rydshift: the TypeScript back end does not translate a vector's capacity",
+                );
+            }
+            // Room given back is observed only through the capacity.
+            VecFunction::ShrinkToFit | VecFunction::ShrinkTo => {
+                return self.unobserved(values);
+            }
+            VecFunction::Reserve | VecFunction::ReserveExact => {
+                return self.rejected(
+                    span,
+                    "rydshift: a reservation without the layout of what it holds",
                 );
             }
             VecFunction::BoxIntoVec
@@ -98,8 +123,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     None => self.rejected(span, "rydshift: Box write without a value"),
                 };
             }
-            VecFunction::New | VecFunction::WithCapacity | VecFunction::BoxNewUninit => {
-                VecMethod::New
+            VecFunction::New | VecFunction::BoxNewUninit => VecMethod::New,
+            VecFunction::WithCapacity => {
+                return self.rejected(
+                    span,
+                    "rydshift: a reservation without the layout of what it holds",
+                );
             }
             // A borrowed vector is iterated in place; an owned one hands its elements over.
             VecFunction::IntoIter => match receiver_ty {
@@ -269,5 +298,17 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Vec, VecMethod::FromFn.as_str()),
             handed,
         )
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// A call whose effect nothing observes: what it is handed is still evaluated.
+    pub(super) fn unobserved(&self, values: Vec<JsExpression<'a>>) -> JsExpression<'a> {
+        for value in values {
+            if !is_inert(&value) {
+                self.push(self.js.expr_stmt(value));
+            }
+        }
+        self.js.undefined()
     }
 }

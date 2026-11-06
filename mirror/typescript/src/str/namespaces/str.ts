@@ -1,7 +1,6 @@
 // The `Str` namespace: exactly the functions and records generated code reaches through it.
 export {
 	newStr as new,
-	withCapacity,
 	from,
 	isEmpty,
 	bytes,
@@ -98,3 +97,4 @@ export {
 export { fromUtf8, fromUtf8Str, fromUtf8Lossy } from "../utf8-error.ts";
 export { chars, charIndices, charIndicesWide, escapeDebug, cloneEscapeDebug, DisplayEscapeDebug } from "../iterators.ts";
 export { WriteString as FmtWrite } from "../../fmt/write.ts";
+export { reserve, withCapacity } from "../room.ts";

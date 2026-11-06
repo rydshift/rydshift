@@ -419,6 +419,7 @@ pub mod vec;
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum StrMethod {
     Contains,
+    Reserve,
     Trim,
     IsEmpty,
     StartsWith,

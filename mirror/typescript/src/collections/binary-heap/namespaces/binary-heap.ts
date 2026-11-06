@@ -16,6 +16,8 @@ export {
 	intoVec,
 	newBinaryHeap as new,
 	withCapacity,
+	reserve,
+	reserve as reserveExact,
 	from,
 	CloneBinaryHeap as Clone,
 	DebugBinaryHeap as Debug,

@@ -138,8 +138,6 @@ export function compare(left: string, right: string): "Less" | "Equal" | "Greate
 
 export const newStr = (): string => "";
 
-export const withCapacity = (_capacity: number): string => "";
-
 export const from = (value: string): string => value;
 
 export const isEmpty = (value: string): boolean => value.length === 0;

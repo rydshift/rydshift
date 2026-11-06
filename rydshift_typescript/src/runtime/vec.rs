@@ -4,6 +4,8 @@
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum VecMethod {
     New,
+    WithCapacity,
+    Reserve,
     IntoIter,
     Push,
     Len,
@@ -103,6 +105,8 @@ impl VecMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::New => "new",
+            Self::WithCapacity => "withCapacity",
+            Self::Reserve => "reserve",
             Self::IntoIter => "intoIter",
             Self::Push => "push",
             Self::Len => "len",
