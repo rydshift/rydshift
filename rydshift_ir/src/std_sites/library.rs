@@ -48,9 +48,16 @@ sites! {
         /// `Pin<P>`'s `poll`, which polls what it pins: where a `#[track_caller]` async body
         /// polled through a pin reports its caller.
         FuturePinPoll,
-        AtomicLoadOrdering,
-        AtomicStoreOrdering,
-        AtomicFailureOrdering,
+        /// `atomic_load`, `atomic_store` and the strong and weak compare-exchanges: each
+        /// ordering an operation cannot have is its own arm, at a line of its own.
+        AtomicReleaseLoad,
+        AtomicAcqRelLoad,
+        AtomicAcquireStore,
+        AtomicAcqRelStore,
+        AtomicAcqRelFailure,
+        AtomicReleaseFailure,
+        AtomicAcqRelWeakFailure,
+        AtomicReleaseWeakFailure,
         AtomicFenceOrdering,
         ThreadNameNul,
         ThreadLocalAccess,

@@ -224,9 +224,14 @@ export interface LibraryLocations {
 	readonly ordClampDefault: Location;
 	readonly futurePollAfterEnd: Location;
 	readonly futurePinPoll: Location;
-	readonly atomicLoadOrdering: Location;
-	readonly atomicStoreOrdering: Location;
-	readonly atomicFailureOrdering: Location;
+	readonly atomicReleaseLoad: Location;
+	readonly atomicAcqRelLoad: Location;
+	readonly atomicAcquireStore: Location;
+	readonly atomicAcqRelStore: Location;
+	readonly atomicAcqRelFailure: Location;
+	readonly atomicReleaseFailure: Location;
+	readonly atomicAcqRelWeakFailure: Location;
+	readonly atomicReleaseWeakFailure: Location;
 	readonly atomicFenceOrdering: Location;
 	readonly threadNameNul: Location;
 	readonly threadLocalAccess: Location;

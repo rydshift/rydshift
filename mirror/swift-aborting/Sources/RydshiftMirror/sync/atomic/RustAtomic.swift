@@ -35,15 +35,22 @@ public final class RustAtomic<T: RustAtomicValue>: Sendable {
     public func compareExchange(_ current: T, _ new: T, _ success: AtomicOrdering, _ failure: AtomicOrdering)-> RustResult<T, T>
     {
         failure.checkFailure()
-        let exchange = T.atomicCompareExchange(self, current, new, success.joined(failure))
-        return exchange.exchanged ? .ok(exchange.original) : .err(exchange.original)
+        return exchanged(current, new, success, failure)
     }
 
     /// `Atomic::compare_exchange_weak`, which Rust's never lets fail where the value is `current`
     /// on Apple's processors, whose exchange is one instruction: the strong one.
     public func compareExchangeWeak(_ current: T, _ new: T, _ success: AtomicOrdering, _ failure: AtomicOrdering)-> RustResult<T, T>
     {
-        compareExchange(current, new, success, failure)
+        failure.checkWeakFailure()
+        return exchanged(current, new, success, failure)
+    }
+
+    private func exchanged(_ current: T, _ new: T, _ success: AtomicOrdering, _ failure: AtomicOrdering)
+        -> RustResult<T, T>
+    {
+        let exchange = T.atomicCompareExchange(self, current, new, success.joined(failure))
+        return exchange.exchanged ? .ok(exchange.original) : .err(exchange.original)
     }
 
     /// `Atomic::fetch_update`, which is `try_update`.

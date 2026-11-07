@@ -350,14 +350,44 @@ fn main() -> io::Result<()> {
         let _first = std::future::Future::poll(Pin::new(&mut future), &mut context);
         let _second = std::future::Future::poll(Pin::new(&mut future), &mut context);
     })?;
-    record_caught("atomicLoadOrdering", || {
+    record_caught("atomicReleaseLoad", || {
         let _value = AtomicU8::new(0).load(std::hint::black_box(AtomicOrdering::Release));
     })?;
-    record_caught("atomicStoreOrdering", || {
+    record_caught("atomicAcqRelLoad", || {
+        let _value = AtomicU8::new(0).load(std::hint::black_box(AtomicOrdering::AcqRel));
+    })?;
+    record_caught("atomicAcquireStore", || {
         AtomicU8::new(0).store(1, std::hint::black_box(AtomicOrdering::Acquire));
     })?;
-    record_caught("atomicFailureOrdering", || {
+    record_caught("atomicAcqRelStore", || {
+        AtomicU8::new(0).store(1, std::hint::black_box(AtomicOrdering::AcqRel));
+    })?;
+    record_caught("atomicAcqRelFailure", || {
         let _value = AtomicU8::new(0).compare_exchange(
+            0,
+            1,
+            AtomicOrdering::Relaxed,
+            std::hint::black_box(AtomicOrdering::AcqRel),
+        );
+    })?;
+    record_caught("atomicReleaseFailure", || {
+        let _value = AtomicU8::new(0).compare_exchange(
+            0,
+            1,
+            AtomicOrdering::Relaxed,
+            std::hint::black_box(AtomicOrdering::Release),
+        );
+    })?;
+    record_caught("atomicAcqRelWeakFailure", || {
+        let _value = AtomicU8::new(0).compare_exchange_weak(
+            0,
+            1,
+            AtomicOrdering::Relaxed,
+            std::hint::black_box(AtomicOrdering::AcqRel),
+        );
+    })?;
+    record_caught("atomicReleaseWeakFailure", || {
+        let _value = AtomicU8::new(0).compare_exchange_weak(
             0,
             1,
             AtomicOrdering::Relaxed,

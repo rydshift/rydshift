@@ -46,9 +46,14 @@ public struct LibraryLocations: Sendable {
     public let ordClampDefault: Location
     public let futurePollAfterEnd: Location
     public let futurePinPoll: Location
-    public let atomicLoadOrdering: Location
-    public let atomicStoreOrdering: Location
-    public let atomicFailureOrdering: Location
+    public let atomicReleaseLoad: Location
+    public let atomicAcqRelLoad: Location
+    public let atomicAcquireStore: Location
+    public let atomicAcqRelStore: Location
+    public let atomicAcqRelFailure: Location
+    public let atomicReleaseFailure: Location
+    public let atomicAcqRelWeakFailure: Location
+    public let atomicReleaseWeakFailure: Location
     public let atomicFenceOrdering: Location
     public let threadNameNul: Location
     public let threadLocalAccess: Location
@@ -233,9 +238,14 @@ public struct LibraryLocations: Sendable {
         ordClampDefault: Location,
         futurePollAfterEnd: Location,
         futurePinPoll: Location,
-        atomicLoadOrdering: Location,
-        atomicStoreOrdering: Location,
-        atomicFailureOrdering: Location,
+        atomicReleaseLoad: Location,
+        atomicAcqRelLoad: Location,
+        atomicAcquireStore: Location,
+        atomicAcqRelStore: Location,
+        atomicAcqRelFailure: Location,
+        atomicReleaseFailure: Location,
+        atomicAcqRelWeakFailure: Location,
+        atomicReleaseWeakFailure: Location,
         atomicFenceOrdering: Location,
         threadNameNul: Location,
         threadLocalAccess: Location,
@@ -419,9 +429,14 @@ public struct LibraryLocations: Sendable {
         self.ordClampDefault = ordClampDefault
         self.futurePollAfterEnd = futurePollAfterEnd
         self.futurePinPoll = futurePinPoll
-        self.atomicLoadOrdering = atomicLoadOrdering
-        self.atomicStoreOrdering = atomicStoreOrdering
-        self.atomicFailureOrdering = atomicFailureOrdering
+        self.atomicReleaseLoad = atomicReleaseLoad
+        self.atomicAcqRelLoad = atomicAcqRelLoad
+        self.atomicAcquireStore = atomicAcquireStore
+        self.atomicAcqRelStore = atomicAcqRelStore
+        self.atomicAcqRelFailure = atomicAcqRelFailure
+        self.atomicReleaseFailure = atomicReleaseFailure
+        self.atomicAcqRelWeakFailure = atomicAcqRelWeakFailure
+        self.atomicReleaseWeakFailure = atomicReleaseWeakFailure
         self.atomicFenceOrdering = atomicFenceOrdering
         self.threadNameNul = threadNameNul
         self.threadLocalAccess = threadLocalAccess

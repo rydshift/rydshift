@@ -14,10 +14,10 @@ public enum AtomicOrdering: Swift.Int, Sendable {
     func checkLoad() {
         switch self {
         case .Release:
-            Panics.raise("there is no such thing as a release load", at: StdLocations.current.library.atomicLoadOrdering)
+            Panics.raise("there is no such thing as a release load", at: StdLocations.current.library.atomicReleaseLoad)
         case .AcqRel:
             Panics.raise(
-                "there is no such thing as an acquire-release load", at: StdLocations.current.library.atomicLoadOrdering)
+                "there is no such thing as an acquire-release load", at: StdLocations.current.library.atomicAcqRelLoad)
         case .Relaxed, .Acquire, .SeqCst: return
         }
     }
@@ -26,24 +26,32 @@ public enum AtomicOrdering: Swift.Int, Sendable {
     func checkStore() {
         switch self {
         case .Acquire:
-            Panics.raise("there is no such thing as an acquire store", at: StdLocations.current.library.atomicStoreOrdering)
+            Panics.raise("there is no such thing as an acquire store", at: StdLocations.current.library.atomicAcquireStore)
         case .AcqRel:
             Panics.raise(
-                "there is no such thing as an acquire-release store", at: StdLocations.current.library.atomicStoreOrdering)
+                "there is no such thing as an acquire-release store", at: StdLocations.current.library.atomicAcqRelStore)
         case .Relaxed, .Release, .SeqCst: return
         }
     }
 
     /// Rust's `atomic_compare_exchange`, which refuses a failure ordering that would store.
     func checkFailure() {
+        let library = StdLocations.current.library
+        refuseFailure(acqRel: library.atomicAcqRelFailure, release: library.atomicReleaseFailure)
+    }
+
+    /// Rust's `atomic_compare_exchange_weak`, which refuses the same orderings at lines of its own.
+    func checkWeakFailure() {
+        let library = StdLocations.current.library
+        refuseFailure(acqRel: library.atomicAcqRelWeakFailure, release: library.atomicReleaseWeakFailure)
+    }
+
+    private func refuseFailure(acqRel: Location, release: Location) {
         switch self {
         case .AcqRel:
-            Panics.raise(
-                "there is no such thing as an acquire-release failure ordering",
-                at: StdLocations.current.library.atomicFailureOrdering)
+            Panics.raise("there is no such thing as an acquire-release failure ordering", at: acqRel)
         case .Release:
-            Panics.raise(
-                "there is no such thing as a release failure ordering", at: StdLocations.current.library.atomicFailureOrdering)
+            Panics.raise("there is no such thing as a release failure ordering", at: release)
         case .Relaxed, .Acquire, .SeqCst: return
         }
     }

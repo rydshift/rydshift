@@ -408,14 +408,29 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Library(LibrarySite::FuturePollAfterEnd) => {
             (File::Library("library/core/src/future/ready.rs"), 23, 35)
         }
-        StdPanicSite::Library(LibrarySite::AtomicLoadOrdering) => {
+        StdPanicSite::Library(LibrarySite::AtomicReleaseLoad) => {
             (File::Library("library/core/src/sync/atomic.rs"), 4322, 24)
         }
-        StdPanicSite::Library(LibrarySite::AtomicStoreOrdering) => {
+        StdPanicSite::Library(LibrarySite::AtomicAcqRelLoad) => {
+            (File::Library("library/core/src/sync/atomic.rs"), 4323, 23)
+        }
+        StdPanicSite::Library(LibrarySite::AtomicAcquireStore) => {
             (File::Library("library/core/src/sync/atomic.rs"), 4306, 24)
         }
-        StdPanicSite::Library(LibrarySite::AtomicFailureOrdering) => {
+        StdPanicSite::Library(LibrarySite::AtomicAcqRelStore) => {
+            (File::Library("library/core/src/sync/atomic.rs"), 4307, 23)
+        }
+        StdPanicSite::Library(LibrarySite::AtomicAcqRelFailure) => {
+            (File::Library("library/core/src/sync/atomic.rs"), 4443, 28)
+        }
+        StdPanicSite::Library(LibrarySite::AtomicReleaseFailure) => {
             (File::Library("library/core/src/sync/atomic.rs"), 4444, 29)
+        }
+        StdPanicSite::Library(LibrarySite::AtomicAcqRelWeakFailure) => {
+            (File::Library("library/core/src/sync/atomic.rs"), 4509, 28)
+        }
+        StdPanicSite::Library(LibrarySite::AtomicReleaseWeakFailure) => {
+            (File::Library("library/core/src/sync/atomic.rs"), 4510, 29)
         }
         StdPanicSite::Library(LibrarySite::AtomicFenceOrdering) => {
             (File::Library("library/core/src/sync/atomic.rs"), 4822, 24)
