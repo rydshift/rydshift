@@ -70,7 +70,7 @@ an existential of the `Object_<Trait>` protocol beside its witness protocol
 conformers, which hold the value and its drop glue and call the impl witness directly, without
 a closure per method. The object protocol refines each crate supertrait's object protocol, so
 Swift performs an upcast itself; its requirements include formatting and `Any` where those are
-supertraits. An object of one of the standard library's traits is the runtime's (`DynDisplay`, `DynError`, `DynAuto`,
+supertraits. An object of one of the standard library's traits is the runtime's (`DynDisplay`, `DynError`, `DynHasher`, `DynAuto`,
 `items/objects/standard.rs`, a `dyn Any` the runtime's `DynAny`, which an `Any` supertrait is
 held as and downcasts by the identity of its type (rustc's `TypeId` hash, a caseless enum of the
 module per type, `witnesses/names.rs`; `&'static str`'s and `String`'s, the payloads the runtime

@@ -45,7 +45,8 @@ closures run on the items and in the order Rust's do, and says whether it is `Tr
 how it may be read by position (`Access`, Rust's `TrustedRandomAccess`), which choose the
 paths Rust's `zip`, `eq` and `collect` take; a type's `Hash` is its `HashWitness`, handed the
 witness of the hasher, a `HasherWitness` whose methods the program does not write are Rust's
-defaults, so a hasher is asked what Rust's is, and `DefaultHasher` is Rust's SipHash-1-3
+defaults, so a hasher is asked what Rust's is; a `dyn Hasher` is `DynHasher`, whose calls dispatch
+through the concrete witness it was made with; and `DefaultHasher` is Rust's SipHash-1-3
 (`hash/`); a `HashMap` is hashbrown's table, ported byte for byte (`collections/hash-map/`),
 made with closures of how its keys hash and compare, since only its construction is handed
 their impls, so a map whose hasher a program sees iterates and grows as Rust's, and one of

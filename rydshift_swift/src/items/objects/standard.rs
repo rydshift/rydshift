@@ -1,7 +1,8 @@
 //! A trait object of a trait of the standard library's is the runtime's: `DynDebug` writes the
 //! value it was made of, `DynDisplay` writes it, `DynError` writes it both ways and gives its
-//! source, `DynAny` tells it apart by its type (`any.rs`), and `DynAuto`, an object of auto
-//! traits alone, only holds it. Each but `DynDebug` drops the value where it owns it.
+//! source, `DynHasher` writes through it, `DynAny` tells it apart by its type (`any.rs`), and
+//! `DynAuto`, an object of auto traits alone, only holds it. Each but `DynDebug` drops the value
+//! where it owns it.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
@@ -9,7 +10,7 @@ use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
-use super::made::{Made, shared_receiver};
+use super::made::{Made, Pointer, shared_receiver};
 use super::shape::Formatted;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
@@ -22,6 +23,7 @@ pub(super) enum Standard {
     Debug,
     Display,
     Error,
+    Hasher,
     Any,
     /// An object of auto traits alone, which Rust names by the first of them.
     Auto,
@@ -35,6 +37,8 @@ impl Standard {
             Some(Standard::Display)
         } else if trait_id == StdTrait::Error {
             Some(Standard::Error)
+        } else if trait_id == StdTrait::Hasher {
+            Some(Standard::Hasher)
         } else if trait_id == StdTrait::Any {
             Some(Standard::Any)
         } else if trait_id.is_marker() {
@@ -50,6 +54,7 @@ impl Standard {
             Standard::Debug => Runtime::DynDebug,
             Standard::Display => Runtime::DynDisplay,
             Standard::Error => Runtime::DynError,
+            Standard::Hasher => Runtime::DynHasher,
             Standard::Any => Runtime::DynAny,
             Standard::Auto => Runtime::DynAuto,
         }
@@ -60,14 +65,22 @@ impl Standard {
     fn drops(self) -> bool {
         match self {
             Standard::Debug => false,
-            Standard::Display | Standard::Error | Standard::Any | Standard::Auto => true,
+            Standard::Display
+            | Standard::Error
+            | Standard::Hasher
+            | Standard::Any
+            | Standard::Auto => true,
         }
     }
 
     /// Whether the object calls a method of the value it was made of, or reads it.
     fn reads(self) -> bool {
         match self {
-            Standard::Debug | Standard::Display | Standard::Error | Standard::Any => true,
+            Standard::Debug
+            | Standard::Display
+            | Standard::Error
+            | Standard::Hasher
+            | Standard::Any => true,
             Standard::Auto => false,
         }
     }
@@ -79,7 +92,7 @@ impl Standard {
             Standard::Debug => &[Formatted::Debug],
             Standard::Display => &[Formatted::Display],
             Standard::Error => &[Formatted::Display, Formatted::Debug],
-            Standard::Any | Standard::Auto => &[],
+            Standard::Hasher | Standard::Any | Standard::Auto => &[],
         }
     }
 }
@@ -147,6 +160,9 @@ impl<'ir> Lowering<'ir, '_> {
         if standard == Standard::Any {
             return self.any_value(proof, made, span);
         }
+        if standard == Standard::Hasher {
+            return self.hasher_value(proof, made, span);
+        }
         let mut parts = Vec::new();
         for formatted in standard.formats() {
             if proof.trait_ref.trait_id == formatted.trait_id() {
@@ -163,5 +179,27 @@ impl<'ir> Lowering<'ir, '_> {
             parts.push(made.glue.clone());
         }
         Some(standard.runtime().value().call(parts))
+    }
+
+    /// A `dyn Hasher` over the mutable place it was made from, dispatching every method through
+    /// the concrete hasher's witness so its overrides and Rust's defaults are preserved.
+    fn hasher_value(
+        &mut self,
+        proof: &Proof,
+        made: &Made<'_>,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let witness = self.module.witness_type(proof, span)?;
+        let hasher = Runtime::DynHasher.value();
+        let made_hasher = match made.pointer {
+            Pointer::Mutable => hasher,
+            Pointer::Shared => hasher.member("shared"),
+            Pointer::Boxed => hasher.member("boxed"),
+        };
+        Some(made_hasher.call(vec![
+            made.held.clone(),
+            SwiftExpression::Metatype(witness),
+            made.glue.clone(),
+        ]))
     }
 }

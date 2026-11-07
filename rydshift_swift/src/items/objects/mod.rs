@@ -173,6 +173,16 @@ impl<'ir> SwiftCodegen<'ir> {
             {
                 Some(Runtime::DynError.ty(Vec::new()).member("Error", Vec::new()))
             }
+            // A `dyn Hasher` dispatches through the closures captured from its concrete witness.
+            (TraitId::Std(StdTrait::Hasher), TraitId::Std(StdTrait::Hasher))
+                if supertraits.is_empty() =>
+            {
+                Some(
+                    Runtime::DynHasher
+                        .ty(Vec::new())
+                        .member("Hasher", Vec::new()),
+                )
+            }
             // An object of the runtime's is its own `Display` or `Debug`, where it has it.
             (TraitId::Std(_), TraitId::Std(owner))
                 if let Some(formatted) = Formatted::of(proof.trait_ref.trait_id)
