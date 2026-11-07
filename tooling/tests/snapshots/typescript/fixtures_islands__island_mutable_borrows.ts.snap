@@ -1,9 +1,12 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { I32, I64, Isize, U8, U16, U32, F64, Bool, Str, Fmt, Formatter, print, Island, Vec, some, ok, panic, LITERAL, unwinding, Option, Result, Tuple, Range, ref, assignInPlace } from "@rydshift/mirror";
+import "./fixtures_islands.std-locations.ts";
+import { I32, I64, Isize, U8, U16, U32, F64, Bool, RustString, Fmt, Formatter, print, Island, Vec, some, ok, panicLiteral, unwinding, Option, Result, Tuple, Range, ref, assignInPlace, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("fixtures/islands/src/island_mutable_borrows.rs", 175, 24);
+const panicSite1 = Location.at("fixtures/islands/src/island_mutable_borrows.rs", 189, 15);
 function dropGlue0(value: Holder): void {
 	drop(value);
 }
@@ -48,7 +51,7 @@ export function fmt2(self: Direction, f: Formatter): Result<undefined, FmtError>
 		v = "West";
 	}
 	if (!matched) {
-		v = panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return Formatter.writeStr(s, v);
 }
@@ -80,7 +83,7 @@ type Shape = {
 	0: number;
 } | {
 	readonly tag: "Label";
-	0: string;
+	0: RustString;
 };
 export function fmt3(self: Shape, f: Formatter): Result<undefined, FmtError> {
 	let matched: boolean = false;
@@ -93,12 +96,12 @@ export function fmt3(self: Shape, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Circle", [__self0], [F64.Debug]);
 	}
-	let __self0_2!: string;
+	let __self0_2!: RustString;
 	if (!matched && true && self.tag === "Label" && (__self0_2 = self[0], true)) {
 		matched = true;
-		return Fmt.debugTupleFieldsFinish(f, "Label", [__self0_2], [Str.Debug]);
+		return Fmt.debugTupleFieldsFinish(f, "Label", [__self0_2], [RustString.Debug]);
 	}
-	return panic("internal error: entered unreachable code: no match arm matched", LITERAL);
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export const impl8 = { fmt: (arg0: Shape, arg1: Formatter) => {
 	return fmt3(arg0, arg1);
@@ -112,26 +115,26 @@ const Counter = { advance: function(self: Counter, by: number): number {
 	Island.of<Counter>({
 		encode: (writer2, value2) => {
 			Island.u32.encode(writer2, value2.count);
-			Island.vec(Island.u32).encode(writer2, value2.history);
+			Island.ownedVec(Island.u32).encode(writer2, value2.history);
 		},
 		decode: (reader2) => {
 			return {
 				count: Island.u32.decode(reader2),
-				history: Island.vec(Island.u32).decode(reader2)
+				history: Island.ownedVec(Island.u32).decode(reader2)
 			};
 		}
 	}).encode(call, self);
 	Island.u32.encode(call, by);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:242", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:246", call, (changed) => {
 		assignInPlace(self, Island.of<Counter>({
 			encode: (writer, value) => {
 				Island.u32.encode(writer, value.count);
-				Island.vec(Island.u32).encode(writer, value.history);
+				Island.ownedVec(Island.u32).encode(writer, value.history);
 			},
 			decode: (reader) => {
 				return {
 					count: Island.u32.decode(reader),
-					history: Island.vec(Island.u32).decode(reader)
+					history: Island.ownedVec(Island.u32).decode(reader)
 				};
 			}
 		}).decode(changed));
@@ -149,17 +152,17 @@ export const impl9 = { fmt: (arg0: Counter, arg1: Formatter) => {
 function bump(count: Ref<number>): undefined {
 	const call = Island.begin();
 	Island.u32.encode(call, count.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:243", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:247", call, (changed) => {
 		count.v = Island.u32.decode(changed);
 	});
 	Island.finish(answer);
 }
-function append(text: Ref<string>, suffix: string): number {
+function append(text: Ref<RustString>, suffix: string): number {
 	const call = Island.begin();
-	Island.text.encode(call, text.v);
+	Island.rustString.encode(call, text.v);
 	Island.text.encode(call, suffix);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:244", call, (changed) => {
-		text.v = Island.text.decode(changed);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:248", call, (changed) => {
+		text.v = Island.rustString.decode(changed);
 	});
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
@@ -167,18 +170,18 @@ function append(text: Ref<string>, suffix: string): number {
 }
 function push(numbers: number[], value: number): undefined {
 	const call = Island.begin();
-	Island.vec(Island.u8).encode(call, numbers);
+	Island.ownedVec(Island.u8).encode(call, numbers);
 	Island.u8.encode(call, value);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:245", call, (changed) => {
-		assignInPlace(numbers, Island.vec(Island.u8).decode(changed));
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:249", call, (changed) => {
+		Vec.adopt(numbers, Island.ownedVec(Island.u8).decode(changed));
 	});
 	Island.finish(answer);
 }
-function emptied(words: string[]): number {
+function emptied(words: RustString[]): number {
 	const call = Island.begin();
-	Island.vec(Island.text).encode(call, words);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:246", call, (changed) => {
-		assignInPlace(words, Island.vec(Island.text).decode(changed));
+	Island.ownedVec(Island.rustString).encode(call, words);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:250", call, (changed) => {
+		Vec.adopt(words, Island.ownedVec(Island.rustString).decode(changed));
 	});
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
@@ -187,7 +190,7 @@ function emptied(words: string[]): number {
 function reverse(numbers: number[] | SliceMut<number>): undefined {
 	const call = Island.begin();
 	Island.vec(Island.u16).encode(call, Vec.toVec(numbers));
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:247", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:251", call, (changed) => {
 		Vec.copyFromSlice(numbers, Island.vec(Island.u16).decode(changed));
 	});
 	Island.finish(answer);
@@ -196,7 +199,7 @@ function swap(left: Ref<bigint>, right: Ref<bigint>): undefined {
 	const call = Island.begin();
 	Island.i64.encode(call, left.v);
 	Island.i64.encode(call, right.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:248", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:252", call, (changed) => {
 		left.v = Island.i64.decode(changed);
 		right.v = Island.i64.decode(changed);
 	});
@@ -217,7 +220,7 @@ function shift(point: Point, by: number): undefined {
 		}
 	}).encode(call, point);
 	Island.i32.encode(call, by);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:249", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:253", call, (changed) => {
 		assignInPlace(point, Island.of<Point>({
 			encode: (writer, value) => {
 				Island.i32.encode(writer, value.x);
@@ -241,7 +244,7 @@ function turn(direction: Ref<Direction>): undefined {
 		"South",
 		"West"
 	]).encode(call, direction.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:250", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:254", call, (changed) => {
 		direction.v = Island.names<Direction>([
 			"North",
 			"East",
@@ -262,7 +265,7 @@ function grow(shape: Shape): undefined {
 				Island.f64.encode(writer2, value2[0]);
 			} else {
 				Island.writeVariant(writer2, 2);
-				Island.text.encode(writer2, value2[0]);
+				Island.rustString.encode(writer2, value2[0]);
 			}
 		},
 		decode: (reader5) => {
@@ -279,13 +282,13 @@ function grow(shape: Shape): undefined {
 				(reader8) => {
 					return {
 						tag: "Label",
-						0: Island.text.decode(reader8)
+						0: Island.rustString.decode(reader8)
 					};
 				}
 			]);
 		}
 	}).encode(call, shape);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:251", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:255", call, (changed) => {
 		assignInPlace(shape, Island.of<Shape>({
 			encode: (writer, value) => {
 				if (value.tag === "Empty") {
@@ -295,7 +298,7 @@ function grow(shape: Shape): undefined {
 					Island.f64.encode(writer, value[0]);
 				} else {
 					Island.writeVariant(writer, 2);
-					Island.text.encode(writer, value[0]);
+					Island.rustString.encode(writer, value[0]);
 				}
 			},
 			decode: (reader) => {
@@ -312,7 +315,7 @@ function grow(shape: Shape): undefined {
 					(reader4) => {
 						return {
 							tag: "Label",
-							0: Island.text.decode(reader4)
+							0: Island.rustString.decode(reader4)
 						};
 					}
 				]);
@@ -321,61 +324,61 @@ function grow(shape: Shape): undefined {
 	});
 	Island.finish(answer);
 }
-function taken(slot: Ref<Option<string>>): Option<string> {
+function taken(slot: Ref<Option<RustString>>): Option<RustString> {
 	const call = Island.begin();
-	Island.option(Island.text).encode(call, slot.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:252", call, (changed) => {
-		slot.v = Island.option(Island.text).decode(changed);
+	Island.option(Island.rustString).encode(call, slot.v);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:256", call, (changed) => {
+		slot.v = Island.option(Island.rustString).decode(changed);
 	});
-	const value = Island.option(Island.text).decode(answer);
+	const value = Island.option(Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function settled(outcome: Ref<Result<number, string>>): undefined {
+function settled(outcome: Ref<Result<number, RustString>>): undefined {
 	const call = Island.begin();
-	Island.result(Island.u8, Island.text).encode(call, outcome.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:253", call, (changed) => {
-		outcome.v = Island.result(Island.u8, Island.text).decode(changed);
+	Island.result(Island.u8, Island.rustString).encode(call, outcome.v);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:257", call, (changed) => {
+		outcome.v = Island.result(Island.u8, Island.rustString).decode(changed);
 	});
 	Island.finish(answer);
 }
 function rotate(values: number[]): undefined {
 	const call = Island.begin();
 	Island.array(Island.u8, 4).encode(call, values);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:254", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:258", call, (changed) => {
 		assignInPlace(values, Island.array(Island.u8, 4).decode(changed));
 	});
 	Island.finish(answer);
 }
-function relabel(pair: Ref<[number, string]>): undefined {
+function relabel(pair: Ref<[number, RustString]>): undefined {
 	const call = Island.begin();
-	Island.of<[number, string]>({
+	Island.of<[number, RustString]>({
 		encode: (writer2, value2) => {
 			Island.u8.encode(writer2, value2[0]);
-			Island.text.encode(writer2, value2[1]);
+			Island.rustString.encode(writer2, value2[1]);
 		},
 		decode: (reader2) => {
-			return [Island.u8.decode(reader2), Island.text.decode(reader2)];
+			return [Island.u8.decode(reader2), Island.rustString.decode(reader2)];
 		}
 	}).encode(call, pair.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:255", call, (changed) => {
-		pair.v = Island.of<[number, string]>({
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:259", call, (changed) => {
+		pair.v = Island.of<[number, RustString]>({
 			encode: (writer, value) => {
 				Island.u8.encode(writer, value[0]);
-				Island.text.encode(writer, value[1]);
+				Island.rustString.encode(writer, value[1]);
 			},
 			decode: (reader) => {
-				return [Island.u8.decode(reader), Island.text.decode(reader)];
+				return [Island.u8.decode(reader), Island.rustString.decode(reader)];
 			}
 		}).decode(changed);
 	});
 	Island.finish(answer);
 }
-function longest(words: string[] | SliceMut<string>): string {
+function longest(words: RustString[] | SliceMut<RustString>): string {
 	const call = Island.begin();
-	Island.vec(Island.text).encode(call, Vec.toVec(words));
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:256", call, (changed) => {
-		Vec.copyFromSlice(words, Island.vec(Island.text).decode(changed));
+	Island.vec(Island.rustString).encode(call, Vec.toVec(words));
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:260", call, (changed) => {
+		Vec.copyFromSlice(words, Island.vec(Island.rustString).decode(changed));
 	});
 	const value = Island.text.decode(answer);
 	Island.finish(answer);
@@ -383,10 +386,10 @@ function longest(words: string[] | SliceMut<string>): string {
 }
 function pushThenFail(numbers: number[], value: number): undefined {
 	const call = Island.begin();
-	Island.vec(Island.u8).encode(call, numbers);
+	Island.ownedVec(Island.u8).encode(call, numbers);
 	Island.u8.encode(call, value);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:257", call, (changed) => {
-		assignInPlace(numbers, Island.vec(Island.u8).decode(changed));
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:261", call, (changed) => {
+		Vec.adopt(numbers, Island.ownedVec(Island.u8).decode(changed));
 	});
 	Island.finish(answer);
 }
@@ -433,15 +436,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let text: string = "caf";
+	let text: RustString = RustString.from("caf");
 	const length: number = append(ref(() => {
 		return text;
-	}, (value2: string) => {
+	}, (value2: RustString) => {
 		text = value2;
 	}), "é");
 	let v2!: Arguments;
-	const args3: [number, string] = [length, text] satisfies [number, string];
-	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], Str.Debug.fmt)] satisfies Argument[];
+	const args3: [number, RustString] = [length, text] satisfies [number, RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], RustString.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"append: ",
 		" ",
@@ -468,7 +471,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let numbers: number[] = [1, 2] satisfies number[];
+	let numbers: number[] = Vec.made([1, 2] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	push(numbers, 3);
 	push(numbers, 4);
 	let v3!: Arguments;
@@ -486,15 +497,29 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let words: string[] = [
-		"one",
-		"three",
-		"of"
-	] satisfies string[];
-	const found: string = longest(words);
+	let words: RustString[] = Vec.made([
+		RustString.from("one"),
+		RustString.from("three"),
+		RustString.from("of")
+	] satisfies RustString[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const found: RustString = RustString.from(longest(words));
 	let v4!: Arguments;
-	const args7: [string, string[]] = [found, words] satisfies [string, string[]];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Debug.fmt), Fmt.arg(args7[1], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args7: [RustString, RustString[]] = [found, words] satisfies [RustString, RustString[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Debug.fmt), Fmt.arg(args7[1], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"longest: ",
 		" then ",
@@ -523,8 +548,8 @@ export function main(): undefined {
 	print(v4);
 	const count2: number = emptied(words);
 	let v5!: Arguments;
-	const args9: [number, string[]] = [count2, words] satisfies [number, string[]];
-	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt), Fmt.arg(args9[1], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args9: [number, RustString[]] = [count2, words] satisfies [number, RustString[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt), Fmt.arg(args9[1], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"emptied: ",
 		" ",
@@ -576,7 +601,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	reverse(Vec.indexMutRange(shorts, Range.new(1, 4)));
+	reverse(Vec.indexMutRange(shorts, Range.new(1, 4), panicSite0));
 	let v7!: Arguments;
 	const args13: [number[]] = [shorts] satisfies [number[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U16.Debug).fmt)] satisfies Argument[];
@@ -592,11 +617,19 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	let list: number[] = [
+	let list: number[] = Vec.made([
 		10,
 		20,
 		30
-	] satisfies number[];
+	] satisfies number[], {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	reverse(list);
 	let v8!: Arguments;
 	const args15: [number[]] = [list] satisfies [number[]];
@@ -696,7 +729,7 @@ export function main(): undefined {
 		8,
 		9
 	] satisfies number[];
-	bump(Vec.indexMut(counts, 1));
+	bump(Vec.indexMut(counts, 1, panicSite1));
 	let v12!: Arguments;
 	const args23: [number[]] = [counts] satisfies [number[]];
 	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -767,27 +800,27 @@ export function main(): undefined {
 		}]);
 		print(v14);
 	}
-	let slot: Option<string> = some("held");
-	const first: Option<string> = taken(ref(() => {
+	let slot: Option<RustString> = some(RustString.from("held"));
+	const first: Option<RustString> = taken(ref(() => {
 		return slot;
-	}, (value6: Option<string>) => {
+	}, (value6: Option<RustString>) => {
 		slot = value6;
 	}));
-	const second: Option<string> = taken(ref(() => {
+	const second: Option<RustString> = taken(ref(() => {
 		return slot;
-	}, (value7: Option<string>) => {
+	}, (value7: Option<RustString>) => {
 		slot = value7;
 	}));
 	let v15!: Arguments;
-	const args29: [Option<string>, Option<string>, Option<string>] = [
+	const args29: [Option<RustString>, Option<RustString>, Option<RustString>] = [
 		first,
 		second,
 		slot
-	] satisfies [Option<string>, Option<string>, Option<string>];
+	] satisfies [Option<RustString>, Option<RustString>, Option<RustString>];
 	const args30: Argument[] = [
-		Fmt.arg(args29[0], Option.Debug(Str.Debug).fmt),
-		Fmt.arg(args29[1], Option.Debug(Str.Debug).fmt),
-		Fmt.arg(args29[2], Option.Debug(Str.Debug).fmt)
+		Fmt.arg(args29[0], Option.Debug(RustString.Debug).fmt),
+		Fmt.arg(args29[1], Option.Debug(RustString.Debug).fmt),
+		Fmt.arg(args29[2], Option.Debug(RustString.Debug).fmt)
 	] satisfies Argument[];
 	v15 = Fmt.compose([
 		"taken: ",
@@ -830,15 +863,15 @@ export function main(): undefined {
 		}
 	]);
 	print(v15);
-	let outcome: Result<number, string> = ok(7);
+	let outcome: Result<number, RustString> = ok(7);
 	settled(ref(() => {
 		return outcome;
-	}, (value8: Result<number, string>) => {
+	}, (value8: Result<number, RustString>) => {
 		outcome = value8;
 	}));
 	let v16!: Arguments;
-	const args31: [Result<number, string>] = [outcome] satisfies [Result<number, string>];
-	const args32: Argument[] = [Fmt.arg(args31[0], Result.Debug(U8.Debug, Str.Debug).fmt)] satisfies Argument[];
+	const args31: [Result<number, RustString>] = [outcome] satisfies [Result<number, RustString>];
+	const args32: Argument[] = [Fmt.arg(args31[0], Result.Debug(U8.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["settled: ", "\n"], args32, [{
 		arg: 0,
 		fill: " ",
@@ -853,12 +886,12 @@ export function main(): undefined {
 	print(v16);
 	settled(ref(() => {
 		return outcome;
-	}, (value9: Result<number, string>) => {
+	}, (value9: Result<number, RustString>) => {
 		outcome = value9;
 	}));
 	let v17!: Arguments;
-	const args33: [Result<number, string>] = [outcome] satisfies [Result<number, string>];
-	const args34: Argument[] = [Fmt.arg(args33[0], Result.Debug(U8.Debug, Str.Debug).fmt)] satisfies Argument[];
+	const args33: [Result<number, RustString>] = [outcome] satisfies [Result<number, RustString>];
+	const args34: Argument[] = [Fmt.arg(args33[0], Result.Debug(U8.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v17 = Fmt.compose(["settled again: ", "\n"], args34, [{
 		arg: 0,
 		fill: " ",
@@ -893,15 +926,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v18);
-	let pair: [number, string] = [9, "nine"] satisfies [number, string];
+	let pair: [number, RustString] = [9, RustString.from("nine")] satisfies [number, RustString];
 	relabel(ref(() => {
 		return pair;
-	}, (value10: [number, string]) => {
+	}, (value10: [number, RustString]) => {
 		pair = value10;
 	}));
 	let v19!: Arguments;
-	const args37: [[number, string]] = [pair] satisfies [[number, string]];
-	const args38: Argument[] = [Fmt.arg(args37[0], Tuple.Debug<[number, string]>([U8.Debug, Str.Debug]).fmt)] satisfies Argument[];
+	const args37: [[number, RustString]] = [pair] satisfies [[number, RustString]];
+	const args38: Argument[] = [Fmt.arg(args37[0], Tuple.Debug<[number, RustString]>([U8.Debug, RustString.Debug]).fmt)] satisfies Argument[];
 	v19 = Fmt.compose(["relabel: ", "\n"], args38, [{
 		arg: 0,
 		fill: " ",
@@ -916,7 +949,15 @@ export function main(): undefined {
 	print(v19);
 	let counter: Counter = {
 		count: 0,
-		history: Vec.new() satisfies number[]
+		history: Vec.made(Vec.new(), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "79f19461b401588885a89e43144b08f1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[]
 	} satisfies Counter;
 	const first2: number = Counter.advance(counter, 2);
 	const second2: number = Counter.advance(counter, 5);
@@ -986,7 +1027,15 @@ function bumpField(point: Point): undefined {
 	return;
 }
 export function panicCaseWhatWasChangedBeforeAPanicStaysChanged(): undefined {
-	let holder: Holder = { numbers: [1] satisfies number[] } satisfies Holder;
+	let holder: Holder = { numbers: Vec.made([1] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Holder;
 	{
 		let unwound = false;
 		try {

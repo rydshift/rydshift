@@ -38,6 +38,31 @@ fn handle_type(
     })
 }
 
+/// The struct, enum or union of the crate that each of `items` in an impl of a trait is
+/// implemented for.
+pub(super) fn implemented_types(
+    resolver: &Resolver<'_>,
+    items: &BTreeSet<SymbolId>,
+) -> BTreeSet<SymbolId> {
+    let tcx = resolver.tcx;
+    resolver
+        .symbol_ids
+        .borrow()
+        .iter()
+        .filter(|(_, symbol)| items.contains(symbol))
+        .filter_map(|(def, _)| {
+            let implementation = tcx
+                .opt_local_parent(def.as_local()?)
+                .filter(|parent| tcx.def_kind(*parent) == (DefKind::Impl { of_trait: true }))?;
+            let implemented = tcx
+                .type_of(implementation)
+                .instantiate_identity()
+                .skip_normalization();
+            resolver.symbol_of(implemented.ty_adt_def()?.did())
+        })
+        .collect()
+}
+
 /// Every impl of a trait for each of `handles`, and everything in it.
 pub(super) fn trait_impls(
     resolver: &Resolver<'_>,

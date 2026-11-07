@@ -31,7 +31,7 @@ use super::thread_local::ThreadLocalPart;
 use crossing::Crosser;
 use forced::forced_items;
 use foreign::foreign_imports;
-use handles::{destructors, handle_types, trait_impls};
+use handles::{destructors, handle_types, implemented_types, trait_impls};
 use home::{root_file, shared_files};
 use layout::layout_facts;
 use scan::{scan_body, type_needs};
@@ -328,8 +328,41 @@ pub fn classify(
             found.mentioned.entry(symbol).or_default().insert(by);
         }
     }
+    // A static that holds state is one value of the program, and what names it is kept.
+    let stateful: BTreeMap<SymbolId, BTreeSet<Owner>> = resolver
+        .symbol_ids
+        .borrow()
+        .iter()
+        .filter(|(def, _)| def.as_local().is_some_and(|local| found.holds_state(local)))
+        .map(|(_, symbol)| {
+            (
+                *symbol,
+                found.named.get(symbol).cloned().unwrap_or_default(),
+            )
+        })
+        .collect();
+    // Every item that names one of those, which runs in the island once island code names it.
+    let sharing: BTreeSet<SymbolId> = stateful
+        .values()
+        .flatten()
+        .filter_map(|by| match by {
+            Owner::Item(item) => Some(*item),
+            Owner::Module(_) => None,
+        })
+        .collect();
     let shared = shared_files(tcx, modules);
-    let needy: BTreeSet<Owner> = found.sites.keys().copied().collect();
+    // A type that has a need, and one whose trait impl names a static that holds state: its
+    // values stay in the island that holds the static where that impl runs there.
+    let needy: BTreeSet<Owner> = found
+        .sites
+        .keys()
+        .copied()
+        .chain(
+            implemented_types(resolver, &sharing)
+                .into_iter()
+                .map(Owner::Item),
+        )
+        .collect();
     let handles = handle_types(resolver, &needy, &shared);
     // What reaches the representation of a type whose values may stay in an island, and what
     // has a value of one.
@@ -357,8 +390,8 @@ pub fn classify(
         .iter()
         .filter_map(|(def, symbol)| Some((*symbol, found.enclosing(def.as_local()?)?)))
         .collect();
-    // Every item that has a need or reaches the representation of a type that has one, and
-    // every item one of those is written in.
+    // Every item that has a need, reaches the representation of a type that has one, or names
+    // a static that holds state, and every item one of those is written in.
     let mut concerned: Vec<SymbolId> = found
         .sites
         .keys()
@@ -368,6 +401,7 @@ pub fn classify(
             Owner::Module(_) => None,
         })
         .chain(forced.symbols.iter().copied())
+        .chain(sharing.iter().copied())
         .collect::<BTreeSet<SymbolId>>()
         .into_iter()
         .collect();
@@ -381,19 +415,6 @@ pub fn classify(
             concerned.push(*outer);
         }
     }
-    // A static that holds state is one value of the program, and what names it is kept.
-    let stateful: BTreeMap<SymbolId, BTreeSet<Owner>> = resolver
-        .symbol_ids
-        .borrow()
-        .iter()
-        .filter(|(def, _)| def.as_local().is_some_and(|local| found.holds_state(local)))
-        .map(|(_, symbol)| {
-            (
-                *symbol,
-                found.named.get(symbol).cloned().unwrap_or_default(),
-            )
-        })
-        .collect();
     let reach = resolver
         .symbol_ids
         .borrow()

@@ -1,0 +1,106 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_threads.std-locations.ts";
+import { U32, Bool, Str, Fmt, print, Island, Tuple } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { island } from "./fixtures_threads.island.ts";
+export function joinedMessage(code: number): string {
+	const call = Island.begin();
+	Island.u32.encode(call, code);
+	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:54", call);
+	const value = Island.string.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function poisoned(value: number): [boolean, number] {
+	const call = Island.begin();
+	Island.u32.encode(call, value);
+	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:55", call);
+	const value2 = Island.of<[boolean, number]>({
+		encode: (writer, value3) => {
+			Island.bool.encode(writer, value3[0]);
+			Island.u32.encode(writer, value3[1]);
+		},
+		decode: (reader) => {
+			return [Island.bool.decode(reader), Island.u32.decode(reader)];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function scopePanics(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:56"));
+}
+export function unwrapped(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:57"));
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [string] = [joinedMessage(3)] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["joined message ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[boolean, number]] = [poisoned(10)] satisfies [[boolean, number]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[boolean, number]>([Bool.Debug, U32.Debug]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["poisoned ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export function panicCaseScope(): undefined {
+	let v!: Arguments;
+	const args: [number] = [scopePanics()] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["scope gave ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseUnwrapped(): undefined {
+	let v!: Arguments;
+	const args: [number] = [unwrapped()] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["unwrapped ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

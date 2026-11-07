@@ -21,9 +21,18 @@ extension IslandCodecs {
             encode: { (value: RustString, writer: inout IslandWriter) in
                 writer.length(value.bytes.count)
                 writer.raw(value.bytes[...])
+                guard let cap = value.cap else {
+                    fatalError("rydshift: a string whose buffer capacity is unknown cannot cross an island")
+                }
+                writer.number(UInt64(cap))
             },
             decode: { (reader: inout IslandReader) -> RustString in
-                RustString(bytes: IslandCodecs.utf8(&reader), cap: nil)
+                let bytes = IslandCodecs.utf8(&reader)
+                let cap = reader.number(UInt64.self)
+                guard let capacity = Swift.UInt(exactly: cap), capacity >= bytes.count else {
+                    fatalError("rydshift: the island's answer has an invalid string capacity")
+                }
+                return RustString(bytes: bytes, cap: capacity)
             })
     }
 
@@ -43,13 +52,24 @@ extension IslandCodecs {
         IslandCodec(
             encode: { (value: Vec<Element>, writer: inout IslandWriter) in
                 IslandCodecs.sequence(value.elements[...], element, &writer)
+                guard let layout = value.growth.element, let cap = value.cap else {
+                    fatalError("rydshift: a vector whose buffer capacity is unknown cannot cross an island")
+                }
+                let capacity = layout.isZeroSized ? Swift.UInt.max : cap
+                writer.number(UInt64(capacity))
             },
             decode: { (reader: inout IslandReader) -> Vec<Element> in
                 let length = reader.length()
-                // What the island made the vector with is not sent: its capacity is unknown.
-                return Vec(
-                    elements: IslandCodecs.repeated(element, length, &reader), growth: .unknown,
-                    cap: nil)
+                let elements = IslandCodecs.repeated(element, length, &reader)
+                let rawCap = reader.number(UInt64.self)
+                let rawSize = reader.number(UInt64.self)
+                let rawAlign = reader.number(UInt64.self)
+                guard let cap = Swift.UInt(exactly: rawCap), cap >= Swift.UInt(length),
+                      let size = Swift.Int(exactly: rawSize), let align = Swift.Int(exactly: rawAlign),
+                      size >= 0, align > 0
+                else { fatalError("rydshift: the island's answer has an invalid vector capacity or layout") }
+                let growth = VecGrowth(size: size, align: align)
+                return Vec(elements: elements, growth: growth, cap: cap)
             })
     }
 

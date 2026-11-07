@@ -419,7 +419,9 @@ extension crate {
                     }), { () throws(RydshiftMirror.Panic) -> () in
                         try crate.threads_payloads.Noisy._drop(value.value)
                     }), at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_payloads.rs", line: (109 as Swift.UInt32), column: (32 as Swift.UInt32)))
-                }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_payloads.rs", line: (110 as Swift.UInt32), column: (14 as Swift.UInt32)))).join()
+                }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
+                    try dropped.drop()
+                }, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_payloads.rs", line: (110 as Swift.UInt32), column: (14 as Swift.UInt32)))).join()
                 var live_joined: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     var value_1: Swift.UInt32
@@ -496,7 +498,9 @@ extension crate {
                     }), { () throws(RydshiftMirror.Panic) -> () in
                         try crate.threads_payloads.Noisy._drop(value.value)
                     }), at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_payloads.rs", line: (129 as Swift.UInt32), column: (32 as Swift.UInt32)))
-                }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_payloads.rs", line: (130 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
+                    try dropped.drop()
+                }, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_payloads.rs", line: (130 as Swift.UInt32), column: (14 as Swift.UInt32)))
                 var live_finished: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     block: while true {
@@ -524,7 +528,9 @@ extension crate {
                                 }), { () throws(RydshiftMirror.Panic) -> () in
                                     try crate.threads_payloads.Noisy._drop(value_2.value)
                                 }), at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_payloads.rs", line: (141 as Swift.UInt32), column: (54 as Swift.UInt32)))
-                            }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_payloads.rs", line: (142 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                            }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
+                                try dropped.drop()
+                            }, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_payloads.rs", line: (142 as Swift.UInt32), column: (22 as Swift.UInt32)))
                             var live_handle: Swift.Bool = true
                             do {
                                 live_handle = false

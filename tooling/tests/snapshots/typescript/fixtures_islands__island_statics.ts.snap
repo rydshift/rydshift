@@ -1,0 +1,106 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { U32, RustString, Fmt, print, Island } from "@rydshift/mirror";
+import type { Arguments, Argument, Handle } from "@rydshift/mirror";
+import { island } from "./fixtures_islands.island.ts";
+function logInTheIsland(entry: string): undefined {
+	const call = Island.begin();
+	Island.text.encode(call, entry);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:377", call);
+	Island.finish(answer);
+}
+function readInTheProgram(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:378"));
+}
+function lastEntry(): RustString {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:379", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+type Entry = Handle;
+function holdInTheIsland(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:383");
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [readInTheProgram()] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["before: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	logInTheIsland("first");
+	logInTheIsland("second");
+	let v2!: Arguments;
+	const args3: [number, RustString] = [readInTheProgram(), lastEntry()] satisfies [number, RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], RustString.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"after: ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	holdInTheIsland();
+	let v3!: Arguments;
+	const args5: [number, RustString] = [readInTheProgram(), lastEntry()] satisfies [number, RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], RustString.Debug.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"dropped: ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}

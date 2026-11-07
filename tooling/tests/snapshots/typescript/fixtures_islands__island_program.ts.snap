@@ -6,10 +6,10 @@ import { U32, Fmt, print, Island } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
 export function nextTicket(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:324"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:328"));
 }
 export function ticketsHandedOut(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:325"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:329"));
 }
 export function main(): undefined {
 	const first: number = nextTicket();

@@ -7,17 +7,36 @@ extension crate {
     public enum threads_parallelism {
         public static func main() throws(RydshiftMirror.Panic) -> () {
             do {
-                var value: RydshiftMirror.Arguments
-                let temporary: RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.IoError> = try RydshiftMirror.Threads.availableParallelism().map({ (count: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                    return count > (0 as Swift.UInt)
-                })
-                let args: RydshiftMirror.Tuple1<RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.IoError>> = RydshiftMirror.Tuple1(temporary)
-                let value_1: RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.IoError> = args._0
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.IoError>.Debug<RydshiftMirror.Boolean.Debug, RydshiftMirror.IoError.Debug>.fmt(value_1, formatter)
-                })]
-                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("parallelism counted "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
-                try RydshiftMirror.Io.print(value)
+                var temporary: Swift.Optional<RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.IoError>> = nil
+                do throws(RydshiftMirror.Panic) {
+                    var value: RydshiftMirror.Arguments
+                    temporary = .`some`(try RydshiftMirror.Threads.availableParallelism().map({ (count: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                        return count > (0 as Swift.UInt)
+                    }))
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.IoError>> = RydshiftMirror.Tuple1(temporary!)
+                    let value_1: RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.IoError> = args._0
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.IoError>.Debug<RydshiftMirror.Boolean.Debug, RydshiftMirror.IoError.Debug>.fmt(value_1, formatter)
+                    })]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("parallelism counted "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                } catch let panic {
+                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped) = temporary {
+                            temporary = nil
+                            if case .err(let payload) = dropped {
+                                try payload.drop()
+                            }
+                        }
+                    })
+                    throw panic
+                }
+                if case .`some`(let dropped) = temporary {
+                    temporary = nil
+                    if case .err(let payload) = dropped {
+                        try payload.drop()
+                    }
+                }
             }
             let temporary_1: RydshiftMirror.RustThread = RydshiftMirror.Threads.current()
             let main_number: Swift.UInt64 = temporary_1.id.asU64()

@@ -55,6 +55,7 @@ export class Host {
 	/** What the host itself threw while the island called it, kept for the island's caller. */
 	failure: { cause: unknown } | undefined = undefined;
 
+
 	constructor(
 		readonly imports: WebAssembly.Imports,
 	) {}

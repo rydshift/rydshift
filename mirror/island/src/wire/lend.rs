@@ -1,6 +1,39 @@
 //! How an export lends a function what it read for a parameter that borrows.
 
-use super::{Decode, Encode};
+use super::{Decode, Encode, Input, Malformed, TooLong, encode_length};
+
+/// Text held for a borrowed `str`, whose wire form has no owned capacity.
+pub struct LentString(String);
+
+impl Decode for LentString {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        let length = input.length()?;
+        let bytes = input.take(length)?;
+        let text = std::str::from_utf8(bytes).map_err(|_| Malformed::Text)?;
+        Ok(LentString(text.to_owned()))
+    }
+}
+
+/// Elements held for a borrowed slice, whose wire form has no owned capacity or layout.
+pub struct LentVec<Element>(Vec<Element>);
+
+impl<Element: Decode> Decode for LentVec<Element> {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        let length = input.length()?;
+        let mut elements = Vec::with_capacity(length.min(input.bytes.len()));
+        for _ in 0..length {
+            elements.push(Element::decode(input)?);
+        }
+        Ok(LentVec(elements))
+    }
+}
+
+impl<Element: Encode> Encode for LentVec<Element> {
+    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        encode_length(self.0.len(), output)?;
+        self.0.iter().try_for_each(|element| element.encode(output))
+    }
+}
 
 /// A parameter that borrows: a reference, or something made of references. An export reads
 /// what such a parameter borrows into a value it holds for the length of the call, and
@@ -21,18 +54,18 @@ impl<'held, Value: Decode> Lent<'held> for &'held Value {
 }
 
 impl<'held> Lent<'held> for &'held str {
-    type Held = String;
+    type Held = LentString;
 
-    fn lend(held: &'held String) -> Self {
-        held.as_str()
+    fn lend(held: &'held LentString) -> Self {
+        held.0.as_str()
     }
 }
 
 impl<'held, Element: Decode> Lent<'held> for &'held [Element] {
-    type Held = Vec<Element>;
+    type Held = LentVec<Element>;
 
-    fn lend(held: &'held Vec<Element>) -> Self {
-        held.as_slice()
+    fn lend(held: &'held LentVec<Element>) -> Self {
+        held.0.as_slice()
     }
 }
 
@@ -63,10 +96,10 @@ impl<'held, Value: Decode + Encode> LentMut<'held> for &'held mut Value {
 }
 
 impl<'held, Element: Decode + Encode> LentMut<'held> for &'held mut [Element] {
-    type Held = Vec<Element>;
+    type Held = LentVec<Element>;
 
-    fn lend(held: &'held mut Vec<Element>) -> Self {
-        held.as_mut_slice()
+    fn lend(held: &'held mut LentVec<Element>) -> Self {
+        held.0.as_mut_slice()
     }
 }
 

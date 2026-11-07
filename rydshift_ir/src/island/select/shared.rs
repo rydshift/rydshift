@@ -1,0 +1,102 @@
+//! A static that holds state is one value of the program: where island code names it, the
+//! island holds it, and everything that names it runs there.
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use super::super::classification::{CannotCross, Classification, Owner};
+use super::Rejection;
+use crate::symbol::{SymbolId, SymbolTable};
+
+/// Sets aside every static that holds state which a set-aside item names, and every item that
+/// names one: such a static is one value of the program, which the island holds once island
+/// code names it, so whatever else names it runs in the island too. A method of a trait's impl
+/// is no function translated code calls, so the type it is an impl for is set aside with it:
+/// its values stay in the island, where the method runs.
+pub(super) fn share_state(classification: &Classification, set_aside: &mut BTreeSet<SymbolId>) {
+    loop {
+        let sharing: Vec<SymbolId> = classification
+            .stateful
+            .iter()
+            .filter(|(static_item, named)| {
+                set_aside.contains(static_item)
+                    || named
+                        .iter()
+                        .any(|by| matches!(by, Owner::Item(item) if set_aside.contains(item)))
+            })
+            .flat_map(|(static_item, named)| {
+                std::iter::once(*static_item).chain(named.iter().filter_map(|by| match by {
+                    Owner::Item(item) => Some(*item),
+                    Owner::Module(_) => None,
+                }))
+            })
+            .filter(|item| !set_aside.contains(item))
+            .collect();
+        if sharing.is_empty() {
+            return;
+        }
+        let implemented: Vec<SymbolId> = classification
+            .trait_impls
+            .iter()
+            .filter(|(_, items)| sharing.iter().any(|item| items.contains(item)))
+            .map(|(adt, _)| *adt)
+            .collect();
+        set_aside.extend(sharing);
+        set_aside.extend(implemented);
+    }
+}
+
+/// A static that holds state, and that both set-aside items and translated code name: code of
+/// a module, which cannot be set aside, or an item that cannot be an island function. Each
+/// side would hold a copy of its own, where the program has one.
+pub(super) fn shared_state(
+    classification: &Classification,
+    set_aside: &BTreeSet<SymbolId>,
+    refused: &BTreeMap<SymbolId, CannotCross>,
+    root_of: impl Fn(SymbolId) -> SymbolId,
+    symbols: &SymbolTable,
+) -> Vec<Rejection> {
+    let mut rejections = Vec::new();
+    for (static_item, named) in &classification.stateful {
+        let in_island = set_aside.contains(static_item)
+            || named
+                .iter()
+                .any(|by| matches!(by, Owner::Item(item) if set_aside.contains(item)));
+        if !in_island {
+            continue;
+        }
+        let Some(symbol) = symbols.get(*static_item) else {
+            continue;
+        };
+        for by in named {
+            let reason = match by {
+                Owner::Module(_) => None,
+                Owner::Item(item) => match refused.get(&root_of(*item)) {
+                    Some(reason) => Some((*item, reason)),
+                    None => continue,
+                },
+            };
+            let message = match reason {
+                None => format!(
+                    "rydshift: the static `{}` holds state, and both island code and translated code reach it: each would hold a copy of its own",
+                    symbol.name
+                ),
+                Some((item, reason)) => format!(
+                    "rydshift: the static `{}` holds state that island code reaches, so `{}`, which names it, runs in the island, and it cannot be an island function: {reason}",
+                    symbol.name,
+                    symbols
+                        .get(item)
+                        .map_or("an item", |named| named.name.as_str())
+                ),
+            };
+            rejections.push(Rejection {
+                owner: Owner::Item(*static_item),
+                span: symbol.span,
+                module: symbol.module,
+                message,
+                help: None,
+                note: None,
+            });
+        }
+    }
+    rejections
+}

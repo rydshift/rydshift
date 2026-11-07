@@ -20,7 +20,8 @@ into the crate an island is compiled from as it is, and serves the codec's files
 the crate's root where the module tree looks for them, so the support names nothing but
 `std`, and a file of the codec nothing but `std` and its own module tree. The crate around
 them exists to compile and test them, and the fixture probe takes a panic's message the
-way the support does. `corpus.txt` is values and the bytes they cross as:
+way the support does. `corpus.txt` is values and the bytes they cross as in each direction,
+host to island and then island to host:
 the tests of both halves of the codec read it, so a change to the bytes is a change to it.
 
 ## `mirror/island_probe/`
@@ -74,7 +75,12 @@ can reach the item: a private function, method of a type's own impl, constant or
 that only set-aside items name is compiled into the island with them and needs no export
 (`Reach`), and so is any item, set aside or not, that only set-aside items name: code only
 an island uses is never translated. A static that holds state (`mut`, thread-local, the key of a
-`thread_local!`, or not `Freeze`) and that both sides reach is an error, since each would hold its own copy. A
+`thread_local!`, or not `Freeze`) is one value of the program: once island code reaches one, the
+island holds it, and every item that names it is set aside with it (`select/shared.rs`); one of
+those that translated code reaches and that cannot be an island function is an error, since the
+static would be held twice. A method of a trait's impl that names one is no function translated
+code calls, so the type it is an impl for is set aside with it: its values stay in the island,
+where the method runs, and translated code holds them by handles. A
 set-aside item is never silently absent otherwise. `usize` and `isize` do not cross while the island's pointers are not as
 wide as the ones the crate was analysed with. A layout query whose answer in the island
 is not the answer of the analysis stops the island's build at the query: both sessions

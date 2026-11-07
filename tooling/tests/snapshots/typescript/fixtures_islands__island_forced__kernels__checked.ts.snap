@@ -1,13 +1,14 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "../../fixtures_islands.std-locations.ts";
 import { Island } from "@rydshift/mirror";
 import { island } from "../../fixtures_islands.island.ts";
 export function at(values: number[], index: number): number {
 	const call = Island.begin();
 	Island.vec(Island.u32).encode(call, values);
 	Island.u32.encode(call, index);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:84", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:88", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;

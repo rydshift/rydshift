@@ -1,0 +1,27 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_threads.std-locations.ts";
+import { Fmt, print, Island } from "@rydshift/mirror";
+import type { Handle } from "@rydshift/mirror";
+import { island } from "./fixtures_threads.island.ts";
+type Noisy = Handle;
+type Early = Handle;
+type Gone = {};
+export function drop(self: Gone): undefined {
+	print(Fmt.compose(["drop gone\n"], [], []));
+	return;
+}
+type Late = Handle;
+export function main(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:44");
+}
+export function reachedInDrops(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:45");
+}
+export function scoped(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:46");
+}
+export function panicCaseAfterALocal(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:47");
+}

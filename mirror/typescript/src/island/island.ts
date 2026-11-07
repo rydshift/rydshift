@@ -1,5 +1,7 @@
 import { abort, flushStdout, inProcess, writeStderr } from "../io/io.ts";
-import { panic, panicReport, RustPanic } from "../lang/panic.ts";
+import { atMainThreadEnd } from "../process/main-thread-end.ts";
+import { FORMATTED, panic, panicReport, RustPanic } from "../lang/panic.ts";
+import { at, type Location } from "../lang/location.ts";
 import { CANNOT_BLOCK, canBlock } from "./blocking.ts";
 import { buffer, bytes, bytesOf, importedMemory, type MemoryLimits } from "./memory.ts";
 import { persistentSpawner, Spawner, spawnFromProgram } from "./spawning.ts";
@@ -16,9 +18,14 @@ const FAILED = 2;
 const OUTCOME = "outcome";
 const MESSAGE = "message";
 const MESSAGE_LENGTH = "message_length";
+const LOCATION_FILE = "location_file";
+const LOCATION_FILE_LENGTH = "location_file_length";
+const LOCATION_LINE = "location_line";
+const LOCATION_COLUMN = "location_column";
 const INPUT = "input";
 const OUTPUT = "output";
 const OUTPUT_LENGTH = "output_length";
+const END_MAIN_THREAD = "end_main_thread";
 /** The error number of a thread that cannot be started here. */
 const NOT_SUPPORTED = 58;
 /** What a WebAssembly module built as a library runs once before anything else in it. */
@@ -61,9 +68,14 @@ function exported(exports: WebAssembly.Exports, name: string): Function {
 	return candidate;
 }
 
+/** The name of the export of the support of `island`'s crate that is called `name`. */
+function entryName(island: Island, name: string): string {
+	return `rydshift:${island.key}:${name}`;
+}
+
 /** The export of the support of `island`'s crate that is called `name`. */
 function entry(island: Island, name: string): Function {
-	return exported(island.instance.exports, `rydshift:${island.key}:${name}`);
+	return exported(island.instance.exports, entryName(island, name));
 }
 
 /** Runs what a module built as a library runs once before anything else in it. */
@@ -148,13 +160,31 @@ const loaded = new Map<string, Promise<Instance>>();
  * package does.
  */
 export async function load(location: URL, key: string): Promise<Island> {
-	if (program !== undefined) return new Island(await program, key);
+	if (program !== undefined) return endingWithMainThread(new Island(await program, key));
 	let instance = loaded.get(location.href);
 	if (instance === undefined) {
 		instance = fetched(location);
 		loaded.set(location.href, instance);
 	}
-	return new Island(await instance, key);
+	return endingWithMainThread(new Island(await instance, key));
+}
+
+/** The instances whose main thread ends with the program's, each once. */
+const ending = new WeakSet<Instance>();
+
+/**
+ * `island`, whose instance's main thread ends as the program's does: the island drops the
+ * `thread_local!` values it made on it then, as a native program drops its main thread's.
+ */
+function endingWithMainThread(island: Island): Island {
+	if (!ending.has(island.instance)) {
+		ending.add(island.instance);
+		atMainThreadEnd(() => {
+			// The island's thread has no values left to keep an outcome in.
+			run(island, entryName(island, END_MAIN_THREAD), []);
+		});
+	}
+	return island;
 }
 
 /**
@@ -165,7 +195,7 @@ export async function load(location: URL, key: string): Promise<Island> {
 export async function claim(location: URL, key: string): Promise<Island> {
 	if (program !== undefined) throw new Error(`a program has one island, and \`${key}\` claimed it second`);
 	program = fetched(location);
-	return new Island(await program, key);
+	return endingWithMainThread(new Island(await program, key));
 }
 
 /** The message the island left for its last call, which it keeps until the next one. */
@@ -178,11 +208,35 @@ function message(island: Island): string {
 	return new TextDecoder("utf-8", { fatal: true }).decode(bytes(island.instance.memory, pointer, length));
 }
 
+/** Where the island's last panic began, as its hook kept it: nothing where Rust gave none. */
+function panicLocation(island: Island): Location | undefined {
+	const pointer: unknown = entry(island, LOCATION_FILE)();
+	const length: unknown = entry(island, LOCATION_FILE_LENGTH)();
+	const line: unknown = entry(island, LOCATION_LINE)();
+	const column: unknown = entry(island, LOCATION_COLUMN)();
+	if (typeof pointer !== "number" || typeof length !== "number" || typeof line !== "number" || typeof column !== "number") {
+		throw new Error("the island gave no location for a call that panicked");
+	}
+	if (pointer === 0) return undefined;
+	const file = new TextDecoder("utf-8", { fatal: true }).decode(bytes(island.instance.memory, pointer, length));
+	return at(file, line, column);
+}
+
 /**
  * Calls the export `name` of the island. A panic in it has unwound inside the island by the
  * time the export returns, and is thrown here as the panic it is.
  */
 export function call(island: Island, name: string, ...values: Scalar[]): unknown {
+	const value = run(island, name, values);
+	const outcome: unknown = entry(island, OUTCOME)();
+	if (outcome === RETURNED) return value;
+	if (outcome === PANICKED) panic(message(island), FORMATTED, "report", panicLocation(island));
+	if (outcome === FAILED) throw new Error(message(island));
+	throw new Error(`the island reported an outcome it has no name for: ${String(outcome)}`);
+}
+
+/** Runs the export `name` of the island, which stops the program where the island stops. */
+function run(island: Island, name: string, values: Scalar[]): unknown {
 	// The island's threads write to the process themselves, after whatever of a line the
 	// program had waiting.
 	if (island.instance.threaded) flushStdout();
@@ -208,11 +262,7 @@ export function call(island: Island, name: string, ...values: Scalar[]): unknown
 		island.instance.host.failure = undefined;
 		throw failure.cause;
 	}
-	const outcome: unknown = entry(island, OUTCOME)();
-	if (outcome === RETURNED) return value;
-	if (outcome === PANICKED) panic(message(island));
-	if (outcome === FAILED) throw new Error(message(island));
-	throw new Error(`the island reported an outcome it has no name for: ${String(outcome)}`);
+	return value;
 }
 
 /**
@@ -220,7 +270,7 @@ export function call(island: Island, name: string, ...values: Scalar[]): unknown
  * to abort on a panic says first which panic ended it, and the program reports it as its own.
  */
 function stopped(island: Island): never {
-	if (entry(island, OUTCOME)() === PANICKED) writeStderr(panicReport(message(island)));
+	if (entry(island, OUTCOME)() === PANICKED) writeStderr(panicReport(message(island), panicLocation(island)));
 	return abort();
 }
 

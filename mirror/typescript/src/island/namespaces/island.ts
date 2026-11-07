@@ -32,8 +32,11 @@ export {
 export {
 	of,
 	text,
+	string,
+	rustString,
 	unit,
 	vec,
+	ownedVec,
 	array,
 	option,
 	result,

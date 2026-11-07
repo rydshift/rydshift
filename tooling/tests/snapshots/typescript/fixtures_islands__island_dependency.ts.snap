@@ -2,12 +2,12 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { U64, Str, Fmt, print, Island } from "@rydshift/mirror";
+import { U64, RustString, Fmt, print, Island } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { tally, checksum, label } from "./deps/fixtures_islands_dependency-0.1.0/index.ts";
 import { island } from "./fixtures_islands.island.ts";
 function tallyInside(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:15", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:19", Island.u32.lower(value)));
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -32,8 +32,8 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [label(tally(2))] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	const args3: [RustString] = [label(tally(2))] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -47,8 +47,8 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [string] = [label(tallyInside(3))] satisfies [string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	const args5: [RustString] = [label(tallyInside(3))] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -62,8 +62,8 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [string] = [label(tally(4))] satisfies [string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	const args7: [RustString] = [label(tally(4))] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",

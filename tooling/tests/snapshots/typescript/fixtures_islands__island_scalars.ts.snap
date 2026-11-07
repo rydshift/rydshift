@@ -6,85 +6,85 @@ import { I8, I16, I32, U8, U16, U32, Bool, Char, Fmt, print, Island } from "@ryd
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
 function flip(flag: boolean): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:327", Island.bool.lower(flag)));
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:331", Island.bool.lower(flag)));
 }
 function scalarOf(letter: string): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:328", Island.char.lower(letter)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:332", Island.char.lower(letter)));
 }
 function letterOf(scalar: number): string {
-	return Island.char.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:329", Island.u32.lower(scalar)));
+	return Island.char.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:333", Island.u32.lower(scalar)));
 }
 function nextLetter(letter: string): string {
-	return Island.char.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:330", Island.char.lower(letter)));
+	return Island.char.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:334", Island.char.lower(letter)));
 }
 function bumpI8(value: number): number {
-	return Island.i8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:331", Island.i8.lower(value)));
+	return Island.i8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:335", Island.i8.lower(value)));
 }
 function bumpU8(value: number): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:332", Island.u8.lower(value)));
+	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:336", Island.u8.lower(value)));
 }
 function bumpI16(value: number): number {
-	return Island.i16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:333", Island.i16.lower(value)));
+	return Island.i16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:337", Island.i16.lower(value)));
 }
 function bumpU16(value: number): number {
-	return Island.u16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:334", Island.u16.lower(value)));
+	return Island.u16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:338", Island.u16.lower(value)));
 }
 function bumpI32(value: number): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:335", Island.i32.lower(value)));
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:339", Island.i32.lower(value)));
 }
 function bumpU32(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:336", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:340", Island.u32.lower(value)));
 }
 function isLarge(value: number): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:337", Island.u8.lower(value)));
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:341", Island.u8.lower(value)));
 }
 function isNegative(value: number): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:338", Island.i8.lower(value)));
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:342", Island.i8.lower(value)));
 }
 function isFar(value: number): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:339", Island.u16.lower(value)));
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:343", Island.u16.lower(value)));
 }
 function widen(value: number): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:340", Island.i8.lower(value)));
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:344", Island.i8.lower(value)));
 }
 function widenUnsigned(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:341", Island.u16.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:345", Island.u16.lower(value)));
 }
 function lowByte(value: number): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:342", Island.u32.lower(value)));
+	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:346", Island.u32.lower(value)));
 }
 function lowSignedByte(value: number): number {
-	return Island.i8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:343", Island.i32.lower(value)));
+	return Island.i8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:347", Island.i32.lower(value)));
 }
 function lowHalf(value: number): number {
-	return Island.u16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:344", Island.u32.lower(value)));
+	return Island.u16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:348", Island.u32.lower(value)));
 }
 function lowSignedHalf(value: number): number {
-	return Island.i16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:345", Island.i32.lower(value)));
+	return Island.i16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:349", Island.i32.lower(value)));
 }
 function highBit(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:346"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:350"));
 }
 function allBits(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:347"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:351"));
 }
 function lowest(): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:348"));
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:352"));
 }
 function nothing(): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:349");
+	Island.call(island, "rydshift:lib:fixtures_islands:island:353");
 }
 function blendNarrow(flag: boolean, letter: string, small: number, byte: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:350", Island.bool.lower(flag), Island.char.lower(letter), Island.i8.lower(small), Island.u8.lower(byte)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:354", Island.bool.lower(flag), Island.char.lower(letter), Island.i8.lower(small), Island.u8.lower(byte)));
 }
 function blendWide(short: number, half: number, whole: number, word: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:351", Island.i16.lower(short), Island.u16.lower(half), Island.i32.lower(whole), Island.u32.lower(word)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:355", Island.i16.lower(short), Island.u16.lower(half), Island.i32.lower(whole), Island.u32.lower(word)));
 }
 function secondOfTwo(_: number, value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:352", Island.u32.lower(_), Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:356", Island.u32.lower(_), Island.u32.lower(value)));
 }
 function rebound(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:353", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:357", Island.u32.lower(value)));
 }
 export function main(): undefined {
 	let v!: Arguments;

@@ -3,6 +3,7 @@
 mod build;
 mod kept;
 mod report;
+mod shared;
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -17,6 +18,7 @@ use crate::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
 use build::build;
 use kept::{internal_methods, visible_types};
 use report::reported;
+use shared::{share_state, shared_state};
 
 /// Something in the crate the back end can neither express nor set aside.
 #[derive(PartialEq, Eq, Debug)]
@@ -163,44 +165,6 @@ fn follow(classification: &Classification, set_aside: &mut BTreeSet<SymbolId>) {
         }
         set_aside.extend(followers);
     }
-}
-
-/// A static that holds state, and that both set-aside items and translated code name: each
-/// side would hold a copy of its own, where the program has one.
-fn shared_state(
-    classification: &Classification,
-    set_aside: &BTreeSet<SymbolId>,
-    symbols: &SymbolTable,
-) -> Vec<Rejection> {
-    classification
-        .stateful
-        .iter()
-        .filter(|(static_item, named)| {
-            let in_island = named
-                .iter()
-                .any(|by| matches!(by, Owner::Item(item) if set_aside.contains(item)));
-            let translated = !set_aside.contains(static_item)
-                || named.iter().any(|by| match by {
-                    Owner::Item(item) => !set_aside.contains(item),
-                    Owner::Module(_) => true,
-                });
-            in_island && translated
-        })
-        .filter_map(|(static_item, _)| {
-            let symbol = symbols.get(*static_item)?;
-            Some(Rejection {
-                owner: Owner::Item(*static_item),
-                span: symbol.span,
-                module: symbol.module,
-                message: format!(
-                    "rydshift: the static `{}` holds state, and both island code and translated code reach it: each would hold a copy of its own",
-                    symbol.name
-                ),
-                help: None,
-                note: None,
-            })
-        })
-        .collect()
 }
 
 /// Island code that calls the platform. An island is Rust compiled by rustc, which no
@@ -363,23 +327,31 @@ pub fn select(
     }
     // A type that is set aside keeps its values in the island when there is one, and
     // translated code holds them by handles: whatever reaches the representation of one is
-    // set aside with it.
-    let opaque: BTreeSet<SymbolId> = match &capabilities.islands {
-        IslandSupport::Enabled(_) => selection
-            .set_aside
-            .iter()
-            .filter(|symbol| classification.handles.contains_key(symbol))
-            .copied()
-            .collect(),
-        IslandSupport::OptIn(_) => BTreeSet::new(),
-    };
-    for owner in opaque
-        .iter()
-        .filter_map(|adt| classification.representations.get(adt))
-        .flat_map(BTreeMap::keys)
-    {
-        if let Owner::Item(symbol) = owner {
-            selection.set_aside.insert(*symbol);
+    // set aside with it. A static that holds state, once island code names it, takes what
+    // names it to the island, and that may reach the representation of another such type.
+    let mut opaque: BTreeSet<SymbolId> = BTreeSet::new();
+    if matches!(capabilities.islands, IslandSupport::Enabled(_)) {
+        loop {
+            let before = selection.set_aside.len();
+            share_state(classification, &mut selection.set_aside);
+            opaque = selection
+                .set_aside
+                .iter()
+                .filter(|symbol| classification.handles.contains_key(symbol))
+                .copied()
+                .collect();
+            for owner in opaque
+                .iter()
+                .filter_map(|adt| classification.representations.get(adt))
+                .flat_map(BTreeMap::keys)
+            {
+                if let Owner::Item(symbol) = owner {
+                    selection.set_aside.insert(*symbol);
+                }
+            }
+            if selection.set_aside.len() == before {
+                break;
+            }
         }
     }
     let mut promoted: Vec<SymbolId> = selection.set_aside.iter().copied().collect();
@@ -444,9 +416,13 @@ pub fn select(
             })
             .collect();
         follow(classification, &mut selection.set_aside);
-        selection
-            .rejections
-            .extend(shared_state(classification, &selection.set_aside, symbols));
+        selection.rejections.extend(shared_state(
+            classification,
+            &selection.set_aside,
+            &refused,
+            root_of,
+            symbols,
+        ));
         selection.rejections.extend(platform_calls(
             classification,
             &selection.set_aside,

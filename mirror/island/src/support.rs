@@ -265,6 +265,28 @@ pub fn flush_out() {
     OUTCOME.with(|slot| slot.replace(Outcome::Returned));
 }
 
+/// Ends the island's main thread as the program's ends: a WebAssembly island's main thread
+/// never exits, so it runs what wasi-libc runs as a thread exits, the destructors of the thread's
+/// keys, one of which is the standard library's, which drops each `thread_local!` value the
+/// thread made, in Rust's order. A native island's main thread is the process's own, whose
+/// values the process drops as it exits. The thread's values are gone afterwards, the support's
+/// own among them, so it leaves no outcome: a destructor that panics aborts, as Rust's does.
+pub fn end_main_thread() {
+    #[cfg(target_family = "wasm")]
+    {
+        unsafe extern "C" {
+            fn __pthread_tsd_run_dtors();
+        }
+        // SAFETY: wasi-libc's own thread exit calls this on the exiting thread, with nothing of
+        // the thread running after it; the host calls this once, after the program's last call
+        // on the island's main thread.
+        unsafe { __pthread_tsd_run_dtors() };
+    }
+    // What of a line waits is written as a Rust program's is as it ends, which ignores a
+    // stream that refuses it then.
+    let _ = std::io::stdout().flush();
+}
+
 /// Makes room for the `length` bytes of the next call's arguments and says where: the host
 /// writes them there. Null when the island has no room for them.
 pub fn input(length: usize) -> *mut u8 {

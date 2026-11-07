@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { I64, U8, U16, U32, U64, Usize, F64, Char, Str, Fmt, print, Island, Vec, Option, Location } from "@rydshift/mirror";
+import { I64, U8, U16, U32, U64, Usize, F64, Char, RustString, Fmt, print, Island, Vec, Option, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
 const panicSite0 = Location.at("fixtures/islands/src/island_bytes.rs", 122, 21);
@@ -16,9 +16,9 @@ function sum(bytes: number[]): number {
 }
 function reversed(bytes: number[]): number[] {
 	const call = Island.begin();
-	Island.vec(Island.u8).encode(call, bytes);
+	Island.ownedVec(Island.u8).encode(call, bytes);
 	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1", call);
-	const value = Island.vec(Island.u8).decode(answer);
+	const value = Island.ownedVec(Island.u8).decode(answer);
 	Island.finish(answer);
 	return value;
 }
@@ -27,7 +27,7 @@ function filled(length: number, seed: number): number[] {
 	Island.u32.encode(call, length);
 	Island.u8.encode(call, seed);
 	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2", call);
-	const value = Island.vec(Island.u8).decode(answer);
+	const value = Island.ownedVec(Island.u8).decode(answer);
 	Island.finish(answer);
 	return value;
 }
@@ -43,39 +43,39 @@ function doubled(numbers: number[]): number[] {
 	const call = Island.begin();
 	Island.vec(Island.u32).encode(call, numbers);
 	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:4", call);
-	const value = Island.vec(Island.u32).decode(answer);
+	const value = Island.ownedVec(Island.u32).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function widest(numbers: bigint[]): bigint {
 	const call = Island.begin();
-	Island.vec(Island.i64).encode(call, numbers);
+	Island.ownedVec(Island.i64).encode(call, numbers);
 	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:5", call);
 	const value = Island.i64.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function lengths(words2: string[]): number[] {
+function lengths(words2: RustString[]): number[] {
 	const call = Island.begin();
-	Island.vec(Island.text).encode(call, words2);
+	Island.vec(Island.rustString).encode(call, words2);
 	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:6", call);
-	const value = Island.vec(Island.u32).decode(answer);
+	const value = Island.ownedVec(Island.u32).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function words(text: string): string[] {
+function words(text: string): RustString[] {
 	const call = Island.begin();
 	Island.text.encode(call, text);
 	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:7", call);
-	const value = Island.vec(Island.text).decode(answer);
+	const value = Island.ownedVec(Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function flattened(rows: number[][]): number[] {
 	const call = Island.begin();
-	Island.vec(Island.vec(Island.u16)).encode(call, rows);
+	Island.ownedVec(Island.ownedVec(Island.u16)).encode(call, rows);
 	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:8", call);
-	const value = Island.vec(Island.u16).decode(answer);
+	const value = Island.ownedVec(Island.u16).decode(answer);
 	Island.finish(answer);
 	return value;
 }
@@ -84,7 +84,7 @@ function chunked(numbers: number[], size: number): number[][] {
 	Island.vec(Island.u16).encode(call, numbers);
 	Island.u32.encode(call, size);
 	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:9", call);
-	const value = Island.vec(Island.vec(Island.u16)).decode(answer);
+	const value = Island.ownedVec(Island.ownedVec(Island.u16)).decode(answer);
 	Island.finish(answer);
 	return value;
 }
@@ -100,21 +100,21 @@ function letters(text: string): string[] {
 	const call = Island.begin();
 	Island.text.encode(call, text);
 	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:11", call);
-	const value = Island.vec(Island.char).decode(answer);
+	const value = Island.ownedVec(Island.char).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function halves(numbers: number[]): number[] {
 	const call = Island.begin();
-	Island.vec(Island.f64).encode(call, numbers);
+	Island.ownedVec(Island.f64).encode(call, numbers);
 	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:12", call);
-	const value = Island.vec(Island.f64).decode(answer);
+	const value = Island.ownedVec(Island.f64).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function ownedBorrow(numbers: number[]): number {
 	const call = Island.begin();
-	Island.vec(Island.u8).encode(call, numbers);
+	Island.ownedVec(Island.u8).encode(call, numbers);
 	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:13", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
@@ -156,11 +156,27 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number[], number[]] = [reversed([
+	const args3: [number[], number[]] = [reversed(Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[]), reversed(Vec.new() satisfies number[])] satisfies [number[], number[]];
+	] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), reversed(Vec.made(Vec.new(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[])] satisfies [number[], number[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args3[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"reversed: ",
@@ -382,13 +398,37 @@ export function main(): undefined {
 	print(v8);
 	let v9!: Arguments;
 	const args17: [bigint, bigint, bigint] = [
-		widest([
+		widest(Vec.made([
 			1n,
 			9223372036854775807n,
 			-5n
-		] satisfies bigint[]),
-		widest([I64.Add.add(-9223372036854775808n, 1n, panicSite0)] satisfies bigint[]),
-		widest(Vec.new() satisfies bigint[])
+		] satisfies bigint[], {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "i64",
+			identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})),
+		widest(Vec.made([I64.Add.add(-9223372036854775808n, 1n, panicSite0)] satisfies bigint[], {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "i64",
+			identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})),
+		widest(Vec.made(Vec.new(), {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "i64",
+			identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies bigint[])
 	] satisfies [bigint, bigint, bigint];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], I64.Display.fmt),
@@ -436,11 +476,25 @@ export function main(): undefined {
 		}
 	]);
 	print(v9);
-	const named: string[] = [
-		"one",
-		"",
-		"grün"
-	] satisfies string[];
+	const named: RustString[] = Vec.made([
+		RustString.from("one"),
+		RustString.new(),
+		RustString.from("grün")
+	] satisfies RustString[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v10!: Arguments;
 	const args19: [number[]] = [lengths(named)] satisfies [number[]];
 	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -457,8 +511,8 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [string[]] = [words("  the quick	brown\nfox  ")] satisfies [string[]];
-	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args21: [RustString[]] = [words("  the quick	brown\nfox  ")] satisfies [RustString[]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["words: ", "\n"], args22, [{
 		arg: 0,
 		fill: " ",
@@ -472,8 +526,8 @@ export function main(): undefined {
 	}]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [string[]] = [words("")] satisfies [string[]];
-	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args23: [RustString[]] = [words("")] satisfies [RustString[]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["no words: ", "\n"], args24, [{
 		arg: 0,
 		fill: " ",
@@ -487,16 +541,62 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [number[]] = [flattened([
-		[1, 2] satisfies number[],
-		Vec.new() satisfies number[],
-		[3] satisfies number[],
-		[
+	const args25: [number[]] = [flattened(Vec.made([
+		Vec.made([1, 2] satisfies number[], {
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made(Vec.new(), {
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[],
+		Vec.made([3] satisfies number[], {
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made([
 			4,
 			5,
 			6
-		] satisfies number[]
-	] satisfies number[][])] satisfies [number[]];
+		] satisfies number[], {
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	] satisfies number[][], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<u16>",
+		identity: "f06af62fb683f192917bc3adbe475ed7",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [number[]];
 	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(U16.Debug).fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["flattened: ", "\n"], args26, [{
 		arg: 0,
@@ -582,12 +682,20 @@ export function main(): undefined {
 	}]);
 	print(v17);
 	let v18!: Arguments;
-	const args35: [number[]] = [halves([
+	const args35: [number[]] = [halves(Vec.made([
 		1,
 		-0,
 		Number.POSITIVE_INFINITY,
 		5e-324
-	] satisfies number[])] satisfies [number[]];
+	] satisfies number[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "f64",
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [number[]];
 	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(F64.Debug).fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["halves: ", "\n"], args36, [{
 		arg: 0,
@@ -602,11 +710,19 @@ export function main(): undefined {
 	}]);
 	print(v18);
 	let v19!: Arguments;
-	const args37: [number] = [ownedBorrow([
+	const args37: [number] = [ownedBorrow(Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[])] satisfies [number];
+	] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [number];
 	const args38: Argument[] = [Fmt.arg(args37[0], U32.Display.fmt)] satisfies Argument[];
 	v19 = Fmt.compose(["owned borrow: ", "\n"], args38, [{
 		arg: 0,

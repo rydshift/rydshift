@@ -1,7 +1,8 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { Island } from "@rydshift/mirror";
+import "../../fixtures_islands.std-locations.ts";
+import { RustString, Island } from "@rydshift/mirror";
 import { described } from "../../island_methods.ts";
 import type { Meter } from "../inner.ts";
 import { island } from "../../fixtures_islands.island.ts";
@@ -15,13 +16,13 @@ export function area(self: Meter): number {
 			return { reading: Island.i64.decode(reader) };
 		}
 	}).encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:196", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:200", call);
 	const value2 = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-export function name(self: Meter): string {
-	return "meter";
+export function name(self: Meter): RustString {
+	return RustString.from("meter");
 }
 export function sides(): number {
 	return 1;

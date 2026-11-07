@@ -3,7 +3,7 @@ import { type FormatSpec, Formatter, toString } from "../src/fmt/fmt.ts";
 import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../src/fmt/builders.ts";
 import { fmtError, formatted, formatter } from "../src/island/format.ts";
 import { begin, send } from "../src/island/island.ts";
-import { finish, result, text, unit } from "../src/island/wire.ts";
+import { finish, result, string, unit } from "../src/island/wire.ts";
 import { ok } from "../src/result/result.ts";
 import { probe } from "./island-probe.ts";
 
@@ -18,7 +18,7 @@ async function corner(lent: Formatter): Promise<string> {
 	const writer = begin();
 	formatter.encode(writer, lent);
 	const answer = send(island, "probe_format", writer);
-	const written = text.decode(answer);
+	const written = string.decode(answer);
 	expect(result(unit, fmtError).decode(answer)).toStrictEqual(ok(undefined));
 	finish(answer);
 	return written;

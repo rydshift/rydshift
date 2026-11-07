@@ -65,3 +65,8 @@ pub extern "C" fn flush_out() {
 pub extern "C" fn name_thread() {
     super::support::name_thread();
 }
+
+#[unsafe(export_name = "rydshift:probe:end_main_thread")]
+pub extern "C" fn end_main_thread() {
+    super::support::end_main_thread();
+}

@@ -1,0 +1,600 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_threads.std-locations.ts";
+import { U32, Bool, Str, Fmt, Dyn, print, Island, some, ok, err, panicLiteral, unwinding, Option, Result, Unwind, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { island } from "./fixtures_threads.island.ts";
+const panicSite0 = Location.at("fixtures/threads/src/threads_payloads.rs", 44, 50);
+const panicSite1 = Location.at("fixtures/threads/src/threads_payloads.rs", 55, 51);
+const panicSite2 = Location.at("fixtures/threads/src/threads_payloads.rs", 55, 81);
+const panicSite3 = Location.at("fixtures/threads/src/threads_payloads.rs", 72, 51);
+const panicSite4 = Location.at("fixtures/threads/src/threads_payloads.rs", 72, 81);
+const panicSite5 = Location.at("fixtures/threads/src/threads_payloads.rs", 91, 53);
+const panicSite6 = Location.at("fixtures/threads/src/threads_payloads.rs", 91, 83);
+const panicSite7 = Location.at("fixtures/threads/src/threads_payloads.rs", 95, 6);
+const panicSite8 = Location.at("fixtures/threads/src/threads_payloads.rs", 163, 5);
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: Result<number, Dyn<{
+	readonly typeId: string;
+} & {
+	readonly Any: {
+		readonly typeId: string;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+}>>): void {
+	if (value.ok) {} else {
+		Dyn.drop(value.error);
+	}
+}
+type Noisy = {
+	0: number;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop noisy ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function droppedPayload(): boolean {
+	const caught: Result<number, Dyn<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}>> = Unwind.catchUnwind((): number => {
+		return Unwind.panicAny({ 0: 1 } satisfies Noisy, "d064b7412f570bd09b85c50b6de94463", {
+			literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			formatted: "90c70f3e06d18d6052b04a255d7175ff"
+		}, panicSite0, dropGlue0);
+	}, {
+		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+	});
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["caught noisy 1\n"], [], []));
+			const failed: boolean = Result.isErr(caught);
+			live = false;
+			dropGlue1(caught);
+			print(Fmt.compose(["after dropping the payload of noisy 1\n"], [], []));
+			return failed;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(caught);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(caught);
+				}
+			}
+		}
+	}
+}
+export function downcastPayload(): number {
+	const payload: Dyn<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
+		return Unwind.panicAny({ 0: 2 } satisfies Noisy, "d064b7412f570bd09b85c50b6de94463", {
+			literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			formatted: "90c70f3e06d18d6052b04a255d7175ff"
+		}, panicSite1, dropGlue0);
+	}, {
+		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+	}), U32.Debug, panicSite2);
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			let v!: number;
+			live = false;
+			const object_: Dyn<{
+				readonly typeId: string;
+			} & {
+				readonly Any: {
+					readonly typeId: string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}> = payload;
+			const identity = "d064b7412f570bd09b85c50b6de94463";
+			let patternValue: Result<Noisy, Dyn<{
+				readonly typeId: string;
+			} & {
+				readonly Any: {
+					readonly typeId: string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}>> = Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? ok(object_.data) : err(object_);
+			let matched: boolean = false;
+			let noisy!: Noisy;
+			if (!matched && true && patternValue.ok && (noisy = patternValue.value, true)) {
+				{
+					let unwound = false;
+					try {
+						matched = true;
+						let v2!: Arguments;
+						const args: [number] = [noisy[0]] satisfies [number];
+						const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+						v2 = Fmt.compose(["downcast noisy ", "\n"], args2, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v2);
+						v = noisy[0];
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue0(noisy);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue0(noisy);
+						}
+					}
+				}
+			}
+			let other!: Dyn<{
+				readonly typeId: string;
+			} & {
+				readonly Any: {
+					readonly typeId: string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}>;
+			if (!matched && true && !patternValue.ok && (other = patternValue.error, true)) {
+				{
+					let unwound2 = false;
+					try {
+						matched = true;
+						let v3!: Arguments;
+						const object_2: Dyn<{
+							readonly typeId: string;
+						} & {
+							readonly Any: {
+								readonly typeId: string;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: never): void;
+						}> = other;
+						const identity2 = "90c70f3e06d18d6052b04a255d7175ff";
+						const args3: [boolean] = [Dyn.holds<string>(object_2.data, object_2.vtable, identity2)] satisfies [boolean];
+						const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+						v3 = Fmt.compose(["not a noisy, a string ", "\n"], args4, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v3);
+						v = 0;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							Dyn.drop(other);
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							Dyn.drop(other);
+						}
+					}
+				}
+			}
+			if (!matched) {
+				v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+			}
+			const value: number = v;
+			print(Fmt.compose(["after the downcast value dropped\n"], [], []));
+			return value;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					Dyn.drop(payload);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					Dyn.drop(payload);
+				}
+			}
+		}
+	}
+}
+export function failedDowncast(): boolean {
+	const payload: Dyn<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
+		return Unwind.panicAny({ 0: 3 } satisfies Noisy, "d064b7412f570bd09b85c50b6de94463", {
+			literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			formatted: "90c70f3e06d18d6052b04a255d7175ff"
+		}, panicSite3, dropGlue0);
+	}, {
+		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+	}), U32.Debug, panicSite4);
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const object_: Dyn<{
+				readonly typeId: string;
+			} & {
+				readonly Any: {
+					readonly typeId: string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}> = payload;
+			const identity = "90c70f3e06d18d6052b04a255d7175ff";
+			let patternValue: Result<string, Dyn<{
+				readonly typeId: string;
+			} & {
+				readonly Any: {
+					readonly typeId: string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}>> = Dyn.holds<string>(object_.data, object_.vtable, identity) ? ok(object_.data) : err(object_);
+			let matched: boolean = false;
+			let text!: string;
+			if (!matched && true && patternValue.ok && (text = patternValue.value, true)) {
+				matched = true;
+				let v!: Arguments;
+				const args: [string] = [text] satisfies [string];
+				const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+				v = Fmt.compose(["a string ", "\n"], args2, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v);
+				return false;
+			}
+			let payload2!: Dyn<{
+				readonly typeId: string;
+			} & {
+				readonly Any: {
+					readonly typeId: string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}>;
+			let live2 = false;
+			if (!matched && true && !patternValue.ok && (payload2 = patternValue.error, live2 = true, true)) {
+				{
+					let unwound = false;
+					try {
+						matched = true;
+						const object_2: Dyn<{
+							readonly typeId: string;
+						} & {
+							readonly Any: {
+								readonly typeId: string;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: never): void;
+						}> = payload2;
+						const identity2 = "d064b7412f570bd09b85c50b6de94463";
+						const held: Option<number> = Option.map(Dyn.holds<Noisy>(object_2.data, object_2.vtable, identity2) ? some(object_2.data) : null, (noisy: Noisy): number => {
+							return noisy[0];
+						});
+						let v2!: Arguments;
+						const args3: [Option<number>] = [held] satisfies [Option<number>];
+						const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+						v2 = Fmt.compose(["given back holding noisy ", "\n"], args4, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v2);
+						live2 = false;
+						Dyn.drop(payload2);
+						print(Fmt.compose(["after dropping the box given back\n"], [], []));
+						return true;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (live2) {
+								Dyn.drop(payload2);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (live2) {
+								Dyn.drop(payload2);
+							}
+						}
+					}
+				}
+			}
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					Dyn.drop(payload);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					Dyn.drop(payload);
+				}
+			}
+		}
+	}
+}
+export function resumed(): Option<number> {
+	const second: Dyn<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: never): void;
+	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
+		const first: Dyn<{
+			readonly typeId: string;
+		} & {
+			readonly Any: {
+				readonly typeId: string;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: never): void;
+		}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
+			return Unwind.panicAny({ 0: 4 } satisfies Noisy, "d064b7412f570bd09b85c50b6de94463", {
+				literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+				formatted: "90c70f3e06d18d6052b04a255d7175ff"
+			}, panicSite5, dropGlue0);
+		}, {
+			literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+			formatted: "90c70f3e06d18d6052b04a255d7175ff"
+		}), U32.Debug, panicSite6);
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				print(Fmt.compose(["caught noisy 4 once\n"], [], []));
+				live = false;
+				return Unwind.resumeUnwind(first, {
+					literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+					formatted: "90c70f3e06d18d6052b04a255d7175ff"
+				});
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						Dyn.drop(first);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						Dyn.drop(first);
+					}
+				}
+			}
+		}
+	}, {
+		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+	}), U32.Debug, panicSite7);
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const object_: Dyn<{
+				readonly typeId: string;
+			} & {
+				readonly Any: {
+					readonly typeId: string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: never): void;
+			}> = second;
+			const identity = "d064b7412f570bd09b85c50b6de94463";
+			const held: Option<number> = Option.map(Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? some(object_.data) : null, (noisy: Noisy): number => {
+				return noisy[0];
+			});
+			print(Fmt.compose(["caught noisy 4 again\n"], [], []));
+			live2 = false;
+			Dyn.drop(second);
+			print(Fmt.compose(["after dropping the resumed payload\n"], [], []));
+			return held;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					Dyn.drop(second);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					Dyn.drop(second);
+				}
+			}
+		}
+	}
+}
+export function joinedPayload(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:71"));
+}
+export function unjoinedPayloads(): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:72"));
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [boolean] = [droppedPayload()] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["dropped payload, caught ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [downcastPayload()] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["downcast gave ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean] = [failedDowncast()] satisfies [boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["failed downcast gave the box back ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Option<number>] = [resumed()] satisfies [Option<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["resumed held ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number] = [joinedPayload()] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["joined held ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [boolean] = [unjoinedPayloads()] satisfies [boolean];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["unjoined, the scope panicked ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+export function panicCaseUncaught(): undefined {
+	print(Fmt.compose(["panicking with noisy 8\n"], [], []));
+	Unwind.panicAny({ 0: 8 } satisfies Noisy, "d064b7412f570bd09b85c50b6de94463", {
+		literal: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		formatted: "90c70f3e06d18d6052b04a255d7175ff"
+	}, panicSite8, dropGlue0);
+}

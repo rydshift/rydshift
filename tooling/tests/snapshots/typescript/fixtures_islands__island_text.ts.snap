@@ -2,21 +2,21 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { I32, U32, Bool, Str, Fmt, print, Island, some, Option, Tuple, Range } from "@rydshift/mirror";
+import { I32, U32, Bool, Str, RustString, Fmt, print, Island, some, Option, Tuple, Range } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
-function shout(text: string): string {
+function shout(text: RustString): RustString {
 	const call = Island.begin();
-	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:417", call);
-	const value = Island.text.decode(answer);
+	Island.rustString.encode(call, text);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:430", call);
+	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function length(text: string): number {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:418", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:431", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -24,51 +24,51 @@ function length(text: string): number {
 function letters(text: string): number {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:419", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:432", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function reversed(text: string): string {
+function reversed(text: string): RustString {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:420", call);
-	const value = Island.text.decode(answer);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:433", call);
+	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function firstWord(text: string): string {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:421", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:434", call);
 	const value = Island.text.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function ownedBorrow(text: string): number {
+function ownedBorrow(text: RustString): number {
 	const call = Island.begin();
-	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:422", call);
+	Island.rustString.encode(call, text);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:435", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function joined(left: string, separator: string, right: string): string {
+function joined(left: string, separator: string, right: RustString): RustString {
 	const call = Island.begin();
 	Island.text.encode(call, left);
 	Island.char.encode(call, separator);
-	Island.text.encode(call, right);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:423", call);
-	const value = Island.text.decode(answer);
+	Island.rustString.encode(call, right);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:436", call);
+	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function repeated(text: string, times: number): string {
+function repeated(text: string, times: number): RustString {
 	const call = Island.begin();
 	Island.text.encode(call, text);
 	Island.u32.encode(call, times);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:424", call);
-	const value = Island.text.decode(answer);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:437", call);
+	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
@@ -76,30 +76,30 @@ function has(text: string, letter: string): boolean {
 	const call = Island.begin();
 	Island.text.encode(call, text);
 	Island.char.encode(call, letter);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:425", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:438", call);
 	const value = Island.bool.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function greeting(): string {
+function greeting(): RustString {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:426", call);
-	const value = Island.text.decode(answer);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:439", call);
+	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function constant(): string {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:427", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:440", call);
 	const value = Island.text.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function bytesOf(text: string): string {
+function bytesOf(text: string): RustString {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:428", call);
-	const value = Island.text.decode(answer);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:441", call);
+	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
@@ -107,7 +107,7 @@ function longer(left: string, right: string): string {
 	const call = Island.begin();
 	Island.text.encode(call, left);
 	Island.text.encode(call, right);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:429", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:442", call);
 	const value = Island.text.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -115,7 +115,7 @@ function longer(left: string, right: string): string {
 function halves(text: string): [string, string] {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:430", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:443", call);
 	const value = Island.of<[string, string]>({
 		encode: (writer, value2) => {
 			Island.text.encode(writer, value2[0]);
@@ -128,15 +128,15 @@ function halves(text: string): [string, string] {
 	Island.finish(answer);
 	return value;
 }
-function firstOf(words: string[]): Option<string> {
+function firstOf(words: RustString[]): Option<string> {
 	const call = Island.begin();
-	Island.vec(Island.text).encode(call, words);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:431", call);
+	Island.vec(Island.rustString).encode(call, words);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:444", call);
 	const value = Island.option(Island.text).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function measured(pair: [string, number[]], extra: Option<string>, count: Option<number>): [number, number, number] {
+function measured(pair: [string, number[]], extra: Option<RustString>, count: Option<number>): [number, number, number] {
 	const call = Island.begin();
 	Island.of<[string, number[]]>({
 		encode: (writer, value) => {
@@ -147,9 +147,9 @@ function measured(pair: [string, number[]], extra: Option<string>, count: Option
 			return [Island.text.decode(reader), Island.vec(Island.u8).decode(reader)];
 		}
 	}).encode(call, pair);
-	Island.option(Island.text).encode(call, extra);
+	Island.option(Island.rustString).encode(call, extra);
 	Island.option(Island.u32).encode(call, count);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:432", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:445", call);
 	const value2 = Island.of<[number, number, number]>({
 		encode: (writer2, value3) => {
 			Island.u32.encode(writer2, value3[0]);
@@ -170,7 +170,7 @@ function measured(pair: [string, number[]], extra: Option<string>, count: Option
 function said(text: string): undefined {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:433", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:446", call);
 	Island.finish(answer);
 }
 export function main(): undefined {
@@ -189,21 +189,21 @@ export function main(): undefined {
 	loop: for (const item of samples.slice()) {
 		const text: string = item;
 		let v!: Arguments;
-		const args: [string, number, number, string, string, string] = [
+		const args: [string, number, number, string, RustString, RustString] = [
 			text,
 			length(text),
 			letters(text),
 			firstWord(text),
 			reversed(text),
 			bytesOf(text)
-		] satisfies [string, number, number, string, string, string];
+		] satisfies [string, number, number, string, RustString, RustString];
 		const args2: Argument[] = [
 			Fmt.arg(args[0], Str.Debug.fmt),
 			Fmt.arg(args[1], U32.Display.fmt),
 			Fmt.arg(args[2], U32.Display.fmt),
 			Fmt.arg(args[3], Str.Debug.fmt),
-			Fmt.arg(args[4], Str.Debug.fmt),
-			Fmt.arg(args[5], Str.Display.fmt)
+			Fmt.arg(args[4], RustString.Debug.fmt),
+			Fmt.arg(args[5], RustString.Display.fmt)
 		] satisfies Argument[];
 		v = Fmt.compose([
 			"",
@@ -284,8 +284,8 @@ export function main(): undefined {
 		print(v);
 	}
 	let v2!: Arguments;
-	const args3: [string] = [shout("straße")] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	const args3: [RustString] = [shout(RustString.from("straße"))] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["shout: ", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -299,7 +299,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number] = [ownedBorrow("held")] satisfies [number];
+	const args5: [number] = [ownedBorrow(RustString.from("held"))] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["owned borrow: ", "\n"], args6, [{
 		arg: 0,
@@ -314,8 +314,8 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [string] = [joined("left", "→", "right")] satisfies [string];
-	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	const args7: [RustString] = [joined("left", "→", RustString.from("right"))] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["joined: ", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -329,8 +329,8 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [string, string] = [repeated("ab", 3), repeated("ab", 0)] satisfies [string, string];
-	const args10: Argument[] = [Fmt.arg(args9[0], Str.Debug.fmt), Fmt.arg(args9[1], Str.Debug.fmt)] satisfies Argument[];
+	const args9: [RustString, RustString] = [repeated("ab", 3), repeated("ab", 0)] satisfies [RustString, RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Debug.fmt), Fmt.arg(args9[1], RustString.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"repeated: ",
 		" ",
@@ -358,7 +358,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [number] = [length(repeated("😀x", 4e4))] satisfies [number];
+	const args11: [number] = [length(repeated("😀x", 4e4).text)] satisfies [number];
 	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["long: ", "\n"], args12, [{
 		arg: 0,
@@ -402,8 +402,8 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [string] = [greeting()] satisfies [string];
-	const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+	const args15: [RustString] = [greeting()] satisfies [RustString];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["greeting: ", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
@@ -513,7 +513,7 @@ export function main(): undefined {
 	]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [Option<string>, Option<string>] = [firstOf(["one", "two"] satisfies string[]), firstOf([] satisfies string[])] satisfies [Option<string>, Option<string>];
+	const args23: [Option<string>, Option<string>] = [firstOf([RustString.from("one"), RustString.from("two")] satisfies RustString[]), firstOf([] satisfies RustString[])] satisfies [Option<string>, Option<string>];
 	const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args23[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v12 = Fmt.compose([
 		"first of: ",
@@ -541,7 +541,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	const extra: string = "extra";
+	const extra: RustString = RustString.from("extra");
 	let v13!: Arguments;
 	const args25: [[number, number, number], [number, number, number]] = [measured(["ab", [
 		1,
@@ -585,14 +585,14 @@ export function main(): undefined {
 	print(v13);
 	said("hello");
 	said("");
-	let built: string = "";
+	let built: RustString = RustString.new();
 	loop2: for (const item2 of Range.new(0, 5)) {
 		const index: number = item2;
-		built = joined(built, "-", Fmt.display(index, I32.Display.fmt));
+		built = joined(built.text, "-", RustString.toString(index, I32.Display));
 	}
 	let v14!: Arguments;
-	const args27: [string] = [built] satisfies [string];
-	const args28: Argument[] = [Fmt.arg(args27[0], Str.Display.fmt)] satisfies Argument[];
+	const args27: [RustString] = [built] satisfies [RustString];
+	const args28: Argument[] = [Fmt.arg(args27[0], RustString.Display.fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["built: ", "\n"], args28, [{
 		arg: 0,
 		fill: " ",

@@ -103,7 +103,8 @@ impl SwiftCodegen<'_> {
                     Statement::Let {
                         name: written.clone(),
                         ty: None,
-                        value: Some(decoded(codecs(Codec::Vec).call(vec![element]), changed)),
+                        // A slice is written back as a slice: its elements alone.
+                        value: Some(decoded(codecs(Codec::Slice).call(vec![element]), changed)),
                     },
                     Statement::ForIn {
                         label: None,
@@ -120,7 +121,7 @@ impl SwiftCodegen<'_> {
                                 index: Box::new(Expression::name(&position)),
                             },
                             value: Expression::Subscript {
-                                base: Box::new(Expression::Name(written).member("elements")),
+                                base: Box::new(Expression::Name(written)),
                                 index: Box::new(Expression::Name(position)),
                             },
                         }],

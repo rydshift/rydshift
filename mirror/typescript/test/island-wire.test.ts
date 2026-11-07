@@ -1,19 +1,21 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { bool, char, f32, f64, i128, i16, i32, i64, i8, u128, u16, u32, u64, u8 } from "../src/island/codec.ts";
-import { array, finish, of, option, readVariant, Reader, result, text, unit, vec, type Wire, writeVariant, Writer, written } from "../src/island/wire.ts";
+import { array, finish, of, option, ownedVec, readVariant, Reader, result, rustString, string as ownedString, text, unit, vec, type Wire, writeVariant, Writer, written } from "../src/island/wire.ts";
 import type { Option } from "../src/option/index.ts";
 import { Some, some } from "../src/option/option.ts";
 import { err, ok } from "../src/result/result.ts";
+import { RustString } from "../src/string/rust-string.ts";
+import { bufferOf, capacity, made } from "../src/vec/capacity.ts";
 
 /** The values and their bytes that both halves of the codec are held to. */
 const CORPUS = readFileSync(new URL("../../island/corpus.txt", import.meta.url), "utf-8")
 	.split("\n")
 	.filter((line) => line.length > 0 && !line.startsWith("#"))
 	.map((line) => {
-		const [name, type, hex] = line.split(" ");
-		if (name === undefined || type === undefined || hex === undefined) throw new Error(`a line of the corpus is not three fields: ${line}`);
-		return { name, type, hex };
+		const [name, type, intoHex, fromHex] = line.split(" ");
+		if (name === undefined || type === undefined || intoHex === undefined || fromHex === undefined) throw new Error(`a line of the corpus is not four fields: ${line}`);
+		return { name, type, intoHex, fromHex };
 	});
 
 function hexOf(bytes: Uint8Array): string {
@@ -43,9 +45,9 @@ function decoded<T>(wire: Wire<T>, hex: string): T {
 const pair: Wire<[number, string]> = of<[number, string]>({
 	encode(writer, value) {
 		i8.encode(writer, value[0]);
-		text.encode(writer, value[1]);
+		ownedString.encode(writer, value[1]);
 	},
-	decode: (reader) => [i8.decode(reader), text.decode(reader)],
+	decode: (reader) => [i8.decode(reader), ownedString.decode(reader)],
 });
 
 /** The lines of the corpus that have been checked. */
@@ -55,11 +57,11 @@ const checked: string[] = [];
 function crosses<T>(name: string, type: string, wire: Wire<T>, value: T): undefined {
 	const line = CORPUS.find((candidate) => candidate.name === name && candidate.type === type);
 	if (line === undefined) throw new Error(`the corpus has no \`${name}\` of type \`${type}\``);
-	expect(encoded(wire, value), `\`${name}\` as bytes`).toBe(line.hex);
-	const read = decoded(wire, line.hex);
+	expect(encoded(wire, value), `\`${name}\` as bytes`).toBe(line.intoHex);
+	const read = decoded(wire, line.fromHex);
 	expect(read, `\`${name}\` from bytes`).toStrictEqual(value);
 	// The bytes of what was read say more than its equality does: a zero keeps its sign.
-	expect(encoded(wire, read), `\`${name}\` read and written again`).toBe(line.hex);
+	expect(encoded(wire, read), `\`${name}\` read and written again`).toBe(line.intoHex);
 	checked.push(name);
 }
 
@@ -79,21 +81,21 @@ describe("the program's half of the byte codec", () => {
 		crosses("falsehood", "bool", bool, false);
 		crosses("letter", "char", char, "\u{1F600}");
 		crosses("null_letter", "char", char, "\0");
-		crosses("text", "text", text, "h\u{E9}llo \u{1F600}");
-		crosses("empty_text", "text", text, "");
-		crosses("bytes", "vec_u8", vec(u8), [1, 2, 3]);
-		crosses("no_bytes", "vec_u8", vec(u8), []);
-		crosses("nested", "vec_vec_u16", vec(vec(u16)), [[1], [], [2, 3]]);
+		crosses("text", "text", ownedString, "h\u{E9}llo \u{1F600}");
+		crosses("empty_text", "text", ownedString, "");
+		crosses("bytes", "vec_u8", ownedVec(u8), [1, 2, 3]);
+		crosses("no_bytes", "vec_u8", ownedVec(u8), []);
+		crosses("nested", "vec_vec_u16", ownedVec(ownedVec(u16)), [[1], [], [2, 3]]);
 		crosses("pair", "tuple_i8_text", pair, [-1, "a"]);
 		crosses("triple", "array_u16_3", array(u16, 3), [1, 2, 3]);
 		crosses("some", "option_u32", option(u32), 7);
 		crosses("none", "option_u32", option(u32), null);
 		crosses<Option<Option<boolean>>>("some_none", "option_option_bool", option(option(bool)), new Some(null));
 		crosses<Option<Option<boolean>>>("some_some", "option_option_bool", option(option(bool)), true);
-		crosses("ok", "result_u8_text", result(u8, text), ok(9));
-		crosses("err", "result_u8_text", result(u8, text), err("no"));
+		crosses("ok", "result_u8_text", result(u8, ownedString), ok(9));
+		crosses("err", "result_u8_text", result(u8, ownedString), err("no"));
 		crosses("unit", "unit", unit, undefined);
-		crosses("texts", "vec_text", vec(text), ["", "\u{20AC}"]);
+		crosses("texts", "vec_text", ownedVec(ownedString), ["", "\u{20AC}"]);
 		expect(checked).toStrictEqual(CORPUS.map((line) => line.name));
 	});
 
@@ -111,6 +113,24 @@ describe("the program's half of the byte codec", () => {
 		expect(decoded(text, encoded(text, long))).toBe(long);
 		const many = Array.from({ length: 70_000 }, (_, index) => index % 65_536);
 		expect(decoded(vec(u16), encoded(vec(u16), many))).toStrictEqual(many);
+	});
+
+	it("keeps owned capacities and the vector layout", () => {
+		const numbers = decoded(ownedVec(u16), "02000000010002000a0000000000000002000000000000000200000000000000");
+		expect(numbers).toStrictEqual([1, 2]);
+		expect(capacity(numbers)).toBe(10);
+		expect(bufferOf(numbers)?.layout).toStrictEqual({ size: 2, align: 2 });
+		expect(encoded(ownedVec(u16), numbers)).toBe("02000000010002000a00000000000000");
+
+		const roomy = decoded(rustString, "02000000c3a90c00000000000000");
+		expect(roomy).toStrictEqual(new RustString("é", 2, 12));
+		expect(encoded(rustString, roomy)).toBe("02000000c3a90c00000000000000");
+		expect(decoded(ownedString, "02000000c3a90c00000000000000")).toBe("é");
+
+		const withoutLayout = [1, 2, 3];
+		expect(encoded(ownedVec(u8), withoutLayout)).toBe("030000000102030300000000000000");
+		const withRoom = made([1], { size: 1, align: 1 }, 9);
+		expect(encoded(ownedVec(u8), withRoom)).toBe("01000000010900000000000000");
 	});
 
 	it("wraps an option whose payload could be taken for none", () => {

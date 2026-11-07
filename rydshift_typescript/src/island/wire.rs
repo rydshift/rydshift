@@ -64,7 +64,11 @@ impl<'a> TsCodegen<'_, 'a> {
             |arguments: &[Type]| arguments.first().map(|argument| self.wire(argument, span));
         match ty {
             Type::Unit => self.island_member(IslandMember::Unit),
-            Type::Str | Type::Std(StdType::String, _) => self.island_member(IslandMember::Text),
+            Type::Str => self.island_member(IslandMember::Text),
+            Type::Std(StdType::String, _) if self.holds_string_objects() => {
+                self.island_member(IslandMember::RustString)
+            }
+            Type::Std(StdType::String, _) => self.island_member(IslandMember::String),
             Type::Std(StdType::FmtError, _) => self.island_member(IslandMember::FmtError),
             // What is borrowed crosses as what it borrows, and so does what is boxed.
             Type::Reference {
@@ -81,7 +85,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::Vec, arguments) => match first(arguments) {
                 Some(element) => self
                     .js
-                    .call(self.island_member(IslandMember::Vec), [element]),
+                    .call(self.island_member(IslandMember::OwnedVec), [element]),
                 None => self.uncrossed(span, "a vector of nothing"),
             },
             Type::Array {

@@ -1,6 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "../fixtures_islands.std-locations.ts";
 import { I64, Fmt, Island } from "@rydshift/mirror";
 import type { Result, Formatter, FmtError } from "@rydshift/mirror";
 import { island } from "../fixtures_islands.island.ts";
@@ -18,7 +19,7 @@ export const Meter = {
 				return { reading: Island.i64.decode(reader) };
 			}
 		}).encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:192", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:196", call);
 		const value2 = Island.i64.decode(answer);
 		Island.finish(answer);
 		return value2;
@@ -33,7 +34,7 @@ export const Meter = {
 				return { reading: Island.i64.decode(reader) };
 			}
 		}).encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:194", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:198", call);
 		const value2 = Island.i64.decode(answer);
 		Island.finish(answer);
 		return value2;

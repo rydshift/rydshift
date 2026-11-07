@@ -1,0 +1,74 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_threads.std-locations.ts";
+import { U32, Fmt, print, Island } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Formatter, FmtError, Handle } from "@rydshift/mirror";
+import { island } from "./fixtures_threads.island.ts";
+type Loud = {
+	0: number;
+};
+export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
+}
+export const impl0 = { fmt: (arg0: Loud, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop loud ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Inbox<T> = Handle;
+export function summed(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:17");
+}
+export function givenUpEarly(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:18");
+}
+export function looped(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:19");
+}
+export function loudsCounted(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:20");
+}
+export function loudsGivenUpEarly(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:21");
+}
+export function piped(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:22");
+}
+export function copied(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:23");
+}
+export function abandonedMessages(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:24");
+}
+export function inbox(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:25");
+}
+export function main(): undefined {
+	summed();
+	givenUpEarly();
+	looped();
+	loudsCounted();
+	loudsGivenUpEarly();
+	piped();
+	copied();
+	abandonedMessages();
+	inbox();
+	return;
+}

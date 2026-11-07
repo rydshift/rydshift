@@ -1,0 +1,15 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./threads_detached.std-locations.ts";
+import { island } from "./threads_detached.island.ts";
+import { Fmt, print, Process, Island } from "@rydshift/mirror";
+function detach(): undefined {
+	Island.call(island, "rydshift:bin:threads_detached:island:0");
+}
+function main(): undefined {
+	detach();
+	print(Fmt.compose(["main returns with a thread still running\n"], [], []));
+	return;
+}
+Process.run(main);

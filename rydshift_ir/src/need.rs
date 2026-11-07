@@ -16,7 +16,8 @@ pub enum Need {
     Transmute,
     InlineAssembly,
     Simd,
-    /// Threads of the program, and what blocks one: `std::thread`.
+    /// Threads of the program, and what blocks one: `std::thread`, the channels of
+    /// `std::sync::mpsc`, `Condvar` and `Barrier`.
     Threads,
 }
 
@@ -79,9 +80,21 @@ const THREADLESS: [&str; 4] = [
     "std::thread::functions::panicking",
 ];
 
-/// Whether the standard item at `path` is one of threads.
+/// The standard modules of what threads hand each other values through and wait on: channels,
+/// `Condvar` and `Barrier`, each of which only blocks where the program has one thread.
+const BETWEEN_THREADS: [&str; 3] = [
+    "std::sync::mpsc::",
+    "std::sync::poison::condvar::",
+    "std::sync::barrier::",
+];
+
+/// Whether the standard item at `path` is one of threads: of `std::thread` but what
+/// `THREADLESS` lists, and what `BETWEEN_THREADS` lists.
 fn is_of_threads(path: &str) -> bool {
-    path.starts_with(THREAD_MODULE) && !THREADLESS.iter().any(|item| path.starts_with(item))
+    (path.starts_with(THREAD_MODULE) && !THREADLESS.iter().any(|item| path.starts_with(item)))
+        || BETWEEN_THREADS
+            .iter()
+            .any(|module| path.starts_with(module))
 }
 
 /// The standard modules whose functions are SIMD: the architecture intrinsics and the

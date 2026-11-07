@@ -1,0 +1,23 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_threads.std-locations.ts";
+import { Fmt, print, Island } from "@rydshift/mirror";
+import { island } from "./fixtures_threads.island.ts";
+export function lines(count: number): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:48", Island.u32.lower(count));
+}
+export function finishAndStart(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:49");
+}
+export function warn(code: number): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:50", Island.u32.lower(code));
+}
+export function main(): undefined {
+	lines(3);
+	print(Fmt.compose(["the program starts a line, "], [], []));
+	finishAndStart();
+	print(Fmt.compose(["finished by the program\n"], [], []));
+	warn(7);
+	return;
+}

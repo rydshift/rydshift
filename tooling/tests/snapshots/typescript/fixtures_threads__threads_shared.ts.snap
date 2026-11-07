@@ -1,0 +1,146 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_threads.std-locations.ts";
+import { U32, U64, Bool, Fmt, print, Island, Vec } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+import { island } from "./fixtures_threads.island.ts";
+export function lockedTotal(threads: number, rounds: number): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:87", Island.u32.lower(threads), Island.u32.lower(rounds)));
+}
+export function atomicTotal(threads: number, rounds: number): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:88", Island.u32.lower(threads), Island.u32.lower(rounds)));
+}
+export function channelValues(count: number): number[] {
+	const call = Island.begin();
+	Island.u32.encode(call, count);
+	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:89", call);
+	const value = Island.ownedVec(Island.u32).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function pingPong(rounds: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:90", Island.u32.lower(rounds)));
+}
+export function barrierWaits(threads: number): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:91", Island.u32.lower(threads)));
+}
+export function condition(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:92", Island.u32.lower(value)));
+}
+export function readAfterWrite(value: number): number[] {
+	const call = Island.begin();
+	Island.u32.encode(call, value);
+	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:93", call);
+	const value2 = Island.ownedVec(Island.u32).decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [bigint] = [lockedTotal(8, 500)] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["locked total ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [bigint] = [atomicTotal(8, 2e3)] satisfies [bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], U64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["atomic total ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number[]] = [channelValues(6)] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["channel values ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [pingPong(25)] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["ping pong ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [boolean] = [barrierWaits(5)] satisfies [boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["barrier waits ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [condition(41)] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["condition ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number[]] = [readAfterWrite(9)] satisfies [number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["read after write ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}

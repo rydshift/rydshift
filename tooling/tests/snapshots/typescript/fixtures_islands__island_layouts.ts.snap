@@ -31,22 +31,22 @@ type Shape = {
 	height: number;
 };
 function size(kind: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:145", Island.u8.lower(kind)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:149", Island.u8.lower(kind)));
 }
 function alignment(kind: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:146", Island.u8.lower(kind)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:150", Island.u8.lower(kind)));
 }
 function field(index: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:147", Island.u8.lower(index)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:151", Island.u8.lower(index)));
 }
 function ofValues(count: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:148", Island.u8.lower(count)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:152", Island.u8.lower(count)));
 }
 function asALayout(elements: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:149", Island.u8.lower(elements)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:153", Island.u8.lower(elements)));
 }
 function held(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:150"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:154"));
 }
 export function main(): undefined {
 	loop: for (const item of Range.new(0, 23)) {

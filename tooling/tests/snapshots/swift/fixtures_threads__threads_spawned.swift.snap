@@ -151,7 +151,9 @@ extension crate {
                 return try (try temporary.name.map({ (argument0: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                     return RydshiftMirror.RustString(argument0)
                 })).unwrapOrDefault(RydshiftMirror.RustString.Default.self)
-            }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_spawned.rs", line: (53 as Swift.UInt32), column: (10 as Swift.UInt32)))).join().unwrap(RydshiftMirror.Box<RydshiftMirror.DynAny>.Debug<RydshiftMirror.DynAny.Debug>.self, { (dropped: RydshiftMirror.Box<RydshiftMirror.DynAny>) throws(RydshiftMirror.Panic) -> () in
+            }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
+                try dropped.drop()
+            }, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_spawned.rs", line: (53 as Swift.UInt32), column: (10 as Swift.UInt32)))).join().unwrap(RydshiftMirror.Box<RydshiftMirror.DynAny>.Debug<RydshiftMirror.DynAny.Debug>.self, { (dropped: RydshiftMirror.Box<RydshiftMirror.DynAny>) throws(RydshiftMirror.Panic) -> () in
                 try dropped.value.drop()
             }, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_spawned.rs", line: (55 as Swift.UInt32), column: (10 as Swift.UInt32)))
         }

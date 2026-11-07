@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { writeStdout } from "../src/io/io.ts";
 import { bool, f32, f64, u16, u32, u8 } from "../src/island/codec.ts";
 import { begin, call, type Island, load, send, sendChanging } from "../src/island/island.ts";
-import { finish, of, option, readVariant, text, vec, type Wire, writeVariant } from "../src/island/wire.ts";
+import { finish, of, option, ownedVec, readVariant, string, text, vec, type Wire, writeVariant } from "../src/island/wire.ts";
 import type { Option } from "../src/option/index.ts";
 import { RustPanic } from "../src/lang/panic.ts";
 import { PROBE, PROBE_KEY, probe, thrown, written } from "./island-probe.ts";
@@ -132,11 +132,11 @@ type Row = [string, number[], Option<boolean>];
 
 const row: Wire<Row> = of<Row>({
 	encode(writer, value) {
-		text.encode(writer, value[0]);
-		vec(u16).encode(writer, value[1]);
+		string.encode(writer, value[0]);
+		ownedVec(u16).encode(writer, value[1]);
 		option(bool).encode(writer, value[2]);
 	},
-	decode: (reader) => [text.decode(reader), vec(u16).decode(reader), option(bool).decode(reader)],
+	decode: (reader) => [string.decode(reader), ownedVec(u16).decode(reader), option(bool).decode(reader)],
 });
 
 describe("a call into an island whose values cross as bytes", () => {
@@ -152,14 +152,14 @@ describe("a call into an island whose values cross as bytes", () => {
 		const island = await probe();
 		const rows: Row[] = [["caf\u{E9}", [1, 65535], true], ["", [], null], ["\u{1F600}", [7], false]];
 		const writer = begin();
-		vec(row).encode(writer, rows);
+		ownedVec(row).encode(writer, rows);
 		const answer = send(island, "probe_describe", writer);
-		expect(vec(text).decode(answer)).toStrictEqual([
+		expect(ownedVec(string).decode(answer)).toStrictEqual([
 			"caf\u{E9}: [1, 65535] Some(true)",
 			": [] None",
 			"\u{1F600}: [7] Some(false)",
 		]);
-		expect(vec(row).decode(answer)).toStrictEqual([
+		expect(ownedVec(row).decode(answer)).toStrictEqual([
 			["CAF\u{C9}", [2, 65534], true],
 			["", [], null],
 			["\u{1F600}", [14], false],
@@ -251,10 +251,10 @@ describe("an enum that crosses to an island", () => {
 	it("is the number of its variant and the variant's fields", async () => {
 		const island = await probe();
 		const writer = begin();
-		vec(shape).encode(writer, ["Empty", { tag: "Circle", 0: 1.5 }, { tag: "Rectangle", width: 2, height: 0.5 }]);
+		ownedVec(shape).encode(writer, ["Empty", { tag: "Circle", 0: 1.5 }, { tag: "Rectangle", width: 2, height: 0.5 }]);
 		f32.encode(writer, 4);
 		const answer = send(island, "probe_scale", writer);
-		expect(vec(shape).decode(answer)).toStrictEqual([
+		expect(ownedVec(shape).decode(answer)).toStrictEqual([
 			"Empty",
 			{ tag: "Circle", 0: 6 },
 			{ tag: "Rectangle", width: 8, height: 2 },
@@ -290,7 +290,7 @@ describe("a call that lends an island what it borrows", () => {
 			option(bool).encode(writer, marked);
 			place.encode(writer, at);
 			const answer = send(island, "probe_label", writer);
-			const value = text.decode(answer);
+			const value = string.decode(answer);
 			finish(answer);
 			return value;
 		};
@@ -303,11 +303,11 @@ describe("a call that lends an island a value to change", () => {
 	/** `push_checked` of the probe, as the compiler binds it. */
 	function pushChecked(island: Island, numbers: number[], value: number, name: string): number {
 		const writer = begin();
-		vec(u8).encode(writer, numbers);
+		ownedVec(u8).encode(writer, numbers);
 		u8.encode(writer, value);
 		text.encode(writer, name);
 		const answer = sendChanging(island, "probe_push_checked", writer, (changed) => {
-			const back = vec(u8).decode(changed);
+			const back = ownedVec(u8).decode(changed);
 			numbers.length = 0;
 			numbers.push(...back);
 		});
@@ -360,4 +360,3 @@ describe("a call that lends an island a value to change", () => {
 		expect(back).toStrictEqual([3, 2, 1]);
 	});
 });
-

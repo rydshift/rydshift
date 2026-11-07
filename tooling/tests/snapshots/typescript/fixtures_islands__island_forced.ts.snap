@@ -1,7 +1,8 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, U64, F64, Fmt, print, Island, Vec, assignInPlace } from "@rydshift/mirror";
+import "./fixtures_islands.std-locations.ts";
+import { U8, U32, U64, F64, Fmt, print, Island, Vec, assignInPlace, Discriminant } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { dot, scale } from "./island_forced/kernels.ts";
 import { at } from "./island_forced/kernels/checked.ts";
@@ -9,7 +10,7 @@ import { island } from "./fixtures_islands.island.ts";
 export function checksum(bytes: number[]): number {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:74", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:78", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -40,7 +41,7 @@ export const Accumulator = {
 			}
 		}).encode(call, self);
 		Island.u32.encode(call, value);
-		const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:78", call, (changed) => {
+		const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:82", call, (changed) => {
 			assignInPlace(self, Island.of<Accumulator>({
 				encode: (writer, value2) => {
 					Island.u64.encode(writer, value2.total);
@@ -125,11 +126,19 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let values: number[] = [
+	let values: number[] = Vec.made([
 		1,
 		-2.5,
 		4
-	] satisfies number[];
+	] satisfies number[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "f64",
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	scale(values, 1.5);
 	let v4!: Arguments;
 	const args7: [number[]] = [values] satisfies [number[]];

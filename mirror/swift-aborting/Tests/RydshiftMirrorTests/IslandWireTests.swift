@@ -12,7 +12,8 @@ import Testing
 private struct IslandCorpusLine {
     let name: Swift.String
     let type: Swift.String
-    let hex: Swift.String
+    let intoHex: Swift.String
+    let fromHex: Swift.String
 }
 
 /// Why the corpus could not be read.
@@ -42,9 +43,11 @@ private func islandCorpus() throws -> [IslandCorpusLine] {
     var lines: [IslandCorpusLine] = []
     for line in Swift.String(decoding: bytes, as: UTF8.self).split(separator: "\n") where !line.hasPrefix("#") {
         let fields = line.split(separator: " ")
-        guard fields.count == 3 else { throw IslandCorpusFault(reason: "a line is not three fields: \(line)") }
+        guard fields.count == 4 else { throw IslandCorpusFault(reason: "a line is not four fields: \(line)") }
         lines.append(
-            IslandCorpusLine(name: Swift.String(fields[0]), type: Swift.String(fields[1]), hex: Swift.String(fields[2])))
+            IslandCorpusLine(
+                name: Swift.String(fields[0]), type: Swift.String(fields[1]),
+                intoHex: Swift.String(fields[2]), fromHex: Swift.String(fields[3])))
     }
     return lines
 }
@@ -101,14 +104,14 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
         let line = try #require(
             corpus.first { (line: IslandCorpusLine) in line.name == name && line.type == type },
             "the corpus has no `\(name)` of type `\(type)`")
-        let bytes = try #require(islandBytesOf(line.hex), "`\(name)` is not hexadecimal")
+        let bytes = try #require(islandBytesOf(line.fromHex), "`\(name)` is not hexadecimal")
         let written = islandEncoded(codec, value)
-        #expect(islandHexOf(written) == line.hex, "`\(name)` as bytes")
+        #expect(islandHexOf(written) == line.intoHex, "`\(name)` as bytes")
         let read = islandDecoded(codec, bytes)
         #expect(matches(read), "`\(name)` from bytes")
         // The bytes of what was read say more than its equality does: a zero keeps its sign.
         let rewritten = islandEncoded(codec, read)
-        #expect(islandHexOf(rewritten) == line.hex, "`\(name)` read and written again")
+        #expect(islandHexOf(rewritten) == line.intoHex, "`\(name)` read and written again")
         checked.append(name)
     }
     try crosses("byte", "u8", IslandCodecs.u8, 255, islandEqual(255))
@@ -129,22 +132,40 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     try crosses("falsehood", "bool", IslandCodecs.bool, false, islandEqual(false))
     try crosses("letter", "char", IslandCodecs.char, "\u{1F600}", islandEqual("\u{1F600}"))
     try crosses("null_letter", "char", IslandCodecs.char, "\0", islandEqual("\0"))
-    try crosses("text", "text", IslandCodecs.text, str("h\u{E9}llo \u{1F600}"), islandEqual(str("h\u{E9}llo \u{1F600}")))
-    try crosses("empty_text", "text", IslandCodecs.text, str(""), islandEqual(str("")))
-    try crosses("bytes", "vec_u8", IslandCodecs.vec(IslandCodecs.u8), Vec(elements: [1, 2, 3])) {
+    try crosses(
+        "text", "text", IslandCodecs.string, RustString(str("h\u{E9}llo \u{1F600}"))
+    ) { (read: RustString) in read.bytes == Array("h\u{E9}llo \u{1F600}".utf8) }
+    try crosses("empty_text", "text", IslandCodecs.string, RustString(str(""))) {
+        (read: RustString) in read.bytes.isEmpty
+    }
+    try crosses(
+        "bytes", "vec_u8", IslandCodecs.vec(IslandCodecs.u8),
+        Vec(elements: [1, 2, 3], growth: VecGrowth(size: 1, align: 1))
+    ) {
         (read: Vec<UInt8>) in read.elements == [1, 2, 3]
     }
-    try crosses("no_bytes", "vec_u8", IslandCodecs.vec(IslandCodecs.u8), Vec(elements: [])) {
+    try crosses(
+        "no_bytes", "vec_u8", IslandCodecs.vec(IslandCodecs.u8),
+        Vec(elements: [], growth: VecGrowth(size: 1, align: 1))
+    ) {
         (read: Vec<UInt8>) in read.elements.isEmpty
     }
     try crosses(
         "nested", "vec_vec_u16", IslandCodecs.vec(IslandCodecs.vec(IslandCodecs.u16)),
-        Vec(elements: [Vec(elements: [1]), Vec(elements: []), Vec(elements: [2, 3])])
+        Vec(
+            elements: [
+                Vec(elements: [1], growth: VecGrowth(size: 2, align: 2)),
+                Vec(elements: [], growth: VecGrowth(size: 2, align: 2)),
+                Vec(elements: [2, 3], growth: VecGrowth(size: 2, align: 2)),
+            ], growth: VecGrowth(size: 24, align: 8))
     ) { (read: Vec<Vec<UInt16>>) in
         read.elements.map { (inner: Vec<UInt16>) in inner.elements } == [[1], [], [2, 3]]
     }
-    try crosses("pair", "tuple_i8_text", IslandCodecs.tuple(IslandCodecs.i8, IslandCodecs.text), (Int8(-1), str("a"))) {
-        (read: (Int8, Str)) in read.0 == -1 && read.1 == str("a")
+    try crosses(
+        "pair", "tuple_i8_text", IslandCodecs.tuple(IslandCodecs.i8, IslandCodecs.string),
+        (Int8(-1), RustString(str("a")))
+    ) {
+        (read: (Int8, RustString)) in read.0 == -1 && read.1.bytes == [97]
     }
     try crosses(
         "triple", "array_u16_3", IslandCodecs.array(IslandCodecs.u16, length: 3), [1, 2, 3], islandEqual([1, 2, 3]))
@@ -166,7 +187,9 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     try crosses("unit", "unit", IslandCodecs.unit, ()) { (read: Void) in true }
     try crosses(
         "texts", "vec_text", IslandCodecs.vec(IslandCodecs.string),
-        Vec(elements: [RustString(str("")), RustString(str("\u{20AC}"))])
+        Vec(
+            elements: [RustString(str("")), RustString(str("\u{20AC}"))],
+            growth: VecGrowth(size: 24, align: 8))
     ) { (read: Vec<RustString>) in
         read.elements.map { (text: RustString) in text.bytes } == [[], Array("\u{20AC}".utf8)]
     }
@@ -188,11 +211,27 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     let long = str(Swift.String(repeating: "\u{1F600}", count: 5000))
     #expect(islandDecoded(IslandCodecs.text, islandEncoded(IslandCodecs.text, long)) == long)
     let many = (0..<70_000).map { (index: Swift.Int) in UInt16(truncatingIfNeeded: index) }
-    let codec = IslandCodecs.vec(IslandCodecs.u16)
-    #expect(islandDecoded(codec, islandEncoded(codec, Vec(elements: many))).elements == many)
+    let codec = IslandCodecs.slice(IslandCodecs.u16)
+    #expect(Array(islandDecoded(codec, islandEncoded(codec, many[...]))) == many)
     // A byte order mark is a character like any other in a Rust string.
     let marked = str("\u{FEFF}marked")
     #expect(islandDecoded(IslandCodecs.text, islandEncoded(IslandCodecs.text, marked)) == marked)
+}
+
+@Test(.stdLocations) func islandOwnedValuesKeepTheirCapacityAndLayout() throws {
+    let vector = islandDecoded(
+        IslandCodecs.vec(IslandCodecs.u16),
+        islandBytesOf("02000000010002000a0000000000000002000000000000000200000000000000") ?? [])
+    #expect(vector.elements == [1, 2])
+    #expect(vector.capacity == 10)
+    #expect(vector.growth.element == RustLayout(size: 2, align: 2))
+    #expect(islandHexOf(islandEncoded(IslandCodecs.vec(IslandCodecs.u16), vector))
+        == "02000000010002000a00000000000000")
+
+    let text = islandDecoded(
+        IslandCodecs.string, islandBytesOf("02000000c3a90c00000000000000") ?? [])
+    #expect(text.bytes == Array("é".utf8))
+    #expect(text.capacity == 12)
 }
 
 @Test(.stdLocations) func islandVariantsAreNumbered() throws {

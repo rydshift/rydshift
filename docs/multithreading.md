@@ -19,7 +19,8 @@ with messages both ways through a codec, as explicit as a worker is in JavaScrip
 ## WebAssembly with threads
 
 Threads are islands (`whitepaper.md` §5.16). Anything of `std::thread` but a thread's own
-statics, `yield_now` and `panicking` is a need of its own, so a function that spawns, joins,
+statics, `yield_now` and `panicking`, and anything of the channels of `std::sync::mpsc`,
+`Condvar` and `Barrier`, which only block on one thread, is a need of its own, so a function that spawns, joins,
 sleeps or asks which thread it is on is set aside, as is a type that holds a `JoinHandle`. An
 island with any of them is compiled for `wasm32-wasip1-threads`: atomics, and a memory the
 island imports instead of exporting. Every `Arc`, `Mutex`, channel and atomic is then the one
@@ -64,7 +65,11 @@ An island with threads loaded on a page that is not refuses to load, saying so.
 A thread's panic prints as Rust's hook prints it, and its `join` gives the payload; only the
 thread running an island function for its caller keeps its panics to itself, since the program
 reports what reaches it. A thread that aborts aborts the process. A binary ends its process when
-`main` returns, whatever threads still run, as Rust's does. `std::process::exit` on a thread the
+`main` returns, whatever threads still run, as Rust's does. An island's own main thread never
+exits, so as the program's main thread ends the host has the island run what wasi-libc runs as a
+thread exits (`end_main_thread`, `__pthread_tsd_run_dtors`): the destructors of the thread's
+keys, the standard library's among them, which drop each `thread_local!` value the island made
+on that thread, as Rust drops a main thread's at exit. `std::process::exit` on a thread the
 island spawned cannot end the process with its status: the program's thread may be waiting in
 the island where nothing reaches it, and a worker ends only itself. It aborts, saying why.
 

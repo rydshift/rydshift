@@ -2,6 +2,10 @@ import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/index.ts";
 import { err, ok } from "../result/result.ts";
+import type { RustLayout } from "../slice/sort/rust-layout.ts";
+import { textLength } from "../str/utf8.ts";
+import { RustString } from "../string/rust-string.ts";
+import { bufferOf, made } from "../vec/capacity.ts";
 
 /**
  * How a value that is more than one value of the machine crosses to an island: as bytes,
@@ -154,7 +158,7 @@ function writeLength(writer: Writer, length: number): undefined {
 
 const encoder = new TextEncoder();
 
-/** A `String` or a `str`. */
+/** A `str`. */
 export const text: Wire<string> = {
 	encode(writer, value) {
 		// Text in a Rust program is Unicode, and this is not text one can be handed.
@@ -170,13 +174,53 @@ export const text: Wire<string> = {
 	},
 };
 
+function encodeText(writer: Writer, value: string): number {
+	if (!value.isWellFormed()) throw new Error("a string with half of a surrogate pair is not text an island can read");
+	const bytes = encoder.encode(value);
+	writeLength(writer, bytes.length);
+	writeBytes(writer, bytes);
+	return bytes.length;
+}
+
+function decodeText(reader: Reader): string {
+	const length = readU32(reader);
+	const start = take(reader, length);
+	return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(reader.bytes.subarray(start, start + length));
+}
+
+/** An owned `String` held as JavaScript text. */
+export const string: Wire<string> = {
+	encode(writer, value) {
+		const length = encodeText(writer, value);
+		writeU64(writer, BigInt(length));
+	},
+	decode(reader) {
+		const value = decodeText(reader);
+		readU64(reader);
+		return value;
+	},
+};
+
+/** An owned `String` whose Rust capacity the program observes. */
+export const rustString: Wire<RustString> = {
+	encode(writer, value) {
+		encodeText(writer, value.text);
+		writeU64(writer, BigInt(value.cap));
+	},
+	decode(reader) {
+		const value = decodeText(reader);
+		const cap = Number(readU64(reader));
+		return new RustString(value, textLength(value), cap);
+	},
+};
+
 /** A value of no bytes. */
 export const unit: Wire<undefined> = {
 	encode() {},
 	decode: () => undefined,
 };
 
-/** A `Vec` or a slice. */
+/** A slice. */
 export function vec<T>(element: Wire<T>): Wire<T[]> {
 	return {
 		encode(writer, value) {
@@ -188,6 +232,29 @@ export function vec<T>(element: Wire<T>): Wire<T[]> {
 			const value: T[] = [];
 			for (let index = 0; index < length; index += 1) value.push(element.decode(reader));
 			return value;
+		},
+	};
+}
+
+const U64_MAX = (1n << 64n) - 1n;
+
+/** An owned `Vec<T>`, including its capacity and the layout that governs its growth. */
+export function ownedVec<T>(element: Wire<T>): Wire<T[]> {
+	return {
+		encode(writer, value) {
+			writeLength(writer, value.length);
+			for (const item of value) element.encode(writer, item);
+			const buffer = bufferOf(value);
+			const cap = buffer === undefined ? BigInt(value.length) : buffer.layout.size === 0 ? U64_MAX : BigInt(buffer.cap);
+			writeU64(writer, cap);
+		},
+		decode(reader) {
+			const length = readU32(reader);
+			const value: T[] = [];
+			for (let index = 0; index < length; index += 1) value.push(element.decode(reader));
+			const cap = readU64(reader);
+			const layout: RustLayout = { size: Number(readU64(reader)), align: Number(readU64(reader)) };
+			return made(value, layout, cap);
 		},
 	};
 }

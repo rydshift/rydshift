@@ -1,0 +1,350 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { U8, U32, U64, Usize, RustString, Fmt, print, Island, Vec, Tuple, ref, Discriminant } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import { island } from "./fixtures_islands.island.ts";
+function roomy(): [number[], number[], undefined[], RustString] {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:15", call);
+	const value = Island.of<[number[], number[], undefined[], RustString]>({
+		encode: (writer, value2) => {
+			Island.ownedVec(Island.u32).encode(writer, value2[0]);
+			Island.ownedVec(Island.u8).encode(writer, value2[1]);
+			Island.ownedVec(Island.unit).encode(writer, value2[2]);
+			Island.rustString.encode(writer, value2[3]);
+		},
+		decode: (reader) => {
+			return [
+				Island.ownedVec(Island.u32).decode(reader),
+				Island.ownedVec(Island.u8).decode(reader),
+				Island.ownedVec(Island.unit).decode(reader),
+				Island.rustString.decode(reader)
+			];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function capacities(words: number[], text: RustString): [bigint, bigint] {
+	const call = Island.begin();
+	Island.ownedVec(Island.u32).encode(call, words);
+	Island.rustString.encode(call, text);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:16", call);
+	const value = Island.of<[bigint, bigint]>({
+		encode: (writer, value2) => {
+			Island.u64.encode(writer, value2[0]);
+			Island.u64.encode(writer, value2[1]);
+		},
+		decode: (reader) => {
+			return [Island.u64.decode(reader), Island.u64.decode(reader)];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function grown(words: number[], text: Ref<RustString>): [bigint, bigint] {
+	const call = Island.begin();
+	Island.ownedVec(Island.u32).encode(call, words);
+	Island.rustString.encode(call, text.v);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:17", call, (changed) => {
+		Vec.adopt(words, Island.ownedVec(Island.u32).decode(changed));
+		text.v = Island.rustString.decode(changed);
+	});
+	const value = Island.of<[bigint, bigint]>({
+		encode: (writer, value2) => {
+			Island.u64.encode(writer, value2[0]);
+			Island.u64.encode(writer, value2[1]);
+		},
+		decode: (reader) => {
+			return [Island.u64.decode(reader), Island.u64.decode(reader)];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function main(): undefined {
+	let words!: number[];
+	let bytes!: number[];
+	let units!: undefined[];
+	let text!: RustString;
+	const patternValue = roomy();
+	true && (words = patternValue[0], true) && (bytes = patternValue[1], true) && (units = patternValue[2], true) && (text = patternValue[3], true);
+	let v!: Arguments;
+	const args: [number, number, number, number] = [
+		Vec.capacity(words),
+		Vec.capacity(bytes),
+		Vec.capacity(units),
+		RustString.capacity(text)
+	] satisfies [number, number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Usize.Display.fmt),
+		Fmt.arg(args[2], Usize.Display.fmt),
+		Fmt.arg(args[3], Usize.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"returned: ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	Vec.push(words, 12);
+	Vec.push(bytes, 6);
+	Vec.push(units, void 0);
+	const string_: Ref<RustString> = ref(() => {
+		return text;
+	}, (value: RustString) => {
+		text = value;
+	});
+	string_.v = RustString.push(string_.v, "!");
+	let v2!: Arguments;
+	const args3: [number, number, number, number] = [
+		Vec.capacity(words),
+		Vec.capacity(bytes),
+		Vec.capacity(units),
+		RustString.capacity(text)
+	] satisfies [number, number, number, number];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Usize.Display.fmt),
+		Fmt.arg(args3[1], Usize.Display.fmt),
+		Fmt.arg(args3[2], Usize.Display.fmt),
+		Fmt.arg(args3[3], Usize.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"after push: ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let givenWords: number[] = Vec.withCapacity(17, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.push(givenWords, 1);
+	let givenText: RustString = RustString.withCapacity(19);
+	const string_2: Ref<RustString> = ref(() => {
+		return givenText;
+	}, (value2: RustString) => {
+		givenText = value2;
+	});
+	string_2.v = RustString.pushStr(string_2.v, "sent");
+	let v3!: Arguments;
+	const args5: [[bigint, bigint]] = [capacities(givenWords, givenText)] satisfies [[bigint, bigint]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[bigint, bigint]>([U64.Debug, U64.Debug]).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["received: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let lentWords: number[] = Vec.withCapacity(3, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.push(lentWords, 1);
+	let lentText: RustString = RustString.withCapacity(5);
+	const string_3: Ref<RustString> = ref(() => {
+		return lentText;
+	}, (value3: RustString) => {
+		lentText = value3;
+	});
+	string_3.v = RustString.pushStr(string_3.v, "lent");
+	const before: [bigint, bigint] = grown(lentWords, ref(() => {
+		return lentText;
+	}, (value4: RustString) => {
+		lentText = value4;
+	}));
+	let v4!: Arguments;
+	const args7: [number, number, [bigint, bigint], number[], RustString] = [
+		Vec.capacity(lentWords),
+		RustString.capacity(lentText),
+		before,
+		lentWords,
+		lentText
+	] satisfies [number, number, [bigint, bigint], number[], RustString];
+	const args8: Argument[] = [
+		Fmt.arg(args7[2], Tuple.Debug<[bigint, bigint]>([U64.Debug, U64.Debug]).fmt),
+		Fmt.arg(args7[0], Usize.Display.fmt),
+		Fmt.arg(args7[1], Usize.Display.fmt),
+		Fmt.arg(args7[3], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args7[4], RustString.Debug.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"lent: ",
+		" then ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	return;
+}

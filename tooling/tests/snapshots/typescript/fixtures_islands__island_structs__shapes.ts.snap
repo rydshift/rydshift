@@ -1,6 +1,7 @@
 ---
 source: tooling/tests/generated.rs
 ---
+import "../fixtures_islands.std-locations.ts";
 import { U32, Fmt, Island } from "@rydshift/mirror";
 import type { Result, Formatter, FmtError } from "@rydshift/mirror";
 import { impl0 as impl0_2 } from "../island_structs.ts";
@@ -59,7 +60,7 @@ export function grown(circle: Circle, by: number): Circle {
 		}
 	}).encode(call, circle);
 	Island.u32.encode(call, by);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:415", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:428", call);
 	const value4 = Island.of<Circle>({
 		encode: (writer4, value5) => {
 			Island.of<Point>({
@@ -133,7 +134,7 @@ export function radius(circle: Circle): number {
 			};
 		}
 	}).encode(call, circle);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:416", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:429", call);
 	const value4 = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value4;

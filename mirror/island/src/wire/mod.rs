@@ -4,8 +4,10 @@
 //! path.
 //!
 //! A number is its bytes. A `bool` is one byte, 0 or 1. A `char` is its scalar as a `u32`.
-//! Text is its length in bytes as a `u32` and then its UTF-8. A sequence is its length as a
-//! `u32` and then its elements; an array is its elements alone, since its length is its type.
+//! Text is its length in bytes as a `u32` and then its UTF-8. An owned string follows that with
+//! its capacity as a `u64`. A sequence is its length as a `u32` and then its elements; an owned
+//! vector follows those with its capacity, element size and element alignment as `u64`s. An
+//! array is its elements alone, since its length is its type.
 //! A tuple is its fields in order. An `Option` is a byte, 0 for `None` and 1 for `Some`, and
 //! then the value; a `Result` is a byte, 0 for `Ok` and 1 for `Err`, and then the value.
 //! A value that stays in the island is the address the host holds it by (`handle`), and a
@@ -36,6 +38,8 @@ pub enum Malformed {
     Tag(u8),
     /// An enum has no variant of this number.
     Variant(u32),
+    /// An owned value's capacity cannot hold its length or cannot be allocated.
+    Capacity,
 }
 
 impl fmt::Display for Malformed {
@@ -50,6 +54,7 @@ impl fmt::Display for Malformed {
             Malformed::Text => formatter.write_str("text is not UTF-8"),
             Malformed::Tag(byte) => write!(formatter, "the byte {byte} names no case"),
             Malformed::Variant(index) => write!(formatter, "the enum has no variant {index}"),
+            Malformed::Capacity => formatter.write_str("the capacity is not valid for the value"),
         }
     }
 }
@@ -225,16 +230,23 @@ impl Encode for str {
 
 impl Encode for String {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        self.as_str().encode(output)
+        self.as_str().encode(output)?;
+        u64::try_from(self.capacity())
+            .map_err(|_| TooLong(self.capacity()))?
+            .encode(output)
     }
 }
 
 impl Decode for String {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
         let length = input.length()?;
-        std::str::from_utf8(input.take(length)?)
-            .map(str::to_owned)
-            .map_err(|_| Malformed::Text)
+        let bytes = input.take(length)?;
+        let text = std::str::from_utf8(bytes).map_err(|_| Malformed::Text)?;
+        let capacity = usize::try_from(u64::decode(input)?).map_err(|_| Malformed::Capacity)?;
+        valid_capacity::<u8>(length, capacity)?;
+        let mut owned = String::with_capacity(capacity);
+        owned.push_str(text);
+        Ok(owned)
     }
 }
 
@@ -247,7 +259,19 @@ impl<Element: Encode> Encode for [Element] {
 
 impl<Element: Encode> Encode for Vec<Element> {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        self.as_slice().encode(output)
+        self.as_slice().encode(output)?;
+        let capacity = if std::mem::size_of::<Element>() == 0 {
+            u64::MAX
+        } else {
+            u64::try_from(self.capacity()).map_err(|_| TooLong(self.capacity()))?
+        };
+        capacity.encode(output)?;
+        u64::try_from(std::mem::size_of::<Element>())
+            .map_err(|_| TooLong(std::mem::size_of::<Element>()))?
+            .encode(output)?;
+        u64::try_from(std::mem::align_of::<Element>())
+            .map_err(|_| TooLong(std::mem::align_of::<Element>()))?
+            .encode(output)
     }
 }
 
@@ -260,8 +284,32 @@ impl<Element: Decode> Decode for Vec<Element> {
         for _ in 0..length {
             elements.push(Element::decode(input)?);
         }
-        Ok(elements)
+        let raw_capacity = u64::decode(input)?;
+        let capacity = if std::mem::size_of::<Element>() == 0 && raw_capacity == u64::MAX {
+            usize::MAX
+        } else {
+            usize::try_from(raw_capacity).map_err(|_| Malformed::Capacity)?
+        };
+        valid_capacity::<Element>(length, capacity)?;
+        let mut exact = Vec::with_capacity(capacity);
+        exact.extend(elements);
+        Ok(exact)
     }
+}
+
+fn valid_capacity<Element>(length: usize, capacity: usize) -> Result<(), Malformed> {
+    if capacity < length {
+        return Err(Malformed::Capacity);
+    }
+    let size = std::mem::size_of::<Element>();
+    if size != 0
+        && capacity
+            .checked_mul(size)
+            .is_none_or(|bytes| bytes > isize::MAX.unsigned_abs())
+    {
+        return Err(Malformed::Capacity);
+    }
+    Ok(())
 }
 
 impl<Element: Encode, const LENGTH: usize> Encode for [Element; LENGTH] {

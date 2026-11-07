@@ -45,7 +45,7 @@ pub fn wire_files(root: &Path) -> Vec<SourceFile> {
 
 /// What the host reaches of the support: the name of each function, which is also the name
 /// of its export after the crate's key, its parameters and what it gives back.
-const ENTRIES: [(&str, &str, &str); 13] = [
+const ENTRIES: [(&str, &str, &str); 14] = [
     ("outcome", "", "u32"),
     ("message", "", "*const u8"),
     ("message_length", "", "usize"),
@@ -59,6 +59,7 @@ const ENTRIES: [(&str, &str, &str); 13] = [
     ("write_out", "", "()"),
     ("flush_out", "", "()"),
     ("name_thread", "", "()"),
+    ("end_main_thread", "", "()"),
 ];
 
 /// The exports of the support of the crate that the island of a program knows as `key`.
@@ -268,9 +269,10 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
             Lend::Changed => {
                 changed.push_str(&format!("{wire}::Encode::encode(&held{index}, output)?; "));
             }
+            // What was written is text: the buffer it was written into is the island's own.
             Lend::Formatter => {
                 changed.push_str(&format!(
-                    "{wire}::Encode::encode(&written{index}, output)?; "
+                    "{wire}::Encode::encode(written{index}.as_str(), output)?; "
                 ));
             }
             Lend::Owned | Lend::Lent | Lend::Handle(_) => {}

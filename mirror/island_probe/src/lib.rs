@@ -318,7 +318,7 @@ pub extern "C" fn probe_push_checked() {
 pub extern "C" fn probe_reverse_lent() {
     support::answered(|input, output| {
         let mut input = wire::Input::new(input);
-        let mut held0: Vec<u16> = wire::Decode::decode(&mut input)?;
+        let mut held0: wire::lend::LentVec<u16> = wire::Decode::decode(&mut input)?;
         input.finish()?;
         let lent: &mut [u16] = wire::lend::LentMut::lend(&mut held0);
         lent.reverse();

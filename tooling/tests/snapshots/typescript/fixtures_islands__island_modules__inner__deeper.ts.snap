@@ -6,10 +6,10 @@ import { U32, Island, Location } from "@rydshift/mirror";
 import { island } from "../../fixtures_islands.island.ts";
 const panicSite0 = Location.at("fixtures/islands/src/island_modules.rs", 20, 13);
 export function width(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:215"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:219"));
 }
 function hidden(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:216"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:220"));
 }
 export function shown(): number {
 	return U32.Mul.mul(hidden(), 10, panicSite0);

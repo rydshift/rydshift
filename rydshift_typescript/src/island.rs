@@ -296,13 +296,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
             };
         }
+        // A vector keeps its capacity beside it, which the island may have grown.
+        let assign = if matches!(pointee, Type::Std(StdType::Vec, _)) {
+            self.runtime_member(RuntimeValue::Vec, VecMethod::Adopt.as_str())
+        } else {
+            self.runtime(RuntimeValue::AssignInPlace)
+        };
         Lent {
             codec: codec(),
             value: self.js.ident(name),
-            back: Some(self.js.expr_stmt(self.js.call(
-                self.runtime(RuntimeValue::AssignInPlace),
-                [self.js.ident(name), back],
-            ))),
+            back: Some(
+                self.js
+                    .expr_stmt(self.js.call(assign, [self.js.ident(name), back])),
+            ),
         }
     }
 }

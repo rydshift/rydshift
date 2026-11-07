@@ -113,7 +113,9 @@ extension crate {
                         value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("thread failed with "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
                         try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (40 as Swift.UInt32), column: (37 as Swift.UInt32)))
                     }
-                }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (41 as Swift.UInt32), column: (14 as Swift.UInt32)))).join()
+                }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
+                    try dropped.drop()
+                }, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (41 as Swift.UInt32), column: (14 as Swift.UInt32)))).join()
                 var holds_part: Swift.Bool = true
                 var live_joined: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
@@ -239,7 +241,9 @@ extension crate {
                                 return make(held_1)
                             })
                         }
-                        let joined: RydshiftMirror.RustResult<Swift.Never, RydshiftMirror.Box<RydshiftMirror.DynAny>> = (try (try value_2.spawn(make(held), drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (65 as Swift.UInt32), column: (14 as Swift.UInt32)))).join()
+                        let joined: RydshiftMirror.RustResult<Swift.Never, RydshiftMirror.Box<RydshiftMirror.DynAny>> = (try (try value_2.spawn(make(held), drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
+                            try dropped.drop()
+                        }, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (65 as Swift.UInt32), column: (14 as Swift.UInt32)))).join()
                         var live_joined: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             var value_3: Swift.UInt32
@@ -327,7 +331,9 @@ extension crate {
                 do {
                     let discarded: RydshiftMirror.ScopedJoinHandle<Swift.Never> = try (try RydshiftMirror.ThreadBuilder().name(RydshiftMirror.RustString(RydshiftMirror.Str("scoped"))).spawnScoped(scope, { () throws(RydshiftMirror.Panic) -> Swift.Never in
                         try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("the scoped thread panicked")), at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (81 as Swift.UInt32), column: (37 as Swift.UInt32)))
-                    }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (82 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                    }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
+                        try dropped.drop()
+                    }, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (82 as Swift.UInt32), column: (14 as Swift.UInt32)))
                     discarded.drop()
                 }
                 return (7 as Swift.UInt32)
@@ -338,7 +344,9 @@ extension crate {
             try crate.threads_panics.report_named()
             return try (try (try RydshiftMirror.ThreadBuilder().name(RydshiftMirror.RustString(RydshiftMirror.Str("joined"))).spawn({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("the joined thread panicked")), at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (92 as Swift.UInt32), column: (28 as Swift.UInt32)))
-            }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (93 as Swift.UInt32), column: (10 as Swift.UInt32)))).join().unwrap(RydshiftMirror.Box<RydshiftMirror.DynAny>.Debug<RydshiftMirror.DynAny.Debug>.self, { (dropped: RydshiftMirror.Box<RydshiftMirror.DynAny>) throws(RydshiftMirror.Panic) -> () in
+            }, drop: nil)).unwrap(RydshiftMirror.IoError.Debug.self, { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
+                try dropped.drop()
+            }, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (93 as Swift.UInt32), column: (10 as Swift.UInt32)))).join().unwrap(RydshiftMirror.Box<RydshiftMirror.DynAny>.Debug<RydshiftMirror.DynAny.Debug>.self, { (dropped: RydshiftMirror.Box<RydshiftMirror.DynAny>) throws(RydshiftMirror.Panic) -> () in
                 try dropped.value.drop()
             }, at: RydshiftMirror.Location(file: "fixtures/threads/src/threads_panics.rs", line: (95 as Swift.UInt32), column: (10 as Swift.UInt32)))
         }
