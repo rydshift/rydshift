@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, F64, Bool, Char, Str, Fmt, Formatter, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, F64, Bool, Char, Str, Fmt, Formatter, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, Discriminant, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, OrderingType, FmtError, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/impl_selection.rs", 103, 17);
 const panicSite1 = Location.at("fixtures/src/impl_selection.rs", 107, 10);
@@ -1008,7 +1008,7 @@ function makeAll<T>(dictionary1: {
 }, dictionary4: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
 }, layout0: SortLayout | undefined, drop0?: (value: T) => void): string {
-	let made: T[] = Vec.new() satisfies T[];
+	let made: T[] = Vec.made(Vec.new(), layout0) satisfies T[];
 	{
 		let unwound2 = false;
 		try {
@@ -1279,7 +1279,15 @@ export function main(): undefined {
 	const holder: Holder<Counted> = {
 		first: { 0: 0 } satisfies Counted,
 		second: { 0: 10 } satisfies Counted,
-		rest: [{ 0: 20 } satisfies Counted, { 0: 30 } satisfies Counted] satisfies Counted[]
+		rest: Vec.made([{ 0: 20 } satisfies Counted, { 0: 30 } satisfies Counted] satisfies Counted[], {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures::impl_selection::Counted",
+			identity: "7a1bec9f3cab9ecaebfd3966d5a88403",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
 	} satisfies Holder<Counted>;
 	const copy: Holder<Counted> = impl14<Counted>(impl13).clone(holder);
 	let v8!: Arguments;
@@ -1717,7 +1725,15 @@ export function main(): undefined {
 	}]);
 	print(v17);
 	let v18!: Arguments;
-	const args35: [string] = [weigh<Parcel[]>([{ 0: 1 } satisfies Parcel, { 0: 4 } satisfies Parcel] satisfies Parcel[], impl25<Parcel>(impl24))] satisfies [string];
+	const args35: [string] = [weigh<Parcel[]>(Vec.made([{ 0: 1 } satisfies Parcel, { 0: 4 } satisfies Parcel] satisfies Parcel[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::impl_selection::Parcel",
+		identity: "855c853e77fb7857704cad76b212d197",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), impl25<Parcel>(impl24))] satisfies [string];
 	const args36: Argument[] = [Fmt.arg(args35[0], Str.Display.fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["", "\n"], args36, [{
 		arg: 0,
@@ -1761,7 +1777,27 @@ export function main(): undefined {
 	}]);
 	print(v19);
 	let v20!: Arguments;
-	const args39: [string] = [weigh<[Option<Parcel>, Option<Parcel>[]]>([some(parcel), [some({ 0: 5 } satisfies Parcel)] satisfies Option<Parcel>[]] satisfies [Option<Parcel>, Option<Parcel>[]], impl28<Option<Parcel>, Option<Parcel>[]>(impl26<Parcel>(impl27<Parcel>(impl24)), impl25<Option<Parcel>>(impl26<Parcel>(impl24))))] satisfies [string];
+	const args39: [string] = [weigh<[Option<Parcel>, Option<Parcel>[]]>([some(parcel), Vec.made([some({ 0: 5 } satisfies Parcel)] satisfies Option<Parcel>[], {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "core::option::Option<fixtures::impl_selection::Parcel>",
+		identity: "fb54c0f44e4b4333741df525135ac7cc",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	})] satisfies [Option<Parcel>, Option<Parcel>[]], impl28<Option<Parcel>, Option<Parcel>[]>(impl26<Parcel>(impl27<Parcel>(impl24)), impl25<Option<Parcel>>(impl26<Parcel>(impl24))))] satisfies [string];
 	const args40: Argument[] = [Fmt.arg(args39[0], Str.Display.fmt)] satisfies Argument[];
 	v20 = Fmt.compose(["", "\n"], args40, [{
 		arg: 0,
@@ -1797,7 +1833,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::impl_selection::Token",
-		identity: "ec3ac87d76214ce6f1647cb137aa1529"
+		identity: "ec3ac87d76214ce6f1647cb137aa1529",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string];
 	const args44: Argument[] = [Fmt.arg(args43[0], Str.Display.fmt)] satisfies Argument[];
 	v22 = Fmt.compose(["", "\n"], args44, [{

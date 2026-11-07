@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./binary_uses_library.std-locations.ts";
-import { I32, U32, Usize, Bool, Str, Fmt, print, Process, Vec, panicLiteral, unwinding, Mutex, MutexGuard, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, Bool, Str, Fmt, print, Process, Vec, panicLiteral, unwinding, Mutex, MutexGuard, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, PoisonError } from "@rydshift/mirror";
 import { LIMIT, GREETINGS, Point, impl0 as impl0_2, impl1 as impl1_2, eq, impl5, impl6, describe, impl12, area as area2, totalArea, drop, open, clampToLimit, VISITS, visit, produceAll, applyTwice, next } from "../library_api.ts";
 import type { Shape, Logger, Countdown } from "../library_api.ts";
@@ -332,7 +332,8 @@ function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["lengths ", "\n"], args16, [{

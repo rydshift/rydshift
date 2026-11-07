@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I16, I32, U8, U16, F32, F64, Bool, Char, Str, Fmt, Formatter, print, Vec, some, panicLiteral, Option, Tuple } from "@rydshift/mirror";
+import { I8, I16, I32, U8, U16, F32, F64, Bool, Char, Str, Fmt, Formatter, print, Vec, some, panicLiteral, Option, Tuple, Discriminant } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 export type Celsius = {
 	0: number;
@@ -500,7 +500,15 @@ export function main(): undefined {
 		hour: 7,
 		temperature: { 0: -3 } satisfies Celsius,
 		humidity: .5,
-		gusts: [12, 30] satisfies number[],
+		gusts: Vec.made([12, 30] satisfies number[], {
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
 		note: some("icy"),
 		calibrated: true
 	} satisfies Reading;
@@ -580,7 +588,15 @@ export function main(): undefined {
 			level: 3,
 			wind: 90,
 			rain: 1.25,
-			cells: [-1, 2] satisfies number[],
+			cells: Vec.made([-1, 2] satisfies number[], {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "i8",
+				identity: "07e35eb04f39eff3fc138e9e3f8f5322",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}),
 			warned: false
 		} satisfies Event) as Event,
 		({
@@ -614,7 +630,15 @@ export function main(): undefined {
 		first: { 0: 1 } satisfies Celsius,
 		second: { 0: 2 } satisfies Celsius,
 		third: null,
-		fourth: [{ 0: 4 } satisfies Celsius] satisfies Celsius[],
+		fourth: Vec.made([{ 0: 4 } satisfies Celsius] satisfies Celsius[], {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures::wide_derives::Celsius",
+			identity: "424af1c0f1c6ba2d812d5787f4245a41",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
 		fifth: [{ 0: 5 } satisfies Celsius, 5] satisfies [Celsius, number],
 		sixth: 6
 	} satisfies Wide<Celsius>;
@@ -638,7 +662,15 @@ export function main(): undefined {
 		first: 1,
 		second: 2,
 		third: some(3),
-		fourth: Vec.new() satisfies number[],
+		fourth: Vec.made(Vec.new(), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[],
 		fifth: [5, 5] satisfies [number, number],
 		sixth: 6
 	} satisfies Wide<number>] satisfies [Wide<number>];

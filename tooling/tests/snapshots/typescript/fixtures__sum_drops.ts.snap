@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Usize, Str, Fmt, print, Vec, some, panicArguments, unwinding, Option, deref, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, Str, Fmt, print, Vec, some, panicArguments, unwinding, Option, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter, MapIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/sum_drops.rs", 26, 31);
 const panicSite1 = Location.at("fixtures/src/sum_drops.rs", 50, 20);
@@ -268,7 +268,21 @@ export const impl5 = { product: <I>(arg0: I, dictionary1: {
 function noisy(names: string[]): Noisy[] {
 	return Iter.collectVec(Iter.map(Vec.iter(names), (name: string): Noisy => {
 		return { 0: name } satisfies Noisy;
-	}), dropGlue0);
+	}), dropGlue0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::sum_drops::Noisy",
+		identity: "7cf30ee41e9732bcc1d3f66e4533d233",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 function lengths(names: Noisy[]): MapIter<Noisy, number> {
 	let live = true;
@@ -548,11 +562,25 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const held: Names = { 0: [
+	const held: Names = { 0: Vec.made([
 		"m",
 		"no",
 		"pqr"
-	] satisfies string[] } satisfies Names;
+	] satisfies string[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Names;
 	let s!: (arg0: Noisy) => number;
 	let live = true;
 	{
@@ -665,11 +693,25 @@ export function main(): undefined {
 	}
 }
 export function panicCaseProductPanicsHoldingTheIterator(): undefined {
-	const held: Names = { 0: [
+	const held: Names = { 0: Vec.made([
 		"ab",
 		"",
 		"cd"
-	] satisfies string[] } satisfies Names;
+	] satisfies string[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Names;
 	let s!: (arg0: Noisy) => number;
 	let live = true;
 	{

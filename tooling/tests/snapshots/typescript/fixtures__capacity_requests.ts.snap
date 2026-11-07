@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U16, U64, Usize, Str, Fmt, print, Vec, Option, ref, VecDeque, BinaryHeap } from "@rydshift/mirror";
+import { I32, U8, U16, U64, Usize, Str, Fmt, print, Vec, Option, ref, Discriminant, VecDeque, BinaryHeap } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 export function main(): undefined {
 	let text: string = Str.withCapacity(4);
@@ -53,7 +53,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255"
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.extend(values, [
 		1n,
@@ -66,16 +67,20 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255"
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.reserve(values, 1, {
+	Vec.reserveExact(values, 1, {
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255"
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
+	Vec.shrinkToFit(values);
+	Vec.shrinkTo(values, 0);
 	let v2!: Arguments;
 	const args3: [bigint[]] = [values] satisfies [bigint[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
@@ -97,7 +102,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25"
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	VecDeque.extend(deque, [4, 5] satisfies number[]);
 	VecDeque.reserve(deque, 3, {
@@ -106,7 +112,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25"
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	VecDeque.reserveExact(deque, 1, {
 		size: 1,
@@ -114,15 +121,18 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25"
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
+	VecDeque.shrinkToFit(deque);
 	let heap: BinaryHeap<number> = BinaryHeap.withCapacity(1, I32.PartialOrd, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0"
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	BinaryHeap.extend(heap, [
 		6,
@@ -135,8 +145,10 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0"
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
+	BinaryHeap.shrinkTo(heap, 0);
 	let v3!: Arguments;
 	const args5: [Option<number>, VecDeque<number>] = [BinaryHeap.peek(heap), deque] satisfies [Option<number>, VecDeque<number>];
 	const args6: Argument[] = [Fmt.arg(args5[1], VecDeque.Debug(U8.Debug).fmt), Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -172,7 +184,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "()",
-		identity: "05fc01408e45e7cddf9e041e3391eafc"
+		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.push(units, void 0);
 	Vec.reserve(units, 1, {
@@ -181,7 +194,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "()",
-		identity: "05fc01408e45e7cddf9e041e3391eafc"
+		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v4!: Arguments;
 	const args7: [number] = [Vec.len(units)] satisfies [number];
@@ -250,7 +264,8 @@ export function panicCaseVectorPastIsize(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1"
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
 	const args: [number] = [Vec.len(values)] satisfies [number];
@@ -270,14 +285,23 @@ export function panicCaseVectorPastIsize(): undefined {
 	return;
 }
 export function panicCaseVectorReservePastIsize(): undefined {
-	let values: number[] = [1] satisfies number[];
-	Vec.reserve(values, 0x10000000000000000, {
+	let values: number[] = Vec.made([1] satisfies number[], {
 		size: 2,
 		align: 2,
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14"
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.reserveExact(values, 0x10000000000000000, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
 	const args: [number[]] = [values] satisfies [number[]];
@@ -297,14 +321,23 @@ export function panicCaseVectorReservePastIsize(): undefined {
 	return;
 }
 export function panicCaseUnitsReserveOverflows(): undefined {
-	let units: undefined[] = [void 0, void 0] satisfies undefined[];
+	let units: undefined[] = Vec.made([void 0, void 0] satisfies undefined[], {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "()",
+		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.reserve(units, 0x10000000000000000, {
 		size: 0,
 		align: 1,
 		copy: true,
 		freeze: true,
 		name: "()",
-		identity: "05fc01408e45e7cddf9e041e3391eafc"
+		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
 	const args: [number] = [Vec.len(units)] satisfies [number];
@@ -324,14 +357,23 @@ export function panicCaseUnitsReserveOverflows(): undefined {
 	return;
 }
 export function panicCaseDequeReserveOverflows(): undefined {
-	let deque: VecDeque<number> = VecDeque.from([1, 2] satisfies number[]);
+	let deque: VecDeque<number> = VecDeque.from([1, 2] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	VecDeque.reserve(deque, 0x10000000000000000, {
 		size: 1,
 		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25"
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
 	const args: [VecDeque<number>] = [deque] satisfies [VecDeque<number>];
@@ -357,7 +399,8 @@ export function panicCaseHeapPastIsize(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255"
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
 	const args: [number] = [BinaryHeap.len(heap)] satisfies [number];

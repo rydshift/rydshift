@@ -11,13 +11,14 @@ import { cloneEach, hasElement } from "../../vec/element.ts";
 import { checked } from "../../vec/indexing.ts";
 import type { Formatter } from "../../fmt/fmt.ts";
 import type { Option } from "../../option/index.ts";
-import { some } from "../../option/option.ts";
+import { some, unwrapSome } from "../../option/option.ts";
 import { LITERAL, panic } from "../../lang/panic.ts";
 import type { Location } from "../../lang/location.ts";
 import { stdLocations } from "../../lang/std-locations.ts";
 import type { Ref } from "../../lang/ref.ts";
 import { ref } from "../../lang/ref.ts";
-import { type ArrayIter, Iter } from "../../iter/iter.ts";
+import { ArrayIter, Iter, isPresent } from "../../iter/iter.ts";
+import { collectVec } from "../../iter/collect.ts";
 import type { RangeBounds } from "../../ops/range.ts";
 import { Ord as ordVec, PartialOrd as partialOrdVec } from "../../vec/records.ts";
 import { writeLengthPrefix as writeLengthPrefixHasher } from "../../hash/hash.ts";
@@ -26,9 +27,9 @@ import { SliceMut } from "../../vec/slice-mut.ts";
 import { of } from "../../iter/sources.ts";
 import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../../fmt/builders.ts";
 import { consume } from "../../iter/consume.ts";
-import { wide } from "../../num/integer/crossing.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
 import { reserveRing, room } from "../../vec/room.ts";
+import { bufferOf, capacity, capacityOverflow, type Count, exactCount, full, grownByOne, layoutOf, made, moved, reserved, reservedExactly, shrunk } from "../../vec/capacity.ts";
 
 export class VecDeque<T> implements Iterable<T> {
   values: T[];
@@ -40,28 +41,67 @@ export class VecDeque<T> implements Iterable<T> {
   }
 }
 
-export function newVecDeque<T>(): VecDeque<T> {
-  return new VecDeque([]);
+/** `VecDeque::new`, which grows by `layout`, where the code that made it handed one. */
+export function newVecDeque<T>(layout?: SortLayout): VecDeque<T> {
+  return new VecDeque(made([], layout, 0));
 }
 
 /** `with_capacity`: room as a vector's, laid out as `layout` says. */
-export function withCapacity<T>(capacity: number, layout: SortLayout | undefined): VecDeque<T> {
-  if (layout !== undefined) room(wide(capacity), layout.size);
-  return newVecDeque();
+export function withCapacity<T>(capacity: Count, layout: SortLayout | undefined): VecDeque<T> {
+  if (layout !== undefined) room(exactCount(capacity), layout.size);
+  return new VecDeque(made([], layout, capacity));
 }
 
-/** `reserve`: room granted, and refused where Rust's is. */
-export function reserve<T>(deque: VecDeque<T>, additional: number, layout: SortLayout | undefined): undefined {
-  return reserveRing(deque.values.length, additional, layout, stdLocations().collections.vecDequeReserve);
+/** `reserve`: its length and what is asked for must fit a `usize`, then room as a vector's. */
+export function reserve<T>(deque: VecDeque<T>, additional: Count, layout: SortLayout | undefined): undefined {
+  reserveRing(deque.values.length, additional, layout, stdLocations().collections.vecDequeReserve);
+  return reserved(deque.values, additional);
 }
 
-/** `reserve_exact`: room granted, and refused where Rust's is. */
-export function reserveExact<T>(deque: VecDeque<T>, additional: number, layout: SortLayout | undefined): undefined {
-  return reserveRing(deque.values.length, additional, layout, stdLocations().collections.vecDequeReserveExact);
+/** `reserve_exact`: as `reserve`, grown to exactly the room asked for. */
+export function reserveExact<T>(deque: VecDeque<T>, additional: Count, layout: SortLayout | undefined): undefined {
+  reserveRing(deque.values.length, additional, layout, stdLocations().collections.vecDequeReserveExact);
+  return reservedExactly(deque.values, additional);
 }
 
-export function from<T>(values: Iterable<T>): VecDeque<T> {
-  return new VecDeque(Array.from(values));
+/**
+ * `From` of a vector, whose buffer the deque takes, of an array, which has room for exactly what
+ * it holds, and `FromIterator` of anything else: a vector's own `IntoIter` and a deque's become
+ * the deque in the buffer they hold, and any other iterator is gathered as a vector is.
+ */
+export function from<T>(values: Iterable<T>, layout?: SortLayout, dropValue?: (value: T) => void): VecDeque<T> {
+  if (Array.isArray(values)) return new VecDeque(layoutOf(values) === undefined ? made(values, layout) : values);
+  if (values instanceof ArrayIter) {
+    const buffer = values.direct ? values.buffer : values.dequeBuffer;
+    if (buffer !== undefined) return new VecDeque(made(values.takeRest(), buffer.layout, buffer.cap));
+  }
+  if (values instanceof Iter) return new VecDeque(collectVec(values, dropValue, layout));
+  return new VecDeque(made(Array.from(values), layout));
+}
+
+/** `into_iter`: an iterator that holds the deque's buffer, which a deque collected from it keeps. */
+export function intoIter<T>(deque: VecDeque<T>): ArrayIter<T> {
+  const iterator = of(deque.values.splice(0));
+  iterator.dequeBuffer = bufferOf(deque.values);
+  return iterator;
+}
+
+/** `Vec::from` of the deque: its elements, in its buffer. */
+export function intoVec<T>(deque: VecDeque<T>): T[] {
+  return moved(deque.values, deque.values.splice(0));
+}
+
+/** `capacity`: its buffer's, `usize::MAX` for zero-sized elements. */
+export function capacityVecDeque<T>(deque: VecDeque<T>): number {
+  return capacity(deque.values);
+}
+
+export function shrinkToFit<T>(deque: VecDeque<T>): undefined {
+  return shrunk(deque.values, 0);
+}
+
+export function shrinkTo<T>(deque: VecDeque<T>, minimum: number): undefined {
+  return shrunk(deque.values, minimum);
 }
 
 export function iterMutValue<T>(deque: VecDeque<T>): ArrayIter<T> {
@@ -74,10 +114,12 @@ export function at<T>(self: VecDeque<T>, index: number): T | null {
 }
 
 export function pushBack<T>(self: VecDeque<T>, value: T): undefined {
+  grownByOne(self.values);
   self.values.push(value);
 }
 
 export function pushFront<T>(self: VecDeque<T>, value: T): undefined {
+  grownByOne(self.values);
   self.values.unshift(value);
 }
 
@@ -205,8 +247,26 @@ export function retain<T>(self: VecDeque<T>, predicate: (value: T) => boolean, d
   for (const rejected of values.splice(kept)) dropValue?.(rejected);
 }
 
+/**
+ * `extend`: a vector's own `IntoIter` reserved for by what it holds, a `TrustedLen` iterator by
+ * its upper bound, and any other by its hint's lower bound and one more, each time the deque
+ * fills, as Rust's `SpecExtend` reserves.
+ */
 export function extend<T>(self: VecDeque<T>, values: Iterable<T>): undefined {
-  return consume(values, (value) => self.values.push(value));
+  if (!(values instanceof Iter)) return consume(values, (value) => pushBack(self, value));
+  if (values instanceof ArrayIter && values.direct && values.buffer !== undefined) {
+    reserved(self.values, values.len());
+  } else if (values.trustedLen) {
+    const upper = values.sizeHint()[1];
+    if (!isPresent(upper)) capacityOverflow();
+    reserved(self.values, unwrapSome(upper));
+  } else {
+    return consume(values, (value) => {
+      if (full(self.values)) reserved(self.values, values.sizeHint()[0] + 1);
+      self.values.push(value);
+    });
+  }
+  return consume(values, (value) => pushBack(self, value));
 }
 
 export function drain<T>(self: VecDeque<T>, bounds: RangeBounds<number>, dropValue?: (value: T) => void): ArrayIter<T> {
@@ -217,11 +277,12 @@ export function drain<T>(self: VecDeque<T>, bounds: RangeBounds<number>, dropVal
 /** The elements from `at` on, moved into a deque of their own. */
 export function splitOff<T>(self: VecDeque<T>, at: number): VecDeque<T> {
   if (at > self.values.length) panic("`at` out of bounds", LITERAL, "report", stdLocations().collections.vecDequeSplitOff);
-  return new VecDeque(self.values.splice(at));
+  return new VecDeque(made(self.values.splice(at), layoutOf(self.values)));
 }
 
 /** Moves every element of `other` to the back of `self`, leaving `other` empty. */
 export function append<T>(self: VecDeque<T>, other: VecDeque<T>): undefined {
+  reserved(self.values, other.values.length);
   for (const value of other.values.splice(0)) self.values.push(value);
   return undefined;
 }
@@ -263,7 +324,7 @@ export function HashVecDeque<T>(element: Hash<T>): Hash<VecDeque<T>> {
 /** Each element cloned in order; a clone that panics drops the clones already made. */
 export function CloneVecDeque<T>(element: Clone<T>, dropElement?: (value: T) => void): Clone<VecDeque<T>> {
   return {
-    clone: (source) => from(cloneEach(source.values, (value) => element.clone(value, stdLocations().collections.clonedIteratorElement), dropElement)),
+    clone: (source) => new VecDeque(made(cloneEach(source.values, (value) => element.clone(value, stdLocations().collections.clonedIteratorElement), dropElement), layoutOf(source.values))),
   };
 }
 
@@ -277,6 +338,6 @@ export function DebugVecDeque<T>(element: Debug<T>): Debug<VecDeque<T>> {
   };
 }
 
-export function DefaultVecDeque<T>(): Default<VecDeque<T>> {
-  return { default: () => newVecDeque() };
+export function DefaultVecDeque<T>(layout?: SortLayout): Default<VecDeque<T>> {
+  return { default: () => newVecDeque(layout) };
 }

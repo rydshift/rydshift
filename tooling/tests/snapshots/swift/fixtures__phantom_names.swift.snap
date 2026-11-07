@@ -143,6 +143,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("u8")
             }
@@ -159,6 +163,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
 
             public static func name() -> RydshiftMirror.Str {
@@ -179,6 +187,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "isize", names: ["None", "Some"], magnitudes: [(0 as Swift.UInt128), (1 as Swift.UInt128)], negatives: [false, false])
+            }
+
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("core::option::Option<(u8, &str)>")
             }
@@ -195,6 +207,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
 
             public static func name() -> RydshiftMirror.Str {
@@ -215,6 +231,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("char")
             }
@@ -233,6 +253,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("u16")
             }
@@ -249,6 +273,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout.zero
             }
 
             public static func name() -> RydshiftMirror.Str {

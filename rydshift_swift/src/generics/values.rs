@@ -5,8 +5,9 @@
 
 use std::borrow::Cow;
 
-use rydshift_ir::call::{Call, MethodArguments, Proof, TraitId};
+use rydshift_ir::call::{Call, MethodArguments, Proof, ProofSource, TraitId};
 use rydshift_ir::generics::GenericParam;
+use rydshift_ir::item::CallerKind;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -184,12 +185,6 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        if declared.caller.handed() {
-            return self.module.unsupported(
-                Some(span),
-                "a `#[track_caller]` method of a trait as a value",
-            );
-        }
         let trait_item = match proof.trait_ref.trait_id {
             TraitId::User(symbol) => self.module.context.index.trait_item(symbol),
             TraitId::Std(_) => None,
@@ -226,6 +221,34 @@ impl<'ir> Lowering<'ir, '_> {
             }
         }
         let name = self.symbol_name(method, span)?;
+        let definition = match &proof.source {
+            ProofSource::Local(implementation) => self
+                .module
+                .context
+                .index
+                .implementation(*implementation)
+                .and_then(|implementation| {
+                    implementation.functions.iter().find(|function| {
+                        self.module
+                            .symbol_name(function.symbol)
+                            .is_some_and(|function_name| function_name == name)
+                    })
+                })
+                .and_then(|function| match function.caller {
+                    CallerKind::Tracked { definition } => Some(definition),
+                    CallerKind::Own => None,
+                }),
+            ProofSource::Standard
+            | ProofSource::Builtin
+            | ProofSource::EnclosingBound { .. }
+            | ProofSource::AssociatedTypeBound { .. }
+            | ProofSource::Vtable { .. }
+            | ProofSource::TypeName(_)
+            | ProofSource::HandedTypeName(_)
+            | ProofSource::TypeIdentity(_)
+            | ProofSource::OpaqueZip
+            | ProofSource::HandedTypeIdentity(_) => None,
+        };
         let member =
             SwiftExpression::TypeName(self.module.witness_type(proof, span)?).member(&name);
         let mut taken = Vec::new();
@@ -280,6 +303,9 @@ impl<'ir> Lowering<'ir, '_> {
             own.type_arguments.get(held..).unwrap_or_default(),
             span,
         )?);
+        if let Some(definition) = definition {
+            arguments.push(self.panic_location(definition, span)?);
+        }
         body.push(Statement::Return(Some(member.call(arguments).tried())));
         Some(SwiftExpression::Closure {
             params: taken,

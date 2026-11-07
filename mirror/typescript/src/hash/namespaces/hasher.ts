@@ -17,4 +17,4 @@ export {
 	writeStr,
 	finish,
 } from "../hash.ts";
-export { of, ofWide } from "../forwarding.ts";
+export { dynamic, dynamicWide, of, ofWide, original } from "../forwarding.ts";

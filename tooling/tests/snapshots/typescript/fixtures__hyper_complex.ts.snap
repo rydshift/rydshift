@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I64, I128, Isize, U8, U32, U64, U128, Usize, F64, Bool, Char, Str, Fmt, Formatter, format, print, eprint, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, RefRecord, deref as mirrorDeref, asRef, Rc, HashMap, HashSet, BTreeMap, VecDeque, Iter, Location } from "@rydshift/mirror";
+import { I32, I64, I128, Isize, U8, U32, U64, U128, Usize, F64, Bool, Char, Str, Fmt, Formatter, format, print, eprint, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, RefRecord, deref as mirrorDeref, asRef, Rc, Discriminant, HashMap, HashSet, BTreeMap, VecDeque, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ParseIntError, OrderingType, FmtError, Hasher, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/hyper_complex.rs", 33, 15);
 const panicSite1 = Location.at("fixtures/src/hyper_complex.rs", 37, 10);
@@ -105,10 +105,10 @@ export function cmp(self: Cents, other: Cents): OrderingType {
 export const impl7 = { cmp: (arg0: Cents, arg1: Cents) => {
 	return cmp(arg0, arg1);
 } };
-export function hash<__H>(self: Cents, state: Hasher, drop0?: (value: __H) => void): undefined {
+export function hash<__H>(self: Cents, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	return U64.Hash.hash(self[0], state);
 }
-export const impl8 = { hash: <__H>(arg0: Cents, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+export const impl8 = { hash: <__H>(arg0: Cents, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
 export function fmt(self: Cents, f: Formatter): Result<undefined, FmtError> {
@@ -219,7 +219,7 @@ export function hash2<
 	__H
 >(self: Tagged<T>, state: Hasher, dictionary1: {
 	readonly hash: (value: T, right: Hasher) => undefined;
-}, drop0?: (value: T) => void, drop1?: (value: __H) => void): undefined {
+}, drop0?: (value: T) => void, drop1?: (value: Hasher) => void): undefined {
 	dictionary1.hash(self[0], state);
 	return Str.Hash.hash(self[1], state);
 }
@@ -228,7 +228,7 @@ export function impl17<T>(dictionary1: {
 }, drop0?: (value: T) => void): {
 	readonly hash: (value: Tagged<T>, right: Hasher) => undefined;
 } {
-	const record = { hash: <__H>(arg0: Tagged<T>, arg1: Hasher, drop1?: (value: __H) => void): undefined => {
+	const record = { hash: <__H>(arg0: Tagged<T>, arg1: Hasher, drop1?: (value: Hasher) => void): undefined => {
 		return hash2(arg0, arg1, dictionary1, drop0, drop1);
 	} };
 	return record;
@@ -494,7 +494,21 @@ export function default_2(): User {
 		name: Str.Default.default(),
 		age: U32.Default.default(),
 		balance: impl10.default(),
-		tags: Vec.Default<string>().default() satisfies string[],
+		tags: Vec.Default<string>({
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}).default() satisfies string[],
 		prefs: BTreeMap.Default<string, string>(Str.Ord).default() satisfies BTreeMap<string, string>
 	} satisfies User;
 }
@@ -545,10 +559,10 @@ export function eq6(self: Unit, other: Unit): boolean {
 export const impl37 = { eq: (arg0: Unit, arg1: Unit) => {
 	return eq6(arg0, arg1);
 } };
-export function hash3<__H>(self: Unit, state: Hasher, drop0?: (value: __H) => void): undefined {
+export function hash3<__H>(self: Unit, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	return;
 }
-export const impl39 = { hash: <__H>(arg0: Unit, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+export const impl39 = { hash: <__H>(arg0: Unit, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash3(arg0, arg1, drop0);
 } };
 export function summary(self: User): string {
@@ -1059,7 +1073,15 @@ export function transformNumbers(nums: bigint[]): bigint[] {
 		const patternValue2 = parameter2;
 		true && true && (n = patternValue2[1], true);
 		return I128.Mul.mul(I128.cast(n, "i64"), 2n, panicSite9);
-	}), 10));
+	}), 10), void 0, {
+		size: 16,
+		align: 16,
+		copy: true,
+		freeze: true,
+		name: "i128",
+		identity: "498e35633d04ac1843d2a16e7aec7ce6",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 export type Boxed<T> = {
 	0: T;
@@ -1348,7 +1370,15 @@ export function collectionsLab(): [VecDeque<number>, HashSet<string, RandomState
 		1,
 		2,
 		3
-	] satisfies number[]);
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	VecDeque.pushFront(dq, 0);
 	VecDeque.pushBack(dq, 4);
 	let set: HashSet<string, RandomState> = HashSet.new(Str.Hash, Str.PartialEq, {
@@ -1363,7 +1393,8 @@ export function collectionsLab(): [VecDeque<number>, HashSet<string, RandomState
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff"
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashSet<string, RandomState>;
 	loop: for (const item of [
 		"a",
@@ -1386,7 +1417,8 @@ export function collectionsLab(): [VecDeque<number>, HashSet<string, RandomState
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i64)",
-		identity: "b11b939fe053163bfd8cc7b15b932307"
+		identity: "b11b939fe053163bfd8cc7b15b932307",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<string, bigint, RandomState>;
 	loop2: for (const item2 of [
 		["x", 1n] satisfies [string, bigint],
@@ -1559,7 +1591,21 @@ export function main(): undefined {
 		name: Fmt.display("Jakob", Str.Display.fmt),
 		age: 25,
 		balance: { 0: 2500n } satisfies Cents,
-		tags: ["dev", "rust"] satisfies string[],
+		tags: Vec.made(["dev", "rust"] satisfies string[], {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
 		prefs: BTreeMap.from([["theme", "dark"] satisfies [string, string]] satisfies [string, string][], Str.Ord, Str.PartialEq, {
 			size: 48,
 			align: 8,
@@ -1572,7 +1618,8 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "(alloc::string::String, alloc::string::String)",
-			identity: "84efcd552259036f5fe7dd6adaf73d6e"
+			identity: "84efcd552259036f5fe7dd6adaf73d6e",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	} satisfies User;
 	if (!Cmp.gt(U32.PartialOrd, u.age, 18)) {
@@ -1774,7 +1821,15 @@ export function main(): undefined {
 	if (!matched2) {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	const nums: bigint[] = Iter.collectVec(RangeInclusive.new(0n, 20n, I64));
+	const nums: bigint[] = Iter.collectVec(RangeInclusive.new(0n, 20n, I64), void 0, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const tx: bigint[] = transformNumbers(nums);
 	let v12!: Arguments;
 	const args23: [bigint[]] = [tx] satisfies [bigint[]];
@@ -1791,11 +1846,25 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	const words: string[] = [
+	const words: string[] = Vec.made([
 		Fmt.display("ab", Str.Display.fmt),
 		Fmt.display("cd", Str.Display.fmt),
 		Fmt.display("ab", Str.Display.fmt)
-	] satisfies string[];
+	] satisfies string[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const hist: BTreeMap<string, number> = histogram(words);
 	loop: for (const item of Iter.enumerate(BTreeMap.iter(hist))) {
 		const item2: [number, [string, number]] = item;
@@ -2081,7 +2150,21 @@ export function main(): undefined {
 				}]);
 				print(v23);
 			}
-			const users: User[] = [u] satisfies User[];
+			const users: User[] = Vec.made([u] satisfies User[], {
+				size: 112,
+				align: 16,
+				niche: {
+					offset: 16,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::hyper_complex::User",
+				identity: "78feeaebc8d6a90736092dd21e0401c9",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			let v24!: Arguments;
 			const args45: [string] = [Option.unwrapOr(Option.map(first(users, impl41), (u2: User): string => {
 				return Str.Clone.clone(u2.name);
@@ -2144,7 +2227,8 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(u128, fixtures::hyper_complex::User)",
-				identity: "e6baaef0ac9ed0af9ba5a454b9526f5d"
+				identity: "e6baaef0ac9ed0af9ba5a454b9526f5d",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE) satisfies HashMap<bigint, User, RandomState>;
 			HashMap.insert(usersById, Vec.index(users, 0, panicSite16).id, impl25.clone(Vec.index(users, 0, panicSite17)));
 			let v26!: Arguments;

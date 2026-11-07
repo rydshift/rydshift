@@ -2,16 +2,24 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_wrapping.std-locations.ts";
-import { I32, I64, U8, U32, Bool, Fmt, print, Vec, Option, Tuple, RangeInclusive, Iter, Location } from "@rydshift/mirror";
+import { I32, I64, U8, U32, Bool, Fmt, print, Vec, Option, Tuple, RangeInclusive, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/wrapping/src/wrapping_std_methods.rs", 17, 29);
 const panicSite1 = Location.at("fixtures/wrapping/src/wrapping_std_methods.rs", 18, 29);
 function values(): number[] {
-	return [
+	return Vec.made([
 		2147483647,
 		2147483647,
 		3
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 export function main(): undefined {
 	let v!: Arguments;

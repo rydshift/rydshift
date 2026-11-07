@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Str, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, RangeInclusive, Duration, Never, VecDeque, ExitCode, Iter, Location, Cow } from "@rydshift/mirror";
+import { Isize, U8, Usize, Str, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, RangeInclusive, Duration, Never, Discriminant, VecDeque, ExitCode, Iter, Location, Cow } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/std_coverage.rs", 51, 5);
 function bytes(cow: Cow<number[], number[]>): [number, number[]] {
@@ -17,9 +17,25 @@ function totalResults(durations: Result<Duration, string>[]): Result<Duration, s
 	return Duration.sumOk(Vec.intoIter(durations));
 }
 export function main(): undefined {
-	let deque: VecDeque<number> = Iter.collectVecDeque(RangeInclusive.new(1, 6, U8));
+	let deque: VecDeque<number> = Iter.collectVecDeque(RangeInclusive.new(1, 6, U8), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const back: VecDeque<number> = VecDeque.splitOff(deque, 4);
-	let other: VecDeque<number> = VecDeque.from([9, 8] satisfies number[]);
+	let other: VecDeque<number> = VecDeque.from([9, 8] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	VecDeque.append(deque, other);
 	let v!: Arguments;
 	const args: [VecDeque<number>, VecDeque<number>, VecDeque<number>, VecDeque<number>] = [
@@ -250,14 +266,36 @@ export function main(): undefined {
 	]);
 	print(v4);
 	let v5!: string[];
-	v5 = Vec.new() satisfies string[];
+	v5 = Vec.made(Vec.new(), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies string[];
 	const built: string[] = v5;
 	let v6!: string;
 	v6 = "";
 	const named: string = v6;
 	let cleared: number[][] = Array.from({ length: 3 }, (): number[] => {
 		let v7!: number[];
-		v7 = Vec.new() satisfies number[];
+		v7 = Vec.made(Vec.new(), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[];
 		return v7;
 	});
 	Vec.push(Vec.index(cleared, 1, panicSite0), 7);
@@ -314,7 +352,47 @@ export function main(): undefined {
 	]);
 	print(v8);
 	let v9!: Arguments;
-	const args11: [Option<Duration>, Option<Duration>] = [total([some(Duration.fromMillis(1500n)), some(Duration.fromSecs(2n))] satisfies Option<Duration>[]), total([some(Duration.fromSecs(1n)), null] satisfies Option<Duration>[])] satisfies [Option<Duration>, Option<Duration>];
+	const args11: [Option<Duration>, Option<Duration>] = [total(Vec.made([some(Duration.fromMillis(1500n)), some(Duration.fromSecs(2n))] satisfies Option<Duration>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 4,
+			start: 4294967295n,
+			end: 999999999n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::option::Option<core::time::Duration>",
+		identity: "a8f16deeaf098d64587778a7863d926f",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	})), total(Vec.made([some(Duration.fromSecs(1n)), null] satisfies Option<Duration>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 4,
+			start: 4294967295n,
+			end: 999999999n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::option::Option<core::time::Duration>",
+		identity: "a8f16deeaf098d64587778a7863d926f",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	}))] satisfies [Option<Duration>, Option<Duration>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Duration.Debug).fmt), Fmt.arg(args11[1], Option.Debug(Duration.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",
@@ -343,7 +421,47 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args13: [Result<Duration, string>, Result<Duration, string>] = [totalResults([ok(Duration.fromNanos(5n)), ok(Duration.fromNanos(7n))] satisfies Result<Duration, string>[]), totalResults([ok(Duration.ZERO), err("late")] satisfies Result<Duration, string>[])] satisfies [Result<Duration, string>, Result<Duration, string>];
+	const args13: [Result<Duration, string>, Result<Duration, string>] = [totalResults(Vec.made([ok(Duration.fromNanos(5n)), ok(Duration.fromNanos(7n))] satisfies Result<Duration, string>[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 18446744073709551615n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "core::result::Result<core::time::Duration, alloc::string::String>",
+		identity: "78b381c98d6cb407780c5af15adf5f02",
+		discriminant: Discriminant.reader([{
+			name: "Ok",
+			value: 0
+		}, {
+			name: "Err",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	})), totalResults(Vec.made([ok(Duration.ZERO), err("late")] satisfies Result<Duration, string>[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 18446744073709551615n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "core::result::Result<core::time::Duration, alloc::string::String>",
+		identity: "78b381c98d6cb407780c5af15adf5f02",
+		discriminant: Discriminant.reader([{
+			name: "Ok",
+			value: 0
+		}, {
+			name: "Err",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	}))] satisfies [Result<Duration, string>, Result<Duration, string>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(Duration.Debug, Str.Debug).fmt), Fmt.arg(args13[1], Result.Debug(Duration.Debug, Str.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"",
@@ -381,7 +499,15 @@ export function main(): undefined {
 		] satisfies number[]
 	}), bytes({
 		tag: "Owned",
-		0: [4, 5] satisfies number[]
+		0: Vec.made([4, 5] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
 	})] satisfies [[number, number[]], [number, number[]]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[number, number[]]>([Usize.Debug, Vec.Debug(U8.Debug)]).fmt), Fmt.arg(args15[1], Tuple.Debug<[number, number[]]>([Usize.Debug, Vec.Debug(U8.Debug)]).fmt)] satisfies Argument[];
 	v11 = Fmt.compose([
@@ -413,11 +539,39 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseSplitPastTheEnd(): undefined {
-	let deque: VecDeque<number> = VecDeque.from([1, 2] satisfies number[]);
+	let deque: VecDeque<number> = VecDeque.from([1, 2] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	VecDeque.splitOff(deque, 3);
 	return;
 }
 export function panicCaseDurationSumOverflow(): undefined {
-	total([some(Duration.MAX), some(Duration.fromSecs(1n))] satisfies Option<Duration>[]);
+	total(Vec.made([some(Duration.MAX), some(Duration.fromSecs(1n))] satisfies Option<Duration>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 4,
+			start: 4294967295n,
+			end: 999999999n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::option::Option<core::time::Duration>",
+		identity: "a8f16deeaf098d64587778a7863d926f",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	}));
 	return;
 }

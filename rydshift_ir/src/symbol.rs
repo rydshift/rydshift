@@ -74,9 +74,9 @@ pub enum CallerLocation {
     /// A site of the standard library's own, which reports where Rust's does: a check inside the
     /// library that the IR writes in the program, as `NonZero`'s negation calls the integer's.
     Std(StdPanicSite),
-    /// A `#[track_caller]` function as a value, which Rust locates by how the value is called: a
-    /// back end that reports locations refuses it.
-    Unlocated,
+    /// A `#[track_caller]` function reified through a shim whose definition Rust reports. A back
+    /// end may refuse the shim while retaining its location for one that can express it.
+    Unlocated { definition: PanicLocation },
 }
 
 /// A panic raised inside the standard library rather than at a tracked caller.

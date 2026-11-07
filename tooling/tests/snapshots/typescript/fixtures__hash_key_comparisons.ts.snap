@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Bool, Str, Fmt, print, Option, HashMap, HashSet, Location } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, Fmt, print, Option, Discriminant, HashMap, HashSet, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Hasher, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/hash_key_comparisons.rs", 41, 5);
 type Key = {
@@ -44,11 +44,11 @@ export function eq(self: Key, other: Key): boolean {
 export const impl0 = { eq: (arg0: Key, arg1: Key) => {
 	return eq(arg0, arg1);
 } };
-export function hash<H>(self: Key, state: Hasher, drop0?: (value: H) => void): undefined {
+export function hash<H>(self: Key, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	U8.Hash.hash(self.value, state);
 	return;
 }
-export const impl2 = { hash: <H>(arg0: Key, arg1: Hasher, drop0?: (value: H) => void): undefined => {
+export const impl2 = { hash: <H>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
 function key(label: string): Key {
@@ -70,7 +70,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hash_key_comparisons::Key, i32)",
-		identity: "210d2de6b77a3d23a7f7dd9a0b773e16"
+		identity: "210d2de6b77a3d23a7f7dd9a0b773e16",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<Key, number, RandomState>;
 	HashMap.insert(map, key("stored"), 10);
 	print(Fmt.compose(["insert\n"], [], []));
@@ -152,7 +153,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::hash_key_comparisons::Key",
-		identity: "18c73f0683bc5acee627c6294dacd65a"
+		identity: "18c73f0683bc5acee627c6294dacd65a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashSet<Key, RandomState>;
 	HashSet.insert(set, key("member"));
 	print(Fmt.compose(["set\n"], [], []));

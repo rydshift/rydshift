@@ -2,13 +2,27 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Usize, Bool, Char, Str, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, BTreeMap, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, Bool, Char, Str, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, Discriminant, BTreeMap, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/ordered_ranges.rs", 31, 55);
 const panicSite1 = Location.at("fixtures/src/ordered_ranges.rs", 44, 52);
 function charRanges(): undefined {
 	const letters: string = Iter.collectString(RangeInclusive.chars("a", "e"));
-	const backwards: string[] = Iter.collectVec(Iter.rev(Range.chars("a", "e")));
+	const backwards: string[] = Iter.collectVec(Iter.rev(Range.chars("a", "e")), void 0, {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v!: Arguments;
 	const args: [string, string[]] = [letters, backwards] satisfies [string, string[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
@@ -124,7 +138,21 @@ function charRanges(): undefined {
 		BTreeMap.insert(ages, name, age);
 	}
 	let v4!: Arguments;
-	const args7: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, Range.bounds("b", "d"), RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialEq(Str.PartialEq)))] satisfies [[string, number][]];
+	const args7: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, Range.bounds("b", "d"), RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialEq(Str.PartialEq)), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&&str, &i32)",
+		identity: "6e00143842fb067166e88c145b5be2d1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[string, number][]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, I32.Debug])).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["range = ", "\n"], args8, [{
 		arg: 0,
@@ -139,7 +167,21 @@ function charRanges(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, RangeFrom.bounds("cy"), RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialEq(Str.PartialEq)))] satisfies [[string, number][]];
+	const args9: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, RangeFrom.bounds("cy"), RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialEq(Str.PartialEq)), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&&str, &i32)",
+		identity: "6e00143842fb067166e88c145b5be2d1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[string, number][]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, I32.Debug])).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["from = ", "\n"], args10, [{
 		arg: 0,
@@ -154,7 +196,21 @@ function charRanges(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, RangeToInclusive.new("bob"), RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialEq(Str.PartialEq)))] satisfies [[string, number][]];
+	const args11: [[string, number][]] = [Iter.collectVec(BTreeMap.range(ages, RangeToInclusive.new("bob"), RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialEq(Str.PartialEq)), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&&str, &i32)",
+		identity: "6e00143842fb067166e88c145b5be2d1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[string, number][]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, I32.Debug])).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["to = ", "\n"], args12, [{
 		arg: 0,
@@ -246,7 +302,21 @@ function bounds(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const astral: string[] = Iter.collectVec(RangeInclusive.chars("￿", "𐀁"));
+	const astral: string[] = Iter.collectVec(RangeInclusive.chars("￿", "𐀁"), void 0, {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v3!: Arguments;
 	const args5: [boolean, string[]] = [RangeInclusive.containsWith(RangeInclusive.chars("￿", "𐀁"), "𐀀", Char.PartialOrd), astral] satisfies [boolean, string[]];
 	const args6: Argument[] = [Fmt.arg(args5[1], Vec.Debug(Char.Debug).fmt), Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
@@ -278,7 +348,15 @@ function bounds(): undefined {
 	print(v3);
 	const gap: number[] = Iter.collectVec(Iter.map(RangeInclusive.chars("퟾", ""), (scalar: string): number => {
 		return U32.cast(scalar, "char");
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v4!: Arguments;
 	const args7: [number[]] = [gap] satisfies [number[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];

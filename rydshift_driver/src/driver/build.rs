@@ -8,14 +8,16 @@ use serde::Deserialize;
 
 use super::back_end::{CAPABILITIES_ENV, PLUGIN_ENV, Plugin};
 use super::config::Config;
+use super::link::{Reach, read_reach};
 use super::registry::Generator;
 use super::tool::platforms_written;
 use super::toolchain::Toolchain;
 use super::{
     ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OPT_IN_ENV, OUT_ENV, PACKAGE_ENV,
-    PACKAGED_ENV, REACH_ENV, TRANSLATION_ENV, back_end, dependencies, freshness, island, packaging,
-    registry,
+    PACKAGED_ENV, REACH_ENV, STRING_CAPACITY_ENV, TRANSLATION_ENV, back_end, dependencies,
+    freshness, island, packaging, registry,
 };
+use rydshift_ir::capacity::StringCapacity;
 
 /// The parts of `cargo metadata` the build reads. Cargo adds fields over time, so unknown ones
 /// are ignored on purpose.
@@ -271,60 +273,83 @@ pub(super) fn build(
         common.push(manifest_path.display().to_string());
     }
     // Always re-analyze the package so its output is regenerated.
-    let clean = toolchain
-        .cargo()
-        .arg("clean")
-        .args(&common)
-        .args(["--target", host])
-        .status()
-        .map_err(|error| format!("cannot run cargo clean: {error}"))?;
-    if !clean.success() {
-        return Err("`cargo clean` failed".to_string());
-    }
-    // A dependency's IR is kept for as long as cargo keeps the dependency.
-    for directory in [&manifests, &reach] {
-        match std::fs::remove_dir_all(directory) {
+    let analyse = |string_capacity: Option<StringCapacity>| -> Result<bool, String> {
+        let clean = toolchain
+            .cargo()
+            .arg("clean")
+            .args(&common)
+            .args(["--target", host])
+            .status()
+            .map_err(|error| format!("cannot run cargo clean: {error}"))?;
+        if !clean.success() {
+            return Err("`cargo clean` failed".to_string());
+        }
+        // A dependency's IR is kept for as long as cargo keeps the dependency.
+        for directory in [&manifests, &reach] {
+            match std::fs::remove_dir_all(directory) {
+                Ok(()) => {}
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                Err(error) => {
+                    return Err(format!("cannot empty {}: {error}", directory.display()));
+                }
+            }
+        }
+        match std::fs::remove_file(&packaged) {
             Ok(()) => {}
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-            Err(error) => return Err(format!("cannot empty {}: {error}", directory.display())),
+            Err(error) => return Err(format!("cannot remove {}: {error}", packaged.display())),
         }
-    }
-    match std::fs::remove_file(&packaged) {
-        Ok(()) => {}
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-        Err(error) => return Err(format!("cannot remove {}: {error}", packaged.display())),
-    }
-    let mut check = toolchain.cargo();
-    check
-        .arg("check")
-        .args(&common)
-        .args(&features)
-        .args(["--target", host])
-        .env("RUSTC_WRAPPER", &exe)
-        .env_remove("RUSTC_WORKSPACE_WRAPPER")
-        .env(OUT_ENV, &out)
-        .env(PACKAGE_ENV, &package)
-        .env(MANIFESTS_ENV, &manifests)
-        .env(LINKS_ENV, &links)
-        .env(REACH_ENV, &reach)
-        .env(ISLANDS_ENV, &forced)
-        .env(TRANSLATION_ENV, &translation_json)
-        .env(PLUGIN_ENV, plugin.path())
-        .env(CAPABILITIES_ENV, &capabilities_json)
-        .env_remove(ISLAND_ENV);
-    match islands {
-        Islands::Enabled => check.env(OPT_IN_ENV, "1"),
-        Islands::Disabled => check.env_remove(OPT_IN_ENV),
+        let mut check = toolchain.cargo();
+        check
+            .arg("check")
+            .args(&common)
+            .args(&features)
+            .args(["--target", host])
+            .env("RUSTC_WRAPPER", &exe)
+            .env_remove("RUSTC_WORKSPACE_WRAPPER")
+            .env(OUT_ENV, &out)
+            .env(PACKAGE_ENV, &package)
+            .env(MANIFESTS_ENV, &manifests)
+            .env(LINKS_ENV, &links)
+            .env(REACH_ENV, &reach)
+            .env(ISLANDS_ENV, &forced)
+            .env(TRANSLATION_ENV, &translation_json)
+            .env(PLUGIN_ENV, plugin.path())
+            .env(CAPABILITIES_ENV, &capabilities_json)
+            .env_remove(ISLAND_ENV);
+        match islands {
+            Islands::Enabled => check.env(OPT_IN_ENV, "1"),
+            Islands::Disabled => check.env_remove(OPT_IN_ENV),
+        };
+        match purpose {
+            Purpose::Generate => check.env_remove(PACKAGED_ENV),
+            // Only the library is packaged: a binary is not something to import.
+            Purpose::Package { .. } => check.arg("--lib").env(PACKAGED_ENV, &packaged),
+        };
+        match string_capacity {
+            Some(StringCapacity::Observed) => check.env(STRING_CAPACITY_ENV, "observed"),
+            Some(StringCapacity::Unobserved) | None => check.env_remove(STRING_CAPACITY_ENV),
+        };
+        let status = check
+            .status()
+            .map_err(|error| format!("cannot run cargo check: {error}"))?;
+        Ok(status.success())
     };
-    match purpose {
-        Purpose::Generate => check.env_remove(PACKAGED_ENV),
-        // Only the library is packaged: a binary is not something to import.
-        Purpose::Package { .. } => check.arg("--lib").env(PACKAGED_ENV, &packaged),
-    };
-    let status = check
-        .status()
-        .map_err(|error| format!("cannot run cargo check: {error}"))?;
-    if !status.success() {
+    // What the environment decides, as a test builds a program as one that reads a string's
+    // capacity, holds for every crate.
+    let decided = std::env::var_os(STRING_CAPACITY_ENV).map(|_| StringCapacity::Observed);
+    if !analyse(decided)? {
+        return Ok(ExitCode::FAILURE);
+    }
+    // A crate of the package that reads a string's capacity decides it for every crate of the
+    // program; one analysed before it, which could not see it, is analysed again knowing it.
+    let reaches = read_reach(&reach)?;
+    let program = program_string_capacity(&reaches);
+    if reaches
+        .iter()
+        .any(|crate_reach| crate_reach.string_capacity != program)
+        && !analyse(Some(program))?
+    {
         return Ok(ExitCode::FAILURE);
     }
     freshness::keep(&target_dir, &stamp)?;
@@ -381,6 +406,15 @@ pub(super) fn build(
     };
     island::program::build_islands(&cargo, &manifests, &out, &dependency_islands)?;
     Ok(ExitCode::SUCCESS)
+}
+
+/// What a program of the package's crates decides of strings' capacity.
+fn program_string_capacity(reaches: &[Reach]) -> StringCapacity {
+    reaches
+        .iter()
+        .fold(StringCapacity::Unobserved, |decided, crate_reach| {
+            decided.with(crate_reach.string_capacity)
+        })
 }
 
 #[cfg(test)]

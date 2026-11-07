@@ -12,14 +12,14 @@ use rydshift_ir::types::{ArrayLength, IntType, Type};
 
 use super::super::js::Param as JsParam;
 use super::super::names::Positional;
+use super::super::runtime::atomic::AtomicOrderingMember;
 use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::fmt::FmtMethod;
 use super::super::runtime::format_spec::AlignmentName;
 use super::super::runtime::javascript::{AdtField, ArrayMember, JavaScriptGlobal};
 use super::super::runtime::ordering::OrderingMember;
 use super::super::runtime::records::AssertKind;
-use super::super::runtime::{RangeMethod, RuntimeValue};
-use super::super::untranslated::Untranslated;
+use super::super::runtime::{RangeMethod, RuntimeValue, StrMethod};
 use super::super::{TsCodegen, index_number};
 use super::construction::AdtLiteral;
 
@@ -245,16 +245,19 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::Alignment(_)
                     | StdConstructor::EntryOccupied(_)
                     | StdConstructor::EntryVacant(_)
-                    | StdConstructor::AtomicOrdering(_) => {
+                    | StdConstructor::AtomicOrdering(_)
+                    | StdConstructor::IoErrorKind(_) => {
                         return self
                             .rejected(span, "rydshift: non-Ordering constructor used as Ordering");
                     }
                 };
                 self.runtime_member(RuntimeValue::Ordering, member.as_str())
             }
-            StdConstructor::AtomicOrdering(_) => {
-                self.reject_untranslated(Untranslated::Atomics, span)
-            }
+            StdConstructor::AtomicOrdering(ordering) => self.runtime_member(
+                RuntimeValue::AtomicOrdering,
+                AtomicOrderingMember::of(*ordering).as_str(),
+            ),
+            StdConstructor::IoErrorKind(kind) => js.string(kind.name()),
             StdConstructor::Alignment(align) => js.string(AlignmentName::of(*align).as_str()),
             StdConstructor::AssertEq => js.string(AssertKind::Eq.as_str()),
             StdConstructor::AssertNe => js.string(AssertKind::Ne.as_str()),
@@ -289,6 +292,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::FmtError, FmtMethod::Error.as_str()),
                 [],
             ),
+            // A `Cow` of `str` held as an object is the string `into_owned` makes: a borrowed
+            // one's has room for exactly its text.
+            StdConstructor::Tagged(TaggedVariant::CowBorrowed)
+                if matches!(ty, Type::Std(StdType::String, _)) && self.holds_string_objects() =>
+            {
+                match values.into_iter().next() {
+                    Some(text) => js.call(
+                        self.runtime_member(RuntimeValue::RustString, StrMethod::From.as_str()),
+                        [text],
+                    ),
+                    None => self.rejected(span, "rydshift: a tagged variant without its value"),
+                }
+            }
             // A `Cow` of `str` is its text, borrowed or owned alike.
             StdConstructor::Tagged(TaggedVariant::CowBorrowed | TaggedVariant::CowOwned)
                 if matches!(ty, Type::Std(StdType::String, _)) =>

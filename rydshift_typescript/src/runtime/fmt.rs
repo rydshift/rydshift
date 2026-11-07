@@ -28,6 +28,10 @@ pub enum FmtMethod {
     DebugTupleFieldsFinish,
     AssertFailed,
     OkUnit,
+    /// `format!` into a `String` held as an object, of the `RustString` namespace.
+    Format,
+    /// `to_string`, as the standard library specializes it, of the `RustString` namespace.
+    ToString,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

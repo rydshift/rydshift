@@ -59,7 +59,7 @@ function made<K, V, S>(
   layout: SortLayout | undefined,
   group: Group,
 ): HashMap<K, V, S> {
-  const size = layout?.size;
+  const size = layout === undefined ? undefined : Number(layout.size);
   let store: Store<K, V>;
   if (build.random === true) {
     const buckets = capacity === 0 ? 1 : capacityToBuckets(capacity, group, size);

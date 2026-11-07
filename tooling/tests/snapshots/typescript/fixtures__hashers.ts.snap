@@ -2,14 +2,28 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, Isize, U8, U16, U32, U64, Bool, Char, Str, Fmt, format, print, Vec, some, ok, panicLiteral, Option, Result, Tuple, deref, Ordering, RangeFull, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
+import { I8, Isize, U8, U16, U32, U64, Bool, Char, Str, Fmt, format, print, Vec, some, ok, panicLiteral, Option, Result, Tuple, deref, Ordering, RangeFull, Discriminant, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/hashers.rs", 73, 44);
 type Recorder = {
 	0: string[];
 };
 export function default_(): Recorder {
-	return { 0: Vec.Default<string>().default() satisfies string[] } satisfies Recorder;
+	return { 0: Vec.Default<string>({
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).default() satisfies string[] } satisfies Recorder;
 }
 export const impl0 = { default: () => {
 	return default_();
@@ -75,12 +89,12 @@ type Point = {
 	y: number;
 	label: string;
 };
-export function hash<__H>(self: Point, state: Hasher, drop0?: (value: __H) => void): undefined {
+export function hash<__H>(self: Point, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	U32.Hash.hash(self.x, state);
 	I8.Hash.hash(self.y, state);
 	return Str.Hash.hash(self.label, state);
 }
-export const impl2 = { hash: <__H>(arg0: Point, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+export const impl2 = { hash: <__H>(arg0: Point, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
 type Shape = {
@@ -93,7 +107,7 @@ type Shape = {
 	readonly tag: "Named";
 	name: string;
 };
-export function hash2<__H>(self: Shape, state: Hasher, drop0?: (value: __H) => void): undefined {
+export function hash2<__H>(self: Shape, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	const enum_: Shape = self;
 	Isize.Hash.hash(enum_.tag === "Dot" ? 0 : enum_.tag === "Line" ? 1 : 2, state);
 	let matched: boolean = false;
@@ -115,7 +129,7 @@ export function hash2<__H>(self: Shape, state: Hasher, drop0?: (value: __H) => v
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl3 = { hash: <__H>(arg0: Shape, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+export const impl3 = { hash: <__H>(arg0: Shape, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash2(arg0, arg1, drop0);
 } };
 export function recorded<T>(value: T, dictionary1: {
@@ -125,7 +139,7 @@ export function recorded<T>(value: T, dictionary1: {
 	dictionary1.hash(value, Hasher.of(recorder, impl1));
 	return [finish(recorder), recorder[0]] satisfies [bigint, string[]];
 }
-function fed<H>(hasher: Hasher, drop0?: (value: H) => void): bigint {
+function fed<H>(hasher: Hasher, drop0?: (value: Hasher) => void): bigint {
 	Hasher.writeU8(hasher, 1);
 	Hasher.writeUsize(hasher, 2);
 	Hasher.writeI32(hasher, -3);
@@ -247,7 +261,15 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [[bigint, string[]]] = [recorded<number[]>([7, 8] satisfies number[], Vec.Hash(U8.Hash))] satisfies [[bigint, string[]]];
+	const args13: [[bigint, string[]]] = [recorded<number[]>(Vec.made([7, 8] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.Hash(U8.Hash))] satisfies [[bigint, string[]]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[bigint, string[]]>([U64.Debug, Vec.Debug(Str.Debug)]).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -374,7 +396,21 @@ export function main(): undefined {
 	}]);
 	print(v14);
 	let v15!: Arguments;
-	const args29: [[bigint, string[]]] = [recorded<string[]>(["a", "b"] satisfies string[], Vec.Hash(Char.Hash))] satisfies [[bigint, string[]]];
+	const args29: [[bigint, string[]]] = [recorded<string[]>(Vec.made(["a", "b"] satisfies string[], {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.Hash(Char.Hash))] satisfies [[bigint, string[]]];
 	const args30: Argument[] = [Fmt.arg(args29[0], Tuple.Debug<[bigint, string[]]>([U64.Debug, Vec.Debug(Str.Debug)]).fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["", "\n"], args30, [{
 		arg: 0,
@@ -520,11 +556,19 @@ export function main(): undefined {
 	}]);
 	print(v20);
 	let v21!: Arguments;
-	const args41: [bigint, bigint] = [sipped<number[]>([
+	const args41: [bigint, bigint] = [sipped<number[]>(Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[], Vec.Hash(U32.Hash)), sipped<Option<string>>(some("c"), Option.Hash(Char.Hash))] satisfies [bigint, bigint];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.Hash(U32.Hash)), sipped<Option<string>>(some("c"), Option.Hash(Char.Hash))] satisfies [bigint, bigint];
 	const args42: Argument[] = [Fmt.arg(args41[0], U64.Display.fmt), Fmt.arg(args41[1], U64.Display.fmt)] satisfies Argument[];
 	v21 = Fmt.compose([
 		"",

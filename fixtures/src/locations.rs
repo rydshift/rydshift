@@ -77,6 +77,30 @@ pub fn panic_case_track_caller_function_pointer() {
     called();
 }
 
+pub fn panic_case_track_caller_held_function() {
+    let called = tracked_leaf;
+    called();
+}
+
+trait TrackedValueMethod {
+    #[track_caller]
+    fn tracked_value(&self);
+}
+
+struct TrackedValue;
+
+impl TrackedValueMethod for TrackedValue {
+    #[track_caller]
+    fn tracked_value(&self) {
+        tracked_leaf();
+    }
+}
+
+pub fn panic_case_track_caller_trait_method_value() {
+    let called = <TrackedValue as TrackedValueMethod>::tracked_value;
+    called(&TrackedValue);
+}
+
 #[track_caller]
 fn tracked_with_closure() {
     let closure = || panic!("closure in tracked function");

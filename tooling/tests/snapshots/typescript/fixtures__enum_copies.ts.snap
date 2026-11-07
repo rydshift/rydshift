@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I64, Isize, U8, Str, Fmt, Formatter, print, Vec, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, Unit, ref, RefRecord, Ordering, Location } from "@rydshift/mirror";
+import { I32, I64, Isize, U8, Str, Fmt, Formatter, print, Vec, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, Unit, ref, RefRecord, Ordering, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/enum_copies.rs", 112, 5);
 const panicSite1 = Location.at("fixtures/src/enum_copies.rs", 121, 26);
@@ -800,7 +800,7 @@ function pick<T>(items: Option<T>[], index: number, dictionary1: {
 	return copy === null ? null : some(dictionary1.clone(unwrapSome(copy) as T));
 }
 export function indexedCopies(): undefined {
-	const slots: Slot[] = [
+	const slots: Slot[] = Vec.made([
 		({
 			tag: "Holding",
 			0: some({
@@ -820,7 +820,34 @@ export function indexedCopies(): undefined {
 			} satisfies Point
 		} satisfies Slot) as Slot,
 		({ tag: "Empty" } satisfies Slot) as Slot
-	] satisfies Slot[];
+	] satisfies Slot[], {
+		size: 20,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 2n
+		},
+		copy: true,
+		freeze: true,
+		name: "fixtures::enum_copies::Slot",
+		identity: "ed0bf5bee72d2a41e274359d1517f40c",
+		discriminant: Discriminant.reader([
+			{
+				name: "Empty",
+				value: 0
+			},
+			{
+				name: "Holding",
+				value: 1
+			},
+			{
+				name: "Pair",
+				value: 2
+			}
+		], Isize.Debug, Isize.Hash)
+	});
 	const copyEnum: Slot = Vec.index(slots, 0, panicSite1);
 	let first: Slot = copyEnum.tag === "Empty" ? { tag: "Empty" } satisfies Slot : copyEnum.tag === "Holding" ? function(): Slot {
 		const copy3: Option<Point> = (copyEnum as {

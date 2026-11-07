@@ -16,6 +16,7 @@ import {
 	type PayloadObject,
 } from "../src/lang/unwind.ts";
 import type { Result } from "../src/result/index.ts";
+import { atMainThreadEnd, endPanickedMainThread } from "../src/process/main-thread-end.ts";
 
 const IDENTITIES = { literal: "a".repeat(32), formatted: "b".repeat(32) };
 /** Where the panics these tests begin are said to begin. */
@@ -92,5 +93,20 @@ describe("AssertUnwindSafe", () => {
 		DebugAssertUnwindSafe(NumberDebug).fmt(new AssertUnwindSafe(9), formatter);
 		expect(toStringFormatter(formatter)).toBe("AssertUnwindSafe(9)");
 		expect(DefaultAssertUnwindSafe({ default: () => 0 }).default()[0]).toBe(0);
+	});
+});
+
+describe("a panic that ends the main thread", () => {
+	it("drops its payload, then the main thread's values", () => {
+		const ended: string[] = [];
+		atMainThreadEnd(() => {
+			ended.push("thread local");
+		});
+		try {
+			panicAny(8, NUMBER, IDENTITIES, HERE, (value: number) => ended.push(`payload ${String(value)}`));
+		} catch (error: unknown) {
+			endPanickedMainThread(error);
+		}
+		expect(ended).toEqual(["payload 8", "thread local"]);
 	});
 });

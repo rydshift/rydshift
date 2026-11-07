@@ -9,12 +9,11 @@ use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
-use super::super::super::runtime::methods::DiscriminantMember;
 use super::super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::vec::VecMethod;
 use super::super::super::runtime::{FutureMethod, RuntimeValue};
-use crate::decisions::IntegerHolding;
+use crate::decisions::{StringHolding, TsProgram};
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn fixed_trait_record(
@@ -37,24 +36,19 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return self.future_record(arguments);
         }
-        // A discriminant has the records of the integer it is, and a `Debug` that names it.
-        if let Type::Std(StdType::Discriminant, arguments) = ty.peel_references() {
-            let int = arguments
-                .first()
-                .and_then(|held| self.discriminant_type(held))?;
-            let namespace = RuntimeValue::of_int(int, self.program.integers);
-            if member == TraitRecordMember::Debug {
-                return Some(self.js.call(
-                    self.runtime_member(
-                        RuntimeValue::Discriminant,
-                        DiscriminantMember::DebugOf.as_str(),
-                    ),
-                    [self.runtime_member(namespace, member.as_str())],
-                ));
-            }
-            return Some(self.runtime_member(namespace, member.as_str()));
+        if matches!(ty.peel_references(), Type::Std(StdType::Discriminant, _)) {
+            return Some(self.runtime_member(RuntimeValue::Discriminant, member.as_str()));
         }
-        Some(self.runtime_member(fixed_namespace(ty, self.program.integers)?, member.as_str()))
+        if matches!(ty.peel_references(), Type::Std(StdType::IoErrorKind, _)) {
+            return Some(match member {
+                TraitRecordMember::Debug => self.runtime_member(RuntimeValue::Io, "ErrorKindDebug"),
+                TraitRecordMember::Display => {
+                    self.runtime_member(RuntimeValue::Io, "ErrorKindDisplay")
+                }
+                _ => self.runtime_member(RuntimeValue::Str, member.as_str()),
+            });
+        }
+        Some(self.runtime_member(fixed_namespace(ty, self.program)?, member.as_str()))
     }
 
     fn future_record(&self, arguments: &[Type]) -> Option<JsExpression<'a>> {
@@ -143,6 +137,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | TraitRecordMember::Any
             | TraitRecordMember::FmtWrite
             | TraitRecordMember::BuildHasher
+            | TraitRecordMember::Hasher
             | TraitRecordMember::Sub
             | TraitRecordMember::Div
             | TraitRecordMember::BitAnd
@@ -226,7 +221,8 @@ impl<'a> TsCodegen<'_, 'a> {
 
 /// The runtime namespace that holds the records of a type that takes none from its parts: a
 /// primitive, text, or a standard type the runtime models as a class of its own.
-pub(crate) fn fixed_namespace(ty: &Type, holding: IntegerHolding) -> Option<RuntimeValue> {
+pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeValue> {
+    let holding = program.integers;
     Some(match ty.peel_references() {
         Type::Int(int) => RuntimeValue::of_int(*int, holding),
         // A `NonZero`, a `Wrapping` and a `Saturating` are the integer they hold, whose records
@@ -239,11 +235,15 @@ pub(crate) fn fixed_namespace(ty: &Type, holding: IntegerHolding) -> Option<Runt
         Type::Float(float) => RuntimeValue::of_float(*float),
         Type::Bool => RuntimeValue::Bool,
         Type::Char => RuntimeValue::Char,
+        Type::Std(StdType::String, _) if program.string_holding == StringHolding::Object => {
+            RuntimeValue::RustString
+        }
         Type::Str | Type::Std(StdType::String, _) => RuntimeValue::Str,
         // A `TypeId` is its hash written as hex digits, ordered, hashed and written as Rust's.
         Type::Std(StdType::TypeId, _) => RuntimeValue::TypeId,
         Type::Unit => RuntimeValue::Unit,
         Type::Std(StdType::Ordering, _) => RuntimeValue::Ordering,
+        Type::Std(StdType::AtomicOrdering, _) => RuntimeValue::AtomicOrdering,
         Type::Std(StdType::RangeFull, _) => RuntimeValue::RangeFull,
         Type::Std(StdType::DefaultHasher, _) => RuntimeValue::DefaultHasher,
         Type::Std(StdType::RandomState, _) => RuntimeValue::RandomState,
@@ -268,6 +268,7 @@ pub(crate) fn fixed_namespace(ty: &Type, holding: IntegerHolding) -> Option<Runt
         Type::Std(StdType::Instant, _) => RuntimeValue::Instant,
         Type::Std(StdType::SystemTime, _) => RuntimeValue::SystemTime,
         Type::Std(StdType::SystemTimeError, _) => RuntimeValue::SystemTimeError,
+        Type::Std(StdType::IoError, _) => RuntimeValue::Io,
         Type::Std(StdType::CharToLowercase, _) => RuntimeValue::ToLowercase,
         Type::Std(StdType::CharToUppercase, _) => RuntimeValue::ToUppercase,
         Type::Std(StdType::ExitCode, _) => RuntimeValue::ExitCode,

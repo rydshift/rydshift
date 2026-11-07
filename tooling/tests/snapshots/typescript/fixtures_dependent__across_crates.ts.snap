@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_dependent.std-locations.ts";
-import { I32, U8, U32, F64, Char, Str, Fmt, format, print, Vec, some, unwinding, continued, continueUnwinding, Option, Tuple, Iter, Layouts } from "@rydshift/mirror";
+import { I32, U8, U32, F64, Char, Str, Fmt, format, print, Vec, some, unwinding, continued, continueUnwinding, Option, Tuple, Discriminant, Iter, Layouts } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, SortLayout, ArrayIter, Location } from "@rydshift/mirror";
 import { GREETING, drop, shout, largest, ranked, checkedDivide, Counter } from "./deps/fixtures_dependency_base-0.1.0/index.ts";
 import { Shape, impl1 as impl1_2 } from "./deps/fixtures_dependency_base-0.1.0/shapes.ts";
@@ -151,7 +151,7 @@ function rankedMarked<T>(items: T[], dictionary1: {
 			}
 			return ranked<[T, string]>(Iter.collectVec(Iter.map(held, s), (value: [T, string]): void => {
 				dropGlue0(value, drop0);
-			}), Tuple.Ord<[T, string]>([dictionary1, Char.Ord]), Tuple.PartialOrd<[T, string]>([dictionary2, Char.PartialOrd]), Tuple.PartialEq<[T, string]>([dictionary3, Char.PartialEq]), Layouts.tuple([layout0, {
+			}, Layouts.tuple([layout0, {
 				size: 4,
 				align: 4,
 				niche: {
@@ -163,7 +163,22 @@ function rankedMarked<T>(items: T[], dictionary1: {
 				copy: true,
 				freeze: true,
 				name: "char",
-				identity: "e866b71937db8ff78d5e938f3bd33ce0"
+				identity: "e866b71937db8ff78d5e938f3bd33ce0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}])), Tuple.Ord<[T, string]>([dictionary1, Char.Ord]), Tuple.PartialOrd<[T, string]>([dictionary2, Char.PartialOrd]), Tuple.PartialEq<[T, string]>([dictionary3, Char.PartialEq]), Layouts.tuple([layout0, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				name: "char",
+				identity: "e866b71937db8ff78d5e938f3bd33ce0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}]), (value: [T, string]): void => {
 				dropGlue0(value, drop0);
 			});
@@ -503,7 +518,15 @@ export function main(): undefined {
 			const shown: (arg0: number[]) => Shown[] = (values: number[]): Shown[] => {
 				return Iter.collectVec(Iter.map(Vec.iter(values), (value: number): Shown => {
 					return { 0: value } satisfies Shown;
-				}));
+				}), void 0, {
+					size: 1,
+					align: 1,
+					copy: false,
+					freeze: true,
+					name: "fixtures_dependent::across_crates::Shown",
+					identity: "1f96aa6df79960e3b093ce4915a9dc12",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				});
 			};
 			let v13!: Arguments;
 			const args25: [Shown[]] = [ranked<Shown>(shown([
@@ -518,7 +541,8 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures_dependent::across_crates::Shown",
-				identity: "1f96aa6df79960e3b093ce4915a9dc12"
+				identity: "1f96aa6df79960e3b093ce4915a9dc12",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [Shown[]];
 			const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
 			v13 = Fmt.compose(["", "\n"], args26, [{
@@ -544,7 +568,8 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures_dependent::across_crates::Shown",
-				identity: "1f96aa6df79960e3b093ce4915a9dc12"
+				identity: "1f96aa6df79960e3b093ce4915a9dc12",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [[Shown, string][]];
 			const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(Tuple.Debug<[Shown, string]>([impl0, Char.Debug])).fmt)] satisfies Argument[];
 			v14 = Fmt.compose(["", "\n"], args28, [{

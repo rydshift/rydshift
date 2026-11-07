@@ -37,6 +37,14 @@ impl<'a> TsCodegen<'_, 'a> {
         values: std::vec::IntoIter<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
+        // A string is extended by its own `Extend`, which writes the text back.
+        if function == VecFunction::Extend
+            && arguments.first().is_some_and(|receiver| {
+                matches!(receiver.ty.peel_references(), Type::Std(StdType::String, _))
+            })
+        {
+            return self.string_extended(arguments, values, span);
+        }
         let mut values: Vec<JsExpression<'a>> = values.collect();
         if function == VecFunction::Extend
             && let Some(kind) = arguments
@@ -67,6 +75,8 @@ impl<'a> TsCodegen<'_, 'a> {
         ) {
             let method = if function == VecFunction::WithCapacity {
                 VecMethod::WithCapacity
+            } else if function == VecFunction::ReserveExact {
+                VecMethod::ReserveExact
             } else {
                 VecMethod::Reserve
             };
@@ -91,27 +101,24 @@ impl<'a> TsCodegen<'_, 'a> {
         // A mutable borrow of an element that is an object is the object itself.
         let objects = element.is_some_and(|element| !boxed_mutable_reference(element, self.index));
         let method = match function {
-            // A vector's capacity follows `RawVec`'s growth, which the runtime does not keep yet.
-            VecFunction::Capacity => {
-                return self.rejected(
-                    span,
-                    "rydshift: the TypeScript back end does not translate a vector's capacity",
-                );
-            }
-            // Room given back is observed only through the capacity.
-            VecFunction::ShrinkToFit | VecFunction::ShrinkTo => {
-                return self.unobserved(values);
-            }
+            // A vector's capacity follows `RawVec`'s growth, which the runtime keeps beside it.
+            VecFunction::Capacity => VecMethod::Capacity,
+            VecFunction::ShrinkToFit => VecMethod::ShrinkToFit,
+            VecFunction::ShrinkTo => VecMethod::ShrinkTo,
             VecFunction::Reserve | VecFunction::ReserveExact => {
                 return self.rejected(
                     span,
                     "rydshift: a reservation without the layout of what it holds",
                 );
             }
-            VecFunction::BoxIntoVec
-            | VecFunction::BoxNew
-            | VecFunction::AsSlice
-            | VecFunction::IntoVec => {
+            // A vector made of a boxed slice has room for exactly what it holds.
+            VecFunction::BoxIntoVec | VecFunction::IntoVec => {
+                return match values.into_iter().next() {
+                    Some(value) => self.made_vec(value, layouts, span),
+                    None => self.rejected(span, "rydshift: Vec wrapper without a value"),
+                };
+            }
+            VecFunction::BoxNew | VecFunction::AsSlice => {
                 return match values.into_iter().next() {
                     Some(value) => value,
                     None => self.rejected(span, "rydshift: Vec wrapper without a value"),
@@ -208,10 +215,38 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             values.push(self.js.string(reading.as_str()));
         }
-        self.js.call(
+        let made = self.js.call(
             self.runtime_member(RuntimeValue::Vec, method.as_str()),
             values,
-        )
+        );
+        // A vector made empty or of what it holds grows by the layout its call hands.
+        if matches!(
+            function,
+            VecFunction::New
+                | VecFunction::BoxNewUninit
+                | VecFunction::FromElem
+                | VecFunction::ToVec
+        ) {
+            self.made_vec(made, layouts, span)
+        } else {
+            made
+        }
+    }
+
+    /// `vector`, made by a call that hands the layout of its elements, kept with that layout.
+    pub(crate) fn made_vec(
+        &self,
+        vector: JsExpression<'a>,
+        layouts: Option<LayoutSite>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        match self.site_layouts(layouts, span).into_iter().next() {
+            Some(layout) => self.js.call(
+                self.runtime_member(RuntimeValue::Vec, VecMethod::Made.as_str()),
+                [vector, layout],
+            ),
+            None => vector,
+        }
     }
 }
 

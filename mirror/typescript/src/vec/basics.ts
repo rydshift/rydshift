@@ -1,13 +1,14 @@
 import type { Clone, PartialEq } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
-import { some } from "../option/option.ts";
+import { some, unwrapSome } from "../option/option.ts";
 import type { Ref } from "../lang/ref.ts";
 import { indexRef } from "../lang/ref.ts";
 import { FORMATTED, panic, unwinding, withCleanup } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { stdLocations } from "../lang/std-locations.ts";
 import { cloneEach, dropEach } from "./element.ts";
-import type { ArrayIter, SpliceIter } from "../iter/iter.ts";
+import { type ArrayIter, isPresent, Iter, type SpliceIter } from "../iter/iter.ts";
+import { bufferOf, capacityOverflow, full, grownByOne, layoutOf, made, moved, reserved } from "./capacity.ts";
 import { consume } from "../iter/consume.ts";
 import {
   arrayOf,
@@ -43,6 +44,7 @@ export function isEmpty<T>(values: Slice<T>): boolean {
 }
 
 export function push<T>(values: T[], value: T): undefined {
+  grownByOne(values);
   values.push(value);
 }
 
@@ -62,6 +64,7 @@ export function insert<T>(values: T[], index: number, value: T, at?: Location): 
       at,
     );
   }
+  grownByOne(values);
   values.splice(index, 0, value);
 }
 
@@ -115,8 +118,22 @@ export function clear<T>(
   truncate(values, 0, dropValue);
 }
 
+/**
+ * `Vec::extend`: a `TrustedLen` iterator reserved for by its upper bound, any other pushed one
+ * by one, its hint asked wherever the vector fills, as `extend_desugared` asks it.
+ */
 export function extend<T>(values: T[], iterable: Iterable<T>): undefined {
-  return consume(iterable, (value) => values.push(value));
+  if (!(iterable instanceof Iter)) return consume(iterable, (value) => push(values, value));
+  if (iterable.trustedLen) {
+    const upper = iterable.sizeHint()[1];
+    if (!isPresent(upper)) capacityOverflow();
+    reserved(values, unwrapSome(upper));
+    return consume(iterable, (value) => values.push(value));
+  }
+  return consume(iterable, (value) => {
+    if (full(values)) reserved(values, iterable.sizeHint()[0] + 1);
+    values.push(value);
+  });
 }
 
 export function extendFromSlice<T>(
@@ -124,12 +141,14 @@ export function extendFromSlice<T>(
   extra: Slice<T>,
   clone?: Clone<T>,
 ): undefined {
+  reserved(values, length(extra));
   for (const value of extra) {
     values.push(clone === undefined ? value : clone.clone(value, stdLocations().slices.sliceExtendFromSliceClone));
   }
 }
 
 export function append<T>(values: T[], other: T[]): undefined {
+  reserved(values, other.length);
   values.push(...other);
   other.length = 0;
 }
@@ -287,7 +306,14 @@ export function splitOff<T>(values: T[], atIndex: number, at?: Location): T[] {
       at,
     );
   }
-  return values.splice(atIndex);
+  // Split at its start, the vector hands its buffer over and takes one of the same room.
+  if (atIndex === 0) {
+    const room = bufferOf(values)?.cap ?? 0;
+    const taken = moved(values, values.splice(0));
+    made(values, layoutOf(taken), room);
+    return taken;
+  }
+  return made(values.splice(atIndex), layoutOf(values));
 }
 
 export function resize<T>(
@@ -301,6 +327,7 @@ export function resize<T>(
     truncate(values, newLength, dropValue);
     dropValue?.(value);
   } else {
+    reserved(values, newLength - values.length);
     // A clone that panics drops the value; the clones already made stay in the vector.
     try {
       while (values.length + 1 < newLength) {
@@ -320,8 +347,12 @@ export function resizeWith<T>(
   makeValue: () => T,
   dropValue?: (value: T) => void,
 ): undefined {
-  if (newLength < values.length) truncate(values, newLength, dropValue);
-  else while (values.length < newLength) values.push(makeValue());
+  if (newLength < values.length) {
+    truncate(values, newLength, dropValue);
+    return;
+  }
+  reserved(values, newLength - values.length);
+  while (values.length < newLength) values.push(makeValue());
 }
 
 /**

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Usize, Bool, Str, Fmt, print, Vec, Mem, unwinding, continued, continueUnwinding, Option, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Location } from "@rydshift/mirror";
+import { U8, Usize, Bool, Str, Fmt, print, Vec, Mem, unwinding, continued, continueUnwinding, Option, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/discarded_values.rs", 23, 11);
 const panicSite1 = Location.at("fixtures/src/discarded_values.rs", 48, 19);
@@ -142,11 +142,25 @@ export function main(): undefined {
 			}
 		}
 	}
-	let items: Noisy[] = [
+	let items: Noisy[] = Vec.made([
 		held2,
 		s2,
 		s3
-	] satisfies Noisy[];
+	] satisfies Noisy[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::discarded_values::Noisy",
+		identity: "fa84a7b362971d4d3bb15b6a9d3a7d32",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound26 = false;
 		try {
@@ -290,7 +304,21 @@ export function main(): undefined {
 					{
 						let unwound8 = false;
 						try {
-							s5 = RefCell.new(Vec.new() satisfies Rc<Node>[]);
+							s5 = RefCell.new(Vec.made(Vec.new(), {
+								size: 8,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 1n,
+									end: 18446744073709551615n
+								},
+								copy: false,
+								freeze: true,
+								name: "alloc::rcs::rc::Rc<fixtures::discarded_values::Node>",
+								identity: "8f1e8d8b1e9bbae75bb455dd425dcda3",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}) satisfies Rc<Node>[]);
 							live3 = false;
 						} catch (thrown8) {
 							unwound8 = true;
@@ -321,7 +349,21 @@ export function main(): undefined {
 							{
 								let unwound9 = false;
 								try {
-									s6 = RefCell.new(Vec.new() satisfies Rc<Node>[]);
+									s6 = RefCell.new(Vec.made(Vec.new(), {
+										size: 8,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 1n,
+											end: 18446744073709551615n
+										},
+										copy: false,
+										freeze: true,
+										name: "alloc::rcs::rc::Rc<fixtures::discarded_values::Node>",
+										identity: "8f1e8d8b1e9bbae75bb455dd425dcda3",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}) satisfies Rc<Node>[]);
 									live4 = false;
 								} catch (thrown9) {
 									unwound9 = true;
@@ -353,7 +395,21 @@ export function main(): undefined {
 									{
 										let unwound10 = false;
 										try {
-											s7 = RefCell.new(Vec.new() satisfies Rc<Node>[]);
+											s7 = RefCell.new(Vec.made(Vec.new(), {
+												size: 8,
+												align: 8,
+												niche: {
+													offset: 0,
+													bytes: 8,
+													start: 1n,
+													end: 18446744073709551615n
+												},
+												copy: false,
+												freeze: true,
+												name: "alloc::rcs::rc::Rc<fixtures::discarded_values::Node>",
+												identity: "8f1e8d8b1e9bbae75bb455dd425dcda3",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}) satisfies Rc<Node>[]);
 											live6 = false;
 										} catch (thrown10) {
 											unwound10 = true;
@@ -735,7 +791,21 @@ export function main(): undefined {
 											{
 												let unwound21 = false;
 												try {
-													const t14: Noisy[] = Mem.replaceArray(items, [{ 0: "fresh" } satisfies Noisy] satisfies Noisy[]);
+													const t14: Noisy[] = Mem.replaceArray(items, Vec.made([{ 0: "fresh" } satisfies Noisy] satisfies Noisy[], {
+														size: 16,
+														align: 8,
+														niche: {
+															offset: 0,
+															bytes: 8,
+															start: 1n,
+															end: 18446744073709551615n
+														},
+														copy: false,
+														freeze: true,
+														name: "fixtures::discarded_values::Noisy",
+														identity: "fa84a7b362971d4d3bb15b6a9d3a7d32",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													}));
 													tmp14 = t14;
 												} catch (thrown21) {
 													unwound21 = true;

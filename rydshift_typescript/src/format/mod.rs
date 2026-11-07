@@ -4,6 +4,7 @@ mod calls;
 mod discards;
 mod futures;
 mod helpers;
+mod io;
 mod iterator_debug;
 mod library_calls;
 mod operators;
@@ -17,6 +18,7 @@ use rydshift_ir::call::{CallItem, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::located::{Reached, reached};
+use rydshift_ir::std_item::atomic::{AtomicFunction, AtomicMethod};
 use rydshift_ir::std_item::clone::CloneFunction;
 use rydshift_ir::std_item::duration::DurationFunction;
 use rydshift_ir::std_item::hint::HintFunction;
@@ -105,14 +107,12 @@ impl<'a> TsCodegen<'_, 'a> {
             item,
             StdItem::Iter(IterFunction::Sum | IterFunction::Product)
         ) && shunted(output);
-        if drops_glue && !hands_drop_glue(item) && !shunted_sum {
-            if let Some(result) = self.discarding_call(call, arguments, output, span) {
-                return result;
-            }
-            return self.rejected(
-                span,
-                "rydshift: this call can drop a value with drop glue inside the standard library, and that is not generated yet",
-            );
+        if drops_glue
+            && !hands_drop_glue(item)
+            && !shunted_sum
+            && let Some(result) = self.discarding_call(call, arguments, output, span)
+        {
+            return result;
         }
         let values = self.operands(arguments);
         let receiver_ty = arguments
@@ -364,14 +364,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.vec_call(function, impls, layouts, arguments, values, span)
             }
             StdItem::Iter(function) => {
-                self.iter_call(function, impls, arguments, output, span, values)
+                self.iter_call(function, call, arguments, output, span, values)
             }
-            StdItem::Mem(function) => self.memory_call(function, impls, arguments, span, values),
+            StdItem::Io(function) => self.io_call(function, impls, values, span),
+            StdItem::Mem(function) => {
+                self.memory_call(function, impls, layouts, arguments, span, values)
+            }
             StdItem::Thread(function) => self.thread_call(function, impls, arguments, values, span),
             StdItem::Sync(function) => {
                 self.reject_untranslated(Untranslated::of_sync(function), span)
             }
-            StdItem::Atomic(_) => self.reject_untranslated(Untranslated::Atomics, span),
+            StdItem::Atomic(function) => self.atomic_call(function, arguments, values.collect()),
             StdItem::Unwind(function) => {
                 self.unwind_call(function, impls, arguments, values, caller, span)
             }
@@ -389,8 +392,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     };
                     self.js
                         .call(self.js.member(record, TraitMethod::From.as_str()), [value])
+                } else if matches!(output.peel_references(), Type::Std(StdType::Atomic, _)) {
+                    self.atomic_call(
+                        AtomicFunction::Method(AtomicMethod::New),
+                        arguments,
+                        vec![value],
+                    )
                 } else {
-                    self.converted(value, &argument.ty, output, span)
+                    self.converted(value, &argument.ty, output, layouts, span)
                 }
             }
             StdItem::Num(NumFunction::TryFrom | NumFunction::TryInto) => {

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Str, Fmt, print, Vec, Range, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, Str, Fmt, print, Vec, Range, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/indexed_assignment.rs", 4, 5);
 const panicSite1 = Location.at("fixtures/src/indexed_assignment.rs", 9, 11);
@@ -32,11 +32,19 @@ function storeInSlice(values: number[] | SliceMut<number>, index: number, value:
 	return;
 }
 export function main(): undefined {
-	let values: number[] = [
+	let values: number[] = Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.indexMut(values, 0, panicSite1).v = 10;
 	Vec.indexMut(values, 2, panicSite2).v = 30;
 	const place: Ref<number> = Vec.indexMut(values, 1, panicSite3);
@@ -123,7 +131,29 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let grid: number[][] = Vec.fromElem(Vec.fromElem(0, 2, U8.Clone), 2, Vec.Clone(U8.Clone));
+	let grid: number[][] = Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, 2, U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), 2, Vec.Clone(U8.Clone)), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<u8>",
+		identity: "1170589a7b94fe4d059064e89904929e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.indexMut(Vec.index(grid, 1, panicSite8), 0, panicSite9).v = 4;
 	const place2: Ref<number> = Vec.indexMut(Vec.index(grid, 0, panicSite10), 1, panicSite11);
 	place2.v = U8.add(place2.v, 2, panicSite12);
@@ -142,7 +172,21 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let names: string[] = ["ann", "bob"] satisfies string[];
+	let names: string[] = Vec.made(["ann", "bob"] satisfies string[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.indexMut(names, 1, panicSite13).v = "cy";
 	const string_: Ref<string> = Vec.indexMut(names, 0, panicSite14);
 	string_.v = Str.push(string_.v, "e");
@@ -164,11 +208,19 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseVecStorePastTheEnd(): undefined {
-	let values: number[] = [
+	let values: number[] = Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.indexMut(values, 3, panicSite15).v = 4;
 	let v!: Arguments;
 	const args: [number[]] = [values] satisfies [number[]];
@@ -188,11 +240,19 @@ export function panicCaseVecStorePastTheEnd(): undefined {
 	return;
 }
 export function panicCaseVecCompoundStorePastTheEnd(): undefined {
-	let values: number[] = [
+	let values: number[] = Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const place: Ref<number> = Vec.indexMut(values, 7, panicSite16);
 	place.v = I32.add(place.v, 4, panicSite17);
 	let v!: Arguments;
@@ -259,7 +319,29 @@ export function panicCaseSliceStorePastTheEnd(): undefined {
 	return;
 }
 export function panicCaseNestedStorePastTheEnd(): undefined {
-	let grid: number[][] = Vec.fromElem(Vec.fromElem(0, 2, U8.Clone), 2, Vec.Clone(U8.Clone));
+	let grid: number[][] = Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, 2, U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), 2, Vec.Clone(U8.Clone)), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<u8>",
+		identity: "1170589a7b94fe4d059064e89904929e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.indexMut(Vec.index(grid, 1, panicSite20), 2, panicSite21).v = 4;
 	let v!: Arguments;
 	const args: [number[][]] = [grid] satisfies [number[][]];
@@ -279,7 +361,21 @@ export function panicCaseNestedStorePastTheEnd(): undefined {
 	return;
 }
 export function panicCaseEmptyVecStore(): undefined {
-	let values: string[] = Vec.new() satisfies string[];
+	let values: string[] = Vec.made(Vec.new(), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies string[];
 	Vec.indexMut(values, 0, panicSite22).v = "first";
 	let v!: Arguments;
 	const args: [string[]] = [values] satisfies [string[]];

@@ -121,7 +121,8 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::Tagged(_)
                             | StdConstructor::EntryOccupied(_)
                             | StdConstructor::EntryVacant(_)
-                            | StdConstructor::AtomicOrdering(_)),
+                            | StdConstructor::AtomicOrdering(_)
+                            | StdConstructor::IoErrorKind(_)),
                         ) => Pattern::StdAdt {
                             constructor,
                             fields,
@@ -201,7 +202,8 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::Tagged(_)
                             | StdConstructor::EntryOccupied(_)
                             | StdConstructor::EntryVacant(_)
-                            | StdConstructor::AtomicOrdering(_),
+                            | StdConstructor::AtomicOrdering(_)
+                            | StdConstructor::IoErrorKind(_),
                         )
                         | None => {
                             self.resolver.error(

@@ -15,6 +15,8 @@ import { checked } from "./indexing.ts";
 import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../fmt/builders.ts";
 import { writeLengthPrefix as writeLengthPrefixHasher } from "../hash/hash.ts";
 import { stdLocations } from "../lang/std-locations.ts";
+import type { SortLayout } from "../slice/sort/layout.ts";
+import { layoutOf, made } from "./capacity.ts";
 
 function lexCmp<T>(
   left: readonly T[],
@@ -39,7 +41,7 @@ export function map<T, U>(values: readonly T[], mapper: (value: T) => U): U[] {
   return values.map(mapper);
 }
 
-export function PartialEq<T>(element: PartialEq<T>): PartialEq<T[]> {
+export function PartialEq<T, U = T>(element: PartialEq<T, U>): PartialEq<T[], U[]> {
   return {
     eq: (left, right) =>
       left.length === right.length &&
@@ -84,8 +86,11 @@ export function Hash<T>(element: Hash<T>): Hash<T[]> {
 }
 
 /** Each element cloned in order; a clone that panics drops the clones already made. */
+/** A clone has room for exactly what it holds, as `to_vec` makes it. */
 export function Clone<T>(element: Clone<T>, dropElement?: (value: T) => void): Clone<T[]> {
-  return { clone: (values) => cloneEach(values, (value) => element.clone(value), dropElement) };
+  return {
+    clone: (values) => made(cloneEach(values, (value) => element.clone(value), dropElement), layoutOf(values)),
+  };
 }
 
 export function Debug<T>(element: Debug<T>): Debug<T[]> {
@@ -98,6 +103,7 @@ export function Debug<T>(element: Debug<T>): Debug<T[]> {
   };
 }
 
-export function Default<T>(): Default<T[]> {
-  return { default: () => [] };
+/** `Vec::default`, which grows by `layout`, where the code that asked for it handed one. */
+export function Default<T>(layout?: SortLayout): Default<T[]> {
+  return { default: () => made([], layout, 0) };
 }

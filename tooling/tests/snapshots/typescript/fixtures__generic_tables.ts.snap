@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U16, U64, Usize, Str, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Tuple, Unit, Range, HashMap, HashSet, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
+import { U8, U16, U64, Usize, Str, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Tuple, Unit, Range, Discriminant, HashMap, HashSet, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, Formatter, OrderingType, Hasher, SortLayout, ArrayIter, EnumerateIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/generic_tables.rs", 16, 24);
 const panicSite1 = Location.at("fixtures/src/generic_tables.rs", 16, 39);
@@ -168,7 +168,8 @@ function grown<
 								copy: true,
 								freeze: true,
 								name: "u8",
-								identity: "cfb1622e7734f8af272d8d182905dc25"
+								identity: "cfb1622e7734f8af272d8d182905dc25",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}]), Layouts.enumeration([[], [layout1]], [0n, 1n], {
 								repr: {},
 								hidesNiche: false,
@@ -183,7 +184,15 @@ function grown<
 							{
 								let unwound5 = false;
 								try {
-									let capacities: [number, number, number][] = Vec.new() satisfies [number, number, number][];
+									let capacities: [number, number, number][] = Vec.made(Vec.new(), {
+										size: 24,
+										align: 8,
+										copy: true,
+										freeze: true,
+										name: "(usize, usize, usize)",
+										identity: "2468475b65b2c2091e70a201f8072ef0",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}) satisfies [number, number, number][];
 									loop: for (const item of keys) {
 										const key: K = item;
 										let tmp!: Option<V> | undefined;
@@ -301,7 +310,22 @@ function grown<
 											HashMap.capacity(pairs)
 										] satisfies [number, number, number]);
 									}
-									let entries: [K, V][] = Iter.collectVec(HashMap.iter(map));
+									let entries: [K, V][] = Iter.collectVec(HashMap.iter(map), void 0, Layouts.laid({
+										size: 16,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 1n,
+											end: 18446744073709551615n
+										}
+									}, true, true, [
+										"(&",
+										layout0,
+										", &",
+										layout1,
+										")"
+									]));
 									Vec.sortBy(entries, (left: [K, V], right: [K, V]): OrderingType => {
 										return dictionary6.cmp(left[0], right[0]);
 									}, Layouts.laid({
@@ -436,7 +460,8 @@ export function default_<K>(dictionary1: {
 		copy: true,
 		freeze: true,
 		name: "()",
-		identity: "05fc01408e45e7cddf9e041e3391eafc"
+		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}]), HashMap.WIDE).default() satisfies HashMap<K, undefined, RandomState> } satisfies Index<K>;
 }
 export function impl0<K>(dictionary1: {
@@ -465,7 +490,15 @@ function indexed<K>(keys: K[], dictionary1: {
 			return Iter.collectVec(Iter.map(Vec.iter(keys), (key: K): number => {
 				HashMap.insert(index.seen, dictionary4.clone(key, panicSite5), void 0, { key: drop0 });
 				return HashMap.capacity(index.seen);
-			}));
+			}), void 0, {
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "usize",
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -610,7 +643,8 @@ export function tallied<
 				copy: true,
 				freeze: true,
 				name: "usize",
-				identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}]), HashMap.WIDE) satisfies HashMap<Associated0, number, RandomState>;
 			let live2 = true;
 			{
@@ -799,7 +833,8 @@ export function talliedPositions<
 				copy: true,
 				freeze: true,
 				name: "usize",
-				identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, layout0]), (value: EnumerateIter<Associated0>): void => {
 				Iter.drop(value);
 			}), Tuple.Hash<[number, Associated0]>([Usize.Hash, dictionary3]), Tuple.PartialEq<[number, Associated0]>([Usize.PartialEq, dictionary5]), Layouts.tuple([{
@@ -808,7 +843,8 @@ export function talliedPositions<
 				copy: true,
 				freeze: true,
 				name: "usize",
-				identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, layout0]), (value: EnumerateIter<Associated0>): void => {
 				Iter.drop(value);
 			});
@@ -834,7 +870,23 @@ export function talliedPositions<
 					live2 = false;
 					let entries: [[number, Associated0], number][] = Iter.collectVec(HashMap.intoIter(tallies, void 0, { key: (value: [number, Associated0]): void => {
 						dropGlue9(value, dictionary1.Item_drop);
-					} }));
+					} }), void 0, Layouts.tuple([Layouts.tuple([{
+						size: 8,
+						align: 8,
+						copy: true,
+						freeze: true,
+						name: "usize",
+						identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, layout0]), {
+						size: 8,
+						align: 8,
+						copy: true,
+						freeze: true,
+						name: "usize",
+						identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}]));
 					let live3 = true;
 					{
 						let unwound = false;
@@ -845,14 +897,16 @@ export function talliedPositions<
 								copy: true,
 								freeze: true,
 								name: "usize",
-								identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+								identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, layout0]), {
 								size: 8,
 								align: 8,
 								copy: true,
 								freeze: true,
 								name: "usize",
-								identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+								identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}]));
 							live3 = false;
 							return entries;
@@ -1116,23 +1170,49 @@ function talliedOne<T>(item: T, dictionary1: {
 	return;
 }
 export function main(): undefined {
-	const bytes: number[] = Iter.collectVec(Range.new(0, 20));
-	const pairs: number[] = Iter.collectVec(Range.new(0, 20));
-	const wide: bigint[] = Iter.collectVec(Range.new(0n, 20n));
+	const bytes: number[] = Iter.collectVec(Range.new(0, 20), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const pairs: number[] = Iter.collectVec(Range.new(0, 20), void 0, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const wide: bigint[] = Iter.collectVec(Range.new(0n, 20n), void 0, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	grown<number, undefined>(bytes, void 0, U8.Hash, U8.PartialEq, U8.Clone, U8.Ord, U8.PartialOrd, U8.Debug, Unit.Clone, Unit.Debug, {
 		size: 1,
 		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25"
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 0,
 		align: 1,
 		copy: true,
 		freeze: true,
 		name: "()",
-		identity: "05fc01408e45e7cddf9e041e3391eafc"
+		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	grown<number, number>(bytes, 7, U8.Hash, U8.PartialEq, U8.Clone, U8.Ord, U8.PartialOrd, U8.Debug, U8.Clone, U8.Debug, {
 		size: 1,
@@ -1140,14 +1220,16 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25"
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 1,
 		align: 1,
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25"
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	grown<number, undefined>(pairs, void 0, U16.Hash, U16.PartialEq, U16.Clone, U16.Ord, U16.PartialOrd, U16.Debug, Unit.Clone, Unit.Debug, {
 		size: 2,
@@ -1155,14 +1237,16 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14"
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 0,
 		align: 1,
 		copy: true,
 		freeze: true,
 		name: "()",
-		identity: "05fc01408e45e7cddf9e041e3391eafc"
+		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const s: number[] = pairs;
 	const repeat: number = 0;
@@ -1174,14 +1258,16 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14"
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 2,
 		align: 1,
 		copy: true,
 		freeze: true,
 		name: "[u8; 2]",
-		identity: "3c1d7f9cf4f754f7d1856e02dc7dfee0"
+		identity: "3c1d7f9cf4f754f7d1856e02dc7dfee0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	grown<bigint, undefined>(wide, void 0, U64.Hash, U64.PartialEq, U64.Clone, U64.Ord, U64.PartialOrd, U64.Debug, Unit.Clone, Unit.Debug, {
 		size: 8,
@@ -1189,14 +1275,16 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255"
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 0,
 		align: 1,
 		copy: true,
 		freeze: true,
 		name: "()",
-		identity: "05fc01408e45e7cddf9e041e3391eafc"
+		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	grown<bigint, string>(wide, "value", U64.Hash, U64.PartialEq, U64.Clone, U64.Ord, U64.PartialOrd, U64.Debug, Str.Clone, Str.Debug, {
 		size: 8,
@@ -1204,7 +1292,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255"
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 24,
 		align: 8,
@@ -1217,7 +1306,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff"
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
 	const args: [number[]] = [indexed<number>(bytes, U8.Hash, U8.PartialEq, U8.Clone, {
@@ -1226,7 +1316,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25"
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
@@ -1248,7 +1339,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14"
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
@@ -1270,7 +1362,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255"
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [number[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
@@ -1291,7 +1384,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "()",
-		identity: "05fc01408e45e7cddf9e041e3391eafc"
+		identity: "05fc01408e45e7cddf9e041e3391eafc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	talliedOne<number>(7, U8.Hash, U8.PartialEq, U8.Ord, U8.PartialOrd, U8.Clone, U8.Clone, U8.Debug, {
 		size: 1,
@@ -1299,7 +1393,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25"
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	talliedOne<number>(7, U16.Hash, U16.PartialEq, U16.Ord, U16.PartialOrd, U16.Clone, U16.Clone, U16.Debug, {
 		size: 2,
@@ -1307,7 +1402,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14"
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const repeat2: number = 7;
 	talliedOne<number[]>(Array.from({ length: 3 }, () => {
@@ -1318,7 +1414,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "[u8; 3]",
-		identity: "377f00859cdfb335d8e1966bc636b945"
+		identity: "377f00859cdfb335d8e1966bc636b945",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	talliedOne<bigint>(7n, U64.Hash, U64.PartialEq, U64.Ord, U64.PartialOrd, U64.Clone, U64.Clone, U64.Debug, {
 		size: 8,
@@ -1326,7 +1423,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255"
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return;
 }

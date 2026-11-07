@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, F64, Char, Str, Fmt, Formatter, format, print, eprint, Vec, some, err, panicArguments, panicLiteral, Option, Result, Tuple, ref, FmtError, Location } from "@rydshift/mirror";
+import { I32, U8, F64, Char, Str, Fmt, Formatter, format, print, eprint, Vec, some, err, panicArguments, panicLiteral, Option, Result, Tuple, ref, FmtError, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/formatting.rs", 28, 5);
 const panicSite1 = Location.at("fixtures/src/formatting.rs", 59, 34);
@@ -971,11 +971,19 @@ export function main(): undefined {
 	}]);
 	print(v73);
 	let v74!: Arguments;
-	const args99: [number[]] = [[
+	const args99: [number[]] = [Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[]] satisfies [number[]];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
 	const args100: Argument[] = [Fmt.arg(args99[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v74 = Fmt.compose(["vec = ", "\n"], args100, [{
 		arg: 0,

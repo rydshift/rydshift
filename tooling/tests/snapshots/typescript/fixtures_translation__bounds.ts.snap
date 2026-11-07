@@ -1,14 +1,16 @@
 ---
 source: tooling/tests/generated.rs
 ---
-import { U32, Usize, Str, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, Range, RangeFrom } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, SliceMut } from "@rydshift/mirror";
+import "./fixtures_translation.std-locations.ts";
+import { U8, U32, Usize, Str, Fmt, print, Vec, Cmp, some, ok, err, Option, Result, Tuple, Range, RangeFrom, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/translation/src/bounds.rs", 23, 31);
+const panicSite1 = Location.at("fixtures/translation/src/bounds.rs", 71, 5);
 function scaled(values: number[] | SliceMut<number>, factor: number): number {
 	let total: number = 0;
 	let index: number = 0;
 	loop: while (true) {
-		const ordering: Option<OrderingType> = Usize.PartialOrd.partialCmp(index, Vec.len(values));
-		if (false || ordering === "Less") {
+		if (Cmp.lt(Usize.PartialOrd, index, Vec.len(values))) {
 			const index2 = Vec.indexMutUnchecked(values, index);
 			index2.v = U32.wrappingMul(index2.v, factor);
 			total = U32.wrappingAdd(total, Vec.indexUnchecked(values, index));
@@ -26,15 +28,31 @@ function picked(index: number): [number, number, number, number] {
 		7,
 		11
 	] satisfies number[];
-	let nested: number[][] = [[1, 2] satisfies number[], [
+	let nested: number[][] = [Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([
 		3,
 		4,
 		5
-	] satisfies number[]] satisfies number[][];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies number[][];
 	const place: Ref<number> = Vec.indexMutUnchecked(Vec.indexUnchecked(nested, 1), 2);
 	place.v = U32.wrappingAdd(place.v, 10);
 	Vec.push(Vec.indexUnchecked(nested, index), 6);
-	const slice: number[] = Vec.indexRange(array, RangeFrom.new(1, Usize.MAX));
+	const slice: number[] = Vec.indexRange(array, RangeFrom.new(1, Usize.MAX), panicSite0);
 	return [
 		Vec.indexUnchecked(array, index),
 		Vec.indexUnchecked(Vec.indexUnchecked(nested, 1), 2),
@@ -80,7 +98,7 @@ function unwrapped(nested: Option<Option<number>>, present: Option<number>, pars
 	] satisfies [number, number, string, string, number, number];
 }
 function checkedAgain(values: number[], index: number): number {
-	return Vec.index(values, index);
+	return Vec.index(values, index, panicSite1);
 }
 export function main(): undefined {
 	let values: number[] = [

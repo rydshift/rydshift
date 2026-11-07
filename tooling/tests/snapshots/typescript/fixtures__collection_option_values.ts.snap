@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, U8, U32, Usize, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Unit, RefRecord, HashMap, BTreeMap, VecDeque, Iter, Location } from "@rydshift/mirror";
+import { I8, Isize, U8, U32, Usize, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Unit, RefRecord, Discriminant, HashMap, BTreeMap, VecDeque, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/collection_option_values.rs", 28, 65);
 const panicSite1 = Location.at("fixtures/src/collection_option_values.rs", 32, 52);
@@ -19,7 +19,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&str, core::option::Option<u32>)",
-		identity: "6e9b31019259067004571aa381b7d47c"
+		identity: "6e9b31019259067004571aa381b7d47c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<string, Option<number>, RandomState>;
 	HashMap.insert(scores, "ada", some(3));
 	HashMap.insert(scores, "bob", null);
@@ -96,11 +97,31 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const nested: Option<Option<number>>[] = [
+	const nested: Option<Option<number>>[] = Vec.made([
 		null,
 		some(null),
 		some(some(4))
-	] satisfies Option<Option<number>>[];
+	] satisfies Option<Option<number>>[], {
+		size: 2,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 2n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::option::Option<core::option::Option<u8>>",
+		identity: "a82d29cdceefdc1b21af53d2af606828",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
 	loop: for (const item of nested) {
 		const value2: Option<Option<number>> = item;
 		let matched: boolean = false;
@@ -164,11 +185,31 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const units: Option<undefined>[] = [
+	const units: Option<undefined>[] = Vec.made([
 		some(void 0),
 		null,
 		some(void 0)
-	] satisfies Option<undefined>[];
+	] satisfies Option<undefined>[], {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::option::Option<()>",
+		identity: "c59288af546e5a4653c98473b193893e",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
 	let v5!: Arguments;
 	const args9: [number, Option<undefined>[]] = [Iter.count(Iter.filter(Vec.iter(units), (unit: Option<undefined>): boolean => {
 		return Option.isSome(unit);
@@ -234,7 +275,27 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	let queue: VecDeque<Option<number>> = VecDeque.new() satisfies VecDeque<Option<number>>;
+	let queue: VecDeque<Option<number>> = VecDeque.new({
+		size: 2,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::option::Option<i8>",
+		identity: "a2649a98f0a75ea2d8389fb5ac18f762",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	}) satisfies VecDeque<Option<number>>;
 	VecDeque.pushBack(queue, null);
 	VecDeque.pushFront(queue, some(-1));
 	let v8!: Arguments;

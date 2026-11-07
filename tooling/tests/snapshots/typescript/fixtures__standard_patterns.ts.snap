@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, Str, Fmt, print, Vec, some, panicLiteral, unwinding, Option, Tuple, ref, RefRecord, deref as mirrorDeref, Rc, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, Str, Fmt, print, Vec, some, panicLiteral, unwinding, Option, Tuple, ref, RefRecord, deref as mirrorDeref, Rc, Discriminant, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Entry, BTreeEntry, Hasher, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/standard_patterns.rs", 24, 46);
 const panicSite1 = Location.at("fixtures/src/standard_patterns.rs", 84, 17);
@@ -81,10 +81,10 @@ export const impl2 = { eq: (arg0: Key, arg1: Key) => {
 export function assertFieldsAreEq(self: Key): undefined {
 	return;
 }
-export function hash<__H>(self: Key, state: Hasher, drop0?: (value: __H) => void): undefined {
+export function hash<__H>(self: Key, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	return Str.Hash.hash(self[0], state);
 }
-export const impl4 = { hash: <__H>(arg0: Key, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+export const impl4 = { hash: <__H>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
 export function partialCmp(self: Key, other: Key): Option<OrderingType> {
@@ -136,7 +136,8 @@ function tally(words: string[]): [string, number][] {
 		copy: true,
 		freeze: true,
 		name: "(&str, usize)",
-		identity: "a50841467abcb5670c8abe4e3b89b2e2"
+		identity: "a50841467abcb5670c8abe4e3b89b2e2",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
 	loop: for (const item of words) {
 		const word: string = item;
@@ -157,7 +158,21 @@ function tally(words: string[]): [string, number][] {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
-	let sorted: [string, number][] = Iter.collectVec(HashMap.intoIter(counts));
+	let sorted: [string, number][] = Iter.collectVec(HashMap.intoIter(counts), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&str, usize)",
+		identity: "a50841467abcb5670c8abe4e3b89b2e2",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sort(sorted, Tuple.PartialOrd<[string, number]>([RefRecord.sharedPartialOrd(Str.PartialOrd), Usize.PartialOrd]), {
 		size: 24,
 		align: 8,
@@ -170,7 +185,8 @@ function tally(words: string[]): [string, number][] {
 		copy: true,
 		freeze: true,
 		name: "(&str, usize)",
-		identity: "a50841467abcb5670c8abe4e3b89b2e2"
+		identity: "a50841467abcb5670c8abe4e3b89b2e2",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return sorted;
 }
@@ -187,7 +203,8 @@ function hashEntries(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::standard_patterns::Key, alloc::string::String)",
-		identity: "7d2a0954ebb7b7de6d3d20857af4f6bc"
+		identity: "7d2a0954ebb7b7de6d3d20857af4f6bc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<Key, string, RandomState>;
 	{
 		let unwound12 = false;
@@ -1001,7 +1018,8 @@ function sortedTail(held: number[]): number {
 				copy: true,
 				freeze: true,
 				name: "i32",
-				identity: "a77070c6165673104bf2e9da707ee6e0"
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			const slice2: number[] = tail;
 			Vec.reverse(Vec.sliceMut(slice2, 0, Vec.len(slice2)));
@@ -1489,7 +1507,23 @@ function derefs(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number, number] = [firstByte([7, 8] satisfies number[]), firstByte(Vec.new() satisfies number[])] satisfies [number, number];
+	const args3: [number, number] = [firstByte(Vec.made([7, 8] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), firstByte(Vec.made(Vec.new(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[])] satisfies [number, number];
 	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt), Fmt.arg(args3[1], U8.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -1575,11 +1609,19 @@ function derefs(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let stack: Stack = { 0: [
+	let stack: Stack = { 0: Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[] } satisfies Stack;
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Stack;
 	let v5!: Arguments;
 	const args9: [number, Option<number>] = [stacked(stack), top(stack)] satisfies [number, Option<number>];
 	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt), Fmt.arg(args9[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -1609,7 +1651,15 @@ function derefs(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	let empty: Stack = { 0: Vec.new() satisfies number[] } satisfies Stack;
+	let empty: Stack = { 0: Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[] } satisfies Stack;
 	let v6!: Arguments;
 	const args11: [number, Option<number>, number[]] = [
 		stacked(empty),

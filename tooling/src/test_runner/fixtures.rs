@@ -1,5 +1,6 @@
 //! Fixture discovery, selection, runtime building, and compilation.
 
+use rydshift_ir::capacity::{STRING_CAPACITY_ENV, StringCapacity};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -259,6 +260,10 @@ pub(super) fn compile_fixtures(
     if let Some(config) = &variant.config {
         command.env("RYDSHIFT_CONFIG", config);
     }
+    match variant.string_capacity {
+        StringCapacity::Observed => command.env(STRING_CAPACITY_ENV, "observed"),
+        StringCapacity::Unobserved => command.env_remove(STRING_CAPACITY_ENV),
+    };
     let build = run_command(command, &tools.root, BUILD_TIMEOUT, verbose)?;
     let mut module_failures = BTreeMap::new();
     for module in modules {

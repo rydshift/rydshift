@@ -75,6 +75,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 self.collection_method_impls(call, generic_args, site, span)
             }
             StdItem::Duration(_) => Vec::new(),
+            StdItem::Io(_) => self.call_proofs(def_id, generic_args, span),
             StdItem::Cell(function) => self.cell_impls(function, generic_args, span),
             StdItem::Char(
                 CharFunction::IsAlphabetic

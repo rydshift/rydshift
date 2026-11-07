@@ -24,7 +24,7 @@ impl<'a> TsCodegen<'_, 'a> {
         arguments: &Expression,
         span: SpanId,
     ) -> JsExpression<'a> {
-        if self.decided().formatting == Formatting::Template {
+        if self.templates() {
             return self.template_arguments(template, arguments, span);
         }
         let js = &self.js;
@@ -103,6 +103,12 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// `$Fmt.method(arguments)`.
+    /// Whether `format_args!` is one template literal: as decided, except where a `String` is
+    /// held as an object, whose capacity follows each write the formatter makes.
+    pub(crate) fn templates(&self) -> bool {
+        self.decided().formatting == Formatting::Template && !self.holds_string_objects()
+    }
+
     pub(crate) fn fmt_call(
         &self,
         method: FmtMethod,
@@ -144,6 +150,7 @@ pub(super) fn wrapper_method(item: StdItem) -> bool {
         | StdItem::Future(_)
         | StdItem::Hint(_)
         | StdItem::Iter(_)
+        | StdItem::Io(_)
         | StdItem::Mem(_)
         | StdItem::Num(_)
         | StdItem::Ops(_)

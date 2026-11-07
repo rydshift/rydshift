@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Usize, Bool, Str, Fmt, Closure, print, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, Ordering, BTreeMap, BTreeSet, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, Bool, Str, Fmt, Closure, print, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, Ordering, Discriminant, BTreeMap, BTreeSet, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, OrderingType, FmtError, BTreeEntry, Remade } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/btree_order.rs", 25, 20);
 const panicSite1 = Location.at("fixtures/src/btree_order.rs", 58, 21);
@@ -294,7 +294,15 @@ function counted<Parameter0 extends () => undefined>(label: string, run: Paramet
 function scrambled(count: number): number[] {
 	return Iter.collectVec(Iter.map(Range.new(0, count), (index: number): number => {
 		return U32.rem(U32.wrappingMul(index, 2654435761), 1e3, panicSite3);
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 function filled(count: number): BTreeMap<Key, Value> {
 	let map: BTreeMap<Key, Value> = BTreeMap.new(impl5) satisfies BTreeMap<Key, Value>;
@@ -559,7 +567,15 @@ export function main(): undefined {
 						const patternValue = parameter;
 						true && (key3 = patternValue[0], true) && true;
 						return key3.key;
-					}));
+					}), void 0, {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "u32",
+						identity: "79f19461b401588885a89e43144b08f1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
 					let v3!: Arguments;
 					const args5: [number, Option<number>] = [Vec.len(keys), Vec.first(keys)] satisfies [number, Option<number>];
 					const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -768,7 +784,8 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "(fixtures::btree_order::Key, fixtures::btree_order::Value)",
-					identity: "cfbe7e0b14d2862aba4c2b082adfc7b8"
+					identity: "cfbe7e0b14d2862aba4c2b082adfc7b8",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, {
 					key: dropGlue0,
 					value: dropGlue1
@@ -1206,7 +1223,8 @@ export function main(): undefined {
 						copy: false,
 						freeze: true,
 						name: "fixtures::btree_order::Key",
-						identity: "8ba8ae9d29206b7747c09adad22b9374"
+						identity: "8ba8ae9d29206b7747c09adad22b9374",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, dropGlue0);
 					{
 						let unwound25 = false;
@@ -1219,7 +1237,8 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "fixtures::btree_order::Key",
-								identity: "8ba8ae9d29206b7747c09adad22b9374"
+								identity: "8ba8ae9d29206b7747c09adad22b9374",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, dropGlue0);
 							{
 								let unwound24 = false;

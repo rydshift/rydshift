@@ -31,8 +31,8 @@ export function once<T>(value: T): ArrayIter<T> {
   return new ArrayIter([value]);
 }
 
-export function repeat<T>(value: T, cloneRecord: Clone<T>): RepeatIter<T> {
-  return new RepeatIter(value, cloneRecord);
+export function repeat<T>(value: T, cloneRecord: Clone<T>, dropValue?: (value: T) => void): RepeatIter<T> {
+  return new RepeatIter(value, cloneRecord, dropValue);
 }
 
 export function empty<T>(): ArrayIter<T> {

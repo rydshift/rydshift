@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, Bool, Fmt, print, Vec, Option, Tuple, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, Bool, Fmt, print, Vec, Option, Tuple, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/usize_limits.rs", 10, 27);
 const panicSite1 = Location.at("fixtures/src/usize_limits.rs", 22, 26);
@@ -196,7 +196,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const length: number = Vec.len(Vec.fromElem(0, 3, U8.Clone));
+	const length: number = Vec.len(Vec.made(Vec.fromElem(0, 3, U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 	let v9!: Arguments;
 	const args17: [number] = [Usize.Mul.mul(length, Usize.shl(1, 50, panicSite2), panicSite3)] satisfies [number];
 	const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt)] satisfies Argument[];

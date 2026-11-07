@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Char, Str, Fmt, print, Vec, Option, Tuple, Range, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, Char, Str, Fmt, print, Vec, Option, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError, CycleIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/cycle_repeats.rs", 35, 10);
 type Player = {
@@ -38,7 +38,21 @@ export function main(): undefined {
 	const players: Player[] = [{ name: "ann" } satisfies Player, { name: "bo" } satisfies Player] satisfies Player[];
 	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(players), Iter.cloneArray<Player>()), 5), (player: Player): string => {
 		return player.name;
-	}));
+	}), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v!: Arguments;
 	const args: [string[]] = [turns] satisfies [string[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
@@ -54,8 +68,36 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const words: string[] = ["x", "y"] satisfies string[];
-	const repeated: string[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter(words), Iter.cloneArray<string>(Str.Clone)), 5));
+	const words: string[] = Vec.made(["x", "y"] satisfies string[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const repeated: string[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter(words), Iter.cloneArray<string>(Str.Clone)), 5), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v2!: Arguments;
 	const args3: [string[]] = [repeated] satisfies [string[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
@@ -71,8 +113,24 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const points: Point[] = [{ x: 1 } satisfies Point, { x: 2 } satisfies Point] satisfies Point[];
-	let moved: Point[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter(points, void 0, "positional"), Iter.cloneArray<Point>(impl3)), 3));
+	const points: Point[] = Vec.made([{ x: 1 } satisfies Point, { x: 2 } satisfies Point] satisfies Point[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "fixtures::cycle_repeats::Point",
+		identity: "9a87cdcdf84454ef66d6c3ba08bc11f5",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let moved: Point[] = Iter.collectVec(Iter.take(Iter.cycle(Vec.intoIter(points, void 0, "positional"), Iter.cloneArray<Point>(impl3)), 3), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "fixtures::cycle_repeats::Point",
+		identity: "9a87cdcdf84454ef66d6c3ba08bc11f5",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.index(moved, 0, panicSite0).x = 9;
 	let v3!: Arguments;
 	const args5: [Point[]] = [moved] satisfies [Point[]];
@@ -105,7 +163,21 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const paired: [number, string][] = Iter.collectVec(Iter.take(Iter.cycle(Iter.zip(Range.new(1, 3), Str.chars("xyz")), Iter.cloneZip<number, string>(Range.Clone(I32.Clone), Iter.cloneText<string>())), 5));
+	const paired: [number, string][] = Iter.collectVec(Iter.take(Iter.cycle(Iter.zip(Range.new(1, 3), Str.chars("xyz")), Iter.cloneZip<number, string>(Range.Clone(I32.Clone), Iter.cloneText<string>())), 5), void 0, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "(i32, char)",
+		identity: "b9aa413f4eadb673b378f46a6f1334a5",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v5!: Arguments;
 	const args9: [[number, string][]] = [paired] satisfies [[number, string][]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[number, string]>([I32.Debug, Char.Debug])).fmt)] satisfies Argument[];
@@ -121,7 +193,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const chained: number[] = Iter.collectVec(Iter.take(Iter.stepBy(Iter.skip(Iter.cycle(Iter.chain(Range.new(0, 2), Range.new(5, 6)), Iter.cloneChain<number>(Range.Clone(I32.Clone), Range.Clone(I32.Clone))), 1), 2), 4));
+	const chained: number[] = Iter.collectVec(Iter.take(Iter.stepBy(Iter.skip(Iter.cycle(Iter.chain(Range.new(0, 2), Range.new(5, 6)), Iter.cloneChain<number>(Range.Clone(I32.Clone), Range.Clone(I32.Clone))), 1), 2), 4), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v6!: Arguments;
 	const args11: [number[]] = [chained] satisfies [number[]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -137,7 +217,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let empty: CycleIter<number> = Iter.cycle(Vec.intoIter(Vec.new() satisfies number[], void 0, "positional"), Iter.cloneArray<number>(I32.Clone));
+	let empty: CycleIter<number> = Iter.cycle(Vec.intoIter(Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[], void 0, "positional"), Iter.cloneArray<number>(I32.Clone));
 	let v7!: Arguments;
 	const args13: [Option<number>, [number, Option<number>]] = [Iter.next(empty), Iter.sizeHint(empty)] satisfies [Option<number>, [number, Option<number>]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args13[1], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];

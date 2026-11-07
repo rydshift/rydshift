@@ -1,5 +1,6 @@
 //! The names of `@rydshift/mirror`, the runtime library generated TypeScript imports.
 
+pub mod atomic;
 pub mod methods;
 mod names;
 mod scalars;
@@ -39,9 +40,12 @@ runtime_names! {
         F32 => "F32",
         F64 => "F64",
         Bool => "Bool",
+        Atomic => "Atomic",
+        AtomicOrdering => "AtomicOrdering",
         Char => "Char",
         Ascii => "Ascii",
         Str => "Str",
+        RustString => "RustString",
         Fmt => "Fmt",
         Formatter => "Formatter",
         DebugStruct => "DebugStruct",
@@ -55,6 +59,7 @@ runtime_names! {
         Print => "print",
         Eprint => "eprint",
         Io => "Io",
+        IoError => "IoError",
         Process => "Process",
         Thread => "Thread",
         LocalKey => "LocalKey",
@@ -165,6 +170,8 @@ runtime_names! {
     RuntimeType {
         Dyn => "Dyn",
         ErrorVtable => "ErrorVtable",
+        ErrorKind => "ErrorKind",
+        IoError => "IoError",
         Option => "Option",
         Result => "Result",
         Arguments => "Arguments",
@@ -213,6 +220,7 @@ runtime_names! {
         RangeFull => "RangeFull",
         SliceMut => "SliceMut",
         FmtError => "FmtError",
+        Discriminant => "DiscriminantObject",
         HashMap => "HashMap",
         HashSet => "HashSet",
         BTreeMap => "BTreeMap",
@@ -220,6 +228,7 @@ runtime_names! {
         VecDeque => "VecDeque",
         BinaryHeap => "BinaryHeap",
         PeekMut => "PeekMut",
+        RustString => "RustString",
         Reverse => "Reverse",
         AssertUnwindSafe => "AssertUnwindSafe",
         Entry => "Entry",
@@ -240,6 +249,8 @@ runtime_names! {
         Poll => "Poll",
         Bound => "Bound",
         Cow => "Cow",
+        Atomic => "AtomicType",
+        AtomicOrdering => "AtomicOrderingType",
         RangeBounds => "RangeBounds",
         RangeBoundsRecord => "RangeBoundsRecord",
         Handle => "Handle",
@@ -380,6 +391,28 @@ pub mod vec;
 pub enum StrMethod {
     Contains,
     Reserve,
+    /// The forms of a `String` held as an object (`RustString`), which keeps its capacity.
+    ReserveExact,
+    ShrinkToFit,
+    ShrinkTo,
+    Capacity,
+    New,
+    /// A `&mut str` of a `String` held as an object: its writes are the string's.
+    LentStr,
+    /// A `String` made from text, with room for exactly it.
+    From,
+    /// A `String` made from a `char`.
+    FromChar,
+    /// The byte vector a `String` hands its buffer to.
+    IntoBytes,
+    /// Text with each of an iterable's items appended.
+    Extend,
+    /// `String == str` and `str == String`, of a `String` held as an object.
+    PartialEqStr,
+    StrPartialEq,
+    /// A `Display` record without the `to_string` the standard library specializes its type's
+    /// by: a reference's, which writes through `Display`.
+    Unspecialized,
     Trim,
     IsEmpty,
     StartsWith,

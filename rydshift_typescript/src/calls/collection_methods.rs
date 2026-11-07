@@ -43,29 +43,15 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let operation = call.operation;
         let hash_table = matches!(call.kind, CollectionKind::HashMap | CollectionKind::HashSet);
-        // A deque's and a heap's room follow `RawVec`'s growth, which the runtime does not keep.
-        // A deque's or a heap's room is granted, and refused where Rust's is; only its capacity,
-        // which the runtime does not keep, is not translated, and room given back observes none.
-        if !hash_table && operation == CollectionOperation::Capacity {
-            return self.rejected(
-                span,
-                "rydshift: the TypeScript back end does not translate a deque's or a heap's capacity",
-            );
-        }
-        if !hash_table
-            && matches!(
-                operation,
-                CollectionOperation::ShrinkTo | CollectionOperation::ShrinkToFit
-            )
-        {
-            return self.unobserved(values);
-        }
+        // A deque's and a heap's room follow `RawVec`'s growth by the layout of their elements,
+        // which the call that makes one hands.
         let rooms = matches!(
             call.kind,
             CollectionKind::VecDeque | CollectionKind::BinaryHeap
         ) && matches!(
             operation,
-            CollectionOperation::WithCapacity
+            CollectionOperation::New
+                | CollectionOperation::WithCapacity
                 | CollectionOperation::Reserve
                 | CollectionOperation::ReserveExact
         );
@@ -94,6 +80,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let member = collection_member(operation);
             return js.call(self.runtime_member(namespace, member), values);
         }
+        let mut values = self.borrowed_keys(values, arguments);
         let ordered = matches!(
             call.kind,
             CollectionKind::BTreeMap | CollectionKind::BTreeSet
@@ -298,12 +285,16 @@ pub(crate) fn hands_drop_glue(item: StdItem) -> bool {
         StdItem::OptionResult(function) => matches!(
             function,
             OptionResultFunction::OptionInsert
+                | OptionResultFunction::OptionGetOrInsert
                 | OptionResultFunction::OptionIntoIter
                 | OptionResultFunction::ResultIntoIter
         ),
         StdItem::Vec(function) => hands_element_glue(function),
         // The value a `repeat_n` holds is dropped with the glue it is handed too.
-        StdItem::Iter(function) => hands_item_glue(function) || function == IterFunction::RepeatN,
+        StdItem::Iter(function) => {
+            hands_item_glue(function)
+                || matches!(function, IterFunction::Repeat | IterFunction::RepeatN)
+        }
         // A collection built from values drops the ones a later one replaces, an entry the
         // value it does not keep, and a map by value what it still holds.
         StdItem::Collection(function) => matches!(
@@ -329,6 +320,9 @@ pub(crate) fn hands_drop_glue(item: StdItem) -> bool {
         // A hook `set_hook` replaces is a closure, which drops what it owns through the
         // runtime's own record of it.
         StdItem::Unwind(function) => function == UnwindFunction::SetHook,
+        StdItem::Thread(function) => {
+            function == rydshift_ir::std_item::thread::ThreadFunction::LocalKeySet
+        }
         StdItem::Library(function) => matches!(
             function,
             LibraryFunction::CmpMaxBy
@@ -337,10 +331,15 @@ pub(crate) fn hands_drop_glue(item: StdItem) -> bool {
                 | LibraryFunction::CmpMinByKey
                 | LibraryFunction::SliceFillWith
         ),
-        StdItem::Cell(_)
+        StdItem::Cell(function) => function == rydshift_ir::std_item::cell::CellFunction::CellSet,
+        StdItem::Clone(rydshift_ir::std_item::clone::CloneFunction::CloneFrom) => true,
+        StdItem::Io(_)
         | StdItem::Any(_)
         | StdItem::Char(_)
-        | StdItem::Clone(_)
+        | StdItem::Clone(
+            rydshift_ir::std_item::clone::CloneFunction::Clone
+            | rydshift_ir::std_item::clone::CloneFunction::Default,
+        )
         | StdItem::Duration(_)
         | StdItem::Fmt(_)
         | StdItem::Future(_)
@@ -352,7 +351,6 @@ pub(crate) fn hands_drop_glue(item: StdItem) -> bool {
         | StdItem::Range(_)
         | StdItem::Slice(_)
         | StdItem::String(_)
-        | StdItem::Thread(_)
         | StdItem::Sync(_)
         | StdItem::Atomic(_) => false,
     }

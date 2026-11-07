@@ -1354,6 +1354,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("alloc::string::String")
             }
@@ -1372,6 +1376,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
             public static func name() -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("alloc::rcs::rc::Rc<core::cell::RefCell<dyn fixtures::program_state_machine::Observer>>")
             }
@@ -1388,6 +1396,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
 
             public static func name() -> RydshiftMirror.Str {

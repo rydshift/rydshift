@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Usize, Bool, Str, Fmt, print, LocalKey, Vec, Mem, Cmp, some, panicArguments, unwinding, Option, Range, Cell, BinaryHeap, PeekMut, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, Bool, Str, Fmt, print, LocalKey, Vec, Mem, Cmp, some, panicArguments, unwinding, Option, Range, Cell, Discriminant, BinaryHeap, PeekMut, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/peek_mut.rs", 47, 13);
 function dropGlue0(value: Ranked): void {
@@ -154,7 +154,21 @@ function heap(ranks: [number, string][]): BinaryHeap<Ranked> {
 			0: rank,
 			1: name
 		} satisfies Ranked;
-	}), impl4, dropGlue0);
+	}), impl4, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::peek_mut::Ranked",
+		identity: "51c44bf712c839e87c7bd8e70ee9d491",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, dropGlue0);
 }
 function kSmallest(k: number, items: Ranked[]): Ranked[] {
 	let live = true;
@@ -167,7 +181,21 @@ function kSmallest(k: number, items: Ranked[]): Ranked[] {
 			{
 				let unwound7 = false;
 				try {
-					let heap2: BinaryHeap<Ranked> = Iter.collectBinaryHeap(Iter.take(Iter.byRef(Iter.byRef(iter)), k), impl4, dropGlue0);
+					let heap2: BinaryHeap<Ranked> = Iter.collectBinaryHeap(Iter.take(Iter.byRef(Iter.byRef(iter)), k), impl4, {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: false,
+						freeze: true,
+						name: "fixtures::peek_mut::Ranked",
+						identity: "51c44bf712c839e87c7bd8e70ee9d491",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, dropGlue0);
 					let live3 = true;
 					{
 						let unwound6 = false;
@@ -450,13 +478,27 @@ export function main(): undefined {
 			}
 		}
 	}
-	const smallest: Ranked[] = kSmallest(2, [
+	const smallest: Ranked[] = kSmallest(2, Vec.made([
 		held4,
 		s7,
 		s8,
 		s9,
 		s10
-	] satisfies Ranked[]);
+	] satisfies Ranked[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::peek_mut::Ranked",
+		identity: "51c44bf712c839e87c7bd8e70ee9d491",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 	let live5 = true;
 	{
 		let unwound18 = false;
@@ -511,7 +553,15 @@ export function main(): undefined {
 					let v2!: Arguments;
 					const args3: [number[]] = [Iter.collectVec(Iter.map(BinaryHeap.iter(changed), (ranked: Ranked): number => {
 						return ranked[0];
-					}))] satisfies [number[]];
+					}), void 0, {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "u32",
+						identity: "79f19461b401588885a89e43144b08f1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					})] satisfies [number[]];
 					const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["changed ", "\n"], args4, [{
 						arg: 0,
@@ -562,7 +612,15 @@ export function main(): undefined {
 					let v4!: Arguments;
 					const args7: [number[]] = [Iter.collectVec(Iter.map(BinaryHeap.iter(changed), (ranked2: Ranked): number => {
 						return ranked2[0];
-					}))] satisfies [number[]];
+					}), void 0, {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "u32",
+						identity: "79f19461b401588885a89e43144b08f1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					})] satisfies [number[]];
 					const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v4 = Fmt.compose(["read leaves ", "\n"], args8, [{
 						arg: 0,
@@ -650,7 +708,15 @@ export function main(): undefined {
 					let v6!: Arguments;
 					const args11: [number[]] = [Iter.collectVec(Iter.map(BinaryHeap.iter(changed), (ranked3: Ranked): number => {
 						return ranked3[0];
-					}))] satisfies [number[]];
+					}), void 0, {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "u32",
+						identity: "79f19461b401588885a89e43144b08f1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					})] satisfies [number[]];
 					const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v6 = Fmt.compose(["after pop ", "\n"], args12, [{
 						arg: 0,
@@ -745,7 +811,21 @@ export function main(): undefined {
 							print(v8);
 							live8 = false;
 							dropGlue1(single);
-							let empty: BinaryHeap<Ranked> = BinaryHeap.new(impl4) satisfies BinaryHeap<Ranked>;
+							let empty: BinaryHeap<Ranked> = BinaryHeap.new(impl4, {
+								size: 24,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 1n,
+									end: 18446744073709551615n
+								},
+								copy: false,
+								freeze: true,
+								name: "fixtures::peek_mut::Ranked",
+								identity: "51c44bf712c839e87c7bd8e70ee9d491",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}) satisfies BinaryHeap<Ranked>;
 							{
 								let unwound15 = false;
 								try {
@@ -786,7 +866,15 @@ export function main(): undefined {
 											}
 										}
 									}
-									let bounded: BinaryHeap<number> = Iter.collectBinaryHeap(Range.new(0, 12), U32.PartialOrd);
+									let bounded: BinaryHeap<number> = Iter.collectBinaryHeap(Range.new(0, 12), U32.PartialOrd, {
+										size: 4,
+										align: 4,
+										copy: true,
+										freeze: true,
+										name: "u32",
+										identity: "79f19461b401588885a89e43144b08f1",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									});
 									let greatest5!: PeekMut<number>;
 									let patternValue5: Option<PeekMut<number>> = BinaryHeap.peekMut(bounded);
 									if (true && patternValue5 !== null && (greatest5 = patternValue5, true)) {

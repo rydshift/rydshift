@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Fmt, print, Vec, some, unwinding, Tuple, Iter, Layouts, Location } from "@rydshift/mirror";
+import { U8, U32, Fmt, print, Vec, some, unwinding, Tuple, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Formatter, OrderingType, FmtError, SortLayout, Glue } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/trait_own_layouts.rs", 86, 35);
 const panicSite1 = Location.at("fixtures/src/trait_own_layouts.rs", 97, 12);
@@ -115,7 +115,7 @@ export function ranked<
 	{
 		let unwound = false;
 		try {
-			let keys: K[] = Iter.collectVec(Iter.map(Vec.intoIter(dictionary1.values(self), void 0, "positional"), key));
+			let keys: K[] = Iter.collectVec(Iter.map(Vec.intoIter(dictionary1.values(self), void 0, "positional"), key), void 0, layout0);
 			Vec.sort(keys, dictionary5, layout0);
 			print(Fmt.compose(["\n"], [], []));
 			let v!: Arguments;
@@ -135,14 +135,23 @@ export function ranked<
 			print(v);
 			let pairs: [K, number][] = Iter.collectVec(Iter.map(Vec.intoIter(dictionary1.values(self), void 0, "positional"), (value: number): [K, number] => {
 				return [key(value), value] satisfies [K, number];
-			}));
+			}), void 0, Layouts.tuple([layout0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}]));
 			Vec.sortUnstable(pairs, Tuple.PartialOrd<[K, number]>([dictionary5, U32.PartialOrd]), Layouts.tuple([layout0, {
 				size: 4,
 				align: 4,
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1"
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}]));
 			print(Fmt.compose(["\n"], [], []));
 			return pairs;
@@ -219,7 +228,15 @@ export function ranked2<
 		try {
 			let flipped: [number, K][] = Iter.collectVec(Iter.map(Vec.intoIter(values2(self), void 0, "positional"), (value: number): [number, K] => {
 				return [value, key(value)] satisfies [number, K];
-			}));
+			}), void 0, Layouts.tuple([{
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, layout0]));
 			Vec.sortBy(flipped, (left: [number, K], right: [number, K]): OrderingType => {
 				return dictionary2.cmp(right[1], left[1]);
 			}, Layouts.tuple([{
@@ -228,7 +245,8 @@ export function ranked2<
 				copy: true,
 				freeze: true,
 				name: "u32",
-				identity: "79f19461b401588885a89e43144b08f1"
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, layout0]));
 			print(Fmt.compose(["\n"], [], []));
 			let triples: K[][] = Iter.collectVec(Iter.map(Vec.iter(flipped), (parameter: [number, K]): K[] => {
@@ -239,7 +257,7 @@ export function ranked2<
 				return Array.from({ length: 3 }, () => {
 					return dictionary5.clone(repeat);
 				});
-			}));
+			}), void 0, Layouts.array(layout0, 3));
 			Vec.sort(triples, Vec.PartialOrd(dictionary3), Layouts.array(layout0, 3));
 			print(Fmt.compose(["\n"], [], []));
 			return Iter.collectVec(Iter.map(Vec.intoIter(flipped), (parameter2: [number, K]): [K, number] => {
@@ -248,7 +266,15 @@ export function ranked2<
 				const patternValue2 = parameter2;
 				true && (value2 = patternValue2[0], true) && (key3 = dictionary5.clone(patternValue2[1]), true);
 				return [dictionary5.clone(key3), value2] satisfies [K, number];
-			}));
+			}), void 0, Layouts.tuple([layout0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}]));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -313,7 +339,8 @@ function throughBound<R>(ranking: R, dictionary1: {
 		copy: true,
 		freeze: true,
 		name: "fixtures::trait_own_layouts::Logged",
-		identity: "e245a96269a308003abf8cb1cf4111ae"
+		identity: "e245a96269a308003abf8cb1cf4111ae",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
 function handedOn<
@@ -380,7 +407,7 @@ function bySix(value: number): Logged {
 	return { 0: U32.rem(value, 6, panicSite1) } satisfies Logged;
 }
 function values3(): number[] {
-	return [
+	return Vec.made([
 		17,
 		3,
 		25,
@@ -401,7 +428,15 @@ function values3(): number[] {
 		12,
 		20,
 		5
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 export function main(): undefined {
 	const plain: Plain = { 0: values3() } satisfies Plain;
@@ -414,7 +449,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::trait_own_layouts::Logged",
-		identity: "e245a96269a308003abf8cb1cf4111ae"
+		identity: "e245a96269a308003abf8cb1cf4111ae",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[Logged, number][]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
 	v = Fmt.compose(["concrete ", "\n"], args2, [{
@@ -453,7 +489,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(fixtures::trait_own_layouts::Logged, u8)",
-		identity: "0f60672a01dc753c2e70f44f912e96d9"
+		identity: "0f60672a01dc753c2e70f44f912e96d9",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[[Logged, number], number][]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[[Logged, number], number]>([Tuple.Debug<[Logged, number]>([impl0, U8.Debug]), U32.Debug])).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["handed ", "\n"], args6, [{
@@ -478,7 +515,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::trait_own_layouts::Logged",
-		identity: "e245a96269a308003abf8cb1cf4111ae"
+		identity: "e245a96269a308003abf8cb1cf4111ae",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[Logged, number][]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["overriding ", "\n"], args8, [{
@@ -515,7 +553,8 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "fixtures::trait_own_layouts::Logged",
-			identity: "e245a96269a308003abf8cb1cf4111ae"
+			identity: "e245a96269a308003abf8cb1cf4111ae",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 	};
 	let v6!: Arguments;
@@ -542,7 +581,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::trait_own_layouts::Logged",
-		identity: "e245a96269a308003abf8cb1cf4111ae"
+		identity: "e245a96269a308003abf8cb1cf4111ae",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[Logged, number][]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["overriding handed ", "\n"], args14, [{

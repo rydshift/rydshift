@@ -6,6 +6,7 @@ use std::io::{BufReader, BufWriter, ErrorKind};
 use std::path::{Path, PathBuf};
 
 use rustc_middle::ty::TyCtxt;
+use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::manifest::Unit;
 use rydshift_ir::link::{Library, LibraryRef, file_name, read_library};
 use rydshift_ir::symbol::{CrateKey, SymbolId};
@@ -48,6 +49,9 @@ pub(super) struct Reach {
     /// Where the back end puts the crate's island, which holds its dependencies' island
     /// functions too.
     pub island_file: Option<PathBuf>,
+    /// What the crate decided of strings' capacity, from its code and the crates it links.
+    #[serde(default)]
+    pub string_capacity: StringCapacity,
 }
 
 /// Keeps what the crate `key` reaches of its dependencies in `directory`, for the build that

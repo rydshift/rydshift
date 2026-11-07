@@ -7,4 +7,5 @@
 pub mod checked_scope;
 pub mod narrow_operators;
 pub mod standard_library;
+pub mod wide_crossings;
 pub mod wide_integers;

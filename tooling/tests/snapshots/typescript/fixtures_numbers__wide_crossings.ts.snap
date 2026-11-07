@@ -1,0 +1,76 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_numbers.std-locations.ts";
+import { U8, U64Number, Fmt, print, Vec, Tuple, Discriminant, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument, ArrayIter } from "@rydshift/mirror";
+export function main(): undefined {
+	let keyed: number[] = Vec.made([
+		3,
+		1,
+		2
+	] satisfies number[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortByKey(keyed, (value: number): number => {
+		return value * 1e9;
+	}, U64Number.PartialOrd, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [number[]] = [keyed] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U64Number.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const first: ArrayIter<number> = Vec.intoIter([1, 2] satisfies number[], void 0, "positional");
+	const second: ArrayIter<number> = Vec.intoIter([10, 20] satisfies number[], void 0, "positional");
+	const third: ArrayIter<number> = Vec.intoIter([100, 200] satisfies number[], void 0, "positional");
+	const fourth: ArrayIter<number> = Vec.intoIter([1e3, 2e3] satisfies number[], void 0, "positional");
+	const zipped: [[[number, number], number], number][] = Iter.collectVec(Iter.zip(Iter.zip(Iter.zip(first, second), third), fourth), void 0, {
+		size: 32,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "(((u64, u64), u64), u64)",
+		identity: "c432debe47b78c4988bfad711cb0142f",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [[[[number, number], number], number][]] = [zipped] satisfies [[[[number, number], number], number][]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Tuple.Debug<[[[number, number], number], number]>([Tuple.Debug<[[number, number], number]>([Tuple.Debug<[number, number]>([U64Number.Debug, U64Number.Debug]), U64Number.Debug]), U64Number.Debug])).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}

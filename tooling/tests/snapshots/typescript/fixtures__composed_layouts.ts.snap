@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Isize, U8, U16, U32, U64, Usize, Bool, Fmt, Formatter, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, deref, Cell, Ordering, Iter, Layouts, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, SortLayout, ArrayIter, MapIter, EnumerateIter } from "@rydshift/mirror";
+import { Isize, U8, U16, U32, U64, Usize, Bool, Fmt, Formatter, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, deref, Cell, Ordering, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError, SortLayout, ArrayIter, MapIter, EnumerateIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/composed_layouts.rs", 73, 17);
 const panicSite1 = Location.at("fixtures/src/composed_layouts.rs", 73, 24);
 const panicSite2 = Location.at("fixtures/src/composed_layouts.rs", 73, 39);
@@ -20,16 +20,16 @@ const panicSite12 = Location.at("fixtures/src/composed_layouts.rs", 125, 37);
 const panicSite13 = Location.at("fixtures/src/composed_layouts.rs", 134, 35);
 const panicSite14 = Location.at("fixtures/src/composed_layouts.rs", 134, 59);
 const panicSite15 = Location.at("fixtures/src/composed_layouts.rs", 178, 35);
-const panicSite16 = Location.at("fixtures/src/composed_layouts.rs", 186, 37);
-const panicSite17 = Location.at("fixtures/src/composed_layouts.rs", 187, 44);
-const panicSite18 = Location.at("fixtures/src/composed_layouts.rs", 188, 40);
-const panicSite19 = Location.at("fixtures/src/composed_layouts.rs", 193, 55);
-const panicSite20 = Location.at("fixtures/src/composed_layouts.rs", 194, 49);
-const panicSite21 = Location.at("fixtures/src/composed_layouts.rs", 195, 48);
-const panicSite22 = Location.at("fixtures/src/composed_layouts.rs", 197, 43);
-const panicSite23 = Location.at("fixtures/src/composed_layouts.rs", 197, 54);
-const panicSite24 = Location.at("fixtures/src/composed_layouts.rs", 200, 29);
-const panicSite25 = Location.at("fixtures/src/composed_layouts.rs", 206, 37);
+const panicSite16 = Location.at("fixtures/src/composed_layouts.rs", 193, 37);
+const panicSite17 = Location.at("fixtures/src/composed_layouts.rs", 194, 44);
+const panicSite18 = Location.at("fixtures/src/composed_layouts.rs", 195, 40);
+const panicSite19 = Location.at("fixtures/src/composed_layouts.rs", 200, 55);
+const panicSite20 = Location.at("fixtures/src/composed_layouts.rs", 201, 49);
+const panicSite21 = Location.at("fixtures/src/composed_layouts.rs", 202, 48);
+const panicSite22 = Location.at("fixtures/src/composed_layouts.rs", 204, 43);
+const panicSite23 = Location.at("fixtures/src/composed_layouts.rs", 204, 54);
+const panicSite24 = Location.at("fixtures/src/composed_layouts.rs", 207, 29);
+const panicSite25 = Location.at("fixtures/src/composed_layouts.rs", 213, 37);
 function dropGlue0<
 	K,
 	V
@@ -866,7 +866,7 @@ function keys<
 				5
 			] satisfies number[], void 0, "positional");
 			live = false;
-			return Iter.collectVec(Iter.map(s, key), drop0);
+			return Iter.collectVec(Iter.map(s, key), drop0, layout0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -914,7 +914,7 @@ function built<
 }, layout0: SortLayout, layout1: SortLayout, drop0?: (value: K) => void, drop1?: (value: V) => void): undefined {
 	let pairs: [K, V][] = Iter.collectVec(Iter.zip(Iter.cloned(Vec.iter(keys2), dictionary5), Iter.cloned(Vec.iter(values), dictionary10), drop1), (value: [K, V]): void => {
 		dropGlue0(value, drop0, drop1);
-	});
+	}, Layouts.tuple([layout0, layout1]));
 	{
 		let unwound7 = false;
 		try {
@@ -956,7 +956,7 @@ function built<
 				return [held, s] satisfies K[];
 			}), (value: K[]): void => {
 				dropGlue1(value, drop0);
-			});
+			}, Layouts.array(layout0, 2));
 			{
 				let unwound6 = false;
 				try {
@@ -975,7 +975,41 @@ function built<
 						});
 					}), (value: Option<Tagged<K>>): void => {
 						dropGlue2(value, drop0);
-					});
+					}, Layouts.enumeration([[], [Layouts.structure([{
+						size: 1,
+						align: 1,
+						niche: {
+							offset: 0,
+							bytes: 1,
+							start: 0n,
+							end: 1n
+						},
+						copy: true,
+						freeze: true,
+						name: "bool",
+						identity: "380942019dd8a6fe137938170a0ccf21",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, layout0], false, {
+						repr: {},
+						hidesNiche: false,
+						copy: false,
+						freeze: [layout0],
+						name: [
+							"fixtures::composed_layouts::Tagged<",
+							layout0,
+							">"
+						]
+					})]], [0n, 1n], {
+						repr: {},
+						hidesNiche: false,
+						copy: false,
+						freeze: [layout0],
+						name: [
+							"core::option::Option<fixtures::composed_layouts::Tagged<",
+							layout0,
+							">>"
+						]
+					}));
 					{
 						let unwound5 = false;
 						try {
@@ -991,7 +1025,8 @@ function built<
 								copy: true,
 								freeze: true,
 								name: "bool",
-								identity: "380942019dd8a6fe137938170a0ccf21"
+								identity: "380942019dd8a6fe137938170a0ccf21",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, layout0], false, {
 								repr: {},
 								hidesNiche: false,
@@ -1034,7 +1069,27 @@ function built<
 								}
 							}), (value: Either<K, V>): void => {
 								dropGlue4(value, drop0, drop1);
-							});
+							}, Layouts.enumeration([[layout0], [layout1, {
+								size: 1,
+								align: 1,
+								copy: true,
+								freeze: true,
+								name: "u8",
+								identity: "cfb1622e7734f8af272d8d182905dc25",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}]], [0n, 1n], {
+								repr: {},
+								hidesNiche: false,
+								copy: false,
+								freeze: [layout0, layout1],
+								name: [
+									"fixtures::composed_layouts::Either<",
+									layout0,
+									", ",
+									layout1,
+									">"
+								]
+							}));
 							{
 								let unwound4 = false;
 								try {
@@ -1044,7 +1099,8 @@ function built<
 										copy: true,
 										freeze: true,
 										name: "u8",
-										identity: "cfb1622e7734f8af272d8d182905dc25"
+										identity: "cfb1622e7734f8af272d8d182905dc25",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}]], [0n, 1n], {
 										repr: {},
 										hidesNiche: false,
@@ -1091,7 +1147,25 @@ function built<
 										return [held2, s2] satisfies [[K, number], Option<V>];
 									}), (value: [[K, number], Option<V>]): void => {
 										dropGlue6(value, drop0, drop1);
-									});
+									}, Layouts.tuple([Layouts.tuple([layout0, {
+										size: 1,
+										align: 1,
+										copy: true,
+										freeze: true,
+										name: "u8",
+										identity: "cfb1622e7734f8af272d8d182905dc25",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}]), Layouts.enumeration([[], [layout1]], [0n, 1n], {
+										repr: {},
+										hidesNiche: false,
+										copy: [layout1],
+										freeze: [layout1],
+										name: [
+											"core::option::Option<",
+											layout1,
+											">"
+										]
+									})]));
 									{
 										let unwound3 = false;
 										try {
@@ -1101,7 +1175,8 @@ function built<
 												copy: true,
 												freeze: true,
 												name: "u8",
-												identity: "cfb1622e7734f8af272d8d182905dc25"
+												identity: "cfb1622e7734f8af272d8d182905dc25",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}]), Layouts.enumeration([[], [layout1]], [0n, 1n], {
 												repr: {},
 												hidesNiche: false,
@@ -1156,7 +1231,8 @@ function built<
 													copy: true,
 													freeze: true,
 													name: "bool",
-													identity: "380942019dd8a6fe137938170a0ccf21"
+													identity: "380942019dd8a6fe137938170a0ccf21",
+													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												}, layout0], false, {
 													repr: {},
 													hidesNiche: false,
@@ -1173,7 +1249,8 @@ function built<
 													copy: true,
 													freeze: true,
 													name: "u8",
-													identity: "cfb1622e7734f8af272d8d182905dc25"
+													identity: "cfb1622e7734f8af272d8d182905dc25",
+													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												}]], [0n, 1n], {
 													repr: {},
 													hidesNiche: false,
@@ -1323,7 +1400,7 @@ export function arrangeWith<
 		return dictionary4.clone(value);
 	}), Iter.copied(Vec.iter(extra), (value2: U): U => {
 		return dictionary11.clone(value2);
-	})));
+	})), void 0, Layouts.tuple([layout0, layout1]));
 	Vec.sort(pairs, Tuple.PartialOrd<[T, U]>([dictionary2, dictionary9]), Layouts.tuple([layout0, layout1]));
 	print(Fmt.compose(["\n"], [], []));
 	let v!: Arguments;
@@ -1485,7 +1562,7 @@ export function sortedItems<
 		let unwound2 = false;
 		try {
 			live = false;
-			let items: Associated0[] = Iter.collectVec(Iter.fromRecord(self, dictionary1, drop0), dictionary1.Item_drop);
+			let items: Associated0[] = Iter.collectVec(Iter.fromRecord(self, dictionary1, drop0), dictionary1.Item_drop, layout0);
 			let live2 = true;
 			{
 				let unwound = false;
@@ -1697,7 +1774,8 @@ export function sortedPositions<
 				copy: true,
 				freeze: true,
 				name: "usize",
-				identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, layout0]), (value: MapIter<[number, Associated0], [number, Associated0]>): void => {
 				Iter.drop(value);
 			}), Tuple.Ord<[number, Associated0]>([Usize.Ord, dictionary3]), Tuple.PartialOrd<[number, Associated0]>([Usize.PartialOrd, dictionary4]), Tuple.PartialEq<[number, Associated0]>([Usize.PartialEq, dictionary5]), Layouts.tuple([{
@@ -1706,7 +1784,8 @@ export function sortedPositions<
 				copy: true,
 				freeze: true,
 				name: "usize",
-				identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, layout0]), (value: MapIter<[number, Associated0], [number, Associated0]>): void => {
 				Iter.drop(value);
 			});
@@ -1801,7 +1880,43 @@ export function impl37<
 	};
 	return record;
 }
+function sorted<T>(values: T[] | SliceMut<T>, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+}, layout0: SortLayout, drop0?: (value: T) => void): undefined {
+	Vec.sort(values, dictionary2, layout0);
+	return;
+}
 export function main(): undefined {
+	const slice: number[][] = [] satisfies number[][];
+	const huge: number[][] | SliceMut<number[]> = Vec.sliceMut(slice, 0, Vec.len(slice));
+	sorted<number[]>(huge, Vec.Ord(U8.Ord), Vec.PartialOrd(U8.PartialOrd), Vec.PartialEq(U8.PartialEq), {
+		size: 18014398509481984n,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "[u8; 18014398509481984]",
+		identity: "cd1ec838a6cbadabbfcc934d0125b87a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [number] = [Vec.len(huge)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["huge ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
 	const small: Logged[] = keys<Logged, (arg0: number) => Logged>((value: number): Logged => {
 		return { 0: U32.rem(value, 9, panicSite16) } satisfies Logged;
 	}, {
@@ -1810,7 +1925,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
+		identity: "c5f42ee9b4c27f2a38328fa27e8cc913",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const wide: Wide[] = keys<Wide, (arg0: number) => Wide>((value2: number): Wide => {
 		const s: bigint = U64.cast(U32.rem(value2, 6, panicSite17), "u32");
@@ -1827,7 +1943,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::composed_layouts::Wide",
-		identity: "b729b7b1527a8f4466986a44e77542af"
+		identity: "b729b7b1527a8f4466986a44e77542af",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const counted: Counted[] = keys<Counted, (arg0: number) => Counted>((value3: number): Counted => {
 		return {
@@ -1840,7 +1957,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: false,
 		name: "fixtures::composed_layouts::Counted",
-		identity: "b6795a3d45ed5d920dc32d5f065adfb0"
+		identity: "b6795a3d45ed5d920dc32d5f065adfb0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	built<Logged, Logged>(small, small, impl8, impl7, impl5, impl2, impl0, impl8, impl7, impl5, impl2, impl0, {
 		size: 4,
@@ -1848,14 +1966,16 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
+		identity: "c5f42ee9b4c27f2a38328fa27e8cc913",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
+		identity: "c5f42ee9b4c27f2a38328fa27e8cc913",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	built<Logged, Wide>(small, wide, impl8, impl7, impl5, impl2, impl0, impl15, impl14, impl12, impl10, impl9, {
 		size: 4,
@@ -1863,14 +1983,16 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
+		identity: "c5f42ee9b4c27f2a38328fa27e8cc913",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 56,
 		align: 8,
 		copy: false,
 		freeze: true,
 		name: "fixtures::composed_layouts::Wide",
-		identity: "b729b7b1527a8f4466986a44e77542af"
+		identity: "b729b7b1527a8f4466986a44e77542af",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	built<Wide, Counted>(wide, counted, impl15, impl14, impl12, impl10, impl9, impl21, impl20, impl18, impl17, impl16, {
 		size: 56,
@@ -1878,14 +2000,16 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::composed_layouts::Wide",
-		identity: "b729b7b1527a8f4466986a44e77542af"
+		identity: "b729b7b1527a8f4466986a44e77542af",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 8,
 		align: 4,
 		copy: false,
 		freeze: false,
 		name: "fixtures::composed_layouts::Counted",
-		identity: "b6795a3d45ed5d920dc32d5f065adfb0"
+		identity: "b6795a3d45ed5d920dc32d5f065adfb0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	built<Counted, Logged>(counted, small, impl21, impl20, impl18, impl17, impl16, impl8, impl7, impl5, impl2, impl0, {
 		size: 8,
@@ -1893,14 +2017,16 @@ export function main(): undefined {
 		copy: false,
 		freeze: false,
 		name: "fixtures::composed_layouts::Counted",
-		identity: "b6795a3d45ed5d920dc32d5f065adfb0"
+		identity: "b6795a3d45ed5d920dc32d5f065adfb0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
+		identity: "c5f42ee9b4c27f2a38328fa27e8cc913",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let values: Logged[] = keys<Logged, (arg0: number) => Logged>((value4: number): Logged => {
 		return { 0: U32.rem(value4, 7, panicSite19) } satisfies Logged;
@@ -1910,7 +2036,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
+		identity: "c5f42ee9b4c27f2a38328fa27e8cc913",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	arrangeWith<Logged, number>(values, keys<number, (arg0: number) => number>((value5: number): number => {
 		return U16.cast(U32.PartialEq.eq(U32.rem(value5, 3, panicSite20), 0), "bool");
@@ -1920,21 +2047,24 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14"
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl8, impl7, impl5, impl3, impl2, impl0, U16.Ord, U16.PartialOrd, U16.PartialEq, U16.Clone, U16.Clone, U16.Debug, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
+		identity: "c5f42ee9b4c27f2a38328fa27e8cc913",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 2,
 		align: 2,
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14"
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	arranged<Logged[], Logged>(values, keys<Logged, (arg0: number) => Logged>((value6: number): Logged => {
 		return { 0: U32.rem(value6, 4, panicSite21) } satisfies Logged;
@@ -1944,21 +2074,24 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
+		identity: "c5f42ee9b4c27f2a38328fa27e8cc913",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl36<Logged>(impl8, impl7, impl5, impl3, impl2, impl0, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
+		identity: "c5f42ee9b4c27f2a38328fa27e8cc913",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl8, impl7, impl5, impl3, impl2, impl0, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
+		identity: "c5f42ee9b4c27f2a38328fa27e8cc913",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let numbers: bigint[] = keys<bigint, (arg0: number) => bigint>((argument0_: number): bigint => {
 		return U64.cast(argument0_, "u32");
@@ -1968,7 +2101,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255"
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	arranged<bigint[], number[]>(numbers, keys<number[], (arg0: number) => number[]>((value7: number): number[] => {
 		return [U32.rem(value7, 2, panicSite22), U32.rem(value7, 5, panicSite23)] satisfies number[];
@@ -1978,24 +2112,27 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "[u32; 2]",
-		identity: "af12e8c08b288bda68f00eb9b5980563"
+		identity: "af12e8c08b288bda68f00eb9b5980563",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl36<bigint>(U64.Ord, U64.PartialOrd, U64.PartialEq, U64.Clone, U64.Clone, U64.Debug, {
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "u64",
-		identity: "9110c405939d5d41da31bd531a9a1255"
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Vec.Ord(U32.Ord), Vec.PartialOrd(U32.PartialOrd), Vec.PartialEq(U32.PartialEq), Vec.Clone(U32.Clone), Vec.Clone(U32.Clone), Vec.Debug(U32.Debug), {
 		size: 8,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "[u32; 2]",
-		identity: "af12e8c08b288bda68f00eb9b5980563"
+		identity: "af12e8c08b288bda68f00eb9b5980563",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let v!: Arguments;
-	const args: [[number, Logged][]] = [sortedPositions(Vec.intoIter(keys<Logged, (arg0: number) => Logged>((value8: number): Logged => {
+	let v2!: Arguments;
+	const args3: [[number, Logged][]] = [sortedPositions(Vec.intoIter(keys<Logged, (arg0: number) => Logged>((value8: number): Logged => {
 		return { 0: U32.rem(value8, 6, panicSite24) } satisfies Logged;
 	}, {
 		size: 4,
@@ -2003,7 +2140,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
+		identity: "c5f42ee9b4c27f2a38328fa27e8cc913",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), void 0, "positional"), {
 		next: (iterator: ArrayIter<Logged>) => {
 			return Iter.next(iterator);
@@ -2031,17 +2169,19 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
+		identity: "c5f42ee9b4c27f2a38328fa27e8cc913",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl8, impl7, impl5, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "fixtures::composed_layouts::Logged",
-		identity: "c5f42ee9b4c27f2a38328fa27e8cc913"
+		identity: "c5f42ee9b4c27f2a38328fa27e8cc913",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number, Logged][]];
-	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[number, Logged]>([Usize.Debug, impl0])).fmt)] satisfies Argument[];
-	v = Fmt.compose(["", "\n"], args2, [{
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Tuple.Debug<[number, Logged]>([Usize.Debug, impl0])).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -2052,9 +2192,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v);
-	let v2!: Arguments;
-	const args3: [Option<[number, Wide]>] = [Vec.first(sortedPositions(Vec.intoIter(keys<Wide, (arg0: number) => Wide>((value9: number): Wide => {
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Option<[number, Wide]>] = [Vec.first(sortedPositions(Vec.intoIter(keys<Wide, (arg0: number) => Wide>((value9: number): Wide => {
 		const s2: bigint = U64.cast(U32.rem(value9, 4, panicSite25), "u32");
 		const repeat2: bigint = 0n;
 		return {
@@ -2069,7 +2209,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::composed_layouts::Wide",
-		identity: "b729b7b1527a8f4466986a44e77542af"
+		identity: "b729b7b1527a8f4466986a44e77542af",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), {
 		next: (iterator: ArrayIter<Wide>) => {
 			return Iter.next(iterator);
@@ -2097,17 +2238,19 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::composed_layouts::Wide",
-		identity: "b729b7b1527a8f4466986a44e77542af"
+		identity: "b729b7b1527a8f4466986a44e77542af",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl15, impl14, impl12, {
 		size: 56,
 		align: 8,
 		copy: false,
 		freeze: true,
 		name: "fixtures::composed_layouts::Wide",
-		identity: "b729b7b1527a8f4466986a44e77542af"
+		identity: "b729b7b1527a8f4466986a44e77542af",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}))] satisfies [Option<[number, Wide]>];
-	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Tuple.Debug<[number, Wide]>([Usize.Debug, impl9])).fmt)] satisfies Argument[];
-	v2 = Fmt.compose(["", "\n"], args4, [{
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Tuple.Debug<[number, Wide]>([Usize.Debug, impl9])).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -2118,6 +2261,6 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v2);
+	print(v3);
 	return;
 }

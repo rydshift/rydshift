@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U16, U32, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Range, deref, TypeId, Iter, Location } from "@rydshift/mirror";
+import { U8, U16, U32, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Range, deref, TypeId, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/std_objects.rs", 13, 13);
 const panicSite1 = Location.at("fixtures/src/std_objects.rs", 14, 13);
@@ -362,7 +362,15 @@ function total(items: Iter<number>): number {
 export function main(): undefined {
 	loop: for (const item of [true, false] satisfies boolean[]) {
 		const even: boolean = item;
-		const items: number[] = Iter.collectVec(chosen(even));
+		const items: number[] = Iter.collectVec(chosen(even), void 0, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "79f19461b401588885a89e43144b08f1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
 		let v!: Arguments;
 		const args: [number[]] = [items] satisfies [number[]];
 		const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -512,11 +520,25 @@ export function main(): undefined {
 					}
 				}
 			}
-			let owning: Iter<Loud> = Vec.intoIter([
+			let owning: Iter<Loud> = Vec.intoIter(Vec.made([
 				held2,
 				s2,
 				s3
-			] satisfies Loud[], dropGlue0);
+			] satisfies Loud[], {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::std_objects::Loud",
+				identity: "fb646a8a236eed4a4f22443f8b4742ea",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}), dropGlue0);
 			let live3 = true;
 			{
 				let unwound18 = false;
@@ -558,18 +580,34 @@ export function main(): undefined {
 					live3 = false;
 					Iter.drop(owning);
 					print(Fmt.compose(["dropped\n"], [], []));
-					const back: Iter<number> = Vec.intoIter([
+					const back: Iter<number> = Vec.intoIter(Vec.made([
 						1,
 						2,
 						3
-					] satisfies number[], void 0, "positional");
+					] satisfies number[], {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "u32",
+						identity: "79f19461b401588885a89e43144b08f1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}), void 0, "positional");
 					let live4 = true;
 					{
 						let unwound17 = false;
 						try {
 							let v6!: Arguments;
 							live4 = false;
-							const args11: [number[]] = [Iter.collectVec(Iter.rev(back))] satisfies [number[]];
+							const args11: [number[]] = [Iter.collectVec(Iter.rev(back), void 0, {
+								size: 4,
+								align: 4,
+								copy: true,
+								freeze: true,
+								name: "u32",
+								identity: "79f19461b401588885a89e43144b08f1",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							})] satisfies [number[]];
 							const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 							v6 = Fmt.compose(["", "\n"], args12, [{
 								arg: 0,
@@ -598,7 +636,15 @@ export function main(): undefined {
 								try {
 									let v7!: Arguments;
 									live5 = false;
-									const args13: [number[]] = [Iter.collectVec(Iter.rev(spanned))] satisfies [number[]];
+									const args13: [number[]] = [Iter.collectVec(Iter.rev(spanned), void 0, {
+										size: 4,
+										align: 4,
+										copy: true,
+										freeze: true,
+										name: "u32",
+										identity: "79f19461b401588885a89e43144b08f1",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									})] satisfies [number[]];
 									const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 									v7 = Fmt.compose(["", "\n"], args14, [{
 										arg: 0,
@@ -661,9 +707,23 @@ export function main(): undefined {
 									}
 									const held4: Dyn<{
 										[Dyn.DROP_GLUE]?(value: never): void;
-									}>[] = [held3, s5] satisfies Dyn<{
+									}>[] = Vec.made([held3, s5] satisfies Dyn<{
 										[Dyn.DROP_GLUE]?(value: never): void;
-									}>[];
+									}>[], {
+										size: 16,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 1n,
+											end: 18446744073709551615n
+										},
+										copy: false,
+										freeze: true,
+										name: "alloc::boxed::Box<dyn core::marker::Send + core::marker::Sync>",
+										identity: "e9cbecc4ea21f6587e67e6f533252d10",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									});
 									let live7 = true;
 									{
 										let unwound15 = false;
@@ -901,7 +961,7 @@ export function main(): undefined {
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
-													}>[] = [
+													}>[] = Vec.made([
 														held7,
 														s10,
 														s11,
@@ -914,7 +974,21 @@ export function main(): undefined {
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
-													}>[];
+													}>[], {
+														size: 16,
+														align: 8,
+														niche: {
+															offset: 0,
+															bytes: 8,
+															start: 1n,
+															end: 18446744073709551615n
+														},
+														copy: false,
+														freeze: true,
+														name: "alloc::boxed::Box<dyn core::any::Any>",
+														identity: "5ccb6cf5010c05c16366438f5c609227",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													});
 													{
 														let unwound13 = false;
 														try {
@@ -1278,7 +1352,7 @@ export function main(): undefined {
 																				};
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: never): void;
-																			}>[] = [{
+																			}>[] = Vec.made([{
 																				data: { 0: 10 } satisfies Health,
 																				vtable: {
 																					...vt7,
@@ -1314,7 +1388,21 @@ export function main(): undefined {
 																				};
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: never): void;
-																			}>[];
+																			}>[], {
+																				size: 16,
+																				align: 8,
+																				niche: {
+																					offset: 0,
+																					bytes: 8,
+																					start: 1n,
+																					end: 18446744073709551615n
+																				},
+																				copy: false,
+																				freeze: true,
+																				name: "alloc::boxed::Box<dyn fixtures::std_objects::Component>",
+																				identity: "f0225e6ce3913dc002c41a3274642879",
+																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																			});
 																			{
 																				let unwound10 = false;
 																				try {

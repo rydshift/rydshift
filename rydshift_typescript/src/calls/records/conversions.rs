@@ -107,6 +107,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.ident(parameter),
                 source,
                 &from.trait_ref.self_ty,
+                from.layouts,
                 span,
             ),
             _ => self.js.call(

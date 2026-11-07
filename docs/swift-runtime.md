@@ -61,7 +61,8 @@ a heap's `PeekMut` setting the rest of the heap aside as it lends the greatest m
 Rust's leaks it, and sifting the greatest down as it drops,
 the layout a sort reads of a type built of parts generic code is handed composed of theirs as
 rustc composes it (`slice/sort/layout/`, a port of `rustc_abi::layout`'s structs, tuples,
-arrays and enums, held to rustc by `test:layouts-swift`),
+arrays and enums, held to rustc by `test:layouts-swift`); a concrete layout also carries the
+integer and variants `mem::discriminant` reads when generic code asks for one,
 held to the same oracles as `mirror/typescript`'s, the B-tree's drops made with the glue a
 collection is made with (`EntryDrops`); its `Future` (`future/`) is an open base class whose
 generated state-machine subclass overrides `step(_:)`; the base steps it once per poll, owns its

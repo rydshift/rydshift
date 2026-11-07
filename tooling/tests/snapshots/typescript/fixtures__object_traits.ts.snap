@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, Str, Fmt, Dyn, print, Vec, unwinding, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, Str, Fmt, Dyn, print, Vec, unwinding, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/object_traits.rs", 45, 9);
 const panicSite1 = Location.at("fixtures/src/object_traits.rs", 57, 9);
@@ -285,7 +285,21 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 	}> = {
-		data: { 0: ["a", "b"] satisfies string[] } satisfies Words,
+		data: { 0: Vec.made(["a", "b"] satisfies string[], {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) } satisfies Words,
 		vtable: {
 			...vt2,
 			Source: vt2
@@ -560,7 +574,7 @@ export function main(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
-			}>[] = [held2, s4] satisfies Dyn<{
+			}>[] = Vec.made([held2, s4] satisfies Dyn<{
 				"area"(arg0: unknown): number;
 				"name"(arg0: unknown): string;
 			} & {
@@ -570,7 +584,21 @@ export function main(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
-			}>[];
+			}>[], {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::boxed::Box<dyn fixtures::object_traits::Shape>",
+				identity: "8e7c206002a9d7189bc3ee747bc99dc0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			{
 				let unwound4 = false;
 				try {

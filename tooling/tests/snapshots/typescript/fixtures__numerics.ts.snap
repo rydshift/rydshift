@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, F32, F64, Bool, Char, Fmt, print, Vec, Option, Result, Tuple, ParseIntError, ParseFloatError, Iter, Location } from "@rydshift/mirror";
+import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, F32, F64, Bool, Char, Fmt, print, Vec, Option, Result, Tuple, ParseIntError, ParseFloatError, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/numerics.rs", 2, 6);
 const panicSite1 = Location.at("fixtures/src/numerics.rs", 2, 20);
@@ -1090,12 +1090,20 @@ export function main(): undefined {
 	}]);
 	print(v53);
 	let v54!: Arguments;
-	const args107: [bigint] = [Iter.sum(Vec.iter([
+	const args107: [bigint] = [Iter.sum(Vec.iter(Vec.made([
 		1n,
 		2n,
 		3n,
 		4n
-	] satisfies bigint[]), I64)] satisfies [bigint];
+	] satisfies bigint[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), I64)] satisfies [bigint];
 	const args108: Argument[] = [Fmt.arg(args107[0], I64.Debug.fmt)] satisfies Argument[];
 	v54 = Fmt.compose(["i64 sum = ", "\n"], args108, [{
 		arg: 0,

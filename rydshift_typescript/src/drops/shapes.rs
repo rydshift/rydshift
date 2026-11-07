@@ -91,6 +91,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::ParseBoolError
         | StdType::ParseCharError
         | StdType::Ordering
+        | StdType::IoErrorKind
         | StdType::TypeId
         | StdType::Discriminant
         | StdType::NonZero

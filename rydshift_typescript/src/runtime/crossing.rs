@@ -15,6 +15,9 @@ pub enum CrossingMethod {
     Same,
     Pair,
     Triple,
+    Tuple,
+    Range,
+    Iterator,
     NarrowRange,
 }
 
@@ -33,6 +36,9 @@ impl CrossingMethod {
             Self::Same => "same",
             Self::Pair => "pair",
             Self::Triple => "triple",
+            Self::Tuple => "tuple",
+            Self::Range => "range",
+            Self::Iterator => "iterator",
             Self::NarrowRange => "narrowRange",
         }
     }

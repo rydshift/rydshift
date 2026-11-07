@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Usize, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Unit, deref, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Unit, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/iterator_default_drops.rs", 32, 9);
 const panicSite1 = Location.at("fixtures/src/iterator_default_drops.rs", 55, 9);
@@ -1079,7 +1079,15 @@ function collectFalling<Items>(items: Items, dictionary1: {
 		let unwound2 = false;
 		try {
 			live = false;
-			const collected: Falling[] = Iter.collectVec(Iter.fromRecord(items, dictionary1, drop0), dictionary1.Item_drop);
+			const collected: Falling[] = Iter.collectVec(Iter.fromRecord(items, dictionary1, drop0), dictionary1.Item_drop, {
+				size: 4,
+				align: 4,
+				copy: false,
+				freeze: true,
+				name: "fixtures::iterator_default_drops::Falling",
+				identity: "37f3c54a6f3e1849c5cc484db87bb7ee",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			let live2 = true;
 			{
 				let unwound = false;
@@ -1390,7 +1398,15 @@ export function main(): undefined {
 																	}
 																}
 															}
-															const args21: [number] = [counted(Vec.intoIter([held2, s] satisfies Loud[], dropGlue0), {
+															const args21: [number] = [counted(Vec.intoIter(Vec.made([held2, s] satisfies Loud[], {
+																size: 4,
+																align: 4,
+																copy: false,
+																freeze: true,
+																name: "fixtures::iterator_default_drops::Loud",
+																identity: "a23697cff8d8be5783043cb29a4860ff",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+															}), dropGlue0), {
 																next: (iterator: ArrayIter<Loud>) => {
 																	return Iter.next(iterator);
 																},
@@ -1440,7 +1456,15 @@ export function main(): undefined {
 																	}
 																}
 															}
-															const args23: [number] = [countedAll([held3, s3] satisfies Loud[], {
+															const args23: [number] = [countedAll(Vec.made([held3, s3] satisfies Loud[], {
+																size: 4,
+																align: 4,
+																copy: false,
+																freeze: true,
+																name: "fixtures::iterator_default_drops::Loud",
+																identity: "a23697cff8d8be5783043cb29a4860ff",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+															}), {
 																intoIter: (value: Loud[]) => {
 																	return Vec.intoIter(value, dropGlue0);
 																},
@@ -1496,7 +1520,15 @@ export function main(): undefined {
 																	}
 																}
 															}
-															const last3: Option<Loud> = lasted(Vec.intoIter([held4, s5] satisfies Loud[], dropGlue0), {
+															const last3: Option<Loud> = lasted(Vec.intoIter(Vec.made([held4, s5] satisfies Loud[], {
+																size: 4,
+																align: 4,
+																copy: false,
+																freeze: true,
+																name: "fixtures::iterator_default_drops::Loud",
+																identity: "a23697cff8d8be5783043cb29a4860ff",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+															}), dropGlue0), {
 																next: (iterator: ArrayIter<Loud>) => {
 																	return Iter.next(iterator);
 																},
@@ -1553,7 +1585,15 @@ export function main(): undefined {
 																			}
 																		}
 																	}
-																	const last4: Option<Loud> = lastedAll([held5, s7] satisfies Loud[], {
+																	const last4: Option<Loud> = lastedAll(Vec.made([held5, s7] satisfies Loud[], {
+																		size: 4,
+																		align: 4,
+																		copy: false,
+																		freeze: true,
+																		name: "fixtures::iterator_default_drops::Loud",
+																		identity: "a23697cff8d8be5783043cb29a4860ff",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	}), {
 																		intoIter: (value: Loud[]) => {
 																			return Vec.intoIter(value, dropGlue0);
 																		},

@@ -128,6 +128,31 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             operands.push(record);
         }
+        if function == ThreadFunction::LocalKeySet {
+            operands.extend(held.and_then(|cell| match cell {
+                Type::Std(StdType::Cell | StdType::RefCell, value) => {
+                    value.first().and_then(|value| self.drop_function(value))
+                }
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::TraitObject(_)
+                | Type::Host(_)
+                | Type::Adt(_, _)
+                | Type::Std(_, _)
+                | Type::Parameter(_)
+                | Type::Projection { .. } => None,
+            }));
+        }
         self.js.call(
             self.runtime_member(RuntimeValue::LocalKey, member.as_str()),
             operands,

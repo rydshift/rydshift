@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Bool, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Option, Range, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import { U8, Usize, Bool, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Option, Range, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, Hasher, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/closure_panic_drops.rs", 70, 33);
 const panicSite1 = Location.at("fixtures/src/closure_panic_drops.rs", 75, 33);
@@ -89,7 +89,15 @@ export function drop(self: Noisy): undefined {
 function noisy(range: Range<number>): Noisy[] {
 	return Iter.collectVec(Iter.map(range, (argument0) => {
 		return { 0: argument0 };
-	}), dropGlue0);
+	}), dropGlue0, {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::closure_panic_drops::Noisy",
+		identity: "25b1c0a33268bd75fbf81a7aea99f6c2",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 type Key = {
 	0: number;
@@ -155,11 +163,11 @@ export function cmp2(self: Tagged, other: Tagged): OrderingType {
 export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged) => {
 	return cmp2(arg0, arg1);
 } };
-export function hash<H>(self: Tagged, state: Hasher, drop0?: (value: H) => void): undefined {
+export function hash<H>(self: Tagged, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	U8.Hash.hash(self[0], state);
 	return;
 }
-export const impl11 = { hash: <H>(arg0: Tagged, arg1: Hasher, drop0?: (value: H) => void): undefined => {
+export const impl11 = { hash: <H>(arg0: Tagged, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
 export function drop_3(self: Tagged): undefined {
@@ -390,7 +398,8 @@ function sets(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Tagged",
-		identity: "7b9556259bf7535e2d98b15b2e5fca0d"
+		identity: "7b9556259bf7535e2d98b15b2e5fca0d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue4);
 	let live = true;
 	{
@@ -428,7 +437,8 @@ function sets(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::closure_panic_drops::Tagged",
-				identity: "7b9556259bf7535e2d98b15b2e5fca0d"
+				identity: "7b9556259bf7535e2d98b15b2e5fca0d",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE, dropGlue4);
 			let live2 = true;
 			{
@@ -710,13 +720,21 @@ export function panicCaseVecDedupByPanics(): undefined {
 			}
 		}
 	}
-	let values: Noisy[] = Vec.from([
+	let values: Noisy[] = Vec.made(Vec.from([
 		held4,
 		s7,
 		s8,
 		s9,
 		s10
-	] satisfies Noisy[]);
+	] satisfies Noisy[]), {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::closure_panic_drops::Noisy",
+		identity: "25b1c0a33268bd75fbf81a7aea99f6c2",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound5 = false;
 		try {
@@ -784,7 +802,15 @@ export function panicCaseVecDedupByPanics(): undefined {
 	}
 }
 export function panicCaseDequeRetainPanics(): undefined {
-	let values: VecDeque<Noisy> = Iter.collectVecDeque(Vec.intoIter(noisy(Range.new(30, 35)), dropGlue0), dropGlue0);
+	let values: VecDeque<Noisy> = Iter.collectVecDeque(Vec.intoIter(noisy(Range.new(30, 35)), dropGlue0), {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::closure_panic_drops::Noisy",
+		identity: "25b1c0a33268bd75fbf81a7aea99f6c2",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, dropGlue0);
 	{
 		let unwound = false;
 		try {
@@ -846,7 +872,8 @@ export function panicCaseBtreeMapRetainPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u8, fixtures::closure_panic_drops::Noisy)",
-		identity: "874154ced4b08b4da9d907d98957b3a3"
+		identity: "874154ced4b08b4da9d907d98957b3a3",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, { value: dropGlue0 });
 	{
 		let unwound = false;
@@ -907,7 +934,8 @@ export function panicCaseHashMapRetainPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u8, fixtures::closure_panic_drops::Noisy)",
-		identity: "874154ced4b08b4da9d907d98957b3a3"
+		identity: "874154ced4b08b4da9d907d98957b3a3",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE, { value: dropGlue0 });
 	{
 		let unwound = false;
@@ -974,7 +1002,8 @@ export function panicCaseBtreeSetRetainPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::closure_panic_drops::Tagged",
-		identity: "7b9556259bf7535e2d98b15b2e5fca0d"
+		identity: "7b9556259bf7535e2d98b15b2e5fca0d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue4);
 	{
 		let unwound = false;

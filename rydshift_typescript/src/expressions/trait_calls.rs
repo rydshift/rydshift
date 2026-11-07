@@ -58,13 +58,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 .map(|declared| (declaration, declared))
         });
         if declared.is_some_and(|(_, declared)| declared.caller.handed()) {
-            values.push(match self.handed_caller(own.caller, span) {
-                Some(location) => location,
-                None => self.rejected(
-                    span,
-                    "rydshift: a call of a trait's method whose calls hand their caller's location, without it",
-                ),
-            });
+            // A reified method value hands no call site. Its record entry is the reification
+            // shim and substitutes the implementation's definition where the impl tracks.
+            values.push(
+                self.handed_caller(own.caller, span)
+                    .unwrap_or_else(|| self.js.undefined()),
+            );
         }
         if let Some((declaration, declared)) = declared {
             values.extend(self.own_glue_arguments(

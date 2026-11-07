@@ -5,11 +5,13 @@
 import {
 	aligned,
 	alignedInteger,
+	exactSize,
 	fittingSigned,
 	fittingUnsigned,
 	fixesLayout,
 	type LayoutInteger,
 	type LayoutRepr,
+	type LayoutSize,
 	nicheAvailable,
 	nicheMax,
 	nicheOf,
@@ -52,7 +54,7 @@ export function enumeration(
 	const tagged = taggedLayout(variants, discriminants, repr);
 	const filling = nicheFilling(variants, repr);
 	if (filling === undefined) return tagged;
-	if (tagged.size > filling.size) return filling;
+	if (exactSize(tagged.size) > exactSize(filling.size)) return filling;
 	if (tagged.size === filling.size && availableOf(tagged) < availableOf(filling)) return filling;
 	return tagged;
 }
@@ -64,9 +66,9 @@ function nicheFilling(variants: readonly (readonly RustLayout[])[], repr: Layout
 	const align = laid.reduce((largest, variant) => Math.max(largest, variant.align), 1);
 	// The last of the largest, as `max_by_key` takes it.
 	let largest = 0;
-	let largestSize = -1;
+	let largestSize: LayoutSize = 0;
 	laid.forEach((variant, index) => {
-		if (variant.size >= largestSize) {
+		if (exactSize(variant.size) >= exactSize(largestSize)) {
 			largest = index;
 			largestSize = variant.size;
 		}
@@ -80,9 +82,9 @@ function nicheFilling(variants: readonly (readonly RustLayout[])[], repr: Layout
 	if (reserved === undefined) return undefined;
 	const size = aligned(largestSize, align);
 	for (const [index, variant] of laid.entries()) {
-		if (index === largest || variant.size <= niche.offset) continue;
-		const offset = aligned(niche.offset + niche.bytes, variant.align);
-		if (offset + variant.size > size) return undefined;
+		if (index === largest || exactSize(variant.size) <= exactSize(niche.offset)) continue;
+		const offset = aligned(exactSize(niche.offset) + BigInt(niche.bytes), variant.align);
+		if (exactSize(offset) + exactSize(variant.size) > exactSize(size)) return undefined;
 	}
 	return rustLayout(
 		size,
@@ -129,14 +131,14 @@ function taggedLayout(
 			for (const field of fields) prefixAlign = Math.max(prefixAlign, field.align);
 		}
 	}
-	let size = 0;
+	let size: LayoutSize = 0;
 	let align = 1;
 	let startAlign = 256;
 	for (const fields of variants) {
 		const laid = laidOut(fields, repr, { kind: "prefixed", size: minimal, align: prefixAlign });
 		const firstField = laid.order.map((index) => fields[index]).find((field) => field !== undefined && !isOneZeroSized(field));
 		if (firstField !== undefined) startAlign = Math.min(startAlign, firstField.align);
-		size = Math.max(size, laid.layout.size);
+		if (exactSize(laid.layout.size) > exactSize(size)) size = laid.layout.size;
 		align = Math.max(align, laid.layout.align);
 	}
 	size = aligned(size, align);

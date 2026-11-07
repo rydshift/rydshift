@@ -111,7 +111,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     }
 
     /// A `thread_local!`'s key: the runtime's `LocalKey` of the initializer, which makes the
-    /// thread's value the first time it is read.
+    /// thread's value the first time it is read, and of the value's glue where it has any,
+    /// which drops it as the main thread ends.
     fn thread_local_key(
         &self,
         constant: &'ir Constant,
@@ -119,18 +120,18 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         value: Expression<'a>,
     ) -> Expression<'a> {
         let js = &self.js;
-        let output = if let Type::Std(StdType::LocalKey, held) = &constant.ty
-            && let Some(held) = held.first()
-        {
-            Some(self.compile_type(held))
+        let held = if let Type::Std(StdType::LocalKey, held) = &constant.ty {
+            held.first()
         } else {
             None
         };
+        let output = held.map(|held| self.compile_type(held));
+        let glue = held.and_then(|held| self.drop_function(held));
         let mut initializer = computed;
         initializer.push(js.ret(Some(value)));
         js.call(
             self.runtime_member(RuntimeValue::LocalKey, LocalKeyMember::New.as_str()),
-            [js.arrow(Vec::new(), output, initializer)],
+            std::iter::once(js.arrow(Vec::new(), output, initializer)).chain(glue),
         )
     }
 

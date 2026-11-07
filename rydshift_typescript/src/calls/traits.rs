@@ -55,6 +55,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // `Cell`'s impls bound `Copy` beside their own trait, as reading it copies: its records
         // are built of the trait's alone, and its `Clone` of the record `Copy` gives.
         let cell = matches!(ty.peel_references(), Type::Std(StdType::Cell, _));
+        let atomic = matches!(ty.peel_references(), Type::Std(StdType::Atomic, _));
         let copied = |proof: &&Proof| {
             matches!(
                 proof.trait_ref.trait_id,
@@ -68,6 +69,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 !guard || matches!(proof.trait_ref.trait_id, TraitId::Std(StdTrait::Fmt(_)))
             })
             .filter(|proof| !cell || member == TraitRecordMember::Clone || !copied(proof))
+            .filter(|proof| {
+                !atomic || proof.trait_ref.trait_id != TraitId::Std(StdTrait::AtomicPrimitive)
+            })
             .take(if cell && member == TraitRecordMember::Clone {
                 1
             } else {
@@ -188,6 +192,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 let mut records = records;
                 records.extend(self.site_layouts(bound.layouts, span));
                 if member == TraitRecordMember::Default
+                    && *std_type == StdType::Atomic
+                    && let Some(Type::Int(integer)) = arguments.first()
+                {
+                    records
+                        .push(self.runtime(RuntimeValue::of_int(*integer, self.program.integers)));
+                }
+                if member == TraitRecordMember::Default
                     && matches!(std_type, StdType::HashMap | StdType::HashSet)
                 {
                     records.push(self.table_group());
@@ -205,8 +216,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 {
                     records.extend(glue(arguments.first()));
                 }
+                let member_name = if member == TraitRecordMember::Default
+                    && *std_type == StdType::Atomic
+                    && arguments
+                        .first()
+                        .is_some_and(|argument| argument == &Type::Bool)
+                {
+                    "DefaultBool"
+                } else {
+                    member.as_str()
+                };
                 Some(self.js.call_typed(
-                    self.runtime_member(namespace, member.as_str()),
+                    self.runtime_member(namespace, member_name),
                     types,
                     records,
                 ))
@@ -268,6 +289,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         StdType::RangeToInclusive => RuntimeValue::RangeToInclusive,
         StdType::Rc => RuntimeValue::Rc,
         StdType::Cell => RuntimeValue::Cell,
+        StdType::Atomic => RuntimeValue::Atomic,
         StdType::RefCell => RuntimeValue::RefCell,
         StdType::Ref => RuntimeValue::BorrowRef,
         StdType::RefMut => RuntimeValue::BorrowRefMut,
@@ -372,9 +394,9 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::BorrowMutError
         | StdType::TryRecvError
         | StdType::RecvTimeoutError
-        | StdType::Atomic
         | StdType::AtomicOrdering
         | StdType::IoError
+        | StdType::IoErrorKind
         | StdType::AccessError
         | StdType::PanicHookInfo
         | StdType::PanicLocation => return None,

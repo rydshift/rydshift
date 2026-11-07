@@ -2,6 +2,8 @@
 // it, over the methods an iterator may override (`fold`, `try_fold`, `count`, `last`, `nth`).
 
 import type { Location } from "../lang/location.ts";
+import type { SortLayout } from "../slice/sort/layout.ts";
+import { grownByOne, made, reserved } from "../vec/capacity.ts";
 import { unwinding, withCleanup } from "../lang/panic.ts";
 import type { Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
@@ -288,13 +290,16 @@ export function productResults<T, E>(self: Iter<Result<T, E>>, numeric: ProductO
 }
 
 /** A panic of `predicate` drops the item it was lent, then what `self` still holds, then the two collections, the second first, as Rust unwinds the fold and then `partition`. */
-export function partition<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): [T[], T[]] {
-  const accepted: T[] = [];
-  const rejected: T[] = [];
+/** Each vector is made empty and pushed to, as `Extend::extend_one` pushes, grown as `RawVec` grows. */
+export function partition<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void, layout?: SortLayout): [T[], T[]] {
+  const accepted: T[] = made([], layout, 0);
+  const rejected: T[] = made([], layout, 0);
   try {
     forEach(self, (value) => {
       const accepts = lend(value, (held) => self.release(held, dropItem), predicate);
-      (accepts ? accepted : rejected).push(value);
+      const chosen = accepts ? accepted : rejected;
+      grownByOne(chosen);
+      chosen.push(value);
     });
   } catch (error) {
     unwinding(error, () => {
@@ -306,12 +311,19 @@ export function partition<T>(self: Iter<T>, predicate: (value: T) => boolean, dr
 }
 
 /** `unzip` into two vectors, which reserve for the hint first. */
-export function unzip<A, B>(self: Iter<[A, B]>): [A[], B[]] {
-  const left: A[] = [];
-  const right: B[] = [];
-  self.sizeHint();
+/** `Extend` of a pair of vectors: each reserves for the hint's lower bound, then is pushed to. */
+export function unzip<A, B>(self: Iter<[A, B]>, leftLayout?: SortLayout, rightLayout?: SortLayout): [A[], B[]] {
+  const left: A[] = made([], leftLayout, 0);
+  const right: B[] = made([], rightLayout, 0);
+  const lower = self.sizeHint()[0];
+  if (lower > 0) {
+    reserved(left, lower);
+    reserved(right, lower);
+  }
   forEach(self, (pair) => {
+    grownByOne(left);
     left.push(pair[0]);
+    grownByOne(right);
     right.push(pair[1]);
   });
   return [left, right];

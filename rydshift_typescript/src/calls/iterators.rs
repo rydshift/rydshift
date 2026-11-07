@@ -9,6 +9,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
+use super::super::format::StdCall;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::iterator::{FuseEnd, IterMethod};
 use super::super::runtime::javascript::ReferenceField;
@@ -24,12 +25,13 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn iter_call(
         &self,
         function: IterFunction,
-        impls: &[Proof],
+        call: StdCall<'_>,
         source_arguments: &[&Expression],
         output: &Type,
         span: SpanId,
         mut values: std::vec::IntoIter<JsExpression<'a>>,
     ) -> JsExpression<'a> {
+        let StdCall { impls, layouts, .. } = call;
         if function == IterFunction::IntoIter {
             return match values.next() {
                 Some(value) => value,
@@ -61,7 +63,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 );
             }
             // The value that is repeated is dropped when it is not taken.
-            if function == IterFunction::RepeatN {
+            if matches!(function, IterFunction::Repeat | IterFunction::RepeatN) {
                 arguments.extend(
                     source_arguments
                         .first()
@@ -180,6 +182,20 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             let reference = std::mem::replace(callback, self.js.null());
             *callback = self.js.member(reference, ReferenceField::Value.as_str());
+        }
+        // A `String` held as an object is collected as `FromIterator` of what the items are
+        // grows it.
+        if let Some(collected) = self.object_string_collect(function, impls, source_arguments) {
+            return match collected {
+                Some(member) => self.js.call(
+                    self.runtime_member(RuntimeValue::RustString, &member),
+                    [receiver],
+                ),
+                None => self.rejected(
+                    span,
+                    "rydshift: a `String` collected from items that are not text",
+                ),
+            };
         }
         let mut method = method;
         // A sum into an option or a result of what no number makes is a shunt's.
@@ -339,6 +355,30 @@ impl<'a> TsCodegen<'_, 'a> {
                     arguments.push(item_glue.unwrap_or_else(|| self.js.undefined()));
                 }
                 None => arguments.extend(item_glue),
+            }
+        }
+        // A vector a method gathers into grows by the layout its call hands, after the glue.
+        let glue_slots = if matches!(
+            function,
+            IterFunction::CollectVec
+                | IterFunction::CollectOptionVec
+                | IterFunction::CollectResultVec
+        ) {
+            Some(1)
+        } else if function == IterFunction::Partition {
+            Some(2)
+        } else if function == IterFunction::Unzip {
+            Some(0)
+        } else {
+            None
+        };
+        if let Some(slots) = glue_slots {
+            let gathered = self.site_layouts(layouts, span);
+            if !gathered.is_empty() {
+                while arguments.len() < slots {
+                    arguments.push(self.js.undefined());
+                }
+                arguments.extend(gathered);
             }
         }
         // An iterator method is a function of the runtime's `Iter` that takes the iterator first.

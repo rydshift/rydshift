@@ -14,6 +14,7 @@ mod toolchain;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::plugin::conformance::{
     Arguments, CheckReport, Conformance, Description, EntryNames, Layout, PanicLocations, Strategy,
     StrategyRun, answer,
@@ -43,6 +44,7 @@ fn description() -> Description {
                 settings: format!("[translation]\nplatform = \"{platform}\"\n"),
                 options: vec![format!("{}{platform}", platform::PLATFORM)],
                 run: StrategyRun::Check,
+                string_capacity: StringCapacity::Unobserved,
             })
             // What is new in a version of the platform, called where the build runs on it.
             .chain([Strategy {
@@ -51,6 +53,7 @@ fn description() -> Description {
                 settings: "[translation]\ndeployment = \"26.0\"\n".to_owned(),
                 options: vec![format!("{}26.0", platform::DEPLOYMENT)],
                 run: StrategyRun::Run,
+                string_capacity: StringCapacity::Unobserved,
             }])
             // Every module as a program that aborts on a panic writes it, against the runtime
             // written for one, which throws none. Its entries panic and catch on purpose, so it is
@@ -61,6 +64,7 @@ fn description() -> Description {
                 settings: "[translation]\npanics = \"abort\"\n".to_owned(),
                 options: Vec::new(),
                 run: StrategyRun::Check,
+                string_capacity: StringCapacity::Unobserved,
             }])
             .collect(),
         identity: false,

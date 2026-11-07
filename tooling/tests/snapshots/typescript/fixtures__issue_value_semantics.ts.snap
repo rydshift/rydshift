@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Bool, Str, Fmt, print, Vec, Mem, Option, Tuple, ref, RefRecord, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, Fmt, print, Vec, Mem, Option, Tuple, ref, RefRecord, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_value_semantics.rs", 15, 5);
 const panicSite1 = Location.at("fixtures/src/issue_value_semantics.rs", 33, 40);
@@ -415,7 +415,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v11);
-	let counters: Counter[] = [{ value: 1 } satisfies Counter, { value: 2 } satisfies Counter] satisfies Counter[];
+	let counters: Counter[] = Vec.made([{ value: 1 } satisfies Counter, { value: 2 } satisfies Counter] satisfies Counter[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "fixtures::issue_value_semantics::Counter",
+		identity: "46d9a3cd7ac19511133fd4c0ff99d12f",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	loop: for (const item of counters) {
 		const counter: Counter = item;
 		counter.value = I32.add(counter.value, 10, panicSite4);
@@ -532,7 +540,37 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v16);
-	const nestedOriginal: number[][] = [[1, 2] satisfies number[], [3] satisfies number[]] satisfies number[][];
+	const nestedOriginal: number[][] = Vec.made([Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([3] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies number[][], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<i32>",
+		identity: "ca650de849f027f2ad95d75d5febea64",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let nestedClone: number[][] = Vec.Clone(Vec.Clone(I32.Clone)).clone(nestedOriginal);
 	Vec.indexMut(Vec.index(nestedClone, 0, panicSite7), 1, panicSite8).v = 9;
 	Vec.push(Vec.index(nestedClone, 1, panicSite9), 4);
@@ -565,7 +603,23 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v17);
-	const originalMap: HashMap<string, number[], RandomState> = HashMap.from([[Fmt.display("a", Str.Display.fmt), [1, 2] satisfies number[]] satisfies [string, number[]], [Fmt.display("b", Str.Display.fmt), [3] satisfies number[]] satisfies [string, number[]]] satisfies [string, number[]][], Str.Hash, Str.PartialEq, {
+	const originalMap: HashMap<string, number[], RandomState> = HashMap.from([[Fmt.display("a", Str.Display.fmt), Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [string, number[]], [Fmt.display("b", Str.Display.fmt), Vec.made([3] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [string, number[]]] satisfies [string, number[]][], Str.Hash, Str.PartialEq, {
 		size: 48,
 		align: 8,
 		niche: {
@@ -577,12 +631,35 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8ad3b8eec384316ab6992ae7307506bb"
+		identity: "8ad3b8eec384316ab6992ae7307506bb",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let clonedMap: HashMap<string, number[], RandomState> = HashMap.Clone(Str.Clone, Vec.Clone(I32.Clone), RandomState.Clone).clone(originalMap);
 	Vec.push(Option.unwrap(HashMap.get(clonedMap, "a"), panicSite10), 9);
-	HashMap.insert(clonedMap, Fmt.display("c", Str.Display.fmt), [4] satisfies number[]);
-	let originalPairs: [string, number[]][] = Iter.collectVec(HashMap.intoIter(originalMap));
+	HashMap.insert(clonedMap, Fmt.display("c", Str.Display.fmt), Vec.made([4] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let originalPairs: [string, number[]][] = Iter.collectVec(HashMap.intoIter(originalMap), void 0, {
+		size: 48,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
+		identity: "8ad3b8eec384316ab6992ae7307506bb",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sort(originalPairs, Tuple.PartialOrd<[string, number[]]>([Str.PartialOrd, Vec.PartialOrd(I32.PartialOrd)]), {
 		size: 48,
 		align: 8,
@@ -595,9 +672,24 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8ad3b8eec384316ab6992ae7307506bb"
+		identity: "8ad3b8eec384316ab6992ae7307506bb",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let clonedPairs: [string, number[]][] = Iter.collectVec(HashMap.intoIter(clonedMap));
+	let clonedPairs: [string, number[]][] = Iter.collectVec(HashMap.intoIter(clonedMap), void 0, {
+		size: 48,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
+		identity: "8ad3b8eec384316ab6992ae7307506bb",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sort(clonedPairs, Tuple.PartialOrd<[string, number[]]>([Str.PartialOrd, Vec.PartialOrd(I32.PartialOrd)]), {
 		size: 48,
 		align: 8,
@@ -610,7 +702,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, alloc::vec::Vec<i32>)",
-		identity: "8ad3b8eec384316ab6992ae7307506bb"
+		identity: "8ad3b8eec384316ab6992ae7307506bb",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v18!: Arguments;
 	const args35: [[string, number[]][]] = [originalPairs] satisfies [[string, number[]][]];

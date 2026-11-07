@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Bool, Char, Str, Fmt, format, print, Vec, Cmp, some, ok, Option, Result, Tuple, ref, ParseIntError, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Bool, Char, Str, Fmt, format, print, Vec, Cmp, some, ok, Option, Result, Tuple, ref, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/option_result_rest.rs", 19, 42);
 const panicSite1 = Location.at("fixtures/src/option_result_rest.rs", 29, 32);
@@ -492,7 +492,21 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [number[]] = [Iter.collectVec(Iter.chain(Result.iter(good), Result.iter(bad)))] satisfies [number[]];
+	const args25: [number[]] = [Iter.collectVec(Iter.chain(Result.iter(good), Result.iter(bad)), void 0, {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&i32",
+		identity: "bf167484bafeec4d8f7a3485d060b148",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
 	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["", "\n"], args26, [{
 		arg: 0,
@@ -512,14 +526,30 @@ export function main(): undefined {
 		"3"
 	] satisfies string[]), (text: string): Result<number, string> => {
 		return parse(text);
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const failed: Result<number[], string> = Iter.collectResultVec(Iter.map(Vec.iter([
 		"1",
 		"q",
 		"z"
 	] satisfies string[]), (text2: string): Result<number, string> => {
 		return parse(text2);
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v14!: Arguments;
 	const args27: [Result<number[], string>, Result<number[], string>] = [collected, failed] satisfies [Result<number[], string>, Result<number[], string>];
 	const args28: Argument[] = [Fmt.arg(args27[0], Result.Debug(Vec.Debug(I32.Debug), Str.Debug).fmt), Fmt.arg(args27[1], Result.Debug(Vec.Debug(I32.Debug), Str.Debug).fmt)] satisfies Argument[];
@@ -549,7 +579,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
-	const options: Option<number[]> = Iter.collectOptionVec(Vec.intoIter([some(1), null] satisfies Option<number>[], void 0, "positional"));
+	const options: Option<number[]> = Iter.collectOptionVec(Vec.intoIter([some(1), null] satisfies Option<number>[], void 0, "positional"), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v15!: Arguments;
 	const args29: [Option<number[]>] = [options] satisfies [Option<number[]>];
 	const args30: Argument[] = [Fmt.arg(args29[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];

@@ -11,7 +11,9 @@ use super::TsCodegen;
 use crate::js::Param as JsParam;
 use crate::names::Positional;
 use crate::naming::associated_drop_member;
+use crate::runtime::records::HasherForwarding;
 use crate::runtime::records::RecordParameter;
+use crate::runtime::{RuntimeType, RuntimeValue};
 
 /// The type parameters of an item, its parent's first, and whether each is handed glue: one
 /// that may have some is.
@@ -119,10 +121,15 @@ impl<'a> TsCodegen<'_, 'a> {
             .enumerate()
             .map(|(index, parameter)| {
                 let name = Positional::Drop.name(index);
+                let ty = Type::Parameter(parameter.clone());
                 self.parameter_glue
                     .borrow_mut()
-                    .insert(Type::Parameter(parameter.clone()), name.clone());
-                self.glue_parameter(name, &Type::Parameter(parameter.clone()))
+                    .insert(ty.clone(), name.clone());
+                if self.hasher_parameter(&ty, parent, own) {
+                    self.hasher_glue_parameter(name)
+                } else {
+                    self.glue_parameter(name, &ty)
+                }
             })
             .collect()
     }
@@ -216,6 +223,23 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
+    /// A glue parameter for a type parameter represented by the runtime's hasher.
+    pub(crate) fn hasher_glue_parameter(&self, name: String) -> JsParam<'a> {
+        let glue = self.js.ty_function(
+            vec![JsParam {
+                name: RecordParameter::Value.as_str().to_string(),
+                ty: Some(self.runtime_type(RuntimeType::Hasher)),
+                optional: false,
+            }],
+            self.js.ty_void(),
+        );
+        JsParam {
+            name,
+            ty: Some(glue),
+            optional: true,
+        }
+    }
+
     /// What a record's member hands the function of `parent` it forwards to: for each of the
     /// parent's type parameters what `parent_glue` gives, and for each of the function's own
     /// what `own_glue` gives.
@@ -271,7 +295,31 @@ impl<'a> TsCodegen<'_, 'a> {
         let glue = type_parameters(parent, own)
             .zip(arguments)
             .filter(|((_, handed), _)| *handed)
-            .map(|(_, argument)| self.drop_function(argument))
+            .map(|((parameter, _), argument)| {
+                self.drop_function(argument).map(|glue| {
+                    let parameter_ty = Type::Parameter(parameter.clone());
+                    if !self.hasher_parameter(&parameter_ty, parent, own) {
+                        return glue;
+                    }
+                    let value = RecordParameter::Value.as_str();
+                    let original = self.js.call_typed(
+                        self.runtime_member(
+                            RuntimeValue::Hasher,
+                            HasherForwarding::Original.as_str(),
+                        ),
+                        vec![self.compile_type(argument)],
+                        [self.js.ident(value)],
+                    );
+                    self.js.arrow_expr(
+                        vec![JsParam {
+                            name: value.to_string(),
+                            ty: Some(self.runtime_type(RuntimeType::Hasher)),
+                            optional: false,
+                        }],
+                        self.js.call(glue, [original]),
+                    )
+                })
+            })
             .collect();
         self.trailing_optional(glue)
     }

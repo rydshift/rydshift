@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_dependent.std-locations.ts";
-import { U8, Bool, Char, Str, Fmt, print, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Iter } from "@rydshift/mirror";
+import { U8, Bool, Char, Str, Fmt, print, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Discriminant, Iter, Layouts } from "@rydshift/mirror";
 import type { Arguments, Argument, SortLayout, ArrayIter, TextIter } from "@rydshift/mirror";
 import { Peeking, impl2, next } from "./deps/fixtures_dependency_base-0.1.0/index.ts";
 function dropGlue1<
@@ -82,7 +82,21 @@ function withMore<
 			{
 				let unwound3 = false;
 				try {
-					let paired: [Associated0, boolean][] = Vec.new() satisfies [Associated0, boolean][];
+					let paired: [Associated0, boolean][] = Vec.made(Vec.new(), Layouts.tuple([layout0, {
+						size: 1,
+						align: 1,
+						niche: {
+							offset: 0,
+							bytes: 1,
+							start: 0n,
+							end: 1n
+						},
+						copy: true,
+						freeze: true,
+						name: "bool",
+						identity: "380942019dd8a6fe137938170a0ccf21",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}])) satisfies [Associated0, boolean][];
 					let live2 = true;
 					{
 						let unwound2 = false;
@@ -175,7 +189,21 @@ function withMore<
 	}
 }
 export function main(): undefined {
-	let peeking: Peeking<ArrayIter<string>, string> = Peeking.make(Vec.intoIter(["a", "b"] satisfies string[]), {
+	let peeking: Peeking<ArrayIter<string>, string> = Peeking.make(Vec.intoIter(Vec.made(["a", "b"] satisfies string[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), {
 		next: (iterator: ArrayIter<string>) => {
 			return Iter.next(iterator);
 		},
@@ -238,7 +266,21 @@ export function main(): undefined {
 	});
 	const args5: [string[]] = [Iter.collectVec(Iter.fromRecord(peeking, { next: (iterator: Peeking<ArrayIter<string>, string>) => {
 		return record.next(iterator);
-	} }))] satisfies [string[]];
+	} }), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [string[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -270,7 +312,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25"
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number, boolean][]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[number, boolean]>([U8.Debug, Bool.Debug])).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
@@ -305,7 +348,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0"
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[string, boolean][]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[string, boolean]>([Char.Debug, Bool.Debug])).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{

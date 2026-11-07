@@ -8,6 +8,7 @@ import { escapeCharDebug } from "../char/char.ts";
 import { failed, pad as padFormatter, writeChar as writeCharFormatter, writeStrFormatter } from "../fmt/fmt.ts";
 import { writeStr as writeStrHasher } from "../hash/hash.ts";
 import { compare } from "./str.ts";
+import { from as fromRustString } from "../string/basics.ts";
 
 export const PartialEqStr = { eq: (left: string, right: string) => left === right } satisfies PartialEq<string>;
 
@@ -28,7 +29,10 @@ export function fromStr(value: string): Result<string, never> {
 
 export const FromStrStr: FromStr<string, never> = { fromStr };
 
-export const DisplayStr = { fmt: (value: string, formatter: Formatter) => padFormatter(formatter, value) } satisfies Display<string>;
+export const DisplayStr = {
+  fmt: (value: string, formatter: Formatter) => padFormatter(formatter, value),
+  specToString: fromRustString,
+} satisfies Display<string>;
 
 /**
  * Between double quotes, each character as `char`'s `Debug` escapes it but for a single quote,

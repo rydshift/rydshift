@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Str, Fmt, Dyn, print, Vec, Mem, Cmp, panicArguments, unwinding, ref, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Str, Fmt, Dyn, print, Vec, Mem, Cmp, panicArguments, unwinding, ref, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/inout_places.rs", 18, 5);
 const panicSite1 = Location.at("fixtures/src/inout_places.rs", 26, 5);
@@ -172,11 +172,19 @@ export function main(): undefined {
 			left: 1,
 			right: 2
 		} satisfies Pair,
-		values: [
+		values: Vec.made([
 			10,
 			20,
 			30
-		] satisfies number[],
+		] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
 		boxed: 5
 	} satisfies Holder;
 	const place: Pair = holder.pair;

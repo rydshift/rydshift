@@ -24,7 +24,13 @@ public protocol SortLayoutKind {
 /// which `PhantomData`'s `Debug` writes, and its identity, which `Any` gives. The generated code
 /// declares one for each type it knows, and one for each it composes of what it is handed, which
 /// has no identity: a type whose identity is handed is handed whole.
-public protocol TypeLayoutKind: SortLayoutKind, TypeName, TypeIdentity {}
+public protocol TypeLayoutKind: SortLayoutKind, TypeName, TypeIdentity {
+    static var discriminant: DiscriminantLayout { get }
+}
+
+extension TypeLayoutKind {
+    public static var discriminant: DiscriminantLayout { .zero }
+}
 
 extension SortLayout {
     /// A composed type's name, of its pieces, as rustc writes it.

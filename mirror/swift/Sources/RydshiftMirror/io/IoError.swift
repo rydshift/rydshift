@@ -7,15 +7,23 @@
 /// `io::Error` in the forms of Rust's `Repr` the runtime gives: an operating system's error code,
 /// what a thread's builder gives where the system cannot start the thread, and a kind and a
 /// message of the library's own, as `const_error!` makes one.
-public struct IoError: Sendable {
-    enum Repr: Sendable {
+public struct IoError: @unchecked Sendable {
+    enum Repr {
         /// `Os`: the `errno` the system answered with.
         case os(Int32)
         /// `SimpleMessage`: the name of its `ErrorKind`, and its message.
         case simpleMessage(kind: Swift.String, message: Swift.String)
+        /// `Simple`: an `ErrorKind` made into an error.
+        case kind(Swift.String)
+        /// `Custom`: its kind and the error it owns.
+        case custom(kind: Swift.String, error: Box<DynError>)
     }
 
     let repr: Repr
+
+    init(repr: Repr) {
+        self.repr = repr
+    }
 
     init(code: Int32) {
         repr = .os(code)
@@ -23,6 +31,39 @@ public struct IoError: Sendable {
 
     init(kind: Swift.String, message: Swift.String) {
         repr = .simpleMessage(kind: kind, message: message)
+    }
+
+    public static func fromKind(_ kind: Swift.String) -> IoError {
+        IoError(repr: .kind(kind))
+    }
+
+    public static func new(_ kind: Swift.String, _ error: Box<DynError>) -> IoError {
+        IoError(repr: .custom(kind: kind, error: error))
+    }
+
+    public static func other(_ error: Box<DynError>) -> IoError {
+        new("Other", error)
+    }
+
+    public static func kind(_ error: IoError) -> Swift.String {
+        switch error.repr {
+        case .os(let code): return kind(of: code)
+        case .simpleMessage(let kind, _), .kind(let kind), .custom(let kind, _): return kind
+        }
+    }
+
+    public static func getRef(_ error: IoError) -> DynError? {
+        if case .custom(_, let inner) = error.repr { return inner.value }
+        return nil
+    }
+
+    public static func intoInner(_ error: IoError) -> Box<DynError>? {
+        if case .custom(_, let inner) = error.repr { return inner }
+        return nil
+    }
+
+    public func drop() throws(Panic) {
+        if case .custom(_, let inner) = repr { try inner.value.drop() }
     }
 
     /// `io::Error::UNKNOWN_THREAD_COUNT`, what `available_parallelism` gives where the system
@@ -58,6 +99,21 @@ public struct IoError: Sendable {
                         try Str.Debug.fmt(IoError.text(message), inner)
                     })
                     .finish()
+            case .kind(let kind):
+                return try Formatter.debugTuple(
+                    formatter, Str("Kind"),
+                    [DynDebug { (inner: Formatter) throws(Panic) in
+                        try ErrorKindDebug.fmt(kind, inner)
+                    }])
+            case .custom(let kind, let error):
+                return try DebugStruct(formatter, Str("Custom"))
+                    .field(Str("kind"), DynDebug { (inner: Formatter) throws(Panic) -> FmtResult in
+                        try ErrorKindDebug.fmt(kind, inner)
+                    })
+                    .field(Str("error"), DynDebug { (inner: Formatter) throws(Panic) -> FmtResult in
+                        try DynError.Debug.fmt(error.value, inner)
+                    })
+                    .finish()
             }
         }
     }
@@ -74,13 +130,88 @@ public struct IoError: Sendable {
                     Str(bytes: (IoError.described(code) + Array(" (os error \(code))".utf8))[...]))
             case .simpleMessage(_, let message):
                 return try formatter.pad(Array(message.utf8))
+            case .kind(let kind):
+                return try ErrorKindDisplay.fmt(kind, formatter)
+            case .custom(_, let error):
+                return try DynError.Display.fmt(error.value, formatter)
             }
+        }
+    }
+
+    public enum ErrorKindDebug: DebugWitness {
+        public typealias Value = Swift.String
+
+        public static func fmt(_ value: Swift.String, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.writeStr(text(value))
+        }
+    }
+
+    public enum ErrorKindDisplay: DisplayWitness {
+        public typealias Value = Swift.String
+
+        public static func fmt(_ value: Swift.String, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.writeStr(text(description(of: value)))
+        }
+    }
+
+    public enum Error: ErrorWitness {
+        public typealias Value = IoError
+        public typealias Bound0 = IoError.Debug
+        public typealias Bound1 = IoError.Display
+
+        public static func source(_ value: IoError) throws(Panic) -> DynError? {
+            guard case .custom(_, let error) = value.repr else { return nil }
+            return try error.value.source()
         }
     }
 
     /// `text` as a `str`.
     static func text(_ text: Swift.String) -> Str {
         Str(bytes: Array(text.utf8)[...])
+    }
+
+    static func description(of kind: Swift.String) -> Swift.String {
+        switch kind {
+        case "AddrInUse": return "address in use"
+        case "AddrNotAvailable": return "address not available"
+        case "AlreadyExists": return "entity already exists"
+        case "ArgumentListTooLong": return "argument list too long"
+        case "BrokenPipe": return "broken pipe"
+        case "ConnectionAborted": return "connection aborted"
+        case "ConnectionRefused": return "connection refused"
+        case "ConnectionReset": return "connection reset"
+        case "CrossesDevices": return "cross-device link or rename"
+        case "Deadlock": return "deadlock"
+        case "DirectoryNotEmpty": return "directory not empty"
+        case "ExecutableFileBusy": return "executable file busy"
+        case "FileTooLarge": return "file too large"
+        case "HostUnreachable": return "host unreachable"
+        case "Interrupted": return "operation interrupted"
+        case "InvalidData": return "invalid data"
+        case "InvalidFilename": return "invalid filename"
+        case "InvalidInput": return "invalid input parameter"
+        case "IsADirectory": return "is a directory"
+        case "NetworkDown": return "network down"
+        case "NetworkUnreachable": return "network unreachable"
+        case "NotADirectory": return "not a directory"
+        case "NotConnected": return "not connected"
+        case "NotFound": return "entity not found"
+        case "NotSeekable": return "seek on unseekable file"
+        case "OutOfMemory": return "out of memory"
+        case "PermissionDenied": return "permission denied"
+        case "QuotaExceeded": return "quota exceeded"
+        case "ReadOnlyFilesystem": return "read-only filesystem or storage medium"
+        case "ResourceBusy": return "resource busy"
+        case "StaleNetworkFileHandle": return "stale network file handle"
+        case "StorageFull": return "no storage space"
+        case "TimedOut": return "timed out"
+        case "TooManyLinks": return "too many links"
+        case "UnexpectedEof": return "unexpected end of file"
+        case "Unsupported": return "unsupported"
+        case "WouldBlock": return "operation would block"
+        case "WriteZero": return "write zero"
+        default: return "other error"
+        }
     }
 
     /// The system's description of `code`, as Rust's `format_os_error` asks `strerror_r` for it

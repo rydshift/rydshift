@@ -22,10 +22,9 @@ conformance runner holds each panic's header to Rust's.
   `NonZero`'s `into` gives the integer itself, hands its location to nothing.
 - **A `#[track_caller]` function as a value.** Rust reports the method of the `Fn` trait it is
   called through (`ops/function.rs`'s `call`, `call_mut`, `call_once`, std sites), or its
-  definition where it is a function pointer. The driver notes each argument a callee takes as a
-  type parameter bounded by an `Fn` trait (`note_called_through`) and each reify to a pointer;
-  a value it can tell neither of, as one held in a local and called there, is
-  `CallerLocation::Unlocated`, which the Swift back end refuses.
+  definition where it is called through a reification shim. The driver notes each argument a
+  callee takes as a type parameter bounded by an `Fn` trait (`note_called_through`); every other
+  reified value carries its definition location.
 - **A trait's method that an impl tracks.** `TraitMethod::caller` (`RequirementCaller`) says
   whether a call of it hands the location: `Tracked` where the trait declares it
   `#[track_caller]`, `ImplTracked` where only an impl in the trait's own crate does (for a

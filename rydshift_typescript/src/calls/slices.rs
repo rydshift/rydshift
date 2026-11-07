@@ -42,7 +42,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 VecMethod::Join
             };
             return self.js.call(
-                self.runtime_member(RuntimeValue::Str, method.as_str()),
+                self.runtime_member(self.string_namespace(), method.as_str()),
                 values,
             );
         }
@@ -162,10 +162,19 @@ impl<'a> TsCodegen<'_, 'a> {
             SliceFunction::GetMut if boxed => VecMethod::GetMut,
             SliceFunction::GetMut => VecMethod::Get,
         };
-        self.js.call(
+        let made = self.js.call(
             self.runtime_member(RuntimeValue::Vec, method.as_str()),
             values,
-        )
+        );
+        // A vector concatenated, joined or repeated has room for exactly what it holds.
+        if matches!(
+            function,
+            SliceFunction::Concat | SliceFunction::Join | SliceFunction::Repeat
+        ) {
+            self.made_vec(made, layouts, span)
+        } else {
+            made
+        }
     }
 }
 

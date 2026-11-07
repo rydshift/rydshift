@@ -180,6 +180,7 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::RecvTimeoutError
                     | StdType::AtomicOrdering
                     | StdType::IoError
+                    | StdType::IoErrorKind
                     | StdType::AccessError
                     | StdType::PanicHookInfo
                     | StdType::PanicLocation => 0,

@@ -5,6 +5,7 @@
 use std::collections::BTreeMap;
 
 use super::symbol::{CrateKey, SymbolId};
+use super::types::IntType;
 
 pub mod recipe;
 
@@ -22,6 +23,22 @@ pub struct TypeLayout {
     pub freeze: bool,
     pub name: String,
     pub identity: super::call::TypeIdentity,
+    /// How `mem::discriminant` reads this type. A non-enum has the single `u8` value zero.
+    pub discriminant: DiscriminantLayout,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
+pub struct DiscriminantLayout {
+    pub int: IntType,
+    /// Each enum variant's source name and discriminant. Empty for a non-enum.
+    pub variants: Vec<DiscriminantVariant>,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
+pub struct DiscriminantVariant {
+    pub name: String,
+    pub magnitude: u128,
+    pub negative: bool,
 }
 
 /// A layout a site hands on, as the item the site is in knows it.

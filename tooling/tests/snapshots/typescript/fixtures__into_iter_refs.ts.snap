@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Fmt, print, Vec, Cmp, unwinding, Option, RangeTo, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, Fmt, print, Vec, Cmp, unwinding, Option, Discriminant, RangeTo, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/into_iter_refs.rs", 13, 9);
 const panicSite1 = Location.at("fixtures/src/into_iter_refs.rs", 20, 9);
@@ -58,11 +58,19 @@ function bump(values: number[]): undefined {
 	return;
 }
 export function main(): undefined {
-	let values: number[] = [
+	let values: number[] = Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v!: Arguments;
 	const args: [number] = [total(values)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -173,12 +181,20 @@ export function main(): undefined {
 			}
 		}
 	}
-	let noisy: Noisy[] = [
+	let noisy: Noisy[] = Vec.made([
 		held3,
 		s4,
 		s5,
 		s6
-	] satisfies Noisy[];
+	] satisfies Noisy[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::into_iter_refs::Noisy",
+		identity: "5e6248e3147cc1d1dd37ea7dc35970e5",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound13 = false;
 		try {
@@ -339,11 +355,19 @@ export function main(): undefined {
 									}
 								}
 							}
-							const more: Noisy[] = [
+							const more: Noisy[] = Vec.made([
 								held6,
 								s10,
 								s11
-							] satisfies Noisy[];
+							] satisfies Noisy[], {
+								size: 4,
+								align: 4,
+								copy: false,
+								freeze: true,
+								name: "fixtures::into_iter_refs::Noisy",
+								identity: "5e6248e3147cc1d1dd37ea7dc35970e5",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
 							let live9 = true;
 							{
 								let unwound10 = false;

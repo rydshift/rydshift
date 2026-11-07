@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./abort_quiet.std-locations.ts";
-import { U32, Usize, Fmt, print, Process, Vec, unwinding, abortOnPanic, Range, Iter } from "@rydshift/mirror";
+import { U8, U32, Usize, Fmt, print, Process, Vec, unwinding, abortOnPanic, Range, Discriminant, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 abortOnPanic();
 function dropGlue0(value: Guard): void {
@@ -41,7 +41,15 @@ function main(): undefined {
 		try {
 			const values: Guard[] = Iter.collectVec(Iter.map(Range.new(2, 5), (argument0) => {
 				return { 0: argument0 };
-			}), dropGlue0);
+			}), dropGlue0, {
+				size: 4,
+				align: 4,
+				copy: false,
+				freeze: true,
+				name: "abort_quiet::Guard",
+				identity: "58eee621c56fcd7f7c6245615aff8b23",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			let live = true;
 			{
 				let unwound2 = false;

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Usize, Bool, Str, Fmt, Closure, format, print, Vec, Mem, some, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, Rc, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, Bool, Str, Fmt, Closure, format, print, Vec, Mem, some, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, Rc, Discriminant, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, Poll, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/generic_drops.rs", 250, 9);
 const panicSite1 = Location.at("fixtures/src/generic_drops.rs", 272, 9);
@@ -2106,7 +2106,21 @@ export function main(): undefined {
 									}
 								}
 							}
-							consumeAll<Noisy>([held2, s2] satisfies Noisy[], dropGlue4);
+							consumeAll<Noisy>(Vec.made([held2, s2] satisfies Noisy[], {
+								size: 16,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 1n,
+									end: 18446744073709551615n
+								},
+								copy: false,
+								freeze: true,
+								name: "fixtures::generic_drops::Noisy",
+								identity: "7af0e34f9372bda2e0e839201bf318bd",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}), dropGlue4);
 							print(Fmt.compose(["after consume_all\n"], [], []));
 							const s5: Noisy[] = Vec.new() satisfies Noisy[];
 							const held3: Noisy = { 0: "h1" } satisfies Noisy;
@@ -2133,7 +2147,21 @@ export function main(): undefined {
 									}
 								}
 							}
-							let values: Noisy[] = [held3, s4] satisfies Noisy[];
+							let values: Noisy[] = Vec.made([held3, s4] satisfies Noisy[], {
+								size: 16,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 1n,
+									end: 18446744073709551615n
+								},
+								copy: false,
+								freeze: true,
+								name: "fixtures::generic_drops::Noisy",
+								identity: "7af0e34f9372bda2e0e839201bf318bd",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
 							{
 								let unwound32 = false;
 								try {
@@ -2629,7 +2657,21 @@ export function main(): undefined {
 																																			}
 																																		}
 																																	}
-																																	const held10: ArrayIter<Noisy> = Vec.intoIter([held9, s11] satisfies Noisy[], dropGlue4);
+																																	const held10: ArrayIter<Noisy> = Vec.intoIter(Vec.made([held9, s11] satisfies Noisy[], {
+																																		size: 16,
+																																		align: 8,
+																																		niche: {
+																																			offset: 0,
+																																			bytes: 8,
+																																			start: 1n,
+																																			end: 18446744073709551615n
+																																		},
+																																		copy: false,
+																																		freeze: true,
+																																		name: "fixtures::generic_drops::Noisy",
+																																		identity: "7af0e34f9372bda2e0e839201bf318bd",
+																																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																																	}), dropGlue4);
 																																	let s13!: (arg0: Noisy) => undefined;
 																																	let live15 = true;
 																																	{
@@ -2796,7 +2838,21 @@ export function main(): undefined {
 																																					}
 																																				}
 																																			}
-																																			const args37: [number] = [drain(Vec.intoIter([held13, s18] satisfies Noisy[], dropGlue4), {
+																																			const args37: [number] = [drain(Vec.intoIter(Vec.made([held13, s18] satisfies Noisy[], {
+																																				size: 16,
+																																				align: 8,
+																																				niche: {
+																																					offset: 0,
+																																					bytes: 8,
+																																					start: 1n,
+																																					end: 18446744073709551615n
+																																				},
+																																				copy: false,
+																																				freeze: true,
+																																				name: "fixtures::generic_drops::Noisy",
+																																				identity: "7af0e34f9372bda2e0e839201bf318bd",
+																																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																																			}), dropGlue4), {
 																																				next: (iterator: ArrayIter<Noisy>) => {
 																																					return Iter.next(iterator);
 																																				},
@@ -2912,11 +2968,25 @@ export function main(): undefined {
 																																					}
 																																				}
 																																			}
-																																			const first2: Option<Noisy> = firstItem(Vec.intoIter([
+																																			const first2: Option<Noisy> = firstItem(Vec.intoIter(Vec.made([
 																																				held15,
 																																				s21,
 																																				s22
-																																			] satisfies Noisy[], dropGlue4), {
+																																			] satisfies Noisy[], {
+																																				size: 16,
+																																				align: 8,
+																																				niche: {
+																																					offset: 0,
+																																					bytes: 8,
+																																					start: 1n,
+																																					end: 18446744073709551615n
+																																				},
+																																				copy: false,
+																																				freeze: true,
+																																				name: "fixtures::generic_drops::Noisy",
+																																				identity: "7af0e34f9372bda2e0e839201bf318bd",
+																																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																																			}), dropGlue4), {
 																																				next: (iterator: ArrayIter<Noisy>) => {
 																																					return Iter.next(iterator);
 																																				},

@@ -7,6 +7,7 @@ use std::process::{Command as Process, ExitCode};
 use rustc_driver::Compilation;
 use rydshift_ir::Origin;
 use rydshift_ir::backend::Capabilities;
+use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::decisions::Chosen;
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::link::ItemPath;
@@ -21,7 +22,7 @@ use super::registry::{Generator, Registry};
 use super::toolchain::Toolchain;
 use super::{
     CrateKind, ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OPT_IN_ENV, OUT_ENV, PACKAGE_ENV,
-    PACKAGED_ENV, REACH_ENV, TRANSLATION_ENV,
+    PACKAGED_ENV, REACH_ENV, STRING_CAPACITY_ENV, TRANSLATION_ENV,
 };
 
 /// Invoked by cargo in place of rustc, as `<wrapper> <rustc> <rustc args...>`.
@@ -78,6 +79,8 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
                     kept: PathBuf::from(kept),
                     features: features(rustc_args),
                 }),
+                string_capacity: std::env::var_os(STRING_CAPACITY_ENV)
+                    .map(|_| StringCapacity::Observed),
             }),
             Err(message) => {
                 eprintln!("error: {message}");
@@ -328,6 +331,7 @@ pub(super) fn compile_file(
             manifests: Some(alone.manifests()),
             reach: None,
             packaging: None,
+            string_capacity: None,
         },
         back_end: plugin.clone(),
         translation: Translation::of_back_end(capabilities.decisions),

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Str, Fmt, print, Vec, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Str, Fmt, print, Vec, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/constants.rs", 9, 5);
 const panicSite1 = Location.at("fixtures/src/constants.rs", 37, 5);
@@ -46,7 +46,15 @@ function NAMES(): string[] {
 	return NAMESCell.v;
 }
 function EMPTY(): number[] {
-	return Vec.new() satisfies number[];
+	return Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
 }
 var OUT_OF_BOUNDSCell: {
 	v: number;

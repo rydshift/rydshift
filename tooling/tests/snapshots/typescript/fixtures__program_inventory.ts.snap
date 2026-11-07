@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, U64, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, ParseIntError, Ordering, HashMap, BTreeMap, Reverse, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, U64, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, ParseIntError, Ordering, Discriminant, HashMap, BTreeMap, Reverse, Iter, Location } from "@rydshift/mirror";
 import type { ErrorVtable, Arguments, Argument, Ref, OrderingType, FmtError, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_inventory.rs", 147, 13);
 const panicSite1 = Location.at("fixtures/src/program_inventory.rs", 148, 34);
@@ -465,9 +465,24 @@ const Inventory = {
 				copy: false,
 				freeze: true,
 				name: "(alloc::string::String, fixtures::program_inventory::Product)",
-				identity: "06abd2c7998df183a4d887239ed3dc58"
+				identity: "06abd2c7998df183a4d887239ed3dc58",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE) satisfies HashMap<string, Product, RandomState>,
-			orders: Vec.new() satisfies Receipt[],
+			orders: Vec.made(Vec.new(), {
+				size: 40,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::program_inventory::Receipt",
+				identity: "3efd1733fdacddf68840f3c4709f925e",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) satisfies Receipt[],
 			unitsSold: BTreeMap.new(Str.Ord) satisfies BTreeMap<string, number>,
 			nextOrder: 1001
 		} satisfies Inventory;
@@ -507,7 +522,21 @@ const Inventory = {
 				} satisfies InventoryError) as InventoryError);
 			}
 		}
-		let receiptLines: ReceiptLine[] = Vec.new() satisfies ReceiptLine[];
+		let receiptLines: ReceiptLine[] = Vec.made(Vec.new(), {
+			size: 40,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "fixtures::program_inventory::ReceiptLine",
+			identity: "8229b413a021db2e9db2f94bbe04881b",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies ReceiptLine[];
 		let totalCents: bigint = 0n;
 		loop2: for (const item2 of lines) {
 			const line2: OrderLine = item2;
@@ -548,7 +577,8 @@ const Inventory = {
 			copy: false,
 			freeze: true,
 			name: "fixtures::program_inventory::ReceiptLine",
-			identity: "8229b413a021db2e9db2f94bbe04881b"
+			identity: "8229b413a021db2e9db2f94bbe04881b",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		const receipt: Receipt = {
 			number_: self.nextOrder,
@@ -560,7 +590,21 @@ const Inventory = {
 		return ok(Option.expect(Vec.last(self.orders), "the receipt was just appended", panicSite5));
 	},
 	restockReport: function(self: Inventory): Product[] {
-		let products: Product[] = Iter.collectVec(HashMap.values(self.products));
+		let products: Product[] = Iter.collectVec(HashMap.values(self.products), void 0, {
+			size: 8,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&fixtures::program_inventory::Product",
+			identity: "e3950a2e4ed1f62fa06eb199ee8357d9",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
 		Vec.sortByKey(products, (product: Product): [number, string] => {
 			return [product.quantity, product.sku] satisfies [number, string];
 		}, Tuple.PartialOrd<[number, string]>([U32.PartialOrd, RefRecord.sharedPartialOrd(Str.PartialOrd)]), {
@@ -575,7 +619,8 @@ const Inventory = {
 			copy: true,
 			freeze: true,
 			name: "&fixtures::program_inventory::Product",
-			identity: "e3950a2e4ed1f62fa06eb199ee8357d9"
+			identity: "e3950a2e4ed1f62fa06eb199ee8357d9",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		return products;
 	},
@@ -586,7 +631,21 @@ const Inventory = {
 			const patternValue = parameter;
 			true && (sku = patternValue[0], true) && (quantity = patternValue[1], true);
 			return [sku, quantity] satisfies [string, number];
-		}));
+		}), void 0, {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "(&str, u32)",
+			identity: "46fdd87694d36a87dea251b59dcb12e7",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
 		Vec.sortByKey(sold, (parameter2: [string, number]): [Reverse<number>, string] => {
 			let sku2!: string;
 			let quantity2!: number;
@@ -605,7 +664,8 @@ const Inventory = {
 			copy: true,
 			freeze: true,
 			name: "(&str, u32)",
-			identity: "46fdd87694d36a87dea251b59dcb12e7"
+			identity: "46fdd87694d36a87dea251b59dcb12e7",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		return sold;
 	}
@@ -632,7 +692,21 @@ export const impl14 = { fmt: (arg0: Inventory, arg1: Formatter) => {
 	return fmt9(arg0, arg1);
 } };
 function parseOrder(source2: string): Result<OrderLine[], Dyn<ErrorVtable>> {
-	let lines: OrderLine[] = Vec.new() satisfies OrderLine[];
+	let lines: OrderLine[] = Vec.made(Vec.new(), {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::program_inventory::OrderLine",
+		identity: "146e7ac2b9a6161e021b2f65e943911a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies OrderLine[];
 	loop: for (const item of Str.split(source2, ",")) {
 		const field: string = item;
 		let sku!: string;
@@ -1143,7 +1217,21 @@ export function main(): undefined {
 			return Str.Ord.cmp(left.sku, right.sku);
 		});
 	};
-	let catalog: Product[] = Iter.collectVec(HashMap.values(inventory.products));
+	let catalog: Product[] = Iter.collectVec(HashMap.values(inventory.products), void 0, {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&fixtures::program_inventory::Product",
+		identity: "e3950a2e4ed1f62fa06eb199ee8357d9",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sortBy(catalog, byPrice, {
 		size: 8,
 		align: 8,
@@ -1156,12 +1244,27 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "&fixtures::program_inventory::Product",
-		identity: "e3950a2e4ed1f62fa06eb199ee8357d9"
+		identity: "e3950a2e4ed1f62fa06eb199ee8357d9",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v11!: Arguments;
 	const args21: [[string, bigint][]] = [Iter.collectVec(Iter.map(Vec.iter(catalog), (product3: Product): [string, bigint] => {
 		return [product3.sku, product3.priceCents] satisfies [string, bigint];
-	}))] satisfies [[string, bigint][]];
+	}), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&alloc::string::String, u64)",
+		identity: "99124d2f53b466e44e5c8a26864f307c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[string, bigint][]];
 	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(Tuple.Debug<[string, bigint]>([Str.Debug, U64.Debug])).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["prices ", "\n"], args22, [{
 		arg: 0,

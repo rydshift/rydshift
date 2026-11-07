@@ -8,9 +8,10 @@ use std::cell::RefCell;
 use std::collections::BTreeSet;
 
 use rydshift_ir::call::TypeIdentity;
-use rydshift_ir::layout::TypeLayout;
 use rydshift_ir::layout::recipe::LayoutRecipe;
+use rydshift_ir::layout::{DiscriminantLayout, TypeLayout};
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::IntType;
 
 use super::Wanted;
 use super::composer::{
@@ -134,6 +135,7 @@ impl SwiftCodegen<'_> {
             freeze: composer.read(shape, Read::Freeze)?,
             name: composer.read(shape, Read::Name)?,
             identity: None,
+            discriminant: Runtime::DiscriminantLayout.value().member("zero"),
         };
         Some(layout_enum(
             name,
@@ -205,6 +207,7 @@ impl SwiftCodegen<'_> {
                         freeze: flag(known.freeze),
                         name: text(&known.name),
                         identity: Some(known.identity),
+                        discriminant: discriminant_layout(&known.discriminant),
                     },
                 )
             });
@@ -235,6 +238,54 @@ struct LayoutMembers {
     freeze: Expression,
     name: Expression,
     identity: Option<TypeIdentity>,
+    discriminant: Expression,
+}
+
+fn discriminant_layout(layout: &DiscriminantLayout) -> Expression {
+    let kind = match layout.int {
+        IntType::I8 => "i8",
+        IntType::I16 => "i16",
+        IntType::I32 => "i32",
+        IntType::I64 => "i64",
+        IntType::I128 => "i128",
+        IntType::Isize => "isize",
+        IntType::U8 => "u8",
+        IntType::U16 => "u16",
+        IntType::U32 => "u32",
+        IntType::U64 => "u64",
+        IntType::U128 => "u128",
+        IntType::Usize => "usize",
+    };
+    let names = layout
+        .variants
+        .iter()
+        .map(|variant| Expression::Literal(Literal::String(variant.name.clone())))
+        .collect();
+    let magnitudes = layout
+        .variants
+        .iter()
+        .map(|variant| Expression::Typed {
+            literal: Literal::Integer {
+                magnitude: variant.magnitude,
+                negative: false,
+            },
+            ty: Type::named("Swift", &["UInt128"]),
+        })
+        .collect();
+    let negatives = layout
+        .variants
+        .iter()
+        .map(|variant| Expression::Literal(Literal::Bool(variant.negative)))
+        .collect();
+    Runtime::DiscriminantLayout.value().call_with(vec![
+        labelled(
+            "kind",
+            Expression::Literal(Literal::String(kind.to_owned())),
+        ),
+        labelled("names", Expression::Array(names)),
+        labelled("magnitudes", Expression::Array(magnitudes)),
+        labelled("negatives", Expression::Array(negatives)),
+    ])
 }
 
 /// The caseless enum `name` of a layout, generic at `generics` where it is composed.
@@ -259,6 +310,11 @@ fn layout_enum(name: String, generics: Vec<Generic>, members: LayoutMembers) -> 
                     labelled("copy", members.copy),
                     labelled("freeze", members.freeze),
                 ])),
+            },
+            Declaration::StaticComputed {
+                name: "discriminant".to_owned(),
+                ty: Runtime::DiscriminantLayout.ty(Vec::new()),
+                get: returning(members.discriminant),
             },
             Declaration::Function(Function {
                 name: "name".to_owned(),

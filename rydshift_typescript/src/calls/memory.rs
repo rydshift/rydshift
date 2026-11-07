@@ -4,6 +4,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::expression::ExpressionKind;
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::symbol::SpanId;
@@ -11,6 +12,7 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::expressions::properties::is_inert;
+use super::super::runtime::methods::DiscriminantMember;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::{MemMethod, RuntimeValue};
 use super::super::types::boxed_mutable_reference;
@@ -20,6 +22,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         function: MemFunction,
         impls: &[Proof],
+        layouts: Option<LayoutSite>,
         arguments: &[&Expression],
         span: SpanId,
         mut values: std::vec::IntoIter<JsExpression<'a>>,
@@ -35,17 +38,41 @@ impl<'a> TsCodegen<'_, 'a> {
                 });
             }
             MemFunction::Discriminant => {
-                if arguments
-                    .first()
-                    .and_then(|argument| self.discriminant_type(&argument.ty))
-                    .is_none()
-                {
-                    return self.rejected(
-                        span,
-                        "rydshift: `mem::discriminant` reads the variant of an enum of the program's, and this value is of none: of a type parameter, or of a type that is no such enum",
+                let (Some(argument), Some(value)) = (arguments.first(), values.next()) else {
+                    return self.rejected(span, "rydshift: discriminant query without a value");
+                };
+                if let Some(int) = self.discriminant_type(&argument.ty) {
+                    let Some((discriminant, _)) = self.discriminant(value, &argument.ty, span)
+                    else {
+                        return self
+                            .rejected(span, "rydshift: discriminant query on an unknown enum");
+                    };
+                    let namespace = RuntimeValue::of_int(int, self.program.integers);
+                    return self.js.call(
+                        self.runtime_member(
+                            RuntimeValue::Discriminant,
+                            DiscriminantMember::Make.as_str(),
+                        ),
+                        [
+                            discriminant,
+                            self.runtime_member(namespace, "Debug"),
+                            self.runtime_member(namespace, "Hash"),
+                        ],
                     );
                 }
-                return self.discriminant_value(arguments, values, span);
+                let Some(layout) = self.site_layouts(layouts, span).into_iter().next() else {
+                    return self.rejected(
+                        span,
+                        "rydshift: `mem::discriminant` without its type layout",
+                    );
+                };
+                return self.js.call(
+                    self.runtime_member(
+                        RuntimeValue::Discriminant,
+                        DiscriminantMember::FromLayout.as_str(),
+                    ),
+                    [layout, value],
+                );
             }
             MemFunction::Swap | MemFunction::Replace | MemFunction::Take => {}
         }
@@ -128,11 +155,20 @@ impl<'a> TsCodegen<'_, 'a> {
         let replaced = self.memory_call(
             MemFunction::Replace,
             &[],
+            None,
             arguments,
             span,
             vec![target, copy].into_iter(),
         );
-        self.push(js.expr_stmt(replaced));
+        let place_ty = arguments.first().map(|target| target.ty.peel_references());
+        match place_ty {
+            Some(place_ty) if self.needs_drop(place_ty) => {
+                if let Some(drop) = self.drop_statement(place_ty, replaced) {
+                    self.push(drop);
+                }
+            }
+            Some(_) | None => self.push(js.expr_stmt(replaced)),
+        }
         js.undefined()
     }
 

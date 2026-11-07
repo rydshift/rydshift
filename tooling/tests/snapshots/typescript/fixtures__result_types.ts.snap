@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, ok, err, panicLiteral, Result, Tuple, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, ok, err, panicLiteral, Result, Tuple, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/result_types.rs", 81, 22);
 const panicSite1 = Location.at("fixtures/src/result_types.rs", 157, 8);
@@ -1222,11 +1222,19 @@ export function main(): undefined {
 	}]);
 	print(v24);
 	let v25!: Arguments;
-	const args49: [Result<number, string>] = [testResultEarlyReturn([
+	const args49: [Result<number, string>] = [testResultEarlyReturn(Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[])] satisfies [Result<number, string>];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [Result<number, string>];
 	const args50: Argument[] = [Fmt.arg(args49[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
 	v25 = Fmt.compose(["test_result_early_return(values) = ", "\n"], args50, [{
 		arg: 0,
@@ -1241,11 +1249,19 @@ export function main(): undefined {
 	}]);
 	print(v25);
 	let v26!: Arguments;
-	const args51: [Result<number, string>] = [testResultEarlyReturn([
+	const args51: [Result<number, string>] = [testResultEarlyReturn(Vec.made([
 		1,
 		-2,
 		3
-	] satisfies number[])] satisfies [Result<number, string>];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [Result<number, string>];
 	const args52: Argument[] = [Fmt.arg(args51[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
 	v26 = Fmt.compose(["test_result_early_return(negative) = ", "\n"], args52, [{
 		arg: 0,
@@ -1260,7 +1276,15 @@ export function main(): undefined {
 	}]);
 	print(v26);
 	let v27!: Arguments;
-	const args53: [Result<number, string>] = [testResultEarlyReturn(Vec.new() satisfies number[])] satisfies [Result<number, string>];
+	const args53: [Result<number, string>] = [testResultEarlyReturn(Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[])] satisfies [Result<number, string>];
 	const args54: Argument[] = [Fmt.arg(args53[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
 	v27 = Fmt.compose(["test_result_early_return(empty) = ", "\n"], args54, [{
 		arg: 0,

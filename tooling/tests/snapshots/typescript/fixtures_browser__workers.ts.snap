@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_browser.std-locations.ts";
-import { U32, Str, Fmt, Closure, Island, Vec, ok, err, panicLiteral, unwinding, Tuple, Rc, RefCell, BorrowRefMut, Iter, Location, Browser } from "@rydshift/mirror";
+import { U8, U32, Str, Fmt, Closure, Island, Vec, ok, err, panicLiteral, unwinding, Tuple, Rc, RefCell, BorrowRefMut, Discriminant, Iter, Location, Browser } from "@rydshift/mirror";
 import type { Result, Host, SpawnedWorker, WorkerScope, Remade } from "@rydshift/mirror";
 import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
 import { EventListener, drop } from "./deps/rydshift-0.1.0/web/events.ts";
@@ -75,34 +75,34 @@ export function ask(scope: Host.Global, last: Rc<RefCell<string>>): Result<[Spaw
 					encode: (writer, value) => {
 						if (value.tag === "Sum") {
 							Island.writeVariant(writer, 0);
-							Island.vec(Island.u32).encode(writer, value[0]);
+							Island.ownedVec(Island.u32).encode(writer, value[0]);
 						} else {
 							Island.writeVariant(writer, 1);
-							Island.text.encode(writer, value[0]);
+							Island.string.encode(writer, value[0]);
 						}
 					},
 					decode: (reader) => {
 						return Island.variant<Job>(reader, [(reader2) => {
 							return {
 								tag: "Sum",
-								0: Island.vec(Island.u32).decode(reader2)
+								0: Island.ownedVec(Island.u32).decode(reader2)
 							};
 						}, (reader3) => {
 							return {
 								tag: "Echo",
-								0: Island.text.decode(reader3)
+								0: Island.string.decode(reader3)
 							};
 						}]);
 					}
 				}), Island.of<Answer>({
 					encode: (writer2, value2) => {
 						Island.u32.encode(writer2, value2.asked);
-						Island.text.encode(writer2, value2.text);
+						Island.string.encode(writer2, value2.text);
 					},
 					decode: (reader4) => {
 						return {
 							asked: Island.u32.decode(reader4),
-							text: Island.text.decode(reader4)
+							text: Island.string.decode(reader4)
 						};
 					}
 				}));
@@ -158,11 +158,19 @@ export function ask(scope: Host.Global, last: Rc<RefCell<string>>): Result<[Spaw
 				try {
 					Browser.postMessage(worker, ({
 						tag: "Sum",
-						0: [
+						0: Vec.made([
 							1,
 							2,
 							3
-						] satisfies number[]
+						] satisfies number[], {
+							size: 4,
+							align: 4,
+							copy: true,
+							freeze: true,
+							name: "u32",
+							identity: "79f19461b401588885a89e43144b08f1",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						})
 					} satisfies Job) as Job);
 					Browser.postMessage(worker, ({
 						tag: "Echo",

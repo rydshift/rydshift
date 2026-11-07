@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Str, Fmt, print, Vec, Cmp, some, Option, Range, Iter, IterDebug, Location } from "@rydshift/mirror";
+import { I32, U8, Str, Fmt, print, Vec, Cmp, some, Option, Range, Discriminant, Iter, IterDebug, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError, Peekable, ArrayIter, TextIter, RepeatIter, RepeatNIter, MapIter, FilterIter, FilterMapIter, EnumerateIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, StepByIter, RevIter, InspectIter, FuseIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/iterator_debug.rs", 42, 51);
 const panicSite1 = Location.at("fixtures/src/iterator_debug.rs", 55, 30);
@@ -109,7 +109,21 @@ export function main(): undefined {
 	show<ArrayIter<Ref<number>>>("slice mut", mutable, IterDebug.sliceIterMut(I32.Debug));
 	Iter.next(mutable);
 	show<ArrayIter<Ref<number>>>("slice mut stepped", mutable, IterDebug.sliceIterMut(I32.Debug));
-	let owned: ArrayIter<string> = Vec.intoIter(["one", "two"] satisfies string[], void 0, "positional");
+	let owned: ArrayIter<string> = Vec.intoIter(Vec.made(["one", "two"] satisfies string[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional");
 	Iter.next(owned);
 	let v!: Arguments;
 	const args: [Holder<ArrayIter<string>>] = [{ items: owned } satisfies Holder<ArrayIter<string>>] satisfies [Holder<ArrayIter<string>>];
@@ -126,7 +140,21 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let prettyOwned: ArrayIter<string> = Vec.intoIter(["one", "two"] satisfies string[], void 0, "positional");
+	let prettyOwned: ArrayIter<string> = Vec.intoIter(Vec.made(["one", "two"] satisfies string[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional");
 	Iter.next(prettyOwned);
 	let v2!: Arguments;
 	const args3: [Holder<ArrayIter<string>>] = [{ items: prettyOwned } satisfies Holder<ArrayIter<string>>] satisfies [Holder<ArrayIter<string>>];

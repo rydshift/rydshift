@@ -12,7 +12,7 @@ use super::super::calls::instantiate::instantiate_type;
 use super::super::js::Param as JsParam;
 use super::super::runtime::javascript::{ArrayMember, ResultField};
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
-use super::super::runtime::{RuntimeValue, TupleMethod};
+use super::super::runtime::{RuntimeValue, StrMethod, TupleMethod};
 use super::super::types::is_bigint;
 use super::super::{TsCodegen, index_number};
 use super::copies::{ResultVariantCopy, bound_part};
@@ -373,6 +373,10 @@ impl<'a> TsCodegen<'_, 'a> {
     fn written_default(&self, ty: &Type) -> Option<JsExpression<'a>> {
         Some(match ty {
             Type::Bool => self.js.bool(false),
+            Type::Std(StdType::String, _) if self.holds_string_objects() => self.js.call(
+                self.runtime_member(RuntimeValue::RustString, StrMethod::New.as_str()),
+                [],
+            ),
             Type::Char | Type::Str | Type::Std(StdType::String, _) => self.js.string(""),
             Type::Int(int) if !is_bigint(*int, self.program.integers) => self.js.number(0.0),
             Type::Float(_) => self.js.number(0.0),

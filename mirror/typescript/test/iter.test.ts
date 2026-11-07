@@ -32,7 +32,7 @@ import {
   tryFoldOption,
   tryFoldResult,
 } from "../src/iter/consumers.ts";
-import { empty, fromFn, fromRecord, of, repeatN } from "../src/iter/sources.ts";
+import { empty, fromFn, fromRecord, of, repeat, repeatN } from "../src/iter/sources.ts";
 import { UNREAD_IDENTITY } from "./layouts.ts";
 
 const NumberOrd: Ord<number> & PartialEq<number> & PartialOrd<number> = {
@@ -150,6 +150,14 @@ describe("Iter ownership", () => {
     expect(repeated.next()).toBe("x'");
     repeated.drop();
     expect(dropped).toEqual(["none", "x"]);
+  });
+  it("drops the seed retained by an infinite repeat", () => {
+    const dropped: string[] = [];
+    const repeated = repeat("seed", { clone: (value) => `${value}'` }, (value) => dropped.push(value));
+    expect(repeated.next()).toBe("seed'");
+    repeated.drop();
+    repeated.drop();
+    expect(dropped).toEqual(["seed"]);
   });
 });
 

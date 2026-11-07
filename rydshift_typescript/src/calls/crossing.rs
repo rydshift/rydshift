@@ -200,13 +200,18 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         match first {
             // A shared reference to a number is the number.
-            CrossingStep::Deref => {
-                self.crossed(value, &within(CrossingStep::Deref), depth.saturating_add(1), crossing, span)
-            }
+            CrossingStep::Deref => self.crossed(
+                value,
+                &within(CrossingStep::Deref),
+                depth.saturating_add(1),
+                crossing,
+                span,
+            ),
             CrossingStep::Some => {
                 let inner = within(CrossingStep::Some);
-                let mapped =
-                    self.crossing_function(|held| self.crossed(held, &inner, depth.saturating_add(1), crossing, span));
+                let mapped = self.crossing_function(|held| {
+                    self.crossed(held, &inner, depth.saturating_add(1), crossing, span)
+                });
                 js.call(
                     self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str()),
                     [value, mapped],
@@ -236,12 +241,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let method = match of {
                     2 => CrossingMethod::Pair,
                     3 => CrossingMethod::Triple,
-                    _ => {
-                        return self.rejected(
-                            span,
-                            "rydshift: a tuple of this many fields with an integer the program holds otherwise than the runtime is not generated",
-                        );
-                    }
+                    _ => CrossingMethod::Tuple,
                 };
                 let fields = (0..of).map(|index| {
                     let inner = within(CrossingStep::Field { index, of });
@@ -259,22 +259,28 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             }
             CrossingStep::Argument { .. } | CrossingStep::Returned => {
-                self.crossed_closure(value, sites, depth, crossing, span, first)
+                self.crossed_closure(value, sites, depth, crossing, span)
             }
-            // A range the runtime reads is read for its bounds alone.
-            CrossingStep::Range => match crossing {
-                Crossing::IntoRuntime => {
-                    js.call(self.pointer_member(CrossingMethod::NarrowRange), [value])
-                }
-                Crossing::OutOfRuntime => self.rejected(
-                    span,
-                    "rydshift: a range of integers the runtime gives is not generated where the program holds them otherwise",
-                ),
-            },
-            CrossingStep::Item => self.rejected(
-                span,
-                "rydshift: an iterator whose items hold an integer the runtime makes is not generated where the program holds it otherwise",
-            ),
+            CrossingStep::Range => {
+                let inner = within(CrossingStep::Range);
+                let converted = self.crossing_function(|held| {
+                    self.crossed(held, &inner, depth.saturating_add(1), crossing, span)
+                });
+                js.call(
+                    self.pointer_member(CrossingMethod::Range),
+                    [value, converted],
+                )
+            }
+            CrossingStep::Item => {
+                let inner = within(CrossingStep::Item);
+                let converted = self.crossing_function(|held| {
+                    self.crossed(held, &inner, depth.saturating_add(1), crossing, span)
+                });
+                js.call(
+                    self.pointer_member(CrossingMethod::Iterator),
+                    [value, converted],
+                )
+            }
         }
     }
 
@@ -287,22 +293,13 @@ impl<'a> TsCodegen<'_, 'a> {
         depth: usize,
         crossing: Crossing,
         span: SpanId,
-        first: CrossingStep,
     ) -> JsExpression<'a> {
         let js = &self.js;
         let arity = sites.iter().find_map(|site| match step_at(site, depth) {
             Some(CrossingStep::Argument { of, .. }) => Some(of),
             _ => None,
         });
-        let Some(arity) = arity.or(match first {
-            CrossingStep::Returned => None,
-            _ => Some(0),
-        }) else {
-            return self.rejected(
-                span,
-                "rydshift: a closure the runtime calls whose answer alone is an integer the program holds otherwise is not generated",
-            );
-        };
+        let arity = arity.unwrap_or(0);
         let names: Vec<String> = (0..arity)
             .map(|_| self.names.borrow_mut().fresh("argument"))
             .collect();

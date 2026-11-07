@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, F64, Bool, Char, Str, Fmt, format, print, Vec, Cmp, some, panicLiteral, unwinding, Option, Result, Tuple, ref, RefRecord, deref, Rc, RangeFull, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { I32, U8, Usize, F64, Bool, Char, Str, Fmt, format, print, Vec, Cmp, some, panicLiteral, unwinding, Option, Result, Tuple, ref, RefRecord, deref, Rc, RangeFull, Discriminant, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Poll, ArrayIter, MapIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/std_bounds.rs", 21, 33);
 const panicSite1 = Location.at("fixtures/src/std_bounds.rs", 50, 9);
@@ -557,7 +557,15 @@ function backwards<I>(values: I, dictionary1: {
 			return Iter.collectVec(Iter.rev(Iter.map(Iter.fromRecord(held, {
 				...dictionary2,
 				...dictionary1
-			}, drop0), s)));
+			}, drop0), s)), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -718,7 +726,15 @@ function filled<T>(target: T, dictionary1: {
 				return target;
 			}, (value2: T) => {
 				target = value2;
-			}), [3] satisfies number[], {
+			}), Vec.made([3] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}), {
 				intoIter: (value: number[]) => {
 					return Vec.intoIter(value, void 0, "positional");
 				},
@@ -1061,7 +1077,15 @@ export function main(): undefined {
 		firstByte<string>("xyz", { asRef: (value: string) => {
 			return Str.asBytes(value);
 		} }),
-		firstByte<number[]>([9] satisfies number[], { asRef: (value: number[]) => {
+		firstByte<number[]>(Vec.made([9] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}), { asRef: (value: number[]) => {
 			return value;
 		} }),
 		firstByte<string>("", { asRef: (value: string) => {
@@ -1116,11 +1140,19 @@ export function main(): undefined {
 	print(v7);
 	const boxed: number[] = [10, 20] satisfies number[];
 	let v8!: Arguments;
-	const args15: [number] = [I32.Add.add(I32.Add.add(total<number[]>([
+	const args15: [number] = [I32.Add.add(I32.Add.add(total<number[]>(Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[], { borrow: (value: number[]) => {
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), { borrow: (value: number[]) => {
 		return value;
 	} }), total<number[]>([4, 5] satisfies number[], { borrow: (value: number[]) => {
 		return value;
@@ -1207,7 +1239,15 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [number[], number[]] = [bump<number[]>([1, 2] satisfies number[], { asMut: (value: number[]) => {
+	const args21: [number[], number[]] = [bump<number[]>(Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), { asMut: (value: number[]) => {
 		return deref(value);
 	} }), bump<number[]>([7, 8] satisfies number[], { asMut: (value: number[]) => {
 		return deref(value);
@@ -1240,7 +1280,15 @@ export function main(): undefined {
 	}]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [number] = [grow<number[]>([1] satisfies number[], { borrowMut: (value: number[]) => {
+	const args23: [number] = [grow<number[]>(Vec.made([1] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), { borrowMut: (value: number[]) => {
 		return deref(value);
 	} }, { borrow: (value: number[]) => {
 		return value;
@@ -1275,7 +1323,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v13);
-	let kept: number[] = [0] satisfies number[];
+	let kept: number[] = Vec.made([0] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v14!: Arguments;
 	const args27: [number, number[]] = [grow<number[]>(kept, { borrowMut: (value: number[]) => {
 		return deref(value);
@@ -1582,7 +1638,21 @@ export function main(): undefined {
 	print(v21);
 	const names: string[] = Iter.collectVec(Iter.map(Vec.iter(["a", "b"] satisfies string[]), (argument0_: string): string => {
 		return Fmt.display(argument0_, Str.Display.fmt);
-	}));
+	}), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v22!: Arguments;
 	const args43: [string[]] = [names] satisfies [string[]];
 	const args44: Argument[] = [Fmt.arg(args43[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
@@ -1599,11 +1669,19 @@ export function main(): undefined {
 	}]);
 	print(v22);
 	let v23!: Arguments;
-	const args45: [[Option<number>, Option<number>], [Option<number>, Option<number>]] = [ends(Vec.intoIter([
+	const args45: [[Option<number>, Option<number>], [Option<number>, Option<number>]] = [ends(Vec.intoIter(Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[], void 0, "positional"), { nextBack: (iterator: ArrayIter<number>) => {
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), { nextBack: (iterator: ArrayIter<number>) => {
 		return Iter.nextBack(iterator);
 	} }, {
 		next: (iterator: ArrayIter<number>) => {
@@ -1685,11 +1763,19 @@ export function main(): undefined {
 	}]);
 	print(v24);
 	let v25!: Arguments;
-	const args49: [number, number] = [counted(Vec.intoIter([
+	const args49: [number, number] = [counted(Vec.intoIter(Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[], void 0, "positional"), { len: (iterator: ArrayIter<number>) => {
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), { len: (iterator: ArrayIter<number>) => {
 		return Iter.len(iterator);
 	} }, {
 		next: (iterator: ArrayIter<number>) => {
@@ -1769,11 +1855,19 @@ export function main(): undefined {
 	}]);
 	print(v26);
 	let v27!: Arguments;
-	const args53: [number] = [multiplied<number>([
+	const args53: [number] = [multiplied<number>(Vec.made([
 		2,
 		3,
 		4
-	] satisfies number[], { product: <Taken>(iterator: Taken, takenRecord: {
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), { product: <Taken>(iterator: Taken, takenRecord: {
 		readonly next: (iterator: Taken) => Option<number>;
 		readonly sizeHint?: ((iterator: Taken) => [number, Option<number>]) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
@@ -1793,7 +1887,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v27);
-	const summed: Ledger = impl7.sum(Vec.intoIter([7, 8] satisfies number[], void 0, "positional"), {
+	const summed: Ledger = impl7.sum(Vec.intoIter(Vec.made([7, 8] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), {
 		next: (iterator: ArrayIter<number>) => {
 			return Iter.next(iterator);
 		},
@@ -1817,7 +1919,15 @@ export function main(): undefined {
 	}]);
 	print(v28);
 	let v29!: Arguments;
-	const args57: [number[], Ledger] = [filled<number[]>([0] satisfies number[], { extend: <
+	const args57: [number[], Ledger] = [filled<number[]>(Vec.made([0] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), { extend: <
 		Taken,
 		Made
 	>(value: number[], iterator: Taken, takenRecord: {

@@ -10,6 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use super::super::TsCodegen;
 use super::super::calls::collection_methods::hands_drop_glue;
 use super::super::calls::cows::CowMember;
+use super::super::calls::string_objects::ObjectStringLibrary;
 use super::super::calls::vec::element_of;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::library::library_member_held;
@@ -37,7 +38,25 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             None => library_member_held(function, self.program.integers),
         };
-        let mut operands: Vec<_> = values.collect();
+        let (namespace, made) = match self.object_string_library(function, namespace) {
+            ObjectStringLibrary::Unchanged => (namespace, false),
+            ObjectStringLibrary::Makes => (RuntimeValue::RustString, true),
+            ObjectStringLibrary::Itself => {
+                return values.next().unwrap_or_else(|| {
+                    self.rejected(span, "rydshift: `into_owned` without its `Cow`")
+                });
+            }
+        };
+        // A function of text reads a string held as an object as its text; what makes one, or
+        // holds what it is handed, as `Arc::new` and `Mutex::new` do, takes it whole.
+        let reads_text = !made && namespace == RuntimeValue::Str;
+        let mut operands: Vec<_> = values
+            .enumerate()
+            .map(|(index, value)| match (reads_text, arguments.get(index)) {
+                (true, Some(argument)) => self.text_of(value, &argument.ty),
+                (true, None) | (false, _) => value,
+            })
+            .collect();
         for proof in impls {
             let Some(record) = self.trait_record(proof, span) else {
                 return js.undefined();

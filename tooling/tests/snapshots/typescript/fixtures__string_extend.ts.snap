@@ -1,0 +1,230 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Char, Str, Fmt, print, Vec, Cmp, unwinding, ref, Discriminant, Iter } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Ref, ArrayIter, FilterIter } from "@rydshift/mirror";
+function extendedBy<
+	I,
+	Associated0,
+	Associated1
+>(text: string, items: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<Associated1>;
+		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number) => Option<Associated1>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	"extend"<
+		Taken,
+		Made
+	>(value: Ref<string>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<Associated1>;
+			readonly sizeHint?: ((iterator: Made) => [number, Option<number>]) | undefined;
+			readonly Item_drop?: ((value: Associated1) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): undefined;
+}, drop0?: (value: I) => void): string {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: Ref<string> = ref(() => {
+				return text;
+			}, (value: string) => {
+				text = value;
+			});
+			live = false;
+			dictionary2.extend(s, items, dictionary1, drop0);
+			return text;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let text: string = "ab";
+	const extended: Ref<string> = ref(() => {
+		return text;
+	}, (value: string) => {
+		text = value;
+	});
+	extended.v = Str.extend(extended.v, ["c", "d"] satisfies string[]);
+	const extended2: Ref<string> = ref(() => {
+		return text;
+	}, (value2: string) => {
+		text = value2;
+	});
+	extended2.v = Str.extend(extended2.v, ["e", "f"] satisfies string[]);
+	const extended3: Ref<string> = ref(() => {
+		return text;
+	}, (value3: string) => {
+		text = value3;
+	});
+	extended3.v = Str.extend(extended3.v, ["gh", "i"] satisfies string[]);
+	const extended4: Ref<string> = ref(() => {
+		return text;
+	}, (value4: string) => {
+		text = value4;
+	});
+	extended4.v = Str.extend(extended4.v, ["jk", "l"] satisfies string[]);
+	const extended5: Ref<string> = ref(() => {
+		return text;
+	}, (value5: string) => {
+		text = value5;
+	});
+	extended5.v = Str.extend(extended5.v, ["mn"] satisfies string[]);
+	const extended6: Ref<string> = ref(() => {
+		return text;
+	}, (value6: string) => {
+		text = value6;
+	});
+	extended6.v = Str.extend(extended6.v, Iter.rev(Str.chars("xyz")));
+	let v!: Arguments;
+	const args: [string] = [text] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string] = [extendedBy("", Iter.filter(Str.chars("hello"), (letter: string): boolean => {
+		return Cmp.ne(Char.PartialEq, letter, "l");
+	}), {
+		intoIter: (value: FilterIter<string>) => {
+			return value;
+		},
+		intoIter_0: {
+			next: (iterator: FilterIter<string>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: FilterIter<string>) => {
+				return Iter.sizeHint(iterator);
+			}
+		}
+	}, { extend: <
+		Taken,
+		Made
+	>(value: Ref<string>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<string>;
+			readonly sizeHint?: ((iterator: Made) => [number, Option<number>]) | undefined;
+			readonly Item_drop?: ((value: string) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): undefined => {
+		const extended7: Ref<string> = value;
+		extended7.v = Str.extend(extended7.v, Iter.fromRecord(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+		void 0;
+	} })] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string] = [extendedBy("-", Vec.made([
+		"a",
+		"b",
+		"c"
+	] satisfies string[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), {
+		intoIter: (value: string[]) => {
+			return Vec.intoIter(value, void 0, "positional");
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<string>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<string>) => {
+				return Iter.sizeHint(iterator);
+			}
+		}
+	}, { extend: <
+		Taken,
+		Made
+	>(value: Ref<string>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<string>;
+			readonly sizeHint?: ((iterator: Made) => [number, Option<number>]) | undefined;
+			readonly Item_drop?: ((value: string) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): undefined => {
+		const extended8: Ref<string> = value;
+		extended8.v = Str.extend(extended8.v, Iter.fromRecord(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+		void 0;
+	} })] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}

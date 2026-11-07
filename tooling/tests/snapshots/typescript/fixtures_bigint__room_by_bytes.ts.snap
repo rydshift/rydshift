@@ -1,0 +1,83 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_bigint.std-locations.ts";
+import { U8, UsizeWide, IntegerCrossing, Fmt, print, Vec, Discriminant, VecDeque, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/bigint/src/room_by_bytes.rs", 17, 18);
+const panicSite1 = Location.at("fixtures/bigint/src/room_by_bytes.rs", 21, 56);
+export function main(): undefined {
+	const roomy: bigint[] = Vec.withCapacity(4n, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [bigint] = [IntegerCrossing.wide(Vec.capacity(roomy))] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], UsizeWide.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseVectorReserveByBytes(): undefined {
+	let huge: bigint[] = Vec.made(Vec.new(), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies bigint[];
+	Vec.reserve(huge, UsizeWide.div(18446744073709551615n, 4n, panicSite0), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	return;
+}
+export function panicCaseDequeWithCapacityByBytes(): undefined {
+	const deque: VecDeque<bigint> = VecDeque.withCapacity(UsizeWide.div(18446744073709551615n, 4n, panicSite1), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [bigint] = [IntegerCrossing.wide(VecDeque.capacity(deque))] satisfies [bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], UsizeWide.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

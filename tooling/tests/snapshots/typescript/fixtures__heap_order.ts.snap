@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, Char, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Cell, BinaryHeap, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, Char, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Cell, Discriminant, BinaryHeap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/heap_order.rs", 58, 17);
 const panicSite1 = Location.at("fixtures/src/heap_order.rs", 59, 28);
@@ -173,10 +173,24 @@ function tagged(): Tagged[] {
 			0: U32.rem(index, 3, panicSite0),
 			1: Char.fromU8(U8.Add.add(97, Result.unwrapOr(U8.tryCast(index, "u32"), 0), panicSite1))
 		} satisfies Tagged;
-	}));
+	}), void 0, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::heap_order::Tagged",
+		identity: "5f7c71f88598bfb6a555de4f94dd5b4e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 export function main(): undefined {
-	const heap: BinaryHeap<number> = BinaryHeap.from([
+	const heap: BinaryHeap<number> = BinaryHeap.from(Vec.made([
 		1,
 		5,
 		2,
@@ -184,7 +198,23 @@ export function main(): undefined {
 		3,
 		9,
 		4
-	] satisfies number[], I32.PartialOrd);
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), I32.PartialOrd, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v!: Arguments;
 	const args: [BinaryHeap<number>] = [heap] satisfies [BinaryHeap<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], BinaryHeap.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -206,7 +236,15 @@ export function main(): undefined {
 		9,
 		1,
 		5
-	] satisfies number[], void 0, "positional"), U32.PartialOrd);
+	] satisfies number[], void 0, "positional"), U32.PartialOrd, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v2!: Arguments;
 	const args3: [BinaryHeap<number>] = [heap2] satisfies [BinaryHeap<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], BinaryHeap.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -306,11 +344,27 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let other: BinaryHeap<number> = BinaryHeap.from([
+	let other: BinaryHeap<number> = BinaryHeap.from(Vec.made([
 		11,
 		0,
 		13
-	] satisfies number[], U32.PartialOrd);
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), U32.PartialOrd, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	BinaryHeap.append(heap2, other);
 	let v7!: Arguments;
 	const args13: [Option<number>, BinaryHeap<number>, BinaryHeap<number>] = [
@@ -395,7 +449,21 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	const heap3: BinaryHeap<Tagged> = BinaryHeap.from(tagged(), impl9);
+	const heap3: BinaryHeap<Tagged> = BinaryHeap.from(tagged(), impl9, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::heap_order::Tagged",
+		identity: "5f7c71f88598bfb6a555de4f94dd5b4e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v10!: Arguments;
 	const args19: [BinaryHeap<Tagged>] = [heap3] satisfies [BinaryHeap<Tagged>];
 	const args20: Argument[] = [Fmt.arg(args19[0], BinaryHeap.Debug(impl6).fmt)] satisfies Argument[];
@@ -426,12 +494,40 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v11);
-	let heap4: BinaryHeap<Tagged> = BinaryHeap.from(tagged(), impl9);
+	let heap4: BinaryHeap<Tagged> = BinaryHeap.from(tagged(), impl9, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::heap_order::Tagged",
+		identity: "5f7c71f88598bfb6a555de4f94dd5b4e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const popped: string[] = Iter.collectVec(Iter.map(Iter.fromFn((): Option<Tagged> => {
 		return BinaryHeap.pop(heap4);
 	}), (tagged2: Tagged): string => {
 		return tagged2[1];
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v12!: Arguments;
 	const args23: [string[]] = [popped] satisfies [string[]];
 	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
@@ -447,7 +543,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	let louds: BinaryHeap<Loud> = BinaryHeap.new(impl4) satisfies BinaryHeap<Loud>;
+	let louds: BinaryHeap<Loud> = BinaryHeap.new(impl4, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::heap_order::Loud",
+		identity: "5dc3cd214d4ee9956f5d72b36408c7f4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies BinaryHeap<Loud>;
 	loop: for (const item of [
 		4,
 		1,
@@ -487,11 +591,27 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
-	const louds2: BinaryHeap<Loud> = BinaryHeap.from([
+	const louds2: BinaryHeap<Loud> = BinaryHeap.from(Vec.made([
 		{ 0: 2 } satisfies Loud,
 		{ 0: 9 } satisfies Loud,
 		{ 0: 5 } satisfies Loud
-	] satisfies Loud[], impl4);
+	] satisfies Loud[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::heap_order::Loud",
+		identity: "5dc3cd214d4ee9956f5d72b36408c7f4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), impl4, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::heap_order::Loud",
+		identity: "5dc3cd214d4ee9956f5d72b36408c7f4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v15!: Arguments;
 	const args29: [Loud[]] = [BinaryHeap.intoSortedVec(louds2)] satisfies [Loud[]];
 	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
@@ -560,7 +680,21 @@ function counted(values: number[], budget: Rc<Cell<number>>): Counted[] {
 			value,
 			budget: Rc.Clone<Cell<number>>().clone(budget)
 		} satisfies Counted;
-	}), dropGlue0);
+	}), dropGlue0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::heap_order::Counted",
+		identity: "52b362ded621c118944f58424c942d5d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 export function panicCasePopComparisonPanics(): undefined {
 	const budget: Rc<Cell<number>> = Rc.new(Cell.new(100));
@@ -574,7 +708,21 @@ export function panicCasePopComparisonPanics(): undefined {
 				1,
 				7,
 				2
-			] satisfies number[], budget), impl13, dropGlue0);
+			] satisfies number[], budget), impl13, {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::heap_order::Counted",
+				identity: "52b362ded621c118944f58424c942d5d",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, dropGlue0);
 			{
 				let unwound2 = false;
 				try {
@@ -639,7 +787,21 @@ export function panicCaseBuildPanics(): undefined {
 				2,
 				6,
 				3
-			] satisfies number[], budget), dropGlue0), impl13, dropGlue0);
+			] satisfies number[], budget), dropGlue0), impl13, {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::heap_order::Counted",
+				identity: "52b362ded621c118944f58424c942d5d",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, dropGlue0);
 			{
 				let unwound = false;
 				try {
@@ -696,7 +858,21 @@ export function panicCaseIntoSortedVecPanics(): undefined {
 				2,
 				6,
 				3
-			] satisfies number[], budget), impl13, dropGlue0);
+			] satisfies number[], budget), impl13, {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::heap_order::Counted",
+				identity: "52b362ded621c118944f58424c942d5d",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, dropGlue0);
 			let live = true;
 			{
 				let unwound2 = false;

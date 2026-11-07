@@ -41,8 +41,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// Where `def_id` as the value `id` reports a panic, where it tracks its caller: the method of
-    /// the `Fn` trait a bound calls it through, its definition as a function pointer, and nothing
-    /// Rust's location can be told of otherwise.
+    /// the `Fn` trait a bound calls it through, and its definition through a reification shim.
     pub(in crate::resolve) fn value_caller(
         &self,
         id: ExprId,
@@ -58,11 +57,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             Some(FnTrait::Fn) => site(LibrarySite::FnCall),
             Some(FnTrait::FnMut) => site(LibrarySite::FnMutCallMut),
             Some(FnTrait::FnOnce) => site(LibrarySite::FnOnceCallOnce),
-            None if self.reified_pointers.contains(&id) => CallerLocation::At(
-                self.resolver
+            None => CallerLocation::Unlocated {
+                definition: self
+                    .resolver
                     .caller_location(self.resolver.tcx.def_span(def_id)),
-            ),
-            None => CallerLocation::Unlocated,
+            },
         })
     }
 

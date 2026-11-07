@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Usize, Bool, Fmt, print, Vec, unwrapSome, panicArguments, unwinding, Option, ref, deref, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { U8, U32, Usize, Bool, Fmt, print, Vec, unwrapSome, panicArguments, unwinding, Option, ref, deref, Discriminant, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/projected_drops.rs", 21, 53);
 const panicSite1 = Location.at("fixtures/src/projected_drops.rs", 30, 9);
@@ -451,7 +451,15 @@ export function main(): undefined {
 			}
 		}
 	}
-	const args: [number] = [count(Vec.intoIter([held, s] satisfies Noisy[], dropGlue1), {
+	const args: [number] = [count(Vec.intoIter(Vec.made([held, s] satisfies Noisy[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::projected_drops::Noisy",
+		identity: "052d0f8134f62ed045b940572685bc8b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), dropGlue1), {
 		next: (iterator: ArrayIter<Noisy>) => {
 			return Iter.next(iterator);
 		},
@@ -500,7 +508,15 @@ export function main(): undefined {
 			}
 		}
 	}
-	firstLeft(Vec.intoIter([held2, s3] satisfies Noisy[], dropGlue1), {
+	firstLeft(Vec.intoIter(Vec.made([held2, s3] satisfies Noisy[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::projected_drops::Noisy",
+		identity: "052d0f8134f62ed045b940572685bc8b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), dropGlue1), {
 		next: (iterator: ArrayIter<Noisy>) => {
 			return Iter.next(iterator);
 		},

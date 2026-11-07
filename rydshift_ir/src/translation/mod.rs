@@ -69,6 +69,7 @@ impl Translation {
         Program {
             panics: self.build.strategy(PANICS).unwrap_or(profile),
             chosen: self.build.program_chosen(&self.declared),
+            string_capacity: crate::capacity::StringCapacity::Unobserved,
         }
     }
 

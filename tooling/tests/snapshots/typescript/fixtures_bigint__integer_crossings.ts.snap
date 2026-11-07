@@ -1,0 +1,114 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_bigint.std-locations.ts";
+import { U8, UsizeWide, IntegerCrossing, Char, Str, Fmt, print, Vec, Tuple, Range, Discriminant, Iter } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+export function main(): undefined {
+	let keyed: string[] = Vec.made([
+		"bbb",
+		"a",
+		"cc"
+	] satisfies string[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortByKey(keyed, (value: string): bigint => {
+		return IntegerCrossing.wide(Str.len(value));
+	}, UsizeWide.PartialOrd, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [string[]] = [keyed] satisfies [string[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const stepped: bigint[] = Iter.collectVec(Iter.stepBy(Range.new(0n, 10n), IntegerCrossing.narrow(3n)), void 0, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [bigint[]] = [stepped] satisfies [bigint[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(UsizeWide.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const offsets: [bigint, string][] = Iter.collectVec(Str.charIndicesWide("aé€"), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "(usize, char)",
+		identity: "2bc8edfae49e534b248c2b283918dd7c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v3!: Arguments;
+	const args5: [[bigint, string][]] = [offsets] satisfies [[bigint, string][]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[bigint, string]>([UsizeWide.Debug, Char.Debug])).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}

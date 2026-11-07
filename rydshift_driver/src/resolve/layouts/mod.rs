@@ -6,6 +6,7 @@
 
 mod composed;
 mod demands;
+mod discriminant;
 mod portable;
 mod records;
 mod requirements;
@@ -393,6 +394,7 @@ impl<'tcx> Resolver<'tcx> {
             freeze: ty.is_freeze(tcx, typing_env),
             name: rustc_const_eval::util::type_name(tcx, ty),
             identity: TypeIdentity(tcx.type_id_hash(ty).as_u128()),
+            discriminant: discriminant::layout(self, ty, span),
         }))
     }
 }

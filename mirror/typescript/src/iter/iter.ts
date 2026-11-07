@@ -1,5 +1,6 @@
 import { FORMATTED, LITERAL, unwinding } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
+import type { Buffer } from "../vec/capacity.ts";
 import { stdLocations } from "../lang/std-locations.ts";
 import type { Clone, PartialEq } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
@@ -210,6 +211,14 @@ export abstract class Iter<T> implements Iterable<T> {
     return lower;
   }
 
+  /**
+   * The buffer of the vector whose `IntoIter` it is or adapts, through adapters that are
+   * `InPlaceIterable`, which a `collect` of it into a vector may reuse as Rust's does.
+   */
+  get inPlace(): Buffer | undefined {
+    return undefined;
+  }
+
   /** Whether it is `TrustedLen`: its hint is exact, or says it holds more than a `usize` counts. */
   get trustedLen(): boolean {
     return false;
@@ -349,6 +358,12 @@ export abstract class Iter<T> implements Iterable<T> {
 export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
   front = 0;
   back: number;
+  /** The buffer of the vector it gives up the elements of, where it is a `vec::IntoIter`. */
+  buffer: Buffer | undefined = undefined;
+  /** Whether it is that vector's own `IntoIter`, not a clone of one. */
+  direct = false;
+  /** The buffer of the deque it gives up the elements of, which a deque collected from it keeps. */
+  dequeBuffer: Buffer | undefined = undefined;
   readonly values: readonly { readonly value: T }[];
   constructor(
     values: readonly T[],
@@ -384,6 +399,19 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
   }
   override get access(): Access {
     return this.reading;
+  }
+  override get inPlace(): Buffer | undefined {
+    return this.buffer;
+  }
+  /** Whether it has given up any of its elements from the front. */
+  get advanced(): boolean {
+    return this.front !== 0;
+  }
+  /** The elements it still holds, which it gives up whole. */
+  takeRest(): T[] {
+    const rest = this.values.slice(this.front, this.back).map((entry) => entry.value);
+    this.front = this.back;
+    return rest;
   }
   override get sideEffects(): boolean {
     return false;
@@ -673,6 +701,7 @@ export class RepeatIter<T> extends Iter<T> {
   constructor(
     readonly value: T,
     readonly cloneRecord: Clone<T>,
+    readonly dropValue?: (value: T) => void,
   ) {
     super();
   }
@@ -705,6 +734,12 @@ export class RepeatIter<T> extends Iter<T> {
   }
   override count(_dropItem?: (value: T) => void, at?: Location): number {
     return owning(this, () => panic("iterator is infinite", LITERAL, "report", at));
+  }
+  private live = true;
+  override drop(): undefined {
+    if (!this.live) return;
+    this.live = false;
+    this.dropValue?.(this.value);
   }
 }
 
@@ -824,6 +859,10 @@ export class SuccessorsIter<T> extends Iter<T> {
 }
 
 export class MapIter<T, U> extends Iter<U> {
+  /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
+  override get inPlace(): Buffer | undefined {
+    return this.source.inPlace;
+  }
   constructor(
     readonly source: Iter<T>,
     readonly mapper: (value: T) => U,
@@ -894,6 +933,10 @@ export class CopiedIter<T> extends MapIter<T, T> {
 
 /** `filter`: its `next` is the source's `find`. */
 export class FilterIter<T> extends Iter<T> {
+  /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
+  override get inPlace(): Buffer | undefined {
+    return this.source.inPlace;
+  }
   constructor(
     readonly source: Iter<T>,
     readonly predicate: (value: T) => boolean,
@@ -975,6 +1018,10 @@ export function found<T>(flow: ControlFlow<T, undefined>): Option<T> {
 
 /** `filter_map`: its `next` is the source's `find_map`. */
 export class FilterMapIter<T, U> extends Iter<U> {
+  /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
+  override get inPlace(): Buffer | undefined {
+    return this.source.inPlace;
+  }
   constructor(
     readonly source: Iter<T>,
     readonly mapper: (value: T) => Option<U>,
@@ -1030,6 +1077,10 @@ export class FilterMapIter<T, U> extends Iter<U> {
  * as one.
  */
 export class EnumerateIter<T, C extends number | bigint = number> extends Iter<[C, T]> {
+  /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
+  override get inPlace(): Buffer | undefined {
+    return this.source.inPlace;
+  }
   index = 0;
   constructor(readonly source: Iter<T>, readonly counted: (index: number) => C) {
     super();
@@ -1133,6 +1184,10 @@ export class EnumerateIter<T, C extends number | bigint = number> extends Iter<[
  * read them so only uncoerced, a fold of it does.
  */
 export class ZipIter<T, U> extends Iter<[T, U]> {
+  /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
+  override get inPlace(): Buffer | undefined {
+    return this.left.inPlace;
+  }
   /** How far it has read by position, and how far it reads. */
   index = 0;
   length = 0;
@@ -1458,6 +1513,10 @@ function owningRest<T, R>(rest: Iter<T> | null, call: () => R): R {
 }
 
 export class TakeIter<T> extends Iter<T> {
+  /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
+  override get inPlace(): Buffer | undefined {
+    return this.source.inPlace;
+  }
   constructor(readonly source: Iter<T>, public remaining: number) {
     super();
   }
@@ -1604,6 +1663,10 @@ export class TakeIter<T> extends Iter<T> {
 }
 
 export class SkipIter<T> extends Iter<T> {
+  /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
+  override get inPlace(): Buffer | undefined {
+    return this.source.inPlace;
+  }
   constructor(
     readonly source: Iter<T>,
     public skipping: number,
@@ -1747,6 +1810,10 @@ export class SkipIter<T> extends Iter<T> {
 
 /** `take_while`: it stops at the first item that fails, and stays stopped. */
 export class TakeWhileIter<T> extends Iter<T> {
+  /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
+  override get inPlace(): Buffer | undefined {
+    return this.source.inPlace;
+  }
   done = false;
   constructor(
     readonly source: Iter<T>,
@@ -1794,6 +1861,10 @@ export class TakeWhileIter<T> extends Iter<T> {
 
 /** `skip_while`: its `next` is the source's `find` of the first item that fails. */
 export class SkipWhileIter<T> extends Iter<T> {
+  /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
+  override get inPlace(): Buffer | undefined {
+    return this.source.inPlace;
+  }
   skipping = true;
   constructor(
     readonly source: Iter<T>,
@@ -1851,6 +1922,10 @@ export class SkipWhileIter<T> extends Iter<T> {
 
 /** `map_while`: the source's items mapped until the closure gives `None`. */
 export class MapWhileIter<T, U> extends Iter<U> {
+  /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
+  override get inPlace(): Buffer | undefined {
+    return this.source.inPlace;
+  }
   constructor(
     readonly source: Iter<T>,
     readonly mapper: (value: T) => Option<U>,
@@ -2382,6 +2457,10 @@ export class FlatMapIter<T, V, U> extends Flattening<V, U> {
 
 /** `scan`: the source's items mapped by a closure that holds the state, until it gives `None`. */
 export class ScanIter<T, S, U> extends Iter<U> {
+  /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
+  override get inPlace(): Buffer | undefined {
+    return this.source.inPlace;
+  }
   readonly state: Ref<S>;
   constructor(
     readonly source: Iter<T>,
@@ -2414,6 +2493,10 @@ export class ScanIter<T, S, U> extends Iter<U> {
 }
 
 export class InspectIter<T> extends Iter<T> {
+  /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
+  override get inPlace(): Buffer | undefined {
+    return this.source.inPlace;
+  }
   constructor(
     readonly source: Iter<T>,
     readonly inspector: (value: T) => void,

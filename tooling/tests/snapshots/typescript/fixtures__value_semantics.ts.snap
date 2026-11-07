@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Bool, Str, Fmt, Closure, print, Vec, Mem, Tuple, Range, ref, RefRecord, Location } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, Fmt, Closure, print, Vec, Mem, Tuple, Range, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Remade } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/value_semantics.rs", 20, 5);
 const panicSite1 = Location.at("fixtures/src/value_semantics.rs", 32, 21);
@@ -109,11 +109,19 @@ export function bumpedPlaces(): [number, Point, number[]] {
 		horizontal: 2,
 		vertical: 3
 	} satisfies Point;
-	let values: number[] = [
+	let values: number[] = Vec.made([
 		4,
 		5,
 		6
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	bump(ref(() => {
 		return local;
 	}, (value: number) => {
@@ -234,16 +242,32 @@ export function takes(): [Holder, string, number[]] {
 	}, (value: string) => {
 		place.text = value;
 	}), "");
-	let values: number[] = [4, 5] satisfies number[];
+	let values: number[] = Vec.made([4, 5] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const old: number = Mem.replace(Vec.indexMut(values, 1, panicSite4), 9);
 	return [
 		holder,
 		text,
-		[
+		Vec.made([
 			Vec.index(values, 0, panicSite5),
 			Vec.index(values, 1, panicSite6),
 			old
-		] satisfies number[]
+		] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
 	] satisfies [Holder, string, number[]];
 }
 export function memoryPlaces(): [string, string, Point, string[]] {
@@ -280,7 +304,21 @@ export function memoryPlaces(): [string, string, Point, string[]] {
 	}, (value5: number) => {
 		place3.horizontal = value5;
 	}), 8);
-	let values: string[] = [Fmt.display("left", Str.Display.fmt), Fmt.display("right", Str.Display.fmt)] satisfies string[];
+	let values: string[] = Vec.made([Fmt.display("left", Str.Display.fmt), Fmt.display("right", Str.Display.fmt)] satisfies string[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let leftValues!: string[] | SliceMut<string>;
 	let rightValues!: string[] | SliceMut<string>;
 	const patternValue = Vec.splitAtMut(values, 1, panicSite7);
@@ -329,7 +367,15 @@ export function builtString(seed: string): string {
 	return text;
 }
 export function clonedVector(): [number[], number[]] {
-	const original: number[] = [1, 2] satisfies number[];
+	const original: number[] = Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let clone3: number[] = Vec.Clone(I32.Clone).clone(original);
 	Vec.push(clone3, 3);
 	return [original, clone3] satisfies [number[], number[]];
@@ -360,7 +406,37 @@ export function closureCaptures(): [number, number, number] {
 	] satisfies [number, number, number];
 }
 export function nestedMutation(): number[][] {
-	let values: number[][] = [[1, 2] satisfies number[], [3] satisfies number[]] satisfies number[][];
+	let values: number[][] = Vec.made([Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([3] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies number[][], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<i32>",
+		identity: "ca650de849f027f2ad95d75d5febea64",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.indexMut(Vec.index(values, 0, panicSite15), 1, panicSite16).v = 9;
 	Vec.push(Vec.index(values, 1, panicSite17), 4);
 	return values;
@@ -577,13 +653,37 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	loop3: for (const item3 of [
-		Vec.new() satisfies number[],
-		[0] satisfies number[],
-		[
+		Vec.made(Vec.new(), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[],
+		Vec.made([0] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made([
 			1,
 			2,
 			3
-		] satisfies number[]
+		] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
 	] satisfies number[][]) {
 		const values: number[] = item3;
 		let v11!: Arguments;

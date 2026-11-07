@@ -8,7 +8,7 @@ pub(in crate::resolve) mod proofs;
 mod temporaries;
 
 use rustc_ast::ByRef;
-use rustc_data_structures::fx::{FxHashMap, FxHashSet};
+use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def_id::DefId;
 use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
 use rustc_middle::middle::region;
@@ -44,8 +44,6 @@ pub struct BodyResolver<'r, 'tcx> {
     /// Each function value handed where a bound by an `Fn` trait takes it, by the trait it is
     /// called through: what a `#[track_caller]` function as a value reports.
     pub(in crate::resolve) called_through: FxHashMap<ExprId, FnTrait>,
-    /// Each function value coerced to a function pointer, which reports its definition.
-    pub(in crate::resolve) reified_pointers: FxHashSet<ExprId>,
 }
 
 /// The trait of the `Fn` family a function value is called through.
@@ -93,7 +91,6 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             temporary_scopes: FxHashMap::default(),
             captured_places: Vec::new(),
             called_through: FxHashMap::default(),
-            reified_pointers: FxHashSet::default(),
         }
     }
 
@@ -326,6 +323,12 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                     let initializer = match (*initializer, value) {
                         (Some(id), Some(value)) => {
                             let value = self.matched(id, value, [&pattern], consumed);
+                            let value = if consumed {
+                                value
+                            } else {
+                                let scope = self.drop_scope(*remainder_scope);
+                                self.held_at(id, value, scope)
+                            };
                             Some(self.close_scope(*init_scope, value))
                         }
                         (_, value) => value,

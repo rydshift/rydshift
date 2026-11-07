@@ -30,6 +30,17 @@ describe("LocalKey", () => {
 		expect(LocalKey.get(key)).toBe(3);
 	});
 
+	it("drops values replaced through Cell and RefCell keys", () => {
+		const dropped: string[] = [];
+		const cellKey = LocalKey.new(() => Cell.new("cell old"));
+		LocalKey.get(cellKey);
+		LocalKey.setCell(cellKey, "cell new", (value) => dropped.push(value));
+		const refCellKey = LocalKey.new(() => RefCell.new("ref old"));
+		LocalKey.withBorrow(refCellKey, () => undefined);
+		LocalKey.setRefCell(refCellKey, "ref new", (value) => dropped.push(value));
+		expect(dropped).toEqual(["cell old", "ref old"]);
+	});
+
 	it("takes, replaces and updates a cell's value", () => {
 		const key = LocalKey.new(() => Cell.new(4));
 		expect(LocalKey.replaceCell(key, 7)).toBe(4);

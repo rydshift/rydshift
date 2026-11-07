@@ -111,6 +111,7 @@ internal: rydshift: `into_iter` without what it is of
 internal: rydshift: `join` without its separator
 internal: rydshift: `join` without the `Clone` it clones by
 internal: rydshift: `min` or `max` of an iterator whose items are not known here
+internal: rydshift: `into_owned` without its `Cow`
 internal: rydshift: `to_vec` without the `Clone` it clones by
 internal: rydshift: a `Debug` of a struct without its formatter
 internal: rydshift: a `Debug` of a tuple without its formatter
@@ -222,7 +223,6 @@ internal: rydshift: a displayed panic without its value
 internal: rydshift: a downcast without its trait object
 internal: rydshift: a formatted argument without its trait
 internal: rydshift: a function value that is not a function
-internal: rydshift: a later operand makes a temporary that outlives this value, and the order of their drops on a panic is not generated yet
 internal: rydshift: a layout its item is not handed
 internal: rydshift: a poll test without its value
 internal: rydshift: a range of a tree without its record
@@ -233,7 +233,6 @@ internal: rydshift: a standard iterator's clone is not handed what the runtime c
 internal: rydshift: a standard trait cannot be a vtable member
 internal: rydshift: a string mutation without a receiver
 internal: rydshift: a sum or a product of what the resolver never hands on
-internal: rydshift: a temporary of type `{}` is dropped here, and temporary drops are not generated yet
 internal: rydshift: a text conversion without a value
 internal: rydshift: a trait impl the crate does not have
 internal: rydshift: a trait impl with no place in the source
@@ -248,7 +247,6 @@ internal: rydshift: a type of the crate's the Swift back end cannot name
 internal: rydshift: a type the symbol table does not name
 internal: rydshift: a union is translated only where its values stay in an island
 internal: rydshift: a value of a type the crate does not declare
-internal: rydshift: a value of type `{}` is dropped at the end of a scope that is not generated yet
 internal: rydshift: a value that is not one value of the machine was selected to cross to an island as one
 internal: rydshift: a vtable record cannot be used without its trait-object receiver
 internal: rydshift: a write of other than one value to its writer
@@ -409,7 +407,6 @@ internal: rydshift: the selected `Deref` impl is unavailable
 internal: rydshift: the standard library has no method of `Deref` for a deref pattern
 internal: rydshift: this associated item is not local
 internal: rydshift: this associated type bound is not declared
-internal: rydshift: this call can drop a value with drop glue inside the standard library, and that is not generated yet
 internal: rydshift: this comparison is not generated
 internal: rydshift: this compound assignment on a standard type is not generated
 internal: rydshift: this constant pattern is not supported
@@ -422,25 +419,26 @@ internal: rydshift: this local trait impl is unavailable
 internal: rydshift: this method takes a standard range value; other range bounds are not translated
 internal: rydshift: this operand type is not generated
 internal: rydshift: this standard trait has no definition
-internal: rydshift: this store through a reference to a type parameter is not generated yet
 internal: rydshift: this trait is not a formatting trait
 internal: rydshift: this trait record is not generated
 internal: rydshift: `Error::source` of this type is not supported
+internal: rydshift: `into_owned` without its `Cow`
 internal: rydshift: a `TryFrom` proof without the type it converts
 internal: rydshift: a `TryInto` proof without the type it converts to
 internal: rydshift: what a binding throws is given only by the binding itself
 internal: rydshift: what a binding throws is handed to nothing
 internal: rydshift: what this impl borrows has no type
 internal: rydshift: a call of `Hasher` without its hasher
-internal: rydshift: this hasher is not supported
 internal: rydshift: a `BuildHasherDefault` without the proofs of its hasher
 internal: rydshift: a `BuildHasher` whose hasher has no proof of `Hasher`
 internal: rydshift: a method `BuildHasher` does not declare
 internal: rydshift: this method dispatches before its impl
 internal: rydshift: `ToOwned` has no `Owned`
 internal: rydshift: `to_mut` without its `Cow`
+internal: rydshift: `into_owned` without its `Cow`
 internal: rydshift: `deref` without its `Cow`
 internal: rydshift: `Cow::from` without its value
+internal: rydshift: `into_owned` without its `Cow`
 internal: rydshift: a method of `RangeBounds` without its range
 internal: rydshift: `contains` without its comparisons
 internal: rydshift: trait function value without a function type
@@ -494,10 +492,6 @@ internal: rydshift: what only a binding gives is handed to the platform
 internal: rydshift: an operation's arguments are handed other than as a call's last operand
 internal: rydshift: a worker spawned without its function
 internal: rydshift: a worker's function is in no module of the crate
-internal: rydshift: a closure the runtime calls whose answer alone is an integer the program holds otherwise is not generated
-internal: rydshift: a range of integers the runtime gives is not generated where the program holds them otherwise
-internal: rydshift: a tuple of this many fields with an integer the program holds otherwise than the runtime is not generated
-internal: rydshift: an iterator whose items hold an integer the runtime makes is not generated where the program holds it otherwise
 internal: rydshift: the arguments of a template are not the array `format_args!` makes
 internal: rydshift: a placeholder of a template names no argument
 internal: rydshift: an argument of a template is not one `format_args!` makes
@@ -687,6 +681,10 @@ internal: rydshift: a call of what meets a trait's method without the layouts th
 internal: rydshift: a layout a call of a trait's method hands, read where nothing meets the method
 environment: rydshift: the standard library has no `TrustedRandomAccessNoCoerce`, which a `Zip`'s `Debug` asks of its iterators
 internal: rydshift: a composed layout has no identity
+internal: rydshift: `mem::discriminant` without its type layout
+internal: rydshift: the TypeScript back end does not translate {}
+internal: rydshift: io::Error constructor without its error
+internal: rydshift: io::Error constructor without its Into proof
 internal: rydshift: a call of `std::panic` without its argument
 internal: rydshift: a caught panic in a crate that reaches no `String`
 internal: rydshift: `deref` without its `AssertUnwindSafe`
@@ -699,3 +697,8 @@ internal: rydshift: a `panic_any` without its caller location
 internal: rydshift: a call of a `#[track_caller]` function without its caller location
 internal: rydshift: a call of a trait's method whose calls hand their caller's location, without it
 internal: rydshift: a `#[track_caller]` call whose TypeScript lowering does not hand on its caller location
+internal: rydshift: a string's capacity read in a program that holds strings as text
+internal: rydshift: a `String` collected from items that are not text
+internal: rydshift: an extension of a string without its operands
+internal: rydshift: a `String` extended with items that are not text
+internal: rydshift: the static `{}` holds state, and both island code and translated code reach it: each would hold a copy of its own

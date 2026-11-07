@@ -5,6 +5,10 @@
 use std::collections::HashSet;
 use std::mem;
 
+fn generic_discriminant<T>(value: &T) -> mem::Discriminant<T> {
+    mem::discriminant(value)
+}
+
 /// Variants that hold values, compared by their variant alone.
 enum Shape {
     Circle(f64),
@@ -53,6 +57,24 @@ fn number(level: Level) -> i32 {
 }
 
 pub fn main() {
+    println!(
+        "generic {:?} {:?} {:?} {:?}",
+        generic_discriminant(&Some(3u8)),
+        generic_discriminant(&None::<u8>),
+        generic_discriminant(&Result::<u8, u8>::Err(4)),
+        generic_discriminant(&std::cmp::Ordering::Greater)
+    );
+    println!(
+        "generic equal {} {} {:?}",
+        generic_discriminant(&Some(1u8)) == generic_discriminant(&Some(2u8)),
+        generic_discriminant(&Some(1u8)) == generic_discriminant(&None::<u8>),
+        generic_discriminant(&5u32)
+    );
+    let generic_kinds: HashSet<mem::Discriminant<Option<u8>>> = [Some(1), None, Some(2)]
+        .iter()
+        .map(generic_discriminant)
+        .collect();
+    println!("generic kinds {}", generic_kinds.len());
     let levels = [Level::Low, Level::Middle, Level::High];
     for level in levels {
         println!(

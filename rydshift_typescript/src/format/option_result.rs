@@ -10,11 +10,12 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::calls::option_result::option_result_method;
+use super::super::calls::string_objects::STRING_TEXT;
 use super::super::js::Param as JsParam;
 use super::super::place::may_be_nullish;
-use super::super::runtime::RuntimeValue;
 use super::super::runtime::option_result::OptionResultMethod;
 use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::{RuntimeType, RuntimeValue};
 use super::super::types::boxed_mutable_reference;
 
 /// `bool::then` in the runtime's `Option` namespace.
@@ -74,7 +75,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 let mut operands: Vec<JsExpression<'a>> = values.collect();
                 operands.push(through_reference(held.first()));
                 // The payload an insert replaces is dropped by the runtime.
-                if function == OptionResultFunction::OptionInsert {
+                if matches!(
+                    function,
+                    OptionResultFunction::OptionInsert | OptionResultFunction::OptionGetOrInsert
+                ) {
                     operands.extend(held.first().and_then(|payload| self.drop_function(payload)));
                 }
                 js.call(
@@ -265,6 +269,21 @@ impl<'a> TsCodegen<'_, 'a> {
                                 optional: false,
                             }],
                             dereferenced,
+                        )]),
+                    )
+                }
+                // A `String` held as an object dereferences to its text.
+                None if held.first().is_some_and(|part| self.string_object(part)) => {
+                    let string = self.temp("held");
+                    self.js.call(
+                        self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str()),
+                        values.chain([self.js.arrow_expr(
+                            vec![JsParam {
+                                name: string.clone(),
+                                ty: Some(self.runtime_type(RuntimeType::RustString)),
+                                optional: false,
+                            }],
+                            self.js.member(self.js.ident(&string), STRING_TEXT),
                         )]),
                     )
                 }

@@ -62,6 +62,9 @@ impl SwiftCodegen<'_> {
         if let Type::Std(StdType::Box | StdType::Rc, _) = held {
             return self.pointer_error_witness(proof, span);
         }
+        if matches!(held, Type::Std(StdType::IoError, _)) {
+            return Some(Runtime::IoError.ty(Vec::new()).member("Error", Vec::new()));
+        }
         if !sourceless(held) {
             return unsupported();
         }

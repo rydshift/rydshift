@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U16, U32, Usize, F64, Bool, Str, Fmt, format, print, Vec, ok, err, Result, Unit, Location } from "@rydshift/mirror";
+import { U8, U16, U32, Usize, F64, Bool, Str, Fmt, format, print, Vec, ok, err, Result, Unit, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/static_vs_instance_methods.rs", 83, 9);
 export type Calculator = {
@@ -102,12 +102,26 @@ export const Calculator = {
 		return v;
 	},
 	getSupportedOperations: function(): string[] {
-		return [
+		return Vec.made([
 			Fmt.display("add", Str.Display.fmt),
 			Fmt.display("subtract", Str.Display.fmt),
 			Fmt.display("multiply", Str.Display.fmt),
 			Fmt.display("divide", Str.Display.fmt)
-		] satisfies string[];
+		] satisfies string[], {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
 	}
 };
 export type User = {

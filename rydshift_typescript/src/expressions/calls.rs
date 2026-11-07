@@ -59,9 +59,6 @@ impl<'a> TsCodegen<'_, 'a> {
                         None => value,
                     })
                     .collect();
-                if let Some(callee) = &callee {
-                    self.check_hasher_parameters(call, callee, span);
-                }
                 values.extend(self.generic_arguments(call, *symbol, span));
                 let type_arguments = self.explicit_type_arguments(call, *symbol);
                 let called = self
@@ -108,9 +105,24 @@ impl<'a> TsCodegen<'_, 'a> {
                         | Type::Parameter(_)
                         | Type::Projection { .. } => None,
                     });
-                match adapted {
+                let called = match adapted {
                     Some(adapter) => self.js.call(self.runtime(adapter), [called]),
                     None => called,
+                };
+                if call.proofs.iter().any(|proof| {
+                    proof.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher)
+                        && proof.trait_ref.self_ty == *output
+                }) {
+                    self.js.call_typed(
+                        self.runtime_member(
+                            RuntimeValue::Hasher,
+                            crate::runtime::records::HasherForwarding::Original.as_str(),
+                        ),
+                        vec![self.compile_type(output)],
+                        [called],
+                    )
+                } else {
+                    called
                 }
             }
             CallItem::Host(host) => match host.as_ref() {

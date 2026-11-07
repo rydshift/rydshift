@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Str, Fmt, format, print, Vec, Iter } from "@rydshift/mirror";
+import { U8, U32, Str, Fmt, format, print, Vec, Discriminant, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function impl0(): number {
 	return 10;
@@ -82,7 +82,21 @@ function allSpoken<T>(items: T[], dictionary1: {
 }, drop0?: (value: T) => void): string[] {
 	return Iter.collectVec(Iter.map(Vec.iter(items), (argument0: T): string => {
 		return dictionary1.spoken(argument0);
-	}));
+	}), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 export function main(): undefined {
 	let v!: Arguments;

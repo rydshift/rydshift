@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Bool, Str, Fmt, print, Vec, Mem, unwrapSome, panicLiteral, unwinding, Tuple, ref, deref, asRef, Location } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, Fmt, print, Vec, Mem, unwrapSome, panicLiteral, unwinding, Tuple, ref, deref, asRef, Discriminant, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/generic_references.rs", 22, 9);
 const panicSite1 = Location.at("fixtures/src/generic_references.rs", 32, 9);
@@ -389,12 +389,28 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let list: number[] = [
+	let list: number[] = Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[];
-	replaceWith<number[]>(list, [9] satisfies number[]);
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	replaceWith<number[]>(list, Vec.made([9] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 	let v4!: Arguments;
 	const args7: [number[]] = [list] satisfies [number[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -878,7 +894,21 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v21);
-	let counters2: Counter[] = [counter(1, "a"), counter(2, "b")] satisfies Counter[];
+	let counters2: Counter[] = Vec.made([counter(1, "a"), counter(2, "b")] satisfies Counter[], {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::generic_references::Counter",
+		identity: "1461d23fe3a63c5d0b11fdcebde63b42",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	fill<Counter>(counters2, counter(9, "same"), impl0);
 	bump(Vec.index(counters2, 0, panicSite4));
 	let v22!: Arguments;
@@ -928,7 +958,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v24);
-	let none: number[] = Vec.new() satisfies number[];
+	let none: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
 	let v25!: Arguments;
 	const args49: [boolean] = [setFirst<number>(none, 5)] satisfies [boolean];
 	const args50: Argument[] = [Fmt.arg(args49[0], Bool.Display.fmt)] satisfies Argument[];

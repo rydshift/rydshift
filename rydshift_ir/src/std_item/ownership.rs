@@ -64,6 +64,7 @@ impl StdItem {
             | Self::Fmt(_)
             | Self::Future(_)
             | Self::Hint(_)
+            | Self::Io(_)
             | Self::Mem(_)
             | Self::Num(_)
             | Self::Ops(_)

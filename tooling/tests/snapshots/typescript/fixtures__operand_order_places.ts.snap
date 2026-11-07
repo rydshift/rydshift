@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Bool, Str, Fmt, print, Vec, Cmp, unwinding, Result, Tuple, deref, RefCell, BorrowRef, BorrowRefMut, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Bool, Str, Fmt, print, Vec, Cmp, unwinding, Result, Tuple, deref, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/operand_order_places.rs", 11, 16);
 const panicSite1 = Location.at("fixtures/src/operand_order_places.rs", 16, 29);
@@ -160,7 +160,21 @@ function sum3(first: number, second: number, third: number): number {
 	return U32.Add.add(U32.Add.add(first, second, panicSite4), third, panicSite4);
 }
 export function main(): undefined {
-	const log: Log = { 0: RefCell.new(Vec.new() satisfies string[]) } satisfies Log;
+	const log: Log = { 0: RefCell.new(Vec.made(Vec.new(), {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies string[]) } satisfies Log;
 	const repeat: number = 0;
 	let cells: number[] = Array.from({ length: 4 }, () => {
 		return repeat;
@@ -405,7 +419,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	let items: number[] = [1, 2] satisfies number[];
+	let items: number[] = Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.push(items, Result.unwrapOr(U32.tryCast(Log.note<number>(log, "pushed", Vec.len(items)), "usize"), 0));
 	let v8!: Arguments;
 	const args15: [string, number[]] = [Log.take(log), items] satisfies [string, number[]];

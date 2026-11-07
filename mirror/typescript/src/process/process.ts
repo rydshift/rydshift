@@ -3,6 +3,7 @@ import { exit, inProcess, ProcessExit, writeStderr } from "../io/io.ts";
 import { reportPanics, RustPanic } from "../lang/panic.ts";
 import type { Result } from "../result/index.ts";
 import type { Debug } from "../lang/traits.ts";
+import { endMainThread, endPanickedMainThread } from "./main-thread-end.ts";
 
 /** The exit status of a process whose main thread panicked. */
 const PANIC_STATUS = 101;
@@ -28,10 +29,15 @@ function mainThread(body: () => undefined): undefined {
 	} catch (error: unknown) {
 		if (error instanceof ProcessExit) return;
 		if (!(error instanceof RustPanic)) throw error;
+		// A page goes on after its `main`, and may call into its island again.
+		if (inProcess()) endPanickedMainThread(error);
 		terminate(PANIC_STATUS);
 		return;
 	}
-	if (inProcess()) terminate(0);
+	if (inProcess()) {
+		endMainThread();
+		terminate(0);
+	}
 }
 
 /** A binary's `fn main()`. */

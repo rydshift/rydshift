@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Str, Fmt, print, Vec, Option, RangeInclusive, Range, RangeFrom, ref, VecDeque, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, Str, Fmt, print, Vec, Option, RangeInclusive, Range, RangeFrom, ref, Discriminant, VecDeque, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/slice_ranges.rs", 25, 36);
 const panicSite1 = Location.at("fixtures/src/slice_ranges.rs", 26, 29);
@@ -22,13 +22,21 @@ const panicSite14 = Location.at("fixtures/src/slice_ranges.rs", 93, 31);
 const panicSite15 = Location.at("fixtures/src/slice_ranges.rs", 97, 31);
 const panicSite16 = Location.at("fixtures/src/slice_ranges.rs", 101, 32);
 function values(): number[] {
-	return [
+	return Vec.made([
 		1,
 		2,
 		3,
 		4,
 		5
-	] satisfies number[];
+	] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 function span(start: number, end: number): Range<number> {
 	return Range.new(start, end);
@@ -85,7 +93,15 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number[]] = [Iter.collectVec(Vec.drain(values(), RangeInclusive.Clone(Usize.Clone).clone(spent)))] satisfies [number[]];
+	const args5: [number[]] = [Iter.collectVec(Vec.drain(values(), RangeInclusive.Clone(Usize.Clone).clone(spent)), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -267,7 +283,15 @@ export function panicCaseDrainInclusive(): undefined {
 	return;
 }
 export function panicCaseDequeDrain(): undefined {
-	VecDeque.drain(VecDeque.from(values()), span(6, 5));
+	VecDeque.drain(VecDeque.from(values(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), span(6, 5));
 	return;
 }
 export function panicCaseTextInclusiveEnd(): undefined {

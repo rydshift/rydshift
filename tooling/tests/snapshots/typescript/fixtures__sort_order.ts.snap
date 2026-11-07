@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, U64, Usize, Bool, Char, Str, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Result, Tuple, Range, RefRecord, Cell, Ordering, RangeTo, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, U64, Usize, Bool, Char, Str, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Result, Tuple, Range, RefRecord, Cell, Ordering, Discriminant, RangeTo, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/sort_order.rs", 73, 22);
 const panicSite1 = Location.at("fixtures/src/sort_order.rs", 81, 17);
@@ -251,24 +251,55 @@ export const impl17 = { cmp: (arg0: Nothing, arg1: Nothing) => {
 function scrambled(count: number): number[] {
 	return Iter.collectVec(Iter.map(Range.new(0, count), (index: number): number => {
 		return U32.rem(U32.wrappingMul(index, 2654435761), 97, panicSite0);
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 function pairs(): [number, string][] {
 	return Iter.collectVec(Iter.map(Range.new(0, 40), (index: number): [number, string] => {
 		return [U32.rem(index, 3, panicSite1), Char.fromU8(U8.Add.add(97, Result.unwrapOr(U8.tryCast(U32.rem(index, 26, panicSite2), "u32"), 0), panicSite3))] satisfies [number, string];
-	}));
+	}), void 0, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "(u32, char)",
+		identity: "9066146f83a22ac66ffc2f6071eff148",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 export function main(): undefined {
 	let louds: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter(scrambled(6), void 0, "positional"), (argument0) => {
 		return { 0: argument0 };
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::sort_order::Loud",
+		identity: "84efa759c8de11d8a5f694a8248ece21",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sort(louds, impl4, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Loud",
-		identity: "84efa759c8de11d8a5f694a8248ece21"
+		identity: "84efa759c8de11d8a5f694a8248ece21",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
 	const args: [Loud[]] = [louds] satisfies [Loud[]];
@@ -287,14 +318,23 @@ export function main(): undefined {
 	print(v);
 	let louds2: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter(scrambled(24), void 0, "positional"), (argument0) => {
 		return { 0: argument0 };
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::sort_order::Loud",
+		identity: "84efa759c8de11d8a5f694a8248ece21",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sortUnstable(louds2, impl4, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Loud",
-		identity: "84efa759c8de11d8a5f694a8248ece21"
+		identity: "84efa759c8de11d8a5f694a8248ece21",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
 	const args3: [Loud[]] = [louds2] satisfies [Loud[]];
@@ -326,7 +366,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u32, char)",
-		identity: "9066146f83a22ac66ffc2f6071eff148"
+		identity: "9066146f83a22ac66ffc2f6071eff148",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
 	const args5: [[number, string][]] = [byKey] satisfies [[number, string][]];
@@ -358,7 +399,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u32, char)",
-		identity: "9066146f83a22ac66ffc2f6071eff148"
+		identity: "9066146f83a22ac66ffc2f6071eff148",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v4!: Arguments;
 	const args7: [[number, string][]] = [by] satisfies [[number, string][]];
@@ -390,7 +432,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u32, char)",
-		identity: "9066146f83a22ac66ffc2f6071eff148"
+		identity: "9066146f83a22ac66ffc2f6071eff148",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
 	const args9: [[number, string][]] = [stable] satisfies [[number, string][]];
@@ -418,7 +461,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1"
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v6!: Arguments;
 	const args11: [number[], number] = [Vec.indexRange(counted, RangeTo.new(10), panicSite5), calls] satisfies [number[], number];
@@ -460,7 +504,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1"
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
 	const args13: [number[], number] = [Vec.indexRange(counted2, RangeTo.new(10), panicSite7), calls] satisfies [number[], number];
@@ -496,7 +541,15 @@ export function main(): undefined {
 		return Array.from({ length: 13 }, () => {
 			return repeat;
 		});
-	}));
+	}), void 0, {
+		size: 104,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "[u64; 13]",
+		identity: "84c870bcf69b814282c93ae1482de7aa",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	calls = 0;
 	Vec.sortUnstableBy(wide, (left4: bigint[], right4: bigint[]): OrderingType => {
 		calls = I32.add(calls, 1, panicSite8);
@@ -507,7 +560,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "[u64; 13]",
-		identity: "84c870bcf69b814282c93ae1482de7aa"
+		identity: "84c870bcf69b814282c93ae1482de7aa",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v8!: Arguments;
 	const args15: [number] = [calls] satisfies [number];
@@ -524,7 +578,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	let cells: Cell<number>[] = Vec.new() satisfies Cell<number>[];
+	let cells: Cell<number>[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: false,
+		name: "core::cell::Cell<u32>",
+		identity: "685744f88e5d05ecfa8a7f639dae635a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies Cell<number>[];
 	loop: for (const item of scrambled(30)) {
 		const value2: number = item;
 		Vec.push(cells, Cell.new(value2));
@@ -539,7 +601,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: false,
 		name: "core::cell::Cell<u32>",
-		identity: "685744f88e5d05ecfa8a7f639dae635a"
+		identity: "685744f88e5d05ecfa8a7f639dae635a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v9!: Arguments;
 	const args17: [number, number] = [Cell.get(Vec.index(cells, 0, panicSite12)), calls] satisfies [number, number];
@@ -582,7 +645,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Nothing",
-		identity: "400b71573b39adc734b849930ee19ef0"
+		identity: "400b71573b39adc734b849930ee19ef0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const slice2: Nothing[] = nothing;
 	Vec.sortUnstable(Vec.sliceMut(slice2, 0, Vec.len(slice2)), impl16, {
@@ -591,14 +655,23 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Nothing",
-		identity: "400b71573b39adc734b849930ee19ef0"
+		identity: "400b71573b39adc734b849930ee19ef0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	print(Fmt.compose(["sorted nothing\n"], [], []));
-	let keyed: number[] = [
+	let keyed: number[] = Vec.made([
 		3,
 		1,
 		2
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sortByKey(keyed, (value3: number): Key => {
 		return { 0: value3 } satisfies Key;
 	}, impl9, {
@@ -607,7 +680,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1"
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	let v10!: Arguments;
 	const args19: [number[]] = [keyed] satisfies [number[]];
@@ -624,12 +698,20 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	let cached: number[] = [
+	let cached: number[] = Vec.made([
 		3,
 		1,
 		2,
 		1
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sortByCachedKey(cached, (value4: number): Key => {
 		return { 0: value4 } satisfies Key;
 	}, impl9, {
@@ -638,14 +720,16 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::sort_order::Key, u32)",
-		identity: "59cba6803244f41033314105098fca99"
+		identity: "59cba6803244f41033314105098fca99",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 16,
 		align: 8,
 		copy: false,
 		freeze: true,
 		name: "(fixtures::sort_order::Key, usize)",
-		identity: "45282a57b6708224ec1a0c96aeb0d28b"
+		identity: "45282a57b6708224ec1a0c96aeb0d28b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	let v11!: Arguments;
 	const args21: [number[]] = [cached] satisfies [number[]];
@@ -672,7 +756,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1"
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	true && (before = patternValue[0], true) && (nth = patternValue[1], true) && (after = patternValue[2], true);
 	let v12!: Arguments;
@@ -743,7 +828,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u32, char)",
-		identity: "9066146f83a22ac66ffc2f6071eff148"
+		identity: "9066146f83a22ac66ffc2f6071eff148",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	true && true && (nth2 = patternValue2[1], true) && true;
 	let v13!: Arguments;
@@ -780,7 +866,15 @@ export function main(): undefined {
 	print(v14);
 	let louds3: Loud[] = Iter.collectVec(Iter.map(Range.new(0, 4), (argument0) => {
 		return { 0: argument0 };
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::sort_order::Loud",
+		identity: "84efa759c8de11d8a5f694a8248ece21",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.selectNthUnstableByObjects(louds3, 1, (left6: Loud, right6: Loud): OrderingType => {
 		return U32.Ord.cmp(right6[0], left6[0]);
 	}, {
@@ -789,7 +883,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::sort_order::Loud",
-		identity: "84efa759c8de11d8a5f694a8248ece21"
+		identity: "84efa759c8de11d8a5f694a8248ece21",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v15!: Arguments;
 	const args29: [Loud[]] = [louds3] satisfies [Loud[]];
@@ -815,7 +910,15 @@ export function main(): undefined {
 			v18 = index;
 		}
 		return { 0: v18 } satisfies Loud;
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::sort_order::Loud",
+		identity: "84efa759c8de11d8a5f694a8248ece21",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v19!: Arguments;
 	const args31: [boolean] = [Vec.isSorted(louds4, impl4)] satisfies [boolean];
 	const args32: Argument[] = [Fmt.arg(args31[0], Bool.Display.fmt)] satisfies Argument[];
@@ -936,7 +1039,15 @@ export function main(): undefined {
 export function panicCaseComparisonPanics(): undefined {
 	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter(scrambled(40), void 0, "positional"), (argument0) => {
 		return { 0: argument0 };
-	}), dropGlue1);
+	}), dropGlue1, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::sort_order::Noisy",
+		identity: "5d1c8f235bf0bb9c1608e3211f96d206",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound = false;
 		try {
@@ -967,7 +1078,8 @@ export function panicCaseComparisonPanics(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::sort_order::Noisy",
-				identity: "5d1c8f235bf0bb9c1608e3211f96d206"
+				identity: "5d1c8f235bf0bb9c1608e3211f96d206",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			return;
 		} catch (thrown) {
@@ -986,7 +1098,15 @@ export function panicCaseComparisonPanics(): undefined {
 export function panicCaseUnstableComparisonPanics(): undefined {
 	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter(scrambled(40), void 0, "positional"), (argument0) => {
 		return { 0: argument0 };
-	}), dropGlue1);
+	}), dropGlue1, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::sort_order::Noisy",
+		identity: "5d1c8f235bf0bb9c1608e3211f96d206",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound = false;
 		try {
@@ -1017,7 +1137,8 @@ export function panicCaseUnstableComparisonPanics(): undefined {
 				copy: false,
 				freeze: true,
 				name: "fixtures::sort_order::Noisy",
-				identity: "5d1c8f235bf0bb9c1608e3211f96d206"
+				identity: "5d1c8f235bf0bb9c1608e3211f96d206",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			return;
 		} catch (thrown) {
@@ -1049,7 +1170,8 @@ export function panicCaseNoTotalOrder(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1"
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
 	const args: [number[]] = [values] satisfies [number[]];
@@ -1081,17 +1203,26 @@ export function panicCaseSelectPastTheEnd(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0"
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return;
 }
 export function panicCaseCachedKeyPanics(): undefined {
-	let values: number[] = [
+	let values: number[] = Vec.made([
 		4,
 		2,
 		9,
 		1
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sortByCachedKey(values, (value: number): Key => {
 		if (U32.PartialEq.eq(value, 9)) {
 			panicArguments(Fmt.compose(["no key for 9"], [], []), panicSite18);
@@ -1103,14 +1234,16 @@ export function panicCaseCachedKeyPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::sort_order::Key, u32)",
-		identity: "59cba6803244f41033314105098fca99"
+		identity: "59cba6803244f41033314105098fca99",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		size: 16,
 		align: 8,
 		copy: false,
 		freeze: true,
 		name: "(fixtures::sort_order::Key, usize)",
-		identity: "45282a57b6708224ec1a0c96aeb0d28b"
+		identity: "45282a57b6708224ec1a0c96aeb0d28b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	return;
 }

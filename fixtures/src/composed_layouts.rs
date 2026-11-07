@@ -182,7 +182,14 @@ trait Ranked: Iterator + Sized {
 
 impl<I: Iterator> Ranked for I {}
 
+fn sorted<T: Ord>(values: &mut [T]) {
+    values.sort();
+}
+
 pub fn main() {
+    let huge: &mut [[u8; 1 << 54]] = &mut [];
+    sorted(huge);
+    println!("huge {}", huge.len());
     let small = keys(|value| Logged(value % 9));
     let wide = keys(|value| Wide(u64::from(value % 6), [u64::from(value); 6]));
     let counted = keys(|value| Counted(value % 5, Cell::new(0)));

@@ -15,6 +15,9 @@ use super::super::runtime::{CharMethod, FloatMethod, RuntimeValue};
 use super::super::types::is_bigint;
 use crate::decisions::IntegerHolding;
 use crate::decisions::Single;
+use crate::runtime::collection_method::collection_member;
+use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::std_item::collection_method::CollectionOperation;
 
 impl<'a> TsCodegen<'_, 'a> {
     fn cast_source(&self, from: &Type, span: SpanId) -> Option<CastSource> {
@@ -110,6 +113,7 @@ impl<'a> TsCodegen<'_, 'a> {
         value: JsExpression<'a>,
         from: &Type,
         to: &Type,
+        layouts: Option<LayoutSite>,
         span: SpanId,
     ) -> JsExpression<'a> {
         let value = match self.non_zero_converted(value, from, to, span) {
@@ -118,9 +122,25 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let source = from.peel_references();
         let target = to.peel_references();
+        let value = match self.object_string_converted(value, from, to) {
+            Ok(converted) => return converted,
+            Err(value) => value,
+        };
+        let value = if self.reads_string_object(source, target) {
+            self.text_of(value, from)
+        } else {
+            value
+        };
         // Every type is made from itself, and text from text.
         if target == source || matches!(target, Type::Std(StdType::String, _)) {
             return value;
+        }
+        if matches!(target, Type::Std(StdType::IoError, _))
+            && matches!(source, Type::Std(StdType::IoErrorKind, _))
+        {
+            return self
+                .js
+                .call(self.runtime_member(RuntimeValue::Io, "fromKind"), [value]);
         }
         if let Type::Std(std_type, parts) = target {
             let text = matches!(source, Type::Str | Type::Std(StdType::String, _));
@@ -146,15 +166,49 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.js.call(self.runtime(RuntimeValue::Some), [value]);
             }
             if *std_type == StdType::Vec {
+                // A deque or a heap hands over its elements in its own buffer.
+                let collection = match source {
+                    Type::Std(StdType::VecDeque, _) => Some(RuntimeValue::VecDeque),
+                    Type::Std(StdType::BinaryHeap, _) => Some(RuntimeValue::BinaryHeap),
+                    Type::Unit
+                    | Type::Never
+                    | Type::Bool
+                    | Type::Char
+                    | Type::Str
+                    | Type::Int(_)
+                    | Type::Float(_)
+                    | Type::Reference { .. }
+                    | Type::Tuple(_)
+                    | Type::Array { .. }
+                    | Type::Slice(_)
+                    | Type::Function { .. }
+                    | Type::TraitObject(_)
+                    | Type::Host(_)
+                    | Type::Adt(_, _)
+                    | Type::Std(_, _)
+                    | Type::Parameter(_)
+                    | Type::Projection { .. } => None,
+                };
+                if let Some(namespace) = collection {
+                    return self.js.call(
+                        self.runtime_member(
+                            namespace,
+                            collection_member(CollectionOperation::IntoVec),
+                        ),
+                        [value],
+                    );
+                }
                 let method = if matches!(source, Type::Str | Type::Std(StdType::String, _)) {
                     VecMethod::FromStringBytes
                 } else {
                     VecMethod::From
                 };
-                return self.js.call(
+                let made = self.js.call(
                     self.runtime_member(RuntimeValue::Vec, method.as_str()),
                     [value],
                 );
+                // One made of an array or a slice has room for exactly what it holds.
+                return self.made_vec(made, layouts, span);
             }
         }
         self.cast(value, from, to, span)

@@ -40,13 +40,9 @@ impl Composer {
 impl<'a> TsCodegen<'_, 'a> {
     /// A size, an alignment or an offset of a layout, which a number holds exactly where the
     /// type fits in a program's memory as JavaScript counts it.
-    pub(super) fn layout_number(&self, value: u64, span: SpanId) -> Option<JsExpression<'a>> {
+    pub(super) fn layout_number(&self, value: u64, _span: SpanId) -> Option<JsExpression<'a>> {
         if value > EXACT_NUMBERS {
-            self.error(
-                span,
-                "rydshift: a type larger than a JavaScript number counts exactly, whose layout generic code is handed",
-            );
-            return None;
+            return Some(self.js.bigint(&value.to_string()));
         }
         Some(self.js.number(value.to_string().parse().ok()?))
     }

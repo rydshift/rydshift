@@ -3,7 +3,7 @@
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
 use rydshift_ir::body::MoveSite;
 use rydshift_ir::expression::{Expression, TemporaryScope};
-use rydshift_ir::symbol::{LocalId, ScopeId, SpanId};
+use rydshift_ir::symbol::{LocalId, ScopeId};
 use rydshift_ir::types::Type;
 
 use super::TsCodegen;
@@ -23,14 +23,6 @@ pub(crate) enum Holder {
 pub(crate) struct TemporaryFrame {
     scope: ScopeId,
     holders: Vec<Holder>,
-}
-
-/// An operand that owns a value while later operands of its consumer run.
-pub(crate) struct WaitingOperand {
-    /// The frames that were open when the later operands began.
-    frames: usize,
-    /// Whether one of those operands made a temporary that outlives them.
-    outlived: bool,
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -156,20 +148,14 @@ impl<'a> TsCodegen<'_, 'a> {
             name: holder,
             ty: value.ty.clone(),
         };
-        self.keep_for_drop(holder, scope, 0, &value.ty, value.span);
+        self.keep_for_drop(holder, scope, 0);
         js.ident(&name)
     }
 
     /// Hands `holder` to the scope that drops it. A holder for the rest of a block goes to the
     /// statement being compiled, or to the one `outward` statements around it.
-    fn keep_for_drop(
-        &self,
-        holder: Holder,
-        scope: TemporaryScope,
-        outward: usize,
-        ty: &Type,
-        span: SpanId,
-    ) {
+    fn keep_for_drop(&self, holder: Holder, scope: TemporaryScope, outward: usize) {
+        let mut holder = Some(holder);
         let frame = match scope {
             TemporaryScope::Scope(scope) => self
                 .temporary_frames
@@ -178,35 +164,47 @@ impl<'a> TsCodegen<'_, 'a> {
                 .rposition(|frame| frame.scope == scope),
             TemporaryScope::Block => None,
         };
-        for waiting in self.waiting_operands.borrow_mut().iter_mut() {
-            if frame.is_none_or(|frame| frame < waiting.frames) {
-                waiting.outlived = true;
-            }
-        }
         let held = match (scope, frame) {
             (TemporaryScope::Scope(_), Some(frame)) => self
                 .temporary_frames
                 .borrow_mut()
                 .get_mut(frame)
-                .map(|frame| frame.holders.push(holder)),
-            (TemporaryScope::Scope(_), None) => None,
+                .is_some_and(|frame| match holder.take() {
+                    Some(holder) => {
+                        frame.holders.push(holder);
+                        true
+                    }
+                    None => false,
+                }),
+            (TemporaryScope::Scope(_), None) => false,
             (TemporaryScope::Block, _) => {
-                let mut statements = self.block_temporaries.borrow_mut();
-                statements
+                let index = self
+                    .block_temporaries
+                    .borrow()
                     .len()
                     .checked_sub(outward.saturating_add(1))
-                    .and_then(|index| statements.get_mut(index))
-                    .map(|holders| holders.push(holder))
+                    .and_then(|index| self.block_temporaries.borrow().get(index).map(|_| index));
+                if let Some(index) = index {
+                    self.block_temporaries
+                        .borrow_mut()
+                        .get_mut(index)
+                        .is_some_and(|holders| match holder.take() {
+                            Some(holder) => {
+                                holders.push(holder);
+                                true
+                            }
+                            None => false,
+                        })
+                } else {
+                    false
+                }
             }
         };
-        if held.is_none() {
-            self.error(
-                span,
-                format!(
-                    "rydshift: a value of type `{}` is dropped at the end of a scope that is not generated yet",
-                    self.drop_type_name(ty)
-                ),
-            );
+        if !held
+            && let Some(holder) = holder
+            && let Some(root) = self.root_temporary_holders.borrow_mut().last_mut()
+        {
+            root.push(holder);
         }
     }
 
@@ -222,19 +220,13 @@ impl<'a> TsCodegen<'_, 'a> {
         outward: usize,
     ) {
         let js = &self.js;
-        let Some(declared) = self.body.get().and_then(|body| body.local(local)) else {
+        let Some(_declared) = self.body.get().and_then(|body| body.local(local)) else {
             return;
         };
         // The flag is declared with the local, ahead of the scope, and starts unset.
         let flag = self.temp("live");
         self.drop_flags.borrow_mut().insert(local, flag.clone());
-        self.keep_for_drop(
-            Holder::Local(local),
-            scope,
-            outward,
-            &declared.ty,
-            declared.span,
-        );
+        self.keep_for_drop(Holder::Local(local), scope, outward);
         if let Some(value) = value {
             self.push(js.expr_stmt(js.assign(js.target_ident(name), value)));
             self.push(js.expr_stmt(js.assign(js.target_ident(&flag), js.bool(true))));
@@ -250,21 +242,6 @@ impl<'a> TsCodegen<'_, 'a> {
             .borrow_mut()
             .pop()
             .unwrap_or_default()
-    }
-
-    /// Runs `build` for the operands after one that owns a value, and reports whether they
-    /// made a temporary that outlives them.
-    pub(crate) fn while_operand_waits(&self, build: impl FnOnce()) -> bool {
-        let frames = self.temporary_frames.borrow().len();
-        self.waiting_operands.borrow_mut().push(WaitingOperand {
-            frames,
-            outlived: false,
-        });
-        build();
-        self.waiting_operands
-            .borrow_mut()
-            .pop()
-            .is_some_and(|waiting| waiting.outlived)
     }
 
     fn open_frame(&self, scope: ScopeId) {

@@ -51,6 +51,7 @@ impl StdType {
             "core::sync::atomic::Atomic" => Self::Atomic,
             "core::sync::atomic::Ordering" => Self::AtomicOrdering,
             "core::io::error::Error" => Self::IoError,
+            "core::io::error::ErrorKind" => Self::IoErrorKind,
             "std::panic::PanicHookInfo" => Self::PanicHookInfo,
             "core::panic::location::Location" => Self::PanicLocation,
             "std::time::Instant" => Self::Instant,

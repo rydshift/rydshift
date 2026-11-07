@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, F64, Bool, Str, Fmt, print, Cmp, some, Option, Tuple, RefRecord, HashMap, Location } from "@rydshift/mirror";
+import { I32, U8, F64, Bool, Str, Fmt, print, Cmp, some, Option, Tuple, RefRecord, Discriminant, HashMap, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_naming.rs", 10, 9);
 const panicSite1 = Location.at("fixtures/src/issue_naming.rs", 24, 5);
@@ -109,7 +109,8 @@ function precedence(c: boolean, option: Option<number>, a: number, b: boolean): 
 		copy: true,
 		freeze: true,
 		name: "(&str, i32)",
-		identity: "fabdb402c1ddb6548c0b3dee8f42afb0"
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	const total: number = 3;
 	let v7!: Arguments;

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I64, U8, U32, Usize, F64, Bool, Char, Str, Fmt, print, Vec, Cmp, some, ok, err, panicLiteral, Option, Result, Range, ParseIntError, TryFromIntError, CharTryFromError, Reverse, Iter, Location } from "@rydshift/mirror";
+import { I32, I64, U8, U32, Usize, F64, Bool, Char, Str, Fmt, print, Vec, Cmp, some, ok, err, panicLiteral, Option, Result, Range, ParseIntError, TryFromIntError, CharTryFromError, Discriminant, Reverse, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Poll, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/std_values_rest.rs", 21, 5);
 const panicSite1 = Location.at("fixtures/src/std_values_rest.rs", 27, 5);
@@ -127,7 +127,8 @@ function reversed(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::cmp::Reverse<i32>",
-		identity: "e6d057877828f5ed2e30172e19dd26b4"
+		identity: "e6d057877828f5ed2e30172e19dd26b4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
 	const args9: [number[]] = [Vec.map(pairs.map((element: Reverse<number>): Reverse<number> => {

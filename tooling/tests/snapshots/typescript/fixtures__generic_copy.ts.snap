@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, Fmt, Formatter, print, Vec, panicLiteral, Tuple, Range, ref, RefRecord, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, Fmt, Formatter, print, Vec, panicLiteral, Tuple, Range, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/generic_copy.rs", 49, 11);
 const panicSite1 = Location.at("fixtures/src/generic_copy.rs", 84, 5);
@@ -51,7 +51,7 @@ function fill<T>(value: T, count: number, dictionary1: {
 }, dictionary2: {
 	readonly clone: (value: T, at?: Location) => T;
 }, layout0: SortLayout | undefined): T[] {
-	let items: T[] = Vec.new() satisfies T[];
+	let items: T[] = Vec.made(Vec.new(), layout0) satisfies T[];
 	loop: for (const item of Range.new(0, count)) {
 		const _: number = item;
 		Vec.push(items, dictionary1.clone(value));
@@ -156,7 +156,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::generic_copy::Point",
-		identity: "0d354bb36cc5250eb3b98ae841748a6c"
+		identity: "0d354bb36cc5250eb3b98ae841748a6c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.index(points, 0, panicSite0).x = 7;
 	let v2!: Arguments;

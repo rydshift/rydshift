@@ -250,6 +250,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::Atomic
                 | StdType::AtomicOrdering
                 | StdType::IoError
+                | StdType::IoErrorKind
                 | StdType::AccessError
                 | StdType::PanicHookInfo
                 | StdType::PanicLocation => return None,

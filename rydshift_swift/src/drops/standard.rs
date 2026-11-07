@@ -83,6 +83,8 @@ enum Held {
     /// Nothing: it owns no value of its type arguments, as a borrowing iterator, a formatter's
     /// builder, a hasher or an error does.
     Borrowed,
+    /// An `io::Error` drops the custom error it owns, where it has one.
+    IoError,
 }
 
 impl Held {
@@ -205,10 +207,11 @@ impl Held {
             | StdType::RecvTimeoutError
             | StdType::Atomic
             | StdType::AtomicOrdering
-            | StdType::IoError
+            | StdType::IoErrorKind
             | StdType::AccessError
             | StdType::PanicHookInfo
             | StdType::PanicLocation => Held::Borrowed,
+            StdType::IoError => Held::IoError,
         }
     }
 }
@@ -243,6 +246,7 @@ impl SwiftCodegen<'_> {
                 Glue::Runs.and(self.parts_glue(arguments, visiting))
             }
             Held::Sifting => Glue::Runs,
+            Held::IoError => Glue::Runs,
             Held::Suspended => self.parts_glue(arguments.get(1..).unwrap_or_default(), visiting),
             Held::Iterated => {
                 self.parts_glue(Type::owned_by_iterator(std_type, arguments), visiting)
@@ -390,7 +394,7 @@ impl SwiftCodegen<'_> {
             Held::Guard | Held::Joined => {
                 vec![Statement::Expression(value.member("drop").call(Vec::new()))]
             }
-            Held::Channel | Held::Sifting => dropped(value),
+            Held::Channel | Held::Sifting | Held::IoError => dropped(value),
             // A future suspended unwinds its body from where it stopped.
             Held::Suspended if runtime_future_output(ty).is_some() => dropped(value),
             Held::Iterated | Held::Made => dropped(value),

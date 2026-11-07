@@ -264,9 +264,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn emit_ir_statement(&self, statement: &IrStatement) {
         match statement {
             IrStatement::Expression(expression) => {
-                if !self.reject_discarded(expression) {
-                    self.expression_into(expression, &Dest::Discard);
-                }
+                self.expression_into(expression, &Dest::Discard);
             }
             IrStatement::Let {
                 pattern,

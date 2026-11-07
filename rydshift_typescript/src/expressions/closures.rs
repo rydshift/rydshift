@@ -3,7 +3,7 @@
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::call::{MethodArguments, Proof};
 use rydshift_ir::expression::{CallReceiver, Capture, ClosureKind, Expression};
-use rydshift_ir::item::{Item, Param};
+use rydshift_ir::item::Param;
 use rydshift_ir::symbol::{CallerLocation, LocalId, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -36,28 +36,6 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(symbol) => value_case(&symbol.name),
             None => return self.rejected(span, "rydshift: trait method without its name"),
         };
-        // A value made before its call carries no location of the call to hand a method whose
-        // calls hand theirs.
-        let handed = match self.index.item_of(method) {
-            Some(Item::Trait(declaration)) => declaration
-                .methods
-                .iter()
-                .any(|declared| declared.symbol == method && declared.caller.handed()),
-            Some(
-                Item::Adt(_)
-                | Item::TypeAlias(_)
-                | Item::Constant(_)
-                | Item::Function(_)
-                | Item::Impl(_),
-            )
-            | None => false,
-        };
-        if handed {
-            return self.rejected(
-                span,
-                "rydshift: the TypeScript back end does not translate a `#[track_caller]` method of a trait as a value",
-            );
-        }
         let Some(record) = self.trait_record(proof, span) else {
             return self.js.undefined();
         };

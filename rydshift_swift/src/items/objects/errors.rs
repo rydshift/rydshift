@@ -117,6 +117,13 @@ impl<'ir> Lowering<'ir, '_> {
             }),
             ProofSource::Standard if sourceless(&proof.trait_ref.self_ty) => Some(Sourced::Nothing),
             ProofSource::Standard
+                if matches!(proof.trait_ref.self_ty, Type::Std(StdType::IoError, _)) =>
+            {
+                Some(Sourced::Witness(
+                    Runtime::IoError.ty(Vec::new()).member("Error", Vec::new()),
+                ))
+            }
+            ProofSource::Standard
             | ProofSource::Builtin
             | ProofSource::EnclosingBound { .. }
             | ProofSource::AssociatedTypeBound { .. }

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I64, U8, Usize, F64, Str, Fmt, print, Vec, some, ok, err, unwrapSome, unwinding, Option, Result, RefRecord, Duration, Iter } from "@rydshift/mirror";
+import { I32, I64, Isize, U8, Usize, F64, Str, Fmt, print, Vec, some, ok, err, unwrapSome, unwinding, Option, Result, RefRecord, Duration, Discriminant, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError, ArrayIter } from "@rydshift/mirror";
 function dropGlue0(value: Money): void {
 	drop(value);
@@ -358,7 +358,21 @@ export function drop_2(self: Noisy): undefined {
 function noisy(names: string[]): Noisy[] {
 	return Iter.collectVec(Iter.map(Vec.iter(names), (name: string): Noisy => {
 		return { 0: name } satisfies Noisy;
-	}), dropGlue1);
+	}), dropGlue1, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::sum_wrapped::Noisy",
+		identity: "ed3dc72fb2a8934b222e30fa157ab587",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 function summed<T>(values: Option<T>[], dictionary1: {
 	"sum"<Taken>(iterator: Taken, takenRecord: {
@@ -428,7 +442,27 @@ export function main(): undefined {
 			}
 		}
 	}
-	const some2: Option<Money> = Iter.shuntedSome<Money, Money>(Vec.intoIter([held, s] satisfies Option<Money>[], dropGlue4), (payloads: Iter<Money>) => {
+	const some2: Option<Money> = Iter.shuntedSome<Money, Money>(Vec.intoIter(Vec.made([held, s] satisfies Option<Money>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "core::option::Option<fixtures::sum_wrapped::Money>",
+		identity: "e140f243b0388b9a677494a9d79a1bfc",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	}), dropGlue4), (payloads: Iter<Money>) => {
 		return impl2.sum(payloads, {
 			next: (iterator: Iter<Money>) => {
 				return Iter.next(iterator);
@@ -511,11 +545,31 @@ export function main(): undefined {
 					}
 				}
 			}
-			const none: Option<Money> = Iter.shuntedSome<Money, Money>(Vec.intoIter([
+			const none: Option<Money> = Iter.shuntedSome<Money, Money>(Vec.intoIter(Vec.made([
 				held3,
 				s4,
 				s5
-			] satisfies Option<Money>[], dropGlue4), (payloads: Iter<Money>) => {
+			] satisfies Option<Money>[], {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 1n
+				},
+				copy: false,
+				freeze: true,
+				name: "core::option::Option<fixtures::sum_wrapped::Money>",
+				identity: "e140f243b0388b9a677494a9d79a1bfc",
+				discriminant: Discriminant.reader([{
+					name: "None",
+					value: 0
+				}, {
+					name: "Some",
+					value: 1
+				}], Isize.Debug, Isize.Hash)
+			}), dropGlue4), (payloads: Iter<Money>) => {
 				return impl2.sum(payloads, {
 					next: (iterator: Iter<Money>) => {
 						return Iter.next(iterator);
@@ -595,11 +649,31 @@ export function main(): undefined {
 							}
 						}
 					}
-					const failed: Result<Money, string> = Iter.shuntedOk<Money, string, Money>(Vec.intoIter([
+					const failed: Result<Money, string> = Iter.shuntedOk<Money, string, Money>(Vec.intoIter(Vec.made([
 						held5,
 						s8,
 						s9
-					] satisfies Result<Money, string>[], dropGlue5), (payloads: Iter<Money>) => {
+					] satisfies Result<Money, string>[], {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 18446744073709551615n,
+							end: 9223372036854775807n
+						},
+						copy: false,
+						freeze: true,
+						name: "core::result::Result<fixtures::sum_wrapped::Money, alloc::string::String>",
+						identity: "dcfb15049b0ce61475d12760e40f6a3e",
+						discriminant: Discriminant.reader([{
+							name: "Ok",
+							value: 0
+						}, {
+							name: "Err",
+							value: 1
+						}], Isize.Debug, Isize.Hash)
+					}), dropGlue5), (payloads: Iter<Money>) => {
 						return impl2.sum(payloads, {
 							next: (iterator: Iter<Money>) => {
 								return Iter.next(iterator);
@@ -656,7 +730,27 @@ export function main(): undefined {
 									}
 								}
 							}
-							const product2: Option<Money> = Iter.shuntedSome<Money, Money>(Vec.intoIter([held6, s11] satisfies Option<Money>[], dropGlue4), (payloads: Iter<Money>) => {
+							const product2: Option<Money> = Iter.shuntedSome<Money, Money>(Vec.intoIter(Vec.made([held6, s11] satisfies Option<Money>[], {
+								size: 16,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 0n,
+									end: 1n
+								},
+								copy: false,
+								freeze: true,
+								name: "core::option::Option<fixtures::sum_wrapped::Money>",
+								identity: "e140f243b0388b9a677494a9d79a1bfc",
+								discriminant: Discriminant.reader([{
+									name: "None",
+									value: 0
+								}, {
+									name: "Some",
+									value: 1
+								}], Isize.Debug, Isize.Hash)
+							}), dropGlue4), (payloads: Iter<Money>) => {
 								return impl4.product(payloads, {
 									next: (iterator: Iter<Money>) => {
 										return Iter.next(iterator);
@@ -796,7 +890,27 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v7);
-													const mixed: Result<Option<number>, string> = Iter.shuntedOk<Option<number>, string, Option<number>>(Vec.intoIter([ok(some(200)), ok(some(50))] satisfies Result<Option<number>, string>[]), (payloads: Iter<Option<number>>) => {
+													const mixed: Result<Option<number>, string> = Iter.shuntedOk<Option<number>, string, Option<number>>(Vec.intoIter(Vec.made([ok(some(200)), ok(some(50))] satisfies Result<Option<number>, string>[], {
+														size: 24,
+														align: 8,
+														niche: {
+															offset: 0,
+															bytes: 8,
+															start: 18446744073709551615n,
+															end: 9223372036854775807n
+														},
+														copy: false,
+														freeze: true,
+														name: "core::result::Result<core::option::Option<u8>, alloc::string::String>",
+														identity: "40bca0916d1d154aec9f3e1d7c7d91b4",
+														discriminant: Discriminant.reader([{
+															name: "Ok",
+															value: 0
+														}, {
+															name: "Err",
+															value: 1
+														}], Isize.Debug, Isize.Hash)
+													})), (payloads: Iter<Option<number>>) => {
 														return Iter.shuntedSome<number, number>(payloads, (payloads: Iter<number>) => {
 															return Iter.sum(payloads, U8);
 														});
@@ -984,7 +1098,27 @@ export function main(): undefined {
 																	}
 																}
 															}
-															const t: Option<Money> = summed<Money>([held11, s16] satisfies Option<Money>[], impl2, dropGlue0);
+															const t: Option<Money> = summed<Money>(Vec.made([held11, s16] satisfies Option<Money>[], {
+																size: 16,
+																align: 8,
+																niche: {
+																	offset: 0,
+																	bytes: 8,
+																	start: 0n,
+																	end: 1n
+																},
+																copy: false,
+																freeze: true,
+																name: "core::option::Option<fixtures::sum_wrapped::Money>",
+																identity: "e140f243b0388b9a677494a9d79a1bfc",
+																discriminant: Discriminant.reader([{
+																	name: "None",
+																	value: 0
+																}, {
+																	name: "Some",
+																	value: 1
+																}], Isize.Debug, Isize.Hash)
+															}), impl2, dropGlue0);
 															tmp = t;
 															const args23: [Option<Money>] = [t] satisfies [Option<Money>];
 															const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(impl0).fmt)] satisfies Argument[];
@@ -1021,7 +1155,27 @@ export function main(): undefined {
 														let unwound14 = false;
 														try {
 															let v13!: Arguments;
-															const t2: Option<Money> = summed<Money>([some({ 0: 12n } satisfies Money), null] satisfies Option<Money>[], impl2, dropGlue0);
+															const t2: Option<Money> = summed<Money>(Vec.made([some({ 0: 12n } satisfies Money), null] satisfies Option<Money>[], {
+																size: 16,
+																align: 8,
+																niche: {
+																	offset: 0,
+																	bytes: 8,
+																	start: 0n,
+																	end: 1n
+																},
+																copy: false,
+																freeze: true,
+																name: "core::option::Option<fixtures::sum_wrapped::Money>",
+																identity: "e140f243b0388b9a677494a9d79a1bfc",
+																discriminant: Discriminant.reader([{
+																	name: "None",
+																	value: 0
+																}, {
+																	name: "Some",
+																	value: 1
+																}], Isize.Debug, Isize.Hash)
+															}), impl2, dropGlue0);
 															tmp2 = t2;
 															const args25: [Option<Money>] = [t2] satisfies [Option<Money>];
 															const args26: Argument[] = [Fmt.arg(args25[0], Option.Debug(impl0).fmt)] satisfies Argument[];
@@ -1054,7 +1208,27 @@ export function main(): undefined {
 														}
 													}
 													let v14!: Arguments;
-													const args27: [Option<number>] = [summed<number>([some(1.5), some(2.25)] satisfies Option<number>[], { sum: <Taken>(iterator: Taken, takenRecord: {
+													const args27: [Option<number>] = [summed<number>(Vec.made([some(1.5), some(2.25)] satisfies Option<number>[], {
+														size: 16,
+														align: 8,
+														niche: {
+															offset: 0,
+															bytes: 8,
+															start: 0n,
+															end: 1n
+														},
+														copy: true,
+														freeze: true,
+														name: "core::option::Option<f64>",
+														identity: "7a7a864d76f5ea269ccb1cdb6ec11a6f",
+														discriminant: Discriminant.reader([{
+															name: "None",
+															value: 0
+														}, {
+															name: "Some",
+															value: 1
+														}], Isize.Debug, Isize.Hash)
+													}), { sum: <Taken>(iterator: Taken, takenRecord: {
 														readonly next: (iterator: Taken) => Option<number>;
 														readonly sizeHint?: ((iterator: Taken) => [number, Option<number>]) | undefined;
 														readonly Item_drop?: ((value: number) => void) | undefined;

@@ -7,6 +7,7 @@ use std::ffi::OsString;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::plugin::conformance::StrategyRun;
 
 use super::arguments::RunnerError;
@@ -89,6 +90,8 @@ pub(super) struct Variant {
     pub(super) options: Vec<String>,
     /// Whether its entries and binaries run, or its output is only checked.
     pub(super) run: StrategyRun,
+    /// What the build decides of strings' capacity, where the variant decides it.
+    pub(super) string_capacity: StringCapacity,
 }
 
 impl Variant {
@@ -117,6 +120,7 @@ impl Variant {
             packages: Vec::new(),
             options: Vec::new(),
             run: StrategyRun::Run,
+            string_capacity: StringCapacity::Unobserved,
         }
     }
 }
@@ -183,6 +187,7 @@ pub(super) fn publish(
         packages: packaged,
         options: Vec::new(),
         run: StrategyRun::Run,
+        string_capacity: StringCapacity::Unobserved,
     }))
 }
 

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Usize, Str, Fmt, print, Vec, some, panicArguments, unwinding, Option, deref, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, Str, Fmt, print, Vec, some, panicArguments, unwinding, Option, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter, MapIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/from_iterator_drops.rs", 58, 17);
 const panicSite1 = Location.at("fixtures/src/from_iterator_drops.rs", 60, 13);
@@ -583,7 +583,21 @@ function extended<E>(target: E | Ref<E>, from: Stack, dictionary1: {
 function noisy(names: string[]): Noisy[] {
 	return Iter.collectVec(Iter.map(Vec.iter(names), (name: string): Noisy => {
 		return { 0: name } satisfies Noisy;
-	}), dropGlue0);
+	}), dropGlue0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::from_iterator_drops::Noisy",
+		identity: "4f565cd66625438cfad1eb0f6b606f97",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 function lengths(names: Noisy[]): MapIter<Noisy, number> {
 	let live = true;
@@ -791,7 +805,15 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 	}, dropTaken?: (value: Taken) => void): number[] => {
-		return Iter.collectVec(Iter.fromRecord(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+		return Iter.collectVec(Iter.fromRecord(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
 	} });
 	let v3!: Arguments;
 	const args5: [number[]] = [total] satisfies [number[]];

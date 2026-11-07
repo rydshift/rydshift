@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, RefRecord, ParseIntError, TryFromIntError, Ordering, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
+import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, RefRecord, ParseIntError, TryFromIntError, Ordering, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, OrderingType, FmtError, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/non_zero.rs", 27, 11);
 const panicSite1 = Location.at("fixtures/src/non_zero.rs", 66, 35);
@@ -156,11 +156,11 @@ export function cmp(self: Ticket, other: Ticket): OrderingType {
 export const impl8 = { cmp: (arg0: Ticket, arg1: Ticket) => {
 	return cmp(arg0, arg1);
 } };
-export function hash<__H>(self: Ticket, state: Hasher, drop0?: (value: __H) => void): undefined {
+export function hash<__H>(self: Ticket, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	U32.Hash.hash(self.id, state);
 	return U8.Hash.hash(self.seat, state);
 }
-export const impl9 = { hash: <__H>(arg0: Ticket, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+export const impl9 = { hash: <__H>(arg0: Ticket, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
 function largest<T>(values: T[], dictionary1: {
@@ -1874,7 +1874,21 @@ function compared(): undefined {
 		return Option.unwrap(((value: number): Option<number> => {
 			return value === 0 ? null : value;
 		})(value), panicSite25);
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 1n,
+			end: 4294967295n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::num::nonzero::NonZero<u32>",
+		identity: "0ce48a6a8c215c5be0d812f2f2e7b90a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sort(values, U32.PartialOrd, {
 		size: 4,
 		align: 4,
@@ -1887,7 +1901,8 @@ function compared(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::num::nonzero::NonZero<u32>",
-		identity: "0ce48a6a8c215c5be0d812f2f2e7b90a"
+		identity: "0ce48a6a8c215c5be0d812f2f2e7b90a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
 	const args5: [Option<number>, Option<number>, number[]] = [
@@ -1957,7 +1972,7 @@ function compared(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let tickets: Ticket[] = [
+	let tickets: Ticket[] = Vec.made([
 		{
 			id: Option.unwrap(((value: number): Option<number> => {
 				return value === 0 ? null : value;
@@ -1976,7 +1991,21 @@ function compared(): undefined {
 			})(12), panicSite28),
 			seat: 1
 		} satisfies Ticket
-	] satisfies Ticket[];
+	] satisfies Ticket[], {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 1n,
+			end: 4294967295n
+		},
+		copy: true,
+		freeze: true,
+		name: "fixtures::non_zero::Ticket",
+		identity: "3adf0f65f2501f41edec13fd44e02b70",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sort(tickets, impl7, {
 		size: 8,
 		align: 4,
@@ -1989,7 +2018,8 @@ function compared(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::non_zero::Ticket",
-		identity: "3adf0f65f2501f41edec13fd44e02b70"
+		identity: "3adf0f65f2501f41edec13fd44e02b70",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
 	const args9: [Ticket[]] = [tickets] satisfies [Ticket[]];
@@ -2090,7 +2120,8 @@ function hashes(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::num::nonzero::NonZero<u16>",
-		identity: "34a14a3314946a1b80499a15229fe435"
+		identity: "34a14a3314946a1b80499a15229fe435",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashSet<number, RandomState>;
 	loop: for (const item of [
 		3,
@@ -2106,14 +2137,23 @@ function hashes(): undefined {
 	}
 	let listed: number[] = Iter.collectVec(Iter.map(HashSet.iter(seen), (value2: number): number => {
 		return value2;
-	}));
+	}), void 0, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sort(listed, U16.PartialOrd, {
 		size: 2,
 		align: 2,
 		copy: true,
 		freeze: true,
 		name: "u16",
-		identity: "20eff0baf1c4a6b94cfebd6565ec4c14"
+		identity: "20eff0baf1c4a6b94cfebd6565ec4c14",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
 	const args3: [number, boolean, boolean, number[]] = [
@@ -2324,7 +2364,21 @@ function options(): undefined {
 		return ((value: number): Option<number> => {
 			return value === 0 ? null : value;
 		})(U8.Mul.mul(value4, 2, panicSite37));
-	}));
+	}), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "core::option::Option<core::num::nonzero::NonZero<u8>>",
+		identity: "30fdb323f16b2bc1b2e5e5e10d2a1a81",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
 	let v4!: Arguments;
 	const args7: [Option<number>[]] = [doubled] satisfies [Option<number>[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Option.Debug(U8.Debug)).fmt)] satisfies Argument[];
@@ -3455,7 +3509,21 @@ function parsed(): undefined {
 		"0"
 	] satisfies string[]), (text: string): Result<number, ParseIntError> => {
 		return ParseIntError.refusingZero(U16.FromStr).fromStr(text);
-	}));
+	}), void 0, {
+		size: 2,
+		align: 2,
+		niche: {
+			offset: 0,
+			bytes: 2,
+			start: 1n,
+			end: 65535n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::num::nonzero::NonZero<u16>",
+		identity: "34a14a3314946a1b80499a15229fe435",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v6!: Arguments;
 	const args11: [Result<number[], ParseIntError>] = [read] satisfies [Result<number[], ParseIntError>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(Vec.Debug(U16.Debug), ParseIntError.Debug).fmt)] satisfies Argument[];

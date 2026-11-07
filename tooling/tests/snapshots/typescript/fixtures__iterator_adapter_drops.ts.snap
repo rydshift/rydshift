@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Bool, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Range, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Range, Discriminant, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, VecDeque, Peekable, ArrayIter, MapIter, FilterIter, ZipIter, ChainIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, InspectIter, FuseIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/iterator_adapter_drops.rs", 40, 12);
 const panicSite1 = Location.at("fixtures/src/iterator_adapter_drops.rs", 85, 55);
@@ -100,7 +100,15 @@ export function drop(self: Noisy): undefined {
 function noisy(range: Range<number>): Noisy[] {
 	return Iter.collectVec(Iter.map(range, (argument0) => {
 		return { 0: argument0 };
-	}), dropGlue0);
+	}), dropGlue0, {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::iterator_adapter_drops::Noisy",
+		identity: "9d3fbdc04df74355e254fc0f891b9018",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 function mapped(): undefined {
 	loop: for (const item of Iter.map(Range.new(0, 3), (argument0) => {
@@ -681,7 +689,15 @@ function flatMapped(): undefined {
 				}
 			}
 		}
-		return [held, s] satisfies Noisy[];
+		return Vec.made([held, s] satisfies Noisy[], {
+			size: 1,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "fixtures::iterator_adapter_drops::Noisy",
+			identity: "9d3fbdc04df74355e254fc0f891b9018",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
 	}, "keeps", dropGlue0);
 	{
 		let unwound3 = false;
@@ -911,7 +927,21 @@ function flattened(): undefined {
 			}
 		}
 	}
-	const iterator: FlattenIter<Noisy[], Noisy> = Iter.flatten<Noisy[], Noisy>(Vec.intoIter([held, s] satisfies Noisy[][], dropGlue3), "keeps", dropGlue0);
+	const iterator: FlattenIter<Noisy[], Noisy> = Iter.flatten<Noisy[], Noisy>(Vec.intoIter(Vec.made([held, s] satisfies Noisy[][], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<fixtures::iterator_adapter_drops::Noisy>",
+		identity: "d617e337580fa49e56d99e4c437ef1f9",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), dropGlue3), "keeps", dropGlue0);
 	{
 		let unwound3 = false;
 		try {
@@ -1755,7 +1785,15 @@ function drained(): undefined {
 	}
 }
 function collections(): undefined {
-	const queue: VecDeque<Noisy> = Iter.collectVecDeque(Vec.intoIter(noisy(Range.new(240, 243)), dropGlue0), dropGlue0);
+	const queue: VecDeque<Noisy> = Iter.collectVecDeque(Vec.intoIter(noisy(Range.new(240, 243)), dropGlue0), {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::iterator_adapter_drops::Noisy",
+		identity: "9d3fbdc04df74355e254fc0f891b9018",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, dropGlue0);
 	let live = true;
 	{
 		let unwound14 = false;
@@ -1827,7 +1865,8 @@ function collections(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(u8, fixtures::iterator_adapter_drops::Noisy)",
-				identity: "00022d843edf853a8010a845daf03bfa"
+				identity: "00022d843edf853a8010a845daf03bfa",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, { value: dropGlue0 });
 			let live2 = true;
 			{
@@ -1933,7 +1972,8 @@ function collections(): undefined {
 						copy: false,
 						freeze: true,
 						name: "(u8, fixtures::iterator_adapter_drops::Noisy)",
-						identity: "00022d843edf853a8010a845daf03bfa"
+						identity: "00022d843edf853a8010a845daf03bfa",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, { value: dropGlue0 });
 					let live3 = true;
 					{
@@ -1968,7 +2008,8 @@ function collections(): undefined {
 								copy: false,
 								freeze: true,
 								name: "(u8, fixtures::iterator_adapter_drops::Noisy)",
-								identity: "00022d843edf853a8010a845daf03bfa"
+								identity: "00022d843edf853a8010a845daf03bfa",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, HashMap.WIDE, { value: dropGlue0 });
 							let live4 = true;
 							{
@@ -1997,7 +2038,8 @@ function collections(): undefined {
 										copy: false,
 										freeze: true,
 										name: "(i32, fixtures::iterator_adapter_drops::Noisy)",
-										identity: "f5af6948ccd4bf4e126c32a263b6b110"
+										identity: "f5af6948ccd4bf4e126c32a263b6b110",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}, HashMap.WIDE, { value: dropGlue0 }));
 									let taken3 = 0;
 									{
@@ -3282,7 +3324,15 @@ export function panicCasePartitionClosurePanics(): undefined {
 	}
 	let low!: Noisy[];
 	let high!: Noisy[];
-	const patternValue = Iter.partition(held, s, dropGlue0);
+	const patternValue = Iter.partition(held, s, dropGlue0, {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::iterator_adapter_drops::Noisy",
+		identity: "9d3fbdc04df74355e254fc0f891b9018",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	true && (low = patternValue[0], true) && (high = patternValue[1], true);
 	{
 		let unwound2 = false;

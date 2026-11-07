@@ -3,12 +3,13 @@ import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "../cmp/index.ts";
 import type { Result } from "../result/index.ts";
 import type { Location } from "./location.ts";
+import type { RustString } from "../string/rust-string.ts";
 
 /** A type that overrides `ne` hands its own; otherwise `ne` is `!eq`. */
 /** Each method that an impl may track its caller by is handed where it is called. */
-export interface PartialEq<T> {
-  eq(left: T, right: T, at?: Location): boolean;
-  ne?(left: T, right: T, at?: Location): boolean;
+export interface PartialEq<T, U = T> {
+  eq(left: T, right: U, at?: Location): boolean;
+  ne?(left: T, right: U, at?: Location): boolean;
 }
 /** A type that overrides `lt`, `le`, `gt` or `ge` hands its own; the rest follow `partial_cmp`. */
 export interface PartialOrd<T> {
@@ -34,7 +35,10 @@ export interface Clone<T> { clone(value: T, at?: Location): T }
 export interface Default<T> { default(): T }
 /** `FromStr`: a value of the type parsed from text, or the error that says why it is not one. */
 export interface FromStr<T, E> { fromStr(value: string): Result<T, E> }
-export interface Display<T> { fmt(value: T, formatter: Formatter): unknown }
+export interface Display<T> {
+  fmt(value: T, formatter: Formatter): unknown;
+  specToString?(value: T): RustString;
+}
 export interface Debug<T> { fmt(value: T, formatter: Formatter): unknown }
 export interface LowerHex<T> { fmt(value: T, formatter: Formatter): unknown }
 export interface UpperHex<T> { fmt(value: T, formatter: Formatter): unknown }

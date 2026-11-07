@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, F64, Bool, Str, Fmt, Formatter, format, print, Vec, some, panicLiteral, Option, Tuple, BTreeMap, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, Usize, F64, Bool, Str, Fmt, Formatter, format, print, Vec, some, panicLiteral, Option, Tuple, Discriminant, BTreeMap, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_formatting.rs", 48, 5);
 const panicSite1 = Location.at("fixtures/src/issue_formatting.rs", 53, 5);
@@ -411,13 +411,21 @@ export function main(): undefined {
 	const nested: Nested = {
 		child: {
 			name: Fmt.display("Ada", Str.Display.fmt),
-			values: [
+			values: Vec.made([
 				1,
 				2,
 				3
-			] satisfies number[]
+			] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "a77070c6165673104bf2e9da707ee6e0",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			})
 		} satisfies Child,
-		states: [
+		states: Vec.made([
 			({ tag: "Ready" } satisfies State) as State,
 			({
 				tag: "Working",
@@ -427,7 +435,34 @@ export function main(): undefined {
 				tag: "Failed",
 				code: 7
 			} satisfies State) as State
-		] satisfies State[],
+		] satisfies State[], {
+			size: 8,
+			align: 4,
+			niche: {
+				offset: 0,
+				bytes: 4,
+				start: 0n,
+				end: 2n
+			},
+			copy: false,
+			freeze: true,
+			name: "fixtures::issue_formatting::State",
+			identity: "2980987622b750f0c9770d2f7add1c80",
+			discriminant: Discriminant.reader([
+				{
+					name: "Ready",
+					value: 0
+				},
+				{
+					name: "Working",
+					value: 1
+				},
+				{
+					name: "Failed",
+					value: 2
+				}
+			], Isize.Debug, Isize.Hash)
+		}),
 		labels: BTreeMap.from([[Fmt.display("a", Str.Display.fmt), 1] satisfies [string, number], [Fmt.display("b", Str.Display.fmt), 2] satisfies [string, number]] satisfies [string, number][], Str.Ord, Str.PartialEq, {
 			size: 32,
 			align: 8,
@@ -440,7 +475,8 @@ export function main(): undefined {
 			copy: false,
 			freeze: true,
 			name: "(alloc::string::String, i32)",
-			identity: "357aba87ccf40fd77864bef27d0ea6ed"
+			identity: "357aba87ccf40fd77864bef27d0ea6ed",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		pair: [9, some(Fmt.display("nine", Str.Display.fmt))] satisfies [number, Option<string>]
 	} satisfies Nested;
@@ -677,7 +713,15 @@ export function main(): undefined {
 	}]);
 	print(v35);
 	let v38!: Arguments;
-	const args55: [number[]] = [Vec.fromElem(0, 5, U8.Clone)] satisfies [number[]];
+	const args55: [number[]] = [Vec.made(Vec.fromElem(0, 5, U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
 	const args56: Argument[] = [Fmt.arg(args55[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v38 = Fmt.compose(["repeated vec = ", "\n"], args56, [{
 		arg: 0,
@@ -754,8 +798,24 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v43);
-	const assertLeft: number[] = [1, 2] satisfies number[];
-	const assertRight: number[] = [1, 2] satisfies number[];
+	const assertLeft: number[] = Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const assertRight: number[] = Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let patternValue: [number[], number[]] = [assertLeft, assertRight] satisfies [number[], number[]];
 	let matched2: boolean = false;
 	let leftVal!: number[];
@@ -770,7 +830,23 @@ export function main(): undefined {
 	if (!matched2) {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	let patternValue2: [number[], number[]] = [[1, 2] satisfies number[], [2, 1] satisfies number[]] satisfies [number[], number[]];
+	let patternValue2: [number[], number[]] = [Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([2, 1] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[], number[]];
 	let matched3: boolean = false;
 	let leftVal2!: number[];
 	let rightVal2!: number[];

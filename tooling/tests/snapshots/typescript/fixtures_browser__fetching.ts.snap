@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_browser.std-locations.ts";
-import { Str, Fmt, Vec, some, ok, err, unwrapSome, panicLiteral, ref, deref, Location, Future, Browser } from "@rydshift/mirror";
+import { U8, Str, Fmt, Vec, some, ok, err, unwrapSome, panicLiteral, ref, deref, Discriminant, Location, Future, Browser } from "@rydshift/mirror";
 import type { Option, Result, Ref, Context, Poll, Host, PromiseFuture } from "@rydshift/mirror";
 import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
 import { getFuture } from "./deps/rydshift-0.1.0/web/net.ts";
@@ -21,7 +21,21 @@ export function postFuture(scope: Host.Global, url: string, body: string): Futur
 		const field: Option<string> = some(Fmt.display("POST", Str.Display.fmt));
 		const field2: Option<HeadersInit> = some(({
 			tag: "StringRecord",
-			0: [[Fmt.display("content-type", Str.Display.fmt), Fmt.display("text/plain", Str.Display.fmt)] satisfies [string, string]] satisfies [string, string][]
+			0: Vec.made([[Fmt.display("content-type", Str.Display.fmt), Fmt.display("text/plain", Str.Display.fmt)] satisfies [string, string]] satisfies [string, string][], {
+				size: 48,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "(alloc::string::String, alloc::string::String)",
+				identity: "84efcd552259036f5fe7dd6adaf73d6e",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			})
 		} satisfies HeadersInit) as HeadersInit);
 		const field3: Option<Option<BodyInit>> = some(some(({
 			tag: "String",

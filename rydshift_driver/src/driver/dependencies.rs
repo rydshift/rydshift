@@ -7,6 +7,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 use rydshift_ir::backend::{Codegen, Diagnostics, Items};
+use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::home::{IslandHome, reaches_island_functions};
 use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
 use rydshift_ir::link::{Library, PackageId, read_library};
@@ -44,6 +45,11 @@ pub(super) fn generate(
     backend: &Plugin,
 ) -> Result<Generated, String> {
     let reaches = read_reach(reach)?;
+    let string_capacity = reaches
+        .iter()
+        .fold(StringCapacity::Unobserved, |decided, crate_reach| {
+            decided.with(crate_reach.string_capacity)
+        });
     let mut crates = Crates {
         links,
         libraries: BTreeMap::new(),
@@ -68,6 +74,7 @@ pub(super) fn generate(
     let mut with_islands: BTreeMap<CrateKey, String> = BTreeMap::new();
     for (key, items) in &reached {
         let (mut krate, locations, built) = crates.assemble(*key)?;
+        krate.program.string_capacity = string_capacity;
         if let Origin::Dependency { directory } = &krate.origin
             && let Some(other) = directories.insert(directory.clone(), *key)
             && other != *key

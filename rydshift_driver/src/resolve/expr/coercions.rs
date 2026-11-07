@@ -199,7 +199,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             if !self.resolver.is_user(principal.def_id)
                 && !matches!(
                     StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id)),
-                    Some(StdTrait::Error | StdTrait::Fmt(_) | StdTrait::Future | StdTrait::Any)
+                    Some(
+                        StdTrait::Error
+                            | StdTrait::Fmt(_)
+                            | StdTrait::Future
+                            | StdTrait::Any
+                            | StdTrait::Hasher
+                    )
                 )
             {
                 self.resolver.error(
@@ -229,7 +235,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             if iterating(principal.def_id)
                 || matches!(
                     StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id)),
-                    Some(StdTrait::Error | StdTrait::Fmt(_) | StdTrait::Future | StdTrait::Any)
+                    Some(
+                        StdTrait::Error
+                            | StdTrait::Fmt(_)
+                            | StdTrait::Future
+                            | StdTrait::Any
+                            | StdTrait::Hasher
+                    )
                 )
             {
                 let selected = principal.with_self_ty(self.resolver.tcx, concrete);

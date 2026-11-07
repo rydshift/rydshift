@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Bool, Str, Fmt, print, Vec, Mem, some, err, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Str, Fmt, print, Vec, Mem, some, err, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_containers.rs", 56, 30);
 const panicSite1 = Location.at("fixtures/src/drop_containers.rs", 83, 44);
@@ -168,7 +168,21 @@ function make(name: string): Noisy {
 	return { 0: name } satisfies Noisy;
 }
 function several(count: number): Noisy[] {
-	let items: Noisy[] = Vec.new() satisfies Noisy[];
+	let items: Noisy[] = Vec.made(Vec.new(), {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::drop_containers::Noisy",
+		identity: "3f26a6c0d78c6c3f409ba4b5a0791cd9",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies Noisy[];
 	let live = true;
 	{
 		let unwound = false;
@@ -770,7 +784,21 @@ function tree(): undefined {
 	{
 		let unwound = false;
 		try {
-			s = RefCell.new(Vec.new() satisfies Rc<Node>[]);
+			s = RefCell.new(Vec.made(Vec.new(), {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::rcs::rc::Rc<fixtures::drop_containers::Node>",
+				identity: "1b5c7459fd27378c786cce83bc78cc6b",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) satisfies Rc<Node>[]);
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -872,7 +900,21 @@ function tree(): undefined {
 			{
 				let unwound3 = false;
 				try {
-					s2 = RefCell.new([Rc.Clone<Node>().clone(leaf)] satisfies Rc<Node>[]);
+					s2 = RefCell.new(Vec.made([Rc.Clone<Node>().clone(leaf)] satisfies Rc<Node>[], {
+						size: 8,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: false,
+						freeze: true,
+						name: "alloc::rcs::rc::Rc<fixtures::drop_containers::Node>",
+						identity: "1b5c7459fd27378c786cce83bc78cc6b",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}));
 					live2 = false;
 				} catch (thrown3) {
 					unwound3 = true;

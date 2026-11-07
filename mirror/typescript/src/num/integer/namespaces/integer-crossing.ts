@@ -8,10 +8,13 @@ export {
 	narrow,
 	narrowRange,
 	narrowSigned,
+	iterator,
 	pair,
+	range,
 	rounded,
 	same,
 	triple,
+	tuple,
 	wide,
 	wideSigned,
 } from "../crossing.ts";

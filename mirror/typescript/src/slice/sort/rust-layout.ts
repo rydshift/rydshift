@@ -9,7 +9,7 @@
  * rustc's `Niche`, its valid values `start..=end` wrapping within `bytes` bytes, at `offset`.
  */
 export interface LayoutNiche {
-	readonly offset: number;
+	readonly offset: LayoutSize;
 	readonly bytes: number;
 	readonly start: bigint;
 	readonly end: bigint;
@@ -17,10 +17,30 @@ export interface LayoutNiche {
 
 /** What composing reads of a type's layout: rustc's `LayoutData`, as far as its size, its alignment and its niche follow from it. */
 export interface RustLayout {
-	readonly size: number;
+	readonly size: LayoutSize;
 	readonly align: number;
 	readonly niche?: LayoutNiche;
 	readonly uninhabited?: true;
+}
+
+/** A byte count, exact past the largest exactly represented JavaScript number. */
+export type LayoutSize = number | bigint;
+
+const MAXIMUM_NUMBER_SIZE = BigInt(Number.MAX_SAFE_INTEGER);
+
+/** A layout byte count as an exact integer. */
+export function exactSize(size: LayoutSize): bigint {
+	return BigInt(size);
+}
+
+/** An exact byte count in the compact representation a layout uses. */
+export function layoutSize(size: bigint): LayoutSize {
+	return size <= MAXIMUM_NUMBER_SIZE ? Number(size) : size;
+}
+
+/** Adds exact layout byte counts. */
+export function addedSize(left: LayoutSize, right: LayoutSize): LayoutSize {
+	return layoutSize(exactSize(left) + exactSize(right));
 }
 
 /** The largest value of `bytes` bytes, unsigned. */
@@ -34,7 +54,7 @@ export function nicheAvailable(niche: LayoutNiche): bigint {
 }
 
 /** The niche of a scalar at `offset` with the valid values `start..=end`, where it has any. */
-export function nicheOf(offset: number, bytes: number, start: bigint, end: bigint): LayoutNiche | undefined {
+export function nicheOf(offset: LayoutSize, bytes: number, start: bigint, end: bigint): LayoutNiche | undefined {
 	const niche = { offset, bytes, start, end };
 	return nicheAvailable(niche) > 0n ? niche : undefined;
 }
@@ -79,18 +99,18 @@ export function reserveNiche(niche: LayoutNiche, count: bigint): { readonly star
 }
 
 /** A layout of `size` and `align`, with its niche and whether it has no value where it has either. */
-export function rustLayout(size: number, align: number, niche: LayoutNiche | undefined, uninhabited: boolean): RustLayout {
+export function rustLayout(size: LayoutSize, align: number, niche: LayoutNiche | undefined, uninhabited: boolean): RustLayout {
 	if (niche === undefined) return uninhabited ? { size, align, uninhabited } : { size, align };
 	return uninhabited ? { size, align, niche, uninhabited } : { size, align, niche };
 }
 
 /** `[element; count]`. */
-export function arrayLayout(element: RustLayout, count: number): RustLayout {
+export function arrayLayout(element: RustLayout, count: LayoutSize): RustLayout {
 	return rustLayout(
-		element.size * count,
+		layoutSize(exactSize(element.size) * exactSize(count)),
 		element.align,
-		count === 0 ? undefined : element.niche,
-		element.uninhabited === true && count !== 0,
+		exactSize(count) === 0n ? undefined : element.niche,
+		element.uninhabited === true && exactSize(count) !== 0n,
 	);
 }
 
@@ -155,6 +175,8 @@ export function fixesLayout(repr: LayoutRepr): boolean {
 }
 
 /** Rounds `size` up to a multiple of `align`. */
-export function aligned(size: number, align: number): number {
-	return Math.ceil(size / align) * align;
+export function aligned(size: LayoutSize, align: number): LayoutSize {
+	const exact = exactSize(size);
+	const exactAlign = BigInt(align);
+	return layoutSize(((exact + exactAlign - 1n) / exactAlign) * exactAlign);
 }

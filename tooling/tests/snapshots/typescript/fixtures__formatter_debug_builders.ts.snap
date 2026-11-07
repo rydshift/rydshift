@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, F64, Char, Str, Fmt, Formatter, DebugStruct, DebugTuple, DebugList, DebugMap, print, Vec, Iter } from "@rydshift/mirror";
+import { I32, U8, F64, Char, Str, Fmt, Formatter, DebugStruct, DebugTuple, DebugList, DebugMap, print, Vec, Discriminant, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 type Point = {
 	x: number;
@@ -192,7 +192,23 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Bag, Bag] = [{ 0: [1, 2] satisfies number[] } satisfies Bag, { 0: Vec.new() satisfies number[] } satisfies Bag] satisfies [Bag, Bag];
+	const args9: [Bag, Bag] = [{ 0: Vec.made([1, 2] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Bag, { 0: Vec.made(Vec.new(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[] } satisfies Bag] satisfies [Bag, Bag];
 	const args10: Argument[] = [Fmt.arg(args9[0], impl2.fmt), Fmt.arg(args9[1], impl2.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -221,7 +237,21 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Table] = [{ 0: [["a", 1] satisfies [string, number], ["b", -2] satisfies [string, number]] satisfies [string, number][] } satisfies Table] satisfies [Table];
+	const args11: [Table] = [{ 0: Vec.made([["a", 1] satisfies [string, number], ["b", -2] satisfies [string, number]] satisfies [string, number][], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&str, i32)",
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Table] satisfies [Table];
 	const args12: Argument[] = [Fmt.arg(args11[0], impl3.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -236,7 +266,21 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Table] = [{ 0: [["a", 1] satisfies [string, number]] satisfies [string, number][] } satisfies Table] satisfies [Table];
+	const args13: [Table] = [{ 0: Vec.made([["a", 1] satisfies [string, number]] satisfies [string, number][], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&str, i32)",
+		identity: "fabdb402c1ddb6548c0b3dee8f42afb0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Table] satisfies [Table];
 	const args14: Argument[] = [Fmt.arg(args13[0], impl3.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -251,7 +295,21 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [Tags, Secret] = [{ 0: ["x", "y"] satisfies string[] } satisfies Tags, { shown: 3 } satisfies Secret] satisfies [Tags, Secret];
+	const args15: [Tags, Secret] = [{ 0: Vec.made(["x", "y"] satisfies string[], {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Tags, { shown: 3 } satisfies Secret] satisfies [Tags, Secret];
 	const args16: Argument[] = [Fmt.arg(args15[0], impl4.fmt), Fmt.arg(args15[1], impl5.fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",
@@ -283,7 +341,15 @@ export function main(): undefined {
 	const args17: [Pair, Bag] = [{
 		0: 2,
 		1: "x"
-	} satisfies Pair, { 0: [4] satisfies number[] } satisfies Bag] satisfies [Pair, Bag];
+	} satisfies Pair, { 0: Vec.made([4] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Bag] satisfies [Pair, Bag];
 	const args18: Argument[] = [Fmt.arg(args17[0], impl1.fmt), Fmt.arg(args17[1], impl2.fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",

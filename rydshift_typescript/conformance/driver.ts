@@ -1,4 +1,4 @@
-import { Future } from "@rydshift/mirror";
+import { Future, Process } from "@rydshift/mirror";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -30,8 +30,12 @@ try {
   }
   // An async entry gives back its future, which runs to its end as a program blocking on it.
   Future.drive(await fixtureExport());
+  // The main thread ends with the entry, dropping its `thread_local!` values, as a process
+  // ends once `main` returns.
+  Process.endMainThread();
 } catch (error: unknown) {
   if (isRecord(error) && error.name === "RustPanic" && typeof error.message === "string") {
+    Process.endPanickedMainThread(error);
     // The message goes to its own file when one is named, so it is read exactly and never
     // mistaken for the program's own stderr.
     if (panicFile === undefined) {

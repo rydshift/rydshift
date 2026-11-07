@@ -76,7 +76,15 @@ impl<'a> TsCodegen<'_, 'a> {
             CollectionKind::HashMap | CollectionKind::HashSet => {
                 "rydshift: a hash map built without the layout it grows by"
             }
-            CollectionKind::VecDeque | CollectionKind::BinaryHeap => return Vec::new(),
+            // A deque or a heap grows by the layout of its elements where the call hands one.
+            CollectionKind::VecDeque | CollectionKind::BinaryHeap => {
+                return vec![
+                    self.site_layouts(layouts, span)
+                        .into_iter()
+                        .next()
+                        .unwrap_or_else(|| self.js.undefined()),
+                ];
+            }
         };
         let mut built = vec![match self.site_layouts(layouts, span).into_iter().next() {
             Some(layout) => layout,
@@ -246,6 +254,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 (kind, CollectionMethod::IntoIter)
             }
+            // A deque or a heap by value gives up an iterator that holds its buffer.
+            CollectionFunction::IntoIter(
+                kind @ (CollectionKind::VecDeque | CollectionKind::BinaryHeap),
+            ) if arguments
+                .first()
+                .is_some_and(|held| !matches!(held.ty, Type::Reference { .. })) =>
+            {
+                (kind, CollectionMethod::IntoIter)
+            }
             CollectionFunction::IntoIter(kind) => match arguments
                 .first()
                 .and_then(|table| self.hasher_state_glue(kind, &table.ty))
@@ -260,6 +277,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // A deque reads the position it is indexed at as a number.
             CollectionFunction::Index(kind) => {
                 values = self.indexed_operands(std::mem::take(&mut values), arguments);
+                values = self.borrowed_keys(values, arguments);
                 (kind, CollectionMethod::Index)
             }
             CollectionFunction::OrInsert(kind) => {
@@ -342,82 +360,6 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(collection_namespace(kind), method.as_str()),
             values,
         )
-    }
-}
-
-impl<'a> TsCodegen<'_, 'a> {
-    /// The glue of the state that makes the hashers of `table`, a hash map or set of `kind`,
-    /// when it has any.
-    fn hasher_state_glue(&self, kind: CollectionKind, table: &Type) -> Option<JsExpression<'a>> {
-        let position = match kind {
-            CollectionKind::HashMap => 2,
-            CollectionKind::HashSet => 1,
-            CollectionKind::BTreeMap
-            | CollectionKind::BTreeSet
-            | CollectionKind::VecDeque
-            | CollectionKind::BinaryHeap => return None,
-        };
-        let Type::Std(_, parts) = table.peel_references() else {
-            return None;
-        };
-        self.drop_function(parts.get(position)?)
-    }
-
-    /// What a map turned into an iterator of its entries, or of its keys or its values, is
-    /// handed: a hash map the glue of what made its hashers, which it drops then, and each the
-    /// glue of its keys and values, which drop with the iterator or as their other half is
-    /// taken. A part with no glue is handed as `undefined` where a later one is handed.
-    pub(super) fn map_by_value_glue(
-        &self,
-        kind: CollectionKind,
-        table: &Type,
-    ) -> Vec<JsExpression<'a>> {
-        let Type::Std(_, parts) = table.peel_references() else {
-            return Vec::new();
-        };
-        let state = self.hasher_state_glue(kind, table);
-        let entries = self.entry_glue(parts.first(), parts.get(1));
-        match (kind, state, entries) {
-            (CollectionKind::HashMap, state, Some(entries)) => {
-                vec![state.unwrap_or_else(|| self.js.undefined()), entries]
-            }
-            (CollectionKind::HashMap, state, None) => state.into_iter().collect(),
-            (
-                CollectionKind::BTreeMap
-                | CollectionKind::HashSet
-                | CollectionKind::BTreeSet
-                | CollectionKind::VecDeque
-                | CollectionKind::BinaryHeap,
-                _,
-                entries,
-            ) => entries.into_iter().collect(),
-        }
-    }
-
-    /// The glue of the values of the map an entry, the first of `arguments`, is of.
-    fn entry_value_glue(&self, arguments: &[&Expression]) -> Option<JsExpression<'a>> {
-        self.entry_part_glue(arguments, 1)
-    }
-
-    /// The glue of the keys of the map an entry, the first of `arguments`, is of.
-    fn entry_key_glue(&self, arguments: &[&Expression]) -> Option<JsExpression<'a>> {
-        self.entry_part_glue(arguments, 0)
-    }
-
-    /// The glue of the entry's type argument at `position`: its key's, then its value's.
-    fn entry_part_glue(
-        &self,
-        arguments: &[&Expression],
-        position: usize,
-    ) -> Option<JsExpression<'a>> {
-        let Some(Type::Std(StdType::HashEntry(_) | StdType::BTreeEntry(_), parts)) =
-            arguments.first().map(|entry| entry.ty.peel_references())
-        else {
-            return None;
-        };
-        parts
-            .get(position)
-            .and_then(|part| self.drop_function(part))
     }
 }
 

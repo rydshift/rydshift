@@ -176,8 +176,12 @@ workspace manifest sets for the package: an integer that overflows wraps there, 
 operators and in what the standard library computes with them (`pow`, `abs`, `sum`, the
 operator traits' records), as `#[rustc_inherit_overflow_checks]` makes it in Rust.
 `bigint/` (`fixtures_bigint`) holds `isize` and `usize` as bigints, and has values of
-them past 2^53. `strings/` (`fixtures_strings`) measures text in UTF-16 code units, which
-are Rust's bytes wherever it is ASCII. A package the probe runs is compiled by LLVM
+them past 2^53. `capacity/` (`fixtures_capacity`) holds the capacity fixtures, and reads a
+`String`'s capacity, which makes the TypeScript build hold every string of the program as an
+object carrying it; `capacity_binary/` (`fixtures_capacity_binary`) reads one only in its
+binary, which makes the build analyse its library again knowing it. `strings/`
+(`fixtures_strings`) measures text in UTF-16 code units, which are Rust's bytes wherever it is
+ASCII. A package the probe runs is compiled by LLVM
 (`.cargo/config.toml`), since the dev profile's Cranelift emits no unwind tables; the gate in
 `tooling/tests/unwinding.rs` names one that is not.
 `translation/` (`fixtures_translation`) is built

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Str, Fmt, Closure, print, Vec, unwinding, Tuple, Location } from "@rydshift/mirror";
+import { I32, U8, Str, Fmt, Closure, print, Vec, unwinding, Tuple, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, Remade } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/trait_bounds.rs", 9, 9);
 const panicSite1 = Location.at("fixtures/src/trait_bounds.rs", 20, 5);
@@ -142,11 +142,19 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let numbers: number[] = [
+	let numbers: number[] = Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	loop: for (const item of Vec.iterMut(numbers)) {
 		const number_: Ref<number> = item;
 		number_.v = I32.mul(number_.v, 10, panicSite4);

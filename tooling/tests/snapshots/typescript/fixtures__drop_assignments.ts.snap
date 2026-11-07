@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Fmt, print, Vec, Mem, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, RangeFrom, ref, deref, RefCell, BorrowRef, BorrowRefMut, HashMap, Reverse, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, Fmt, print, Vec, Mem, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, RangeFrom, ref, deref, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, Reverse, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_assignments.rs", 39, 5);
 const panicSite1 = Location.at("fixtures/src/drop_assignments.rs", 45, 5);
@@ -699,11 +699,19 @@ export function main(): undefined {
 			}
 		}
 	}
-	let values: Noisy[] = [
+	let values: Noisy[] = Vec.made([
 		held3,
 		s3,
 		s4
-	] satisfies Noisy[];
+	] satisfies Noisy[], {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::drop_assignments::Noisy",
+		identity: "ab548d42e25f79eaa4f9f4f6466ae09c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let live4 = true;
 	{
 		let unwound45 = false;
@@ -845,13 +853,29 @@ export function main(): undefined {
 					}
 				}
 			}
-			const held5: Noisy[] = [held4, s6] satisfies Noisy[];
+			const held5: Noisy[] = Vec.made([held4, s6] satisfies Noisy[], {
+				size: 1,
+				align: 1,
+				copy: false,
+				freeze: true,
+				name: "fixtures::drop_assignments::Noisy",
+				identity: "ab548d42e25f79eaa4f9f4f6466ae09c",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			let s8!: Noisy[];
 			let live7 = true;
 			{
 				let unwound7 = false;
 				try {
-					s8 = [{ 0: 42 } satisfies Noisy] satisfies Noisy[];
+					s8 = Vec.made([{ 0: 42 } satisfies Noisy] satisfies Noisy[], {
+						size: 1,
+						align: 1,
+						copy: false,
+						freeze: true,
+						name: "fixtures::drop_assignments::Noisy",
+						identity: "ab548d42e25f79eaa4f9f4f6466ae09c",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
 					live7 = false;
 				} catch (thrown7) {
 					unwound7 = true;
@@ -869,7 +893,21 @@ export function main(): undefined {
 					}
 				}
 			}
-			let grid: Noisy[][] = [held5, s8] satisfies Noisy[][];
+			let grid: Noisy[][] = Vec.made([held5, s8] satisfies Noisy[][], {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::vec::Vec<fixtures::drop_assignments::Noisy>",
+				identity: "318cf5561a282c4d8fbd57fecbba96e7",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			let live8 = true;
 			{
 				let unwound44 = false;
@@ -956,7 +994,15 @@ export function main(): undefined {
 							}
 						}
 					}
-					let shelf: Shelf = { slots: [held6, s10] satisfies Noisy[] } satisfies Shelf;
+					let shelf: Shelf = { slots: Vec.made([held6, s10] satisfies Noisy[], {
+						size: 1,
+						align: 1,
+						copy: false,
+						freeze: true,
+						name: "fixtures::drop_assignments::Noisy",
+						identity: "ab548d42e25f79eaa4f9f4f6466ae09c",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}) } satisfies Shelf;
 					let live11 = true;
 					{
 						let unwound43 = false;
@@ -1327,7 +1373,15 @@ export function main(): undefined {
 																			}
 																		}
 																	}
-																	let values2: Noisy[] = [held8, s13] satisfies Noisy[];
+																	let values2: Noisy[] = Vec.made([held8, s13] satisfies Noisy[], {
+																		size: 1,
+																		align: 1,
+																		copy: false,
+																		freeze: true,
+																		name: "fixtures::drop_assignments::Noisy",
+																		identity: "ab548d42e25f79eaa4f9f4f6466ae09c",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	});
 																	let live22 = true;
 																	{
 																		let unwound37 = false;
@@ -1429,7 +1483,8 @@ export function main(): undefined {
 																				copy: false,
 																				freeze: true,
 																				name: "(i32, fixtures::drop_assignments::Noisy)",
-																				identity: "6ff4a5284b3e7d747aeb70525eb4a45f"
+																				identity: "6ff4a5284b3e7d747aeb70525eb4a45f",
+																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																			}, HashMap.WIDE, { value: dropGlue0 });
 																			let live24 = true;
 																			{
@@ -2148,7 +2203,15 @@ export function panicCaseIndexPastTheEnd(): undefined {
 	}
 }
 export function panicCaseVecIndexPastTheEnd(): undefined {
-	let values: Noisy[] = Vec.from([{ 0: 1 } satisfies Noisy] satisfies Noisy[]);
+	let values: Noisy[] = Vec.made(Vec.from([{ 0: 1 } satisfies Noisy] satisfies Noisy[]), {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::drop_assignments::Noisy",
+		identity: "ab548d42e25f79eaa4f9f4f6466ae09c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound3 = false;
 		try {
@@ -2221,7 +2284,15 @@ export function panicCaseVecIndexPastTheEnd(): undefined {
 	}
 }
 export function panicCaseFieldBehindAnIndexPastTheEnd(): undefined {
-	let holders: Holder[] = Vec.from([{ inner: { 0: 5 } satisfies Noisy } satisfies Holder] satisfies Holder[]);
+	let holders: Holder[] = Vec.made(Vec.from([{ inner: { 0: 5 } satisfies Noisy } satisfies Holder] satisfies Holder[]), {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::drop_assignments::Holder",
+		identity: "eb6e5d52b44a20ac11de2e6079869b17",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound2 = false;
 		try {
@@ -2441,7 +2512,15 @@ export function panicCaseDestructorPanicsInAnElement(): undefined {
 			}
 		}
 	}
-	let values: Fragile[] = Vec.from([held, s] satisfies Fragile[]);
+	let values: Fragile[] = Vec.made(Vec.from([held, s] satisfies Fragile[]), {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::drop_assignments::Fragile",
+		identity: "f43692b8e12cc4310f031654c36d4bdc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound4 = false;
 		try {

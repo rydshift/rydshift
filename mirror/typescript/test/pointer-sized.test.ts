@@ -3,7 +3,7 @@ import { enumerate, enumerateWide } from "../src/iter/adapters.ts";
 import { ArrayIter } from "../src/iter/iter.ts";
 import { fromRecordWide } from "../src/iter/sources.ts";
 import { RustPanic } from "../src/lang/panic.ts";
-import { narrow, narrowRange, narrowSigned, pair, same, triple, wide, wideSigned } from "../src/num/integer/crossing.ts";
+import { iterator, narrow, narrowRange, narrowSigned, pair, range, same, triple, tuple, wide, wideSigned } from "../src/num/integer/crossing.ts";
 import { charIndicesWide } from "../src/str/iterators.ts";
 import { matchIndicesWide, rmatchIndicesWide } from "../src/str/str.ts";
 
@@ -27,13 +27,20 @@ describe("a pointer-sized integer crossing between a crate of bigints and the ru
 	it("crosses the fields of a tuple it is told to, and keeps the rest", () => {
 		expect(pair([3, null], wide, same)).toStrictEqual([3n, null]);
 		expect(triple([1, "a", 2], wide, same, wide)).toStrictEqual([1n, "a", 2n]);
+		const held: readonly [number, string, number, null] = [1, "a", 2, null];
+		expect(tuple(held, wide, same, wide, same)).toStrictEqual([1n, "a", 2n, null]);
 	});
 
 	it("reads a range of bigints as the runtime's range of numbers", () => {
-		const range = { start: 2n, end: 5n, inclusive: false, exhausted: false };
-		expect(narrowRange(range)).toStrictEqual({ start: 2, end: 5, inclusive: false, exhausted: false });
+		const bounds = { start: 2n, end: 5n, inclusive: false, exhausted: false };
+		expect(narrowRange(bounds)).toStrictEqual({ start: 2, end: 5, inclusive: false, exhausted: false });
 		const open = { start: null, end: 4n, inclusive: true, exhausted: false, pair: true };
 		expect(narrowRange(open)).toStrictEqual({ start: null, end: 4, inclusive: true, exhausted: false, pair: true });
+		expect(range({ start: 2, end: 5, inclusive: false, exhausted: false }, wide)).toStrictEqual({ start: 2n, end: 5n, inclusive: false, exhausted: false });
+	});
+
+	it("crosses every item of an iterator", () => {
+		expect([...iterator(new ArrayIter([2, 5]), wide)]).toStrictEqual([2n, 5n]);
 	});
 });
 

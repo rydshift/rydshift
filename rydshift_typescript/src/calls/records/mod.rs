@@ -5,6 +5,7 @@ mod conversions;
 pub(crate) mod fixed;
 pub(crate) mod members;
 mod operators;
+mod standard;
 mod vtables;
 
 use oxc_ast::ast::Expression as JsExpression;
@@ -229,7 +230,8 @@ impl<'a> TsCodegen<'_, 'a> {
             && nested.trait_ref.trait_id == bound.trait_ref.trait_id
         {
             let record = self.trait_record(nested, span)?;
-            return Some(self.record_of_reference(*mutable, pointee, bound, record));
+            let record = self.record_of_reference(*mutable, pointee, bound, record);
+            return Some(self.unspecialized_display(bound, record));
         }
         if let Some(record) = self.operator_record(bound) {
             return Some(record);
@@ -269,7 +271,10 @@ impl<'a> TsCodegen<'_, 'a> {
                         Some(Type::Str | Type::Std(StdType::String, _))
                     );
                     let converted = if from_text {
-                        self.text_error(self.js.ident(parameter))
+                        self.text_error(self.text_of(
+                            self.js.ident(parameter),
+                            source.map_or(&Type::Str, Type::peel_references),
+                        ))
                     } else {
                         let Some(proof) = bound
                             .nested
@@ -314,6 +319,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.js.ident(parameter),
                     source,
                     &bound.trait_ref.self_ty,
+                    bound.layouts,
                     span,
                 );
                 return Some(self.js.object([(
@@ -399,84 +405,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 return None;
             }
         };
-        // A clone of a shared pointer shares its value, so the record takes none for it.
-        if member == TraitRecordMember::Clone
-            && let Type::Std(StdType::Rc, arguments) = bound.trait_ref.self_ty.peel_references()
-        {
-            return Some(
-                self.js.call_typed(
-                    self.runtime_member(RuntimeValue::Rc, member.as_str()),
-                    arguments
-                        .iter()
-                        .map(|argument| self.compile_type(argument))
-                        .collect(),
-                    [],
-                ),
-            );
-        }
-        // A pin, as the pointer it holds, is the future that pointer leads to: `Pin<P>` and a box
-        // are what they hold, so the record is the future's own.
-        if member == TraitRecordMember::Future
-            && matches!(
-                bound.trait_ref.self_ty.peel_references(),
-                Type::Std(StdType::Pin, _)
-            )
-            && let Some(future) = bound
-                .nested
-                .iter()
-                .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Future))
-        {
-            return self.trait_record(future, span);
-        }
-        if let Some(record) = self.nested_std_record(bound, member, span) {
-            return Some(record);
-        }
-        if member == TraitRecordMember::Default {
-            let namespace = match bound.trait_ref.self_ty.peel_references() {
-                Type::Std(StdType::Vec, _) => Some(RuntimeValue::Vec),
-                Type::Std(StdType::Option, _) => Some(RuntimeValue::Option),
-                Type::Unit
-                | Type::Never
-                | Type::Bool
-                | Type::Char
-                | Type::Str
-                | Type::Int(_)
-                | Type::Float(_)
-                | Type::Reference { .. }
-                | Type::Tuple(_)
-                | Type::Array { .. }
-                | Type::Slice(_)
-                | Type::Function { .. }
-                | Type::TraitObject(_)
-                | Type::Host(_)
-                | Type::Adt(_, _)
-                | Type::Std(_, _)
-                | Type::Parameter(_)
-                | Type::Projection { .. } => None,
-            };
-            if let (Some(namespace), Type::Std(_, arguments)) =
-                (namespace, bound.trait_ref.self_ty.peel_references())
-            {
-                return Some(
-                    self.js.call_typed(
-                        self.runtime_member(namespace, TraitRecordMember::Default.as_str()),
-                        arguments
-                            .iter()
-                            .map(|argument| self.compile_type(argument))
-                            .collect(),
-                        [],
-                    ),
-                );
-            }
-        }
-        if let Some(record) = self.fixed_trait_record(member, &bound.trait_ref.self_ty) {
-            return Some(record);
-        }
-        self.error(
-            span,
-            "rydshift: selected standard trait proof has no runtime record",
-        );
-        None
+        self.standard_type_record(bound, member, span)
     }
 
     fn supertrait_record(

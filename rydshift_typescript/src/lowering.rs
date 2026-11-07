@@ -7,7 +7,10 @@ use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::crossing::{Crossing, StdCallee};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdItem;
+use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::collection_method::CollectionOperation;
 use rydshift_ir::std_item::num::{NumFunction, Numeric};
+use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::walk::module_expressions;
 use rydshift_ir::{Crate, Module};
 
@@ -63,9 +66,28 @@ fn lower_crossing(expression: &mut Expression, holding: IntegerHolding) {
 
 /// Whether `callee` takes and gives every integer as the program holds it: an integer's own
 /// functions and the conversions between integers are the namespace of each type. A float's are
-/// the runtime's, and `to_bits` gives a `u64` the runtime holds.
+/// the runtime's, and `to_bits` gives a `u64` the runtime holds. Room asked of a vector, a deque
+/// or a heap is checked exactly against what can be laid out, however large the count.
 fn takes_as_held(callee: StdCallee) -> bool {
+    if let StdCallee::Item(StdItem::Vec(function)) = callee {
+        return matches!(
+            function,
+            VecFunction::WithCapacity | VecFunction::Reserve | VecFunction::ReserveExact
+        );
+    }
+    if let StdCallee::Item(StdItem::CollectionMethod(call)) = callee {
+        return matches!(
+            call.kind,
+            CollectionKind::VecDeque | CollectionKind::BinaryHeap
+        ) && matches!(
+            call.operation,
+            CollectionOperation::WithCapacity
+                | CollectionOperation::Reserve
+                | CollectionOperation::ReserveExact
+        );
+    }
     match callee {
+        StdCallee::Item(StdItem::Atomic(_)) => true,
         StdCallee::Item(StdItem::Num(
             NumFunction::Method(Numeric::Int(_), _)
             | NumFunction::Ascii(_)

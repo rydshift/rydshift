@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, U64, U128, Usize, Bool, Char, Ascii, Str, Fmt, print, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, Ordering, BTreeMap, RangeTo, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, U64, U128, Usize, Bool, Char, Ascii, Str, Fmt, print, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, Ordering, Discriminant, BTreeMap, RangeTo, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, ToLowercase, SortLayout, RepeatNIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_algorithms.rs", 9, 13);
 const panicSite1 = Location.at("fixtures/src/program_algorithms.rs", 33, 14);
@@ -144,7 +144,21 @@ function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	});
 }
 function runLengthEncode(text: string): [string, number][] {
-	let encoded: [string, number][] = Vec.new() satisfies [string, number][];
+	let encoded: [string, number][] = Vec.made(Vec.new(), {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "(char, usize)",
+		identity: "ad5d7edf824f5b7fca145670dc4c0f5f",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies [string, number][];
 	loop: for (const item of Str.chars(text)) {
 		const character: string = item;
 		let last!: Ref<string>;
@@ -199,7 +213,15 @@ function vigenere(text: string, key: string): string {
 		return Ascii.isAsciiAlphabetic(byte);
 	}), (byte2: number): number => {
 		return U8.sub(Ascii.toAsciiLowercase(byte2), 97, panicSite5);
-	}));
+	}), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let keyIndex: number = 0;
 	return Iter.collectString(Iter.map(Str.chars(text), (character: string): string => {
 		if (Char.isAsciiAlphabetic(character)) {
@@ -216,7 +238,21 @@ function normalizedCharacters(text: string): string[] {
 		return Char.toLowercase(argument0_);
 	}, "keeps"), (character: string): boolean => {
 		return Char.isAlphanumeric(character);
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 function palindrome(text: string): boolean {
 	const characters: string[] = normalizedCharacters(text);
@@ -237,7 +273,8 @@ function anagram(left: string, right: string): boolean {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0"
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortUnstable(right2, Char.PartialOrd, {
 		size: 4,
@@ -251,12 +288,27 @@ function anagram(left: string, right: string): boolean {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0"
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return Vec.PartialEq(Char.PartialEq).eq(left2, right2);
 }
 function wordWrap(text: string, width: number): string[] {
-	let lines: string[] = Vec.new() satisfies string[];
+	let lines: string[] = Vec.made(Vec.new(), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies string[];
 	let current: string = "";
 	loop: for (const item of Str.splitWhitespace(text)) {
 		const word: string = item;
@@ -327,7 +379,15 @@ function toRoman(value2: number): string {
 	return result;
 }
 function fromRoman(text: string): Option<number> {
-	const try_: Option<number[]> = Iter.collectOptionVec(Iter.map(Str.chars(text), value));
+	const try_: Option<number[]> = Iter.collectOptionVec(Iter.map(Str.chars(text), value), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	if (try_ === null) {
 		return null;
 	}
@@ -390,7 +450,21 @@ function convertBaseU64(value2: bigint, base: number): string {
 	if (U64.PartialEq.eq(value2, 0n)) {
 		return "0";
 	}
-	let output: string[] = Vec.new() satisfies string[];
+	let output: string[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies string[];
 	loop: while (true) {
 		if (Cmp.gt(U64.PartialOrd, value2, 0n)) {
 			Vec.push(output, Char.fromU8(Vec.index(DIGITS(), Usize.cast(U64.rem(value2, U64.cast(base, "u32"), panicSite17), "u64"), panicSite18)));
@@ -451,7 +525,21 @@ function convertBaseU128(value2: bigint, base: number): string {
 	if (U128.PartialEq.eq(value2, 0n)) {
 		return "0";
 	}
-	let output: string[] = Vec.new() satisfies string[];
+	let output: string[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies string[];
 	loop: while (true) {
 		if (Cmp.gt(U128.PartialOrd, value2, 0n)) {
 			Vec.push(output, Char.fromU8(Vec.index(DIGITS2(), Usize.cast(U128.rem(value2, U128.cast(base, "u32"), panicSite20), "u128"), panicSite21)));
@@ -509,7 +597,21 @@ function DIGITS2(): number[] {
 	return DIGITS2Cell.v;
 }
 function sieve(limit: number): number[] {
-	let prime: boolean[] = Vec.fromElem(true, Usize.Add.add(limit, 1, panicSite23), Bool.Clone);
+	let prime: boolean[] = Vec.made(Vec.fromElem(true, Usize.Add.add(limit, 1, panicSite23), Bool.Clone), {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "bool",
+		identity: "380942019dd8a6fe137938170a0ccf21",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let value2!: Ref<boolean>;
 	let patternValue: Option<Ref<boolean>> = Vec.getMut(prime, 0);
 	if (true && patternValue !== null && (value2 = patternValue, true)) {
@@ -540,7 +642,15 @@ function sieve(limit: number): number[] {
 		const patternValue3 = parameter;
 		true && (number_ = patternValue3[0], true) && (isPrime = patternValue3[1], true);
 		return isPrime ? some(number_) : null;
-	}));
+	}), void 0, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 function gcd(left: bigint, right: bigint): bigint {
 	loop: while (true) {
@@ -672,7 +782,7 @@ function mergeSort<T>(values: T[], dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
 }, layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
 	if (Cmp.lt(Usize.PartialOrd, Vec.len(values), 2)) {
-		return Vec.toVec(values, dictionary4, drop0);
+		return Vec.made(Vec.toVec(values, dictionary4, drop0), layout0);
 	}
 	const middle: number = Usize.div(Vec.len(values), 2, panicSite56);
 	const left: T[] = mergeSort<T>(Vec.indexRange(values, RangeTo.new(middle), panicSite57), dictionary1, dictionary2, dictionary3, dictionary4, layout0, drop0);
@@ -838,9 +948,59 @@ function matrixMultiply(left: number[][], right: number[][]): number[][] {
 	});
 }
 function longestCommonSubsequence(left: string, right: string): string {
-	const left2: string[] = Iter.collectVec(Str.chars(left));
-	const right2: string[] = Iter.collectVec(Str.chars(right));
-	let lengths: number[][] = Vec.fromElem(Vec.fromElem(0, Usize.Add.add(Vec.len(right2), 1, panicSite85), I32.Clone), Usize.Add.add(Vec.len(left2), 1, panicSite86), Vec.Clone(I32.Clone));
+	const left2: string[] = Iter.collectVec(Str.chars(left), void 0, {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const right2: string[] = Iter.collectVec(Str.chars(right), void 0, {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let lengths: number[][] = Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, Usize.Add.add(Vec.len(right2), 1, panicSite85), I32.Clone), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Usize.Add.add(Vec.len(left2), 1, panicSite86), Vec.Clone(I32.Clone)), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<i32>",
+		identity: "ca650de849f027f2ad95d75d5febea64",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	loop: for (const item of Iter.enumerate(Vec.iter(left2))) {
 		const item2: [number, string] = item;
 		let leftIndex!: number;
@@ -867,7 +1027,21 @@ function longestCommonSubsequence(left: string, right: string): string {
 	let column!: number;
 	let patternValue3: [number, number] = [Vec.len(left2), Vec.len(right2)] satisfies [number, number];
 	true && (row = patternValue3[0], true) && (column = patternValue3[1], true);
-	let result: string[] = Vec.new() satisfies string[];
+	let result: string[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies string[];
 	loop3: while (true) {
 		if (Cmp.gt(Usize.PartialOrd, row, 0) && Cmp.gt(Usize.PartialOrd, column, 0)) {
 			if (Char.PartialEq.eq(Vec.index(left2, Usize.sub(row, 1, panicSite100), panicSite101), Vec.index(right2, Usize.sub(column, 1, panicSite102), panicSite103))) {
@@ -886,7 +1060,49 @@ function longestCommonSubsequence(left: string, right: string): string {
 	return Iter.collectString(Iter.rev(Vec.intoIter(result, void 0, "positional")));
 }
 function nQueens(size: number): number {
-	return place(0, size, Vec.fromElem(false, size, Bool.Clone), Vec.fromElem(false, Usize.sub(Usize.Mul.mul(size, 2, panicSite116), 1, panicSite116), Bool.Clone), Vec.fromElem(false, Usize.sub(Usize.Mul.mul(size, 2, panicSite117), 1, panicSite117), Bool.Clone));
+	return place(0, size, Vec.made(Vec.fromElem(false, size, Bool.Clone), {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "bool",
+		identity: "380942019dd8a6fe137938170a0ccf21",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made(Vec.fromElem(false, Usize.sub(Usize.Mul.mul(size, 2, panicSite116), 1, panicSite116), Bool.Clone), {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "bool",
+		identity: "380942019dd8a6fe137938170a0ccf21",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made(Vec.fromElem(false, Usize.sub(Usize.Mul.mul(size, 2, panicSite117), 1, panicSite117), Bool.Clone), {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "bool",
+		identity: "380942019dd8a6fe137938170a0ccf21",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 }
 function place(row: number, size: number, columns: boolean[] | SliceMut<boolean>, down: boolean[] | SliceMut<boolean>, up: boolean[] | SliceMut<boolean>): number {
 	if (Usize.PartialEq.eq(row, size)) {
@@ -1305,7 +1521,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0"
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let quick: number[] = input.slice();
 	const slice5: number[] = quick;
@@ -1495,7 +1712,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(usize, usize)",
-		identity: "ce3c4d08e54167fc7110ce89ed266335"
+		identity: "ce3c4d08e54167fc7110ce89ed266335",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v16!: Arguments;
 	const args31: [BTreeMap<number, number>] = [counts] satisfies [BTreeMap<number, number>];

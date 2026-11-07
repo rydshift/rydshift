@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_strings.std-locations.ts";
-import { Usize, Bool, Char, Str, Fmt, print, Vec, measureInUtf16, Option, Tuple, Range, ref, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, Bool, Char, Str, Fmt, print, Vec, measureInUtf16, Option, Tuple, Range, ref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 measureInUtf16();
 const panicSite0 = Location.at("fixtures/strings/src/ascii_offsets.rs", 12, 32);
@@ -130,7 +130,21 @@ export function main(): undefined {
 		const patternValue = parameter;
 		true && true && (c = patternValue[1], true);
 		return Char.PartialEq.eq(c, "o");
-	}));
+	}), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "(usize, char)",
+		identity: "2bc8edfae49e534b248c2b283918dd7c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v4!: Arguments;
 	const args7: [[number, string][]] = [indices] satisfies [[number, string][]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[number, string]>([Usize.Debug, Char.Debug])).fmt)] satisfies Argument[];
@@ -146,7 +160,21 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const matched: [number, string][] = Iter.collectVec(Str.matchIndices(text, "o"));
+	const matched: [number, string][] = Iter.collectVec(Str.matchIndices(text, "o"), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(usize, &str)",
+		identity: "099fea17d9290e468395a673e2400f27",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v5!: Arguments;
 	const args9: [[number, string][]] = [matched] satisfies [[number, string][]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[number, string]>([Usize.Debug, Str.Debug])).fmt)] satisfies Argument[];

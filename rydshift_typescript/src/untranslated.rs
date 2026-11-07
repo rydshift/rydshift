@@ -4,7 +4,7 @@
 //! declares it.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::item::{Code, Constant, ConstantKind, Function, Item};
+use rydshift_ir::item::{Code, Constant, Function, Item};
 use rydshift_ir::std_item::sync::SyncFunction;
 use rydshift_ir::std_item::thread::ThreadFunction;
 use rydshift_ir::std_item::{StdItem, StdType};
@@ -17,26 +17,18 @@ use super::TsCodegen;
 #[derive(Clone, Copy)]
 pub(crate) enum Untranslated {
     Threads,
-    /// A `thread_local!` whose value Rust drops as its thread ends, and on the main thread only
-    /// where the platform runs it at exit.
-    ThreadLocalDestructors,
-    Atomics,
     Condvars,
     Barriers,
     Channels,
-    IoErrors,
 }
 
 impl Untranslated {
     const fn described(self) -> &'static str {
         match self {
             Self::Threads => "threads",
-            Self::ThreadLocalDestructors => "a `thread_local!` whose value has a destructor",
-            Self::Atomics => "atomics",
             Self::Condvars => "`Condvar`",
             Self::Barriers => "`Barrier`",
             Self::Channels => "the channels of `std::sync::mpsc`",
-            Self::IoErrors => "`io::Error`",
         }
     }
 
@@ -119,7 +111,7 @@ impl Untranslated {
         match item {
             StdItem::Thread(function) => Self::of_thread(function),
             StdItem::Sync(function) => Some(Self::of_sync(function)),
-            StdItem::Atomic(_) => Some(Self::Atomics),
+            StdItem::Atomic(_) => None,
             StdItem::Unwind(_)
             | StdItem::Any(_)
             | StdItem::Cell(_)
@@ -132,6 +124,7 @@ impl Untranslated {
             | StdItem::Future(_)
             | StdItem::Hint(_)
             | StdItem::Iter(_)
+            | StdItem::Io(_)
             | StdItem::Mem(_)
             | StdItem::Num(_)
             | StdItem::OptionResult(_)
@@ -165,9 +158,10 @@ impl Untranslated {
             | StdType::RecvError
             | StdType::TryRecvError
             | StdType::RecvTimeoutError => Self::Channels,
-            StdType::Atomic | StdType::AtomicOrdering => Self::Atomics,
-            StdType::IoError => Self::IoErrors,
+            StdType::Atomic | StdType::AtomicOrdering => return None,
             StdType::LocalKey
+            | StdType::IoError
+            | StdType::IoErrorKind
             | StdType::PanicHookInfo
             | StdType::PanicLocation
             | StdType::BorrowError
@@ -396,21 +390,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     fn reject_constant(&self, constant: &Constant) {
-        let held_drops = matches!(
-            &constant.ty,
-            Type::Std(StdType::LocalKey, held)
-                if held.first().is_some_and(|held| self.needs_drop(held))
-        );
-        match constant.kind {
-            ConstantKind::ThreadLocal if held_drops => {
-                if let Some(span) = self.symbol_span(constant.symbol) {
-                    self.error(span, Untranslated::ThreadLocalDestructors.message());
-                }
-            }
-            ConstantKind::ThreadLocal | ConstantKind::Const(_) | ConstantKind::Static { .. } => {
-                self.reject_declared([&constant.ty], constant.symbol);
-            }
-        }
+        self.reject_declared([&constant.ty], constant.symbol);
     }
 
     /// A function's parameters, each where it is declared, and what it gives, at the function.

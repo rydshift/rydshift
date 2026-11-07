@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_browser.std-locations.ts";
-import { Str, Fmt, Vec, some, ok, err, unwrapSome, panicLiteral, Option, Future, Browser } from "@rydshift/mirror";
+import { U8, Str, Fmt, Vec, some, ok, err, unwrapSome, panicLiteral, Option, Discriminant, Future, Browser } from "@rydshift/mirror";
 import type { Result, Context, Poll, Host, PromiseFuture } from "@rydshift/mirror";
 import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
 import { Detected } from "./deps/rydshift-0.1.0/web/host.ts";
@@ -190,7 +190,16 @@ export function shareFileFuture(window: Host.Window, file: Host.File, text: stri
 			return ok(false);
 		}
 		const copy7: ShareDataFiles = files;
-		const field: Option<Detected<ShareDataFiles, Host.File[]>> = some(Detected.make<ShareDataFiles, Host.File[]>({ _detected: copy7._detected } satisfies ShareDataFiles, [file3] satisfies Host.File[]));
+		const field: Option<Detected<ShareDataFiles, Host.File[]>> = some(Detected.make<ShareDataFiles, Host.File[]>({ _detected: copy7._detected } satisfies ShareDataFiles, Vec.made([file3] satisfies Host.File[], {
+			size: 0,
+			align: 1,
+			uninhabited: true,
+			copy: false,
+			freeze: true,
+			name: "rydshift::web::sys::File",
+			identity: "5189ea2507088c2b6f0ecc5365421e4a",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})));
 		const copy8: ShareDataText = texts;
 		const field2: Option<Detected<ShareDataText, string>> = some(Detected.make<ShareDataText, string>({ _detected: copy8._detected } satisfies ShareDataText, Fmt.display(text3, Str.Display.fmt)));
 		const base: ShareData = impl3941.default();

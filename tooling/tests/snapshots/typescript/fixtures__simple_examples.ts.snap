@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Str, Fmt, format, print, Vec, Cmp, some, panicLiteral, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Str, Fmt, format, print, Vec, Cmp, some, panicLiteral, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/simple_examples.rs", 2, 5);
 const panicSite1 = Location.at("fixtures/src/simple_examples.rs", 42, 49);
@@ -69,7 +69,15 @@ export function processNumbers(numbers: number[]): number[] {
 		const patternValue2 = parameter2;
 		x2 = patternValue2, true;
 		return I32.Mul.mul(x2, 2, panicSite1);
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -119,13 +127,21 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const numbers: number[] = [
+	const numbers: number[] = Vec.made([
 		1,
 		-2,
 		3,
 		-4,
 		5
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const processed: number[] = processNumbers(numbers);
 	let v4!: Arguments;
 	const args7: [number[]] = [processed] satisfies [number[]];
@@ -143,7 +159,15 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [number[]] = [processNumbers(Vec.new() satisfies number[])] satisfies [number[]];
+	const args9: [number[]] = [processNumbers(Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[])] satisfies [number[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["process_numbers(empty) = ", "\n"], args10, [{
 		arg: 0,

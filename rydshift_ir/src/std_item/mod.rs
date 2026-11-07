@@ -57,6 +57,7 @@ pub mod fmt;
 pub mod future;
 pub mod hasher;
 pub mod hint;
+pub mod io;
 pub mod iter;
 pub mod iterator_type;
 pub mod library;
@@ -92,6 +93,7 @@ use duration::DurationFunction;
 use fmt::{FmtFunction, FmtTrait};
 use future::FutureFunction;
 use hint::HintFunction;
+use io::IoFunction;
 use iter::IterFunction;
 use library::LibraryFunction;
 use mem::MemFunction;
@@ -298,6 +300,8 @@ pub enum StdType {
     AtomicOrdering,
     /// `io::Error`: an operating system's error code, or a kind and a message of the library's.
     IoError,
+    /// `io::ErrorKind`, held by its variant's name.
+    IoErrorKind,
     /// `panic::PanicHookInfo`, what the hook is told of a panic.
     PanicHookInfo,
     /// `panic::Location`, where in the source a panic is.
@@ -396,6 +400,7 @@ pub enum StdItem {
     Future(FutureFunction),
     Hint(HintFunction),
     Iter(IterFunction),
+    Io(IoFunction),
     Mem(MemFunction),
     Num(NumFunction),
     OptionResult(OptionResultFunction),
@@ -432,6 +437,7 @@ impl StdItem {
                     .or_else(|| StringFunction::parse(path).map(Self::String))
                     .or_else(|| VecFunction::parse(path).map(Self::Vec))
                     .or_else(|| IterFunction::parse(path).map(Self::Iter))
+                    .or_else(|| IoFunction::parse(path).map(Self::Io))
                     .or_else(|| MemFunction::parse(path).map(Self::Mem))
                     .or_else(|| NumFunction::parse(path).map(Self::Num))
                     .or_else(|| OptionResultFunction::parse(path).map(Self::OptionResult))

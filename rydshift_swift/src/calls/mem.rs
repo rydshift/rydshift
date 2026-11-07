@@ -101,6 +101,26 @@ impl<'ir> Lowering<'ir, '_> {
             // An enum of the crate's holds its discriminant, which `Discriminant` wraps.
             MemFunction::Discriminant => {
                 let value = self.one(arguments, span, out)?;
+                if !matches!(
+                    arguments
+                        .first()
+                        .map(|argument| argument.ty.peel_references()),
+                    Some(Type::Adt(_, _))
+                ) {
+                    let Some(site) = call.layouts else {
+                        return self.module.unsupported(
+                            Some(span),
+                            "`mem::discriminant` without its type layout",
+                        );
+                    };
+                    let layout = self.module.handed_layout_kind(site, span)?;
+                    return Some(
+                        SwiftExpression::TypeName(layout)
+                            .member("discriminant")
+                            .member("of")
+                            .call(vec![value]),
+                    );
+                }
                 Some(
                     Runtime::Discriminant
                         .value()

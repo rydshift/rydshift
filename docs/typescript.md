@@ -14,6 +14,13 @@ platform calls). `conformance/` answers the conformance runner (`rydshift-typesc
 conformance <command>`): how its output is laid out and named, which strategies a suite is
 built with again, the runtime's build, the type-check, a run of an entry under Deno through
 `conformance/driver.ts`, and whether a build with islands generated the same files.
+Temporary holders are attached to rustc's temporary scopes, block remainders, or the body
+that owns an otherwise outermost holder. Their generated `try`/`finally` blocks drop in reverse
+construction order. An earlier call operand that must wait while a later operand constructs a
+longer-lived temporary is dropped first if that later operand unwinds, before the temporary's
+own scope drops it. Standard-library operations that can
+discard an owned value are handed its generated glue; a replacement stores the new value
+before running the old value's destructor.
 
 ## `mirror/typescript/`
 
@@ -80,7 +87,12 @@ each thread asks through a port (`threads.ts`). Only the program's side starts t
 (`spawning.ts`), so no worker module imports one that starts it: a bundler refuses workers
 that start each other. Every read of a shared memory asks for a view
 as large as it reads (`memory.ts`'s `buffer`), since another thread may have grown it. The
-design, and where a thread may wait, is `docs/multithreading.md`.
+design, and where a thread may wait, is `docs/multithreading.md`. A `thread_local!` of
+translated code is a `LocalKey` (`thread/local.ts`) handed its value's glue where it has any:
+its value is dropped as the main thread ends (`process/main-thread-end.ts`, once `main` returns
+or panics), the last made first, and the key gives no value from then on, as Rust's; an
+island's main thread ends then too. A panic that ends the main thread has its payload dropped
+first, as Rust's runtime drops it, and aborts the process where that drop panics.
 `browser/` is not a family of `std` either: it stands between Rust and the platform.
 `host.js` is the platform's global object, typed by the generated `globals.ts` (written by
 `tooling/browser/`, so nothing depends on TypeScript's `lib.dom`). `Browser.attempt` turns
@@ -102,18 +114,43 @@ closure takes its caller's as its last parameter before its glue (`caller0`, `lo
 and `Location::caller` is that location. The runtime's own panics carry the location their
 call was handed, or their site in the program's table of the standard library's
 (`docs/panic-locations.md`).
-A vector, a string, a deque or a heap keeps no capacity: room asked for is granted, as an
-allocation that succeeds, and refused with Rust's capacity overflow where its layout cannot
-hold it (`vec/room.ts`), and reading the capacity is rejected.
+A vector, a deque and a heap keep `RawVec`'s cap beside the array that holds their elements,
+grown as Rust's grows it by the layout of the elements, which the call that makes one hands
+(`vec/capacity.ts`): a push that fills it doubles it, `reserve`, `extend` and `collect` reserve
+as their `Spec*` impls do, a vector's own `IntoIter` collected back keeps its buffer, and an
+`InPlaceIterable` adapter of one is collected in it where the layouts allow. Room asked for is
+granted, as an allocation that succeeds, and refused with Rust's capacity overflow where the
+layout cannot hold it, the count taken as the program holds a `usize`. A vector made where
+nothing handed its layout keeps no cap, and reading it is an error. A `String` is a JS string,
+as a `&str` is, except in a program that reads a string's capacity (`String::capacity`, or a
+vector's capacity where a string hands a vector its buffer): the build decides that once for
+every crate of the program (`rydshift_ir::capacity`, `Program::string_capacity`), and such a
+program holds each `String` as the runtime's `RustString` (`string/`), its text, its length and
+its cap, which every operation grows, keeps or makes as Rust's does (`StringHolding`,
+`calls/string_objects.rs`). What reads a string as text reads its `text`; `format!` and
+`to_string` write it write by write through the formatter, `to_string` specialized by the type
+as the standard library specializes it (`Display`'s `specToString`), so such a program's
+formatting is never one template literal.
 A float, and an integer in exponent notation with zeros of precision, is written in the parts
 Rust's `flt2dec` and `exp_u64` render, each by its own `write_str` and its padding by
 `write_char`, as a writer of the crate's sees Rust's (`fmt/numfmt.ts`, `num/float/parts.ts`).
+An `io::Error` is either its `ErrorKind` or a kind beside the owned `dyn Error` handed to
+`new` or `other` (`io/error.ts`). Its formatting, inner access and `Error::source` dispatch
+through that object's vtable, and conversion from `ErrorKind` is the kind-only form.
 Generic code is handed the layouts it sorts or grows by as `SortLayout` parameters after its
 bounds' records (`layouts/`), and a function that meets a trait's method also those each call
 of the method hands (`layouts/required.rs`). It composes the layout of a type it builds of
 those of its parts, as rustc lays the type out (`Layouts`, `slice/sort/compose.ts`, held to
 rustc's by `pixi run test:layouts`); a composed layout has no identity, since generic code that
-names a type is handed it whole.
+names a type is handed it whole. A size or offset through `2^53` is a number; a larger one is a
+bigint, and composition converts both to bigint for exact arithmetic.
+The same layout carries a reader for `mem::Discriminant`: standard enums and type parameters
+therefore produce the discriminant integer whose `Debug`, `PartialEq` and `Hash` records Rust
+uses, without depending on the TypeScript representation of a particular enum.
+A hasher of translated code is wrapped when generic code takes it through a `Hasher` bound, so
+the runtime can call the translated impl's methods, and is taken back out when that code returns
+it. A `BuildHasher` record keeps `build_hasher` and an overridden `hash_one` separately: maps use
+the former, while a direct `hash_one` call uses the latter.
 `kernels/` is the package's second entry (`@rydshift/mirror/kernels`): its `Kernels` are the
 float functions of `num/libm/` the port computes slowest, as Rust's own compiled to
 WebAssembly, carried as text in the generated `kernels/bytes.ts` and compiled as the entry loads,

@@ -116,13 +116,7 @@ impl<'a> TsCodegen<'_, 'a> {
             )),
             CallerLocation::Inherited => Some(self.js.ident(&caller_parameter())),
             CallerLocation::Std(site) => Some(self.std_location(site)),
-            CallerLocation::Unlocated => {
-                self.error(
-                    span,
-                    "rydshift: the TypeScript back end does not translate a `#[track_caller]` function as a value that is not called through a bound's `Fn` trait or as a function pointer",
-                );
-                None
-            }
+            CallerLocation::Unlocated { definition } => self.location_value(definition, span),
         }
     }
 

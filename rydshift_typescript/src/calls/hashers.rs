@@ -5,7 +5,6 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::hasher::{BuildHasherMethod, HasherMethod};
@@ -17,7 +16,6 @@ use super::super::index::FunctionDeclaration;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::records::HasherForwarding;
-use super::records::members::runtime_bound;
 
 /// The function of the runtime's `Hasher` namespace a method of `Hasher` is.
 const fn hasher_function(method: HasherMethod) -> &'static str {
@@ -91,16 +89,19 @@ impl<'a> TsCodegen<'_, 'a> {
             ProofSource::Standard
             | ProofSource::EnclosingBound { .. }
             | ProofSource::AssociatedTypeBound { .. } => Some(hasher),
+            ProofSource::Vtable { .. } => Some(self.js.call(
+                self.runtime_member(
+                    RuntimeValue::Hasher,
+                    HasherForwarding::dynamic(self.program.integers).as_str(),
+                ),
+                [hasher],
+            )),
             ProofSource::Builtin
-            | ProofSource::Vtable { .. }
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
             | ProofSource::TypeIdentity(_)
             | ProofSource::OpaqueZip
-            | ProofSource::HandedTypeIdentity(_) => {
-                self.error(span, "rydshift: this hasher is not supported");
-                None
-            }
+            | ProofSource::HandedTypeIdentity(_) => Some(hasher),
         }
     }
 
@@ -159,97 +160,6 @@ impl<'a> TsCodegen<'_, 'a> {
         self.runtime_hasher(value, proof, span)
             .unwrap_or_else(|| self.js.undefined())
     }
-
-    /// A hasher of the crate's is handed to `callee` as the runtime's wrapper of it, so the
-    /// function may only hold it as a hasher: by itself or a borrow of it, bound by nothing
-    /// else, and never given back.
-    pub(crate) fn check_hasher_parameters(
-        &self,
-        call: &Call,
-        callee: &FunctionDeclaration<'_>,
-        span: SpanId,
-    ) {
-        let function = callee.function;
-        let bounds: Vec<_> = callee
-            .parent_generics
-            .into_iter()
-            .flat_map(|generics| &generics.bounds)
-            .chain(&function.generics.bounds)
-            .collect();
-        let parameters: Vec<_> = callee
-            .parent_generics
-            .into_iter()
-            .flat_map(|generics| &generics.params)
-            .chain(&function.generics.params)
-            .filter(|param| matches!(param.kind, GenericParamKind::Type))
-            .collect();
-        for bound in &bounds {
-            let Type::Parameter(parameter) = &bound.self_ty else {
-                continue;
-            };
-            if bound.trait_id != TraitId::Std(StdTrait::Hasher) {
-                continue;
-            }
-            let handed = parameters
-                .iter()
-                .position(|param| param.id == *parameter)
-                .and_then(|position| call.type_arguments.get(position));
-            let wrapped = call.proofs.iter().any(|proof| {
-                proof.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher)
-                    && Some(&proof.trait_ref.self_ty) == handed
-                    && wraps(proof)
-            });
-            if !wrapped {
-                continue;
-            }
-            let mentions = |ty: &Type| {
-                let mut found = Vec::new();
-                ty.collect_parameters(&mut found);
-                found.contains(parameter)
-            };
-            let bound_otherwise = bounds.iter().any(|other| {
-                other.self_ty == bound.self_ty
-                    && other.trait_id != TraitId::Std(StdTrait::Hasher)
-                    && runtime_bound(other.trait_id)
-            });
-            let held_otherwise = mentions(&function.output)
-                || function.parameter_types().iter().any(|ty| {
-                    let held = match ty.as_ref() {
-                        Type::Reference { pointee, .. } => pointee.as_ref(),
-                        other => other,
-                    };
-                    held != &bound.self_ty && mentions(ty)
-                });
-            if bound_otherwise || held_otherwise {
-                self.error(
-                    span,
-                    "rydshift: a hasher of the crate's is handed to generic code only as a hasher, borrowed or by itself, and never given back",
-                );
-            }
-        }
-    }
-}
-
-/// Whether the hasher `proof` proves `Hasher` for is one of the crate's, which the runtime
-/// holds wrapped.
-fn wraps(proof: &Proof) -> bool {
-    match &proof.source {
-        ProofSource::Local(_) => true,
-        ProofSource::Standard => proof
-            .nested
-            .iter()
-            .filter(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher))
-            .any(wraps),
-        ProofSource::Builtin
-        | ProofSource::EnclosingBound { .. }
-        | ProofSource::AssociatedTypeBound { .. }
-        | ProofSource::Vtable { .. }
-        | ProofSource::TypeName(_)
-        | ProofSource::HandedTypeName(_)
-        | ProofSource::TypeIdentity(_)
-        | ProofSource::OpaqueZip
-        | ProofSource::HandedTypeIdentity(_) => false,
-    }
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -295,8 +205,8 @@ impl<'a> TsCodegen<'_, 'a> {
 impl<'a> TsCodegen<'_, 'a> {
     /// The member `name` of the record of `implementation`, a crate's impl of `BuildHasher`,
     /// whose body is `call`: `build_hasher` gives the hasher it makes as the runtime's, which is
-    /// what a map and generic code hash with. A `hash_one` of its own is rejected, since a map
-    /// hashes as the trait's does.
+    /// what a map and generic code hash with. A map uses only `build_hasher`; a direct
+    /// `hash_one` call reaches the record member the impl writes.
     pub(crate) fn build_hasher_member(
         &self,
         implementation: &Impl,
@@ -320,13 +230,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 self.runtime_hasher(call, proof, span)
             }
-            Some(BuildHasherMethod::HashOne) => {
-                self.error(
-                    span,
-                    "rydshift: a `BuildHasher` that writes its own `hash_one` is not supported: a hash map hashes with the hasher `build_hasher` makes",
-                );
-                None
-            }
+            Some(BuildHasherMethod::HashOne) => Some(call),
             None => {
                 self.error(span, "rydshift: a method `BuildHasher` does not declare");
                 None

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Fmt, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Range, BTreeMap, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Fmt, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Range, Discriminant, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, VecDeque } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/destructor_panics.rs", 17, 13);
 const panicSite1 = Location.at("fixtures/src/destructor_panics.rs", 42, 9);
@@ -295,11 +295,25 @@ export function panicCaseElementPanics(): undefined {
 			}
 		}
 	}
-	const _values: Bomb[] = Vec.from([
+	const _values: Bomb[] = Vec.made(Vec.from([
 		held2,
 		s2,
 		s3
-	] satisfies Bomb[]);
+	] satisfies Bomb[]), {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::destructor_panics::Bomb",
+		identity: "e93cfe721ac00d159e12414675f8f3fc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound3 = false;
 		try {
@@ -427,7 +441,8 @@ export function panicCaseEntryPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(i32, fixtures::destructor_panics::Bomb)",
-		identity: "57cb1a54e2809619e28a9eccac3dd49e"
+		identity: "57cb1a54e2809619e28a9eccac3dd49e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, { value: dropGlue0 });
 	{
 		let unwound3 = false;
@@ -501,7 +516,21 @@ export function panicCaseCollectPanics(): undefined {
 			panicArguments(v, panicSite2);
 		}
 		return quiet(name);
-	}), dropGlue0);
+	}), dropGlue0, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::destructor_panics::Bomb",
+		identity: "e93cfe721ac00d159e12414675f8f3fc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound = false;
 		try {
@@ -539,7 +568,21 @@ export function panicCaseCollectDequePanics(): undefined {
 			panicArguments(v, panicSite3);
 		}
 		return quiet(name);
-	}), dropGlue0);
+	}), {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::destructor_panics::Bomb",
+		identity: "e93cfe721ac00d159e12414675f8f3fc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, dropGlue0);
 	{
 		let unwound = false;
 		try {

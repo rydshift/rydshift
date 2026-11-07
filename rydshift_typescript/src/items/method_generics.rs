@@ -2,7 +2,6 @@
 //! record's member declares them as its method's function does, so a call through a bound
 //! hands them over.
 
-use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind, Generics, TraitRef};
 use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::types::Type;
@@ -48,6 +47,16 @@ impl<'a> MemberGenerics<'a> {
             .collect()
     }
 
+    /// The generics of an impl record's member, which forwards to its function: a caller's
+    /// location it is handed none of, as through a function value, is that function's
+    /// definition (`forwarded_caller`), so the location is optional.
+    pub fn forwarding(mut self) -> Self {
+        if let Some(caller) = self.caller.as_mut() {
+            caller.optional = true;
+        }
+        self
+    }
+
     /// The parameters, in the order a caller passes them after the operands.
     pub fn into_params(self) -> Vec<JsParam<'a>> {
         self.consts
@@ -58,14 +67,6 @@ impl<'a> MemberGenerics<'a> {
             .chain(self.glue.into_iter().map(|(_, param)| param))
             .collect()
     }
-}
-
-/// What a caller of a method has to pass for its own generics, whatever they are named.
-#[derive(PartialEq, Eq)]
-pub(super) struct MemberShape {
-    consts: usize,
-    dictionaries: Vec<TraitId>,
-    glue: Vec<bool>,
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -129,9 +130,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 .enumerate()
                 .map(|(index, param)| {
                     let name = Positional::Drop.name(first_glue.saturating_add(index));
+                    let ty = Type::Parameter(param.id.clone());
                     (
                         param.id.clone(),
-                        self.glue_parameter(name, &Type::Parameter(param.id.clone())),
+                        if self.hasher_parameter(&ty, None, own) {
+                            self.hasher_glue_parameter(name)
+                        } else {
+                            self.glue_parameter(name, &ty)
+                        },
                     )
                 })
                 .collect(),
@@ -185,28 +191,6 @@ impl<'a> TsCodegen<'_, 'a> {
                     vec![self.compile_type(callable)],
                 ));
             }
-        }
-    }
-
-    pub(super) fn member_shape(&self, own: &Generics) -> MemberShape {
-        MemberShape {
-            consts: own
-                .params
-                .iter()
-                .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
-                .count(),
-            dictionaries: own
-                .bounds
-                .iter()
-                .filter(|bound| self.bound_dictionary(0, bound).is_some())
-                .map(|bound| bound.trait_id)
-                .collect(),
-            glue: own
-                .params
-                .iter()
-                .filter(|param| matches!(param.kind, GenericParamKind::Type))
-                .map(|param| param.may_need_drop)
-                .collect(),
         }
     }
 }

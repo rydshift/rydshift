@@ -19,6 +19,7 @@ use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::vec::VecMethod;
 use super::super::types::boxed_mutable_reference;
+use super::string_objects::STRING_TEXT;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The record of a standard impl of `Deref` or `DerefMut`, `trait_id`: its method
@@ -51,7 +52,7 @@ impl<'a> TsCodegen<'_, 'a> {
             } else {
                 value
             };
-        let Some((held, target)) = standard_target(self_ty) else {
+        let Some((held, target)) = standard_target(self_ty, self.holds_string_objects()) else {
             self.error(
                 span,
                 "rydshift: this impl of a standard trait is not generated",
@@ -258,7 +259,7 @@ impl<'a> TsCodegen<'_, 'a> {
         ty: &Type,
         value: JsExpression<'a>,
     ) -> Option<JsExpression<'a>> {
-        Some(match standard_target(ty)?.0 {
+        Some(match standard_target(ty, self.holds_string_objects())?.0 {
             Held::Shared => value,
             Held::Field(member) => self.js.member(value, member),
         })
@@ -274,11 +275,15 @@ enum Held {
 }
 
 /// What a standard type that implements `Deref` dereferences to, and how it holds it.
-fn standard_target(ty: &Type) -> Option<(Held, Type)> {
+/// A string held as an object (`objects`) holds its text in a field.
+fn standard_target(ty: &Type, objects: bool) -> Option<(Held, Type)> {
     let Type::Std(std_type, held) = ty else {
         return None;
     };
     let first = || held.first().cloned();
+    if *std_type == StdType::String && objects {
+        return Some((Held::Field(STRING_TEXT), Type::Str));
+    }
     if *std_type == StdType::String {
         return Some((Held::Shared, Type::Str));
     }

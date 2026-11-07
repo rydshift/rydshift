@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Result, RangeFrom, ref, RangeTo, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Result, RangeFrom, ref, Discriminant, RangeTo, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/rest_patterns.rs", 6, 17);
 const panicSite1 = Location.at("fixtures/src/rest_patterns.rs", 6, 9);
@@ -141,12 +141,20 @@ function tailOfTail(values: number[] | SliceMut<number>): number {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function main(): undefined {
-	let whole: number[] = [
+	let whole: number[] = Vec.made([
 		1,
 		2,
 		3,
 		4
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v!: Arguments;
 	const args: [number, number, number] = [
 		sharedRestOfMutable(Vec.indexMutRange(whole, RangeFrom.new(1, Usize.MAX), panicSite12)),
@@ -248,16 +256,40 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let long: Option<number[]> = some([
+	let long: Option<number[]> = some(Vec.made([
 		1,
 		2,
 		3,
 		4,
 		5
-	] satisfies number[]);
-	let single: Option<number[]> = some([7] satisfies number[]);
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let single: Option<number[]> = some(Vec.made([7] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 	let none: Option<number[]> = null;
-	let bare: Option<number[]> = some(Vec.new() satisfies number[]);
+	let bare: Option<number[]> = some(Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[]);
 	let v4!: Arguments;
 	const args7: [number, number, number, number] = [
 		vecRest(ref(() => {

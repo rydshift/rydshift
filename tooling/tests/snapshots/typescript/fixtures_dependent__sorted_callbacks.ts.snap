@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_dependent.std-locations.ts";
-import { I32, U8, U32, U64, Char, Str, Fmt, Closure, print, Vec, unwinding, continued, continueUnwinding, Tuple, Range, RangeFrom, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, U64, Char, Str, Fmt, Closure, print, Vec, unwinding, continued, continueUnwinding, Tuple, Range, RangeFrom, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Formatter, OrderingType, SortLayout, ArrayIter } from "@rydshift/mirror";
 import { byKey } from "./deps/fixtures_dependency_base-0.1.0/index.ts";
 const panicSite0 = Location.at("fixtures/dependent/src/sorted_callbacks.rs", 15, 18);
@@ -80,7 +80,21 @@ function callbacks<T>(keys: T[], dictionary1: {
 		}
 	}), (value: [T, () => number]): void => {
 		dropGlue0(value, drop0);
-	});
+	}, Layouts.tuple([layout0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::boxed::Box<dyn core::ops::function::Fn() -> u8>",
+		identity: "f0353ad50826a5bf49b9875abf31e57b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}]));
 }
 function called<T>(keys: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
@@ -243,7 +257,15 @@ function called<T>(keys: T[], dictionary1: {
 	}
 	const shown: [T, number][] = Iter.collectVec(Iter.map(held2, s2), (value: [T, number]): void => {
 		dropGlue1(value, drop0);
-	});
+	}, Layouts.tuple([layout0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}]));
 	{
 		let unwound5 = false;
 		try {
@@ -318,13 +340,28 @@ export function main(): undefined {
 							}
 						}
 					}
-					const sorted: [number, () => number][] = byKey<number>([held, s] satisfies [number, () => number][], I32.Ord, I32.PartialOrd, I32.PartialEq, {
+					const sorted: [number, () => number][] = byKey<number>(Vec.made([held, s] satisfies [number, () => number][], {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 8,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: false,
+						freeze: true,
+						name: "(i32, alloc::boxed::Box<dyn core::ops::function::Fn() -> u8>)",
+						identity: "fd5dcd5003efaf204f454f2d25e66705",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}), I32.Ord, I32.PartialOrd, I32.PartialEq, {
 						size: 4,
 						align: 4,
 						copy: true,
 						freeze: true,
 						name: "i32",
-						identity: "a77070c6165673104bf2e9da707ee6e0"
+						identity: "a77070c6165673104bf2e9da707ee6e0",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					{
 						let unwound2 = false;
@@ -335,7 +372,15 @@ export function main(): undefined {
 								const patternValue = parameter;
 								true && (key = patternValue[0], true) && (callback = patternValue[1], true);
 								return [key, callback()] satisfies [number, number];
-							}));
+							}), void 0, {
+								size: 8,
+								align: 4,
+								copy: true,
+								freeze: true,
+								name: "(i32, u8)",
+								identity: "414f4f4784557e8bf436616181daf519",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
 							let v!: Arguments;
 							const args: [[number, number][]] = [shown] satisfies [[number, number][]];
 							const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, U8.Debug])).fmt)] satisfies Argument[];
@@ -363,7 +408,8 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "u8",
-								identity: "cfb1622e7734f8af272d8d182905dc25"
+								identity: "cfb1622e7734f8af272d8d182905dc25",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							called<string>(Vec.map([
 								"pear",
@@ -384,7 +430,8 @@ export function main(): undefined {
 								copy: false,
 								freeze: true,
 								name: "alloc::string::String",
-								identity: "90c70f3e06d18d6052b04a255d7175ff"
+								identity: "90c70f3e06d18d6052b04a255d7175ff",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							called<[bigint, string]>([
 								[2n, "b"] satisfies [bigint, string],
@@ -402,18 +449,28 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "(u64, char)",
-								identity: "4ade186365c0b8bd627fa59ee2a48e2d"
+								identity: "4ade186365c0b8bd627fa59ee2a48e2d",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							const many: number[] = Iter.collectVec(Iter.map(Range.new(0, 40), (value: number): number => {
 								return U32.rem(U32.wrappingMul(value, 7), 5, panicSite1);
-							}));
+							}), void 0, {
+								size: 4,
+								align: 4,
+								copy: true,
+								freeze: true,
+								name: "u32",
+								identity: "79f19461b401588885a89e43144b08f1",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
 							called<number>(many, U32.Ord, U32.PartialOrd, U32.PartialEq, U32.Clone, U32.Debug, {
 								size: 4,
 								align: 4,
 								copy: true,
 								freeze: true,
 								name: "u32",
-								identity: "79f19461b401588885a89e43144b08f1"
+								identity: "79f19461b401588885a89e43144b08f1",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							return;
 						} catch (thrown2) {

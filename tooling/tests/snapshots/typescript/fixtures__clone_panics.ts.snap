@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Usize, Bool, Str, Fmt, print, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, RefRecord, Cell, Ordering, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, Bool, Str, Fmt, print, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, RefRecord, Cell, Ordering, Discriminant, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/clone_panics.rs", 31, 13);
 const panicSite1 = Location.at("fixtures/src/clone_panics.rs", 53, 11);
@@ -120,11 +120,11 @@ export function cmp(self: Fragile, other: Fragile): OrderingType {
 export const impl5 = { cmp: (arg0: Fragile, arg1: Fragile) => {
 	return cmp(arg0, arg1);
 } };
-export function hash<__H>(self: Fragile, state: Hasher, drop0?: (value: __H) => void): undefined {
+export function hash<__H>(self: Fragile, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	U32.Hash.hash(self.id, state);
 	return Bool.Hash.hash(self.copy, state);
 }
-export const impl6 = { hash: <__H>(arg0: Fragile, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+export const impl6 = { hash: <__H>(arg0: Fragile, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
 function fragile(id: number): Fragile {
@@ -224,8 +224,52 @@ function duplicate<T>(value: T, dictionary1: {
 	return dictionary1.clone(value, panicSite1);
 }
 export function main(): undefined {
-	const original: number[][] = [[1, 2] satisfies number[], [3] satisfies number[]] satisfies number[][];
-	let copied: number[][] = Vec.toVec(original, Vec.Clone(I32.Clone));
+	const original: number[][] = Vec.made([Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([3] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies number[][], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<i32>",
+		identity: "ca650de849f027f2ad95d75d5febea64",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let copied: number[][] = Vec.made(Vec.toVec(original, Vec.Clone(I32.Clone)), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<i32>",
+		identity: "ca650de849f027f2ad95d75d5febea64",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.push(Vec.index(copied, 0, panicSite2), 9);
 	let v!: Arguments;
 	const args: [number[][], number[][]] = [original, copied] satisfies [number[][], number[][]];
@@ -257,7 +301,15 @@ export function main(): undefined {
 	}]);
 	print(v);
 	const points: Point[] = [{ x: 1 } satisfies Point, { x: 2 } satisfies Point] satisfies Point[];
-	let moved: Point[] = Vec.toVec(points, impl10);
+	let moved: Point[] = Vec.made(Vec.toVec(points, impl10), {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::clone_panics::Point",
+		identity: "0994bdf9c9d7ca5b92042c129493f89c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.index(moved, 1, panicSite3).x = 7;
 	let v2!: Arguments;
 	const args3: [Point[], Point[]] = [points, moved] satisfies [Point[], Point[]];
@@ -288,7 +340,21 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const filled: Fragile[] = Vec.fromElem(fragile(4), 2, impl7, dropGlue0);
+	const filled: Fragile[] = Vec.made(Vec.fromElem(fragile(4), 2, impl7, dropGlue0), {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::clone_panics::Fragile",
+		identity: "3b6c721a0ecc903f35c51812354a4127",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound = false;
 		try {
@@ -390,11 +456,25 @@ export function panicCaseVecClone(): undefined {
 			}
 		}
 	}
-	const values: Fragile[] = [
+	const values: Fragile[] = Vec.made([
 		held2,
 		s2,
 		s3
-	] satisfies Fragile[];
+	] satisfies Fragile[], {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::clone_panics::Fragile",
+		identity: "3b6c721a0ecc903f35c51812354a4127",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound4 = false;
 		try {
@@ -489,7 +569,21 @@ export function panicCaseToVec(): undefined {
 		let unwound4 = false;
 		try {
 			panicOn(2);
-			const _copy: Fragile[] = Vec.toVec(values, impl7, dropGlue0);
+			const _copy: Fragile[] = Vec.made(Vec.toVec(values, impl7, dropGlue0), {
+				size: 8,
+				align: 4,
+				niche: {
+					offset: 4,
+					bytes: 1,
+					start: 0n,
+					end: 1n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::clone_panics::Fragile",
+				identity: "3b6c721a0ecc903f35c51812354a4127",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			{
 				let unwound3 = false;
 				try {
@@ -550,13 +644,41 @@ export function panicCaseFromElem(): undefined {
 					}
 				}
 			}
-			const _made: Fragile[] = Vec.from([held, s] satisfies Fragile[]);
+			const _made: Fragile[] = Vec.made(Vec.from([held, s] satisfies Fragile[]), {
+				size: 8,
+				align: 4,
+				niche: {
+					offset: 4,
+					bytes: 1,
+					start: 0n,
+					end: 1n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::clone_panics::Fragile",
+				identity: "3b6c721a0ecc903f35c51812354a4127",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			{
 				let unwound3 = false;
 				try {
 					panicOn(5);
 					live = false;
-					const _filled: Fragile[] = Vec.fromElem(value, 4, impl7, dropGlue0);
+					const _filled: Fragile[] = Vec.made(Vec.fromElem(value, 4, impl7, dropGlue0), {
+						size: 8,
+						align: 4,
+						niche: {
+							offset: 4,
+							bytes: 1,
+							start: 0n,
+							end: 1n
+						},
+						copy: false,
+						freeze: true,
+						name: "fixtures::clone_panics::Fragile",
+						identity: "3b6c721a0ecc903f35c51812354a4127",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
 					{
 						let unwound2 = false;
 						try {
@@ -713,7 +835,8 @@ export function panicCaseHashMapClone(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(i32, fixtures::clone_panics::Fragile)",
-		identity: "f9eb9533227e38d56da07d7dd1b33ea7"
+		identity: "f9eb9533227e38d56da07d7dd1b33ea7",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<number, Fragile, RandomState>;
 	{
 		let unwound3 = false;
@@ -786,7 +909,8 @@ export function panicCaseBtreeMapClone(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(u32, fixtures::clone_panics::Fragile)",
-		identity: "3ffe3c4fee334a8f4af0e308f14675b4"
+		identity: "3ffe3c4fee334a8f4af0e308f14675b4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, { value: dropGlue0 });
 	{
 		let unwound2 = false;
@@ -823,7 +947,21 @@ export function panicCaseBtreeMapClone(): undefined {
 	}
 }
 export function panicCaseConcat(): undefined {
-	const held2: Fragile[] = [fragile(1)] satisfies Fragile[];
+	const held2: Fragile[] = Vec.made([fragile(1)] satisfies Fragile[], {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 4,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::clone_panics::Fragile",
+		identity: "3b6c721a0ecc903f35c51812354a4127",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let s3!: Fragile[];
 	let live2 = true;
 	{
@@ -854,7 +992,21 @@ export function panicCaseConcat(): undefined {
 					}
 				}
 			}
-			s3 = [held, s] satisfies Fragile[];
+			s3 = Vec.made([held, s] satisfies Fragile[], {
+				size: 8,
+				align: 4,
+				niche: {
+					offset: 4,
+					bytes: 1,
+					start: 0n,
+					end: 1n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::clone_panics::Fragile",
+				identity: "3b6c721a0ecc903f35c51812354a4127",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			live2 = false;
 		} catch (thrown2) {
 			unwound2 = true;
@@ -877,7 +1029,21 @@ export function panicCaseConcat(): undefined {
 		let unwound4 = false;
 		try {
 			panicOn(3);
-			const _joined: Fragile[] = Vec.concat(parts, impl7, dropGlue0);
+			const _joined: Fragile[] = Vec.made(Vec.concat(parts, impl7, dropGlue0), {
+				size: 8,
+				align: 4,
+				niche: {
+					offset: 4,
+					bytes: 1,
+					start: 0n,
+					end: 1n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::clone_panics::Fragile",
+				identity: "3b6c721a0ecc903f35c51812354a4127",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			{
 				let unwound3 = false;
 				try {

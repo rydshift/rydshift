@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_dependent.std-locations.ts";
-import { U8, U32, U64, Usize, F64, Bool, Str, Fmt, Dyn, format, print, Vec, panicLiteral, unwinding, Option, RefRecord, BTreeSet, Iter } from "@rydshift/mirror";
+import { U8, U32, U64, Usize, F64, Bool, Str, Fmt, Dyn, format, print, Vec, panicLiteral, unwinding, Option, RefRecord, Discriminant, BTreeSet, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, MapIter } from "@rydshift/mirror";
 import { Either } from "./deps/either-1.19.0/index.ts";
 import { drop, shout, Counter, built, widened, total } from "./deps/fixtures_dependency_base-0.1.0/index.ts";
@@ -418,21 +418,30 @@ export function main(): undefined {
 		y: 5
 	} satisfies Point;
 	const copy: Point = moved;
-	let points: Point[] = [
+	let points: Point[] = Vec.made([
 		s,
 		s2,
 		{
 			x: copy.x,
 			y: copy.y
 		} satisfies Point
-	] satisfies Point[];
+	] satisfies Point[], {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "fixtures_dependency_base::values::Point",
+		identity: "d7e3c28b265d8a958054013aef8fc594",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sort(points, impl8, {
 		size: 8,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "fixtures_dependency_base::values::Point",
-		identity: "d7e3c28b265d8a958054013aef8fc594"
+		identity: "d7e3c28b265d8a958054013aef8fc594",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v15!: Arguments;
 	const args29: [Option<Point>, Point[]] = [Iter.max(Vec.iter(points), impl9, RefRecord.sharedPartialOrd(impl8)), points] satisfies [Option<Point>, Point[]];
@@ -480,7 +489,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures_dependency_base::values::Point",
-		identity: "d7e3c28b265d8a958054013aef8fc594"
+		identity: "d7e3c28b265d8a958054013aef8fc594",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v16!: Arguments;
 	const args31: [number] = [BTreeSet.len(unique)] satisfies [number];
@@ -516,7 +526,15 @@ export function main(): undefined {
 	let v18!: Arguments;
 	const args35: [number[]] = [Iter.collectVec(Iter.fromRecord({ 0: 3 } satisfies Countdown, { next: (iterator: Countdown) => {
 		return next(iterator);
-	} }))] satisfies [number[]];
+	} }), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
 	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["", "\n"], args36, [{
 		arg: 0,
@@ -715,7 +733,7 @@ export function main(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
-	}>[] = [
+	}>[] = Vec.made([
 		held2,
 		s6,
 		s7
@@ -729,7 +747,21 @@ export function main(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
-	}>[];
+	}>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::boxed::Box<dyn fixtures_dependency_base::Describe>",
+		identity: "da1253cd01077336f73144b1bfde9bcd",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound4 = false;
 		try {

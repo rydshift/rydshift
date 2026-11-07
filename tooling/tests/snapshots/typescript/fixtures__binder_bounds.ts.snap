@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U16, Usize, Str, Fmt, format, print, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Iter, Location } from "@rydshift/mirror";
+import { U8, U16, Usize, Str, Fmt, format, print, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, MapIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/binder_bounds.rs", 26, 9);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
@@ -654,12 +654,20 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const held: Held = { 0: [
+	const held: Held = { 0: Vec.made([
 		1,
 		2,
 		3,
 		250
-	] satisfies number[] } satisfies Held;
+	] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Held;
 	let v8!: Arguments;
 	const args15: [Option<number>] = [first(held, impl3)] satisfies [Option<number>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -676,7 +684,15 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [number[]] = [Iter.collectVec(Iter.rev(bytes(held)))] satisfies [number[]];
+	const args17: [number[]] = [Iter.collectVec(Iter.rev(bytes(held)), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,

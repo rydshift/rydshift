@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./abort_in_library.std-locations.ts";
-import { U32, Str, Fmt, print, Process, Vec, unwinding, abortOnPanic, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Str, Fmt, print, Process, Vec, unwinding, abortOnPanic, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 abortOnPanic();
 const panicSite0 = Location.at("src/bin/abort_in_library.rs", 20, 13);
@@ -59,7 +59,15 @@ function main(): undefined {
 						}
 					}
 				}
-			}));
+			}), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			let v!: Arguments;
 			const args: [number[]] = [doubled] satisfies [number[]];
 			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -97,7 +105,15 @@ function main(): undefined {
 						}
 					}
 				}
-			}));
+			}), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			let v2!: Arguments;
 			const args3: [number[]] = [picked] satisfies [number[]];
 			const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];

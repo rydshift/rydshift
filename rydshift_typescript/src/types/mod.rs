@@ -113,6 +113,7 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                     | StdType::Rc
                     | StdType::Weak
                     | StdType::Mutex
+                    | StdType::Atomic
                     | StdType::MutexGuard
                     | StdType::RwLock
                     | StdType::RwLockReadGuard

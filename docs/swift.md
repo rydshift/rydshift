@@ -333,8 +333,10 @@ thread's closure, or a scope's, the `Owning` it is where it owns a value with gl
 runtime drops once it returns, and handed the glue of what it gives, which the runtime runs
 where nothing joins it, or its panic's payload, and the `io::Error` a builder's spawn gives
 where the system refuses the thread the runtime's `IoError` of its code, written as Rust's
-`Repr` writes one (`io/IoError.swift`, which holds a simple message too, as
-`available_parallelism` gives one, `thread/Parallelism.swift`), which `thread::spawn` panics
+`Repr` writes one (`io/IoError.swift`). It also holds a kind, a simple message as
+`available_parallelism` gives one (`thread/Parallelism.swift`), or an owned `dyn Error`; its
+constructors, inspection, formatting, source and conversion from `ErrorKind` are Rust's. The
+error a thread gives is what `thread::spawn` panics
 with as Rust's `expect` does; an atomic of a `bool` or an integer, of 128 bits too, is the
 runtime's `RustAtomic` over the `Synchronization` module's, and a bound by `AtomicPrimitive`
 Swift's requirement that the type is a `RustAtomicValue` (`witnesses/atomics.rs`); once a thread

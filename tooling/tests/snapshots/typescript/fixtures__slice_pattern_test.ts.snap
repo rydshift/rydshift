@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Str, Fmt, format, print, Vec, panicLiteral } from "@rydshift/mirror";
+import { I32, U8, Usize, Str, Fmt, format, print, Vec, panicLiteral, Discriminant } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 export function testSlicePatterns(arr: number[]): string {
 	let matched: boolean = false;
@@ -172,16 +172,48 @@ export function testSliceFirstLast(arr: number[]): string {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function main(): undefined {
-	const a: number[] = [
+	const a: number[] = Vec.made([
 		1,
 		2,
 		3,
 		4,
 		5
-	] satisfies number[];
-	const b: number[] = [1] satisfies number[];
-	const pair: number[] = [1, 2] satisfies number[];
-	const c: number[] = Vec.new() satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const b: number[] = Vec.made([1] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const pair: number[] = Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const c: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
 	let v!: Arguments;
 	const args: [string] = [testSlicePatterns(a)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];

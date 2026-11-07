@@ -1,0 +1,374 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Bool, Str, Fmt, Formatter, Dyn, print, Io, some, ok, err, panicLiteral, unwinding, Option } from "@rydshift/mirror";
+import type { ErrorVtable, ErrorKind, IoError, Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+function dropGlue0(value: Option<Dyn<ErrorVtable>>): void {
+	if (value !== null) {
+		Dyn.drop(value);
+	}
+}
+type Root = {};
+export function fmt(self: Root, f: Formatter): Result<undefined, FmtError> {
+	return Formatter.writeStr(f, "Root");
+}
+export const impl0 = { fmt: (arg0: Root, arg1: Formatter) => {
+	return fmt(arg0, arg1);
+} };
+export function fmt2(self: Root, formatter: Formatter): Result<undefined, FmtError> {
+	return Formatter.writeStr(formatter, "root");
+}
+export const impl1 = { fmt: (arg0: Root, arg1: Formatter) => {
+	return fmt2(arg0, arg1);
+} };
+export const impl2 = { source: (value: Root) => {
+	return null;
+} };
+type Outer = {};
+export function fmt3(self: Outer, f: Formatter): Result<undefined, FmtError> {
+	return Formatter.writeStr(f, "Outer");
+}
+export const impl3 = { fmt: (arg0: Outer, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export function fmt4(self: Outer, formatter: Formatter): Result<undefined, FmtError> {
+	return Formatter.writeStr(formatter, "outer");
+}
+export const impl4 = { fmt: (arg0: Outer, arg1: Formatter) => {
+	return fmt4(arg0, arg1);
+} };
+export function source(self: Outer): Option<Dyn<ErrorVtable>> {
+	const vt = impl2;
+	return some({
+		data: {} satisfies Root,
+		vtable: {
+			...vt,
+			Error: vt,
+			Debug: impl0,
+			Display: impl1
+		}
+	});
+}
+export const impl5 = { source: (arg0: Outer) => {
+	return source(arg0);
+} };
+function kindFailure(): Result<undefined, ErrorKind> {
+	return err("PermissionDenied");
+}
+function converted(): Result<undefined, IoError> {
+	const try_: Result<undefined, ErrorKind> = kindFailure();
+	if (!try_.ok) {
+		return err({ from: (value: ErrorKind) => {
+			return Io.fromKind(value);
+		} }.from(try_.error));
+	}
+	try_.value;
+	return ok(void 0);
+}
+export function main(): undefined {
+	const kind: IoError = Io.fromKind("NotFound");
+	let v!: Arguments;
+	const args: [IoError, IoError, boolean] = [
+		kind,
+		kind,
+		Str.PartialEq.eq(Io.kind(kind), "NotFound")
+	] satisfies [IoError, IoError, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Io.Debug.fmt),
+		Fmt.arg(args[1], Io.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"kind ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const other: IoError = Io.other({ from: (value: string) => {
+		return {
+			data: value,
+			vtable: {
+				source: (value: string) => {
+					return null;
+				},
+				Error: { source: (value: string) => {
+					return null;
+				} },
+				Debug: Str.Debug,
+				Display: Str.Display
+			}
+		};
+	} }.from("plain"));
+	let v2!: Arguments;
+	const args3: [IoError, IoError, Option<string>] = [
+		other,
+		other,
+		Option.map(Io.getRef(other), (argument0_: Dyn<ErrorVtable>): string => {
+			return Fmt.display(argument0_, (Dyn.Display as {
+				readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+			}).fmt);
+		})
+	] satisfies [IoError, IoError, Option<string>];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Io.Debug.fmt),
+		Fmt.arg(args3[1], Io.Display.fmt),
+		Fmt.arg(args3[2], Option.Debug(Str.Debug).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"other ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const vt = impl5;
+	const custom: IoError = Io.newError("InvalidData", { from: (value: Outer) => {
+		return {
+			data: value,
+			vtable: {
+				...vt,
+				Error: vt,
+				Debug: impl3,
+				Display: impl4
+			}
+		};
+	} }.from({} satisfies Outer));
+	let v3!: Arguments;
+	const args5: [IoError, IoError] = [custom, custom] satisfies [IoError, IoError];
+	const args6: Argument[] = [Fmt.arg(args5[0], Io.Debug.fmt), Fmt.arg(args5[1], Io.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"custom ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Option<string>, Option<string>] = [Option.map(Io.getRef(custom), (argument0_2: Dyn<ErrorVtable>): string => {
+		return Fmt.display(argument0_2, (Dyn.Display as {
+			readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+		}).fmt);
+	}), Option.map({ source: (value: IoError) => {
+		return Io.source(value);
+	} }.source(custom), (argument0_3: Dyn<ErrorVtable>): string => {
+		return Fmt.display(argument0_3, (Dyn.Display as {
+			readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+		}).fmt);
+	})] satisfies [Option<string>, Option<string>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args7[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"inner ",
+		" source ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const held: Option<Dyn<ErrorVtable>> = Io.intoInner(custom);
+	let s!: (arg0: Dyn<ErrorVtable>) => string;
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			s = (error: Dyn<ErrorVtable>): string => {
+				{
+					let unwound = false;
+					try {
+						return Fmt.display(error, (Dyn.Display as {
+							readonly fmt: (value: Dyn<ErrorVtable>, formatter: Formatter) => unknown;
+						}).fmt);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							Dyn.drop(error);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							Dyn.drop(error);
+						}
+					}
+				}
+			};
+			live = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const args9: [Option<string>] = [Option.map(held, s)] satisfies [Option<string>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["owned ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let patternValue: Result<undefined, IoError> = converted();
+	let matched: boolean = false;
+	if (!matched && true && patternValue.ok) {
+		matched = true;
+		print(Fmt.compose(["converted ok\n"], [], []));
+		return;
+	}
+	let error2!: IoError;
+	if (!matched && true && !patternValue.ok && (error2 = patternValue.error, true)) {
+		matched = true;
+		let v6!: Arguments;
+		const args11: [ErrorKind, IoError] = [Io.kind(error2), error2] satisfies [ErrorKind, IoError];
+		const args12: Argument[] = [Fmt.arg(args11[0], Io.ErrorKindDebug.fmt), Fmt.arg(args11[1], Io.Display.fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"converted ",
+			" ",
+			"\n"
+		], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+		return;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}

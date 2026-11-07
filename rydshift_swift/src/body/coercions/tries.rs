@@ -9,6 +9,7 @@ use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::items::objects::errors::boxes_error;
+use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 
 /// Whether `proof` is of `From<T> for T`, which gives its value back.
@@ -29,6 +30,8 @@ enum Converted<'proof> {
         source: &'proof Type,
         proof: &'proof Proof,
     },
+    /// `ErrorKind` into `io::Error`.
+    IoErrorKind,
 }
 
 /// Which of the types whose `Try` the translation makes `ty`, what `?` is applied to, is.
@@ -81,6 +84,16 @@ impl<'ir> Lowering<'ir, '_> {
                     && let Some(source) = proof.trait_ref.arguments.first() =>
             {
                 Converted::BoxedError { source, proof }
+            }
+            Some(proof)
+                if matches!(proof.source, ProofSource::Standard)
+                    && matches!(proof.trait_ref.self_ty, Type::Std(StdType::IoError, _))
+                    && matches!(
+                        proof.trait_ref.arguments.first(),
+                        Some(Type::Std(StdType::IoErrorKind, _))
+                    ) =>
+            {
+                Converted::IoErrorKind
             }
             Some(_) => {
                 return self
@@ -137,6 +150,10 @@ impl<'ir> Lowering<'ir, '_> {
             Converted::BoxedError { source, proof } => {
                 self.boxed_error(error, source, std::slice::from_ref(proof), span, &mut then)?
             }
+            Converted::IoErrorKind => Runtime::IoError
+                .value()
+                .member("fromKind")
+                .call(vec![error]),
         };
         let residual = SwiftExpression::Implicit("err".to_owned()).call(vec![error]);
         let residual = match returns {

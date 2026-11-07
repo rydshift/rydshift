@@ -281,14 +281,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     kind: CoercionKind::Unsize,
                     operand: Box::new(self.expr(*source)),
                 },
-                PointerCoercion::ReifyFnPointer(_) => {
-                    let value = self.strip_scopes(*source);
-                    self.reified_pointers.insert(value);
-                    ExpressionKind::Coerce {
-                        kind: CoercionKind::ReifyFunctionPointer,
-                        operand: Box::new(self.expr(*source)),
-                    }
-                }
+                PointerCoercion::ReifyFnPointer(_) => ExpressionKind::Coerce {
+                    kind: CoercionKind::ReifyFunctionPointer,
+                    operand: Box::new(self.expr(*source)),
+                },
                 PointerCoercion::ClosureFnPointer(_) => ExpressionKind::Coerce {
                     kind: CoercionKind::ClosureFunctionPointer,
                     operand: Box::new(self.expr(*source)),

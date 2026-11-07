@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U16, U32, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, some, ok, err, panicLiteral, Option, Result, Tuple, ref, ParseIntError, Ordering, HashMap, HashSet, BTreeMap, Iter, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U16, U32, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, some, ok, err, panicLiteral, Option, Result, Tuple, ref, ParseIntError, Ordering, Discriminant, HashMap, HashSet, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, TryFromIntError, OrderingType, FmtError, Hasher, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_types.rs", 23, 14);
 const panicSite1 = Location.at("fixtures/src/program_types.rs", 31, 14);
@@ -50,10 +50,10 @@ export function cmp(self: Meters, other: Meters): OrderingType {
 export const impl8 = { cmp: (arg0: Meters, arg1: Meters) => {
 	return cmp(arg0, arg1);
 } };
-export function hash<__H>(self: Meters, state: Hasher, drop0?: (value: __H) => void): undefined {
+export function hash<__H>(self: Meters, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	return I32.Hash.hash(self[0], state);
 }
-export const impl9 = { hash: <__H>(arg0: Meters, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+export const impl9 = { hash: <__H>(arg0: Meters, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
 export function deref(self: Meters): number {
@@ -139,7 +139,21 @@ const Request = {
 	make: function(): Request<NoUrl> {
 		return {
 			url: null,
-			headers: Vec.new() satisfies [string, string][],
+			headers: Vec.made(Vec.new(), {
+				size: 48,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "(alloc::string::String, alloc::string::String)",
+				identity: "84efcd552259036f5fe7dd6adaf73d6e",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) satisfies [string, string][],
 			state: void 0
 		} satisfies Request<NoUrl>;
 	},
@@ -367,12 +381,12 @@ export function cmp2(self: Version, other: Version): OrderingType {
 export const impl34 = { cmp: (arg0: Version, arg1: Version) => {
 	return cmp2(arg0, arg1);
 } };
-export function hash2<__H>(self: Version, state: Hasher, drop0?: (value: __H) => void): undefined {
+export function hash2<__H>(self: Version, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	U8.Hash.hash(self.major, state);
 	U8.Hash.hash(self.minor, state);
 	return U8.Hash.hash(self.patch, state);
 }
-export const impl35 = { hash: <__H>(arg0: Version, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+export const impl35 = { hash: <__H>(arg0: Version, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash2(arg0, arg1, drop0);
 } };
 type Stability = "Experimental" | "Stable" | "Deprecated";
@@ -461,11 +475,11 @@ export const impl48 = { eq: (arg0: UserKey, arg1: UserKey) => {
 export function assertFieldsAreEq3(self: UserKey): undefined {
 	return;
 }
-export function hash3<__H>(self: UserKey, state: Hasher, drop0?: (value: __H) => void): undefined {
+export function hash3<__H>(self: UserKey, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	Str.Hash.hash(self.tenant, state);
 	return U32.Hash.hash(self.id, state);
 }
-export const impl50 = { hash: <__H>(arg0: UserKey, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+export const impl50 = { hash: <__H>(arg0: UserKey, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash3(arg0, arg1, drop0);
 } };
 type Settings = {
@@ -583,7 +597,15 @@ type VectorCollector = {};
 export function collectValues(values: number[]): number[] {
 	return Iter.collectVec(Iter.map(Vec.iter(values), (value: number): number => {
 		return I32.mul(value, 2, panicSite2);
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 export const impl65 = { collectValues: (arg0: number[]) => {
 	return collectValues(arg0);
@@ -762,7 +784,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let versions: Version[] = [
+	let versions: Version[] = Vec.made([
 		{
 			major: 2,
 			minor: 0,
@@ -778,14 +800,23 @@ export function main(): undefined {
 			minor: 10,
 			patch: 0
 		} satisfies Version
-	] satisfies Version[];
+	] satisfies Version[], {
+		size: 3,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "fixtures::program_types::Version",
+		identity: "34dbfa82e770e2d04454e0918fad21a7",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sort(versions, impl33, {
 		size: 3,
 		align: 1,
 		copy: true,
 		freeze: true,
 		name: "fixtures::program_types::Version",
-		identity: "34dbfa82e770e2d04454e0918fad21a7"
+		identity: "34dbfa82e770e2d04454e0918fad21a7",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const versionNames: BTreeMap<Version, string> = Iter.collectBTreeMap(Iter.zip(Iter.copied(Vec.iter(versions), (value: Version): Version => {
 		const copy: Version = value;
@@ -810,7 +841,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(fixtures::program_types::Version, &str)",
-		identity: "10b48615927facb3153154b6b6cd731c"
+		identity: "10b48615927facb3153154b6b6cd731c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
 	const args13: [Version[], BTreeMap<Version, string>] = [versions, versionNames] satisfies [Version[], BTreeMap<Version, string>];
@@ -841,11 +873,38 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	let stability: Stability[] = [
+	let stability: Stability[] = Vec.made([
 		("Deprecated" satisfies Stability) as Stability,
 		("Experimental" satisfies Stability) as Stability,
 		("Stable" satisfies Stability) as Stability
-	] satisfies Stability[];
+	] satisfies Stability[], {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 2n
+		},
+		copy: true,
+		freeze: true,
+		name: "fixtures::program_types::Stability",
+		identity: "a54091aab1fdb0520daa57641ec9e243",
+		discriminant: Discriminant.reader([
+			{
+				name: "Experimental",
+				value: 0
+			},
+			{
+				name: "Stable",
+				value: 1
+			},
+			{
+				name: "Deprecated",
+				value: 2
+			}
+		], Isize.Debug, Isize.Hash)
+	});
 	Vec.sort(stability, impl43, {
 		size: 1,
 		align: 1,
@@ -858,7 +917,21 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "fixtures::program_types::Stability",
-		identity: "a54091aab1fdb0520daa57641ec9e243"
+		identity: "a54091aab1fdb0520daa57641ec9e243",
+		discriminant: Discriminant.reader([
+			{
+				name: "Experimental",
+				value: 0
+			},
+			{
+				name: "Stable",
+				value: 1
+			},
+			{
+				name: "Deprecated",
+				value: 2
+			}
+		], Isize.Debug, Isize.Hash)
 	});
 	let v8!: Arguments;
 	const args15: [Stability[]] = [stability] satisfies [Stability[]];
@@ -891,7 +964,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::program_types::UserKey, &str)",
-		identity: "999db143b082669419505f047ef2592d"
+		identity: "999db143b082669419505f047ef2592d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<UserKey, string, RandomState>;
 	HashMap.insert(users, impl46.clone(key), "Ada");
 	const keys: HashSet<UserKey, RandomState> = HashSet.from([impl46.clone(key), {
@@ -909,7 +983,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::program_types::UserKey",
-		identity: "ab6a4064f54ec134963883ffb4ad5ac4"
+		identity: "ab6a4064f54ec134963883ffb4ad5ac4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v9!: Arguments;
 	const args17: [Option<string>, boolean, number] = [

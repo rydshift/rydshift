@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I32, I64, U8, U64, Usize, Bool, Str, Fmt, print, Vec, Option, RangeInclusive, Range, Iter, Location } from "@rydshift/mirror";
+import { I8, I32, I64, U8, U64, Usize, Bool, Str, Fmt, print, Vec, Option, RangeInclusive, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/inclusive_ranges.rs", 4, 35);
 const panicSite1 = Location.at("fixtures/src/inclusive_ranges.rs", 13, 22);
@@ -23,7 +23,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const all: number[] = Iter.collectVec(RangeInclusive.new(253, 255, U8));
+	const all: number[] = Iter.collectVec(RangeInclusive.new(253, 255, U8), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v2!: Arguments;
 	const args3: [number[]] = [all] satisfies [number[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -39,7 +47,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const backwards: number[] = Iter.collectVec(Iter.rev(RangeInclusive.new(-128, -126, I8)));
+	const backwards: number[] = Iter.collectVec(Iter.rev(RangeInclusive.new(-128, -126, I8)), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "i8",
+		identity: "07e35eb04f39eff3fc138e9e3f8f5322",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v3!: Arguments;
 	const args5: [number[]] = [backwards] satisfies [number[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(I8.Debug).fmt)] satisfies Argument[];
@@ -56,7 +72,15 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [number[]] = [Iter.collectVec(Iter.stepBy(RangeInclusive.new(0, 10, I32), 4))] satisfies [number[]];
+	const args7: [number[]] = [Iter.collectVec(Iter.stepBy(RangeInclusive.new(0, 10, I32), 4), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -232,7 +256,15 @@ export function main(): undefined {
 	]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [bigint[]] = [Iter.collectVec(RangeInclusive.new(U64.sub(18446744073709551615n, 1n, panicSite2), 18446744073709551615n, U64))] satisfies [bigint[]];
+	const args17: [bigint[]] = [Iter.collectVec(RangeInclusive.new(U64.sub(18446744073709551615n, 1n, panicSite2), 18446744073709551615n, U64), void 0, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [bigint[]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,

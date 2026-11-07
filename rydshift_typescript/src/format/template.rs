@@ -12,7 +12,6 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::fmt::FmtMethod;
-use crate::decisions::Formatting;
 
 /// Whether `placeholder` asks for nothing but its argument's `Display`.
 fn plain(placeholder: &Placeholder) -> bool {
@@ -140,7 +139,7 @@ impl<'a> TsCodegen<'_, 'a> {
         else {
             return false;
         };
-        if self.decided().formatting != Formatting::Template || !arguments_array(ty) {
+        if !self.templates() || !arguments_array(ty) {
             return false;
         }
         self.template_arguments

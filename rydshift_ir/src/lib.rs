@@ -36,6 +36,7 @@ pub mod adt;
 pub mod backend;
 pub mod body;
 pub mod call;
+pub mod capacity;
 pub mod coercion;
 pub mod constructor;
 pub mod crossing;
@@ -111,6 +112,11 @@ pub struct Program {
     pub panics: crate::translation::Panics,
     /// The back end's decisions that are the program's.
     pub chosen: decisions::Chosen,
+    /// Whether a crate of the program can read a `String`'s capacity, which a back end that
+    /// cannot carry one at no cost carries only then. The build decides it once it has
+    /// analysed every crate of the program.
+    #[serde(default)]
+    pub string_capacity: capacity::StringCapacity,
 }
 
 /// The family of the target a crate is compiled for, where what the standard library writes

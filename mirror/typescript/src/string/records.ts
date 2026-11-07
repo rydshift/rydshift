@@ -1,0 +1,26 @@
+import type { ToOwned } from "../borrow/cow.ts";
+import { compare } from "../str/str.ts";
+import { DebugStr, DisplayStr, HashStr } from "../str/records.ts";
+import type { Clone, Debug, Default, Display, FromStr, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
+import type { Result } from "../result/index.ts";
+import { ok } from "../result/result.ts";
+import { from, newString } from "./basics.ts";
+import { RustString } from "./rust-string.ts";
+
+export const PartialEqRustString = { eq: (left: RustString, right: RustString) => left.text === right.text } satisfies PartialEq<RustString>;
+/** `String == str` and `str == String`: by their text. */
+export const PartialEqStrRustString = { eq: (left: RustString, right: string) => left.text === right } satisfies PartialEq<RustString, string>;
+export const StrPartialEqRustString = { eq: (left: string, right: RustString) => left === right.text } satisfies PartialEq<string, RustString>;
+export const PartialOrdRustString = { partialCmp: (left: RustString, right: RustString) => compare(left.text, right.text) } satisfies PartialOrd<RustString>;
+export const OrdRustString = { cmp: (left: RustString, right: RustString) => compare(left.text, right.text) } satisfies Ord<RustString>;
+export const HashRustString = { hash: (value: RustString, state: Parameters<Hash<string>["hash"]>[1]) => HashStr.hash(value.text, state) } satisfies Hash<RustString>;
+export const CloneRustString = { clone: (value: RustString) => from(value.text) } satisfies Clone<RustString>;
+export const DefaultRustString = { default: newString } satisfies Default<RustString>;
+export const DisplayRustString = {
+	fmt: (value: RustString, formatter: Parameters<Display<string>["fmt"]>[1]) => DisplayStr.fmt(value.text, formatter),
+	specToString: (value: RustString) => from(value.text),
+} satisfies Display<RustString>;
+export const DebugRustString = { fmt: (value: RustString, formatter: Parameters<Debug<string>["fmt"]>[1]) => DebugStr.fmt(value.text, formatter) } satisfies Debug<RustString>;
+export function fromStr(value: string): Result<RustString, never> { return ok(from(value)); }
+export const FromStrRustString = { fromStr } satisfies FromStr<RustString, never>;
+export const ToOwnedStr = { toOwned: from } satisfies ToOwned<string, RustString>;

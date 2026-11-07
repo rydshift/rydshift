@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Bool, Fmt, print, Vec, Cmp, unwinding, continued, continueUnwinding, Option, Range, Rc, Weak, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Fmt, print, Vec, Cmp, unwinding, continued, continueUnwinding, Option, Range, Rc, Weak, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ArrayIter, MapIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/iterator_drops.rs", 18, 24);
 const panicSite1 = Location.at("fixtures/src/iterator_drops.rs", 30, 28);
@@ -60,7 +60,15 @@ export function drop(self: Noisy): undefined {
 function noisy(range: Range<number>): Noisy[] {
 	return Iter.collectVec(Iter.map(range, (argument0) => {
 		return { 0: argument0 };
-	}), dropGlue0);
+	}), dropGlue0, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::iterator_drops::Noisy",
+		identity: "17bf5e8b0bf9fa3373ff02cd50ed7510",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 export function main(): undefined {
 	print(Fmt.compose(["filter\n"], [], []));
@@ -90,7 +98,15 @@ export function main(): undefined {
 			}
 		}
 	}
-	const kept: Noisy[] = Iter.collectVec(Iter.filter(held, s, dropGlue0), dropGlue0);
+	const kept: Noisy[] = Iter.collectVec(Iter.filter(held, s, dropGlue0), dropGlue0, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::iterator_drops::Noisy",
+		identity: "17bf5e8b0bf9fa3373ff02cd50ed7510",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let live2 = true;
 	{
 		let unwound22 = false;
@@ -113,7 +129,15 @@ export function main(): undefined {
 			live2 = false;
 			dropGlue1(kept);
 			print(Fmt.compose(["skip and take\n"], [], []));
-			const middle: Noisy[] = Iter.collectVec(Iter.take(Iter.skip(Vec.intoIter(noisy(Range.new(10, 16)), dropGlue0), 2, dropGlue0), 2), dropGlue0);
+			const middle: Noisy[] = Iter.collectVec(Iter.take(Iter.skip(Vec.intoIter(noisy(Range.new(10, 16)), dropGlue0), 2, dropGlue0), 2), dropGlue0, {
+				size: 4,
+				align: 4,
+				copy: false,
+				freeze: true,
+				name: "fixtures::iterator_drops::Noisy",
+				identity: "17bf5e8b0bf9fa3373ff02cd50ed7510",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			let live3 = true;
 			{
 				let unwound21 = false;
@@ -338,7 +362,15 @@ export function main(): undefined {
 																return { 0: argument0 };
 															}), (item8: Noisy): boolean => {
 																return Cmp.ne(I32.PartialEq, item8[0], 1);
-															}, dropGlue0), dropGlue0);
+															}, dropGlue0), dropGlue0, {
+																size: 4,
+																align: 4,
+																copy: false,
+																freeze: true,
+																name: "fixtures::iterator_drops::Noisy",
+																identity: "17bf5e8b0bf9fa3373ff02cd50ed7510",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+															});
 															let live10 = true;
 															{
 																let unwound15 = false;
@@ -435,7 +467,15 @@ export function main(): undefined {
 																					live13 = false;
 																					dropGlue2(first);
 																					print(Fmt.compose(["step_by\n"], [], []));
-																					const stepped: Noisy[] = Iter.collectVec(Iter.stepBy(Vec.intoIter(noisy(Range.new(80, 86)), dropGlue0), 2, dropGlue0), dropGlue0);
+																					const stepped: Noisy[] = Iter.collectVec(Iter.stepBy(Vec.intoIter(noisy(Range.new(80, 86)), dropGlue0), 2, dropGlue0), dropGlue0, {
+																						size: 4,
+																						align: 4,
+																						copy: false,
+																						freeze: true,
+																						name: "fixtures::iterator_drops::Noisy",
+																						identity: "17bf5e8b0bf9fa3373ff02cd50ed7510",
+																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																					});
 																					let live14 = true;
 																					{
 																						let unwound12 = false;
@@ -484,7 +524,15 @@ export function main(): undefined {
 																									}
 																								}
 																							}
-																							const prefix: Noisy[] = Iter.collectVec(Iter.takeWhile(held4, s4, dropGlue0), dropGlue0);
+																							const prefix: Noisy[] = Iter.collectVec(Iter.takeWhile(held4, s4, dropGlue0), dropGlue0, {
+																								size: 4,
+																								align: 4,
+																								copy: false,
+																								freeze: true,
+																								name: "fixtures::iterator_drops::Noisy",
+																								identity: "17bf5e8b0bf9fa3373ff02cd50ed7510",
+																								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																							});
 																							let live16 = true;
 																							{
 																								let unwound11 = false;
@@ -513,7 +561,21 @@ export function main(): undefined {
 																										try {
 																											const clones: Rc<number>[] = Iter.collectVec(Iter.map(Range.new(0, 3), (_: number): Rc<number> => {
 																												return Rc.Clone<number>().clone(shared);
-																											}), dropGlue3);
+																											}), dropGlue3, {
+																												size: 8,
+																												align: 8,
+																												niche: {
+																													offset: 0,
+																													bytes: 8,
+																													start: 1n,
+																													end: 18446744073709551615n
+																												},
+																												copy: false,
+																												freeze: true,
+																												name: "alloc::rcs::rc::Rc<i32>",
+																												identity: "8e82a361439388aa821633b02acbab01",
+																												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																											});
 																											let live17 = true;
 																											{
 																												let unwound9 = false;

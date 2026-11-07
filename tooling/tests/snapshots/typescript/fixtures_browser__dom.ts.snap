@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_browser.std-locations.ts";
-import { Str, Fmt, Vec, some, ok, err, unwrapSome, panicLiteral, Option, Result, Iter, Browser } from "@rydshift/mirror";
+import { U8, Str, Fmt, Vec, some, ok, err, unwrapSome, panicLiteral, Option, Result, Discriminant, Iter, Browser } from "@rydshift/mirror";
 import type { Host } from "@rydshift/mirror";
 import { impl0 } from "./deps/rydshift-0.1.0/web.ts";
 import { dynInto } from "./deps/rydshift-0.1.0/web/host.ts";
@@ -82,7 +82,21 @@ export function texts(document: Host.Document, selectors: string): Result<string
 	const found: Host.NodeList = try_.value;
 	return ok(Iter.collectVec(Iter.map(Vec.iter(Browser.fromSequence(found.values())), (node: Host.Node): string => {
 		return Option.unwrapOr(node.textContent ?? null, "");
-	})));
+	}), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 }
 export function nearest(element: Host.Element, selectors: string): Result<Option<Host.Element>, SyntaxError> {
 	return Browser.attempt(() => {

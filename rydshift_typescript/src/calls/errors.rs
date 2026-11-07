@@ -23,11 +23,17 @@ impl<'a> TsCodegen<'_, 'a> {
             .nested
             .iter()
             .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Error));
-        let source = if let Some(pointed) = pointed
+        let source = if matches!(self_ty, Type::Std(StdType::IoError, _)) {
+            self.js.call(
+                self.runtime_member(super::super::runtime::RuntimeValue::Io, "source"),
+                [value()],
+            )
+        } else if let Some(pointed) = pointed
             && matches!(
                 self_ty,
                 Type::Reference { .. } | Type::Std(StdType::Box | StdType::Rc, _)
-            ) {
+            )
+        {
             // A reference is the error it borrows; a box or a shared pointer holds it.
             let target = if let Type::Reference { .. } = self_ty {
                 value()

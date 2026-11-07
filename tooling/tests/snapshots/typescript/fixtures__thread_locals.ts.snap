@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, U64, Usize, Fmt, print, LocalKey, Vec, unwinding, Result, Cell, RefCell, BorrowRef, AccessError, Location } from "@rydshift/mirror";
+import { U8, U32, U64, Usize, Fmt, print, LocalKey, Vec, unwinding, Result, Cell, RefCell, BorrowRef, AccessError, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/thread_locals.rs", 34, 28);
 const panicSite1 = Location.at("fixtures/src/thread_locals.rs", 39, 36);
@@ -61,7 +61,15 @@ function NAMES(): LocalKey<RefCell<number[]>> {
 		NAMESCell = { v: LocalKey.new((): RefCell<number[]> => {
 			let v!: RefCell<number[]>;
 			print(Fmt.compose(["NAMES is made\n"], [], []));
-			v = RefCell.new([1, 2] satisfies number[]);
+			v = RefCell.new(Vec.made([1, 2] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}));
 			return v;
 		}) };
 	}
@@ -87,7 +95,15 @@ function GUARDED(): LocalKey<RefCell<number[]>> {
 	if (GUARDEDCell === void 0) {
 		GUARDEDCell = { v: LocalKey.new((): RefCell<number[]> => {
 			let v!: RefCell<number[]>;
-			v = RefCell.new(Vec.new() satisfies number[]);
+			v = RefCell.new(Vec.made(Vec.new(), {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) satisfies number[]);
 			return v;
 		}) };
 	}
@@ -352,7 +368,15 @@ export function main(): undefined {
 	}]);
 	print(v13);
 	let v14!: Arguments;
-	const args27: [number[]] = [LocalKey.replaceRefCell(NAMES(), [9] satisfies number[])] satisfies [number[]];
+	const args27: [number[]] = [LocalKey.replaceRefCell(NAMES(), Vec.made([9] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [number[]];
 	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["names replaced ", "\n"], args28, [{
 		arg: 0,
@@ -367,7 +391,15 @@ export function main(): undefined {
 	}]);
 	print(v14);
 	let v15!: Arguments;
-	const args29: [number[]] = [LocalKey.takeRefCell(NAMES(), Vec.Default<number>())] satisfies [number[]];
+	const args29: [number[]] = [LocalKey.takeRefCell(NAMES(), Vec.Default<number>({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [number[]];
 	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["names taken ", "\n"], args30, [{
 		arg: 0,
@@ -381,7 +413,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v15);
-	LocalKey.setRefCell(NAMES(), [4, 5] satisfies number[]);
+	LocalKey.setRefCell(NAMES(), Vec.made([4, 5] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 	LocalKey.withBorrow(NAMES(), (names4: number[]): undefined => {
 		let v16!: Arguments;
 		const args31: [number[]] = [names4] satisfies [number[]];

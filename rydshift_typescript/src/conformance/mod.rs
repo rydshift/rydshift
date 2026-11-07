@@ -11,6 +11,7 @@ mod run;
 use std::path::Path;
 use std::process::ExitCode;
 
+use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::plugin::conformance::{
     Arguments, CheckReport, Conformance, Description, EntryNames, Layout, PanicLocations, Strategy,
     StrategyRun, answer,
@@ -43,6 +44,8 @@ fn description() -> Description {
                 settings: "[translation]\nholding = \"bigint\"\n".to_owned(),
                 options: Vec::new(),
                 run: StrategyRun::Run,
+                // Strings held as objects too, which carry their capacity.
+                string_capacity: StringCapacity::Observed,
             },
             // Modules that name one another by the `.js` files they are compiled to, which Deno
             // finds only with sloppy imports, and the runtime by a name of the program's.
@@ -56,6 +59,7 @@ fn description() -> Description {
                     format!("{}rydshift-runtime", packages::RUNTIME_AS),
                 ],
                 run: StrategyRun::Run,
+                string_capacity: StringCapacity::Unobserved,
             },
         ],
         identity: true,

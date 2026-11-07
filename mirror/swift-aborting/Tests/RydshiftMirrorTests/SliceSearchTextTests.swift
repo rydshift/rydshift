@@ -108,8 +108,8 @@ func noteDrop(_ value: Noted) {
 }
 
 @Test(.stdLocations) func discriminantsAndPollsAreWrittenAsTheirDerivesWriteThem() throws {
-    #expect(try debugged(Discriminant(Swift.Int(2)), Discriminant<Swift.Int>.Debug.self) == "Discriminant(2)")
-    #expect(Discriminant<Swift.Int>.PartialEq.eq(Discriminant(1), Discriminant(1), at: testPanicLocation))
+    #expect(try debugged(Discriminant(Swift.Int(2)), Discriminant.Debug.self) == "Discriminant(2)")
+    #expect(Discriminant.PartialEq.eq(Discriminant(1), Discriminant(1), at: testPanicLocation))
     typealias Polled = Poll<Int32>
     #expect(try debugged(.ready(3), Polled.Debug<Integer<Int32>.Debug>.self) == "Ready(3)")
     #expect(try debugged(.pending, Polled.Debug<Integer<Int32>.Debug>.self) == "Pending")

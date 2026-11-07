@@ -19,6 +19,7 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::Error) => Some(TraitRecordMember::Error.as_str().to_string()),
             TraitId::Std(StdTrait::Future) => Some(TraitRecordMember::Future.as_str().to_string()),
             TraitId::Std(StdTrait::Any) => Some(TraitRecordMember::Any.as_str().to_string()),
+            TraitId::Std(StdTrait::Hasher) => Some(TraitRecordMember::Hasher.as_str().to_string()),
             TraitId::Std(
                 StdTrait::Clone
                 | StdTrait::Copy
@@ -27,7 +28,6 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::PartialOrd
                 | StdTrait::Ord
                 | StdTrait::Hash
-                | StdTrait::Hasher
                 | StdTrait::FmtWrite
                 | StdTrait::BuildHasher
                 | StdTrait::Default
@@ -97,6 +97,7 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::PartialOrd) => TraitRecordMember::PartialOrd.as_str(),
             TraitId::Std(StdTrait::Ord) => TraitRecordMember::Ord.as_str(),
             TraitId::Std(StdTrait::Hash) => TraitRecordMember::Hash.as_str(),
+            TraitId::Std(StdTrait::Hasher) => TraitRecordMember::Hasher.as_str(),
             TraitId::Std(StdTrait::BuildHasher) => TraitRecordMember::BuildHasher.as_str(),
             TraitId::Std(StdTrait::Deref) => TraitRecordMember::Deref.as_str(),
             TraitId::Std(StdTrait::Index) => TraitRecordMember::Index.as_str(),
@@ -109,7 +110,6 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::ExactSizeIterator) => IteratorSupertrait::ExactSize.as_str(),
             TraitId::Std(
                 StdTrait::Eq
-                | StdTrait::Hasher
                 | StdTrait::StructuralPartialEq
                 | StdTrait::TrivialClone
                 | StdTrait::Sized

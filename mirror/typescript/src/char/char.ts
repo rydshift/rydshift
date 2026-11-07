@@ -31,6 +31,7 @@ import {
 } from "./unicode.ts";
 import { of } from "../iter/sources.ts";
 import { failed, pad as padFormatter, writeChar as writeCharFormatter, writeStrFormatter } from "../fmt/fmt.ts";
+import { fromChar as rustStringFromChar } from "../string/basics.ts";
 import { writeU32 as writeU32Hasher } from "../hash/hash.ts";
 
 export function codePoint(character: string): number {
@@ -203,6 +204,7 @@ export const DisplayChar = {
 			formatter.spec.width === null && formatter.spec.precision === null
 				? writeCharFormatter(formatter, value)
 				: padFormatter(formatter, value),
+		specToString: rustStringFromChar,
 	} satisfies Display<string>;
 
 /** Between single quotes: the `char` by `write_char` where it needs no escape, its escape by `write_str` otherwise, as Rust's `EscapeDebug` writes them. */

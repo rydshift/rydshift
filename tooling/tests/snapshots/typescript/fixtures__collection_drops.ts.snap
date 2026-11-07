@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Usize, Str, Fmt, print, Vec, Mem, some, unwinding, continued, continueUnwinding, Option, Range, ref, RefRecord, Rc, RangeFull, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter } from "@rydshift/mirror";
+import { U8, Usize, Str, Fmt, print, Vec, Mem, some, unwinding, continued, continueUnwinding, Option, Range, ref, RefRecord, Rc, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Hasher, RandomState, ArrayIter, SpliceIter, FilterIter, TakeIter, SkipIter } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -109,10 +109,10 @@ export const impl1 = { fmt: (arg0: Noisy, arg1: Formatter) => {
 export function assertFieldsAreEq(self: Noisy): undefined {
 	return;
 }
-export function hash<__H>(self: Noisy, state: Hasher, drop0?: (value: __H) => void): undefined {
+export function hash<__H>(self: Noisy, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	return Str.Hash.hash(self[0], state);
 }
-export const impl3 = { hash: <__H>(arg0: Noisy, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+export const impl3 = { hash: <__H>(arg0: Noisy, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
 export function cmp(self: Noisy, other: Noisy): OrderingType {
@@ -195,7 +195,21 @@ export function main(): undefined {
 			}
 		}
 	}
-	let values: Noisy[] = [held, s] satisfies Noisy[];
+	let values: Noisy[] = Vec.made([held, s] satisfies Noisy[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::collection_drops::Noisy",
+		identity: "93062751bd64870a0ce1ca60f3168a42",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound86 = false;
 		try {
@@ -252,11 +266,25 @@ export function main(): undefined {
 					}
 				}
 			}
-			let values2: Noisy[] = [
+			let values2: Noisy[] = Vec.made([
 				held3,
 				s4,
 				s5
-			] satisfies Noisy[];
+			] satisfies Noisy[], {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::collection_drops::Noisy",
+				identity: "93062751bd64870a0ce1ca60f3168a42",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			{
 				let unwound85 = false;
 				try {
@@ -287,7 +315,21 @@ export function main(): undefined {
 							}
 						}
 					}
-					let values3: Noisy[] = [held4, s7] satisfies Noisy[];
+					let values3: Noisy[] = Vec.made([held4, s7] satisfies Noisy[], {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: false,
+						freeze: true,
+						name: "fixtures::collection_drops::Noisy",
+						identity: "93062751bd64870a0ce1ca60f3168a42",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
 					{
 						let unwound84 = false;
 						try {
@@ -320,7 +362,21 @@ export function main(): undefined {
 									}
 								}
 							}
-							let values4: Noisy[] = [held5, s9] satisfies Noisy[];
+							let values4: Noisy[] = Vec.made([held5, s9] satisfies Noisy[], {
+								size: 16,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 1n,
+									end: 18446744073709551615n
+								},
+								copy: false,
+								freeze: true,
+								name: "fixtures::collection_drops::Noisy",
+								identity: "93062751bd64870a0ce1ca60f3168a42",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
 							{
 								let unwound83 = false;
 								try {
@@ -379,11 +435,25 @@ export function main(): undefined {
 											}
 										}
 									}
-									let values5: Noisy[] = [
+									let values5: Noisy[] = Vec.made([
 										held7,
 										s12,
 										s13
-									] satisfies Noisy[];
+									] satisfies Noisy[], {
+										size: 16,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 1n,
+											end: 18446744073709551615n
+										},
+										copy: false,
+										freeze: true,
+										name: "fixtures::collection_drops::Noisy",
+										identity: "93062751bd64870a0ce1ca60f3168a42",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									});
 									{
 										let unwound82 = false;
 										try {
@@ -440,11 +510,25 @@ export function main(): undefined {
 													}
 												}
 											}
-											let values6: Noisy[] = [
+											let values6: Noisy[] = Vec.made([
 												held9,
 												s16,
 												s17
-											] satisfies Noisy[];
+											] satisfies Noisy[], {
+												size: 16,
+												align: 8,
+												niche: {
+													offset: 0,
+													bytes: 8,
+													start: 1n,
+													end: 18446744073709551615n
+												},
+												copy: false,
+												freeze: true,
+												name: "fixtures::collection_drops::Noisy",
+												identity: "93062751bd64870a0ce1ca60f3168a42",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											});
 											{
 												let unwound81 = false;
 												try {
@@ -477,7 +561,21 @@ export function main(): undefined {
 															}
 														}
 													}
-													let values7: Noisy[] = [held10, s19] satisfies Noisy[];
+													let values7: Noisy[] = Vec.made([held10, s19] satisfies Noisy[], {
+														size: 16,
+														align: 8,
+														niche: {
+															offset: 0,
+															bytes: 8,
+															start: 1n,
+															end: 18446744073709551615n
+														},
+														copy: false,
+														freeze: true,
+														name: "fixtures::collection_drops::Noisy",
+														identity: "93062751bd64870a0ce1ca60f3168a42",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													});
 													{
 														let unwound80 = false;
 														try {
@@ -508,7 +606,21 @@ export function main(): undefined {
 																	}
 																}
 															}
-															let values8: Noisy[] = [held11, s21] satisfies Noisy[];
+															let values8: Noisy[] = Vec.made([held11, s21] satisfies Noisy[], {
+																size: 16,
+																align: 8,
+																niche: {
+																	offset: 0,
+																	bytes: 8,
+																	start: 1n,
+																	end: 18446744073709551615n
+																},
+																copy: false,
+																freeze: true,
+																name: "fixtures::collection_drops::Noisy",
+																identity: "93062751bd64870a0ce1ca60f3168a42",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+															});
 															{
 																let unwound79 = false;
 																try {
@@ -567,11 +679,25 @@ export function main(): undefined {
 																			}
 																		}
 																	}
-																	let values9: Noisy[] = [
+																	let values9: Noisy[] = Vec.made([
 																		held13,
 																		s24,
 																		s25
-																	] satisfies Noisy[];
+																	] satisfies Noisy[], {
+																		size: 16,
+																		align: 8,
+																		niche: {
+																			offset: 0,
+																			bytes: 8,
+																			start: 1n,
+																			end: 18446744073709551615n
+																		},
+																		copy: false,
+																		freeze: true,
+																		name: "fixtures::collection_drops::Noisy",
+																		identity: "93062751bd64870a0ce1ca60f3168a42",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	});
 																	{
 																		let unwound15 = false;
 																		try {
@@ -657,11 +783,25 @@ export function main(): undefined {
 																			}
 																		}
 																	}
-																	let values10: Noisy[] = [
+																	let values10: Noisy[] = Vec.made([
 																		held15,
 																		s28,
 																		s29
-																	] satisfies Noisy[];
+																	] satisfies Noisy[], {
+																		size: 16,
+																		align: 8,
+																		niche: {
+																			offset: 0,
+																			bytes: 8,
+																			start: 1n,
+																			end: 18446744073709551615n
+																		},
+																		copy: false,
+																		freeze: true,
+																		name: "fixtures::collection_drops::Noisy",
+																		identity: "93062751bd64870a0ce1ca60f3168a42",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	});
 																	{
 																		let unwound19 = false;
 																		try {
@@ -720,7 +860,21 @@ export function main(): undefined {
 																			}
 																		}
 																	}
-																	let deque: VecDeque<Noisy> = VecDeque.from([held16, s31] satisfies Noisy[]);
+																	let deque: VecDeque<Noisy> = VecDeque.from([held16, s31] satisfies Noisy[], {
+																		size: 16,
+																		align: 8,
+																		niche: {
+																			offset: 0,
+																			bytes: 8,
+																			start: 1n,
+																			end: 18446744073709551615n
+																		},
+																		copy: false,
+																		freeze: true,
+																		name: "fixtures::collection_drops::Noisy",
+																		identity: "93062751bd64870a0ce1ca60f3168a42",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	});
 																	{
 																		let unwound78 = false;
 																		try {
@@ -750,7 +904,21 @@ export function main(): undefined {
 																					}
 																				}
 																			}
-																			let deque2: VecDeque<Noisy> = VecDeque.from([held17, s32] satisfies Noisy[]);
+																			let deque2: VecDeque<Noisy> = VecDeque.from([held17, s32] satisfies Noisy[], {
+																				size: 16,
+																				align: 8,
+																				niche: {
+																					offset: 0,
+																					bytes: 8,
+																					start: 1n,
+																					end: 18446744073709551615n
+																				},
+																				copy: false,
+																				freeze: true,
+																				name: "fixtures::collection_drops::Noisy",
+																				identity: "93062751bd64870a0ce1ca60f3168a42",
+																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																			});
 																			{
 																				let unwound77 = false;
 																				try {
@@ -780,7 +948,21 @@ export function main(): undefined {
 																							}
 																						}
 																					}
-																					let deque3: VecDeque<Noisy> = VecDeque.from([held18, s33] satisfies Noisy[]);
+																					let deque3: VecDeque<Noisy> = VecDeque.from([held18, s33] satisfies Noisy[], {
+																						size: 16,
+																						align: 8,
+																						niche: {
+																							offset: 0,
+																							bytes: 8,
+																							start: 1n,
+																							end: 18446744073709551615n
+																						},
+																						copy: false,
+																						freeze: true,
+																						name: "fixtures::collection_drops::Noisy",
+																						identity: "93062751bd64870a0ce1ca60f3168a42",
+																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																					});
 																					{
 																						let unwound76 = false;
 																						try {
@@ -812,7 +994,21 @@ export function main(): undefined {
 																									}
 																								}
 																							}
-																							let deque4: VecDeque<Noisy> = VecDeque.from([held19, s34] satisfies Noisy[]);
+																							let deque4: VecDeque<Noisy> = VecDeque.from([held19, s34] satisfies Noisy[], {
+																								size: 16,
+																								align: 8,
+																								niche: {
+																									offset: 0,
+																									bytes: 8,
+																									start: 1n,
+																									end: 18446744073709551615n
+																								},
+																								copy: false,
+																								freeze: true,
+																								name: "fixtures::collection_drops::Noisy",
+																								identity: "93062751bd64870a0ce1ca60f3168a42",
+																								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																							});
 																							{
 																								let unwound25 = false;
 																								try {
@@ -859,7 +1055,8 @@ export function main(): undefined {
 																								copy: false,
 																								freeze: true,
 																								name: "(fixtures::collection_drops::Noisy, fixtures::collection_drops::Noisy)",
-																								identity: "38936e41f1ef7b6012cce5e03031616e"
+																								identity: "38936e41f1ef7b6012cce5e03031616e",
+																								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																							}, HashMap.WIDE) satisfies HashMap<Noisy, Noisy, RandomState>;
 																							{
 																								let unwound75 = false;
@@ -961,7 +1158,8 @@ export function main(): undefined {
 																										copy: false,
 																										freeze: true,
 																										name: "(fixtures::collection_drops::Noisy, fixtures::collection_drops::Noisy)",
-																										identity: "38936e41f1ef7b6012cce5e03031616e"
+																										identity: "38936e41f1ef7b6012cce5e03031616e",
+																										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																									}, HashMap.WIDE) satisfies HashMap<Noisy, Noisy, RandomState>;
 																									{
 																										let unwound74 = false;
@@ -1270,7 +1468,8 @@ export function main(): undefined {
 																																				copy: false,
 																																				freeze: true,
 																																				name: "fixtures::collection_drops::Noisy",
-																																				identity: "93062751bd64870a0ce1ca60f3168a42"
+																																				identity: "93062751bd64870a0ce1ca60f3168a42",
+																																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																																			}, HashMap.WIDE) satisfies HashSet<Noisy, RandomState>;
 																																			{
 																																				let unwound69 = false;
@@ -1332,7 +1531,8 @@ export function main(): undefined {
 																																								copy: false,
 																																								freeze: true,
 																																								name: "fixtures::collection_drops::Noisy",
-																																								identity: "93062751bd64870a0ce1ca60f3168a42"
+																																								identity: "93062751bd64870a0ce1ca60f3168a42",
+																																								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																																							}, dropGlue0);
 																																							{
 																																								let unwound67 = false;
@@ -1349,7 +1549,8 @@ export function main(): undefined {
 																																										copy: false,
 																																										freeze: true,
 																																										name: "fixtures::collection_drops::Noisy",
-																																										identity: "93062751bd64870a0ce1ca60f3168a42"
+																																										identity: "93062751bd64870a0ce1ca60f3168a42",
+																																										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																																									}, dropGlue0);
 																																									{
 																																										let unwound66 = false;
@@ -1380,7 +1581,21 @@ export function main(): undefined {
 																																													}
 																																												}
 																																											}
-																																											let heap: BinaryHeap<Noisy> = BinaryHeap.from([held28, s51] satisfies Noisy[], impl7, dropGlue0);
+																																											let heap: BinaryHeap<Noisy> = BinaryHeap.from([held28, s51] satisfies Noisy[], impl7, {
+																																												size: 16,
+																																												align: 8,
+																																												niche: {
+																																													offset: 0,
+																																													bytes: 8,
+																																													start: 1n,
+																																													end: 18446744073709551615n
+																																												},
+																																												copy: false,
+																																												freeze: true,
+																																												name: "fixtures::collection_drops::Noisy",
+																																												identity: "93062751bd64870a0ce1ca60f3168a42",
+																																												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																																											}, dropGlue0);
 																																											{
 																																												let unwound65 = false;
 																																												try {
@@ -1414,7 +1629,21 @@ export function main(): undefined {
 																																															}
 																																														}
 																																													}
-																																													let heap2: BinaryHeap<Noisy> = BinaryHeap.from([held29, s52] satisfies Noisy[], impl7, dropGlue0);
+																																													let heap2: BinaryHeap<Noisy> = BinaryHeap.from([held29, s52] satisfies Noisy[], impl7, {
+																																														size: 16,
+																																														align: 8,
+																																														niche: {
+																																															offset: 0,
+																																															bytes: 8,
+																																															start: 1n,
+																																															end: 18446744073709551615n
+																																														},
+																																														copy: false,
+																																														freeze: true,
+																																														name: "fixtures::collection_drops::Noisy",
+																																														identity: "93062751bd64870a0ce1ca60f3168a42",
+																																														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																																													}, dropGlue0);
 																																													{
 																																														let unwound43 = false;
 																																														try {
@@ -1540,11 +1769,25 @@ export function main(): undefined {
 																																																							}
 																																																						}
 																																																					}
-																																																					let iterator: ArrayIter<Noisy> = Vec.intoIter([
+																																																					let iterator: ArrayIter<Noisy> = Vec.intoIter(Vec.made([
 																																																						held31,
 																																																						s54,
 																																																						s55
-																																																					] satisfies Noisy[], dropGlue0);
+																																																					] satisfies Noisy[], {
+																																																						size: 16,
+																																																						align: 8,
+																																																						niche: {
+																																																							offset: 0,
+																																																							bytes: 8,
+																																																							start: 1n,
+																																																							end: 18446744073709551615n
+																																																						},
+																																																						copy: false,
+																																																						freeze: true,
+																																																						name: "fixtures::collection_drops::Noisy",
+																																																						identity: "93062751bd64870a0ce1ca60f3168a42",
+																																																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																																																					}), dropGlue0);
 																																																					{
 																																																						let unwound46 = false;
 																																																						try {
@@ -1614,11 +1857,25 @@ export function main(): undefined {
 																																																							}
 																																																						}
 																																																					}
-																																																					let iterator2: SkipIter<Noisy> = Iter.skip(Vec.intoIter([
+																																																					let iterator2: SkipIter<Noisy> = Iter.skip(Vec.intoIter(Vec.made([
 																																																						held33,
 																																																						s58,
 																																																						s59
-																																																					] satisfies Noisy[], dropGlue0), 2, dropGlue0);
+																																																					] satisfies Noisy[], {
+																																																						size: 16,
+																																																						align: 8,
+																																																						niche: {
+																																																							offset: 0,
+																																																							bytes: 8,
+																																																							start: 1n,
+																																																							end: 18446744073709551615n
+																																																						},
+																																																						copy: false,
+																																																						freeze: true,
+																																																						name: "fixtures::collection_drops::Noisy",
+																																																						identity: "93062751bd64870a0ce1ca60f3168a42",
+																																																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																																																					}), dropGlue0), 2, dropGlue0);
 																																																					{
 																																																						let unwound49 = false;
 																																																						try {
@@ -1688,11 +1945,25 @@ export function main(): undefined {
 																																																							}
 																																																						}
 																																																					}
-																																																					const held36: ArrayIter<Noisy> = Vec.intoIter([
+																																																					const held36: ArrayIter<Noisy> = Vec.intoIter(Vec.made([
 																																																						held35,
 																																																						s62,
 																																																						s63
-																																																					] satisfies Noisy[], dropGlue0);
+																																																					] satisfies Noisy[], {
+																																																						size: 16,
+																																																						align: 8,
+																																																						niche: {
+																																																							offset: 0,
+																																																							bytes: 8,
+																																																							start: 1n,
+																																																							end: 18446744073709551615n
+																																																						},
+																																																						copy: false,
+																																																						freeze: true,
+																																																						name: "fixtures::collection_drops::Noisy",
+																																																						identity: "93062751bd64870a0ce1ca60f3168a42",
+																																																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																																																					}), dropGlue0);
 																																																					let s65!: (arg0: Noisy) => boolean;
 																																																					let live37 = true;
 																																																					{
@@ -1788,11 +2059,25 @@ export function main(): undefined {
 																																																							}
 																																																						}
 																																																					}
-																																																					let iterator4: TakeIter<Noisy> = Iter.take(Vec.intoIter([
+																																																					let iterator4: TakeIter<Noisy> = Iter.take(Vec.intoIter(Vec.made([
 																																																						held38,
 																																																						s67,
 																																																						s68
-																																																					] satisfies Noisy[], dropGlue0), 1);
+																																																					] satisfies Noisy[], {
+																																																						size: 16,
+																																																						align: 8,
+																																																						niche: {
+																																																							offset: 0,
+																																																							bytes: 8,
+																																																							start: 1n,
+																																																							end: 18446744073709551615n
+																																																						},
+																																																						copy: false,
+																																																						freeze: true,
+																																																						name: "fixtures::collection_drops::Noisy",
+																																																						identity: "93062751bd64870a0ce1ca60f3168a42",
+																																																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																																																					}), dropGlue0), 1);
 																																																					{
 																																																						let unwound56 = false;
 																																																						try {
@@ -1866,11 +2151,25 @@ export function main(): undefined {
 																																																									}
 																																																								}
 																																																							}
-																																																							let counts: Rc<number>[] = [
+																																																							let counts: Rc<number>[] = Vec.made([
 																																																								held40,
 																																																								s71,
 																																																								s72
-																																																							] satisfies Rc<number>[];
+																																																							] satisfies Rc<number>[], {
+																																																								size: 8,
+																																																								align: 8,
+																																																								niche: {
+																																																									offset: 0,
+																																																									bytes: 8,
+																																																									start: 1n,
+																																																									end: 18446744073709551615n
+																																																								},
+																																																								copy: false,
+																																																								freeze: true,
+																																																								name: "alloc::rcs::rc::Rc<i32>",
+																																																								identity: "8e82a361439388aa821633b02acbab01",
+																																																								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																																																							});
 																																																							{
 																																																								let unwound59 = false;
 																																																								try {

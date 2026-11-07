@@ -2,7 +2,7 @@
 //! patterns that take them apart.
 
 use rydshift_ir::body::MoveSite;
-use rydshift_ir::constructor::{MemoryOrdering, StdConstructor, TaggedVariant};
+use rydshift_ir::constructor::{IoErrorKind, MemoryOrdering, StdConstructor, TaggedVariant};
 use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::std_item::collection::CollectionKind;
@@ -127,6 +127,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .value()
                     .member(memory_ordering_case(*ordering)),
             ),
+            StdConstructor::IoErrorKind(kind) => Some(error_kind(*kind)),
         }
     }
 
@@ -270,6 +271,15 @@ impl<'ir> Lowering<'ir, '_> {
                 None,
                 None,
             ),
+            StdConstructor::IoErrorKind(kind) => (
+                Some(SwiftExpression::Binary {
+                    operator: "==",
+                    lhs: Box::new(place),
+                    rhs: Box::new(error_kind(*kind)),
+                }),
+                None,
+                None,
+            ),
             StdConstructor::AssertEq | StdConstructor::AssertNe | StdConstructor::AssertMatch => {
                 return self
                     .module
@@ -385,7 +395,16 @@ fn ordering_case(constructor: &StdConstructor) -> Option<&'static str> {
         | StdConstructor::Tagged(_)
         | StdConstructor::EntryOccupied(_)
         | StdConstructor::EntryVacant(_)
-        | StdConstructor::AtomicOrdering(_) => None,
+        | StdConstructor::AtomicOrdering(_)
+        | StdConstructor::IoErrorKind(_) => None,
+    }
+}
+
+/// An `io::ErrorKind`, held by the name Rust writes for it.
+fn error_kind(kind: IoErrorKind) -> SwiftExpression {
+    SwiftExpression::Typed {
+        literal: crate::swift::Literal::String(kind.name().to_owned()),
+        ty: crate::swift::Type::named("Swift", &["String"]),
     }
 }
 

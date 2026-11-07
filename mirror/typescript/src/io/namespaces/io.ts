@@ -7,3 +7,6 @@ export {
 	exit,
 	abort,
 } from "../io.ts";
+export {
+	Debug, Display, Error, ErrorKindDebug, ErrorKindDisplay, fromKind, getRef, intoInner, kind, newError, other, source,
+} from "../error.ts";

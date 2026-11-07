@@ -9,6 +9,7 @@ use rustc_hir::def_id::LOCAL_CRATE;
 use rustc_interface::interface::Compiler;
 use rustc_middle::ty::TyCtxt;
 use rydshift_ir::Origin;
+use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::manifest::{Manifest, Unit};
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::link::{ItemPath, PackageId};
@@ -36,6 +37,9 @@ pub(super) enum Role {
         reach: Option<PathBuf>,
         /// What the build is told of the crate when it packages it to publish.
         packaging: Option<Packaging>,
+        /// What the build decided of strings' capacity for the whole program, where it analyses
+        /// the package again because one crate of it reads one that another could not see.
+        string_capacity: Option<StringCapacity>,
     },
     /// A crate the package depends on. Its IR is kept for the crates that link it, and what
     /// they reach of it is generated once the build has analysed them, at `origin`.
@@ -156,6 +160,7 @@ impl Callbacks {
                 manifests,
                 reach,
                 packaging,
+                string_capacity,
                 ..
             } => {
                 let reached = resolved.reached_dependencies();
@@ -178,7 +183,14 @@ impl Callbacks {
                         },
                     )
                 });
-                let generation = generate(tcx, resolved, &self.back_end, out, manifests.as_deref());
+                let generation = generate(
+                    tcx,
+                    resolved,
+                    &self.back_end,
+                    out,
+                    manifests.as_deref(),
+                    *string_capacity,
+                );
                 self.failed |= generation.failed;
                 if let Some(reach) = reach {
                     let unit = match tcx.entry_fn(()) {
@@ -190,6 +202,7 @@ impl Callbacks {
                         unit,
                         symbols: reached,
                         island_file: generation.island_file.clone(),
+                        string_capacity: generation.string_capacity,
                     };
                     write_reach(reach, local_crate_key(tcx), &crate_reach)
                         .map_err(|message| format!("rydshift: {message}"))?;
@@ -215,6 +228,7 @@ struct Generation {
     files: Vec<PathBuf>,
     island_file: Option<PathBuf>,
     failed: bool,
+    string_capacity: StringCapacity,
 }
 
 /// Generates a crate of the package into `out`, and keeps how its island is built.
@@ -224,15 +238,18 @@ fn generate(
     backend: &Plugin,
     out: &Path,
     manifests: Option<&Path>,
+    program: Option<StringCapacity>,
 ) -> Generation {
-    let generated = resolved.generate(backend);
+    let generated = resolved.generate(backend, program);
     let island_file = generated.island_file.clone();
+    let string_capacity = generated.string_capacity;
     // A crate that could not be generated is not written: what was would be part of a program.
     if generated.failure.is_some() {
         return Generation {
             files: Vec::new(),
             island_file,
             failed: true,
+            string_capacity,
         };
     }
     let mut failed = false;
@@ -245,6 +262,7 @@ fn generate(
             files: Vec::new(),
             island_file,
             failed: true,
+            string_capacity,
         };
     }
     let mut files = Vec::with_capacity(generated.files.len());
@@ -270,6 +288,7 @@ fn generate(
         files,
         island_file,
         failed,
+        string_capacity,
     }
 }
 

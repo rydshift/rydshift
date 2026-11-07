@@ -30,7 +30,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ExpressionKind::Constant {
                     read: ConstantRead::Shared | ConstantRead::Copied,
                     ..
-                }
+                } | ExpressionKind::Temporary { .. }
             ),
             Some(PlaceStep::Local(local)) => self
                 .body

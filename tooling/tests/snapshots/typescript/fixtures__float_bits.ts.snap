@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, U64, F32, F64, Bool, Fmt, print, Vec, Cmp, Ordering } from "@rydshift/mirror";
+import { U8, U32, U64, F32, F64, Bool, Fmt, print, Vec, Cmp, Ordering, Discriminant } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType } from "@rydshift/mirror";
 export function main(): undefined {
 	let v!: Arguments;
@@ -109,14 +109,22 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	let values: number[] = [
+	let values: number[] = Vec.made([
 		1,
 		-0,
 		0,
 		Number.POSITIVE_INFINITY,
 		-1.5,
 		-Infinity
-	] satisfies number[];
+	] satisfies number[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "f64",
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sortBy(values, (argument0_: number, argument1_: number): OrderingType => {
 		return F64.totalCmp(argument0_, argument1_);
 	}, {
@@ -125,7 +133,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf"
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v6!: Arguments;
 	const args11: [number[]] = [values] satisfies [number[]];

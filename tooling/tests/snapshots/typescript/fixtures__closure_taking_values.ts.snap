@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, Str, Fmt, Closure, print, Vec, Cmp, unwinding, Range, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, Str, Fmt, Closure, print, Vec, Cmp, unwinding, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ArrayIter, Glue } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/closure_taking_values.rs", 68, 44);
 const panicSite1 = Location.at("fixtures/src/closure_taking_values.rs", 73, 5);
@@ -391,11 +391,19 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v7);
-			const numbers: Numbers = { 0: [
+			const numbers: Numbers = { 0: Vec.made([
 				1,
 				2,
 				3
-			] satisfies number[] } satisfies Numbers;
+			] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) } satisfies Numbers;
 			const summed3: (arg0: Numbers, arg1: (arg0: number) => number) => number = (argument0: Numbers, argument1: (arg0: number) => number): number => {
 				return impl2.summed(argument0, argument1);
 			};
@@ -456,11 +464,19 @@ export function main(): undefined {
 					}]);
 					print(v10);
 					let v11!: Arguments;
-					const args21: [number] = [throughBound<Doubled>({ 0: [
+					const args21: [number] = [throughBound<Doubled>({ 0: Vec.made([
 						1,
 						2,
 						3
-					] satisfies number[] } satisfies Doubled, impl3)] satisfies [number];
+					] satisfies number[], {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "u32",
+						identity: "79f19461b401588885a89e43144b08f1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}) } satisfies Doubled, impl3)] satisfies [number];
 					const args22: Argument[] = [Fmt.arg(args21[0], U32.Display.fmt)] satisfies Argument[];
 					v11 = Fmt.compose(["", "\n"], args22, [{
 						arg: 0,
@@ -498,7 +514,15 @@ export function main(): undefined {
 						return impl3.summed(argument0, argument1, (value: (arg0: number) => number): void => {
 							Closure.drop(value);
 						});
-					}, { 0: [4, 5] satisfies number[] } satisfies Doubled)] satisfies [number];
+					}, { 0: Vec.made([4, 5] satisfies number[], {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "u32",
+						identity: "79f19461b401588885a89e43144b08f1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}) } satisfies Doubled)] satisfies [number];
 					const args26: Argument[] = [Fmt.arg(args25[0], U32.Display.fmt)] satisfies Argument[];
 					v13 = Fmt.compose(["", "\n"], args26, [{
 						arg: 0,

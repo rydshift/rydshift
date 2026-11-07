@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, ref, deref, Discriminant, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_async.rs", 30, 13);
 const panicSite1 = Location.at("fixtures/src/program_async.rs", 61, 17);
@@ -654,7 +654,7 @@ function runAll<T>(futures: Dyn<{
 		try {
 			const waker: Waker = Waker.noop();
 			let context: Context = Context.fromWaker(waker);
-			let completed: T[] = Vec.new() satisfies T[];
+			let completed: T[] = Vec.made(Vec.new(), layout0) satisfies T[];
 			let live = true;
 			{
 				let unwound3 = false;
@@ -925,7 +925,7 @@ export function main(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
-	}>[] = [
+	}>[] = Vec.made([
 		held2,
 		s2,
 		s3
@@ -937,7 +937,21 @@ export function main(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
-	}>[];
+	}>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = alloc::string::String>>>",
+		identity: "5a308417c34f76287b584a59a3e4a69c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let live3 = true;
 	{
 		let unwound8 = false;
@@ -956,7 +970,8 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::string::String",
-				identity: "90c70f3e06d18d6052b04a255d7175ff"
+				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [string[]];
 			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 			v = Fmt.compose(["completion ", "\n"], args2, [{
@@ -1182,7 +1197,7 @@ export function main(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
-			}>[] = [
+			}>[] = Vec.made([
 				held4,
 				s6,
 				s7
@@ -1194,7 +1209,21 @@ export function main(): undefined {
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
-			}>[];
+			}>[], {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = alloc::string::String>>>",
+				identity: "5a308417c34f76287b584a59a3e4a69c",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			let live6 = true;
 			{
 				let unwound7 = false;
@@ -1213,7 +1242,8 @@ export function main(): undefined {
 						copy: false,
 						freeze: true,
 						name: "alloc::string::String",
-						identity: "90c70f3e06d18d6052b04a255d7175ff"
+						identity: "90c70f3e06d18d6052b04a255d7175ff",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					})] satisfies [string[]];
 					const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 					v4 = Fmt.compose(["async ", "\n"], args6, [{
@@ -1323,7 +1353,7 @@ export function main(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
-					}>[] = [held5, s9] satisfies Dyn<{
+					}>[] = Vec.made([held5, s9] satisfies Dyn<{
 						"poll"(value: unknown, right: Context): Poll<[number, number]>;
 					} & {
 						readonly Future: {
@@ -1331,7 +1361,21 @@ export function main(): undefined {
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
-					}>[];
+					}>[], {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: false,
+						freeze: true,
+						name: "core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = (i32, i32)>>>",
+						identity: "f7fbbf9f1d7b24bc84246239bbce5e41",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
 					let live8 = true;
 					{
 						let unwound6 = false;
@@ -1344,7 +1388,8 @@ export function main(): undefined {
 								copy: true,
 								freeze: true,
 								name: "(i32, i32)",
-								identity: "c58ea643119548ad963125981514395a"
+								identity: "c58ea643119548ad963125981514395a",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							})] satisfies [[number, number][]];
 							const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
 							v5 = Fmt.compose(["join ", "\n"], args8, [{
@@ -1428,7 +1473,7 @@ export function panicCaseAsyncAssertion(): undefined {
 		[Dyn.DROP_GLUE]?(value: never): void;
 	}>[];
 	const vt = impl1;
-	const results: string[] = runAll<string>([{
+	const results: string[] = runAll<string>(Vec.made([{
 		data: Countdown.make("only", 1, 1),
 		vtable: {
 			...vt,
@@ -1443,6 +1488,20 @@ export function panicCaseAsyncAssertion(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 	}>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = alloc::string::String>>>",
+		identity: "5a308417c34f76287b584a59a3e4a69c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -1454,7 +1513,8 @@ export function panicCaseAsyncAssertion(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::string::String",
-		identity: "90c70f3e06d18d6052b04a255d7175ff"
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let patternValue: [string[], string[]] = [results, ["wrong=1"] satisfies string[]] satisfies [string[], string[]];
 	let matched: boolean = false;

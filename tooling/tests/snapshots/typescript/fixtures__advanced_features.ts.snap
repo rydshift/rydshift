@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I64, U8, F64, Bool, Str, Fmt, format, print, Vec, panicLiteral, unwinding, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { I32, I64, U8, F64, Bool, Str, Fmt, format, print, Vec, panicLiteral, unwinding, ref, deref, Discriminant, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
 import { add, multiply, isEven } from "./advanced_features/math_utils.ts";
 const panicSite0 = Location.at("fixtures/src/advanced_features.rs", 29, 5);
@@ -1217,12 +1217,40 @@ export function main(): undefined {
 		({
 			tag: "KeyPress",
 			key: Fmt.display("a", Str.Display.fmt),
-			modifiers: Vec.new() satisfies string[]
+			modifiers: Vec.made(Vec.new(), {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) satisfies string[]
 		} satisfies Event) as Event,
 		({
 			tag: "KeyPress",
 			key: Fmt.display("s", Str.Display.fmt),
-			modifiers: [Fmt.display("ctrl", Str.Display.fmt)] satisfies string[]
+			modifiers: Vec.made([Fmt.display("ctrl", Str.Display.fmt)] satisfies string[], {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			})
 		} satisfies Event) as Event,
 		({
 			tag: "Scroll",

@@ -10,10 +10,12 @@ import { VecDeque, from as fromVecDeque } from "../collections/vec-deque/vec-deq
 import { BinaryHeap, from as fromBinaryHeap } from "../collections/binary-heap/binary-heap.ts";
 import type { Default, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
+import type { RustLayout } from "../slice/sort/rust-layout.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/index.ts";
-import { Iter, isPresent, owning } from "./iter.ts";
+import { ArrayIter, Iter, isPresent, owning } from "./iter.ts";
+import { type Buffer, capacityOverflow, full, inPlaceCap, made, minimumNonZeroCap, reserved } from "../vec/capacity.ts";
 import { fold } from "./consumers.ts";
 import { of } from "./sources.ts";
 import { dropEach } from "../vec/element.ts";
@@ -21,37 +23,56 @@ import { stdLocations } from "../lang/std-locations.ts";
 import { LITERAL, panic, unwinding, withCleanup } from "../lang/panic.ts";
 
 /**
- * Gathers every item. When the iterator panics, it is dropped, then what was gathered, in
- * order, as Rust unwinds out of `Vec::from_iter`.
+ * `Vec`'s `FromIterator`, as `SpecFromIter` chooses: a vector's own `IntoIter` kept as the vector
+ * it was where it has given up little of it, an `InPlaceIterable` adapter of one gathered in
+ * that vector's buffer where the layouts allow, a `TrustedLen` iterator by a fold once its hint
+ * says how many, and any other by `next`, its hint asked after its first item and wherever the
+ * vector fills. When the iterator panics, it is dropped, then what was gathered, in order, as
+ * Rust unwinds out of `Vec::from_iter`.
  */
-export function collectVec<T>(self: Iter<T>, dropValue?: (value: T) => void): T[] {
-  const values: T[] = [];
+export function collectVec<T>(self: Iter<T>, dropValue?: (value: T) => void, layout?: SortLayout): T[] {
+  if (self instanceof ArrayIter && self.direct && self.buffer !== undefined) {
+    return collectedBack(self, self.buffer, layout);
+  }
+  const inPlace = self.inPlace;
+  const cap = inPlace === undefined || layout === undefined ? undefined : inPlaceCap(inPlace, layout);
+  if (cap !== undefined) return gathered(self, made([], layout, cap), dropValue);
+  if (self.trustedLen) {
+    const upper = owning(self, () => self.sizeHint()[1]);
+    if (!isPresent(upper)) owning(self, () => capacityOverflow());
+    const values = owning(self, () => made([], layout, unwrapSome(upper)));
+    return gathered(self, values, dropValue);
+  }
+  // Any other is stepped by `next`, its hint asked once it has given its first item.
+  let first: Option<T>;
+  try {
+    first = self.next();
+  } catch (error) {
+    unwinding(error, () => self.drop());
+    throw error;
+  }
+  if (!isPresent(first)) {
+    self.drop();
+    return made([], layout, 0);
+  }
+  const item = unwrapSome(first);
+  let values: T[];
+  try {
+    const wanted = self.sizeHint()[0] + 1;
+    values = made([], layout, layout === undefined ? 0 : Math.max(minimumNonZeroCap(layout), wanted));
+  } catch (error) {
+    unwinding(error, () => withCleanup(() => self.drop(), () => dropValue?.(item)));
+    throw error;
+  }
+  values.push(item);
   const abandon = () => {
     if (dropValue !== undefined) dropEach(values, dropValue);
   };
-  // A `TrustedLen` iterator is gathered by a fold, once its hint says how many it holds.
-  if (self.trustedLen) {
-    const upper = owning(self, () => self.sizeHint()[1]);
-    if (!isPresent(upper)) owning(self, () => panic("capacity overflow", LITERAL, "report", stdLocations().collections.capacityOverflow));
-    try {
-      self.fold(undefined, (_unit, value) => {
-        values.push(value);
-        return undefined;
-      });
-    } catch (error) {
-      unwinding(error, abandon);
-      throw error;
-    }
-    return values;
-  }
-  // Any other is stepped by `next`, its hint asked once it has given its first item.
-  let first = true;
   while (true) {
     let value: Option<T>;
     try {
       value = self.next();
-      if (first && isPresent(value)) self.sizeHint();
-      first = false;
+      if (isPresent(value) && full(values)) reserved(values, self.sizeHint()[0] + 1);
     } catch (error) {
       unwinding(error, () => withCleanup(() => self.drop(), abandon));
       throw error;
@@ -62,6 +83,37 @@ export function collectVec<T>(self: Iter<T>, dropValue?: (value: T) => void): T[
     }
     values.push(unwrapSome(value));
   }
+}
+
+/** Every item of `self` pushed onto `values`, which has room for them, by a fold. */
+function gathered<T>(self: Iter<T>, values: T[], dropValue?: (value: T) => void): T[] {
+  try {
+    self.fold(undefined, (_unit, value) => {
+      values.push(value);
+      return undefined;
+    });
+  } catch (error) {
+    unwinding(error, () => {
+      if (dropValue !== undefined) dropEach(values, dropValue);
+    });
+    throw error;
+  }
+  return values;
+}
+
+/**
+ * `SpecFromIter` of a vector's own `IntoIter`: the vector it was, kept where it has not advanced
+ * or holds at least half its cap, and otherwise its elements moved into a new one, which
+ * reserves for them.
+ */
+function collectedBack<T>(self: ArrayIter<T>, buffer: Buffer, layout: SortLayout | undefined): T[] {
+  const advanced = self.advanced;
+  const kept = self.takeRest();
+  if (!advanced || kept.length >= buffer.cap / 2) return made(kept, layout ?? buffer.layout, buffer.cap);
+  const values = made<T, RustLayout>([], layout ?? buffer.layout, 0);
+  reserved(values, kept.length);
+  values.push(...kept);
+  return values;
 }
 
 export function collectString(self: Iter<string>): string {
@@ -132,12 +184,13 @@ export function collectBTreeSet<T>(self: Iter<T>, ord: Ord<T>, order: PartialOrd
   return fromBTreeSet(values, ord, order, eq, layout, dropValue);
 }
 
-export function collectVecDeque<T>(self: Iter<T>, dropValue?: (value: T) => void): VecDeque<T> {
-  return fromVecDeque(collectVec(self, dropValue));
+export function collectVecDeque<T>(self: Iter<T>, layout?: SortLayout, dropValue?: (value: T) => void): VecDeque<T> {
+  return fromVecDeque(self, layout, dropValue);
 }
 
-export function collectBinaryHeap<T>(self: Iter<T>, order: PartialOrd<T>, dropValue?: (value: T) => void): BinaryHeap<T> {
-  return fromBinaryHeap(collectVec(self, dropValue), order, dropValue);
+/** `BinaryHeap::from` of what a vector collects. */
+export function collectBinaryHeap<T>(self: Iter<T>, order: PartialOrd<T>, layout?: SortLayout, dropValue?: (value: T) => void): BinaryHeap<T> {
+  return fromBinaryHeap(collectVec(self, dropValue, layout), order, layout, dropValue);
 }
 
 /** `impl FromIterator<()> for ()`: Rust's `for_each`, which folds, through an impl's own `fold`. */
@@ -221,8 +274,38 @@ export function collectOption<U>(self: Iter<Option<U>>, dropItem?: (value: U) =>
   return gatheredOption(collectFallible(self, optionStep, gathering((values: U[]) => values, dropItem), dropValues(dropItem)));
 }
 
-export function collectOptionVec<U>(self: Iter<Option<U>>, dropItem?: (value: U) => void): Option<U[]> {
-  return collectOption(self, dropItem);
+/**
+ * What `Vec::from_iter` makes of the shunt `try_process` hands it: gathered in the buffer of the
+ * vector it adapts where Rust collects in place, and otherwise, its hint's lower bound being
+ * nothing, room for its least allocation at the first item, then grown as the vector fills.
+ */
+function gatheringVec<U>(source: Buffer | undefined, layout: SortLayout | undefined, dropValue?: (value: U) => void): Collector<U, U[]> {
+  const cap = source === undefined || layout === undefined ? undefined : inPlaceCap(source, layout);
+  const values: U[] = made([], layout, cap ?? 0);
+  return {
+    add: (value) => {
+      if (cap === undefined && values.length === 0) made(values, layout, layout === undefined ? 0 : Math.max(minimumNonZeroCap(layout), 1));
+      else if (cap === undefined && full(values)) reserved(values, 1);
+      values.push(value);
+    },
+    finish: () => values,
+    abandon: () => {
+      if (dropValue !== undefined) dropEach(values, dropValue);
+    },
+  };
+}
+
+/** A deque's or a heap's `FromIterator`: the vector `Vec::from_iter` gathers, then built from it. */
+function gatheringFromVec<U, C>(vector: Collector<U, U[]>, build: (values: U[]) => C): Collector<U, C> {
+  return {
+    add: (value) => vector.add(value),
+    finish: () => build(vector.finish()),
+    abandon: () => vector.abandon(),
+  };
+}
+
+export function collectOptionVec<U>(self: Iter<Option<U>>, dropItem?: (value: U) => void, layout?: SortLayout): Option<U[]> {
+  return gatheredOption(collectFallible(self, optionStep, gatheringVec(self.inPlace, layout, dropItem), dropValues(dropItem)));
 }
 
 export function collectOptionString(self: Iter<Option<string>>): Option<string> {
@@ -249,12 +332,12 @@ export function collectOptionBTreeSet<T>(self: Iter<Option<T>>, ord: Ord<T>, ord
   return gatheredOption(collectFallible(self, optionStep, gathering((values: T[]) => fromBTreeSet(values, ord, order, eq, layout, dropValue), dropValue), dropValues(dropValue)));
 }
 
-export function collectOptionVecDeque<T>(self: Iter<Option<T>>, dropValue?: (value: T) => void): Option<VecDeque<T>> {
-  return gatheredOption(collectFallible(self, optionStep, gathering((values: T[]) => fromVecDeque(values), dropValue), dropValues(dropValue)));
+export function collectOptionVecDeque<T>(self: Iter<Option<T>>, layout?: SortLayout, dropValue?: (value: T) => void): Option<VecDeque<T>> {
+  return gatheredOption(collectFallible(self, optionStep, gatheringFromVec(gatheringVec(self.inPlace, layout, dropValue), (values) => fromVecDeque(values, layout, dropValue)), dropValues(dropValue)));
 }
 
-export function collectOptionBinaryHeap<T>(self: Iter<Option<T>>, order: PartialOrd<T>, dropValue?: (value: T) => void): Option<BinaryHeap<T>> {
-  return gatheredOption(collectFallible(self, optionStep, gathering((values: T[]) => fromBinaryHeap(values, order, dropValue), dropValue), dropValues(dropValue)));
+export function collectOptionBinaryHeap<T>(self: Iter<Option<T>>, order: PartialOrd<T>, layout?: SortLayout, dropValue?: (value: T) => void): Option<BinaryHeap<T>> {
+  return gatheredOption(collectFallible(self, optionStep, gatheringFromVec(gatheringVec(self.inPlace, layout, dropValue), (values) => fromBinaryHeap(values, order, layout, dropValue)), dropValues(dropValue)));
 }
 
 /** Collects until an item is an `Err`, which drops the rest of the iterator, then what was gathered. */
@@ -262,8 +345,8 @@ export function collectResult<U, E>(self: Iter<Result<U, E>>, dropItem?: (value:
   return gatheredResult(collectFallible(self, resultStep<U, E>, gathering((values: U[]) => values, dropItem), dropValues(dropItem)));
 }
 
-export function collectResultVec<U, E>(self: Iter<Result<U, E>>, dropItem?: (value: U) => void): Result<U[], E> {
-  return collectResult(self, dropItem);
+export function collectResultVec<U, E>(self: Iter<Result<U, E>>, dropItem?: (value: U) => void, layout?: SortLayout): Result<U[], E> {
+  return gatheredResult(collectFallible(self, resultStep<U, E>, gatheringVec(self.inPlace, layout, dropItem), dropValues(dropItem)));
 }
 
 export function collectResultString<E>(self: Iter<Result<string, E>>): Result<string, E> {
@@ -290,12 +373,12 @@ export function collectResultBTreeSet<T, E>(self: Iter<Result<T, E>>, ord: Ord<T
   return gatheredResult(collectFallible(self, resultStep<T, E>, gathering((values: T[]) => fromBTreeSet(values, ord, order, eq, layout, dropValue), dropValue), dropValues(dropValue)));
 }
 
-export function collectResultVecDeque<T, E>(self: Iter<Result<T, E>>, dropValue?: (value: T) => void): Result<VecDeque<T>, E> {
-  return gatheredResult(collectFallible(self, resultStep<T, E>, gathering((values: T[]) => fromVecDeque(values), dropValue), dropValues(dropValue)));
+export function collectResultVecDeque<T, E>(self: Iter<Result<T, E>>, layout?: SortLayout, dropValue?: (value: T) => void): Result<VecDeque<T>, E> {
+  return gatheredResult(collectFallible(self, resultStep<T, E>, gatheringFromVec(gatheringVec(self.inPlace, layout, dropValue), (values) => fromVecDeque(values, layout, dropValue)), dropValues(dropValue)));
 }
 
-export function collectResultBinaryHeap<T, E>(self: Iter<Result<T, E>>, order: PartialOrd<T>, dropValue?: (value: T) => void): Result<BinaryHeap<T>, E> {
-  return gatheredResult(collectFallible(self, resultStep<T, E>, gathering((values: T[]) => fromBinaryHeap(values, order, dropValue), dropValue), dropValues(dropValue)));
+export function collectResultBinaryHeap<T, E>(self: Iter<Result<T, E>>, order: PartialOrd<T>, layout?: SortLayout, dropValue?: (value: T) => void): Result<BinaryHeap<T>, E> {
+  return gatheredResult(collectFallible(self, resultStep<T, E>, gatheringFromVec(gatheringVec(self.inPlace, layout, dropValue), (values) => fromBinaryHeap(values, order, layout, dropValue)), dropValues(dropValue)));
 }
 
 function gatheredOption<C>(gathered: { readonly stopped: false; readonly built: C } | { readonly stopped: true }): Option<C> {

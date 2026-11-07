@@ -97,6 +97,10 @@ pub enum HasherForwarding {
     Of,
     /// For a program whose `isize` and `usize` are bigints, which its impl's methods take.
     OfWide,
+    /// Takes the program's hasher back out of its runtime wrapper.
+    Original,
+    Dynamic,
+    DynamicWide,
 }
 
 impl HasherForwarding {
@@ -104,6 +108,9 @@ impl HasherForwarding {
         match self {
             Self::Of => "of",
             Self::OfWide => "ofWide",
+            Self::Original => "original",
+            Self::Dynamic => "dynamic",
+            Self::DynamicWide => "dynamicWide",
         }
     }
 
@@ -114,6 +121,15 @@ impl HasherForwarding {
                 Self::Of
             }
             crate::decisions::IntegerHolding::Bigint => Self::OfWide,
+        }
+    }
+
+    pub const fn dynamic(holding: crate::decisions::IntegerHolding) -> Self {
+        match holding {
+            crate::decisions::IntegerHolding::Exact | crate::decisions::IntegerHolding::Number => {
+                Self::Dynamic
+            }
+            crate::decisions::IntegerHolding::Bigint => Self::DynamicWide,
         }
     }
 }

@@ -38,6 +38,25 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let Some(scope) = self.temporary_scope(id) else {
             return value;
         };
+        self.held_at(id, value, scope)
+    }
+
+    /// `value` kept as a temporary dropped by `scope`, where a lifetime-extending `let`
+    /// gives rustc no temporary scope on the initializer itself.
+    pub(in crate::resolve) fn held_at(
+        &mut self,
+        id: ExprId,
+        value: Expression,
+        scope: TemporaryScope,
+    ) -> Expression {
+        if value.place_step().is_some()
+            || scoped_temporary(&value)
+            || !self.thir[id]
+                .ty
+                .needs_drop(self.resolver.tcx, self.typing_env)
+        {
+            return value;
+        }
         let span = self.thir[id].span;
         let local = self.declare(None, "temporary", value.ty.clone(), true, span);
         Expression {
@@ -77,6 +96,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             PatKind::Binding { mode, .. } => mode.0 == ByRef::No || kept(pattern.ty),
             PatKind::Or { pats } => pats.iter().all(|pattern| self.pattern_consumes(pattern)),
             PatKind::Leaf { subpatterns } | PatKind::Variant { subpatterns, .. } => {
+                if matches!(pattern.ty.kind(), TyKind::Adt(adt, _) if adt.has_dtor(tcx)) {
+                    return false;
+                }
                 let fields: Vec<Ty<'tcx>> = match (&pattern.kind, pattern.ty.kind()) {
                     (_, TyKind::Tuple(fields)) => fields.iter().collect(),
                     (
@@ -184,7 +206,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// The scope `scope` as the IR names it.
-    fn drop_scope(&mut self, scope: Scope) -> TemporaryScope {
+    pub(super) fn drop_scope(&mut self, scope: Scope) -> TemporaryScope {
         match scope.data {
             // The rest of the block after a `let`: the temporary is extended to it.
             ScopeData::Remainder(_) => TemporaryScope::Block,
@@ -200,4 +222,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
         }
     }
+}
+
+fn scoped_temporary(mut expression: &Expression) -> bool {
+    while let ExpressionKind::Scope { value, .. } = &expression.kind {
+        expression = value;
+    }
+    matches!(expression.kind, ExpressionKind::Temporary { .. })
 }

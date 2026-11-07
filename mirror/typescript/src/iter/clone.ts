@@ -66,7 +66,11 @@ export function cloneArray<T>(element?: Clone<T>): Clone<ArrayIter<T>> {
       const values = element === undefined
         ? left
         : cloneEach(left, (value) => element.clone(value), iterator.dropValue);
-      return new ArrayIter(values, iterator.dropValue, iterator.reading);
+      // A clone holds a buffer of what it holds, which a `collect` may reuse in place, but is
+      // no vector's own `IntoIter`.
+      const made = new ArrayIter(values, iterator.dropValue, iterator.reading);
+      made.buffer = iterator.buffer;
+      return made;
     },
   };
 }

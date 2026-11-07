@@ -63,9 +63,12 @@ export { err, ok, Result } from "./result/index.ts";
 export type { Result as ResultType } from "./result/index.ts";
 export { Cmp, Ordering, Reverse } from "./cmp/index.ts";
 export type { Ordering as OrderingType } from "./cmp/index.ts";
+export { IoError } from "./io/index.ts";
+export type { ErrorKind } from "./io/index.ts";
 export { Mem } from "./mem/index.ts";
 export { ManuallyDrop } from "./mem/manually-drop/index.ts";
 export { Discriminant } from "./mem/discriminant/index.ts";
+export type { DiscriminantObject } from "./mem/discriminant/index.ts";
 export { BuildHasherDefault, DefaultHasher, Hasher, RandomState } from "./hash/index.ts";
 export { Cow } from "./borrow/index.ts";
 export type { ToOwned } from "./borrow/index.ts";
@@ -91,6 +94,8 @@ export { Bool, ParseBoolError } from "./bool/index.ts";
 export { Char, CharTryFromError, ParseCharError, ToLowercase, ToUppercase } from "./char/index.ts";
 export { FromUtf8Error, measureInUtf16, Str, Utf8Error } from "./str/index.ts";
 export type { StrPattern } from "./str/index.ts";
+export { RustString } from "./string/index.ts";
+export type { RustString as RustStringType } from "./string/index.ts";
 export { Ascii, Cast } from "./num/index.ts";
 export {
 	I128,
@@ -182,6 +187,8 @@ export {
 	RwLockWriteGuard,
 	TryLockError,
 } from "./sync/index.ts";
+export { Atomic, AtomicOrdering } from "./sync/atomic/index.ts";
+export type { Atomic as AtomicType, AtomicOrdering as AtomicOrderingType } from "./sync/atomic/index.ts";
 export { AccessError, LocalKey, Thread } from "./thread/index.ts";
 
 export { Context, Future, Poll, Waker } from "./future/index.ts";

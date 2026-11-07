@@ -2,6 +2,7 @@
 
 mod accumulation;
 mod any;
+mod atomics;
 mod cells;
 pub(super) mod collection_methods;
 pub(crate) mod collections;
@@ -17,6 +18,7 @@ mod iterator_functions;
 mod iterator_records;
 mod iterators;
 mod locals;
+mod map_glue;
 mod memory;
 mod non_zero;
 mod numeric;
@@ -31,6 +33,7 @@ mod slices;
 mod std_trait_items;
 pub(crate) mod std_traits;
 pub(crate) mod string;
+pub(crate) mod string_objects;
 mod traits;
 mod unwind;
 pub(crate) mod vec;

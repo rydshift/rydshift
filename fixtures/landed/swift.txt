@@ -113,7 +113,6 @@ fixtures::copy_shapes
 fixtures::cows
 fixtures::cycle_repeats
 fixtures::debug_macro
-fixtures::deque_heap_capacity
 fixtures::destructor_panics
 fixtures::discarded_parts
 fixtures::discarded_values
@@ -179,6 +178,7 @@ fixtures::integer_overflow_panics
 fixtures::integer_wide_casts
 fixtures::into_iter_refs
 fixtures::into_iterator_values
+fixtures::io_errors
 fixtures::issue_collections
 fixtures::issue_control_flow
 fixtures::issue_cross_module_impl
@@ -293,7 +293,6 @@ fixtures::std_strings
 fixtures::std_times
 fixtures::std_values_rest
 fixtures::strings
-fixtures::string_capacity
 fixtures::sum_drops
 fixtures::sum_wrapped
 fixtures::supertrait_paths
@@ -321,10 +320,14 @@ fixtures::unwind_safety
 fixtures::user_management
 fixtures::usize_limits
 fixtures::value_semantics
-fixtures::vec_capacity
 fixtures::vec_slices
 fixtures::wide_derives
 fixtures::wrapping_saturating
+fixtures_capacity::deque_heap_capacity
+fixtures_capacity::string_capacity
+fixtures_capacity::vec_capacity
+fixtures_capacity_binary::bin::capacity_reader
+fixtures_capacity_binary::roomy
 fixtures_dependent::across_crates
 fixtures_dependent::awaited
 fixtures_dependent::bin::dependent_tool
@@ -338,6 +341,7 @@ fixtures_islands::bin::island_binary
 fixtures_islands::bin::island_binary_exit
 fixtures_islands::bin::island_binary_panic
 fixtures_islands::island_bytes
+fixtures_islands::island_capacities
 fixtures_islands::island_dependency
 fixtures_islands::island_enums
 fixtures_islands::island_floats
@@ -354,6 +358,7 @@ fixtures_islands::island_panics
 fixtures_islands::island_program
 fixtures_islands::island_scalars
 fixtures_islands::island_slices
+fixtures_islands::island_statics
 fixtures_islands::island_structs
 fixtures_islands::island_text
 fixtures_islands::island_tuples_arrays

@@ -46,7 +46,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     None => return self.rejected(span, "rydshift: indexing without an index type"),
                 };
                 let mut operands = self.indexed_operands(values, arguments);
-                operands.extend(self.handed_caller(caller.or(site), span));
+                if method != VecMethod::IndexUnchecked {
+                    operands.extend(self.handed_caller(caller.or(site), span));
+                }
                 self.js.call(
                     self.runtime_member(RuntimeValue::Vec, method.as_str()),
                     operands,
@@ -106,9 +108,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(value) => self.deref_mut(arguments.first().copied(), value, output),
                 None => self.rejected(span, "rydshift: mutable dereference without a value"),
             },
-            OpsFunction::AsRef => match values.next() {
-                Some(value) => value,
-                None => self.rejected(span, "rydshift: as_ref without a value"),
+            // A string held as an object is borrowed as its text.
+            OpsFunction::AsRef => match (values.next(), arguments.first()) {
+                (Some(value), Some(receiver)) if matches!(output.peel_references(), Type::Str) => {
+                    self.text_of(value, &receiver.ty)
+                }
+                (Some(value), _) => value,
+                (None, _) => self.rejected(span, "rydshift: as_ref without a value"),
             },
             OpsFunction::Binary(op) => {
                 let (Some(left), Some(right), Some(operand)) =
@@ -133,8 +139,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 // `String + &str` is the text with the other appended.
                 if op == BinaryOp::Add && matches!(operand_ty, Type::Std(StdType::String, _)) {
+                    let right = match arguments.get(1) {
+                        Some(text) => self.text_of(right, &text.ty),
+                        None => right,
+                    };
                     return js.call(
-                        self.runtime_member(RuntimeValue::Str, StrMethod::PushStr.as_str()),
+                        self.runtime_member(self.string_namespace(), StrMethod::PushStr.as_str()),
                         [left, right],
                     );
                 }

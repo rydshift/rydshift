@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I64, U8, Usize, F64, Str, Fmt, format, print, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Iter, Location } from "@rydshift/mirror";
+import { I32, I64, U8, Usize, F64, Str, Fmt, format, print, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/parameter_destructuring.rs", 29, 5);
 const panicSite1 = Location.at("fixtures/src/parameter_destructuring.rs", 34, 5);
@@ -701,11 +701,19 @@ export function testMixedTupleDestructuring(parameter: [string, Point, number[]]
 	return v;
 }
 export function testClosureWithDestructuring(): number {
-	const points: [number, number][] = [
+	const points: [number, number][] = Vec.made([
 		[1, 2] satisfies [number, number],
 		[3, 4] satisfies [number, number],
 		[5, 6] satisfies [number, number]
-	] satisfies [number, number][];
+	] satisfies [number, number][], {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	return Iter.sum(Iter.map(Vec.intoIter(points, void 0, "positional"), (parameter: [number, number]): number => {
 		let x!: number;
 		let y!: number;
@@ -1188,7 +1196,15 @@ export function main(): undefined {
 			x: 1,
 			y: 2
 		} satisfies Point,
-		[3, 4] satisfies number[]
+		Vec.made([3, 4] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
 	] satisfies [string, Point, number[]])] satisfies [string];
 	const args48: Argument[] = [Fmt.arg(args47[0], Str.Debug.fmt)] satisfies Argument[];
 	v24 = Fmt.compose(["test_mixed_tuple_destructuring(...) = ", "\n"], args48, [{

@@ -178,22 +178,14 @@ fn visit_matched(
 
 /// Whether `expression` is a value no place and no scope owns.
 fn consumed_value(expression: &Expression) -> bool {
-    let value = if let ExpressionKind::Scope { value, .. } = &expression.kind {
-        value.as_ref()
-    } else {
-        expression
-    };
+    let value = scoped_value(expression);
     expression.place_step().is_none() && !matches!(value.kind, ExpressionKind::Temporary { .. })
 }
 
 /// A place a pattern or a projection reads without moving it. A temporary there stays owned by
 /// its scope.
 fn visit_held(expression: &Expression, locals: &mut [Local], moves: &mut Moves) {
-    let value = if let ExpressionKind::Scope { value, .. } = &expression.kind {
-        value.as_ref()
-    } else {
-        expression
-    };
+    let value = scoped_value(expression);
     let temporary = matches!(value.kind, ExpressionKind::Temporary { .. });
     if expression.place_step().is_none() && !temporary {
         moves.unsupported.push(UnsupportedMove {
@@ -202,6 +194,13 @@ fn visit_held(expression: &Expression, locals: &mut [Local], moves: &mut Moves) 
         });
     }
     visit_place(expression, locals, moves);
+}
+
+fn scoped_value(mut expression: &Expression) -> &Expression {
+    while let ExpressionKind::Scope { value, .. } = &expression.kind {
+        expression = value;
+    }
+    expression
 }
 
 fn visit_block(block: &Block, locals: &mut [Local], moves: &mut Moves) {

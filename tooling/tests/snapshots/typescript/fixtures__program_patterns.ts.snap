@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U32, Bool, Str, Fmt, Formatter, format, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, Option, Result, fieldRef, RefRecord, RangeFull, Iter, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Bool, Str, Fmt, Formatter, format, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, Option, Result, fieldRef, RefRecord, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_patterns.rs", 23, 14);
 const panicSite1 = Location.at("fixtures/src/program_patterns.rs", 93, 75);
@@ -1096,12 +1096,20 @@ export function main(): undefined {
 		}]);
 		print(v7);
 	}
-	let stack: number[] = [
+	let stack: number[] = Vec.made([
 		4,
 		3,
 		2,
 		1
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let sum: number = 0;
 	loop4: while (true) {
 		let value2!: number;

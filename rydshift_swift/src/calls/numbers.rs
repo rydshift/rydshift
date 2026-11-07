@@ -100,6 +100,14 @@ impl<'ir> Lowering<'ir, '_> {
         if let (Type::Str | Type::Std(StdType::String, _), Type::Std(StdType::String, _)) = pair {
             return Some(self.owned_text(value, Some(source)));
         }
+        if let (Type::Std(StdType::IoErrorKind, _), Type::Std(StdType::IoError, _)) = pair {
+            return Some(
+                Runtime::IoError
+                    .value()
+                    .member("fromKind")
+                    .call(vec![value]),
+            );
+        }
         if let (Type::Int(_) | Type::Float(_), Type::Int(_) | Type::Float(_))
         | (Type::Int(IntType::U8), Type::Char) = pair
         {

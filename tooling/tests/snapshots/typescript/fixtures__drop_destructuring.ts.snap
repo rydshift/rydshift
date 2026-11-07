@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Fmt, print, Vec, some, unwrapSome, unwinding, continued as mirrorContinued, continueUnwinding, Option, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, Fmt, print, Vec, some, unwrapSome, unwinding, continued as mirrorContinued, continueUnwinding, Option, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_destructuring.rs", 22, 30);
 const panicSite1 = Location.at("fixtures/src/drop_destructuring.rs", 23, 16);
@@ -219,11 +219,19 @@ function pairs(start: number): [Noisy, Noisy][] {
 			}
 		}
 	}
-	return [
+	return Vec.made([
 		held5,
 		s5,
 		s6
-	] satisfies [Noisy, Noisy][];
+	] satisfies [Noisy, Noisy][], {
+		size: 2,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "(fixtures::drop_destructuring::Noisy, fixtures::drop_destructuring::Noisy)",
+		identity: "36b6d25920320b2a6980bd9844fff5e6",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 function both(pairs2: [Noisy, Noisy][]): number {
 	let live = true;
@@ -845,7 +853,15 @@ function movedOn(pairs2: [Noisy, Noisy][]): Noisy[] {
 	{
 		let unwound5 = false;
 		try {
-			let kept: Noisy[] = Vec.new() satisfies Noisy[];
+			let kept: Noisy[] = Vec.made(Vec.new(), {
+				size: 1,
+				align: 1,
+				copy: false,
+				freeze: true,
+				name: "fixtures::drop_destructuring::Noisy",
+				identity: "26dee43c21c40792891afbd51959771c",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) satisfies Noisy[];
 			let live2 = true;
 			{
 				let unwound4 = false;
@@ -2731,7 +2747,15 @@ export function main(): undefined {
 			}
 		}
 	}
-	nothingBound([held, s] satisfies Noisy[]);
+	nothingBound(Vec.made([held, s] satisfies Noisy[], {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::drop_destructuring::Noisy",
+		identity: "26dee43c21c40792891afbd51959771c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 	print(Fmt.compose(["until\n"], [], []));
 	until(pairs(30), 32);
 	print(Fmt.compose(["structs\n"], [], []));
@@ -3452,7 +3476,15 @@ export function main(): undefined {
 											}
 										}
 									}
-									const lefts2: Noisy[] = Iter.collectVec(Iter.map(held19, s22), dropGlue0);
+									const lefts2: Noisy[] = Iter.collectVec(Iter.map(held19, s22), dropGlue0, {
+										size: 1,
+										align: 1,
+										copy: false,
+										freeze: true,
+										name: "fixtures::drop_destructuring::Noisy",
+										identity: "26dee43c21c40792891afbd51959771c",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									});
 									let live25 = true;
 									{
 										let unwound25 = false;

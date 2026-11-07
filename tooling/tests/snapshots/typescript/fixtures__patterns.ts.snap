@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, Usize, Bool, Char, Str, Fmt, Formatter, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, Option, Tuple, Unit, ref, RefRecord, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, Usize, Bool, Char, Str, Fmt, Formatter, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, Option, Tuple, Unit, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/patterns.rs", 43, 34);
 const panicSite1 = Location.at("fixtures/src/patterns.rs", 44, 47);
@@ -167,7 +167,15 @@ export function optionValue(value: Option<number>): number {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function popAll(stack: number[]): number[] {
-	let output: number[] = Vec.new() satisfies number[];
+	let output: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
 	loop: while (true) {
 		let value!: number;
 		let patternValue: Option<number> = Vec.pop(stack);
@@ -339,11 +347,27 @@ export function sliceRest(values: number[]): [number, number[]] {
 	let rest2!: number[];
 	if (!matched && true && values.length >= 1 && (first = Vec.index(values, 0), true) && (rest2 = Vec.slice(values, 1, values.length - 0), true) && true && (rest = rest2, true) && true) {
 		matched = true;
-		return [first, Vec.toVec(rest, I32.Clone)] satisfies [number, number[]];
+		return [first, Vec.made(Vec.toVec(rest, I32.Clone), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})] satisfies [number, number[]];
 	}
 	if (!matched && true && values.length === 0) {
 		matched = true;
-		return [0, Vec.new() satisfies number[]] satisfies [number, number[]];
+		return [0, Vec.made(Vec.new(), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[]] satisfies [number, number[]];
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
@@ -498,13 +522,37 @@ export function main(): undefined {
 		print(v);
 	}
 	loop2: for (const item2 of [
-		Vec.new() satisfies number[],
-		[1] satisfies number[],
-		[
+		Vec.made(Vec.new(), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[],
+		Vec.made([1] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made([
 			1,
 			2,
 			3
-		] satisfies number[]
+		] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
 	] satisfies number[][]) {
 		const values: number[] = item2;
 		let v2!: Arguments;
@@ -823,15 +871,47 @@ export function main(): undefined {
 	}]);
 	print(v13);
 	loop7: for (const item7 of [
-		Vec.new() satisfies number[],
-		[1] satisfies number[],
-		[1, 2] satisfies number[],
-		[
+		Vec.made(Vec.new(), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[],
+		Vec.made([1] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made([1, 2] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made([
 			1,
 			2,
 			3,
 			4
-		] satisfies number[]
+		] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
 	] satisfies number[][]) {
 		const values2: number[] = item7;
 		let v14!: Arguments;
@@ -865,13 +945,37 @@ export function main(): undefined {
 		print(v14);
 	}
 	loop8: for (const item8 of [
-		Vec.new() satisfies number[],
-		[1] satisfies number[],
-		[
+		Vec.made(Vec.new(), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[],
+		Vec.made([1] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made([
 			1,
 			2,
 			3
-		] satisfies number[]
+		] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
 	] satisfies number[][]) {
 		const values3: number[] = item8;
 		let v15!: Arguments;

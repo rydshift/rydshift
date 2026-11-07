@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Usize, Fmt, print, Vec, panicArguments, unwinding, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, Fmt, print, Vec, panicArguments, unwinding, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, StepByIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/clone_drops.rs", 15, 13);
 const panicSite1 = Location.at("fixtures/src/clone_drops.rs", 18, 15);
@@ -91,7 +91,15 @@ export function main(): undefined {
 			}
 		}
 	}
-	const original: Noisy[] = [held, s] satisfies Noisy[];
+	const original: Noisy[] = Vec.made([held, s] satisfies Noisy[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::clone_drops::Noisy",
+		identity: "038bb1b46e3dc95e52de8effa1a63624",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let live2 = true;
 	{
 		let unwound7 = false;
@@ -120,7 +128,15 @@ export function main(): undefined {
 					dropGlue1(copied);
 					live2 = false;
 					dropGlue1(original);
-					const repeated: Noisy[] = Vec.fromElem({ 0: 3 } satisfies Noisy, 3, impl1, dropGlue0);
+					const repeated: Noisy[] = Vec.made(Vec.fromElem({ 0: 3 } satisfies Noisy, 3, impl1, dropGlue0), {
+						size: 4,
+						align: 4,
+						copy: false,
+						freeze: true,
+						name: "fixtures::clone_drops::Noisy",
+						identity: "038bb1b46e3dc95e52de8effa1a63624",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
 					let live4 = true;
 					{
 						let unwound5 = false;
@@ -142,7 +158,15 @@ export function main(): undefined {
 							print(v2);
 							live4 = false;
 							dropGlue1(repeated);
-							const none: Noisy[] = Vec.fromElem({ 0: 4 } satisfies Noisy, 0, impl1, dropGlue0);
+							const none: Noisy[] = Vec.made(Vec.fromElem({ 0: 4 } satisfies Noisy, 0, impl1, dropGlue0), {
+								size: 4,
+								align: 4,
+								copy: false,
+								freeze: true,
+								name: "fixtures::clone_drops::Noisy",
+								identity: "038bb1b46e3dc95e52de8effa1a63624",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
 							{
 								let unwound4 = false;
 								try {
@@ -168,7 +192,15 @@ export function main(): undefined {
 										try {
 											const t: Noisy[] = [{ 0: 5 } satisfies Noisy] satisfies Noisy[];
 											tmp = t;
-											v4 = Vec.toVec(t, impl1, dropGlue0);
+											v4 = Vec.made(Vec.toVec(t, impl1, dropGlue0), {
+												size: 4,
+												align: 4,
+												copy: false,
+												freeze: true,
+												name: "fixtures::clone_drops::Noisy",
+												identity: "038bb1b46e3dc95e52de8effa1a63624",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											});
 										} catch (thrown2) {
 											unwound2 = true;
 											unwinding(thrown2, () => {
@@ -338,11 +370,19 @@ export function panicCaseVecClone(): undefined {
 			}
 		}
 	}
-	const original: Noisy[] = [
+	const original: Noisy[] = Vec.made([
 		held2,
 		s2,
 		s3
-	] satisfies Noisy[];
+	] satisfies Noisy[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::clone_drops::Noisy",
+		identity: "038bb1b46e3dc95e52de8effa1a63624",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound4 = false;
 		try {
@@ -392,7 +432,15 @@ export function panicCaseVecClone(): undefined {
 	}
 }
 export function panicCaseRepeat(): undefined {
-	const repeated: Noisy[] = Vec.fromElem({ 0: 0 } satisfies Noisy, 2, impl1, dropGlue0);
+	const repeated: Noisy[] = Vec.made(Vec.fromElem({ 0: 0 } satisfies Noisy, 2, impl1, dropGlue0), {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::clone_drops::Noisy",
+		identity: "038bb1b46e3dc95e52de8effa1a63624",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound = false;
 		try {
@@ -427,7 +475,15 @@ export function panicCaseRepeat(): undefined {
 }
 export function panicCaseStepByZero(): undefined {
 	const step: number = 0;
-	const stepped: StepByIter<Noisy> = Iter.stepBy(Vec.intoIter([{ 0: 1 } satisfies Noisy] satisfies Noisy[], dropGlue0), step, dropGlue0);
+	const stepped: StepByIter<Noisy> = Iter.stepBy(Vec.intoIter(Vec.made([{ 0: 1 } satisfies Noisy] satisfies Noisy[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::clone_drops::Noisy",
+		identity: "038bb1b46e3dc95e52de8effa1a63624",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), dropGlue0), step, dropGlue0);
 	let live = true;
 	{
 		let unwound = false;

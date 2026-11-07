@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Bool, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, Iter, Location } from "@rydshift/mirror";
+import { U8, Bool, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SortLayout, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/inherent_projection_drops.rs", 61, 20);
 function dropGlue0<
@@ -198,7 +198,7 @@ export const Holder = {
 		const old: Option<T> = self.item;
 		self.item = null;
 		dropGlue1(old, drop0);
-		const value: ArrayIter<T> = Vec.intoIter(Vec.new() satisfies T[], drop0);
+		const value: ArrayIter<T> = Vec.intoIter(Vec.made(Vec.new(), layout0) satisfies T[], drop0);
 		const old2: ArrayIter<T> = self.source;
 		self.source = value;
 		Iter.drop(old2);
@@ -350,11 +350,19 @@ export function main(): undefined {
 		}
 	}
 	let holder: Holder<ArrayIter<Noisy>, Noisy> = {
-		source: Vec.intoIter([
+		source: Vec.intoIter(Vec.made([
 			held2,
 			s2,
 			s3
-		] satisfies Noisy[], dropGlue3),
+		] satisfies Noisy[], {
+			size: 1,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "fixtures::inherent_projection_drops::Noisy",
+			identity: "c883cd835486c4f8c73cd1d242a0798e",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}), dropGlue3),
 		item: null
 	} satisfies Holder<ArrayIter<Noisy>, Noisy>;
 	{
@@ -459,7 +467,15 @@ export function main(): undefined {
 							}
 						}
 					}
-					let bare: Bare<Noisy[], ArrayIter<Noisy>> = { iter: some(Vec.intoIter([held3, s5] satisfies Noisy[], dropGlue3)) } satisfies Bare<Noisy[], ArrayIter<Noisy>>;
+					let bare: Bare<Noisy[], ArrayIter<Noisy>> = { iter: some(Vec.intoIter(Vec.made([held3, s5] satisfies Noisy[], {
+						size: 1,
+						align: 1,
+						copy: false,
+						freeze: true,
+						name: "fixtures::inherent_projection_drops::Noisy",
+						identity: "c883cd835486c4f8c73cd1d242a0798e",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}), dropGlue3)) } satisfies Bare<Noisy[], ArrayIter<Noisy>>;
 					{
 						let unwound7 = false;
 						try {
@@ -507,7 +523,15 @@ export function main(): undefined {
 								}
 							}
 							let drained: Holder<ArrayIter<Noisy>, Noisy> = {
-								source: Vec.intoIter([held4, s7] satisfies Noisy[], dropGlue3),
+								source: Vec.intoIter(Vec.made([held4, s7] satisfies Noisy[], {
+									size: 1,
+									align: 1,
+									copy: false,
+									freeze: true,
+									name: "fixtures::inherent_projection_drops::Noisy",
+									identity: "c883cd835486c4f8c73cd1d242a0798e",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								}), dropGlue3),
 								item: null
 							} satisfies Holder<ArrayIter<Noisy>, Noisy>;
 							{
@@ -530,7 +554,8 @@ export function main(): undefined {
 										copy: false,
 										freeze: true,
 										name: "fixtures::inherent_projection_drops::Noisy",
-										identity: "c883cd835486c4f8c73cd1d242a0798e"
+										identity: "c883cd835486c4f8c73cd1d242a0798e",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}, dropGlue3);
 									print(Fmt.compose(["drained\n"], [], []));
 									let pulled: Pulled<Counter, Noisy> = {

@@ -1,0 +1,285 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_capacity.std-locations.ts";
+import { Usize, Str, RustString, Fmt, print, unwinding, ref, Iter } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Ref, TextIter } from "@rydshift/mirror";
+function extendedBy<
+	I,
+	Associated0,
+	Associated1
+>(text: RustString, items: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0) => Option<Associated1>;
+		readonly sizeHint?: ((iterator: Associated0) => [number, Option<number>]) | undefined;
+		readonly count?: ((iterator: Associated0) => number) | undefined;
+		readonly last?: ((iterator: Associated0) => Option<Associated1>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number) => Option<Associated1>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	};
+} & {
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	"extend"<
+		Taken,
+		Made
+	>(value: Ref<RustString>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<Associated1>;
+			readonly sizeHint?: ((iterator: Made) => [number, Option<number>]) | undefined;
+			readonly Item_drop?: ((value: Associated1) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): undefined;
+}, drop0?: (value: I) => void): RustString {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: Ref<RustString> = ref(() => {
+				return text;
+			}, (value: RustString) => {
+				text = value;
+			});
+			live = false;
+			dictionary2.extend(s, items, dictionary1, drop0);
+			return text;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let text: RustString = RustString.new();
+	const s: Ref<RustString> = ref(() => {
+		return text;
+	}, (value: RustString) => {
+		text = value;
+	});
+	const repeat: string = "a";
+	const extended: Ref<RustString> = s;
+	extended.v = RustString.extendChars(extended.v, Array.from({ length: 20 }, () => {
+		return repeat;
+	}));
+	let v!: Arguments;
+	const args: [number, number] = [RustString.len(text), RustString.capacity(text)] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"chars ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let filtered: RustString = RustString.new();
+	const extended2: Ref<RustString> = ref(() => {
+		return filtered;
+	}, (value2: RustString) => {
+		filtered = value2;
+	});
+	extended2.v = RustString.extendChars(extended2.v, Iter.filter(Str.chars("abcdefghijklmnopqrstu"), (_: string): boolean => {
+		return true;
+	}));
+	let v2!: Arguments;
+	const args3: [number, number] = [RustString.len(filtered), RustString.capacity(filtered)] satisfies [number, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"filtered ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let strs: RustString = RustString.withCapacity(3);
+	const extended3: Ref<RustString> = ref(() => {
+		return strs;
+	}, (value3: RustString) => {
+		strs = value3;
+	});
+	extended3.v = RustString.extendStrArray(extended3.v, [
+		"abcd",
+		"efghijklm",
+		"n"
+	] satisfies string[]);
+	let v3!: Arguments;
+	const args5: [number, number] = [RustString.len(strs), RustString.capacity(strs)] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"strs ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let strings: RustString = RustString.from("x");
+	const extended4: Ref<RustString> = ref(() => {
+		return strings;
+	}, (value4: RustString) => {
+		strings = value4;
+	});
+	extended4.v = RustString.extendStrings(extended4.v, [RustString.from("0123456789"), RustString.from("abc")] satisfies RustString[]);
+	let v4!: Arguments;
+	const args7: [number, number] = [RustString.len(strings), RustString.capacity(strings)] satisfies [number, number];
+	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"strings ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const generic: RustString = extendedBy(RustString.withCapacity(5), Str.chars("abcdefgh"), {
+		intoIter: (value: TextIter<string>) => {
+			return value;
+		},
+		intoIter_0: {
+			next: (iterator: TextIter<string>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: TextIter<string>) => {
+				return Iter.sizeHint(iterator);
+			}
+		}
+	}, { extend: <
+		Taken,
+		Made
+	>(value: Ref<RustString>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made) => Option<string>;
+			readonly sizeHint?: ((iterator: Made) => [number, Option<number>]) | undefined;
+			readonly Item_drop?: ((value: string) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): undefined => {
+		const extended5: Ref<RustString> = value;
+		extended5.v = RustString.extendChars(extended5.v, Iter.fromRecord(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+		void 0;
+	} });
+	let v5!: Arguments;
+	const args9: [number, number] = [RustString.len(generic), RustString.capacity(generic)] satisfies [number, number];
+	const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt), Fmt.arg(args9[1], Usize.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"generic ",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}

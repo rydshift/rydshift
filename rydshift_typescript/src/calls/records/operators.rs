@@ -123,7 +123,8 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Float(float) => RuntimeValue::of_float(*float),
             Type::Bool => RuntimeValue::Bool,
-            Type::Str | Type::Std(StdType::String, _) => RuntimeValue::Str,
+            Type::Std(StdType::String, _) => self.string_namespace(),
+            Type::Str => RuntimeValue::Str,
             Type::Std(StdType::Duration, _) => RuntimeValue::Duration,
             Type::Std(StdType::Instant, _) => RuntimeValue::Instant,
             Type::Std(StdType::SystemTime, _) => RuntimeValue::SystemTime,

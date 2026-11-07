@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Str, Fmt, format as mirrorFormat, print, Vec, Cmp, some, ok, err, panicLiteral, Option, Result, Tuple, Range as MirrorRange, Ordering, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, Str, Fmt, format as mirrorFormat, print, Vec, Cmp, some, ok, err, panicLiteral, Option, Result, Tuple, Range as MirrorRange, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ParseIntError, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
 import { helper, scale as scale2 } from "./name_collisions/helpers.ts";
 const panicSite0 = Location.at("fixtures/src/name_collisions.rs", 23, 9);
@@ -198,7 +198,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const builtin: number[] = Iter.collectVec(MirrorRange.new(0, 3));
+	const builtin: number[] = Iter.collectVec(MirrorRange.new(0, 3), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v2!: Arguments;
 	const args3: [number[]] = [builtin] satisfies [number[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];

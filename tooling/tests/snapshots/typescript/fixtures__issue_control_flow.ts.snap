@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Str, Fmt, print, Vec, Cmp, some, ok, err, unwrapSome, Option, Result, Tuple, Range, ParseIntError, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, Str, Fmt, print, Vec, Cmp, some, ok, err, unwrapSome, Option, Result, Tuple, Range, ParseIntError, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_control_flow.rs", 3, 12);
 const panicSite1 = Location.at("fixtures/src/issue_control_flow.rs", 13, 9);
@@ -65,7 +65,15 @@ function earlyReturnLoop(value: number): number {
 	}
 }
 function forControls(): number[] {
-	let values: number[] = Vec.new() satisfies number[];
+	let values: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
 	loop: for (const item of Range.new(0, 10)) {
 		const value: number = item;
 		if (Cmp.lt(I32.PartialOrd, value, 2)) {
@@ -79,7 +87,15 @@ function forControls(): number[] {
 	return values;
 }
 function loopControls(): [number[], number] {
-	let values: number[] = Vec.new() satisfies number[];
+	let values: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
 	let current: number = 0;
 	let v!: number;
 	loop: while (true) {
@@ -126,7 +142,15 @@ function loopValue(): number {
 	}
 }
 function labeledFor(stop: number): [number, number][] {
-	let seen: [number, number][] = Vec.new() satisfies [number, number][];
+	let seen: [number, number][] = Vec.made(Vec.new(), {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies [number, number][];
 	loop: for (const item of Range.new(0, 5)) {
 		const row: number = item;
 		loop2: for (const item2 of Range.new(0, 5)) {
@@ -140,7 +164,15 @@ function labeledFor(stop: number): [number, number][] {
 	return seen;
 }
 function labeledWhile(stop: number): [number, number][] {
-	let seen: [number, number][] = Vec.new() satisfies [number, number][];
+	let seen: [number, number][] = Vec.made(Vec.new(), {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies [number, number][];
 	let row: number = 0;
 	loop: while (true) {
 		if (Cmp.lt(I32.PartialOrd, row, 4)) {
@@ -164,7 +196,15 @@ function labeledWhile(stop: number): [number, number][] {
 	return seen;
 }
 function labeledLoop(stop: number): [number, number][] {
-	let seen: [number, number][] = Vec.new() satisfies [number, number][];
+	let seen: [number, number][] = Vec.made(Vec.new(), {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies [number, number][];
 	let row: number = 0;
 	loop: while (true) {
 		let column: number = 0;
@@ -183,7 +223,15 @@ function labeledLoop(stop: number): [number, number][] {
 	return seen;
 }
 function labeledContinue(): [number, number][] {
-	let seen: [number, number][] = Vec.new() satisfies [number, number][];
+	let seen: [number, number][] = Vec.made(Vec.new(), {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies [number, number][];
 	loop: for (const item of Range.new(0, 4)) {
 		const row: number = item;
 		loop2: for (const item2 of Range.new(0, 4)) {

@@ -263,6 +263,17 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         let value = ReferenceField::Value.as_str();
         if let ExpressionKind::Deref(reference) = &target.kind
+            && self.generic_reference(&reference.ty)
+        {
+            let reference = js.call(
+                self.runtime(RuntimeValue::AsRef),
+                [self.compile_expr(reference)],
+            );
+            let held = self.temp("place");
+            self.push(js.let_decl(&held, None, Some(reference), true));
+            return Some(self.member_place(&held, value));
+        }
+        if let ExpressionKind::Deref(reference) = &target.kind
             && matches!(
                 &reference.ty,
                 Type::Reference { mutable: true, pointee } if self.reference_is_boxed(pointee)

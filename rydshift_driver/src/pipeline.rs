@@ -18,6 +18,7 @@ use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::TyCtxt;
 use rustc_span::ErrorGuaranteed;
 use rydshift_ir::backend::{Capabilities, Codegen, Diagnostics, IslandMemory, Items, OutputFile};
+use rydshift_ir::capacity::{CapacityReads, StringCapacity};
 use rydshift_ir::island::classification::{Classification, Hosting};
 use rydshift_ir::island::home::{IslandHome, has_island_functions, reaches_island_functions};
 use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
@@ -286,8 +287,10 @@ impl Resolved<'_> {
         dependency_roots(&self.krate)
     }
 
-    /// Runs a back end over the crate.
-    pub fn generate(self, backend: &impl Codegen) -> Generated {
+    /// Runs a back end over the crate. Strings' capacity is what `program` decided, where the
+    /// build decided it for the whole program, and otherwise what the crate's code and the
+    /// crates it links read.
+    pub fn generate(self, backend: &impl Codegen, program: Option<StringCapacity>) -> Generated {
         let Resolved {
             tcx,
             mut krate,
@@ -300,6 +303,17 @@ impl Resolved<'_> {
             CrateKind::Library => Unit::Library,
             CrateKind::Binary { .. } => Unit::Binary,
         };
+        let read = CapacityReads::of(
+            krate.modules.iter_mut().chain(
+                krate
+                    .linked
+                    .iter_mut()
+                    .flat_map(|linked| &mut linked.modules),
+            ),
+        )
+        .string_capacity();
+        let string_capacity = program.map_or(read, |decided| decided.with(read));
+        krate.program.string_capacity = string_capacity;
         let name = krate.name.clone();
         let linked = krate.take_linked_locations();
         let reporter = Reporter {
@@ -324,6 +338,7 @@ impl Resolved<'_> {
             island_file,
             files,
             failure,
+            string_capacity,
         }
     }
 }
@@ -372,6 +387,8 @@ pub struct Generated {
     /// The build of the crate's island, when the crate has one.
     pub island: Option<Manifest>,
     pub failure: Option<ErrorGuaranteed>,
+    /// What the crate was generated deciding of strings' capacity.
+    pub string_capacity: StringCapacity,
 }
 
 /// What the crate's items use of the dependencies it links.

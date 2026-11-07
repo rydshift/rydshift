@@ -44,5 +44,6 @@ pub(super) fn variant(
         packages: Vec::new(),
         options: strategy.options.clone(),
         run: strategy.run,
+        string_capacity: strategy.string_capacity,
     })
 }

@@ -87,6 +87,13 @@ describe("Option", () => {
 		expect(place.v).toBe(6);
 	});
 
+	it("drops the eager get-or-insert fallback when the option is occupied", () => {
+		const dropped: string[] = [];
+		const place = cell<string | null>("kept");
+		expect(Option.getOrInsert<string>(place, "fallback", false, (value) => dropped.push(value))).toBe("kept");
+		expect(dropped).toEqual(["fallback"]);
+	});
+
 	it("returns objects directly and implements mutators", () => {
 		const object = { count: 1 };
 		const place = cell(some(object));

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Usize, Str, Fmt, print, Vec, Cmp, some, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, Str, Fmt, print, Vec, Cmp, some, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Peekable, ArrayIter, UncountedIter, TextIter, FromFnIter, RepeatIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, FilterMapIter, EnumerateIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, InspectIter, FuseIter, CycleIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/size_hints.rs", 24, 54);
 const panicSite1 = Location.at("fixtures/src/size_hints.rs", 28, 29);
@@ -315,7 +315,8 @@ function collections(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(i32, i32)",
-		identity: "c58ea643119548ad963125981514395a"
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	show("hash map", HashMap.iter(map), {
 		next: (iterator: ArrayIter<[number, number]>) => {
@@ -339,7 +340,8 @@ function collections(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0"
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	const other: HashSet<number, RandomState> = Iter.collectHashSet(Range.new(3, 9), I32.Hash, I32.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 4,
@@ -347,7 +349,8 @@ function collections(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0"
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	show("hash set", HashSet.iter(set), {
 		next: (iterator: ArrayIter<number>) => {
@@ -397,7 +400,8 @@ function collections(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(i32, i32)",
-		identity: "c58ea643119548ad963125981514395a"
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	show("btree map", BTreeMap.iter(tree), {
 		next: (iterator: ArrayIter<[number, number]>) => {
@@ -421,7 +425,8 @@ function collections(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0"
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	show("btree set range", BTreeSet.range(ordered, RangeFrom.new(1, I32.MAX), I32.PartialOrd, I32.PartialEq), {
 		next: (iterator: UncountedIter<number>) => {
@@ -431,7 +436,15 @@ function collections(): undefined {
 			return Iter.sizeHint(iterator);
 		}
 	});
-	const deque: VecDeque<number> = Iter.collectVecDeque(Range.new(0, 4));
+	const deque: VecDeque<number> = Iter.collectVecDeque(Range.new(0, 4), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	show("deque", VecDeque.iter(deque), {
 		next: (iterator: ArrayIter<number>) => {
 			return Iter.next(iterator);
@@ -614,7 +627,15 @@ function adapters(): undefined {
 		}
 	});
 	show("flat map", Iter.flatMap<number, number[], number>(Vec.iter(values), (value8: number): number[] => {
-		return Vec.fromElem(value8, 2, I32.Clone);
+		return Vec.made(Vec.fromElem(value8, 2, I32.Clone), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
 	}, "keeps"), {
 		next: (iterator: FlatMapIter<number, number[], number>) => {
 			return Iter.next(iterator);
@@ -623,7 +644,15 @@ function adapters(): undefined {
 			return Iter.sizeHint(iterator);
 		}
 	});
-	show("flatten of arrays", Iter.flatten<number[], number>(Vec.intoIter([[1, 2] satisfies number[], [3, 4] satisfies number[]] satisfies number[][], void 0, "positional"), "keeps", void 0, {
+	show("flatten of arrays", Iter.flatten<number[], number>(Vec.intoIter(Vec.made([[1, 2] satisfies number[], [3, 4] satisfies number[]] satisfies number[][], {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "[i32; 2]",
+		identity: "5c4ea985e5de341bf846e0a35536545c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), "keeps", void 0, {
 		kind: "fixed",
 		size: 2
 	}), {
@@ -642,7 +671,15 @@ function adapters(): undefined {
 			return Iter.sizeHint(iterator);
 		}
 	});
-	show("cycle of empty", Iter.cycle(Vec.iter(Vec.new() satisfies number[]), Iter.cloneArray<number>()), {
+	show("cycle of empty", Iter.cycle(Vec.iter(Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[]), Iter.cloneArray<number>()), {
 		next: (iterator: CycleIter<number>) => {
 			return Iter.next(iterator);
 		},
@@ -686,11 +723,41 @@ function adapters(): undefined {
 			return Iter.sizeHint(iterator);
 		}
 	});
-	let flattened: FlattenIter<number[], number> = Iter.flatten<number[], number>(Vec.intoIter([[
+	let flattened: FlattenIter<number[], number> = Iter.flatten<number[], number>(Vec.intoIter(Vec.made([Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[], [4] satisfies number[]] satisfies number[][]), "keeps");
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([4] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies number[][], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<i32>",
+		identity: "ca650de849f027f2ad95d75d5febea64",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), "keeps");
 	Iter.next(flattened);
 	show("flatten walked", flattened, {
 		next: (iterator: FlattenIter<number[], number>) => {

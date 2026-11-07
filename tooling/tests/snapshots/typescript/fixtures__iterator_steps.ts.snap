@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U64, Usize, Bool, Char, Str, Fmt, print, Vec, Cmp, some, Option, Tuple, RangeInclusive, Range, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U64, Usize, Bool, Char, Str, Fmt, print, Vec, Cmp, some, Option, Tuple, RangeInclusive, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Peekable, MapIter, ZipIter, ChainIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/iterator_steps.rs", 58, 57);
 const panicSite1 = Location.at("fixtures/src/iterator_steps.rs", 69, 15);
@@ -162,7 +162,21 @@ export function main(): undefined {
 		4
 	] satisfies number[];
 	const right: number[] = [10, 20] satisfies number[];
-	const zipped: [number, number][] = Iter.collectVec(Iter.zip(Iter.map(Vec.iter(left), shown), Vec.iter(right)));
+	const zipped: [number, number][] = Iter.collectVec(Iter.zip(Iter.map(Vec.iter(left), shown), Vec.iter(right)), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(i32, &i32)",
+		identity: "c3b4c6b6f430dbc4109bb44ef3eca2dc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v!: Arguments;
 	const args: [[number, number][]] = [zipped] satisfies [[number, number][]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
@@ -231,11 +245,35 @@ export function main(): undefined {
 		}
 	]);
 	print(v2);
-	const owned: [number, number][] = Iter.collectVec(Iter.zip(Iter.map(Vec.intoIter([
+	const owned: [number, number][] = Iter.collectVec(Iter.zip(Iter.map(Vec.intoIter(Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[], void 0, "positional"), stepped), [7] satisfies number[], void 0, "positional"));
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), stepped), Vec.made([7] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), void 0, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v3!: Arguments;
 	const args5: [[number, number][]] = [owned] satisfies [[number, number][]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
@@ -354,7 +392,15 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let source: MapIter<number, number> = Iter.map(Range.new(0, 10), stepped);
-	const taken: number[] = Iter.collectVec(Iter.take(Iter.byRef(Iter.byRef(source)), 2));
+	const taken: number[] = Iter.collectVec(Iter.take(Iter.byRef(Iter.byRef(source)), 2), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v9!: Arguments;
 	const args17: [Option<number>, number[]] = [Iter.next(source), taken] satisfies [Option<number>, number[]];
 	const args18: Argument[] = [Fmt.arg(args17[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args17[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -385,7 +431,15 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [number[]] = [Iter.collectVec(Iter.stepBy(Iter.skip(Range.new(0, 20), 3), 4))] satisfies [number[]];
+	const args19: [number[]] = [Iter.collectVec(Iter.stepBy(Iter.skip(Range.new(0, 20), 3), 4), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
 	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
@@ -453,11 +507,43 @@ export function main(): undefined {
 	]);
 	print(v11);
 	const nested: number[][] = [
-		[1, 2] satisfies number[],
-		Vec.new() satisfies number[],
-		[3] satisfies number[]
+		Vec.made([1, 2] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made(Vec.new(), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[],
+		Vec.made([3] satisfies number[], {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
 	] satisfies number[][];
-	const flat: number[] = Iter.collectVec(Iter.copied(Iter.flatten<number[], number>(Vec.iter(nested), "keeps")));
+	const flat: number[] = Iter.collectVec(Iter.copied(Iter.flatten<number[], number>(Vec.iter(nested), "keeps")), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v12!: Arguments;
 	const args23: [[number, Option<number>], number[]] = [Iter.sizeHint(Iter.flatten<number[], number>(Vec.iter(nested), "keeps")), flat] satisfies [[number, Option<number>], number[]];
 	const args24: Argument[] = [Fmt.arg(args23[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args23[0], Tuple.Debug<[number, Option<number>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
@@ -646,7 +732,15 @@ export function main(): undefined {
 	}]);
 	print(v19);
 	let v20!: Arguments;
-	const args39: [number[]] = [Iter.collectVec(Iter.rev(Iter.repeatN(4, 3, I32.Clone)))] satisfies [number[]];
+	const args39: [number[]] = [Iter.collectVec(Iter.rev(Iter.repeatN(4, 3, I32.Clone)), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
 	const args40: Argument[] = [Fmt.arg(args39[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v20 = Fmt.compose(["", "\n"], args40, [{
 		arg: 0,

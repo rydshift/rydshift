@@ -38,7 +38,7 @@ use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use decisions::{ItemDecisions, TsProgram};
-use drops::temporaries::{Holder, TemporaryFrame, WaitingOperand};
+use drops::temporaries::{Holder, TemporaryFrame};
 use host::worker_modules;
 use index::CrateIndex;
 use island::{has_island, island_loader};
@@ -238,8 +238,8 @@ pub struct TsCodegen<'ir, 'a> {
     temporary_frames: RefCell<Vec<TemporaryFrame>>,
     /// Per open block statement, the temporaries it extends to the rest of its block.
     block_temporaries: RefCell<Vec<Vec<Holder>>>,
-    /// The operands that own a value while later operands run, innermost last.
-    waiting_operands: RefCell<Vec<WaitingOperand>>,
+    /// One fallback scope for each function or closure body being generated, innermost last.
+    root_temporary_holders: RefCell<Vec<Vec<Holder>>>,
     /// Whether types are being written for the inside of a fat pointer, where a trait object
     /// is the concrete value.
     erase_dyn: Cell<bool>,
@@ -307,7 +307,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             resumed_caller: Cell::new(false),
             temporary_frames: RefCell::default(),
             block_temporaries: RefCell::default(),
-            waiting_operands: RefCell::default(),
+            root_temporary_holders: RefCell::default(),
             erase_dyn: Cell::new(false),
             guarded_bindings: Cell::new(false),
             expanding_records: RefCell::default(),

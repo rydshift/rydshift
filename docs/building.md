@@ -71,6 +71,13 @@ with the program that imports it (TypeScript's `holding` and `runtime`) is in it
 and a program imports only one that shares it. Each decision's strategies are a `strategies!`
 table, the driver's in `translation/strategy.rs` and a back end's beside it.
 
+Whether a program reads a `String`'s capacity is no setting: it is what its code does. Each
+crate of the package decides it from its own code and the crates it links (`CapacityReads`,
+in `Resolved::generate`) and says so in its reach; where the package's binary reads it and its
+library, analysed first, could not see that, the build analyses the package's crates again
+with `RYDSHIFT_STRING_CAPACITY` set, and generates the dependencies deciding it alike
+(`driver/build.rs`, `driver/dependencies.rs`).
+
 How a TypeScript program holds its integers is `holding` (`IntegerHolding`). Under `bigint`,
 `isize` and `usize` are bigints (the runtime's `UsizeWide` and `IsizeWide`), and the runtime still
 counts in numbers; under `number`, the 64- and 128-bit integers are numbers (`U64Number`, `I128Number`:
@@ -82,9 +89,13 @@ call's arguments and value in `IntegerCrossing` with where they are. Before it g
 end keeps only the sites the program holds otherwise than the runtime
 (`rydshift_typescript/src/lowering.rs`, over `rydshift_ir`'s `walk.rs`), and converts each through
 the runtime's `IntegerCrossing` (`rydshift_typescript/src/calls/crossing.rs`). An integer that reaches a
-standard function as a type parameter is the program's own and crosses as it is. What no signature shows is handled where it is generated: an index the runtime reads
-(`runtime_index`), the iterators that count (`enumerateWide`, `charIndicesWide`), a record of the
-crate's iterator handed to the runtime (`fromRecordWide`) and a hasher of the crate's (`ofWide`).
+standard function as a type parameter is the program's own and crosses as it is. What no signature
+shows is handled where it is generated: an index the runtime reads (`runtime_index`), a record of
+the crate's iterator handed to the runtime (`fromRecordWide`) and a hasher of the crate's
+(`ofWide`). The iterators that count in the program's integers themselves keep the iterator
+they are (`enumerateWide`, `charIndicesWide`, `matchIndicesWide`, `rmatchIndicesWide`), so its
+`Debug` and every method are its own; any other iterator whose items a signature names crosses by
+mapping it.
 A registry entry says how its translation holds them, and a program imports only one held alike.
 The runner builds `fixtures` a second time under `holding = "bigint"`, again with `imports = "js"` and
 `runtime` named otherwise, which Deno runs with sloppy imports: the strategies the back end's

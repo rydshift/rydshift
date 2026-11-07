@@ -12,12 +12,13 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::calls::records::fixed::fixed_namespace;
+use super::super::calls::string_objects::{Specialization, specializes_to_string};
 use super::super::js::Param as JsParam;
 use super::super::runtime::dynamic::DynRecord;
 use super::super::runtime::fmt::{WriterMethod, fmt_record};
 use super::super::runtime::ordering::{TraitMethod, TraitRecordMember};
 use super::super::runtime::vec::SortLayoutField;
-use super::super::runtime::{RuntimeType, RuntimeValue};
+use super::super::runtime::{RuntimeType, RuntimeValue, StrMethod};
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The function a formatting bound formats through: `$I32.Display.fmt`.
@@ -26,11 +27,40 @@ impl<'a> TsCodegen<'_, 'a> {
         Some(self.js.member(record, TraitMethod::Fmt.as_str()))
     }
 
+    /// The record of a formatting trait `bound` proves. A `Display` of a reference to anything
+    /// but text, which `to_string` writes through, keeps no specialization of its referent's.
     pub(crate) fn fmt_record_for_bound(
         &self,
         bound: &Proof,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        let record = self.fmt_record_of(bound, span)?;
+        Some(self.unspecialized_display(bound, record))
+    }
+
+    /// `record`, the record `bound` proves, without the `to_string` of its referent's or its
+    /// integer's where the standard library specializes none for the bound's type.
+    pub(crate) fn unspecialized_display(
+        &self,
+        bound: &Proof,
+        record: JsExpression<'a>,
+    ) -> JsExpression<'a> {
+        let unspecialized = self.holds_string_objects()
+            && bound.trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Display))
+            && matches!(
+                specializes_to_string(&bound.trait_ref.self_ty),
+                Specialization::None
+            );
+        if !unspecialized {
+            return record;
+        }
+        self.js.call(
+            self.runtime_member(RuntimeValue::RustString, StrMethod::Unspecialized.as_str()),
+            [record],
+        )
+    }
+
+    fn fmt_record_of(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         // A trait object behind runtime wrappers is the wrappers beside a vtable: the wrappers'
         // record is built over a binding the runtime points at that vtable.
         if let TraitId::Std(StdTrait::Fmt(formatting)) = bound.trait_ref.trait_id
@@ -261,7 +291,32 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return self.fixed_trait_record(TraitRecordMember::Debug, ty);
         }
-        let Some(namespace) = fixed_namespace(ty, self.program.integers) else {
+        // An atomic's `Debug` is its value's.
+        if let Type::Std(StdType::Atomic, held) = ty.peel_references()
+            && formatting == FmtTrait::Debug
+        {
+            let value = held
+                .first()
+                .and_then(|value| fixed_namespace(value, self.program))?;
+            return Some(self.js.call(
+                self.runtime_member(RuntimeValue::Atomic, TraitRecordMember::Debug.as_str()),
+                [self.runtime_member(value, TraitRecordMember::Debug.as_str())],
+            ));
+        }
+        if matches!(ty.peel_references(), Type::Std(StdType::IoErrorKind, _)) {
+            let member = match formatting {
+                FmtTrait::Debug => TraitRecordMember::Debug,
+                FmtTrait::Display => TraitRecordMember::Display,
+                FmtTrait::Octal
+                | FmtTrait::LowerHex
+                | FmtTrait::UpperHex
+                | FmtTrait::Binary
+                | FmtTrait::LowerExp
+                | FmtTrait::UpperExp => return None,
+            };
+            return self.fixed_trait_record(member, ty);
+        }
+        let Some(namespace) = fixed_namespace(ty, self.program) else {
             self.error(
                 span,
                 format!(

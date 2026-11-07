@@ -27,18 +27,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 continue;
             }
             let mut later_values = Vec::new();
-            let mut later_statements = Vec::new();
-            let outlived = self.while_operand_waits(|| {
-                later_statements = self.collect(|| later_values = self.operands(later));
-            });
+            let later_statements = self.collect(|| later_values = self.operands(later));
             let complete = later_statements.iter().all(is_total_statement)
                 && later_values.iter().all(is_total);
-            if !complete && outlived {
-                self.error(
-                    expression.span,
-                    "rydshift: a later operand makes a temporary that outlives this value, and the order of their drops on a panic is not generated yet",
-                );
-            }
             if complete {
                 values.push(value);
                 self.emit_between(expressions, &mut values, later_statements);
@@ -80,7 +71,10 @@ impl<'a> TsCodegen<'_, 'a> {
         for (earlier, held) in expressions.iter().zip(values.iter_mut()) {
             if !is_constant(held) {
                 let taken = std::mem::replace(held, self.js.null());
-                *held = self.js.ident(&self.spill("s", taken, &earlier.ty));
+                // A value crossing into the runtime is held as the runtime holds it.
+                *held = self
+                    .js
+                    .ident(&self.as_value(earlier, || self.spill("s", taken, &earlier.ty)));
             }
         }
     }

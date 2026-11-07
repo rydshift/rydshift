@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U32, Bool, Str, Fmt, Formatter, format, print, Vec, panicLiteral, fieldRef, RefRecord, Location } from "@rydshift/mirror";
+import { I32, Isize, U32, Bool, Str, Fmt, Formatter, format, print, Vec, panicLiteral, fieldRef, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_enum_tag_field.rs", 29, 29);
 const panicSite1 = Location.at("fixtures/src/issue_enum_tag_field.rs", 31, 9);
@@ -171,7 +171,7 @@ function tagged(event: Event): string {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function main(): undefined {
-	const events: Event[] = [
+	const events: Event[] = Vec.made([
 		({
 			tag: "Click",
 			tag2: 7,
@@ -182,7 +182,34 @@ export function main(): undefined {
 			tag2: "Enter"
 		} satisfies Event) as Event,
 		({ tag: "Plain" } satisfies Event) as Event
-	] satisfies Event[];
+	] satisfies Event[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775810n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::issue_enum_tag_field::Event",
+		identity: "0c06e2ffba0c5cdbf9d9408e2683ca1c",
+		discriminant: Discriminant.reader([
+			{
+				name: "Click",
+				value: 0
+			},
+			{
+				name: "Key",
+				value: 1
+			},
+			{
+				name: "Plain",
+				value: 2
+			}
+		], Isize.Debug, Isize.Hash)
+	});
 	loop: for (const item of events) {
 		const event: Event = item;
 		let v!: Arguments;

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Usize, Bool, Str, Fmt, format, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Range, Ordering, Iter, Location } from "@rydshift/mirror";
+import { Isize, U8, U32, Usize, Bool, Str, Fmt, format, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Range, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/iterator_consumers.rs", 11, 35);
 function dropGlue0(value: Noisy): void {
@@ -68,7 +68,15 @@ export function drop(self: Noisy): undefined {
 function items(base: number, count: number): Noisy[] {
 	return Iter.collectVec(Iter.map(Range.new(0, count), (offset: number): Noisy => {
 		return { 0: U32.Add.add(base, offset, panicSite0) } satisfies Noisy;
-	}), dropGlue0);
+	}), dropGlue0, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::iterator_consumers::Noisy",
+		identity: "4447e3560f2710435e161b38214034cd",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -410,11 +418,19 @@ export function main(): undefined {
 			}
 		}
 	}
-	const unsorted: Noisy[] = [
+	const unsorted: Noisy[] = Vec.made([
 		held9,
 		s9,
 		s10
-	] satisfies Noisy[];
+	] satisfies Noisy[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::iterator_consumers::Noisy",
+		identity: "4447e3560f2710435e161b38214034cd",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let live10 = true;
 	{
 		let unwound26 = false;
@@ -596,7 +612,15 @@ export function main(): undefined {
 					}
 				}
 			}
-			const all: Option<Noisy[]> = Iter.collectOptionVec(Iter.map(held12, s14), dropGlue0);
+			const all: Option<Noisy[]> = Iter.collectOptionVec(Iter.map(held12, s14), dropGlue0, {
+				size: 4,
+				align: 4,
+				copy: false,
+				freeze: true,
+				name: "fixtures::iterator_consumers::Noisy",
+				identity: "4447e3560f2710435e161b38214034cd",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			let live15 = true;
 			{
 				let unwound25 = false;
@@ -709,7 +733,15 @@ export function main(): undefined {
 							}
 						}
 					}
-					const stopped: Option<Noisy[]> = Iter.collectOptionVec(Iter.map(held14, s16), dropGlue0);
+					const stopped: Option<Noisy[]> = Iter.collectOptionVec(Iter.map(held14, s16), dropGlue0, {
+						size: 4,
+						align: 4,
+						copy: false,
+						freeze: true,
+						name: "fixtures::iterator_consumers::Noisy",
+						identity: "4447e3560f2710435e161b38214034cd",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
 					{
 						let unwound24 = false;
 						try {
@@ -795,7 +827,15 @@ export function main(): undefined {
 									}
 								}
 							}
-							const failed: Result<Noisy[], string> = Iter.collectResultVec(Iter.map(held15, s17), dropGlue0);
+							const failed: Result<Noisy[], string> = Iter.collectResultVec(Iter.map(held15, s17), dropGlue0, {
+								size: 4,
+								align: 4,
+								copy: false,
+								freeze: true,
+								name: "fixtures::iterator_consumers::Noisy",
+								identity: "4447e3560f2710435e161b38214034cd",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
 							let moved = false;
 							{
 								let unwound23 = false;
@@ -860,10 +900,50 @@ export function main(): undefined {
 									}
 									const wrapped: Result<number, string>[] = Iter.collectVec(Iter.map(Vec.intoIter([1, 2] satisfies number[], void 0, "positional"), (value2: number): Result<number, string> => {
 										return ok(value2);
-									}));
+									}), void 0, {
+										size: 24,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 18446744073709551615n,
+											end: 9223372036854775807n
+										},
+										copy: false,
+										freeze: true,
+										name: "core::result::Result<u32, alloc::string::String>",
+										identity: "12c76956373d6c835247df859e945565",
+										discriminant: Discriminant.reader([{
+											name: "Ok",
+											value: 0
+										}, {
+											name: "Err",
+											value: 1
+										}], Isize.Debug, Isize.Hash)
+									});
 									const errors: Result<number, number>[] = Iter.collectVec(Iter.map(Vec.intoIter([3] satisfies number[], void 0, "positional"), (value3: number): Result<number, number> => {
 										return err(value3);
-									}));
+									}), void 0, {
+										size: 8,
+										align: 4,
+										niche: {
+											offset: 0,
+											bytes: 4,
+											start: 0n,
+											end: 1n
+										},
+										copy: true,
+										freeze: true,
+										name: "core::result::Result<u32, u32>",
+										identity: "f073e4ee4f2d2fce17c233c4e659fe51",
+										discriminant: Discriminant.reader([{
+											name: "Ok",
+											value: 0
+										}, {
+											name: "Err",
+											value: 1
+										}], Isize.Debug, Isize.Hash)
+									});
 									let v18!: Arguments;
 									const args33: [Result<number, string>[], Result<number, number>[]] = [wrapped, errors] satisfies [Result<number, string>[], Result<number, number>[]];
 									const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(Result.Debug(U32.Debug, Str.Debug)).fmt), Fmt.arg(args33[1], Vec.Debug(Result.Debug(U32.Debug, U32.Debug)).fmt)] satisfies Argument[];

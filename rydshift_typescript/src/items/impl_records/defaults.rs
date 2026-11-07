@@ -61,14 +61,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 .iter()
                 .map(|param| self.js.ident(&param.name))
                 .collect();
-            let own = self.member_generics(
-                &default.generics,
-                &|own_bound| substitute_trait_ref(own_bound, declaration, trait_ref),
-                implementation.generics.bounds.len(),
-                Self::glue_parameter_count(&implementation.generics),
-                &self.required_layouts(method.symbol),
-                method.caller,
-            );
+            let own = self
+                .member_generics(
+                    &default.generics,
+                    &|own_bound| substitute_trait_ref(own_bound, declaration, trait_ref),
+                    implementation.generics.bounds.len(),
+                    Self::glue_parameter_count(&implementation.generics),
+                    &self.required_layouts(method.symbol),
+                    method.caller,
+                )
+                .forwarding();
             let own_caller = own.caller.is_some();
             let own_dictionaries = own.dictionary_names();
             let own_glue = own.glue_names();

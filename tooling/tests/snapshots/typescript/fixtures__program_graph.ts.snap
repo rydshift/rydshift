@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U64, Usize, Bool, Fmt, print, Vec, Mem, Cmp, some, Option, Tuple, Range, ref, VecDeque, BinaryHeap, Reverse, Iter, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U64, Usize, Bool, Fmt, print, Vec, Mem, Cmp, some, Option, Tuple, Range, ref, Discriminant, VecDeque, BinaryHeap, Reverse, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_graph.rs", 13, 22);
 const panicSite1 = Location.at("fixtures/src/program_graph.rs", 34, 16);
@@ -43,7 +43,29 @@ type Graph = {
 };
 const Graph = {
 	fromEdges: function(nodeCount: number, edges: [number, number, bigint][]): Graph {
-		let adjacency: [number, bigint][][] = Vec.fromElem(Vec.new() satisfies [number, bigint][], nodeCount, Vec.Clone(Tuple.Clone<[number, bigint]>([Usize.Clone, U64.Clone])));
+		let adjacency: [number, bigint][][] = Vec.made(Vec.fromElem(Vec.made(Vec.new(), {
+			size: 16,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "(usize, u64)",
+			identity: "2214f9cbb11110bbb5be60764f2d05b6",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies [number, bigint][], nodeCount, Vec.Clone(Tuple.Clone<[number, bigint]>([Usize.Clone, U64.Clone]))), {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::vec::Vec<(usize, u64)>",
+			identity: "25f2856c5426869026e47f90d00f5eb0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
 		loop: for (const item of edges) {
 			const item2: [number, number, bigint] = item;
 			let from!: number;
@@ -67,13 +89,22 @@ const Graph = {
 				copy: true,
 				freeze: true,
 				name: "(usize, u64)",
-				identity: "2214f9cbb11110bbb5be60764f2d05b6"
+				identity: "2214f9cbb11110bbb5be60764f2d05b6",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 		}
 		return { adjacency } satisfies Graph;
 	},
 	undirected: function(nodeCount: number, edges: [number, number, bigint][]): Graph {
-		let doubled: [number, number, bigint][] = Vec.new() satisfies [number, number, bigint][];
+		let doubled: [number, number, bigint][] = Vec.made(Vec.new(), {
+			size: 24,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "(usize, usize, u64)",
+			identity: "f99998bcce3b1af96eb5168b0452fb22",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies [number, number, bigint][];
 		loop: for (const item of edges) {
 			const item2: [number, number, bigint] = item;
 			let left!: number;
@@ -95,9 +126,39 @@ const Graph = {
 		return Graph.fromEdges(nodeCount, doubled);
 	},
 	bfs: function(self: Graph, start: number): number[] {
-		let visited: boolean[] = Vec.fromElem(false, Vec.len(self.adjacency), Bool.Clone);
-		let queue: VecDeque<number> = VecDeque.from([start] satisfies number[]);
-		let order: number[] = Vec.new() satisfies number[];
+		let visited: boolean[] = Vec.made(Vec.fromElem(false, Vec.len(self.adjacency), Bool.Clone), {
+			size: 1,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "bool",
+			identity: "380942019dd8a6fe137938170a0ccf21",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		let queue: VecDeque<number> = VecDeque.from([start] satisfies number[], {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		let order: number[] = Vec.made(Vec.new(), {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[];
 		Vec.indexMut(visited, start, panicSite1).v = true;
 		loop: while (true) {
 			let node!: number;
@@ -121,13 +182,43 @@ const Graph = {
 		return order;
 	},
 	dfs: function(self: Graph, start: number): number[] {
-		let visited: boolean[] = Vec.fromElem(false, Vec.len(self.adjacency), Bool.Clone);
-		let order: number[] = Vec.new() satisfies number[];
+		let visited: boolean[] = Vec.made(Vec.fromElem(false, Vec.len(self.adjacency), Bool.Clone), {
+			size: 1,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "bool",
+			identity: "380942019dd8a6fe137938170a0ccf21",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		let order: number[] = Vec.made(Vec.new(), {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[];
 		visit(self, start, visited, order);
 		return order;
 	},
 	topologicalSort: function(self: Graph): Option<number[]> {
-		let incoming: number[] = Vec.fromElem(0, Vec.len(self.adjacency), I32.Clone);
+		let incoming: number[] = Vec.made(Vec.fromElem(0, Vec.len(self.adjacency), I32.Clone), {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "a77070c6165673104bf2e9da707ee6e0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
 		loop: for (const item of self.adjacency) {
 			const neighbors: [number, bigint][] = item;
 			loop2: for (const item2 of neighbors) {
@@ -139,7 +230,15 @@ const Graph = {
 				place.v = I32.add(place.v, 1, panicSite6);
 			}
 		}
-		let ready: BinaryHeap<Reverse<number>> = BinaryHeap.new(Reverse.PartialOrd(Usize.PartialOrd)) satisfies BinaryHeap<Reverse<number>>;
+		let ready: BinaryHeap<Reverse<number>> = BinaryHeap.new(Reverse.PartialOrd(Usize.PartialOrd), {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "core::cmp::Reverse<usize>",
+			identity: "799ffaac5b9e887f428315082e58a72c",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies BinaryHeap<Reverse<number>>;
 		loop3: for (const item4 of Iter.enumerate(Vec.iter(incoming))) {
 			const item5: [number, number] = item4;
 			let node!: number;
@@ -150,7 +249,15 @@ const Graph = {
 				BinaryHeap.push(ready, Reverse.new(node));
 			}
 		}
-		let order: number[] = Vec.new() satisfies number[];
+		let order: number[] = Vec.made(Vec.new(), {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[];
 		loop4: while (true) {
 			let node2!: number;
 			let patternValue3: Option<Reverse<number>> = BinaryHeap.pop(ready);
@@ -174,8 +281,36 @@ const Graph = {
 		return Usize.PartialEq.eq(Vec.len(order), Vec.len(self.adjacency)) ? some(order) : null;
 	},
 	dijkstra: function(self: Graph, start: number): Option<bigint>[] {
-		let distances: Option<bigint>[] = Vec.fromElem(null, Vec.len(self.adjacency), Option.Clone(U64.Clone));
-		let queue: BinaryHeap<Reverse<[bigint, number]>> = BinaryHeap.new(Reverse.PartialOrd(Tuple.PartialOrd<[bigint, number]>([U64.PartialOrd, Usize.PartialOrd]))) satisfies BinaryHeap<Reverse<[bigint, number]>>;
+		let distances: Option<bigint>[] = Vec.made(Vec.fromElem(null, Vec.len(self.adjacency), Option.Clone(U64.Clone)), {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u64>",
+			identity: "1d5d1f1ff8b1b1e7788786c1286155e8",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		});
+		let queue: BinaryHeap<Reverse<[bigint, number]>> = BinaryHeap.new(Reverse.PartialOrd(Tuple.PartialOrd<[bigint, number]>([U64.PartialOrd, Usize.PartialOrd])), {
+			size: 16,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "core::cmp::Reverse<(u64, usize)>",
+			identity: "4f851c0c99993a492cb2beda317570fd",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies BinaryHeap<Reverse<[bigint, number]>>;
 		const value: Option<bigint> = some(0n);
 		Vec.indexMut(distances, start, panicSite11).v = value;
 		BinaryHeap.push(queue, Reverse.new([0n, start] satisfies [bigint, number]));
@@ -246,8 +381,24 @@ type UnionFind = {
 const UnionFind = {
 	make: function(count: number): UnionFind {
 		return {
-			parent: Iter.collectVec(Range.new(0, count)),
-			size: Vec.fromElem(1, count, Usize.Clone),
+			parent: Iter.collectVec(Range.new(0, count), void 0, {
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "usize",
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}),
+			size: Vec.made(Vec.fromElem(1, count, Usize.Clone), {
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "usize",
+				identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}),
 			components: count
 		} satisfies UnionFind;
 	},
@@ -283,7 +434,29 @@ const UnionFind = {
 		return true;
 	},
 	groups: function(self: UnionFind): number[][] {
-		let groups: number[][] = Vec.fromElem(Vec.new() satisfies number[], Vec.len(self.parent), Vec.Clone(Usize.Clone));
+		let groups: number[][] = Vec.made(Vec.fromElem(Vec.made(Vec.new(), {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[], Vec.len(self.parent), Vec.Clone(Usize.Clone)), {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::vec::Vec<usize>",
+			identity: "e15ea1fc96db486505d63f921f478d05",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
 		loop: for (const item of Range.new(0, Vec.len(self.parent))) {
 			const node: number = item;
 			const root: number = UnionFind.find(self, node);
@@ -306,7 +479,8 @@ const UnionFind = {
 			copy: false,
 			freeze: true,
 			name: "alloc::vec::Vec<usize>",
-			identity: "e15ea1fc96db486505d63f921f478d05"
+			identity: "e15ea1fc96db486505d63f921f478d05",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
 		return groups;
 	}
@@ -330,11 +504,19 @@ export const impl3 = { fmt: (arg0: UnionFind, arg1: Formatter) => {
 	return fmt2(arg0, arg1);
 } };
 function minimumSpanningForest(nodeCount: number, edges: [number, number, bigint][]): [bigint, [number, number, bigint][]] {
-	let sorted: [number, number, bigint][] = Vec.toVec(edges, Tuple.Clone<[number, number, bigint]>([
+	let sorted: [number, number, bigint][] = Vec.made(Vec.toVec(edges, Tuple.Clone<[number, number, bigint]>([
 		Usize.Clone,
 		Usize.Clone,
 		U64.Clone
-	]));
+	])), {
+		size: 24,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "(usize, usize, u64)",
+		identity: "f99998bcce3b1af96eb5168b0452fb22",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sortByKey(sorted, (parameter: [number, number, bigint]): [bigint, number, number] => {
 		let left!: number;
 		let right!: number;
@@ -356,10 +538,19 @@ function minimumSpanningForest(nodeCount: number, edges: [number, number, bigint
 		copy: true,
 		freeze: true,
 		name: "(usize, usize, u64)",
-		identity: "f99998bcce3b1af96eb5168b0452fb22"
+		identity: "f99998bcce3b1af96eb5168b0452fb22",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let sets: UnionFind = UnionFind.make(nodeCount);
-	let chosen: [number, number, bigint][] = Vec.new() satisfies [number, number, bigint][];
+	let chosen: [number, number, bigint][] = Vec.made(Vec.new(), {
+		size: 24,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "(usize, usize, u64)",
+		identity: "f99998bcce3b1af96eb5168b0452fb22",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies [number, number, bigint][];
 	let total: bigint = 0n;
 	loop: for (const item of sorted) {
 		const item2: [number, number, bigint] = item;

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, F32, F64, Bool, Fmt, print, Vec, Range, Location } from "@rydshift/mirror";
+import { U8, U32, F32, F64, Bool, Fmt, print, Vec, Range, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/float_single_precision.rs", 22, 46);
 const panicSite1 = Location.at("fixtures/src/float_single_precision.rs", 22, 58);
@@ -23,7 +23,7 @@ const panicSite15 = Location.at("fixtures/src/float_single_precision.rs", 62, 16
 const panicSite16 = Location.at("fixtures/src/float_single_precision.rs", 62, 29);
 const panicSite17 = Location.at("fixtures/src/float_single_precision.rs", 63, 22);
 function values(): number[] {
-	return [
+	return Vec.made([
 		.10000000149011612,
 		.20000000298023224,
 		Math.fround(1 / 3),
@@ -34,7 +34,15 @@ function values(): number[] {
 		1401298464324817e-60,
 		-0,
 		Number.POSITIVE_INFINITY
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "f32",
+		identity: "1f814bf16f812452b283244dea52bee6",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 export function main(): undefined {
 	const numbers: number[] = values();

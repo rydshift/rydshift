@@ -9,9 +9,9 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::js::Param as JsParam;
-use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::ArrayMember;
 use super::super::runtime::ordering::TraitMethod;
+use super::super::runtime::{RuntimeValue, StrMethod};
 use super::super::{TsCodegen, index_number};
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -25,6 +25,13 @@ impl<'a> TsCodegen<'_, 'a> {
         let ty = ty.peel_references();
         if self.identity_clone(ty) {
             return Some(value);
+        }
+        // A clone of a string has room for exactly its text.
+        if matches!(ty, Type::Std(StdType::String, _)) {
+            return Some(self.js.call(
+                self.runtime_member(RuntimeValue::RustString, StrMethod::From.as_str()),
+                [self.text_of(value, ty)],
+            ));
         }
         if let Type::Parameter(_) | Type::Projection { .. } = ty {
             let Some(proof) = proof else {
@@ -159,6 +166,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return true;
         }
         match ty.peel_references() {
+            Type::Std(StdType::String, _) => !self.holds_string_objects(),
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -167,8 +175,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Std(
-                StdType::String
-                | StdType::Ordering
+                StdType::Ordering
                 | StdType::Alignment
                 | StdType::FmtArgument
                 | StdType::ExitCode

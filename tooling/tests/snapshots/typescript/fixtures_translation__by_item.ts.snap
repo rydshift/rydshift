@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_translation.std-locations.ts";
-import { I16, U8, U32, Fmt, print, Vec, Range, Iter, Location } from "@rydshift/mirror";
+import { I16, U8, U32, Fmt, print, Vec, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/translation/src/by_item.rs", 22, 13);
 export function power(base: number, exponent: number): number {
@@ -17,7 +17,15 @@ export function stepped(start: number, step: number, count: number): number[] {
 		const value: number = current;
 		current = I16.add(current, step, panicSite0);
 		return value;
-	}));
+	}), void 0, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "i16",
+		identity: "1b80297ea72f839f33ba72221f9a393f",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 export function main(): undefined {
 	let v!: Arguments;

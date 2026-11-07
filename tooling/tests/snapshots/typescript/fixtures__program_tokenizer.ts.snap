@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I64, Isize, Usize, Char, Str, Fmt, Formatter, print, Vec, Cmp, ok, err, panicArguments, panicLiteral, Option, Result, Range, RefRecord, HashMap, Iter, Location } from "@rydshift/mirror";
+import { I64, Isize, U8, Usize, Char, Str, Fmt, Formatter, print, Vec, Cmp, ok, err, panicArguments, panicLiteral, Option, Result, Range, RefRecord, Discriminant, HashMap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ParseIntError, FmtError, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_tokenizer.rs", 62, 28);
 const panicSite1 = Location.at("fixtures/src/program_tokenizer.rs", 64, 13);
@@ -469,8 +469,69 @@ function tokenName(token: Token): string {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function lex(source: string): Result<Token[], ParseError> {
-	const characters: string[] = Iter.collectVec(Str.chars(source));
-	let tokens: Token[] = Vec.new() satisfies Token[];
+	const characters: string[] = Iter.collectVec(Str.chars(source), void 0, {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let tokens: Token[] = Vec.made(Vec.new(), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775815n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::program_tokenizer::Token",
+		identity: "68caff64f2822544ef3809dc86cbc603",
+		discriminant: Discriminant.reader([
+			{
+				name: "Number",
+				value: 0
+			},
+			{
+				name: "Name",
+				value: 1
+			},
+			{
+				name: "Plus",
+				value: 2
+			},
+			{
+				name: "Minus",
+				value: 3
+			},
+			{
+				name: "Star",
+				value: 4
+			},
+			{
+				name: "Slash",
+				value: 5
+			},
+			{
+				name: "LeftParen",
+				value: 6
+			},
+			{
+				name: "RightParen",
+				value: 7
+			}
+		], Isize.Debug, Isize.Hash)
+	}) satisfies Token[];
 	let position: number = 0;
 	loop: while (true) {
 		if (Cmp.lt(Usize.PartialOrd, position, Vec.len(characters))) {
@@ -1026,7 +1087,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i64)",
-		identity: "b11b939fe053163bfd8cc7b15b932307"
+		identity: "b11b939fe053163bfd8cc7b15b932307",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	loop: for (const item of [
 		"2 + 3 * 4",
@@ -1119,7 +1181,8 @@ export function panicCaseParseError(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i64)",
-		identity: "b11b939fe053163bfd8cc7b15b932307"
+		identity: "b11b939fe053163bfd8cc7b15b932307",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<string, bigint, RandomState>;
 	const error: ParseError = Result.unwrapErr(calculate("(1 + 2", environment), I64.Debug, panicSite17);
 	let v!: Arguments;

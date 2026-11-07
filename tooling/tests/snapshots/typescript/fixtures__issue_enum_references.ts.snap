@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, Bool, Fmt, Formatter, print, Vec, Mem, some, unwrapSome, panicLiteral, Option, Tuple, ref, Location } from "@rydshift/mirror";
+import { I32, Isize, Bool, Fmt, Formatter, print, Vec, Mem, some, unwrapSome, panicLiteral, Option, Tuple, ref, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_enum_references.rs", 90, 15);
 type Direction = "North" | "East" | "South" | "West";
@@ -366,7 +366,38 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	let list: Direction[] = Vec.fromElem(("East" satisfies Direction) as Direction, 2, impl2);
+	let list: Direction[] = Vec.made(Vec.fromElem(("East" satisfies Direction) as Direction, 2, impl2), {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 3n
+		},
+		copy: true,
+		freeze: true,
+		name: "fixtures::issue_enum_references::Direction",
+		identity: "93b61fbe7de90e28bc78501eaaf0c7a4",
+		discriminant: Discriminant.reader([
+			{
+				name: "North",
+				value: 0
+			},
+			{
+				name: "East",
+				value: 1
+			},
+			{
+				name: "South",
+				value: 2
+			},
+			{
+				name: "West",
+				value: 3
+			}
+		], Isize.Debug, Isize.Hash)
+	});
 	turnAll(list);
 	let last!: Ref<Direction>;
 	let patternValue: Option<Ref<Direction>> = Vec.lastMut(list);
@@ -431,7 +462,38 @@ export function main(): undefined {
 	print(v10);
 	let ship: Ship = {
 		heading: ("West" satisfies Direction) as Direction,
-		log: Vec.new() satisfies Direction[]
+		log: Vec.made(Vec.new(), {
+			size: 1,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 3n
+			},
+			copy: true,
+			freeze: true,
+			name: "fixtures::issue_enum_references::Direction",
+			identity: "93b61fbe7de90e28bc78501eaaf0c7a4",
+			discriminant: Discriminant.reader([
+				{
+					name: "North",
+					value: 0
+				},
+				{
+					name: "East",
+					value: 1
+				},
+				{
+					name: "South",
+					value: 2
+				},
+				{
+					name: "West",
+					value: 3
+				}
+			], Isize.Debug, Isize.Hash)
+		}) satisfies Direction[]
 	} satisfies Ship;
 	Ship.comeAbout(ship);
 	const place: Ship = ship;

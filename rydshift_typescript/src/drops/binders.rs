@@ -31,7 +31,17 @@ impl<'a> TsCodegen<'_, 'a> {
             statements.extend(self.collect(|| locals = self.destructure(param)));
             bound.push((param.local, locals));
         }
+        self.root_temporary_holders.borrow_mut().push(Vec::new());
         let mut inner = self.collect(body);
+        let root = self
+            .root_temporary_holders
+            .borrow_mut()
+            .pop()
+            .unwrap_or_default();
+        if !root.is_empty() {
+            let wrapped = self.collect(|| self.push_dropping(root, inner));
+            inner = wrapped;
+        }
         for (local, locals) in bound.into_iter().rev() {
             inner = self.wrap_local_drops(&locals, inner);
             inner = self.wrap_local_drops(&[local], inner);

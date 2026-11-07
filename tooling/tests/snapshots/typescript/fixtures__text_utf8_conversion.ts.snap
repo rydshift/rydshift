@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Str, Fmt, print, Vec, panicLiteral, Option, ParseIntError, Utf8Error, FromUtf8Error, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, Str, Fmt, print, Vec, panicLiteral, Option, ParseIntError, Utf8Error, FromUtf8Error, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/text_utf8_conversion.rs", 37, 64);
 function describe(bytes: number[]): undefined {
@@ -205,13 +205,21 @@ export function main(): undefined {
 		const bytes: number[] = item;
 		describe(bytes);
 	}
-	const owned: Result<string, FromUtf8Error> = Str.fromUtf8([
+	const owned: Result<string, FromUtf8Error> = Str.fromUtf8(Vec.made([
 		239,
 		187,
 		191,
 		104,
 		105
-	] satisfies number[]);
+	] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 	let matched: boolean = false;
 	let text!: string;
 	if (!matched && true && owned.ok && (text = owned.value, true)) {
@@ -268,12 +276,20 @@ export function main(): undefined {
 	if (!matched) {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	let patternValue: Result<string, FromUtf8Error> = Str.fromUtf8([
+	let patternValue: Result<string, FromUtf8Error> = Str.fromUtf8(Vec.made([
 		111,
 		107,
 		255,
 		33
-	] satisfies number[]);
+	] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 	let matched2: boolean = false;
 	let text2!: string;
 	if (!matched2 && true && patternValue.ok && (text2 = patternValue.value, true)) {

@@ -4,6 +4,7 @@
 // and an integer of 64 or 128 bits the program holds as a number, which the runtime takes and
 // gives as a bigint.
 import { panic } from "../../lang/panic.ts";
+import { MapIter, type Iter } from "../../iter/iter.ts";
 import type { RangeBounds } from "../../ops/range.ts";
 
 const USIZE_MAX = (1n << 64n) - 1n;
@@ -101,14 +102,44 @@ export function triple<A, B, C, D, E, F>(
 	return [first(value[0]), second(value[1]), third(value[2])];
 }
 
-/** A range of `usize`s the crate holds, whose bounds the runtime reads, as it reads them. */
-export function narrowRange(range: RangeBounds<bigint>): RangeBounds<number> {
+/** A tuple, each field made by its own function. */
+export function tuple<
+	T extends readonly unknown[],
+	C extends { [K in keyof T]: (field: T[K]) => unknown },
+>(
+	value: T,
+	...fields: C
+): { -readonly [K in keyof T]: ReturnType<C[K]> };
+export function tuple(
+	value: readonly never[],
+	...fields: readonly ((field: never) => unknown)[]
+): unknown[] {
+	const values = value[Symbol.iterator]();
+	return fields.map((field) => {
+		const next = values.next();
+		if (next.done) throw new Error("a tuple crossing has fewer values than fields");
+		return field(next.value);
+	});
+}
+
+/** A range, each bound made by `convert`. */
+export function range<T, U>(bounds: RangeBounds<T>, convert: (value: T) => U): RangeBounds<U> {
 	return {
-		start: range.start === null ? null : narrow(range.start),
-		end: range.end === null ? null : narrow(range.end),
-		inclusive: range.inclusive,
-		exhausted: range.exhausted,
-		...(range.startExcluded === undefined ? {} : { startExcluded: range.startExcluded }),
-		...(range.pair === undefined ? {} : { pair: range.pair }),
+		start: bounds.start === null ? null : convert(bounds.start),
+		end: bounds.end === null ? null : convert(bounds.end),
+		inclusive: bounds.inclusive,
+		exhausted: bounds.exhausted,
+		...(bounds.startExcluded === undefined ? {} : { startExcluded: bounds.startExcluded }),
+		...(bounds.pair === undefined ? {} : { pair: bounds.pair }),
 	};
+}
+
+/** An iterator, with each item made by `convert`. */
+export function iterator<T, U>(value: Iter<T>, convert: (item: T) => U): MapIter<T, U> {
+	return new MapIter(value, convert);
+}
+
+/** A range of `usize`s the crate holds, whose bounds the runtime reads, as it reads them. */
+export function narrowRange(bounds: RangeBounds<bigint>): RangeBounds<number> {
+	return range(bounds, narrow);
 }

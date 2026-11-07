@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Char, Str, Fmt, format, print, Vec, some, ok, err, Option, Result, Unit, ref, deref, FmtError } from "@rydshift/mirror";
+import { I32, U8, Usize, Char, Str, Fmt, format, print, Vec, some, ok, err, Option, Result, Unit, ref, deref, FmtError, Discriminant } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, WriteRecord, ArrayIter, FlatMapIter } from "@rydshift/mirror";
 type Pieces = {
 	written: string[];
@@ -10,7 +10,21 @@ type Pieces = {
 };
 export function default_(): Pieces {
 	return {
-		written: Vec.Default<string>().default() satisfies string[],
+		written: Vec.Default<string>({
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}).default() satisfies string[],
 		failAfter: Option.Default<number>().default() satisfies Option<number>
 	} satisfies Pieces;
 }
@@ -368,7 +382,21 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let failing: Pieces = {
-		written: Vec.new() satisfies string[],
+		written: Vec.made(Vec.new(), {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies string[],
 		failAfter: some(2)
 	} satisfies Pieces;
 	let v13!: Arguments;

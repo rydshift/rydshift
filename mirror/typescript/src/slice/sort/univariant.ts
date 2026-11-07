@@ -3,9 +3,12 @@
 // with the largest niche towards one end, each field at the next offset its alignment allows.
 import {
 	aligned,
+	exactSize,
 	fixesLayout,
 	type LayoutNiche,
 	type LayoutRepr,
+	type LayoutSize,
+	layoutSize,
 	nicheAvailable,
 	type RustLayout,
 	rustLayout,
@@ -18,7 +21,7 @@ import {
 export type StructKind =
 	| { readonly kind: "alwaysSized" }
 	| { readonly kind: "maybeUnsized" }
-	| { readonly kind: "prefixed"; readonly size: number; readonly align: number };
+	| { readonly kind: "prefixed"; readonly size: LayoutSize; readonly align: number };
 
 export const ALWAYS_SIZED: StructKind = { kind: "alwaysSized" };
 
@@ -37,11 +40,11 @@ function available(field: RustLayout): bigint {
 }
 
 /** The trailing zero bits of a positive integer, however wide. */
-function trailingZeros(value: number): number {
+function trailingZeros(value: LayoutSize): number {
 	let count = 0;
-	let rest = value;
-	while (rest > 0 && rest % 2 === 0) {
-		rest /= 2;
+	let rest = exactSize(value);
+	while (rest > 0n && rest % 2n === 0n) {
+		rest /= 2n;
 		count += 1;
 	}
 	return count;
@@ -61,13 +64,13 @@ export function laidOut(fields: readonly RustLayout[], repr: LayoutRepr, kind: S
 	if (kind.kind === "maybeUnsized") return laid;
 	const niche = laid.layout.niche;
 	if (niche === undefined) return laid;
-	const head = niche.offset;
-	const tail = laid.layout.size - head - niche.bytes;
-	if (!(fields.length > 1 && head !== 0 && tail > 0)) return laid;
+	const head = exactSize(niche.offset);
+	const tail = exactSize(laid.layout.size) - head - BigInt(niche.bytes);
+	if (!(fields.length > 1 && head !== 0n && tail > 0n)) return laid;
 	const alternative = biased(fields, repr, kind, "end");
 	const alternativeNiche = alternative.layout.niche;
 	if (alternativeNiche === undefined) return laid;
-	const alternativeHead = alternativeNiche.offset;
+	const alternativeHead = exactSize(alternativeNiche.offset);
 	return alternativeHead > head && alternativeHead > tail ? alternative : laid;
 }
 
@@ -75,7 +78,7 @@ export function laidOut(fields: readonly RustLayout[], repr: LayoutRepr, kind: S
 function innerNicheKey(field: RustLayout, bias: NicheBias): bigint {
 	const niche = field.niche;
 	if (niche === undefined) return 0n;
-	return bias === "start" ? BigInt(niche.offset) : BigInt.asUintN(64, ~BigInt(field.size - niche.bytes - niche.offset));
+	return bias === "start" ? exactSize(niche.offset) : BigInt.asUintN(64, ~(exactSize(field.size) - BigInt(niche.bytes) - exactSize(niche.offset)));
 }
 
 /** `layout_of_univariant_biased`. */
@@ -93,7 +96,7 @@ function biased(fields: readonly RustLayout[], repr: LayoutRepr, kind: StructKin
 		}, 0n);
 		const groupKey = (field: RustLayout): number => {
 			if (pack !== undefined) return Math.min(field.align, pack);
-			const sizeAsAlign = trailingZeros(Math.max(field.align, field.size));
+			const sizeAsAlign = trailingZeros(exactSize(field.size) > BigInt(field.align) ? field.size : field.align);
 			if (largestNicheSize === 0n) return sizeAsAlign;
 			if (bias === "start") return Math.min(trailingZeros(maxFieldAlign), sizeAsAlign);
 			return available(field) === largestNicheSize ? trailingZeros(field.align) : sizeAsAlign;
@@ -122,19 +125,19 @@ function biased(fields: readonly RustLayout[], repr: LayoutRepr, kind: StructKin
 		});
 		order.splice(0, end, ...optimizing);
 	}
-	let offset = 0;
+	let offset = 0n;
 	let largestNiche: LayoutNiche | undefined;
 	let largestNicheAvailable = 0n;
 	if (kind.kind === "prefixed") {
 		const effective = pack === undefined ? kind.align : Math.min(kind.align, pack);
 		align = Math.max(align, effective);
-		offset = aligned(kind.size, effective);
+		offset = exactSize(aligned(kind.size, effective));
 	}
 	for (const index of order) {
 		const field = fields[index];
 		if (field === undefined) continue;
 		const fieldAlign = pack === undefined ? field.align : Math.min(field.align, pack);
-		offset = aligned(offset, fieldAlign);
+		offset = exactSize(aligned(offset, fieldAlign));
 		align = Math.max(align, fieldAlign);
 		const niche = field.niche;
 		if (niche !== undefined) {
@@ -142,10 +145,10 @@ function biased(fields: readonly RustLayout[], repr: LayoutRepr, kind: StructKin
 			const preferred = bias === "start" ? nicheSize > largestNicheAvailable : nicheSize >= largestNicheAvailable;
 			if (preferred) {
 				largestNicheAvailable = nicheSize;
-				largestNiche = { ...niche, offset: niche.offset + offset };
+				largestNiche = { ...niche, offset: layoutSize(exactSize(niche.offset) + offset) };
 			}
 		}
-		offset += field.size;
+		offset += exactSize(field.size);
 	}
 	if (repr.align !== undefined) align = Math.max(align, repr.align);
 	const layout = rustLayout(aligned(offset, align), align, largestNiche, fields.some((field) => field.uninhabited === true));

@@ -20,12 +20,10 @@ use crate::expressions::construction::binary::OperatorDispatch;
 
 /// How a string function reaches the runtime.
 enum StrCall {
-    /// `capacity`, which the runtime does not keep.
+    /// `capacity`, which only a string held as an object keeps.
     Capacity,
-    /// `reserve` and `reserve_exact`: room granted, and refused where Rust's is.
-    Reserve,
-    /// Room given back, which only the capacity observes.
-    Unobserved,
+    /// What only a string held as an object observes: the room it is given back.
+    Room(StrMethod),
     /// `Str.method(operands)`.
     Value(StrMethod),
     /// `text = Str.method(text, operands)`: the runtime returns the text as it is afterwards.
@@ -43,8 +41,10 @@ enum StrCall {
 fn str_call(function: StringFunction) -> StrCall {
     match function {
         StringFunction::Capacity => StrCall::Capacity,
-        StringFunction::Reserve | StringFunction::ReserveExact => StrCall::Reserve,
-        StringFunction::ShrinkToFit | StringFunction::ShrinkTo => StrCall::Unobserved,
+        StringFunction::Reserve => StrCall::Room(StrMethod::Reserve),
+        StringFunction::ReserveExact => StrCall::Room(StrMethod::ReserveExact),
+        StringFunction::ShrinkToFit => StrCall::Room(StrMethod::ShrinkToFit),
+        StringFunction::ShrinkTo => StrCall::Room(StrMethod::ShrinkTo),
         StringFunction::New => StrCall::Empty,
         StringFunction::Deref => StrCall::Identity,
         StringFunction::Parse => StrCall::Parse,
@@ -120,13 +120,21 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             (call, _) => call,
         };
+        let objects = self.holds_string_objects();
         match call {
+            StrCall::Capacity if objects => js.call(
+                self.runtime_member(RuntimeValue::RustString, StrMethod::Capacity.as_str()),
+                values,
+            ),
             StrCall::Capacity => self.rejected(
                 span,
-                "rydshift: the TypeScript back end does not translate a string's capacity",
+                "rydshift: a string's capacity read in a program that holds strings as text",
             ),
+            StrCall::Room(method) if objects => {
+                self.string_updated(method, arguments, values, caller, span)
+            }
             // The text a `&mut String` refers to is read for its length in bytes.
-            StrCall::Reserve => {
+            StrCall::Room(StrMethod::Reserve | StrMethod::ReserveExact) => {
                 let (Some(receiver), Some(additional)) = (values.next(), values.next()) else {
                     return self.rejected(span, "rydshift: a reservation without its operands");
                 };
@@ -138,26 +146,39 @@ impl<'a> TsCodegen<'_, 'a> {
                     ],
                 )
             }
-            StrCall::Unobserved => self.unobserved(values.collect()),
+            StrCall::Room(_) => self.unobserved(values.collect()),
             // A slice of text is read at the range it is indexed by.
-            StrCall::Value(StrMethod::SliceRange) => js.call(
-                self.runtime_member(RuntimeValue::Str, StrMethod::SliceRange.as_str()),
-                self.indexed_operands(values, arguments),
-            ),
-            StrCall::Value(method) => js.call(
-                self.runtime_member(RuntimeValue::Str, method.as_str()),
-                values,
-            ),
-            StrCall::Update(method) => {
-                let Some((text, updated)) =
-                    self.string_update(method, arguments, values, caller, span)
-                else {
-                    return self.rejected(span, "rydshift: a string mutation without a receiver");
-                };
-                let target = js.target_member(js.ident(&text), ReferenceField::Value.as_str());
-                self.push(js.expr_stmt(js.assign(target, updated)));
-                js.undefined()
+            StrCall::Value(StrMethod::SliceRange) => {
+                let values = self.texts(values, arguments);
+                js.call(
+                    self.runtime_member(RuntimeValue::Str, StrMethod::SliceRange.as_str()),
+                    self.indexed_operands(values, arguments),
+                )
             }
+            // A string held as an object knows its length.
+            StrCall::Value(method @ (StrMethod::Len | StrMethod::IsEmpty))
+                if arguments
+                    .first()
+                    .is_some_and(|receiver| self.string_object(&receiver.ty)) =>
+            {
+                js.call(
+                    self.runtime_member(RuntimeValue::RustString, method.as_str()),
+                    values,
+                )
+            }
+            // What makes a `String` makes the program's; what reads text reads an object's.
+            StrCall::Value(method) => {
+                let namespace = if self.string_object(output) {
+                    RuntimeValue::RustString
+                } else {
+                    RuntimeValue::Str
+                };
+                js.call(
+                    self.runtime_member(namespace, method.as_str()),
+                    self.texts(values, arguments),
+                )
+            }
+            StrCall::Update(method) => self.string_updated(method, arguments, values, caller, span),
             StrCall::UpdateWithResult(method) => {
                 let Some((text, updated)) =
                     self.string_update(method, arguments, values, caller, span)
@@ -175,12 +196,43 @@ impl<'a> TsCodegen<'_, 'a> {
                 );
                 js.index(js.ident(&pair), js.number(1.0))
             }
+            StrCall::Empty if objects => js.call(
+                self.runtime_member(RuntimeValue::RustString, StrMethod::New.as_str()),
+                [],
+            ),
             StrCall::Empty => js.string(""),
-            StrCall::Identity => match values.next() {
-                Some(value) => value,
-                None => self.rejected(span, "rydshift: a text conversion without a value"),
+            StrCall::Identity => match (values.next(), arguments.first()) {
+                (Some(value), Some(receiver)) => self.string_viewed(value, &receiver.ty, output),
+                (Some(value), None) => value,
+                (None, _) => self.rejected(span, "rydshift: a text conversion without a value"),
             },
             StrCall::Parse => self.string_parse(impls, output, span, values),
+        }
+    }
+
+    /// `as_str`, `as_mut_str` and a `String`'s `Deref`: an object's text, and a `&mut str` of a
+    /// `&mut String` whose writes are the string's.
+    fn string_viewed(
+        &self,
+        value: JsExpression<'a>,
+        receiver: &Type,
+        output: &Type,
+    ) -> JsExpression<'a> {
+        if !self.holds_string_objects() {
+            return value;
+        }
+        match (receiver, output) {
+            (
+                Type::Reference {
+                    mutable: true,
+                    pointee,
+                },
+                Type::Reference { mutable: true, .. },
+            ) if matches!(**pointee, Type::Std(StdType::String, _)) => self.js.call(
+                self.runtime_member(RuntimeValue::RustString, StrMethod::LentStr.as_str()),
+                [value],
+            ),
+            (receiver, _) => self.text_of(value, receiver),
         }
     }
 
@@ -202,10 +254,44 @@ impl<'a> TsCodegen<'_, 'a> {
         operands.extend(values);
         operands.extend(self.handed_caller(caller, span));
         let updated = js.call(
-            self.runtime_member(RuntimeValue::Str, method.as_str()),
+            self.runtime_member(self.string_namespace(), method.as_str()),
             operands,
         );
         Some((text, updated))
+    }
+
+    /// A mutating `String` method whose value is `()`: the text it holds afterwards written back.
+    fn string_updated(
+        &self,
+        method: StrMethod,
+        arguments: &[&Expression],
+        values: std::vec::IntoIter<JsExpression<'a>>,
+        caller: Option<CallerLocation>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let Some((text, updated)) = self.string_update(method, arguments, values, caller, span)
+        else {
+            return self.rejected(span, "rydshift: a string mutation without a receiver");
+        };
+        let target = js.target_member(js.ident(&text), ReferenceField::Value.as_str());
+        self.push(js.expr_stmt(js.assign(target, updated)));
+        js.undefined()
+    }
+
+    /// Each of `values` as text where its argument is a string held as an object.
+    fn texts(
+        &self,
+        values: std::vec::IntoIter<JsExpression<'a>>,
+        arguments: &[&Expression],
+    ) -> Vec<JsExpression<'a>> {
+        values
+            .enumerate()
+            .map(|(index, value)| match arguments.get(index) {
+                Some(argument) => self.text_of(value, &argument.ty),
+                None => value,
+            })
+            .collect()
     }
 
     fn string_parse(
@@ -306,8 +392,14 @@ impl<'a> TsCodegen<'_, 'a> {
             .member(self.js.ident(&name), ReferenceField::Value.as_str());
         let value = match (op, target_ty) {
             (BinaryOp::Add, Type::Std(StdType::String, _)) => self.js.call(
-                self.runtime_member(RuntimeValue::Str, StrMethod::PushStr.as_str()),
-                [current, operand],
+                self.runtime_member(self.string_namespace(), StrMethod::PushStr.as_str()),
+                [
+                    current,
+                    self.text_of(
+                        operand,
+                        arguments.get(1).map_or(&Type::Str, |text| &text.ty),
+                    ),
+                ],
             ),
             (_, Type::Int(_) | Type::Float(_) | Type::Bool) => self.binary(
                 op,
@@ -319,7 +411,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             (_, Type::Std(StdType::Duration | StdType::Instant | StdType::SystemTime, _)) => {
                 let (Some(namespace), Some(record), Some(method)) = (
-                    fixed_namespace(target_ty, self.program.integers),
+                    fixed_namespace(target_ty, self.program),
                     TraitRecordMember::of_binary(op),
                     TraitMethod::of_binary(op),
                 ) else {

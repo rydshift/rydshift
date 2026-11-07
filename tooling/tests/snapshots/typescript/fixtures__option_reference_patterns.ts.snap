@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Tuple, ref, Location } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Tuple, ref, Discriminant, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/option_reference_patterns.rs", 6, 9);
 const panicSite1 = Location.at("fixtures/src/option_reference_patterns.rs", 7, 9);
@@ -113,7 +113,15 @@ function bumpInner(held: Ref<Option<Option<number>>>): string {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function main(): undefined {
-	let pairs: [number, number][] = [[1, 2] satisfies [number, number], [3, 4] satisfies [number, number]] satisfies [number, number][];
+	let pairs: [number, number][] = Vec.made([[1, 2] satisfies [number, number], [3, 4] satisfies [number, number]] satisfies [number, number][], {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	bumpFirst(pairs);
 	let v!: Arguments;
 	const args: [number, number, [number, number][]] = [
@@ -167,7 +175,15 @@ export function main(): undefined {
 		}
 	]);
 	print(v);
-	let stack: [number, number][] = [[2, 10] satisfies [number, number], [1, 100] satisfies [number, number]] satisfies [number, number][];
+	let stack: [number, number][] = Vec.made([[2, 10] satisfies [number, number], [1, 100] satisfies [number, number]] satisfies [number, number][], {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, i32)",
+		identity: "c58ea643119548ad963125981514395a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v2!: Arguments;
 	const args3: [number, [number, number][]] = [drainStack(stack), stack] satisfies [number, [number, number][]];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];

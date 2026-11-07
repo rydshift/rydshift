@@ -92,6 +92,13 @@ describe("Cell and RefCell", () => {
     expect(intoInnerCell(left)).toBe(0);
   });
 
+  it("drops the value Cell.set replaces after storing the new one", () => {
+    const events: string[] = [];
+    const source = newCell("old");
+    setCell(source, "new", (value) => events.push(`${value} while ${source.value}`));
+    expect(events).toEqual(["old while new"]);
+  });
+
   it("tracks shared and mutable borrows until every guard is dropped", () => {
     const value = newRefCell(2);
     const first = borrowRefCell(value);

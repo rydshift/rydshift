@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, panicLiteral, Option, Tuple, RangeFrom, RefRecord, Ordering, HashMap, HashSet, BTreeMap, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, panicLiteral, Option, Tuple, RangeFrom, RefRecord, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/collection_keys.rs", 72, 9);
 type Suit = "Clubs" | "Hearts";
@@ -44,11 +44,11 @@ export function eq(self: Suit, other: Suit): boolean {
 export const impl5 = { eq: (arg0: Suit, arg1: Suit) => {
 	return eq(arg0, arg1);
 } };
-export function hash<__H>(self: Suit, state: Hasher, drop0?: (value: __H) => void): undefined {
+export function hash<__H>(self: Suit, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	const enum_: Suit = self;
 	return Isize.Hash.hash(enum_ === "Clubs" ? 0 : 1, state);
 }
-export const impl7 = { hash: <__H>(arg0: Suit, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+export const impl7 = { hash: <__H>(arg0: Suit, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
 export function partialCmp(self: Suit, other: Suit): Option<OrderingType> {
@@ -94,11 +94,11 @@ export const impl13 = { eq: (arg0: Card, arg1: Card) => {
 export function assertFieldsAreEq(self: Card): undefined {
 	return;
 }
-export function hash2<__H>(self: Card, state: Hasher, drop0?: (value: __H) => void): undefined {
+export function hash2<__H>(self: Card, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	impl7.hash(self.suit, state);
 	return U8.Hash.hash(self.rank, state);
 }
-export const impl15 = { hash: <__H>(arg0: Card, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+export const impl15 = { hash: <__H>(arg0: Card, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash2(arg0, arg1, drop0);
 } };
 export function partialCmp2(self: Card, other: Card): Option<OrderingType> {
@@ -137,7 +137,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "((i32, i32), char)",
-		identity: "1f5849b517cae0d954d49ccc911c9608"
+		identity: "1f5849b517cae0d954d49ccc911c9608",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<[number, number], string, RandomState>;
 	HashMap.insert(grid, [0, 0] satisfies [number, number], "a");
 	HashMap.insert(grid, [0, 1] satisfies [number, number], "b");
@@ -227,7 +228,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0"
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
 	const args5: [BTreeSet<string>] = [letters] satisfies [BTreeSet<string>];
@@ -284,7 +286,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::collection_keys::Card",
-		identity: "04ca5e327d282f7d16936c1052c80608"
+		identity: "04ca5e327d282f7d16936c1052c80608",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v5!: Arguments;
 	const args9: [boolean, boolean] = [HashSet.contains(seen, {
@@ -324,7 +327,15 @@ export function main(): undefined {
 	let bySuit: BTreeMap<Suit, number[]> = BTreeMap.new(impl9) satisfies BTreeMap<Suit, number[]>;
 	loop: for (const item of hand) {
 		const card: Card = item;
-		Vec.push(BTreeMap.orDefaultValue(BTreeMap.entry(bySuit, card.suit), Vec.Default<number>()), card.rank);
+		Vec.push(BTreeMap.orDefaultValue(BTreeMap.entry(bySuit, card.suit), Vec.Default<number>({
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})), card.rank);
 	}
 	let v6!: Arguments;
 	const args11: [BTreeMap<Suit, number[]>] = [bySuit] satisfies [BTreeMap<Suit, number[]>];
@@ -353,14 +364,29 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, usize)",
-		identity: "8520165dd78b244a1e6e808a89c5b167"
+		identity: "8520165dd78b244a1e6e808a89c5b167",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
 	loop2: for (const item2 of Str.split("a b a c b a", " ")) {
 		const word: string = item2;
 		const place: Ref<number> = HashMap.orInsert(HashMap.entry(words, Fmt.display(word, Str.Display.fmt)), 0);
 		place.v = Usize.add(place.v, 1, panicSite0);
 	}
-	let counted: [string, number][] = Iter.collectVec(HashMap.iter(words));
+	let counted: [string, number][] = Iter.collectVec(HashMap.iter(words), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&alloc::string::String, &usize)",
+		identity: "de6fe781dfec558ddb2504133673ef8c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sort(counted, Tuple.PartialOrd<[string, number]>([RefRecord.sharedPartialOrd(Str.PartialOrd), RefRecord.sharedPartialOrd(Usize.PartialOrd)]), {
 		size: 16,
 		align: 8,
@@ -373,7 +399,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(&alloc::string::String, &usize)",
-		identity: "de6fe781dfec558ddb2504133673ef8c"
+		identity: "de6fe781dfec558ddb2504133673ef8c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
 	const args13: [[string, number][]] = [counted] satisfies [[string, number][]];

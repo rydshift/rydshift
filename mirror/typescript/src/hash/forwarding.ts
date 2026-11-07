@@ -130,6 +130,13 @@ class ForwardingHasher<T, P extends number | bigint> extends Hasher {
 	}
 }
 
+/** The program's value inside a runtime hasher, or an unwrapped value unchanged. */
+export function original<T>(value: Hasher): T;
+export function original<T>(value: T | ForwardingHasher<T, number | bigint>): T;
+export function original<T>(value: T | Hasher): T | unknown {
+	return value instanceof ForwardingHasher ? value.target : value;
+}
+
 /**
  * `target`, a hasher of the program's, as the runtime's: what its impl's `record` writes, it
  * writes, handing it an `isize` or a `usize` as `pointer` says the program holds one.
@@ -141,4 +148,31 @@ export function of<T>(target: T, record: HasherRecord<T>): Hasher {
 /** `of`, for a build whose `isize` and `usize` are bigints. */
 export function ofWide<T>(target: T, record: HasherRecord<T, bigint>): Hasher {
 	return new ForwardingHasher(target, record, BIGINTS);
+}
+
+interface DynamicHasher<P extends number | bigint> {
+	readonly data: unknown;
+	readonly vtable: HasherRecord<unknown, P>;
+}
+
+function isDynamicHasher<P extends number | bigint>(value: unknown): value is DynamicHasher<P> {
+	if (typeof value !== "object" || value === null || !("data" in value) || !("vtable" in value)) return false;
+	const record = value.vtable;
+	return typeof record === "object" && record !== null && "write" in record && typeof record.write === "function"
+		&& "finish" in record && typeof record.finish === "function";
+}
+
+function dynamicWith<P extends number | bigint>(value: unknown, pointer: PointerSized<P>): Hasher {
+	if (!isDynamicHasher<P>(value)) throw new Error("rydshift: a dynamic hasher has no Hasher vtable");
+	return new ForwardingHasher(value.data, value.vtable, pointer);
+}
+
+/** A `dyn Hasher` as the runtime's hasher. */
+export function dynamic(value: unknown): Hasher {
+	return dynamicWith(value, NUMBERS);
+}
+
+/** `dynamic`, for a build whose `isize` and `usize` are bigints. */
+export function dynamicWide(value: unknown): Hasher {
+	return dynamicWith(value, BIGINTS);
 }

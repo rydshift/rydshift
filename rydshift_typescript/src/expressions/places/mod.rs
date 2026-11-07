@@ -154,11 +154,14 @@ impl<'a> TsCodegen<'_, 'a> {
         match &target.kind {
             ExpressionKind::Copy { operand: inner, .. } => self.assignment_target(inner, span),
             ExpressionKind::Deref(inner) if self.generic_reference(&inner.ty) => {
-                self.error(
-                    span,
-                    "rydshift: this store through a reference to a type parameter is not generated yet",
+                let reference = self.js.call(
+                    self.runtime(RuntimeValue::AsRef),
+                    [self.compile_expr(inner)],
                 );
-                None
+                Some(
+                    self.js
+                        .target_member(reference, ReferenceField::Value.as_str()),
+                )
             }
             ExpressionKind::Deref(inner)
                 if matches!(

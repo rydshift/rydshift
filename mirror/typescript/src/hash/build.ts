@@ -8,6 +8,7 @@ import type { Hasher } from "./hash.ts";
 
 export interface BuildHasher<S> {
 	buildHasher(state: S): Hasher;
+	hashOne?<T>(state: S, value: T, hash: Hash<T>): bigint;
 	/**
 	 * Whether no program can rely on the order its hashes give a map: `RandomState`'s, whose map
 	 * keeps its entries in the order they were inserted, one order that hasher gives.
@@ -17,6 +18,7 @@ export interface BuildHasher<S> {
 
 /** `BuildHasher::hash_one`: the hash of `value` by a hasher `state` makes. */
 export function hashOne<S, T>(build: BuildHasher<S>, state: S, value: T, hash: Hash<T>): bigint {
+	if (build.hashOne !== undefined) return build.hashOne(state, value, hash);
 	const hasher = build.buildHasher(state);
 	hash.hash(value, hasher);
 	return hasher.finish();

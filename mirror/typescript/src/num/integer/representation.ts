@@ -32,6 +32,8 @@ import type { Integer } from "./spec.ts";
 import type { IntegerState } from "./state.ts";
 import { fromStrRadixAt } from "./sites.ts";
 import type { Location } from "../../lang/location.ts";
+import { RustString } from "../../string/rust-string.ts";
+import { textLength } from "../../str/utf8.ts";
 
 export function ordering(left: bigint, right: bigint): Ordering {
   return left < right ? "Less" : left > right ? "Greater" : "Equal";
@@ -393,6 +395,14 @@ export function ord<T extends Integer>(spec: IntegerState<T>): Ord<T> {
 export function display<T extends Integer>(spec: IntegerState<T>): Display<T> {
   return {
     fmt: (value, formatter) => writeBase(spec, value, formatter, 10, false, ""),
+    specToString: (value) => {
+      const raw = bigintValue(spec, value);
+      const text = raw.toString();
+      const length = textLength(text);
+      const maximumDigits = spec.maximum.toString().length;
+      const capacity = spec.signed ? maximumDigits + (raw < 0n ? 1 : 0) : length;
+      return new RustString(text, length, capacity);
+    },
   };
 }
 

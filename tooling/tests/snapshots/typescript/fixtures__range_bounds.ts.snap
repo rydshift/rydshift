@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Bool, Char, Str, Fmt, format, print, Vec, panicLiteral, unwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, BTreeMap, BTreeSet, VecDeque, RangeToInclusive, Iter, Location, Bound } from "@rydshift/mirror";
+import { U8, Usize, Bool, Char, Str, Fmt, format, print, Vec, panicLiteral, unwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, Discriminant, BTreeMap, BTreeSet, VecDeque, RangeToInclusive, Iter, Location, Bound } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, RangeBoundsRecord } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/range_bounds.rs", 56, 27);
 const panicSite1 = Location.at("fixtures/src/range_bounds.rs", 72, 31);
@@ -92,7 +92,15 @@ function drained<R>(values2: number[], range: R, dictionary1: RangeBoundsRecord<
 		try {
 			const s: number[] = values2;
 			live = false;
-			const taken: number[] = Iter.collectVec(Vec.drain(s, Bound.range(range, dictionary1)));
+			const taken: number[] = Iter.collectVec(Vec.drain(s, Bound.range(range, dictionary1)), void 0, {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "cfb1622e7734f8af272d8d182905dc25",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			return [taken, values2] satisfies [number[], number[]];
 		} catch (thrown) {
 			unwound = true;
@@ -136,13 +144,21 @@ export const impl0 = {
 	}
 };
 function values(): number[] {
-	return [
+	return Vec.made([
 		10,
 		20,
 		30,
 		40,
 		50
-	] satisfies number[];
+	] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 }
 export function main(): undefined {
 	const start: Bound<number> = {
@@ -544,7 +560,15 @@ export function main(): undefined {
 		7,
 		8,
 		9
-	] satisfies number[]));
+	] satisfies number[]), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v13!: Arguments;
 	const args25: [number[], number[]] = [removed, spliced] satisfies [number[], number[]];
 	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args25[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -574,12 +598,28 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v13);
-	let deque: VecDeque<number> = VecDeque.from(values());
+	let deque: VecDeque<number> = VecDeque.from(values(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v14!: Arguments;
 	const args27: [number[], VecDeque<number>] = [Iter.collectVec(VecDeque.drain(deque, Bound.range([{ tag: "Unbounded" }, {
 		tag: "Included",
 		0: 1
-	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()))), deque] satisfies [number[], VecDeque<number>];
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds())), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), deque] satisfies [number[], VecDeque<number>];
 	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args27[1], VecDeque.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v14 = Fmt.compose([
 		"",
@@ -694,7 +734,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u8, char)",
-		identity: "0e8103475a21d0a976e6b4c677a259f8"
+		identity: "0e8103475a21d0a976e6b4c677a259f8",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v16!: Arguments;
 	const args31: [[number, string][]] = [Iter.collectVec(BTreeMap.range(map, Bound.range([{
@@ -703,7 +744,21 @@ export function main(): undefined {
 	}, {
 		tag: "Included",
 		0: 3
-	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, U8.PartialEq))] satisfies [[number, string][]];
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, U8.PartialEq), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&u8, &char)",
+		identity: "943b71424aab041464b2395e14d4a042",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number, string][]];
 	const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(Tuple.Debug<[number, string]>([U8.Debug, Char.Debug])).fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["", "\n"], args32, [{
 		arg: 0,
@@ -721,7 +776,21 @@ export function main(): undefined {
 	const args33: [[number, string][]] = [Iter.collectVec(BTreeMap.range(map, Bound.range([{
 		tag: "Excluded",
 		0: 2
-	}, { tag: "Unbounded" }] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, U8.PartialEq))] satisfies [[number, string][]];
+	}, { tag: "Unbounded" }] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, U8.PartialEq), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&u8, &char)",
+		identity: "943b71424aab041464b2395e14d4a042",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number, string][]];
 	const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(Tuple.Debug<[number, string]>([U8.Debug, Char.Debug])).fmt)] satisfies Argument[];
 	v17 = Fmt.compose(["", "\n"], args34, [{
 		arg: 0,
@@ -741,7 +810,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25"
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v18!: Arguments;
 	const args35: [number[]] = [Iter.collectVec(BTreeSet.range(set, Bound.range([{
@@ -750,7 +820,21 @@ export function main(): undefined {
 	}, {
 		tag: "Excluded",
 		0: 6
-	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, U8.PartialEq))] satisfies [number[]];
+	}] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, U8.PartialEq), void 0, {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&u8",
+		identity: "a865e2ba391359b1fad3c3dfc785e56b",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
 	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["", "\n"], args36, [{
 		arg: 0,
@@ -765,7 +849,21 @@ export function main(): undefined {
 	}]);
 	print(v18);
 	let v19!: Arguments;
-	const args37: [[number, string][]] = [Iter.collectVec(BTreeMap.range(map, Bound.range({ 0: 2 } satisfies UpToKey, impl1), U8.PartialOrd, U8.PartialEq))] satisfies [[number, string][]];
+	const args37: [[number, string][]] = [Iter.collectVec(BTreeMap.range(map, Bound.range({ 0: 2 } satisfies UpToKey, impl1), U8.PartialOrd, U8.PartialEq), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&u8, &char)",
+		identity: "943b71424aab041464b2395e14d4a042",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number, string][]];
 	const args38: Argument[] = [Fmt.arg(args37[0], Vec.Debug(Tuple.Debug<[number, string]>([U8.Debug, Char.Debug])).fmt)] satisfies Argument[];
 	v19 = Fmt.compose(["", "\n"], args38, [{
 		arg: 0,
@@ -838,7 +936,8 @@ export function panicCaseTreeEqualExcluded(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u8, u8)",
-		identity: "7d311253455a5117c9570c9455e07dcc"
+		identity: "7d311253455a5117c9570c9455e07dcc",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	BTreeMap.range(map, Bound.range([{
 		tag: "Excluded",
@@ -856,7 +955,8 @@ export function panicCaseTreeStartPastEnd(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25"
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	BTreeSet.range(set, Bound.range([{
 		tag: "Excluded",

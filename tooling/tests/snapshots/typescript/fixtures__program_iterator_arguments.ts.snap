@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Fmt, Closure, print, Vec, some, unwrapSome, unwinding, Option, Tuple, Range, deref, Iter } from "@rydshift/mirror";
+import { I32, U8, U32, Fmt, Closure, print, Vec, some, unwrapSome, unwinding, Option, Tuple, Range, deref, Discriminant, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter, FlatMapIter, Location } from "@rydshift/mirror";
 function dropGlue0(value: Countdown): void {
 	drop(value);
@@ -69,7 +69,15 @@ function chained<J>(other: J, dictionary1: {
 				intoIter_0: dictionary1,
 				IntoIter_drop: drop0
 			};
-			return Iter.collectVec(Iter.chain(s, Iter.fromRecord(iterable.intoIter(other), iterable.intoIter_0, drop0)));
+			return Iter.collectVec(Iter.chain(s, Iter.fromRecord(iterable.intoIter(other), iterable.intoIter_0, drop0)), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -114,7 +122,15 @@ function zipped<J>(other: J, dictionary1: {
 				intoIter_0: dictionary1,
 				IntoIter_drop: drop0
 			};
-			return Iter.collectVec(Iter.zip(s, Iter.fromRecord(iterable.intoIter(other), iterable.intoIter_0, drop0)));
+			return Iter.collectVec(Iter.zip(s, Iter.fromRecord(iterable.intoIter(other), iterable.intoIter_0, drop0)), void 0, {
+				size: 8,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "(u32, u32)",
+				identity: "92de6572f8073b9fca574f34de45756d",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -153,7 +169,15 @@ function cycled<I>(iterator: I, dictionary1: {
 		let unwound = false;
 		try {
 			live = false;
-			return Iter.collectVec(Iter.take(Iter.cycle(Iter.fromRecord(iterator, dictionary1, drop0), Iter.cloneRecord(dictionary2)), 5));
+			return Iter.collectVec(Iter.take(Iter.cycle(Iter.fromRecord(iterator, dictionary1, drop0), Iter.cloneRecord(dictionary2)), 5), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -239,7 +263,15 @@ export function main(): undefined {
 		} },
 		IntoIter_drop: dropGlue0
 	};
-	const args7: [number[]] = [Iter.collectVec(Iter.chain(s, Iter.fromRecord(iterable.intoIter({ left: 2 } satisfies Countdown), iterable.intoIter_0, dropGlue0)))] satisfies [number[]];
+	const args7: [number[]] = [Iter.collectVec(Iter.chain(s, Iter.fromRecord(iterable.intoIter({ left: 2 } satisfies Countdown), iterable.intoIter_0, dropGlue0)), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -264,7 +296,15 @@ export function main(): undefined {
 		} },
 		IntoIter_drop: dropGlue0
 	};
-	const args9: [[number, number][]] = [Iter.collectVec(Iter.zip(s2, Iter.fromRecord(iterable2.intoIter({ left: 2 } satisfies Countdown), iterable2.intoIter_0, dropGlue0)))] satisfies [[number, number][]];
+	const args9: [[number, number][]] = [Iter.collectVec(Iter.zip(s2, Iter.fromRecord(iterable2.intoIter({ left: 2 } satisfies Countdown), iterable2.intoIter_0, dropGlue0)), void 0, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, u32)",
+		identity: "a720790d53fc65bc6a257c1fd1f7636a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number, number][]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, U32.Debug])).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -291,7 +331,15 @@ export function main(): undefined {
 		return { left } satisfies Countdown;
 	}, "keeps", (value: Countdown) => {
 		return Iter.fromRecord(iterable3.intoIter(value), iterable3.intoIter_0, dropGlue0);
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v6!: Arguments;
 	const args11: [number[]] = [flat] satisfies [number[]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -341,9 +389,25 @@ export function main(): undefined {
 		} },
 		IntoIter_drop: dropGlue0
 	};
-	const nested: number[] = Iter.collectVec(Iter.flattenInto<Countdown, number>(Vec.intoIter([held, s3] satisfies Countdown[], dropGlue0), "keeps", (value: Countdown) => {
+	const nested: number[] = Iter.collectVec(Iter.flattenInto<Countdown, number>(Vec.intoIter(Vec.made([held, s3] satisfies Countdown[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::program_iterator_arguments::Countdown",
+		identity: "89edea2ceb85660ee6838aae875d7622",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), dropGlue0), "keeps", (value: Countdown) => {
 		return Iter.fromRecord(iterable4.intoIter(value), iterable4.intoIter_0, dropGlue0);
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v7!: Arguments;
 	const args13: [number[]] = [nested] satisfies [number[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -399,9 +463,25 @@ export function main(): undefined {
 				try {
 					let v9!: Arguments;
 					live2 = false;
-					const s5: number[] = Iter.collectVec(partly);
+					const s5: number[] = Iter.collectVec(partly, void 0, {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "u32",
+						identity: "79f19461b401588885a89e43144b08f1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
 					live3 = false;
-					const args17: [number[], number[]] = [s5, Iter.collectVec(copy)] satisfies [number[], number[]];
+					const args17: [number[], number[]] = [s5, Iter.collectVec(copy, void 0, {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "u32",
+						identity: "79f19461b401588885a89e43144b08f1",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					})] satisfies [number[], number[]];
 					const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args17[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v9 = Fmt.compose([
 						"",

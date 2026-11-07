@@ -10,6 +10,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
 use rydshift_ir::std_item::iter::IterFunction;
+use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::slice::SliceFunction;
 use rydshift_ir::std_item::vec::VecFunction;
@@ -32,6 +33,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 self.resolver
                     .growth_layouts_site(self.owner, span, elements),
             );
+        }
+        if item == StdItem::Mem(MemFunction::Discriminant) {
+            return generic_args
+                .types()
+                .next()
+                .map(|ty| self.resolver.identity_site(self.owner, span, ty));
         }
         // A hash map or a set made empty reads the size of its entries, to grow as Rust's does.
         if let StdItem::CollectionMethod(call) = item
@@ -89,6 +96,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdItem::Future(_)
             | StdItem::Hint(_)
             | StdItem::Iter(_)
+            | StdItem::Io(_)
             | StdItem::Library(_)
             | StdItem::Mem(_)
             | StdItem::Num(_)

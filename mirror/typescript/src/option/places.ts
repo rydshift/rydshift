@@ -1,7 +1,7 @@
 // The functions of an option a program changes in place: what it lends of its payload, what it
 // takes out of it, and what it puts in.
 import { calledOnce } from "../lang/called-once.ts";
-import { drop as dropClosure } from "../lang/closure.ts";
+import { drop as dropClosure, type Glue } from "../lang/closure.ts";
 import { type Ref, ref } from "../lang/ref.ts";
 import type { Default } from "../lang/traits.ts";
 import type { ArrayIter } from "../iter/iter.ts";
@@ -66,18 +66,22 @@ export function optionGetOrInsert<T>(
 	place: Ref<Option<T>>,
 	fallback: T,
 	boxed: true,
+	drop?: Glue<T>,
 ): Ref<T>;
 export function optionGetOrInsert<T>(
 	place: Ref<Option<T>>,
 	fallback: T,
 	boxed: false,
+	drop?: Glue<T>,
 ): T;
 export function optionGetOrInsert<T>(
 	place: Ref<Option<T>>,
 	fallback: T,
 	boxed: boolean,
+	drop?: Glue<T>,
 ): T | Ref<T> {
 	if (place.v === null) place.v = some(fallback);
+	else drop?.(fallback);
 	return boxed ? mutablePayload(place, true) : mutablePayload(place, false);
 }
 

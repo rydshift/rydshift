@@ -25,6 +25,7 @@ pub(super) enum Plain {
     /// A `TypeId`: compared, ordered, hashed and formatted as Rust's, by rustc's hash.
     TypeId,
     Ordering,
+    IoErrorKind,
     /// A `Discriminant`, its discriminant's: compared, hashed and formatted as it.
     Discriminant,
     /// A `Poll`, as its derives make its impls, over those of what it holds.
@@ -107,6 +108,7 @@ impl Plain {
             (StdType::Utf8Error, Plain::Error(Runtime::Utf8Error)),
             (StdType::FromUtf8Error, Plain::Error(Runtime::FromUtf8Error)),
             (StdType::Ordering, Plain::Ordering),
+            (StdType::IoErrorKind, Plain::IoErrorKind),
             (StdType::Discriminant, Plain::Discriminant),
             (StdType::Poll, Plain::Poll),
             (StdType::NonZero, Plain::Integer),
@@ -267,14 +269,41 @@ impl SwiftCodegen<'_> {
                 | Witnessed::Hash => own(Runtime::Ordering),
                 Witnessed::Format(_) | Witnessed::Hasher => unsupported(),
             },
+            Plain::IoErrorKind => match witnessed {
+                Witnessed::Format(FmtTrait::Debug) => Some(
+                    Runtime::IoError
+                        .ty(Vec::new())
+                        .member("ErrorKindDebug", Vec::new()),
+                ),
+                Witnessed::Format(FmtTrait::Display) => Some(
+                    Runtime::IoError
+                        .ty(Vec::new())
+                        .member("ErrorKindDisplay", Vec::new()),
+                ),
+                Witnessed::Clone | Witnessed::Copy => Some(runtime_type(
+                    Runtime::Copied,
+                    vec![self.swift_type(ty, Some(span))?],
+                )),
+                Witnessed::PartialEq => Some(runtime_type(
+                    Runtime::Primitive,
+                    vec![self.swift_type(ty, Some(span))?],
+                )),
+                Witnessed::Format(_)
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash
+                | Witnessed::Hasher => unsupported(),
+            },
             Plain::Discriminant => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
                 | Witnessed::Clone
                 | Witnessed::Copy
                 | Witnessed::PartialEq
-                | Witnessed::Hash => {
-                    Some(self.swift_type(ty, Some(span))?.member(name, Vec::new()))
-                }
+                | Witnessed::Hash => Some(
+                    Runtime::Discriminant
+                        .ty(Vec::new())
+                        .member(name, Vec::new()),
+                ),
                 Witnessed::Format(_)
                 | Witnessed::PartialOrd
                 | Witnessed::Ord

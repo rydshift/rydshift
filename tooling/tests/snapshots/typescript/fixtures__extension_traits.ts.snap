@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, Str, Fmt, Formatter, Closure, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, ref, RefRecord, deref, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, Str, Fmt, Formatter, Closure, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, ref, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, ArrayIter, MapIter, EnumerateIter, ChainIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/extension_traits.rs", 80, 30);
 const panicSite1 = Location.at("fixtures/src/extension_traits.rs", 109, 31);
@@ -1050,7 +1050,21 @@ function total<
 function noisy(names: string[]): ArrayIter<Noisy> {
 	return Vec.intoIter(Iter.collectVec(Iter.map(Vec.iter(names), (name: string): Noisy => {
 		return { 0: name } satisfies Noisy;
-	}), dropGlue3), dropGlue3);
+	}), dropGlue3, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::extension_traits::Noisy",
+		identity: "628c151777798e46582561f322570750",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), dropGlue3);
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -1337,7 +1351,21 @@ export function main(): undefined {
 					}]);
 					print(v6);
 					let v7!: Arguments;
-					const args13: [Option<number>] = [sum1(Iter.map(Iter.fromRecord({ 0: ["s", "t"] satisfies string[] } satisfies Names, {
+					const args13: [Option<number>] = [sum1(Iter.map(Iter.fromRecord({ 0: Vec.made(["s", "t"] satisfies string[], {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						name: "&str",
+						identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}) } satisfies Names, {
 						next: (iterator: Names) => {
 							return next(iterator);
 						},
@@ -1400,11 +1428,25 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v7);
-					const own: Option<Noisy> = itemAt({ 0: [
+					const own: Option<Noisy> = itemAt({ 0: Vec.made([
 						"m",
 						"n",
 						"o"
-					] satisfies string[] } satisfies Names, 2, impl5, impl2(impl5, impl5));
+					] satisfies string[], {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						name: "&str",
+						identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}) } satisfies Names, 2, impl5, impl2(impl5, impl5));
 					let live3 = true;
 					{
 						let unwound2 = false;
@@ -1429,7 +1471,21 @@ export function main(): undefined {
 							live3 = false;
 							dropGlue5(own);
 							let v9!: Arguments;
-							const args17: [string] = [joined({ 0: ["k", "j"] satisfies string[] } satisfies Names, "+", impl5, impl2(impl5, impl5), impl1)] satisfies [string];
+							const args17: [string] = [joined({ 0: Vec.made(["k", "j"] satisfies string[], {
+								size: 16,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 1n,
+									end: 18446744073709551615n
+								},
+								copy: true,
+								freeze: true,
+								name: "&str",
+								identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}) } satisfies Names, "+", impl5, impl2(impl5, impl5), impl1)] satisfies [string];
 							const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
 							v9 = Fmt.compose(["", "\n"], args18, [{
 								arg: 0,
@@ -1473,12 +1529,20 @@ export function main(): undefined {
 							}]);
 							print(v10);
 							let v11!: Arguments;
-							const args21: [number] = [total({ 0: [
+							const args21: [number] = [total({ 0: Vec.made([
 								1,
 								2,
 								3,
 								250
-							] satisfies number[] } satisfies Held, impl7)] satisfies [number];
+							] satisfies number[], {
+								size: 1,
+								align: 1,
+								copy: true,
+								freeze: true,
+								name: "u8",
+								identity: "cfb1622e7734f8af272d8d182905dc25",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}) } satisfies Held, impl7)] satisfies [number];
 							const args22: Argument[] = [Fmt.arg(args21[0], U32.Display.fmt)] satisfies Argument[];
 							v11 = Fmt.compose(["", "\n"], args22, [{
 								arg: 0,

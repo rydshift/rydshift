@@ -14,6 +14,7 @@ import type { Hasher } from "../hash/hash.ts";
 import type { Result } from "../result/index.ts";
 import { pad as padFormatter, writeStrFormatter } from "../fmt/fmt.ts";
 import { writeU8 as writeU8Hasher } from "../hash/hash.ts";
+import { from as rustStringFrom } from "../string/basics.ts";
 
 export class ParseBoolError extends Error {
   constructor() {
@@ -34,6 +35,7 @@ export const DebugParseBoolError: Debug<ParseBoolError> = {
 const display = {
   fmt: (value: boolean, formatter: Formatter) =>
     padFormatter(formatter, value ? "true" : "false"),
+  specToString: (value: boolean) => rustStringFrom(value ? "true" : "false"),
 };
 
 export function fromStr(value: string): Result<boolean, ParseBoolError> {

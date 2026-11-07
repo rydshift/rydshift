@@ -5,7 +5,7 @@ import type { Clone, Debug, Default, PartialOrd } from "../../lang/traits.ts";
 import { greaterOrEqual, lessOrEqual, lessThan } from "../../cmp/cmp.ts";
 import { cloneEach, dropEach, hasElement } from "../../vec/element.ts";
 import { unwinding, withCleanup } from "../../lang/panic.ts";
-import { retain as retainVec } from "../../vec/basics.ts";
+import { extend as extendVec, retain as retainVec } from "../../vec/basics.ts";
 import type { Formatter } from "../../fmt/fmt.ts";
 import type { Option } from "../../option/index.ts";
 import { some, unwrapSome } from "../../option/option.ts";
@@ -13,11 +13,10 @@ import { REF_BRAND, type Ref } from "../../lang/ref.ts";
 import { type ArrayIter, Iter } from "../../iter/iter.ts";
 import { of } from "../../iter/sources.ts";
 import { debugList as debugListFormatter, debugTuple as debugTupleFormatter, entriesDebugList, fieldDebugTuple, finishDebugList, finishDebugTuple } from "../../fmt/builders.ts";
-import { consume } from "../../iter/consume.ts";
-import { wide } from "../../num/integer/crossing.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
 import { stdLocations } from "../../lang/std-locations.ts";
-import { reserve as reserveVec, room } from "../../vec/room.ts";
+import { reserveExact as reserveExactVec, reserve as reserveVec, room } from "../../vec/room.ts";
+import { bufferOf, capacity, type Count, exactCount, grownByOne, layoutOf, made, moved, reserved, shrunk } from "../../vec/capacity.ts";
 
 export class BinaryHeap<T> implements Iterable<T> {
   values: T[] = [];
@@ -27,19 +26,51 @@ export class BinaryHeap<T> implements Iterable<T> {
   }
 }
 
-export function newBinaryHeap<T>(order: PartialOrd<T>): BinaryHeap<T> {
-  return new BinaryHeap(order);
+/** `BinaryHeap::new`, whose vector grows by `layout`, where the code that made it handed one. */
+export function newBinaryHeap<T>(order: PartialOrd<T>, layout?: SortLayout): BinaryHeap<T> {
+  const heap = new BinaryHeap(order);
+  heap.values = made([], layout, 0);
+  return heap;
 }
 
 /** `with_capacity`: room as its vector's, laid out as `layout` says. */
-export function withCapacity<T>(capacity: number, order: PartialOrd<T>, layout: SortLayout | undefined): BinaryHeap<T> {
-  if (layout !== undefined) room(wide(capacity), layout.size);
-  return newBinaryHeap(order);
+export function withCapacity<T>(capacity: Count, order: PartialOrd<T>, layout: SortLayout | undefined): BinaryHeap<T> {
+  if (layout !== undefined) room(exactCount(capacity), layout.size);
+  const heap = new BinaryHeap(order);
+  heap.values = made([], layout, capacity);
+  return heap;
 }
 
-/** `reserve` and `reserve_exact`: its vector's. */
-export function reserve<T>(heap: BinaryHeap<T>, additional: number, layout: SortLayout | undefined): undefined {
+/** `reserve`: its vector's. */
+export function reserve<T>(heap: BinaryHeap<T>, additional: Count, layout: SortLayout | undefined): undefined {
   return reserveVec(heap.values, additional, layout);
+}
+
+/** `reserve_exact`: its vector's. */
+export function reserveExact<T>(heap: BinaryHeap<T>, additional: Count, layout: SortLayout | undefined): undefined {
+  return reserveExactVec(heap.values, additional, layout);
+}
+
+/** `capacity`: its vector's. */
+export function capacityBinaryHeap<T>(heap: BinaryHeap<T>): number {
+  return capacity(heap.values);
+}
+
+export function shrinkToFit<T>(heap: BinaryHeap<T>): undefined {
+  return shrunk(heap.values, 0);
+}
+
+export function shrinkTo<T>(heap: BinaryHeap<T>, minimum: number): undefined {
+  return shrunk(heap.values, minimum);
+}
+
+/** `into_iter`: its vector's own, which holds the vector's buffer. */
+export function intoIter<T>(heap: BinaryHeap<T>): ArrayIter<T> {
+  const buffer = bufferOf(heap.values);
+  const iterator = of(heap.values.splice(0));
+  iterator.buffer = buffer;
+  iterator.direct = true;
+  return iterator;
 }
 
 function at<T>(heap: BinaryHeap<T>, index: number): T {
@@ -138,9 +169,13 @@ function rebuildTail<T>(heap: BinaryHeap<T>, start: number): void {
  * `From<Vec<T>>` and `FromIterator`: the values as they come, then rebuilt. A comparison that
  * panics drops the heap, and every value in it.
  */
-export function from<T>(values: Iterable<T>, order: PartialOrd<T>, dropValue?: (value: T) => void): BinaryHeap<T> {
-  const heap = newBinaryHeap(order);
-  heap.values = Array.from(values);
+/**
+ * `From` of a vector, whose buffer the heap takes, and of an array, which has room for exactly
+ * what it holds; anything else is gathered as a vector is.
+ */
+export function from<T>(values: Iterable<T>, order: PartialOrd<T>, layout?: SortLayout, dropValue?: (value: T) => void): BinaryHeap<T> {
+  const heap = new BinaryHeap(order);
+  heap.values = Array.isArray(values) && layoutOf(values) !== undefined ? values : made(Array.from(values), layout);
   dropping(heap, dropValue, () => rebuild(heap));
   return heap;
 }
@@ -158,6 +193,7 @@ function dropping<T>(heap: BinaryHeap<T>, dropValue: ((value: T) => void) | unde
 }
 
 export function push<T>(self: BinaryHeap<T>, value: T): undefined {
+  grownByOne(self.values);
   self.values.push(value);
   siftUp(self, 0, self.values.length - 1);
 }
@@ -298,13 +334,14 @@ export function retain<T>(self: BinaryHeap<T>, predicate: (value: T) => boolean,
 /** `extend`: the values appended, then the heap rebuilt from where they start, however it ends. */
 export function extend<T>(self: BinaryHeap<T>, values: Iterable<T>): undefined {
   const start = self.values.length;
-  withCleanup(() => consume(values, (value) => self.values.push(value)), () => rebuildTail(self, start));
+  withCleanup(() => extendVec(self.values, values), () => rebuildTail(self, start));
 }
 
 /** `append`: the shorter heap's values added to the longer one's, which the result keeps. */
 export function append<T>(self: BinaryHeap<T>, other: BinaryHeap<T>): undefined {
   if (self.values.length < other.values.length) [self.values, other.values] = [other.values, self.values];
   const start = self.values.length;
+  reserved(self.values, other.values.length);
   self.values.push(...other.values.splice(0));
   rebuildTail(self, start);
 }
@@ -319,11 +356,12 @@ export function intoSortedVec<T>(self: BinaryHeap<T>, dropValue?: (value: T) => 
       siftDownRange(self, 0, end);
     }
   });
-  return self.values.splice(0);
+  return moved(self.values, self.values.splice(0));
 }
 
+/** `into_vec`: its vector, in its buffer. */
 export function intoVec<T>(self: BinaryHeap<T>): T[] {
-  return self.values.splice(0);
+  return moved(self.values, self.values.splice(0));
 }
 
 /** `Clone`: the vector cloned as it is, in the heap's order, as a vector's clone is. */
@@ -331,7 +369,7 @@ export function CloneBinaryHeap<T>(element: Clone<T>, dropElement?: (value: T) =
   return {
     clone: (source) => {
       const heap = newBinaryHeap(source.order);
-      heap.values = cloneEach(source.values, (value) => element.clone(value, stdLocations().collections.vecCloneElement), dropElement);
+      heap.values = made(cloneEach(source.values, (value) => element.clone(value, stdLocations().collections.vecCloneElement), dropElement), layoutOf(source.values));
       return heap;
     },
   };
@@ -347,6 +385,6 @@ export function DebugBinaryHeap<T>(element: Debug<T>): Debug<BinaryHeap<T>> {
   };
 }
 
-export function DefaultBinaryHeap<T>(order: PartialOrd<T>): Default<BinaryHeap<T>> {
-  return { default: () => newBinaryHeap(order) };
+export function DefaultBinaryHeap<T>(order: PartialOrd<T>, layout?: SortLayout): Default<BinaryHeap<T>> {
+  return { default: () => newBinaryHeap(order, layout) };
 }

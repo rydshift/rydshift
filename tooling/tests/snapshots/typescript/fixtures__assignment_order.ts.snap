@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Usize, Str, Fmt, print, Vec, Cell, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, Str, Fmt, print, Vec, Cell, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/assignment_order.rs", 7, 13);
 const panicSite1 = Location.at("fixtures/src/assignment_order.rs", 15, 5);
@@ -97,7 +97,29 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let grid: number[][] = Vec.fromElem(Vec.fromElem(0, 2, Usize.Clone), 2, Vec.Clone(Usize.Clone));
+	let grid: number[][] = Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, 2, Usize.Clone), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), 2, Vec.Clone(Usize.Clone)), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<usize>",
+		identity: "e15ea1fc96db486505d63f921f478d05",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const value3: number = step(log, "cell", 9);
 	Vec.indexMut(Vec.index(grid, step(log, "row", 1), panicSite3), step(log, "column", 0), panicSite4).v = value3;
 	let v3!: Arguments;

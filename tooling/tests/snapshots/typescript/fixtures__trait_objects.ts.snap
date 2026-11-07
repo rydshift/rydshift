@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Usize, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, ok, err, panicLiteral, unwinding, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, ok, err, panicLiteral, unwinding, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { ErrorVtable, Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/trait_objects.rs", 62, 9);
 const panicSite1 = Location.at("fixtures/src/trait_objects.rs", 84, 34);
@@ -1319,7 +1319,7 @@ function boxedDropOrder(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
-	}>[] = [held, s] satisfies Dyn<{
+	}>[] = Vec.made([held, s] satisfies Dyn<{
 		"bump"(arg0: unknown): number;
 		"total"(arg0: unknown): number;
 	} & {
@@ -1332,7 +1332,21 @@ function boxedDropOrder(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
-	}>[];
+	}>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::boxed::Box<dyn fixtures::trait_objects::Counter>",
+		identity: "b1f73d4f2de6e87927a6a6e2a1c82d1f",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound2 = false;
 		try {
@@ -1365,7 +1379,15 @@ function boxedDropOrder(): undefined {
 					[Dyn.DROP_GLUE]?(value: never): void;
 				}> = counter;
 				return dyn.vtable.total(dyn.data);
-			}));
+			}), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			let v!: Arguments;
 			const args: [number[]] = [totals] satisfies [number[]];
 			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];

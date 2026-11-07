@@ -5,13 +5,17 @@
 //! what the code is handed as rustc lays it out (`composed.rs`).
 
 use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::expression::Literal;
 use rydshift_ir::layout::{ArgumentLayout, LayoutSite, TypeLayout};
 use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::types::Type;
 
 use super::TsCodegen;
 use super::js::Param as JsParam;
 use super::names::Positional;
 use super::runtime::RuntimeType;
+use super::runtime::RuntimeValue;
+use super::runtime::methods::DiscriminantMember;
 use super::runtime::vec::SortLayoutField;
 
 mod composed;
@@ -115,7 +119,44 @@ impl<'a> TsCodegen<'_, 'a> {
                 SortLayoutField::Identity.key(),
                 js.string(&layout.identity.to_string()),
             ),
+            (
+                SortLayoutField::Discriminant.key(),
+                self.discriminant_reader(layout, span),
+            ),
         ]);
         Some(js.object(fields))
+    }
+
+    fn discriminant_reader(&self, layout: &TypeLayout, span: SpanId) -> JsExpression<'a> {
+        let int = layout.discriminant.int;
+        let int_type = Type::Int(int);
+        let variants = layout.discriminant.variants.iter().map(|variant| {
+            self.js.object([
+                ("name".to_string(), self.js.string(&variant.name)),
+                (
+                    "value".to_string(),
+                    self.literal(
+                        &Literal::Int {
+                            magnitude: variant.magnitude,
+                            negative: variant.negative,
+                        },
+                        &int_type,
+                        span,
+                    ),
+                ),
+            ])
+        });
+        let namespace = RuntimeValue::of_int(int, self.program.integers);
+        self.js.call(
+            self.runtime_member(
+                RuntimeValue::Discriminant,
+                DiscriminantMember::Reader.as_str(),
+            ),
+            [
+                self.js.array(variants),
+                self.runtime_member(namespace, "Debug"),
+                self.runtime_member(namespace, "Hash"),
+            ],
+        )
     }
 }

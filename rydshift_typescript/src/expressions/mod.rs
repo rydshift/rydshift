@@ -22,10 +22,15 @@ use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::body::MoveSite;
 use rydshift_ir::coercion::CoercionKind;
-use rydshift_ir::crossing::{CrossingStep, IntegerSite};
+use rydshift_ir::crossing::{CrossingStep, IntegerSite, StdCallee};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::ConstantRead;
+use rydshift_ir::operator::BinaryOp;
+use rydshift_ir::std_item::StdItem;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::iter::IterFunction;
+use rydshift_ir::std_item::library::LibraryFunction;
+use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::types::Type;
 
 use super::TsCodegen;
@@ -204,12 +209,27 @@ impl<'a> TsCodegen<'_, 'a> {
                 caller,
             } => {
                 let mut operands = self.operands(&[lhs, rhs]).into_iter();
+                // Strings held as objects compare by their text.
+                let texts = matches!(op, BinaryOp::Eq | BinaryOp::Ne)
+                    && (self.string_object(&lhs.ty) || self.string_object(&rhs.ty));
+                let operand_ty = if texts { &Type::Str } else { &lhs.ty };
                 match (operands.next(), operands.next()) {
+                    (Some(left), Some(right)) if texts => self.binary(
+                        *op,
+                        self.text_of(left, &lhs.ty),
+                        self.text_of(right, &rhs.ty),
+                        operand_ty,
+                        OperatorDispatch {
+                            proof: proof.as_ref(),
+                            caller: *caller,
+                        },
+                        expression.span,
+                    ),
                     (Some(left), Some(right)) => self.binary(
                         *op,
                         left,
                         right,
-                        &lhs.ty,
+                        operand_ty,
                         OperatorDispatch {
                             proof: proof.as_ref(),
                             caller: *caller,
@@ -333,13 +353,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ExpressionKind::Borrow {
                 mutable: false,
                 place,
-            } => {
-                if self.reject_borrowed_temporary(place) {
-                    self.js.undefined()
-                } else {
-                    self.compile_expr(without_copy(place))
-                }
-            }
+            } => self.compile_expr(without_copy(place)),
             ExpressionKind::Borrow {
                 mutable: true,
                 place,
@@ -450,12 +464,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 value,
                 sites,
                 crossing,
-                ..
+                callee,
             } => {
                 let compiled = self.compile_expr(value);
-                // Where `isize` and `usize` are bigints, an iterator whose items hold one is made
-                // counting in bigints by the function that makes it.
-                let counted = self.program.integers == IntegerHolding::Bigint;
+                // Where `isize` and `usize` are bigints, an iterator the runtime counts in them
+                // itself (`enumerateWide`, `charIndicesWide`, ...) gives its items as they are
+                // held, and keeps the iterator it is.
+                let counted =
+                    self.program.integers == IntegerHolding::Bigint && counts_held_items(*callee);
                 let sites: Vec<&IntegerSite> = sites
                     .iter()
                     .filter(|site| !counted || site.steps.first() != Some(&CrossingStep::Item))
@@ -464,4 +480,20 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         }
     }
+}
+
+/// Whether `callee` makes an iterator whose items' integers the runtime counts as a crate whose
+/// `usize` is a bigint holds them: `enumerate`, `char_indices`, `match_indices` and
+/// `rmatch_indices`, each of which has a form of its own for one.
+fn counts_held_items(callee: StdCallee) -> bool {
+    matches!(
+        callee,
+        StdCallee::Item(
+            StdItem::Iter(IterFunction::Enumerate)
+                | StdItem::String(StringFunction::CharIndices)
+                | StdItem::Library(
+                    LibraryFunction::StrMatchIndices | LibraryFunction::StrRmatchIndices
+                )
+        )
+    )
 }

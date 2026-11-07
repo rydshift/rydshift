@@ -10,6 +10,7 @@ use super::super::TsCodegen;
 use super::super::calls::collections::collection_namespace;
 use super::super::place::{PatternIndex, PatternPlace};
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::atomic::AtomicOrderingMember;
 use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::format_spec::AlignmentName;
 use super::super::runtime::javascript::{AdtField, ResultField};
@@ -60,7 +61,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdConstructor::RangeFull
                 | StdConstructor::PhantomData
                 | StdConstructor::FmtError
-                | StdConstructor::AtomicOrdering(_) => continue,
+                | StdConstructor::AtomicOrdering(_)
+                | StdConstructor::IoErrorKind(_) => continue,
             };
             conditions.push(self.pattern_place_condition(pattern, &payload));
         }
@@ -111,7 +113,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::Alignment(_)
                     | StdConstructor::EntryOccupied(_)
                     | StdConstructor::EntryVacant(_)
-                    | StdConstructor::AtomicOrdering(_) => return js.bool(false),
+                    | StdConstructor::AtomicOrdering(_)
+                    | StdConstructor::IoErrorKind(_) => return js.bool(false),
                 };
                 js.binary(
                     place.read(self),
@@ -152,9 +155,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 BinaryOperator::StrictEquality,
                 js.string(variant.tag()),
             ),
-            // No value of an atomic ordering exists in a build that is written: each place one is
-            // made or declared is rejected (`untranslated.rs`), so this test is never emitted.
-            StdConstructor::AtomicOrdering(_) => js.bool(false),
+            StdConstructor::AtomicOrdering(ordering) => js.binary(
+                place.read(self),
+                BinaryOperator::StrictEquality,
+                self.runtime_member(
+                    RuntimeValue::AtomicOrdering,
+                    AtomicOrderingMember::of(ordering).as_str(),
+                ),
+            ),
+            StdConstructor::IoErrorKind(kind) => js.binary(
+                place.read(self),
+                BinaryOperator::StrictEquality,
+                js.string(kind.name()),
+            ),
         }
     }
 

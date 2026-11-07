@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, deref, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError, SortLayout, ArrayIter, TextIter, FuseIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/projected_fields.rs", 81, 31);
 const panicSite1 = Location.at("fixtures/src/projected_fields.rs", 82, 9);
@@ -968,7 +968,16 @@ function chainItems<
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: I) => void): Associated0[] {
-	let items: Associated0[] = [chain.item] satisfies Associated0[];
+	let items: Associated0[] = Vec.made([chain.item] satisfies Associated0[], Layouts.laid({
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		}
+	}, true, true, ["&", layout0]));
 	let rest: Option<Chain<I, Associated0>> = chain.rest;
 	loop: while (true) {
 		let next4!: Chain<I, Associated0>;
@@ -1013,7 +1022,7 @@ function remembered<
 							return record.next(iterator);
 						},
 						Item_drop: drop1
-					})), 2), drop1);
+					})), 2), drop1, layout0);
 					let live2 = true;
 					{
 						let unwound2 = false;
@@ -1097,12 +1106,28 @@ function remembered<
 	}
 }
 export function main(): undefined {
-	const woven: Interleave<ArrayIter<number>, ArrayIter<number>, number, number> = interleave([
+	const woven: Interleave<ArrayIter<number>, ArrayIter<number>, number, number> = interleave(Vec.made([
 		1,
 		3,
 		5,
 		7
-	] satisfies number[], [2, 4] satisfies number[], {
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([2, 4] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), {
 		intoIter: (value: number[]) => {
 			return Vec.intoIter(value, void 0, "positional");
 		},
@@ -1146,7 +1171,15 @@ export function main(): undefined {
 	});
 	const args: [number[]] = [Iter.collectVec(Iter.fromRecord(woven, { next: (iterator: Interleave<ArrayIter<number>, ArrayIter<number>, number, number>) => {
 		return record.next(iterator);
-	} }))] satisfies [number[]];
+	} }), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -1178,7 +1211,15 @@ export function main(): undefined {
 	});
 	const args3: [number[]] = [Iter.collectVec(Iter.skip(Iter.fromRecord(copy, { next: (iterator: Interleave<ArrayIter<number>, ArrayIter<number>, number, number>) => {
 		return record2.next(iterator);
-	} }), 1))] satisfies [number[]];
+	} }), 1), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -1192,11 +1233,25 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const words: Interleave<ArrayIter<string>, ArrayIter<string>, string, string> = interleave(["a", "c"] satisfies string[], [
+	const words: Interleave<ArrayIter<string>, ArrayIter<string>, string, string> = interleave(["a", "c"] satisfies string[], Vec.made([
 		"b",
 		"d",
 		"e"
 	] satisfies string[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), {
 		intoIter: (value: string[]) => {
 			return Vec.intoIter(value, void 0, "positional");
 		},
@@ -1239,7 +1294,21 @@ export function main(): undefined {
 	});
 	const args5: [string[]] = [Iter.collectVec(Iter.fromRecord(words, { next: (iterator: Interleave<ArrayIter<string>, ArrayIter<string>, string, string>) => {
 		return record3.next(iterator);
-	} }))] satisfies [string[]];
+	} }), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [string[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -1253,7 +1322,21 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let remembering: Remembering<ArrayIter<string>, string> = Remembering.make(Vec.intoIter(["one", "two"] satisfies string[]), {
+	let remembering: Remembering<ArrayIter<string>, string> = Remembering.make(Vec.intoIter(Vec.made(["one", "two"] satisfies string[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), {
 		next: (iterator: ArrayIter<string>) => {
 			return Iter.next(iterator);
 		},
@@ -1342,7 +1425,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25"
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[number[], Option<number>, number]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[number[], Option<number>, number]>([
 		Vec.Debug(U8.Debug),
@@ -1362,7 +1446,35 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [[string[], Option<string>, number]] = [remembered(interleave(["x"] satisfies string[], ["y", "z"] satisfies string[], {
+	const args15: [[string[], Option<string>, number]] = [remembered(interleave(Vec.made(["x"] satisfies string[], {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made(["y", "z"] satisfies string[], {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), {
 		intoIter: (value: string[]) => {
 			return Vec.intoIter(value, void 0, "positional");
 		},
@@ -1412,7 +1524,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "char",
-		identity: "e866b71937db8ff78d5e938f3bd33ce0"
+		identity: "e866b71937db8ff78d5e938f3bd33ce0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [[string[], Option<string>, number]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[string[], Option<string>, number]>([
 		Vec.Debug(Char.Debug),
@@ -1491,7 +1604,8 @@ export function main(): undefined {
 			copy: true,
 			freeze: true,
 			name: "char",
-			identity: "e866b71937db8ff78d5e938f3bd33ce0"
+			identity: "e866b71937db8ff78d5e938f3bd33ce0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})] satisfies [string[]];
 		const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
 		v11 = Fmt.compose(["", "\n"], args22, [{

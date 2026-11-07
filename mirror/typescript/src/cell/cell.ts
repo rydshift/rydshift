@@ -8,6 +8,7 @@ import { REF_BRAND, type Ref } from "../lang/ref.ts";
 import { LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { stdLocations } from "../lang/std-locations.ts";
+import type { Glue } from "../lang/closure.ts";
 import type {
   Clone,
   Debug,
@@ -30,8 +31,10 @@ export function get<T>(source: Cell<T>): T {
   return source.value;
 }
 
-export function set<T>(source: Cell<T>, value: T): undefined {
+export function set<T>(source: Cell<T>, value: T, drop?: Glue<T>): undefined {
+  const previous = source.value;
   source.value = value;
+  if (drop !== undefined) drop(previous);
 }
 
 export function replaceCell<T>(source: Cell<T>, value: T): T {

@@ -29,7 +29,7 @@ fn panic_after(after: u32) {
 }
 
 /// A hasher whose hash is the last integer written to it.
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 struct Identity(u64);
 
 impl Hasher for Identity {
@@ -77,6 +77,52 @@ impl Hasher for Mixing {
             self.0 = (self.0 ^ u64::from(*byte)).wrapping_mul(0x0100_0000_01b3);
         }
     }
+}
+
+#[derive(Default)]
+struct Overriding;
+
+impl BuildHasher for Overriding {
+    type Hasher = Identity;
+
+    fn build_hasher(&self) -> Identity {
+        Identity::default()
+    }
+
+    fn hash_one<T: Hash>(&self, value: T) -> u64 {
+        value.hash(&mut self.build_hasher());
+        99
+    }
+}
+
+fn overridden_hash_one() {
+    let state = Overriding;
+    println!("{}", state.hash_one(7u64));
+    let mut map = HashMap::with_hasher(state);
+    map.insert(7u64, "seven");
+    println!("{:?}", map.get(&7));
+}
+
+fn returned<H: Hasher>(hasher: H) -> H {
+    std::mem::ManuallyDrop::into_inner(std::mem::ManuallyDrop::new(hasher))
+}
+
+fn generic_hasher_values() {
+    let mut returned = returned(Identity::default());
+    returned.write_u64(42);
+    println!("{}", returned.finish());
+    let values = [Identity::default(), Identity::default()];
+    println!("{}", values.len());
+}
+
+fn hash_dynamically(hasher: &mut dyn Hasher) -> u64 {
+    hasher.write_u64(73);
+    hasher.finish()
+}
+
+fn dynamic_hasher() {
+    let mut identity = Identity::default();
+    println!("dynamic {}", hash_dynamically(&mut identity));
 }
 
 /// A state that says when it is dropped: before the entries of its map, and when its map is
@@ -349,6 +395,9 @@ fn long_run() {
 }
 
 pub fn main() {
+    overridden_hash_one();
+    generic_hasher_values();
+    dynamic_hasher();
     sipped();
     seeded();
     tombstones();

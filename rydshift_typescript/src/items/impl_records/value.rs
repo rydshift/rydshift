@@ -2,7 +2,9 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParamKind, TraitRef};
+use std::collections::HashSet;
+
+use rydshift_ir::generics::{GenericParamKind, Generics, TraitRef};
 use rydshift_ir::item::{Impl, RequirementCaller, Trait};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
@@ -12,6 +14,7 @@ use crate::TsCodegen;
 use crate::calls::records::members::runtime_bound;
 use crate::drops::carries_associated_glue;
 use crate::index::CrateIndex;
+use crate::items::substitutions::substitute_trait_ref;
 use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
 use crate::runtime::ordering::TraitMethod;
@@ -43,6 +46,62 @@ fn held_object(concrete: &Type, index: &CrateIndex<'_>) -> bool {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
+    fn method_bound_record(
+        &self,
+        declared: &Generics,
+        bound: &TraitRef,
+        first_dictionary: usize,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        for (index, candidate) in declared.bounds.iter().enumerate() {
+            let Some(parameter) =
+                self.bound_dictionary(first_dictionary.saturating_add(index), candidate)
+            else {
+                continue;
+            };
+            let record = self.js.ident(&parameter.name);
+            if candidate == bound {
+                return Some(record);
+            }
+            if let Some(path) = self.method_supertrait_path(candidate, bound, &mut HashSet::new()) {
+                let mut record = record;
+                for step in path {
+                    record = self
+                        .js
+                        .member(record, &self.trait_record_member(step, span)?);
+                }
+                return Some(record);
+            }
+        }
+        None
+    }
+
+    fn method_supertrait_path(
+        &self,
+        from: &TraitRef,
+        to: &TraitRef,
+        visiting: &mut HashSet<TraitRef>,
+    ) -> Option<Vec<TraitId>> {
+        if !visiting.insert(from.clone()) {
+            return None;
+        }
+        let TraitId::User(symbol) = from.trait_id else {
+            return None;
+        };
+        let declaration = self.index.user_trait(TraitId::User(symbol))?;
+        for supertrait in &declaration.supertraits {
+            let selected = substitute_trait_ref(supertrait, declaration, from);
+            if &selected == to {
+                return Some(vec![selected.trait_id]);
+            }
+            if let Some(mut rest) = self.method_supertrait_path(&selected, to, visiting) {
+                rest.insert(0, selected.trait_id);
+                return Some(rest);
+            }
+        }
+        None
+    }
+
     pub(super) fn impl_record_value(
         &self,
         implementation: &Impl,
@@ -102,40 +161,32 @@ impl<'a> TsCodegen<'_, 'a> {
             // What the function takes for the generics it declares itself. A caller follows the
             // trait's declaration, so the two have to ask for the same things.
             let impl_glue = Self::glue_parameter_count(&implementation.generics);
-            let own = self.member_generics(
-                &function.generics,
-                &TraitRef::clone,
-                implementation.generics.bounds.len(),
-                impl_glue,
-                &self.met_required(function.symbol),
-                // A method of a standard trait's impl that tracks its caller takes the location
-                // a call through a bound hands; a call through a known impl may hand none.
-                declared.map_or_else(
-                    || {
-                        if function.caller.tracks() {
-                            RequirementCaller::ImplTracked
-                        } else {
-                            RequirementCaller::Own
-                        }
-                    },
-                    |method| method.caller,
-                ),
-            );
-            let own_caller = own.caller.is_some();
-            if declared.is_some_and(|method| {
-                self.member_shape(&method.generics) != self.member_shape(&function.generics)
-            }) {
-                self.error(
-                    span,
-                    format!(
-                        "rydshift: `{}` declares other bounds on its own parameters than its trait does, which is not generated yet",
-                        symbol.name
+            let member_generics = declared
+                .map(|method| &method.generics)
+                .unwrap_or(&function.generics);
+            let own = self
+                .member_generics(
+                    member_generics,
+                    &TraitRef::clone,
+                    implementation.generics.bounds.len(),
+                    impl_glue,
+                    &self.met_required(function.symbol),
+                    // A method of a standard trait's impl that tracks its caller takes the location
+                    // a call through a bound hands; a call through a known impl may hand none.
+                    declared.map_or_else(
+                        || {
+                            if function.caller.tracks() {
+                                RequirementCaller::ImplTracked
+                            } else {
+                                RequirementCaller::Own
+                            }
+                        },
+                        |method| method.caller,
                     ),
-                );
-                return None;
-            }
+                )
+                .forwarding();
+            let own_caller = own.caller.is_some();
             let own_consts = own.const_names();
-            let own_dictionaries = own.dictionary_names();
             let own_glue = own.glue_names();
             let mut own_type_params = own.type_params.clone();
             if own_parameters {
@@ -196,7 +247,40 @@ impl<'a> TsCodegen<'_, 'a> {
                     .iter()
                     .map(|(index, _)| self.js.ident(&Positional::Dictionary.name(index))),
             );
-            arguments.extend(own_dictionaries.iter().map(|name| self.js.ident(name)));
+            for bound in &function.generics.bounds {
+                if self.bound_dictionary(0, bound).is_none() {
+                    continue;
+                }
+                let selected_bound = bound.map_types(|ty| {
+                    ty.with_parameters(&|parameter| {
+                        let position = function
+                            .generics
+                            .params
+                            .iter()
+                            .position(|candidate| candidate.id == *parameter)?;
+                        member_generics
+                            .params
+                            .get(position)
+                            .map(|declared| Type::Parameter(declared.id.clone()))
+                    })
+                });
+                let Some(record) = self.method_bound_record(
+                    member_generics,
+                    &selected_bound,
+                    implementation.generics.bounds.len(),
+                    span,
+                ) else {
+                    self.error(
+                        span,
+                        format!(
+                            "rydshift: `{}` has no record for one of its bounds",
+                            symbol.name
+                        ),
+                    );
+                    return None;
+                };
+                arguments.push(record);
+            }
             arguments.extend(self.member_layouts(implementation.symbol, function.symbol, span));
             arguments.extend(self.forwarded_caller(function, own_caller, span));
             arguments.extend(self.forwarded_glue(
@@ -204,9 +288,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 &function.generics,
                 |parameter| self.held_glue(&Type::Parameter(parameter.clone())),
                 |parameter| {
+                    let declared = function
+                        .generics
+                        .params
+                        .iter()
+                        .position(|candidate| candidate.id == *parameter)
+                        .and_then(|position| member_generics.params.get(position))
+                        .map(|parameter| &parameter.id);
                     own_glue
                         .iter()
-                        .find(|(own, _)| own == parameter)
+                        .find(|(own, _)| Some(own) == declared)
                         .map(|(_, name)| self.js.ident(name))
                 },
             ));

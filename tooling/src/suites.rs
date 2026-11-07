@@ -75,6 +75,26 @@ pub const SUITES: &[Suite] = &[
         decides: &["holding"],
         needs: &[],
     },
+    // A program that reads a string's capacity, which TypeScript holds its strings as objects
+    // carrying for.
+    Suite {
+        package: "fixtures_capacity",
+        directory: "fixtures/capacity",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+    },
+    // A library whose strings only its binary reads the capacity of, which the build decides
+    // for both once it has seen the binary.
+    Suite {
+        package: "fixtures_capacity_binary",
+        directory: "fixtures/capacity_binary",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+    },
     // Every integer a number, its operators JavaScript's own, and none of them overflowing.
     Suite {
         package: "fixtures_numbers",

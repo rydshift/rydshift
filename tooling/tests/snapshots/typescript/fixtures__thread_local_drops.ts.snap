@@ -1,0 +1,350 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U32, Bool, Str, Fmt, print, LocalKey, panicArguments, unwinding, Result, Cell, RefCell, BorrowRef, Location } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/thread_local_drops.rs", 13, 54);
+const panicSite1 = Location.at("fixtures/src/thread_local_drops.rs", 50, 50);
+const panicSite2 = Location.at("fixtures/src/thread_local_drops.rs", 51, 53);
+const panicSite3 = Location.at("fixtures/src/thread_local_drops.rs", 52, 15);
+const panicSite4 = Location.at("fixtures/src/thread_local_drops.rs", 57, 53);
+const panicSite5 = Location.at("fixtures/src/thread_local_drops.rs", 58, 50);
+const panicSite6 = Location.at("fixtures/src/thread_local_drops.rs", 59, 5);
+function dropGlue1(value: Noisy): void {
+	drop(value);
+}
+function dropGlue0(value: RefCell<Noisy>): void {
+	dropGlue1(RefCell.intoInner(value));
+}
+function dropGlue2(value: Maker): void {
+	drop_3(value);
+}
+function dropGlue3(value: Late): void {
+	drop_2(value);
+}
+type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	const second2: boolean = Result.isOk(LocalKey.tryWith(SECOND(), (second: RefCell<Noisy>): string => {
+		let tmp!: BorrowRef<Noisy> | undefined;
+		{
+			let unwound = false;
+			try {
+				const t: BorrowRef<Noisy> = RefCell.borrow(second, panicSite0);
+				tmp = t;
+				return t.v[0];
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				}
+			}
+		}
+	}));
+	let v!: Arguments;
+	const args: [string, boolean] = [self[0], second2] satisfies [string, boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"drop ",
+		" (second alive: ",
+		")\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Late = {};
+export function drop_2(self: Late): undefined {
+	print(Fmt.compose(["drop late\n"], [], []));
+	return;
+}
+type Maker = {};
+export function drop_3(self: Maker): undefined {
+	print(Fmt.compose(["drop maker\n"], [], []));
+	LocalKey.with(LATE(), (_: Late): undefined => {
+		print(Fmt.compose(["  late made while dropping\n"], [], []));
+		return;
+	});
+	return;
+}
+var FIRSTCell: {
+	v: LocalKey<RefCell<Noisy>>;
+} | undefined;
+function FIRST(): LocalKey<RefCell<Noisy>> {
+	if (FIRSTCell === void 0) {
+		FIRSTCell = { v: LocalKey.new((): RefCell<Noisy> => {
+			let v!: RefCell<Noisy>;
+			v = RefCell.new({ 0: "first" } satisfies Noisy);
+			return v;
+		}, dropGlue0) };
+	}
+	return FIRSTCell.v;
+}
+var SECONDCell: {
+	v: LocalKey<RefCell<Noisy>>;
+} | undefined;
+function SECOND(): LocalKey<RefCell<Noisy>> {
+	if (SECONDCell === void 0) {
+		SECONDCell = { v: LocalKey.new((): RefCell<Noisy> => {
+			let v!: RefCell<Noisy>;
+			v = RefCell.new({ 0: "second" } satisfies Noisy);
+			return v;
+		}, dropGlue0) };
+	}
+	return SECONDCell.v;
+}
+var MAKERCell: {
+	v: LocalKey<Maker>;
+} | undefined;
+function MAKER(): LocalKey<Maker> {
+	if (MAKERCell === void 0) {
+		MAKERCell = { v: LocalKey.new((): Maker => {
+			let v!: Maker;
+			v = {} satisfies Maker;
+			return v;
+		}, dropGlue2) };
+	}
+	return MAKERCell.v;
+}
+var LATECell: {
+	v: LocalKey<Late>;
+} | undefined;
+function LATE(): LocalKey<Late> {
+	if (LATECell === void 0) {
+		LATECell = { v: LocalKey.new((): Late => {
+			let v!: Late;
+			v = {} satisfies Late;
+			return v;
+		}, dropGlue3) };
+	}
+	return LATECell.v;
+}
+var COUNTCell: {
+	v: LocalKey<Cell<number>>;
+} | undefined;
+function COUNT(): LocalKey<Cell<number>> {
+	if (COUNTCell === void 0) {
+		COUNTCell = { v: LocalKey.new((): Cell<number> => {
+			let v!: Cell<number>;
+			v = Cell.new(0);
+			return v;
+		}) };
+	}
+	return COUNTCell.v;
+}
+export function main(): undefined {
+	LocalKey.with(MAKER(), (_: Maker): undefined => {
+		print(Fmt.compose(["made maker\n"], [], []));
+		return;
+	});
+	LocalKey.with(FIRST(), (first: RefCell<Noisy>): undefined => {
+		let tmp!: BorrowRef<Noisy> | undefined;
+		{
+			let unwound = false;
+			try {
+				let v!: Arguments;
+				const t: BorrowRef<Noisy> = RefCell.borrow(first, panicSite1);
+				tmp = t;
+				const args: [string] = [t.v[0]] satisfies [string];
+				const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+				v = Fmt.compose(["made ", "\n"], args2, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				}
+			}
+		}
+		return;
+	});
+	LocalKey.with(SECOND(), (second: RefCell<Noisy>): undefined => {
+		let tmp2!: BorrowRef<Noisy> | undefined;
+		{
+			let unwound2 = false;
+			try {
+				let v2!: Arguments;
+				const t2: BorrowRef<Noisy> = RefCell.borrow(second, panicSite2);
+				tmp2 = t2;
+				const args3: [string] = [t2.v[0]] satisfies [string];
+				const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+				v2 = Fmt.compose(["made ", "\n"], args4, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v2);
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (tmp2 !== void 0) {
+						BorrowRef.drop(tmp2);
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (tmp2 !== void 0) {
+						BorrowRef.drop(tmp2);
+					}
+				}
+			}
+		}
+		return;
+	});
+	LocalKey.setCell(COUNT(), U32.Add.add(LocalKey.get(COUNT()), 1, panicSite3));
+	let v3!: Arguments;
+	const args5: [number] = [LocalKey.get(COUNT())] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["main ends with count ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function panicCaseDroppedAfterAPanic(): undefined {
+	LocalKey.with(SECOND(), (second: RefCell<Noisy>): undefined => {
+		let tmp!: BorrowRef<Noisy> | undefined;
+		{
+			let unwound = false;
+			try {
+				let v!: Arguments;
+				const t: BorrowRef<Noisy> = RefCell.borrow(second, panicSite4);
+				tmp = t;
+				const args: [string] = [t.v[0]] satisfies [string];
+				const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+				v = Fmt.compose(["made ", "\n"], args2, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (tmp !== void 0) {
+						BorrowRef.drop(tmp);
+					}
+				}
+			}
+		}
+		return;
+	});
+	LocalKey.with(FIRST(), (first: RefCell<Noisy>): undefined => {
+		let tmp2!: BorrowRef<Noisy> | undefined;
+		{
+			let unwound2 = false;
+			try {
+				let v2!: Arguments;
+				const t2: BorrowRef<Noisy> = RefCell.borrow(first, panicSite5);
+				tmp2 = t2;
+				const args3: [string] = [t2.v[0]] satisfies [string];
+				const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+				v2 = Fmt.compose(["made ", "\n"], args4, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v2);
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (tmp2 !== void 0) {
+						BorrowRef.drop(tmp2);
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (tmp2 !== void 0) {
+						BorrowRef.drop(tmp2);
+					}
+				}
+			}
+		}
+		return;
+	});
+	panicArguments(Fmt.compose(["the entry panics"], [], []), panicSite6);
+}

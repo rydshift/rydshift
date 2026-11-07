@@ -9,10 +9,10 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
-use super::super::runtime::RuntimeValue;
 use super::super::runtime::fmt::{FmtMethod, WriterMethod};
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::methods::member_case;
+use super::super::runtime::{RuntimeValue, StrMethod};
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn format_std_call(
@@ -40,6 +40,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.fmt_call(FmtMethod::Arg, vec![value, formatter])
             }
             FmtFunction::ArgumentCount => self.fmt_call(FmtMethod::Count, values.collect()),
+            FmtFunction::Format if self.holds_string_objects() => js.call(
+                self.runtime_member(RuntimeValue::RustString, FmtMethod::Format.as_str()),
+                values,
+            ),
             FmtFunction::Format => js.call(self.runtime(RuntimeValue::Format), values),
             FmtFunction::Print => js.call(self.runtime(RuntimeValue::Print), values),
             FmtFunction::Eprint => js.call(self.runtime(RuntimeValue::Eprint), values),
@@ -159,8 +163,34 @@ impl<'a> TsCodegen<'_, 'a> {
                 ) {
                     return self.rejected(span, "rydshift: unsupported formatting writer");
                 }
+                if written == Written::Arguments && self.holds_string_objects() {
+                    return js.call(
+                        self.runtime_member(
+                            RuntimeValue::RustString,
+                            FmtMethod::WriteString.as_str(),
+                        ),
+                        [receiver, operand],
+                    );
+                }
                 if written == Written::Arguments {
                     return self.fmt_call(FmtMethod::WriteString, vec![receiver, operand]);
+                }
+                // A string held as an object grows as `push_str` and `push` grow it.
+                if self.holds_string_objects() {
+                    let method = match written {
+                        Written::Char => StrMethod::Push,
+                        Written::Text | Written::Arguments => StrMethod::PushStr,
+                    };
+                    let receiver = self.spill("stringWriter", receiver, &receiver_ir.ty);
+                    let current = js.member(js.ident(&receiver), ReferenceField::Value.as_str());
+                    let pushed = js.call(
+                        self.runtime_member(RuntimeValue::RustString, method.as_str()),
+                        [current, operand],
+                    );
+                    let target =
+                        js.target_member(js.ident(&receiver), ReferenceField::Value.as_str());
+                    self.push(js.expr_stmt(js.assign(target, pushed)));
+                    return self.runtime_member(RuntimeValue::Fmt, FmtMethod::OkUnit.as_str());
                 }
                 let receiver = self.spill("stringWriter", receiver, &receiver_ir.ty);
                 let current = js.member(js.ident(&receiver), ReferenceField::Value.as_str());

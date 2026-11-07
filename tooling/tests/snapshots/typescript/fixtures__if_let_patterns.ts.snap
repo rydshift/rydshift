@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Bool, Str, Fmt, format, print, Vec, Cmp, some, ok, err, Option, Tuple } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, Fmt, format, print, Vec, Cmp, some, ok, err, Option, Tuple, Discriminant } from "@rydshift/mirror";
 import type { Result, Arguments, Argument } from "@rydshift/mirror";
 export type Color = {
 	readonly tag: "Red";
@@ -1035,7 +1035,15 @@ export function main(): undefined {
 	}]);
 	print(v16);
 	let v17!: Arguments;
-	const args33: [number] = [testIfLetWithMutableBinding(some(Vec.new() satisfies number[]))] satisfies [number];
+	const args33: [number] = [testIfLetWithMutableBinding(some(Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[]))] satisfies [number];
 	const args34: Argument[] = [Fmt.arg(args33[0], I32.Debug.fmt)] satisfies Argument[];
 	v17 = Fmt.compose(["test_if_let_with_mutable_binding(Some) = ", "\n"], args34, [{
 		arg: 0,

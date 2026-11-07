@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Bool, Str, Fmt, format, print, Thread, Vec, panicArguments, panicLiteral, unwinding, Result, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError, Location } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, Fmt, format, print, Thread, Vec, panicArguments, panicLiteral, unwinding, Result, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/sync_poisoning.rs", 30, 35);
 const panicSite1 = Location.at("fixtures/src/sync_poisoning.rs", 55, 9);
@@ -556,7 +556,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const values: Mutex<number[]> = Mutex.new([1, 2] satisfies number[]);
+	const values: Mutex<number[]> = Mutex.new(Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 	let v2!: Arguments;
 	const args3: [Mutex<number[]>] = [values] satisfies [Mutex<number[]>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Mutex.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];

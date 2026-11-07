@@ -44,15 +44,16 @@ impl Lowering<'_, '_> {
             CallerLocation::At(location) => self.panic_location(location, span),
             CallerLocation::Inherited => Some(Expression::name(&self.caller)),
             CallerLocation::Std(site) => Some(std_location(site)),
-            CallerLocation::Unlocated => self.module.unsupported(
-                Some(span),
-                "a `#[track_caller]` function as a value that is not called through a bound's `Fn` trait or as a function pointer",
-            ),
+            CallerLocation::Unlocated { definition } => self.panic_location(definition, span),
         }
     }
 
     /// A location literal, with its file read from the crate's interned source files.
-    fn panic_location(&self, location: PanicLocation, span: SpanId) -> Option<Expression> {
+    pub(crate) fn panic_location(
+        &self,
+        location: PanicLocation,
+        span: SpanId,
+    ) -> Option<Expression> {
         let made = location_literal(&self.module.context.krate.source_files, location);
         if made.is_none() {
             self.module

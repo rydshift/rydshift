@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, Bool, Char, Str, Fmt, format, print, Vec, Cmp, Option, Result, Tuple, Range, ref, RefRecord, ParseIntError, Ordering, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, Bool, Char, Str, Fmt, format, print, Vec, Cmp, Option, Result, Tuple, Range, ref, RefRecord, ParseIntError, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/strings.rs", 5, 25);
 const panicSite1 = Location.at("fixtures/src/strings.rs", 14, 49);
@@ -78,7 +78,21 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [[number, string][]] = [Iter.collectVec(Str.charIndices(text))] satisfies [[number, string][]];
+	const args7: [[number, string][]] = [Iter.collectVec(Str.charIndices(text), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "(usize, char)",
+		identity: "2bc8edfae49e534b248c2b283918dd7c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number, string][]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[number, string]>([Usize.Debug, Char.Debug])).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["char indices = ", "\n"], args8, [{
 		arg: 0,
@@ -93,7 +107,15 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [number[]] = [Iter.collectVec(Str.bytes("éA"))] satisfies [number[]];
+	const args9: [number[]] = [Iter.collectVec(Str.bytes("éA"), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["bytes = ", "\n"], args10, [{
 		arg: 0,
@@ -198,7 +220,21 @@ export function main(): undefined {
 	}]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [string[]] = [Iter.collectVec(Str.split("a,b,,c", ","))] satisfies [string[]];
+	const args23: [string[]] = [Iter.collectVec(Str.split("a,b,,c", ","), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [string[]];
 	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["split = ", "\n"], args24, [{
 		arg: 0,
@@ -215,7 +251,21 @@ export function main(): undefined {
 	let v13!: Arguments;
 	const args25: [string[]] = [Iter.collectVec(Str.split("a1b2c", (character: string): boolean => {
 		return Char.isAsciiDigit(character);
-	}))] satisfies [string[]];
+	}), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [string[]];
 	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["split closure = ", "\n"], args26, [{
 		arg: 0,
@@ -230,7 +280,21 @@ export function main(): undefined {
 	}]);
 	print(v13);
 	let v14!: Arguments;
-	const args27: [string[]] = [Iter.collectVec(Str.splitWhitespace(" a	 b\n c "))] satisfies [string[]];
+	const args27: [string[]] = [Iter.collectVec(Str.splitWhitespace(" a	 b\n c "), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [string[]];
 	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["whitespace = ", "\n"], args28, [{
 		arg: 0,
@@ -245,7 +309,21 @@ export function main(): undefined {
 	}]);
 	print(v14);
 	let v15!: Arguments;
-	const args29: [string[]] = [Iter.collectVec(Str.lines("a\r\nb\nc\n"))] satisfies [string[]];
+	const args29: [string[]] = [Iter.collectVec(Str.lines("a\r\nb\nc\n"), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [string[]];
 	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["lines = ", "\n"], args30, [{
 		arg: 0,

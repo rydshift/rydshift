@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Usize, Bool, Str, Fmt, print, Vec, Mem, some, unwinding, Option, ref, ManuallyDrop, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, Bool, Str, Fmt, print, Vec, Mem, some, unwinding, Option, ref, Discriminant, ManuallyDrop, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_forgotten.rs", 25, 5);
 const panicSite1 = Location.at("fixtures/src/drop_forgotten.rs", 27, 5);
@@ -171,7 +171,21 @@ export function main(): undefined {
 				}
 			]);
 			print(v3);
-			let labels: string[] = ["a"] satisfies string[];
+			let labels: string[] = Vec.made(["a"] satisfies string[], {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			Vec.push(labels, "b");
 			let v4!: Arguments;
 			const args7: [string[], number] = [labels, Vec.len(labels)] satisfies [string[], number];

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U16, U32, U64, U128, Usize, F32, F64, Bool, Ascii, Fmt, print, Vec, Cmp, some, Option, Result, Tuple, ParseIntError, TryFromIntError, Ordering, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U16, U32, U64, U128, Usize, F32, F64, Bool, Ascii, Fmt, print, Vec, Cmp, some, Option, Result, Tuple, ParseIntError, TryFromIntError, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/std_numerics.rs", 31, 11);
 const panicSite1 = Location.at("fixtures/src/std_numerics.rs", 32, 11);
@@ -2123,10 +2123,26 @@ export function main(): undefined {
 	print(v40);
 	const rounded: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([1.4, 2.6] satisfies number[])), (argument0_: number): number => {
 		return F64.ceil(argument0_);
-	}));
+	}), void 0, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "f64",
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const magnitudes: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([-1, 2] satisfies number[])), (argument0_2: number): number => {
 		return I32.abs(argument0_2);
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v41!: Arguments;
 	const args81: [number[], number[]] = [rounded, magnitudes] satisfies [number[], number[]];
 	const args82: Argument[] = [Fmt.arg(args81[0], Vec.Debug(F64.Debug).fmt), Fmt.arg(args81[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];

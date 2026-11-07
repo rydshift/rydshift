@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, panicLiteral, unwinding, RefRecord, RangeFull, Iter, Location, Cow } from "@rydshift/mirror";
+import { I32, Isize, U8, Usize, Bool, Str, Fmt, Formatter, format, print, Vec, panicLiteral, unwinding, RefRecord, RangeFull, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/cows.rs", 77, 34);
 const panicSite1 = Location.at("fixtures/src/cows.rs", 82, 56);
@@ -239,14 +239,42 @@ function names(names2: Cow<string[], string[]>): number {
 	return Vec.len(Cow.deref(names2));
 }
 export function main(): undefined {
-	const listed: string[] = ["a", "b"] satisfies string[];
+	const listed: string[] = Vec.made(["a", "b"] satisfies string[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const borrowed: Cow<string[], string[]> = {
 		tag: "Borrowed",
 		0: listed
 	};
 	const owned: Cow<string[], string[]> = {
 		tag: "Owned",
-		0: ["c"] satisfies string[]
+		0: Vec.made(["c"] satisfies string[], {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "90c70f3e06d18d6052b04a255d7175ff",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
 	};
 	let v!: Arguments;
 	const args: [number, number] = [names(Cow.Clone({ toOwned: (value: string[]) => {
@@ -544,9 +572,25 @@ export function main(): undefined {
 	};
 	const fromVec: Cow<number[], number[]> = {
 		tag: "Owned",
-		0: [3] satisfies number[]
+		0: Vec.made([3] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "cfb1622e7734f8af272d8d182905dc25",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
 	};
-	const kept: number[] = [4] satisfies number[];
+	const kept: number[] = Vec.made([4] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const fromBorrowedVec: Cow<number[], number[]> = {
 		tag: "Borrowed",
 		0: kept
@@ -611,7 +655,15 @@ export function main(): undefined {
 	print(v8);
 	const empty: Cow<number[], number[]> = Cow.Default<number[], number[]>({ toOwned: (value: number[]) => {
 		return Vec.toVec(value, U8.Clone);
-	} }, Vec.Default<number>()).default() satisfies Cow<number[], number[]>;
+	} }, Vec.Default<number>({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})).default() satisfies Cow<number[], number[]>;
 	let v9!: Arguments;
 	const args17: [string, Cow<number[], number[]>] = [kind(empty, { toOwned: (value: number[]) => {
 		return Vec.toVec(value, U8.Clone);
@@ -763,10 +815,64 @@ export function main(): undefined {
 			}
 			const words: string[] = Iter.collectVec(Iter.map(Vec.intoIter(["a", "bc"] satisfies string[], void 0, "positional"), (value: string): string => {
 				return value;
-			}));
-			const made2: string[] = Iter.collectVec(Iter.map(Vec.intoIter(["def"] satisfies string[]), (value2: string): string => {
+			}), void 0, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 18446744073709551615n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::borrow::Cow<'_, str>",
+				identity: "33c00501c7dfc3daae93a624c76caa8f",
+				discriminant: Discriminant.reader([{
+					name: "Borrowed",
+					value: 0
+				}, {
+					name: "Owned",
+					value: 1
+				}], Isize.Debug, Isize.Hash)
+			});
+			const made2: string[] = Iter.collectVec(Iter.map(Vec.intoIter(Vec.made(["def"] satisfies string[], {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "90c70f3e06d18d6052b04a255d7175ff",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			})), (value2: string): string => {
 				return value2;
-			}));
+			}), void 0, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 18446744073709551615n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::borrow::Cow<'_, str>",
+				identity: "33c00501c7dfc3daae93a624c76caa8f",
+				discriminant: Discriminant.reader([{
+					name: "Borrowed",
+					value: 0
+				}, {
+					name: "Owned",
+					value: 1
+				}], Isize.Debug, Isize.Hash)
+			});
 			const text: string = "ghij";
 			const lengths: number = Iter.sum(Iter.map(Iter.chain(Vec.iter(words), made2, void 0, "coercible"), (word: string): number => {
 				return Str.len(word);

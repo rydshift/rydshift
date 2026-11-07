@@ -1,4 +1,5 @@
-import type { RustLayout } from "./rust-layout.ts";
+import { exactSize, type RustLayout } from "./rust-layout.ts";
+import type { DiscriminantReader } from "../../mem/discriminant/discriminant.ts";
 
 /**
  * What Rust's sorts read of the element type, which decides how they compare: its size in
@@ -12,6 +13,7 @@ export interface SortLayout extends RustLayout {
   readonly freeze: boolean;
   readonly name: string;
   readonly identity: string;
+  readonly discriminant?: DiscriminantReader;
 }
 
 /** `SMALL_SORT_GENERAL_SCRATCH_LEN`: what the general small sort needs beside the slice. */
@@ -46,14 +48,14 @@ export function stableSmallSort(layout: SortLayout): SmallSort {
 export function unstableSmallSort(layout: SortLayout): SmallSort {
   if (!layout.freeze) return INSERTION;
   if (
-    layout.copy && layout.size <= 8 &&
-    layout.size * SMALL_SORT_NETWORK_SCRATCH_LENGTH <= MAX_STACK_ARRAY_SIZE
+    layout.copy && exactSize(layout.size) <= 8n &&
+    exactSize(layout.size) * BigInt(SMALL_SORT_NETWORK_SCRATCH_LENGTH) <= BigInt(MAX_STACK_ARRAY_SIZE)
   ) return NETWORK;
-  if (layout.size * SMALL_SORT_GENERAL_SCRATCH_LENGTH <= MAX_STACK_ARRAY_SIZE) return GENERAL;
+  if (exactSize(layout.size) * BigInt(SMALL_SORT_GENERAL_SCRATCH_LENGTH) <= BigInt(MAX_STACK_ARRAY_SIZE)) return GENERAL;
   return INSERTION;
 }
 
 /** Whether the unstable partition is the branchless Lomuto one, as for types up to 96 bytes. */
 export function partitionsBranchless(layout: SortLayout): boolean {
-  return layout.size <= MAX_BRANCHLESS_PARTITION_SIZE;
+  return exactSize(layout.size) <= BigInt(MAX_BRANCHLESS_PARTITION_SIZE);
 }

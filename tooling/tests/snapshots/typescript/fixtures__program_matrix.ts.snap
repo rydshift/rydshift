@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I64, Usize, F64, Fmt, Formatter, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, Tuple, Range, deref, assignThrough, asRef, Iter, Location } from "@rydshift/mirror";
+import { I64, U8, Usize, F64, Fmt, Formatter, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, Tuple, Range, deref, assignThrough, asRef, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_matrix.rs", 13, 20);
 const panicSite1 = Location.at("fixtures/src/program_matrix.rs", 13, 9);
@@ -114,7 +114,7 @@ const Matrix = {
 	}, layout0: SortLayout | undefined): T[] {
 		return Iter.collectVec(Iter.map(Range.new(0, self.columns), (column: number): T => {
 			return dictionary1.clone(index<T>(self, [row, column] satisfies [number, number], panicSite3));
-		}));
+		}), void 0, layout0);
 	},
 	column: function<T>(self: Matrix<T>, column: number, dictionary1: {
 		readonly clone: (value: T) => T;
@@ -123,7 +123,7 @@ const Matrix = {
 	}, layout0: SortLayout | undefined): T[] {
 		return Iter.collectVec(Iter.map(Range.new(0, self.rows), (row: number): T => {
 			return dictionary1.clone(index<T>(self, [row, column] satisfies [number, number], panicSite4));
-		}));
+		}), void 0, layout0);
 	},
 	map: function<
 		T,
@@ -139,7 +139,7 @@ const Matrix = {
 			try {
 				return Matrix.make<U>(self.rows, self.columns, Iter.collectVec(Iter.map(Iter.copied(Vec.iter(self.values), (value: T): T => {
 					return dictionary1.clone(value);
-				}), transform), drop0), drop0);
+				}), transform), drop0, layout0), drop0);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -166,7 +166,7 @@ const Matrix = {
 	}, dictionary4: {
 		readonly from: (value: number) => T;
 	}, layout0: SortLayout | undefined): Matrix<T> {
-		let matrix: Matrix<T> = Matrix.make<T>(size, size, Vec.fromElem(dictionary3.default(), Usize.Mul.mul(size, size, panicSite5), dictionary2));
+		let matrix: Matrix<T> = Matrix.make<T>(size, size, Vec.made(Vec.fromElem(dictionary3.default(), Usize.Mul.mul(size, size, panicSite5), dictionary2), layout0));
 		loop: for (const item of Range.new(0, size)) {
 			const index2: number = item;
 			const value: T = dictionary4.from(1);
@@ -308,7 +308,7 @@ export function add<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 		const patternValue2 = parameter;
 		true && (left = dictionary0.clone(patternValue2[0]), true) && (right2 = dictionary0.clone(patternValue2[1]), true);
 		return dictionary2.add(dictionary0.clone(left), dictionary0.clone(right2), panicSite10);
-	}));
+	}), void 0, layout0);
 	return Matrix.make<T>(self.rows, self.columns, values);
 }
 export function impl8<T>(dictionary0: {
@@ -514,7 +514,7 @@ function rowSums<T>(matrix: Matrix<T>, dictionary1: {
 		return Iter.fold(Vec.intoIter(Matrix.row<T>(matrix, row, dictionary1, dictionary2, layout0)), dictionary5.default(), (total: T, value: T): T => {
 			return dictionary3.add(dictionary1.clone(total), dictionary1.clone(value), panicSite22);
 		});
-	}));
+	}), void 0, layout0);
 }
 function dot<T>(left: T[], right: T[], dictionary1: {
 	readonly clone: (value: T) => T;
@@ -558,29 +558,46 @@ function dot<T>(left: T[], right: T[], dictionary1: {
 	});
 }
 export function main(): undefined {
-	const left: Matrix<bigint> = Matrix.make<bigint>(2, 3, [
+	const left: Matrix<bigint> = Matrix.make<bigint>(2, 3, Vec.made([
 		1n,
 		2n,
 		3n,
 		4n,
 		5n,
 		6n
-	] satisfies bigint[]);
-	const right: Matrix<bigint> = Matrix.make<bigint>(3, 2, [
+	] satisfies bigint[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	const right: Matrix<bigint> = Matrix.make<bigint>(3, 2, Vec.made([
 		7n,
 		8n,
 		9n,
 		10n,
 		11n,
 		12n
-	] satisfies bigint[]);
+	] satisfies bigint[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 	const product: Matrix<bigint> = mul(impl1<bigint>(I64.Clone).clone(left), right, I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
 	const args: [number, number, Matrix<bigint>] = [
@@ -641,7 +658,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Matrix<bigint>];
 	const args4: Argument[] = [Fmt.arg(args3[0], impl11<bigint>(I64.Display).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["transpose\n", "\n"], args4, [{
@@ -693,7 +711,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [bigint[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(I64.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["row sums ", "\n"], args10, [{
@@ -715,14 +734,16 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Matrix.row<bigint>(left, 1, I64.Clone, I64.Clone, {
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), I64.Clone, I64.Clone, I64.Add, I64.Mul, I64.Default)] satisfies [bigint];
 	const args12: Argument[] = [Fmt.arg(args11[0], I64.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["dot ", "\n"], args12, [{
@@ -744,7 +765,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [bigint[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(I64.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["second column ", "\n"], args14, [{
@@ -767,7 +789,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v8!: Arguments;
 	const args15: [Matrix<bigint>] = [identity] satisfies [Matrix<bigint>];
@@ -791,7 +814,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Matrix<bigint>];
 	const args18: Argument[] = [Fmt.arg(args17[0], impl11<bigint>(I64.Display).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["product * identity\n", "\n"], args18, [{
@@ -813,7 +837,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Matrix<bigint>];
 	const args20: Argument[] = [Fmt.arg(args19[0], impl11<bigint>(I64.Display).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["product + identity\n", "\n"], args20, [{
@@ -828,25 +853,42 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	const floats: Matrix<number> = Matrix.make<number>(2, 2, [
+	const floats: Matrix<number> = Matrix.make<number>(2, 2, Vec.made([
 		1.5,
 		2,
 		-.5,
 		4
-	] satisfies number[]);
-	const scale: Matrix<number> = Matrix.make<number>(2, 2, [
+	] satisfies number[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "f64",
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	const scale: Matrix<number> = Matrix.make<number>(2, 2, Vec.made([
 		2,
 		0,
 		0,
 		.5
-	] satisfies number[]);
+	] satisfies number[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "f64",
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 	const transformed: Matrix<number> = mul(impl1<number>(F64.Clone).clone(floats), scale, F64.Add, F64.Mul, F64.Clone, F64.Clone, F64.Default, {
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf"
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v11!: Arguments;
 	const args21: [Matrix<number>] = [floats] satisfies [Matrix<number>];
@@ -902,7 +944,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf"
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Matrix<number>];
 	const args28: Argument[] = [Fmt.arg(args27[0], impl11<number>(F64.Display).fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["rounded\n", "\n"], args28, [{
@@ -925,7 +968,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "f64",
-		identity: "ac4203ffdec97ce4180c889da671fbaf"
+		identity: "ac4203ffdec97ce4180c889da671fbaf",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	asRef(indexMut<number>(edited, [0, 2] satisfies [number, number], panicSite26)).v = 2.5;
 	asRef(indexMut<number>(edited, [2, 0] satisfies [number, number], panicSite27)).v = -1.25;
@@ -961,15 +1005,32 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseShapeMismatch(): undefined {
-	const left: Matrix<bigint> = Matrix.make<bigint>(1, 2, [1n, 2n] satisfies bigint[]);
-	const right: Matrix<bigint> = Matrix.make<bigint>(1, 2, [3n, 4n] satisfies bigint[]);
+	const left: Matrix<bigint> = Matrix.make<bigint>(1, 2, Vec.made([1n, 2n] satisfies bigint[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	const right: Matrix<bigint> = Matrix.make<bigint>(1, 2, Vec.made([3n, 4n] satisfies bigint[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "i64",
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 	mul(left, right, I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return;
 }

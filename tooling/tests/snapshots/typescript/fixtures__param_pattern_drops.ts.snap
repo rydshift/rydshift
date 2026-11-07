@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Usize, Str, Fmt, print, Vec, unwinding, continued, continueUnwinding, Iter } from "@rydshift/mirror";
+import { U8, Usize, Str, Fmt, print, Vec, unwinding, continued, continueUnwinding, Discriminant, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, EnumerateIter } from "@rydshift/mirror";
 function dropGlue0(value: Loud): void {
 	drop(value);
@@ -643,7 +643,21 @@ export function main(): undefined {
 					}
 				}
 			}
-			const iterator: EnumerateIter<Loud> = Iter.enumerate(Vec.intoIter([held8, s9] satisfies Loud[], dropGlue0));
+			const iterator: EnumerateIter<Loud> = Iter.enumerate(Vec.intoIter(Vec.made([held8, s9] satisfies Loud[], {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				name: "fixtures::param_pattern_drops::Loud",
+				identity: "d87d156d3dcef0534127279340738ba8",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}), dropGlue0));
 			{
 				let unwound14 = false;
 				try {

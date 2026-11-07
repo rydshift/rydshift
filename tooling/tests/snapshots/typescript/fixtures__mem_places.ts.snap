@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Bool, Str, Fmt, print, Vec, Mem, unwinding, ref } from "@rydshift/mirror";
+import { I32, U8, U32, Bool, Str, Fmt, print, Vec, Mem, unwinding, ref, Discriminant } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -67,7 +67,15 @@ function reset(count: Ref<number>): number {
 }
 function set(text: Ref<string>, values: number[], boxed: Ref<number>, replacement: number): undefined {
 	text.v = "set";
-	const value: number[] = [4, 5] satisfies number[];
+	const value: number[] = Vec.made([4, 5] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Mem.replaceArray(values, value);
 	boxed.v = replacement;
 	return;
@@ -193,12 +201,28 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let values: number[] = [
+	let values: number[] = Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[];
-	const previous: number[] = Mem.replaceArray(values, [9] satisfies number[]);
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const previous: number[] = Mem.replaceArray(values, Vec.made([9] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 	Vec.push(values, 10);
 	let v4!: Arguments;
 	const args7: [number[], number[]] = [previous, values] satisfies [number[], number[]];
@@ -282,8 +306,24 @@ export function main(): undefined {
 		}
 	]);
 	print(v5);
-	let other: number[] = [5] satisfies number[];
-	let more: number[] = [6, 7] satisfies number[];
+	let other: number[] = Vec.made([5] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let more: number[] = Vec.made([6, 7] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Mem.swapObjects(other, more);
 	let v6!: Arguments;
 	const args11: [number[], number[]] = [other, more] satisfies [number[], number[]];
@@ -478,7 +518,15 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let assignedText: string = "unset";
-	let assignedValues: number[] = [1] satisfies number[];
+	let assignedValues: number[] = Vec.made([1] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let assignedBox: number = 0;
 	set(ref(() => {
 		return assignedText;

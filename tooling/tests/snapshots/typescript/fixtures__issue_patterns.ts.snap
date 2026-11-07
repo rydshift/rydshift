@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, Usize, Bool, Str, Fmt, Formatter, print, Vec, Cmp, some, ok, panicLiteral, Option, Result, Tuple, Unit, ref, RefRecord, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, Usize, Bool, Str, Fmt, Formatter, print, Vec, Cmp, some, ok, panicLiteral, Option, Result, Tuple, Unit, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_patterns.rs", 26, 9);
 const panicSite1 = Location.at("fixtures/src/issue_patterns.rs", 34, 34);
@@ -132,7 +132,15 @@ function optionMatch(value: Option<number>): number {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function popAll(values: number[]): [number[], number] {
-	let popped: number[] = Vec.new() satisfies number[];
+	let popped: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
 	let total: number = 0;
 	loop: while (true) {
 		let value!: number;
@@ -215,11 +223,19 @@ export function main(): undefined {
 		print(v);
 	}
 	let v2!: Arguments;
-	const args3: [[number[], number]] = [popAll([
+	const args3: [[number[], number]] = [popAll(Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[])] satisfies [[number[], number]];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [[number[], number]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number[], number]>([Vec.Debug(I32.Debug), I32.Debug]).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["pop all = ", "\n"], args4, [{
 		arg: 0,
@@ -234,7 +250,15 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [[number[], number]] = [popAll(Vec.new() satisfies number[])] satisfies [[number[], number]];
+	const args5: [[number[], number]] = [popAll(Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[])] satisfies [[number[], number]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number[], number]>([Vec.Debug(I32.Debug), I32.Debug]).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["pop empty = ", "\n"], args6, [{
 		arg: 0,
@@ -800,7 +824,15 @@ export function main(): undefined {
 		}]);
 		print(v22);
 	}
-	loop7: for (const item7 of [some([1, 2] satisfies number[]), null] satisfies Option<number[]>[]) {
+	loop7: for (const item7 of [some(Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), null] satisfies Option<number[]>[]) {
 		const value6: Option<number[]> = item7;
 		let v23!: Arguments;
 		const args45: [Option<number>, Option<number[]>] = [Option.map(Option.Clone(Vec.Clone(I32.Clone)).clone(value6), (items: number[]): number => {
@@ -995,7 +1027,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v30);
-	let vector: Option<number[]> = some([4, 5] satisfies number[]);
+	let vector: Option<number[]> = some(Vec.made([4, 5] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 	let v31!: Arguments;
 	const args61: [Option<number[]>] = [Option.take(ref(() => {
 		return vector;

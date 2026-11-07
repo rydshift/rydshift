@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Usize, Str, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, Str, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, Discriminant, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Hasher, RandomState, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/map_owned_views.rs", 30, 11);
 const panicSite1 = Location.at("fixtures/src/map_owned_views.rs", 65, 53);
@@ -126,10 +126,10 @@ export function cmp(self: Noisy, other: Noisy): OrderingType {
 export const impl5 = { cmp: (arg0: Noisy, arg1: Noisy) => {
 	return cmp(arg0, arg1);
 } };
-export function hash<__H>(self: Noisy, state: Hasher, drop0?: (value: __H) => void): undefined {
+export function hash<__H>(self: Noisy, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	return Str.Hash.hash(self[0], state);
 }
-export const impl6 = { hash: <__H>(arg0: Noisy, arg1: Hasher, drop0?: (value: __H) => void): undefined => {
+export const impl6 = { hash: <__H>(arg0: Noisy, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
 export function drop(self: Noisy): undefined {
@@ -289,7 +289,8 @@ function tree(): BTreeMap<Noisy, Noisy> {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
-		identity: "170b1862c6c90a01af53ae5fa81c42f1"
+		identity: "170b1862c6c90a01af53ae5fa81c42f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		key: dropGlue0,
 		value: dropGlue0
@@ -453,7 +454,8 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
-				identity: "170b1862c6c90a01af53ae5fa81c42f1"
+				identity: "170b1862c6c90a01af53ae5fa81c42f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE, {
 				key: dropGlue0,
 				value: dropGlue0
@@ -690,7 +692,21 @@ export function main(): undefined {
 									const collected: Noisy[] = Iter.collectVec(BTreeMap.intoValues(tree(), {
 										key: dropGlue0,
 										value: dropGlue0
-									}));
+									}), void 0, {
+										size: 16,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 1n,
+											end: 18446744073709551615n
+										},
+										copy: false,
+										freeze: true,
+										name: "fixtures::map_owned_views::Noisy",
+										identity: "9e013f803ebeeddf29ef841c2cdf754f",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									});
 									let live6 = true;
 									{
 										let unwound11 = false;
@@ -748,7 +764,8 @@ export function main(): undefined {
 												copy: false,
 												freeze: true,
 												name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
-												identity: "170b1862c6c90a01af53ae5fa81c42f1"
+												identity: "170b1862c6c90a01af53ae5fa81c42f1",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}, HashMap.WIDE, {
 												key: dropGlue0,
 												value: dropGlue0
@@ -761,7 +778,21 @@ export function main(): undefined {
 													const keys2: Noisy[] = Iter.collectVec(HashMap.intoKeys(hashed2, void 0, {
 														key: dropGlue0,
 														value: dropGlue0
-													}));
+													}), void 0, {
+														size: 16,
+														align: 8,
+														niche: {
+															offset: 0,
+															bytes: 8,
+															start: 1n,
+															end: 18446744073709551615n
+														},
+														copy: false,
+														freeze: true,
+														name: "fixtures::map_owned_views::Noisy",
+														identity: "9e013f803ebeeddf29ef841c2cdf754f",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													});
 													let live9 = true;
 													{
 														let unwound9 = false;
@@ -819,7 +850,8 @@ export function main(): undefined {
 																copy: false,
 																freeze: true,
 																name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
-																identity: "170b1862c6c90a01af53ae5fa81c42f1"
+																identity: "170b1862c6c90a01af53ae5fa81c42f1",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 															}, HashMap.WIDE, {
 																key: dropGlue0,
 																value: dropGlue0
@@ -859,10 +891,19 @@ export function main(): undefined {
 																		copy: false,
 																		freeze: true,
 																		name: "(i32, alloc::string::String)",
-																		identity: "24242aa5628f15f3383f0ec3b6af7a5e"
+																		identity: "24242aa5628f15f3383f0ec3b6af7a5e",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	})), (text: string): number => {
 																		return Str.len(text);
-																	}));
+																	}), void 0, {
+																		size: 8,
+																		align: 8,
+																		copy: true,
+																		freeze: true,
+																		name: "usize",
+																		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																	});
 																	let v12!: Arguments;
 																	const args23: [number[]] = [lengths] satisfies [number[]];
 																	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
@@ -890,7 +931,8 @@ export function main(): undefined {
 																		copy: true,
 																		freeze: true,
 																		name: "(u32, char)",
-																		identity: "9066146f83a22ac66ffc2f6071eff148"
+																		identity: "9066146f83a22ac66ffc2f6071eff148",
+																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	})), U32);
 																	let v13!: Arguments;
 																	const args25: [number] = [sum] satisfies [number];
@@ -1151,7 +1193,8 @@ export function panicCaseOtherHalfPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Loud)",
-		identity: "5d0f2483d066bd3e92b6082eda34221a"
+		identity: "5d0f2483d066bd3e92b6082eda34221a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
 		key: dropGlue0,
 		value: dropGlue7

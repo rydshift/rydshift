@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I64, U8, F32, F64, Bool, Char, Str, Fmt, format, print, Vec, ok, err, panicLiteral, unwinding, Option, Result, ParseIntError, ParseFloatError, ParseBoolError, ParseCharError, Never, Iter } from "@rydshift/mirror";
+import { I32, I64, U8, F32, F64, Bool, Char, Str, Fmt, format, print, Vec, ok, err, panicLiteral, unwinding, Option, Result, ParseIntError, ParseFloatError, ParseBoolError, ParseCharError, Never, Discriminant, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError, SortLayout } from "@rydshift/mirror";
 function dropGlue0<
 	T,
@@ -127,7 +127,7 @@ function readAll<
 }, layout0: SortLayout | undefined, drop0?: (value: T) => void): Result<T[], Associated0> {
 	return Iter.collectResultVec(Iter.map(Vec.iter(texts), (text: string): Result<T, Associated0> => {
 		return dictionary1.fromStr(text);
-	}), drop0);
+	}), drop0, layout0);
 }
 function described<
 	T,
@@ -345,7 +345,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Result<bigint[], ParseIntError>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(Vec.Debug(I64.Debug), ParseIntError.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
@@ -367,7 +368,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i64",
-		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e"
+		identity: "c7c24df5a0dd2fff9becbbe2b5e5131e",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Result<bigint[], ParseIntError>];
 	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(Vec.Debug(I64.Debug), ParseIntError.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
@@ -389,7 +391,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "fixtures::parse_generic::Point",
-		identity: "e54e2244f76cc0a2514278454be51d94"
+		identity: "e54e2244f76cc0a2514278454be51d94",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Result<Point[], string>];
 	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(Vec.Debug(impl0), Str.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{

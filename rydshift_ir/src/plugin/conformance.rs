@@ -123,6 +123,10 @@ pub struct Strategy {
     pub settings: String,
     pub options: Vec<String>,
     pub run: StrategyRun,
+    /// What the build decides of strings' capacity: a program that reads it holds its
+    /// strings otherwise in some back ends, which a suite is built a second time to hold to.
+    #[serde(default)]
+    pub string_capacity: crate::capacity::StringCapacity,
 }
 
 /// What is done with a strategy's build once it compiles.

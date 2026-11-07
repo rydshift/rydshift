@@ -14,6 +14,7 @@ use super::super::runtime::javascript::{RcField, ReferenceField};
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::{RuntimeValue, StrMethod};
+use super::string_objects::STRING_TEXT;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// A call of the method of `view`: written out where the standard library's impl is the
@@ -125,6 +126,18 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             // A string and the text it holds, a vector, an array and a boxed slice and the
             // slice of their elements, and a box and what it holds, are one value.
+            // A string held as an object holds its text in a field, which a `&mut str` of it
+            // writes through the string.
+            (Type::Std(StdType::String, _), Type::Str) if self.holds_string_objects() => {
+                return Some(if mutable {
+                    self.js.call(
+                        self.runtime_member(RuntimeValue::RustString, StrMethod::LentStr.as_str()),
+                        [value],
+                    )
+                } else {
+                    self.js.member(value, STRING_TEXT)
+                });
+            }
             (Type::Std(StdType::String, _), Type::Str) => true,
             (Type::Std(StdType::Vec, held), Type::Slice(element)) => {
                 held.first() == Some(element.as_ref())
@@ -137,6 +150,13 @@ impl<'a> TsCodegen<'_, 'a> {
             (Type::Std(StdType::String, _) | Type::Str, Type::Slice(element))
                 if !mutable && element.as_ref() == &Type::Int(IntType::U8) =>
             {
+                let value = if self.holds_string_objects()
+                    && matches!(from, Type::Std(StdType::String, _))
+                {
+                    self.js.member(value, STRING_TEXT)
+                } else {
+                    value
+                };
                 return Some(self.js.call(
                     self.runtime_member(RuntimeValue::Str, StrMethod::AsBytes.as_str()),
                     [value],

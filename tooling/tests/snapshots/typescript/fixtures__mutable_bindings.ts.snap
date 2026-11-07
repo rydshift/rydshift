@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Fmt, Formatter, print, Vec, Cmp, some, unwrapSome, panicLiteral, Option, Tuple, ref, fieldRef, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, Fmt, Formatter, print, Vec, Cmp, some, unwrapSome, panicLiteral, Option, Tuple, ref, fieldRef, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/mutable_bindings.rs", 16, 41);
 const panicSite1 = Location.at("fixtures/src/mutable_bindings.rs", 18, 17);
@@ -187,7 +187,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let shapes: Shape[] = [
+	let shapes: Shape[] = Vec.made([
 		({
 			tag: "Circle",
 			radius: 1
@@ -198,7 +198,34 @@ export function main(): undefined {
 			height: 3
 		} satisfies Shape) as Shape,
 		({ tag: "Empty" } satisfies Shape) as Shape
-	] satisfies Shape[];
+	] satisfies Shape[], {
+		size: 12,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 2n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::mutable_bindings::Shape",
+		identity: "a336284228507843bec7ef47a328dba5",
+		discriminant: Discriminant.reader([
+			{
+				name: "Circle",
+				value: 0
+			},
+			{
+				name: "Rectangle",
+				value: 1
+			},
+			{
+				name: "Empty",
+				value: 2
+			}
+		], Isize.Debug, Isize.Hash)
+	});
 	loop: for (const item of shapes) {
 		const shape: Shape = item;
 		Shape.grow(shape, 10);
@@ -289,7 +316,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	let list: Option<number[]> = some([1] satisfies number[]);
+	let list: Option<number[]> = some(Vec.made([1] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
 	let values!: number[];
 	let patternValue4: Ref<Option<number[]>> = ref(() => {
 		return list;

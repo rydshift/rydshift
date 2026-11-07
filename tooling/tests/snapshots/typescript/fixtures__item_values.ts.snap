@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, F64, Bool, Str, Fmt, Formatter, print, Vec, some, unwrapSome, Option, Tuple, ref, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, F64, Bool, Str, Fmt, Formatter, print, Vec, some, unwrapSome, Option, Tuple, ref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/item_values.rs", 65, 1);
 const panicSite1 = Location.at("fixtures/src/item_values.rs", 66, 1);
@@ -206,7 +206,15 @@ function PAIR(): [number, string] {
 	return PAIRCell.v;
 }
 function EMPTY(): number[] {
-	return Vec.new() satisfies number[];
+	return Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
 }
 var TABLECell: {
 	v: number[];
@@ -522,7 +530,21 @@ function structUpdate(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const s: string[] = ["a"] satisfies string[];
+	const s: string[] = Vec.made(["a"] satisfies string[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const copy9: Frame = UNIT();
 	const copy10: Point = copy9.origin;
 	const first: Profile = {

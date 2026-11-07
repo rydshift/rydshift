@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, Str, Fmt, format, print, Vec, unwinding, Option, Result, ref, ParseIntError, Location } from "@rydshift/mirror";
+import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, Str, Fmt, format, print, Vec, unwinding, Option, Result, ref, ParseIntError, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/non_zero_operators.rs", 13, 5);
 const panicSite1 = Location.at("fixtures/src/non_zero_operators.rs", 20, 5);
@@ -347,7 +347,15 @@ function computed(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let counts: bigint[] = [40n, 90n] satisfies bigint[];
+	let counts: bigint[] = Vec.made([40n, 90n] satisfies bigint[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "9110c405939d5d41da31bd531a9a1255",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const divisor: bigint = Option.unwrapOr(((value: bigint): Option<bigint> => {
 		return value === 0n ? null : value;
 	})(3n), 1n);

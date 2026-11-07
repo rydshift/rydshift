@@ -36,6 +36,143 @@ pub enum StdConstructor {
     EntryVacant(CollectionKind),
     /// A variant of `sync::atomic::Ordering`.
     AtomicOrdering(MemoryOrdering),
+    /// A variant of `io::ErrorKind`, held by its name.
+    IoErrorKind(IoErrorKind),
+}
+
+/// A stable kind of I/O error.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum IoErrorKind {
+    NotFound,
+    PermissionDenied,
+    ConnectionRefused,
+    ConnectionReset,
+    HostUnreachable,
+    NetworkUnreachable,
+    ConnectionAborted,
+    NotConnected,
+    AddrInUse,
+    AddrNotAvailable,
+    NetworkDown,
+    BrokenPipe,
+    AlreadyExists,
+    WouldBlock,
+    NotADirectory,
+    IsADirectory,
+    DirectoryNotEmpty,
+    ReadOnlyFilesystem,
+    StaleNetworkFileHandle,
+    InvalidInput,
+    InvalidData,
+    TimedOut,
+    WriteZero,
+    StorageFull,
+    NotSeekable,
+    QuotaExceeded,
+    FileTooLarge,
+    ResourceBusy,
+    ExecutableFileBusy,
+    Deadlock,
+    CrossesDevices,
+    TooManyLinks,
+    InvalidFilename,
+    ArgumentListTooLong,
+    Interrupted,
+    Unsupported,
+    UnexpectedEof,
+    OutOfMemory,
+    Other,
+}
+
+impl IoErrorKind {
+    pub fn parse(name: &str) -> Option<Self> {
+        Some(match name {
+            "NotFound" => Self::NotFound,
+            "PermissionDenied" => Self::PermissionDenied,
+            "ConnectionRefused" => Self::ConnectionRefused,
+            "ConnectionReset" => Self::ConnectionReset,
+            "HostUnreachable" => Self::HostUnreachable,
+            "NetworkUnreachable" => Self::NetworkUnreachable,
+            "ConnectionAborted" => Self::ConnectionAborted,
+            "NotConnected" => Self::NotConnected,
+            "AddrInUse" => Self::AddrInUse,
+            "AddrNotAvailable" => Self::AddrNotAvailable,
+            "NetworkDown" => Self::NetworkDown,
+            "BrokenPipe" => Self::BrokenPipe,
+            "AlreadyExists" => Self::AlreadyExists,
+            "WouldBlock" => Self::WouldBlock,
+            "NotADirectory" => Self::NotADirectory,
+            "IsADirectory" => Self::IsADirectory,
+            "DirectoryNotEmpty" => Self::DirectoryNotEmpty,
+            "ReadOnlyFilesystem" => Self::ReadOnlyFilesystem,
+            "StaleNetworkFileHandle" => Self::StaleNetworkFileHandle,
+            "InvalidInput" => Self::InvalidInput,
+            "InvalidData" => Self::InvalidData,
+            "TimedOut" => Self::TimedOut,
+            "WriteZero" => Self::WriteZero,
+            "StorageFull" => Self::StorageFull,
+            "NotSeekable" => Self::NotSeekable,
+            "QuotaExceeded" => Self::QuotaExceeded,
+            "FileTooLarge" => Self::FileTooLarge,
+            "ResourceBusy" => Self::ResourceBusy,
+            "ExecutableFileBusy" => Self::ExecutableFileBusy,
+            "Deadlock" => Self::Deadlock,
+            "CrossesDevices" => Self::CrossesDevices,
+            "TooManyLinks" => Self::TooManyLinks,
+            "InvalidFilename" => Self::InvalidFilename,
+            "ArgumentListTooLong" => Self::ArgumentListTooLong,
+            "Interrupted" => Self::Interrupted,
+            "Unsupported" => Self::Unsupported,
+            "UnexpectedEof" => Self::UnexpectedEof,
+            "OutOfMemory" => Self::OutOfMemory,
+            "Other" => Self::Other,
+            _ => return None,
+        })
+    }
+
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::NotFound => "NotFound",
+            Self::PermissionDenied => "PermissionDenied",
+            Self::ConnectionRefused => "ConnectionRefused",
+            Self::ConnectionReset => "ConnectionReset",
+            Self::HostUnreachable => "HostUnreachable",
+            Self::NetworkUnreachable => "NetworkUnreachable",
+            Self::ConnectionAborted => "ConnectionAborted",
+            Self::NotConnected => "NotConnected",
+            Self::AddrInUse => "AddrInUse",
+            Self::AddrNotAvailable => "AddrNotAvailable",
+            Self::NetworkDown => "NetworkDown",
+            Self::BrokenPipe => "BrokenPipe",
+            Self::AlreadyExists => "AlreadyExists",
+            Self::WouldBlock => "WouldBlock",
+            Self::NotADirectory => "NotADirectory",
+            Self::IsADirectory => "IsADirectory",
+            Self::DirectoryNotEmpty => "DirectoryNotEmpty",
+            Self::ReadOnlyFilesystem => "ReadOnlyFilesystem",
+            Self::StaleNetworkFileHandle => "StaleNetworkFileHandle",
+            Self::InvalidInput => "InvalidInput",
+            Self::InvalidData => "InvalidData",
+            Self::TimedOut => "TimedOut",
+            Self::WriteZero => "WriteZero",
+            Self::StorageFull => "StorageFull",
+            Self::NotSeekable => "NotSeekable",
+            Self::QuotaExceeded => "QuotaExceeded",
+            Self::FileTooLarge => "FileTooLarge",
+            Self::ResourceBusy => "ResourceBusy",
+            Self::ExecutableFileBusy => "ExecutableFileBusy",
+            Self::Deadlock => "Deadlock",
+            Self::CrossesDevices => "CrossesDevices",
+            Self::TooManyLinks => "TooManyLinks",
+            Self::InvalidFilename => "InvalidFilename",
+            Self::ArgumentListTooLong => "ArgumentListTooLong",
+            Self::Interrupted => "Interrupted",
+            Self::Unsupported => "Unsupported",
+            Self::UnexpectedEof => "UnexpectedEof",
+            Self::OutOfMemory => "OutOfMemory",
+            Self::Other => "Other",
+        }
+    }
 }
 
 /// How an atomic access is ordered among the others: a variant of `sync::atomic::Ordering`.
@@ -81,6 +218,9 @@ impl StdConstructor {
                 "SeqCst" => Some(Self::AtomicOrdering(MemoryOrdering::SeqCst)),
                 _ => None,
             };
+        }
+        if ty == StdType::IoErrorKind {
+            return IoErrorKind::parse(variant).map(Self::IoErrorKind);
         }
         if ty == StdType::Alignment {
             return match variant {

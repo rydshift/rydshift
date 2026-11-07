@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Usize, Str, Fmt, print, Vec, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, RefCell, BorrowRef, BorrowRefMut, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, Str, Fmt, print, Vec, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/refcell_guards.rs", 12, 29);
 const panicSite1 = Location.at("fixtures/src/refcell_guards.rs", 13, 5);
@@ -479,7 +479,15 @@ export function main(): undefined {
 			}
 		}
 	}
-	const values: RefCell<number[]> = RefCell.new(Vec.new() satisfies number[]);
+	const values: RefCell<number[]> = RefCell.new(Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[]);
 	grow(values, 4);
 	let tmp5!: BorrowRef<number[]> | undefined;
 	{

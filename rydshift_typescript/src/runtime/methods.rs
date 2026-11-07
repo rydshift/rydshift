@@ -87,14 +87,17 @@ impl MemMethod {
 /// A function of the runtime's `Discriminant` namespace.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum DiscriminantMember {
-    /// The `Debug` of a discriminant, of the `Debug` of the integer it is.
-    DebugOf,
+    Reader,
+    Make,
+    FromLayout,
 }
 
 impl DiscriminantMember {
     pub const fn as_str(self) -> &'static str {
         match self {
-            Self::DebugOf => "debugOf",
+            Self::Reader => "reader",
+            Self::Make => "make",
+            Self::FromLayout => "fromLayout",
         }
     }
 }
@@ -112,6 +115,19 @@ impl StrMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Reserve => "reserve",
+            Self::ReserveExact => "reserveExact",
+            Self::ShrinkToFit => "shrinkToFit",
+            Self::ShrinkTo => "shrinkTo",
+            Self::Capacity => "capacity",
+            Self::New => "new",
+            Self::LentStr => "lentStr",
+            Self::From => "from",
+            Self::FromChar => "fromChar",
+            Self::IntoBytes => "intoBytes",
+            Self::Extend => "extend",
+            Self::PartialEqStr => "PartialEqStr",
+            Self::StrPartialEq => "StrPartialEq",
+            Self::Unspecialized => "unspecialized",
             Self::Contains => "contains",
             Self::Trim => "trim",
             Self::IsEmpty => "isEmpty",
@@ -177,6 +193,8 @@ impl FmtMethod {
             Self::DebugTupleFieldsFinish => "debugTupleFieldsFinish",
             Self::AssertFailed => "assertFailed",
             Self::OkUnit => "OK_UNIT",
+            Self::Format => "format",
+            Self::ToString => "toString",
         }
     }
 }

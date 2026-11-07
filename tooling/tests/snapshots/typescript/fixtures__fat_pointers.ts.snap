@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Str, Fmt, Dyn, format, print, Vec, unwinding, continued, continueUnwinding, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, Str, Fmt, Dyn, format, print, Vec, unwinding, continued, continueUnwinding, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/fat_pointers.rs", 16, 9);
 const panicSite1 = Location.at("fixtures/src/fat_pointers.rs", 59, 27);
@@ -801,7 +801,7 @@ export function main(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: never): void;
-									}, Rc<unknown>>[] = [{
+									}, Rc<unknown>>[] = Vec.made([{
 										data: Rc.Clone<Log>().clone(log),
 										vtable: {
 											...vt2,
@@ -816,7 +816,21 @@ export function main(): undefined {
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: never): void;
-									}, Rc<unknown>>[];
+									}, Rc<unknown>>[], {
+										size: 16,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 1n,
+											end: 18446744073709551615n
+										},
+										copy: false,
+										freeze: true,
+										name: "alloc::rcs::rc::Rc<dyn fixtures::fat_pointers::Observer>",
+										identity: "bb757f48fffdd1877b28534feffe26a3",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									});
 									let live4 = true;
 									{
 										let unwound4 = false;

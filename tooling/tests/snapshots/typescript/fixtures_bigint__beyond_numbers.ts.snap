@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_bigint.std-locations.ts";
-import { IsizeWide, U32, U64, UsizeWide, IntegerCrossing, F64, Bool, Str, Fmt, print, Vec, Option, Result, Tuple, Range, RefRecord, TryFromIntError, HashMap, BTreeMap, Iter, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
+import { IsizeWide, U8, U32, U64, UsizeWide, IntegerCrossing, F64, Bool, Str, Fmt, print, Vec, Option, Result, Tuple, Range, RefRecord, TryFromIntError, Discriminant, HashMap, BTreeMap, Iter, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { Arguments, Argument, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 34, 43);
 const panicSite1 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 37, 40);
@@ -321,18 +321,28 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(usize, &str)",
-		identity: "099fea17d9290e468395a673e2400f27"
+		identity: "099fea17d9290e468395a673e2400f27",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<bigint, string, RandomState>;
 	HashMap.insert(counts, value, "past");
 	HashMap.insert(counts, UsizeWide.sub(value, 1n, panicSite5), "at");
-	let keys: bigint[] = Iter.collectVec(Iter.copied(HashMap.keys(counts)));
+	let keys: bigint[] = Iter.collectVec(Iter.copied(HashMap.keys(counts)), void 0, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sortUnstable(keys, UsizeWide.PartialOrd, {
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "usize",
-		identity: "d126e484f7fef0ebcd0edc871c1a88c1"
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v13!: Arguments;
 	const args25: [Option<string>, bigint[]] = [HashMap.get(counts, value), keys] satisfies [Option<string>, bigint[]];
@@ -371,7 +381,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(usize, usize)",
-		identity: "ce3c4d08e54167fc7110ce89ed266335"
+		identity: "ce3c4d08e54167fc7110ce89ed266335",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v14!: Arguments;
 	const args27: [BTreeMap<bigint, bigint>] = [ordered] satisfies [BTreeMap<bigint, bigint>];
@@ -388,7 +399,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
-	let values: bigint[] = [value, 18446744073709551615n] satisfies bigint[];
+	let values: bigint[] = Vec.made([value, 18446744073709551615n] satisfies bigint[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "usize",
+		identity: "d126e484f7fef0ebcd0edc871c1a88c1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.push(values, 0n);
 	let v15!: Arguments;
 	const args29: [bigint, Option<bigint>] = [IntegerCrossing.wide(Vec.len(values)), Iter.max(Vec.iter(values), UsizeWide.Ord, RefRecord.sharedPartialOrd(UsizeWide.PartialOrd))] satisfies [bigint, Option<bigint>];

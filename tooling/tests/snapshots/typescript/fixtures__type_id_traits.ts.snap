@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U64, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Result, RefRecord, TypeId, Ordering, HashMap, HashSet, BTreeSet, Unwind, Iter, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
+import { U8, U64, Usize, Bool, Str, Fmt, Dyn, format, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Result, RefRecord, TypeId, Ordering, Discriminant, HashMap, HashSet, BTreeSet, Unwind, Iter, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, RandomState, SortLayout, FlattenIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/type_id_traits.rs", 105, 59);
 const panicSite1 = Location.at("fixtures/src/type_id_traits.rs", 115, 28);
@@ -112,7 +112,8 @@ function generic(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::vec::Vec<u8>",
-			identity: "1170589a7b94fe4d059064e89904929e"
+			identity: "1170589a7b94fe4d059064e89904929e",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), "1170589a7b94fe4d059064e89904929e"),
 		TypeId.PartialEq.eq(vectorIdentity<number>({
 			size: 24,
@@ -126,7 +127,8 @@ function generic(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::vec::Vec<u8>",
-			identity: "1170589a7b94fe4d059064e89904929e"
+			identity: "1170589a7b94fe4d059064e89904929e",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), "f06af62fb683f192917bc3adbe475ed7"),
 		TypeId.PartialEq.eq(bareIdentity<string>({
 			size: 4,
@@ -140,7 +142,8 @@ function generic(): undefined {
 			copy: true,
 			freeze: true,
 			name: "char",
-			identity: "e866b71937db8ff78d5e938f3bd33ce0"
+			identity: "e866b71937db8ff78d5e938f3bd33ce0",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), "e866b71937db8ff78d5e938f3bd33ce0"),
 		TypeId.PartialEq.eq(nestedIdentity<number>({
 			size: 24,
@@ -154,7 +157,8 @@ function generic(): undefined {
 			copy: false,
 			freeze: true,
 			name: "alloc::vec::Vec<core::option::Option<u16>>",
-			identity: "a09e7cfc3ae2b65bd72857f71af629e4"
+			identity: "a09e7cfc3ae2b65bd72857f71af629e4",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), "a09e7cfc3ae2b65bd72857f71af629e4"),
 		TypeId.PartialEq.eq(pairIdentity<number, string>({
 			size: 32,
@@ -168,7 +172,8 @@ function generic(): undefined {
 			copy: false,
 			freeze: true,
 			name: "(u8, core::option::Option<alloc::string::String>)",
-			identity: "67c5749552427549fdfe119358834959"
+			identity: "67c5749552427549fdfe119358834959",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), "67c5749552427549fdfe119358834959")
 	] satisfies [boolean, boolean, boolean, boolean, boolean];
 	const args2: Argument[] = [
@@ -256,7 +261,8 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<alloc::string::String>",
-		identity: "5e2f3541fc39a562f6698812257c0d46"
+		identity: "5e2f3541fc39a562f6698812257c0d46",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string];
 	const args4: Argument[] = [Fmt.arg(args3[0], TypeId.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
@@ -284,7 +290,8 @@ function generic(): undefined {
 		copy: false,
 		freeze: true,
 		name: "alloc::vec::Vec<core::option::Option<i64>>",
-		identity: "a3f12a051addbc7d97e70ef587ec5377"
+		identity: "a3f12a051addbc7d97e70ef587ec5377",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [string];
 	const args6: Argument[] = [Fmt.arg(args5[0], TypeId.Debug.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
@@ -331,7 +338,8 @@ function generic(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::boxed::Box<u8>",
-				identity: "6a813d43a02d18264074cce47c8a0ea3"
+				identity: "6a813d43a02d18264074cce47c8a0ea3",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), holdsBoxed<number>(boxed, {
 				size: 8,
 				align: 8,
@@ -344,7 +352,8 @@ function generic(): undefined {
 				copy: false,
 				freeze: true,
 				name: "alloc::boxed::Box<u16>",
-				identity: "4d8f8ec09775926433e9fc7ab5a8a3e3"
+				identity: "4d8f8ec09775926433e9fc7ab5a8a3e3",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies [boolean, boolean];
 			const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
 			v4 = Fmt.compose([
@@ -567,14 +576,23 @@ export function main(): undefined {
 		]);
 		print(v4);
 	}
-	let sorted: string[] = Vec.toVec(identities, TypeId.Clone);
+	let sorted: string[] = Vec.made(Vec.toVec(identities, TypeId.Clone), {
+		size: 16,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "core::any::TypeId",
+		identity: "46d8e83caf2f95ac9b20e7bbdcfc576d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sort(sorted, TypeId.PartialOrd, {
 		size: 16,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "core::any::TypeId",
-		identity: "46d8e83caf2f95ac9b20e7bbdcfc576d"
+		identity: "46d8e83caf2f95ac9b20e7bbdcfc576d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	loop3: for (const item3 of sorted) {
 		const identity3: string = item3;
@@ -651,7 +669,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::any::TypeId",
-		identity: "46d8e83caf2f95ac9b20e7bbdcfc576d"
+		identity: "46d8e83caf2f95ac9b20e7bbdcfc576d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v10!: Arguments;
 	const args17: [BTreeSet<string>] = [ordered] satisfies [BTreeSet<string>];
@@ -674,7 +693,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "core::any::TypeId",
-		identity: "46d8e83caf2f95ac9b20e7bbdcfc576d"
+		identity: "46d8e83caf2f95ac9b20e7bbdcfc576d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashSet<string, RandomState>;
 	loop5: for (const item5 of Iter.chain(Vec.iter(identities), identities, void 0, "coercible")) {
 		const identity4: string = item5;

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Bool, Str, Fmt, print, Vec, Cmp, unwinding, Option, Range, RefRecord, RangeFull, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Str, Fmt, print, Vec, Cmp, unwinding, Option, Range, RefRecord, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, SpliceIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/vec_slices.rs", 21, 9);
 const panicSite1 = Location.at("fixtures/src/vec_slices.rs", 25, 9);
@@ -68,7 +68,7 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 export function main(): undefined {
-	let points: Point[] = [
+	let points: Point[] = Vec.made([
 		{
 			x: 1,
 			y: 2
@@ -81,7 +81,15 @@ export function main(): undefined {
 			x: 3,
 			y: 9
 		} satisfies Point
-	] satisfies Point[];
+	] satisfies Point[], {
+		size: 8,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures::vec_slices::Point",
+		identity: "52909cc6e117fdaefce1c8b2b463bb24",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	loop: for (const item of Vec.iterMutObjects(points)) {
 		const point: Point = item;
 		point.x = I32.add(point.x, 10, panicSite0);
@@ -193,12 +201,20 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let numbers: number[] = [
+	let numbers: number[] = Vec.made([
 		5,
 		3,
 		8,
 		1
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	loop2: for (const item2 of Vec.iterMut(numbers)) {
 		const number_: Ref<number> = item2;
 		number_.v = I32.mul(number_.v, 2, panicSite2);
@@ -211,7 +227,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "i32",
-		identity: "a77070c6165673104bf2e9da707ee6e0"
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
 	const args13: [number[]] = [numbers] satisfies [number[]];
@@ -275,7 +292,15 @@ export function main(): undefined {
 	print(v10);
 	Vec.fill(numbers, 4, I32.Clone);
 	let v11!: Arguments;
-	const args21: [number[], number[]] = [numbers, Vec.repeat([1, 2] satisfies number[], 2, I32.Clone)] satisfies [number[], number[]];
+	const args21: [number[], number[]] = [numbers, Vec.made(Vec.repeat([1, 2] satisfies number[], 2, I32.Clone), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[], number[]];
 	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args21[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v11 = Fmt.compose([
 		"",
@@ -325,7 +350,15 @@ export function main(): undefined {
 		0,
 		0,
 		0
-	] satisfies number[]));
+	] satisfies number[]), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v13!: Arguments;
 	const args25: [number[], number[]] = [removed, numbers] satisfies [number[], number[]];
 	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args25[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -434,12 +467,26 @@ export function main(): undefined {
 			}
 		}
 	}
-	let noisy: Noisy[] = [
+	let noisy: Noisy[] = Vec.made([
 		held3,
 		s4,
 		s5,
 		s6
-	] satisfies Noisy[];
+	] satisfies Noisy[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::vec_slices::Noisy",
+		identity: "87701a3c6664ba070939777ea620a7a0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound9 = false;
 		try {
@@ -570,11 +617,25 @@ export function main(): undefined {
 							}
 						}
 					}
-					let more: Noisy[] = [
+					let more: Noisy[] = Vec.made([
 						held5,
 						s9,
 						s10
-					] satisfies Noisy[];
+					] satisfies Noisy[], {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: false,
+						freeze: true,
+						name: "fixtures::vec_slices::Noisy",
+						identity: "87701a3c6664ba070939777ea620a7a0",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
 					{
 						let unwound7 = false;
 						try {

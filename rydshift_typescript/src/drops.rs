@@ -224,7 +224,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let detail = match kind {
             UnsupportedMoveKind::Partial(_) => "a partial move",
             UnsupportedMoveKind::Place => "a move out of a place",
-            UnsupportedMoveKind::Temporary => return self.reject_temporary(expression),
+            UnsupportedMoveKind::Temporary => return false,
         };
         self.error(
             expression.span,
@@ -322,38 +322,6 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             vec![self.cleanup(body, finalizer)]
         }
-    }
-
-    pub(super) fn reject_temporary(&self, expression: &Expression) -> bool {
-        match self.drop_support(&expression.ty, &mut HashSet::new()) {
-            DropSupport::None => false,
-            DropSupport::Plain => {
-                self.error(
-                    expression.span,
-                    format!(
-                        "rydshift: a temporary of type `{}` is dropped here, and temporary drops are not generated yet",
-                        self.drop_type_name(&expression.ty)
-                    ),
-                );
-                true
-            }
-        }
-    }
-
-    pub(super) fn reject_borrowed_temporary(&self, place: &Expression) -> bool {
-        place.place_step().is_none()
-            && !matches!(place.kind, ExpressionKind::Temporary { .. })
-            && self.reject_temporary(place)
-    }
-
-    /// Rejects a statement whose value has drop glue and is not held for its drop.
-    pub(super) fn reject_discarded(&self, expression: &Expression) -> bool {
-        let value = if let ExpressionKind::Scope { value, .. } = &expression.kind {
-            value.as_ref()
-        } else {
-            expression
-        };
-        !matches!(value.kind, ExpressionKind::Temporary { .. }) && self.reject_temporary(expression)
     }
 }
 

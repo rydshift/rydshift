@@ -47,10 +47,10 @@ export function stableSort<T>(
   // sort asks for, and otherwise what it asks for.
   const allocation = Math.max(
     length - Math.floor(length / 2),
-    Math.min(length, Math.floor(MAX_FULL_ALLOC_BYTES / layout.size)),
+    Math.min(length, Math.floor(MAX_FULL_ALLOC_BYTES / Number(layout.size))),
     SMALL_SORT_GENERAL_SCRATCH_LENGTH,
   );
-  const stack = Math.floor(STACK_SCRATCH_BYTES / layout.size);
+  const stack = Math.floor(STACK_SCRATCH_BYTES / Number(layout.size));
   const scratch = new Array<T>(stack >= allocation ? stack : allocation);
   const eager = length <= stableSmallSort(layout).threshold * 2;
   driftSort(values, start, length, scratch, eager, isLess, layout);

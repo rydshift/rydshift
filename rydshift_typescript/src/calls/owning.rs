@@ -10,11 +10,12 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
-use super::super::runtime::RuntimeValue;
 use super::super::runtime::fmt::FmtMethod;
 use super::super::runtime::ordering::TraitMethod;
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::vec::VecMethod;
+use super::super::runtime::{RuntimeValue, StrMethod};
+use super::string_objects::{Specialization, specializes_to_string};
 
 impl<'a> TsCodegen<'_, 'a> {
     /// A call of `to_string`: written out for the standard library's impl, which writes the
@@ -121,7 +122,42 @@ impl<'a> TsCodegen<'_, 'a> {
             self.error(span, "rydshift: ToString without its Display impl");
             return None;
         };
+        if self.holds_string_objects() {
+            return Some(self.object_text(value, proof, formatter, span));
+        }
         Some(self.fmt_call(FmtMethod::Display, vec![value, formatter]))
+    }
+
+    /// `to_string` of `value` into a `String` held as an object. The standard library
+    /// specializes it by the type: the text of a `str`, a `String` or a `Cow<str>`, a `char`'s
+    /// and a `bool`'s, an integer's digits in room for any of its values; a reference to any
+    /// of them but text, and every other type, writes through its `Display` from no room.
+    fn object_text(
+        &self,
+        value: JsExpression<'a>,
+        proof: &Proof,
+        formatter: JsExpression<'a>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let self_ty = &proof.trait_ref.self_ty;
+        let specialized = specializes_to_string(self_ty);
+        let display = proof.nested.iter().find(|nested| {
+            nested.trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Display))
+        });
+        let record = match (specialized, display) {
+            (Specialization::Possible, Some(display)) => self.fmt_record_for_bound(display, span),
+            (Specialization::Possible | Specialization::None, _) => None,
+        };
+        match record {
+            Some(record) => self.js.call(
+                self.runtime_member(RuntimeValue::RustString, FmtMethod::ToString.as_str()),
+                [value, record],
+            ),
+            None => self.js.call(
+                self.runtime_member(RuntimeValue::RustString, FmtMethod::Display.as_str()),
+                [value, formatter],
+            ),
+        }
     }
 
     /// An owned value made from `value`, a borrow of the impl's `Self`: a string is its text,
@@ -133,6 +169,12 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let self_ty = &proof.trait_ref.self_ty;
+        if *self_ty == Type::Str && self.holds_string_objects() {
+            return Some(self.js.call(
+                self.runtime_member(RuntimeValue::RustString, StrMethod::From.as_str()),
+                [value],
+            ));
+        }
         if *self_ty == Type::Str {
             return Some(value);
         }

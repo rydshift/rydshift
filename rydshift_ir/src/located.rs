@@ -80,6 +80,7 @@ pub fn reached(item: &CallItem) -> Reached {
             | StdItem::Future(_)
             | StdItem::Hint(_)
             | StdItem::Iter(_)
+            | StdItem::Io(_)
             | StdItem::Mem(_)
             | StdItem::Num(_)
             | StdItem::OptionResult(_)

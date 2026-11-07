@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, F64, Bool, Char, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, unwinding, Option, Tuple, RefRecord, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, F64, Bool, Char, Str, Fmt, Formatter, Dyn, format, print, Vec, Cmp, unwinding, Option, Tuple, RefRecord, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, OrderingType, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/generic_items.rs", 42, 22);
 const panicSite1 = Location.at("fixtures/src/generic_items.rs", 68, 21);
@@ -383,7 +383,7 @@ function widest<
 	return U32.max(DOUBLE_WIDTH<T>(dictionary2, drop0), DOUBLE_WIDTH<U>(dictionary3, drop1));
 }
 export function EMPTY<T>(layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
-	return Vec.new() satisfies T[];
+	return Vec.made(Vec.new(), layout0) satisfies T[];
 }
 export function FILLED(N: number): number[] {
 	const repeat: number = 7;
@@ -644,7 +644,15 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [twice<number[]>([1, 2] satisfies number[], Vec.Debug(I32.Debug), Vec.Clone(I32.Clone))] satisfies [string];
+	const args3: [string] = [twice<number[]>(Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.Debug(I32.Debug), Vec.Clone(I32.Clone))] satisfies [string];
 	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -659,11 +667,19 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number] = [total(Vec.intoIter([
+	const args5: [number] = [total(Vec.intoIter(Vec.made([
 		1,
 		2,
 		250
-	] satisfies number[], void 0, "positional"), {
+	] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), {
 		next: (iterator: ArrayIter<number>) => {
 			return Iter.next(iterator);
 		},
@@ -836,7 +852,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25"
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const second: number[] = EMPTY<number>({
 		size: 1,
@@ -844,7 +861,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "u8",
-		identity: "cfb1622e7734f8af272d8d182905dc25"
+		identity: "cfb1622e7734f8af272d8d182905dc25",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.push(first, 1);
 	let v8!: Arguments;

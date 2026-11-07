@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, F64, Bool, Str, Fmt, format, print, Vec, Location } from "@rydshift/mirror";
+import { I32, U8, F64, Bool, Str, Fmt, format, print, Vec, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/simple_functions.rs", 2, 5);
 export function addTwoNumbers(firstNumber: number, secondNumber: number): number {
@@ -52,7 +52,21 @@ export function validateEmailFormat(emailAddress: string): boolean {
 	return hasAtSymbol && hasDot;
 }
 export function processListItems(inputList: string[]): string[] {
-	let processedItems: string[] = Vec.new() satisfies string[];
+	let processedItems: string[] = Vec.made(Vec.new(), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies string[];
 	loop: for (const item of inputList) {
 		const currentItem: string = item;
 		const trimmedItem: string = Fmt.display(Str.trim(currentItem), Str.Display.fmt);
@@ -179,11 +193,25 @@ export function main(): undefined {
 		print(v6);
 	}
 	let v7!: Arguments;
-	const args13: [string[]] = [processListItems([
+	const args13: [string[]] = [processListItems(Vec.made([
 		Fmt.display(" first ", Str.Display.fmt),
 		Fmt.display(" ", Str.Display.fmt),
 		Fmt.display("second", Str.Display.fmt)
-	] satisfies string[])] satisfies [string[]];
+	] satisfies string[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [string[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["process_list_items(...) = ", "\n"], args14, [{
 		arg: 0,
@@ -198,7 +226,21 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [string[]] = [processListItems(Vec.new() satisfies string[])] satisfies [string[]];
+	const args15: [string[]] = [processListItems(Vec.made(Vec.new(), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies string[])] satisfies [string[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["process_list_items(empty) = ", "\n"], args16, [{
 		arg: 0,

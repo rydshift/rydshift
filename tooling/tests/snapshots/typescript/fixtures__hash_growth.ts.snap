@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, Bool, Str, Fmt, Closure, print, Vec, Cmp, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
+import { U8, U32, Usize, Bool, Str, Fmt, Closure, print, Vec, Cmp, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError, Entry, Hasher, Remade } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/hash_growth.rs", 20, 9);
 const panicSite1 = Location.at("fixtures/src/hash_growth.rs", 23, 13);
@@ -134,12 +134,12 @@ export function eq(self: Key, other: Key): boolean {
 export const impl1 = { eq: (arg0: Key, arg1: Key) => {
 	return eq(arg0, arg1);
 } };
-export function hash<H>(self: Key, state: Hasher, drop0?: (value: H) => void): undefined {
+export function hash<H>(self: Key, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	hashed();
 	U32.Hash.hash(self.key, state);
 	return;
 }
-export const impl3 = { hash: <H>(arg0: Key, arg1: Hasher, drop0?: (value: H) => void): undefined => {
+export const impl3 = { hash: <H>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
 export function drop(self: Key): undefined {
@@ -194,12 +194,12 @@ export const impl7 = { eq: (arg0: Tiny, arg1: Tiny) => {
 export function assertFieldsAreEq(self: Tiny): undefined {
 	return;
 }
-export function hash2<H>(self: Tiny, state: Hasher, drop0?: (value: H) => void): undefined {
+export function hash2<H>(self: Tiny, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	hashed();
 	U8.Hash.hash(self[0], state);
 	return;
 }
-export const impl9 = { hash: <H>(arg0: Tiny, arg1: Hasher, drop0?: (value: H) => void): undefined => {
+export const impl9 = { hash: <H>(arg0: Tiny, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash2(arg0, arg1, drop0);
 } };
 type Value = {
@@ -313,14 +313,23 @@ function counted<Parameter0 extends () => undefined>(label: string, run: Paramet
 function sorted(map: HashMap<Key, Value, RandomState>): number[] {
 	let keys: number[] = Iter.collectVec(Iter.map(HashMap.keys(map), (key: Key): number => {
 		return key.key;
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	Vec.sortUnstable(keys, U32.PartialOrd, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
 		name: "u32",
-		identity: "79f19461b401588885a89e43144b08f1"
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return keys;
 }
@@ -332,7 +341,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
-		identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
+		identity: "d4f9dceb39e9455df2c3cd026dc2a3c4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
 	{
 		let unwound34 = false;
@@ -642,7 +652,8 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
-					identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
+					identity: "d4f9dceb39e9455df2c3cd026dc2a3c4",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
 				{
 					let unwound13 = false;
@@ -860,7 +871,8 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
-					identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
+					identity: "d4f9dceb39e9455df2c3cd026dc2a3c4",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
 				{
 					let unwound16 = false;
@@ -975,7 +987,8 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
-					identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
+					identity: "d4f9dceb39e9455df2c3cd026dc2a3c4",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
 				{
 					let unwound19 = false;
@@ -1101,7 +1114,8 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
-					identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
+					identity: "d4f9dceb39e9455df2c3cd026dc2a3c4",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE, {
 					key: dropGlue0,
 					value: dropGlue1
@@ -1159,7 +1173,8 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures::hash_growth::Tiny",
-					identity: "4719f858932b17c6e43c45a142670df9"
+					identity: "4719f858932b17c6e43c45a142670df9",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE) satisfies HashSet<Tiny, RandomState>;
 				loop10: for (const item10 of Range.new(0, 40)) {
 					const byte: number = item10;
@@ -1191,7 +1206,8 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures::hash_growth::Tiny",
-					identity: "4719f858932b17c6e43c45a142670df9"
+					identity: "4719f858932b17c6e43c45a142670df9",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
 				const right: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new(0, 60), (argument0) => {
 					return { 0: argument0 };
@@ -1201,7 +1217,8 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures::hash_growth::Tiny",
-					identity: "4719f858932b17c6e43c45a142670df9"
+					identity: "4719f858932b17c6e43c45a142670df9",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
 				const apart: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new(100, 110), (argument0) => {
 					return { 0: argument0 };
@@ -1211,7 +1228,8 @@ export function main(): undefined {
 					copy: false,
 					freeze: true,
 					name: "fixtures::hash_growth::Tiny",
-					identity: "4719f858932b17c6e43c45a142670df9"
+					identity: "4719f858932b17c6e43c45a142670df9",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
 				let v8!: Arguments;
 				const args15: [number, number] = [Iter.count(HashSet.union(left, right), void 0, panicSite6), Iter.count(HashSet.intersection(left, right), void 0, panicSite7)] satisfies [number, number];
@@ -1279,7 +1297,8 @@ export function main(): undefined {
 				copy: false,
 				freeze: true,
 				name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
-				identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
+				identity: "d4f9dceb39e9455df2c3cd026dc2a3c4",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
 			{
 				let unwound33 = false;
@@ -1656,7 +1675,8 @@ export function panicCaseHashPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
-		identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
+		identity: "d4f9dceb39e9455df2c3cd026dc2a3c4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
 	{
 		let unwound5 = false;
@@ -1790,7 +1810,8 @@ export function panicCaseRehashPanics(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
-		identity: "d4f9dceb39e9455df2c3cd026dc2a3c4"
+		identity: "d4f9dceb39e9455df2c3cd026dc2a3c4",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
 	{
 		let unwound5 = false;

@@ -136,6 +136,9 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             operands.push(record);
         }
+        if function == CellFunction::CellSet {
+            operands.extend(held.and_then(|held| self.drop_function(held)));
+        }
         js.call(self.runtime_member(namespace, member.as_str()), operands)
     }
 

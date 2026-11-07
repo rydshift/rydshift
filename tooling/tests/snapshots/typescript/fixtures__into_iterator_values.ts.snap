@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Usize, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Tuple, Range, deref, HashMap, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Tuple, Range, deref, Discriminant, HashMap, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter, MapIter, ChainIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/into_iterator_values.rs", 63, 18);
 const panicSite1 = Location.at("fixtures/src/into_iterator_values.rs", 63, 9);
@@ -231,7 +231,15 @@ function gathered<
 					}
 				}
 			}
-			return Iter.collectVec(Iter.map(Iter.fromRecord(held, dictionary1.intoIter_0, dictionary1.IntoIter_drop), s));
+			return Iter.collectVec(Iter.map(Iter.fromRecord(held, dictionary1.intoIter_0, dictionary1.IntoIter_drop), s), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -278,7 +286,15 @@ function appended<
 			const s: ArrayIter<number> = Vec.intoIter([0] satisfies number[], void 0, "positional");
 			live = false;
 			const iterable = dictionary1;
-			return Iter.collectVec(Iter.chain(s, Iter.fromRecord(iterable.intoIter(values), iterable.intoIter_0, iterable.IntoIter_drop)));
+			return Iter.collectVec(Iter.chain(s, Iter.fromRecord(iterable.intoIter(values), iterable.intoIter_0, iterable.IntoIter_drop)), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -495,10 +511,26 @@ function louds<
 	}
 }
 function extended(): undefined {
-	let values: number[] = [0] satisfies number[];
+	let values: number[] = Vec.made([0] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const s: number[] = values;
 	const iterable = impl3;
-	Vec.extend(s, Iter.fromRecord(iterable.intoIter({ books: [1, 2] satisfies number[] } satisfies Shelf), iterable.intoIter_0, iterable.IntoIter_drop));
+	Vec.extend(s, Iter.fromRecord(iterable.intoIter({ books: Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Shelf), iterable.intoIter_0, iterable.IntoIter_drop));
 	const s2: number[] = values;
 	const iterable2 = {
 		intoIter: (value: Countdown) => {
@@ -527,7 +559,15 @@ function extended(): undefined {
 	let set: BTreeSet<number> = BTreeSet.new(U32.Ord) satisfies BTreeSet<number>;
 	const s3: BTreeSet<number> = set;
 	const iterable3 = impl3;
-	BTreeSet.extend(s3, Iter.fromRecord(iterable3.intoIter({ books: [5, 3] satisfies number[] } satisfies Shelf), iterable3.intoIter_0, iterable3.IntoIter_drop));
+	BTreeSet.extend(s3, Iter.fromRecord(iterable3.intoIter({ books: Vec.made([5, 3] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Shelf), iterable3.intoIter_0, iterable3.IntoIter_drop));
 	let v2!: Arguments;
 	const args3: [BTreeSet<number>] = [set] satisfies [BTreeSet<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], BTreeSet.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -543,7 +583,15 @@ function extended(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let deque: VecDeque<number> = VecDeque.new() satisfies VecDeque<number>;
+	let deque: VecDeque<number> = VecDeque.new({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies VecDeque<number>;
 	const s4: VecDeque<number> = deque;
 	const iterable4 = {
 		intoIter: (value: Countdown) => {
@@ -570,7 +618,23 @@ function extended(): undefined {
 	}]);
 	print(v3);
 	const iterable5 = impl3;
-	const collected: number[] = Iter.collectVec(Iter.fromRecord(iterable5.intoIter({ books: [7, 8] satisfies number[] } satisfies Shelf), iterable5.intoIter_0, iterable5.IntoIter_drop));
+	const collected: number[] = Iter.collectVec(Iter.fromRecord(iterable5.intoIter({ books: Vec.made([7, 8] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Shelf), iterable5.intoIter_0, iterable5.IntoIter_drop), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v4!: Arguments;
 	const args7: [number[]] = [collected] satisfies [number[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -596,7 +660,8 @@ function extended(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",
-		identity: "92de6572f8073b9fca574f34de45756d"
+		identity: "92de6572f8073b9fca574f34de45756d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v5!: Arguments;
 	const args9: [number] = [HashMap.len(map)] satisfies [number];
@@ -618,7 +683,15 @@ function extended(): undefined {
 export function main(): undefined {
 	extended();
 	let v!: Arguments;
-	const args: [number] = [looped({ books: [1, 2] satisfies number[] } satisfies Shelf, impl3)] satisfies [number];
+	const args: [number] = [looped({ books: Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Shelf, impl3)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -633,7 +706,15 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number] = [looped([3, 4] satisfies number[], {
+	const args3: [number] = [looped(Vec.made([3, 4] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), {
 		intoIter: (value: number[]) => {
 			return Vec.intoIter(value, void 0, "positional");
 		},
@@ -763,11 +844,19 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [number[]] = [gathered({ books: [
+	const args13: [number[]] = [gathered({ books: Vec.made([
 		1,
 		2,
 		3
-	] satisfies number[] } satisfies Shelf, impl3)] satisfies [number[]];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Shelf, impl3)] satisfies [number[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -782,7 +871,15 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [number[]] = [gathered([4, 5] satisfies number[], {
+	const args15: [number[]] = [gathered(Vec.made([4, 5] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), {
 		intoIter: (value: number[]) => {
 			return Vec.intoIter(value, void 0, "positional");
 		},
@@ -836,7 +933,8 @@ export function main(): undefined {
 		copy: true,
 		freeze: true,
 		name: "(u32, u32)",
-		identity: "92de6572f8073b9fca574f34de45756d"
+		identity: "92de6572f8073b9fca574f34de45756d",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v10!: Arguments;
 	const args19: [number[]] = [gathered(Iter.copied(BTreeMap.values(map)), {
@@ -866,7 +964,15 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [number[]] = [appended({ books: [7, 8] satisfies number[] } satisfies Shelf, impl3)] satisfies [number[]];
+	const args21: [number[]] = [appended({ books: Vec.made([7, 8] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Shelf, impl3)] satisfies [number[]];
 	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["", "\n"], args22, [{
 		arg: 0,
@@ -908,7 +1014,15 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [Option<number>] = [firstOf({ books: [9] satisfies number[] } satisfies Shelf, impl3)] satisfies [Option<number>];
+	const args25: [Option<number>] = [firstOf({ books: Vec.made([9] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Shelf, impl3)] satisfies [Option<number>];
 	const args26: Argument[] = [Fmt.arg(args25[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["", "\n"], args26, [{
 		arg: 0,
@@ -923,7 +1037,21 @@ export function main(): undefined {
 	}]);
 	print(v13);
 	let v14!: Arguments;
-	const args27: [Option<string>] = [firstOf(["a", "b"] satisfies string[], {
+	const args27: [Option<string>] = [firstOf(Vec.made(["a", "b"] satisfies string[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "24c161f26c70c1f1b9f602dc5fe9f65c",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), {
 		intoIter: (value: string[]) => {
 			return Vec.intoIter(value, void 0, "positional");
 		},
@@ -952,7 +1080,23 @@ export function main(): undefined {
 	let v15!: Arguments;
 	const s: Range<number> = Range.new(0, 2);
 	const iterable = impl3;
-	const args29: [number[]] = [Iter.collectVec(Iter.chain(s, Iter.fromRecord(iterable.intoIter({ books: [5] satisfies number[] } satisfies Shelf), iterable.intoIter_0, iterable.IntoIter_drop)))] satisfies [number[]];
+	const args29: [number[]] = [Iter.collectVec(Iter.chain(s, Iter.fromRecord(iterable.intoIter({ books: Vec.made([5] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Shelf), iterable.intoIter_0, iterable.IntoIter_drop)), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
 	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["", "\n"], args30, [{
 		arg: 0,
@@ -969,7 +1113,23 @@ export function main(): undefined {
 	let v16!: Arguments;
 	const s2: Range<number> = Range.new(0, 9);
 	const iterable2 = impl3;
-	const args31: [[number, number][]] = [Iter.collectVec(Iter.zip(s2, Iter.fromRecord(iterable2.intoIter({ books: [5, 6] satisfies number[] } satisfies Shelf), iterable2.intoIter_0, iterable2.IntoIter_drop)))] satisfies [[number, number][]];
+	const args31: [[number, number][]] = [Iter.collectVec(Iter.zip(s2, Iter.fromRecord(iterable2.intoIter({ books: Vec.made([5, 6] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Shelf), iterable2.intoIter_0, iterable2.IntoIter_drop)), void 0, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(i32, u32)",
+		identity: "a720790d53fc65bc6a257c1fd1f7636a",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number, number][]];
 	const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, U32.Debug])).fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["", "\n"], args32, [{
 		arg: 0,
@@ -985,10 +1145,26 @@ export function main(): undefined {
 	print(v16);
 	const iterable3 = impl3;
 	const shelves: number[] = Iter.collectVec(Iter.flatMapInto<number, Shelf, number>(Range.new(1, 3), (count: number): Shelf => {
-		return { books: Iter.collectVec(Range.new(0, count)) } satisfies Shelf;
+		return { books: Iter.collectVec(Range.new(0, count), void 0, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "79f19461b401588885a89e43144b08f1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) } satisfies Shelf;
 	}, "keeps", (value: Shelf) => {
 		return Iter.fromRecord(iterable3.intoIter(value), iterable3.intoIter_0, iterable3.IntoIter_drop);
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v17!: Arguments;
 	const args33: [number[]] = [shelves] satisfies [number[]];
 	const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -1005,9 +1181,47 @@ export function main(): undefined {
 	}]);
 	print(v17);
 	const iterable4 = impl3;
-	const nested: number[] = Iter.collectVec(Iter.flattenInto<Shelf, number>(Vec.intoIter([{ books: [1] satisfies number[] } satisfies Shelf, { books: [2, 3] satisfies number[] } satisfies Shelf] satisfies Shelf[]), "keeps", (value: Shelf) => {
+	const nested: number[] = Iter.collectVec(Iter.flattenInto<Shelf, number>(Vec.intoIter(Vec.made([{ books: Vec.made([1] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Shelf, { books: Vec.made([2, 3] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Shelf] satisfies Shelf[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::into_iterator_values::Shelf",
+		identity: "3dd06b853e8fcb9aa2306088d1c9f0eb",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), "keeps", (value: Shelf) => {
 		return Iter.fromRecord(iterable4.intoIter(value), iterable4.intoIter_0, iterable4.IntoIter_drop);
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v18!: Arguments;
 	const args35: [number[]] = [nested] satisfies [number[]];
 	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -1025,11 +1239,19 @@ export function main(): undefined {
 	print(v18);
 	const s3: Range<number> = Range.new(1, 3);
 	const iterable5 = impl3;
-	let partly: ChainIter<number> = Iter.chain(s3, Iter.fromRecord(iterable5.intoIter({ books: [
+	let partly: ChainIter<number> = Iter.chain(s3, Iter.fromRecord(iterable5.intoIter({ books: Vec.made([
 		4,
 		5,
 		6
-	] satisfies number[] } satisfies Shelf), iterable5.intoIter_0, iterable5.IntoIter_drop));
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Shelf), iterable5.intoIter_0, iterable5.IntoIter_drop));
 	let live = true;
 	{
 		let unwound6 = false;
@@ -1103,11 +1325,19 @@ export function main(): undefined {
 					}
 				}
 			}
-			const args39: [number] = [louds([
+			const args39: [number] = [louds(Vec.made([
 				held2,
 				s5,
 				s6
 			] satisfies Loud[], {
+				size: 4,
+				align: 4,
+				copy: false,
+				freeze: true,
+				name: "fixtures::into_iterator_values::Loud",
+				identity: "5661c1d6896fb850bbd31edd5c896f6d",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}), {
 				intoIter: (value: Loud[]) => {
 					return Vec.intoIter(value, dropGlue1);
 				},
@@ -1225,7 +1455,15 @@ export function main(): undefined {
 			}]);
 			print(v21);
 			let v22!: Arguments;
-			const held5: Books = intoIter({ books: [1, 2] satisfies number[] } satisfies Shelf);
+			const held5: Books = intoIter({ books: Vec.made([1, 2] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "79f19461b401588885a89e43144b08f1",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) } satisfies Shelf);
 			let s11!: number[];
 			let live6 = true;
 			{
@@ -1301,7 +1539,15 @@ export function drop_3(self: Failing): undefined {
 	return;
 }
 export function panicCaseExtendPanics(): undefined {
-	let values: number[] = [0] satisfies number[];
+	let values: number[] = Vec.made([0] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "79f19461b401588885a89e43144b08f1",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const s: number[] = values;
 	const iterable = {
 		intoIter: (value: Failing) => {

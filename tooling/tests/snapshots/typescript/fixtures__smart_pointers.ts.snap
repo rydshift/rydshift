@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Bool, Str, Fmt, Formatter, print, Vec, panicLiteral, unwinding, Option, Tuple, RangeInclusive, Range, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Str, Fmt, Formatter, print, Vec, panicLiteral, unwinding, Option, Tuple, RangeInclusive, Range, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/smart_pointers.rs", 13, 40);
 const panicSite1 = Location.at("fixtures/src/smart_pointers.rs", 29, 39);
@@ -658,7 +658,15 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v9);
-					const borrowed: RefCell<number[]> = RefCell.new([1, 2] satisfies number[]);
+					const borrowed: RefCell<number[]> = RefCell.new(Vec.made([1, 2] satisfies number[], {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "i32",
+						identity: "a77070c6165673104bf2e9da707ee6e0",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}));
 					let tmp!: BorrowRef<number[]> | undefined;
 					{
 						let unwound = false;
@@ -787,11 +795,19 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v13);
-					const vector: Rc<number[]> = Rc.new([
+					const vector: Rc<number[]> = Rc.new(Vec.made([
 						1,
 						2,
 						3
-					] satisfies number[]);
+					] satisfies number[], {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "i32",
+						identity: "a77070c6165673104bf2e9da707ee6e0",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}));
 					{
 						let unwound4 = false;
 						try {

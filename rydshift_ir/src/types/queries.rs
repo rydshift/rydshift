@@ -238,6 +238,7 @@ impl Type {
             | StdType::Atomic
             | StdType::AtomicOrdering
             | StdType::IoError
+            | StdType::IoErrorKind
             | StdType::AccessError
             | StdType::PanicHookInfo
             | StdType::PanicLocation => 0,

@@ -19,6 +19,7 @@ mod hash_drops;
 mod hash_entries;
 mod hash_maps;
 pub(crate) mod indexing;
+mod io;
 mod iterators;
 mod joins;
 mod lending;
@@ -249,6 +250,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.vec_call(function, call, arguments, &expression.ty, span, out)
             }
             StdItem::Iter(function) => self.iter_call(function, call, arguments, expression, out),
+            StdItem::Io(function) => self.io_call(function, call, arguments, span, out),
             StdItem::OptionResult(function) => {
                 self.option_result_call(function, call, arguments, &expression.ty, span, out)
             }

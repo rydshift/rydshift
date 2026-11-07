@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, F64, Str, Fmt, Dyn, Closure, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Result, Tuple, ref, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { I32, U8, Usize, F64, Str, Fmt, Dyn, Closure, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Result, Tuple, ref, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Discriminant, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, Formatter, FmtError, Poll, FilterIter, Remade } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/ultra_complex.rs", 7, 10);
 const panicSite1 = Location.at("fixtures/src/ultra_complex.rs", 143, 9);
@@ -559,7 +559,21 @@ export function toOutput2<T>(self: T[], dictionary1: {
 		}]);
 		v2 = format(v3);
 		return v2;
-	})), ", ");
+	}), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), ", ");
 }
 export function impl4<T>(dictionary1: {
 	readonly fmt: (value: T, formatter: Formatter) => unknown;
@@ -1059,7 +1073,15 @@ function parseAndSum(xs: string[]): Result<number, string> {
 		return Result.mapErr(I32.fromStr(s), (e: ParseIntError): string => {
 			return Fmt.display(e, ParseIntError.Display.fmt);
 		});
-	})), (nums: number[]): number => {
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), (nums: number[]): number => {
 		return Iter.sum(Iter.map(Vec.iter(nums), (x: number): number => {
 			return I32.mul(x, 2, panicSite14);
 		}), I32);
@@ -1073,7 +1095,15 @@ function inferenceFun(): undefined {
 	] satisfies number[];
 	Iter.collectVec(Iter.map(Vec.iter(v), (x: number): number => {
 		return I32.mul(x, 2, panicSite15);
-	}));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	const s: string = "42";
 	const _n: number = Result.unwrap(I32.fromStr(s), ParseIntError.Debug, panicSite16);
 	return;
@@ -1278,11 +1308,19 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const nums: number[] = [
+	const nums: number[] = Vec.made([
 		10,
 		20,
 		30
-	] satisfies number[];
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let v4!: Arguments;
 	const args7: [string] = [toOutput2<number>(nums, I32.Display)] satisfies [string];
 	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
@@ -1427,7 +1465,7 @@ export function main(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
-	}>[] = [held, s] satisfies Dyn<{
+	}>[] = Vec.made([held, s] satisfies Dyn<{
 		"area"(arg0: unknown): number;
 	} & {
 		readonly Shape: {
@@ -1438,7 +1476,21 @@ export function main(): undefined {
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
-	}>[];
+	}>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::boxed::Box<dyn fixtures::ultra_complex::Shape>",
+		identity: "d48e550c448a7dd98c56aabd305182af",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	{
 		let unwound6 = false;
 		try {
@@ -1497,7 +1549,21 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v9);
-							const log: Rc<RefCell<string[]>> = Rc.new(RefCell.new(Vec.new() satisfies string[]));
+							const log: Rc<RefCell<string[]>> = Rc.new(RefCell.new(Vec.made(Vec.new(), {
+								size: 24,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 0n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								name: "alloc::string::String",
+								identity: "90c70f3e06d18d6052b04a255d7175ff",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}) satisfies string[]));
 							{
 								let unwound3 = false;
 								try {
@@ -1557,12 +1623,20 @@ export function main(): undefined {
 									}]);
 									print(v11);
 									let v12!: Arguments;
-									const args23: [number] = [blockOn(asyncChain([
+									const args23: [number] = [blockOn(asyncChain(Vec.made([
 										1,
 										2,
 										3,
 										4
-									] satisfies number[]), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+									] satisfies number[], {
+										size: 4,
+										align: 4,
+										copy: true,
+										freeze: true,
+										name: "i32",
+										identity: "a77070c6165673104bf2e9da707ee6e0",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									})), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
 										return Future.Future.poll(value, deref(right), at);
 									} })] satisfies [number];
 									const args24: Argument[] = [Fmt.arg(args23[0], I32.Debug.fmt)] satisfies Argument[];
@@ -1797,19 +1871,55 @@ export function main(): undefined {
 										debugHex: null
 									}]);
 									print(v25);
-									const strs: string[] = [
+									const strs: string[] = Vec.made([
 										Fmt.display("hi", Str.Display.fmt),
 										Fmt.display("hello", Str.Display.fmt),
 										Fmt.display("rust", Str.Display.fmt)
-									] satisfies string[];
-									const ints: number[] = [
+									] satisfies string[], {
+										size: 24,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 0n,
+											end: 9223372036854775807n
+										},
+										copy: false,
+										freeze: true,
+										name: "alloc::string::String",
+										identity: "90c70f3e06d18d6052b04a255d7175ff",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									});
+									const ints: number[] = Vec.made([
 										1,
 										22,
 										333,
 										4444
-									] satisfies number[];
+									] satisfies number[], {
+										size: 4,
+										align: 4,
+										copy: true,
+										freeze: true,
+										name: "i32",
+										identity: "a77070c6165673104bf2e9da707ee6e0",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									});
 									let v31!: Arguments;
-									const args43: [string[]] = [Iter.collectVec(evenLenStrings(strs))] satisfies [string[]];
+									const args43: [string[]] = [Iter.collectVec(evenLenStrings(strs), void 0, {
+										size: 24,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 0n,
+											end: 9223372036854775807n
+										},
+										copy: false,
+										freeze: true,
+										name: "alloc::string::String",
+										identity: "90c70f3e06d18d6052b04a255d7175ff",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									})] satisfies [string[]];
 									const args44: Argument[] = [Fmt.arg(args43[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 									v31 = Fmt.compose(["even_len_strings: ", "\n"], args44, [{
 										arg: 0,
@@ -1824,7 +1934,15 @@ export function main(): undefined {
 									}]);
 									print(v31);
 									let v32!: Arguments;
-									const args45: [number[]] = [Iter.collectVec(evenLenInts(ints))] satisfies [number[]];
+									const args45: [number[]] = [Iter.collectVec(evenLenInts(ints), void 0, {
+										size: 4,
+										align: 4,
+										copy: true,
+										freeze: true,
+										name: "i32",
+										identity: "a77070c6165673104bf2e9da707ee6e0",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									})] satisfies [number[]];
 									const args46: Argument[] = [Fmt.arg(args45[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 									v32 = Fmt.compose(["even_len_ints: ", "\n"], args46, [{
 										arg: 0,

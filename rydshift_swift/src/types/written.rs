@@ -3,7 +3,6 @@
 use crate::SwiftCodegen;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::Type as SwiftType;
-use rydshift_ir::adt::AdtKind;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostType;
 use rydshift_ir::std_item::fmt::FmtTrait;
@@ -145,6 +144,7 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::ParseCharError, _) => Runtime::ParseCharError.ty(Vec::new()),
             Type::Std(StdType::CharTryFromError, _) => Runtime::CharTryFromError.ty(Vec::new()),
             Type::Std(StdType::Ordering, _) => Runtime::Ordering.ty(Vec::new()),
+            Type::Std(StdType::IoErrorKind, _) => SwiftType::named("Swift", &["String"]),
             Type::Std(StdType::Duration, _) => Runtime::RustDuration.ty(Vec::new()),
             Type::Std(StdType::TypeId, _) => Runtime::TypeId.ty(Vec::new()),
             Type::Std(StdType::Rc, arguments) => Runtime::Rc.ty(self.swift_types(arguments, span)?),
@@ -235,22 +235,7 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Alignment, _) => Runtime::Alignment.ty(Vec::new()),
             Type::Std(StdType::Utf8Error, _) => Runtime::Utf8Error.ty(Vec::new()),
             Type::Std(StdType::FromUtf8Error, _) => Runtime::FromUtf8Error.ty(Vec::new()),
-            // A discriminant holds the enum's, of the type its `repr` names.
-            Type::Std(StdType::Discriminant, arguments) => {
-                let Some(fields) = (match arguments.as_slice() {
-                    [Type::Adt(symbol, _)] => self
-                        .context
-                        .index
-                        .adt(*symbol)
-                        .and_then(|adt| adt.fields())
-                        .filter(|fields| fields.kind == AdtKind::Enum),
-                    _ => None,
-                }) else {
-                    return self
-                        .unsupported(span, "a discriminant of other than an enum of the crate's");
-                };
-                Runtime::Discriminant.ty(vec![integer(fields.discriminant)])
-            }
+            Type::Std(StdType::Discriminant, _) => Runtime::Discriminant.ty(Vec::new()),
             Type::Std(StdType::Reverse, arguments) => {
                 Runtime::Reverse.ty(self.swift_types(arguments, span)?)
             }

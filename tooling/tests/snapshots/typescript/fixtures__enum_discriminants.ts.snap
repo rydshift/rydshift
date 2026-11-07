@@ -2,10 +2,13 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I32, I64, Isize, U8, U16, U64, Usize, F64, Bool, Fmt, Formatter, print, Vec, Cmp, some, panicLiteral, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Option, Result, Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/enum_discriminants.rs", 102, 28);
-const panicSite1 = Location.at("fixtures/src/enum_discriminants.rs", 102, 61);
+import { I8, I32, I64, Isize, U8, U16, U64, Usize, F64, Bool, Fmt, Formatter, print, Vec, Cmp, some, err, panicLiteral, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { Option, Result, Arguments, Argument, OrderingType, FmtError, DiscriminantObject, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/enum_discriminants.rs", 124, 28);
+const panicSite1 = Location.at("fixtures/src/enum_discriminants.rs", 124, 61);
+function genericDiscriminant<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): DiscriminantObject {
+	return Discriminant.fromLayout(layout0, value);
+}
 type Shape = {
 	readonly tag: "Circle";
 	0: number;
@@ -170,133 +173,339 @@ function number_(level: Level): number {
 	return I32.cast(enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3, "isize");
 }
 export function main(): undefined {
-	const levels: Level[] = [
-		("Low" satisfies Level) as Level,
-		("Middle" satisfies Level) as Level,
-		("High" satisfies Level) as Level
-	] satisfies Level[];
-	loop: for (const item of levels.slice()) {
-		const level: Level = item;
-		let v!: Arguments;
-		const enum_: Level = level;
-		const s: number = I32.cast(enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3, "isize");
-		const enum_2: Level = level;
-		const args: [number, number, number, Level] = [
-			s,
-			U8.cast(enum_2 === "Low" ? 10 : enum_2 === "Middle" ? 2 : 3, "isize"),
-			number_(level),
-			level
-		] satisfies [number, number, number, Level];
-		const args2: Argument[] = [
-			Fmt.arg(args[3], impl3.fmt),
-			Fmt.arg(args[0], I32.Display.fmt),
-			Fmt.arg(args[1], U8.Display.fmt),
-			Fmt.arg(args[2], I32.Display.fmt)
-		] satisfies Argument[];
-		v = Fmt.compose([
-			"",
-			" ",
-			" ",
-			" ",
-			"\n"
-		], args2, [
-			{
-				arg: 0,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
+	let v!: Arguments;
+	const args: [DiscriminantObject, DiscriminantObject, DiscriminantObject, DiscriminantObject] = [
+		genericDiscriminant<Option<number>>(some(3), {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
 			},
-			{
-				arg: 1,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u8>",
+			identity: "d0dcaa86553186347735b7be082b5c89",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}),
+		genericDiscriminant<Option<number>>(null, {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
 			},
-			{
-				arg: 2,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u8>",
+			identity: "d0dcaa86553186347735b7be082b5c89",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}),
+		genericDiscriminant<Result<number, number>>(err(4), {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
 			},
-			{
-				arg: 3,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
-			}
-		]);
-		print(v);
-	}
-	let sorted: Level[] = levels.slice();
-	const slice: Level[] = sorted;
-	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), impl7, {
-		size: 1,
-		align: 1,
-		niche: {
-			offset: 0,
-			bytes: 1,
-			start: 2n,
-			end: 10n
-		},
-		copy: true,
-		freeze: true,
-		name: "fixtures::enum_discriminants::Level",
-		identity: "a41e1778b78a832a4269a30e441f8793"
-	});
-	let v2!: Arguments;
-	const args3: [Level[]] = [sorted] satisfies [Level[]];
-	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(impl3).fmt)] satisfies Argument[];
-	v2 = Fmt.compose(["", "\n"], args4, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v2);
-	let v3!: Arguments;
-	const args5: [boolean, OrderingType] = [Cmp.gt(impl7, ("Low" satisfies Level) as Level, ("High" satisfies Level) as Level), cmp(("Middle" satisfies Level) as Level, ("High" satisfies Level) as Level)] satisfies [boolean, OrderingType];
-	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Ordering.Debug.fmt)] satisfies Argument[];
-	v3 = Fmt.compose([
-		"",
+			copy: true,
+			freeze: true,
+			name: "core::result::Result<u8, u8>",
+			identity: "8149e8e10da5cfdb0b9b322a80d3c458",
+			discriminant: Discriminant.reader([{
+				name: "Ok",
+				value: 0
+			}, {
+				name: "Err",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}),
+		genericDiscriminant<OrderingType>(Ordering.Greater, {
+			size: 1,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 255n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::cmp::Ordering",
+			identity: "0c4d41c4b50b34396e232d0ff496ac25",
+			discriminant: Discriminant.reader([
+				{
+					name: "Less",
+					value: -1
+				},
+				{
+					name: "Equal",
+					value: 0
+				},
+				{
+					name: "Greater",
+					value: 1
+				}
+			], I8.Debug, I8.Hash)
+		})
+	] satisfies [DiscriminantObject, DiscriminantObject, DiscriminantObject, DiscriminantObject];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Discriminant.Debug.fmt),
+		Fmt.arg(args[1], Discriminant.Debug.fmt),
+		Fmt.arg(args[2], Discriminant.Debug.fmt),
+		Fmt.arg(args[3], Discriminant.Debug.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"generic ",
+		" ",
+		" ",
 		" ",
 		"\n"
-	], args6, [{
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [boolean, boolean, DiscriminantObject] = [
+		Discriminant.PartialEq.eq(genericDiscriminant<Option<number>>(some(1), {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u8>",
+			identity: "d0dcaa86553186347735b7be082b5c89",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}), genericDiscriminant<Option<number>>(some(2), {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u8>",
+			identity: "d0dcaa86553186347735b7be082b5c89",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		})),
+		Discriminant.PartialEq.eq(genericDiscriminant<Option<number>>(some(1), {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u8>",
+			identity: "d0dcaa86553186347735b7be082b5c89",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}), genericDiscriminant<Option<number>>(null, {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u8>",
+			identity: "d0dcaa86553186347735b7be082b5c89",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		})),
+		genericDiscriminant<number>(5, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "79f19461b401588885a89e43144b08f1",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	] satisfies [boolean, boolean, DiscriminantObject];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Bool.Display.fmt),
+		Fmt.arg(args3[1], Bool.Display.fmt),
+		Fmt.arg(args3[2], Discriminant.Debug.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"generic equal ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const genericKinds: HashSet<DiscriminantObject, RandomState> = Iter.collectHashSet(Iter.map(Vec.iter([
+		some(1),
+		null,
+		some(2)
+	] satisfies Option<number>[]), (argument0: Option<number>): DiscriminantObject => {
+		return genericDiscriminant<Option<number>>(argument0, {
+			size: 2,
+			align: 1,
+			niche: {
+				offset: 0,
+				bytes: 1,
+				start: 0n,
+				end: 1n
+			},
+			copy: true,
+			freeze: true,
+			name: "core::option::Option<u8>",
+			identity: "d0dcaa86553186347735b7be082b5c89",
+			discriminant: Discriminant.reader([{
+				name: "None",
+				value: 0
+			}, {
+				name: "Some",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		});
+	}), Discriminant.Hash, Discriminant.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "core::mem::Discriminant<core::option::Option<u8>>",
+		identity: "a7a3f37497975bad278248ed53341fea",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v3!: Arguments;
+	const args5: [number] = [HashSet.len(genericKinds)] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["generic kinds ", "\n"], args6, [{
 		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
 		fill: " ",
 		align: null,
 		sign: null,
@@ -307,30 +516,28 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	loop2: for (const item2 of [
-		("Negative" satisfies Signed) as Signed,
-		("Next" satisfies Signed) as Signed,
-		("Big" satisfies Signed) as Signed
-	] satisfies Signed[]) {
-		const signed: Signed = item2;
+	const levels: Level[] = [
+		("Low" satisfies Level) as Level,
+		("Middle" satisfies Level) as Level,
+		("High" satisfies Level) as Level
+	] satisfies Level[];
+	loop: for (const item of levels.slice()) {
+		const level: Level = item;
 		let v4!: Arguments;
-		const enum_3: Signed = signed;
-		const s2: number = enum_3 === "Negative" ? -2 : enum_3 === "Next" ? -1 : 127;
-		const enum_4: Signed = signed;
-		const s3: number = s2;
-		const s4: number = U8.cast(enum_4 === "Negative" ? -2 : enum_4 === "Next" ? -1 : 127, "i8");
-		const enum_5: Signed = signed;
-		const args7: [number, number, bigint, Signed] = [
-			s3,
-			s4,
-			I64.cast(enum_5 === "Negative" ? -2 : enum_5 === "Next" ? -1 : 127, "i8"),
-			signed
-		] satisfies [number, number, bigint, Signed];
+		const enum_: Level = level;
+		const s: number = I32.cast(enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3, "isize");
+		const enum_2: Level = level;
+		const args7: [number, number, number, Level] = [
+			s,
+			U8.cast(enum_2 === "Low" ? 10 : enum_2 === "Middle" ? 2 : 3, "isize"),
+			number_(level),
+			level
+		] satisfies [number, number, number, Level];
 		const args8: Argument[] = [
-			Fmt.arg(args7[3], impl12.fmt),
-			Fmt.arg(args7[0], I8.Display.fmt),
+			Fmt.arg(args7[3], impl3.fmt),
+			Fmt.arg(args7[0], I32.Display.fmt),
 			Fmt.arg(args7[1], U8.Display.fmt),
-			Fmt.arg(args7[2], I64.Display.fmt)
+			Fmt.arg(args7[2], I32.Display.fmt)
 		] satisfies Argument[];
 		v4 = Fmt.compose([
 			"",
@@ -386,34 +593,112 @@ export function main(): undefined {
 		]);
 		print(v4);
 	}
-	loop3: for (const item3 of [("Small" satisfies Wide) as Wide, ("Huge" satisfies Wide) as Wide] satisfies Wide[]) {
-		const wide: Wide = item3;
-		let v5!: Arguments;
-		const enum_6: Wide = wide;
-		const s5: bigint = enum_6 === "Small" ? 1n : 18446744073709551615n;
-		const enum_7: Wide = wide;
-		const s6: bigint = s5;
-		const s7: bigint = I64.cast(enum_7 === "Small" ? 1n : 18446744073709551615n, "u64");
-		const enum_8: Wide = wide;
-		const args9: [bigint, bigint, number, Wide] = [
-			s6,
-			s7,
-			U8.cast(enum_8 === "Small" ? 1n : 18446744073709551615n, "u64"),
-			wide
-		] satisfies [bigint, bigint, number, Wide];
-		const args10: Argument[] = [
-			Fmt.arg(args9[3], impl16.fmt),
-			Fmt.arg(args9[0], U64.Display.fmt),
-			Fmt.arg(args9[1], I64.Display.fmt),
-			Fmt.arg(args9[2], U8.Display.fmt)
+	let sorted: Level[] = levels.slice();
+	const slice: Level[] = sorted;
+	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), impl7, {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 2n,
+			end: 10n
+		},
+		copy: true,
+		freeze: true,
+		name: "fixtures::enum_discriminants::Level",
+		identity: "a41e1778b78a832a4269a30e441f8793",
+		discriminant: Discriminant.reader([
+			{
+				name: "Low",
+				value: 10
+			},
+			{
+				name: "Middle",
+				value: 2
+			},
+			{
+				name: "High",
+				value: 3
+			}
+		], Isize.Debug, Isize.Hash)
+	});
+	let v5!: Arguments;
+	const args9: [Level[]] = [sorted] satisfies [Level[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(impl3).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [boolean, OrderingType] = [Cmp.gt(impl7, ("Low" satisfies Level) as Level, ("High" satisfies Level) as Level), cmp(("Middle" satisfies Level) as Level, ("High" satisfies Level) as Level)] satisfies [boolean, OrderingType];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt), Fmt.arg(args11[1], Ordering.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	loop2: for (const item2 of [
+		("Negative" satisfies Signed) as Signed,
+		("Next" satisfies Signed) as Signed,
+		("Big" satisfies Signed) as Signed
+	] satisfies Signed[]) {
+		const signed: Signed = item2;
+		let v7!: Arguments;
+		const enum_3: Signed = signed;
+		const s2: number = enum_3 === "Negative" ? -2 : enum_3 === "Next" ? -1 : 127;
+		const enum_4: Signed = signed;
+		const s3: number = s2;
+		const s4: number = U8.cast(enum_4 === "Negative" ? -2 : enum_4 === "Next" ? -1 : 127, "i8");
+		const enum_5: Signed = signed;
+		const args13: [number, number, bigint, Signed] = [
+			s3,
+			s4,
+			I64.cast(enum_5 === "Negative" ? -2 : enum_5 === "Next" ? -1 : 127, "i8"),
+			signed
+		] satisfies [number, number, bigint, Signed];
+		const args14: Argument[] = [
+			Fmt.arg(args13[3], impl12.fmt),
+			Fmt.arg(args13[0], I8.Display.fmt),
+			Fmt.arg(args13[1], U8.Display.fmt),
+			Fmt.arg(args13[2], I64.Display.fmt)
 		] satisfies Argument[];
-		v5 = Fmt.compose([
+		v7 = Fmt.compose([
 			"",
 			" ",
 			" ",
 			" ",
 			"\n"
-		], args10, [
+		], args14, [
 			{
 				arg: 0,
 				fill: " ",
@@ -459,20 +744,95 @@ export function main(): undefined {
 				debugHex: null
 			}
 		]);
-		print(v5);
+		print(v7);
+	}
+	loop3: for (const item3 of [("Small" satisfies Wide) as Wide, ("Huge" satisfies Wide) as Wide] satisfies Wide[]) {
+		const wide: Wide = item3;
+		let v8!: Arguments;
+		const enum_6: Wide = wide;
+		const s5: bigint = enum_6 === "Small" ? 1n : 18446744073709551615n;
+		const enum_7: Wide = wide;
+		const s6: bigint = s5;
+		const s7: bigint = I64.cast(enum_7 === "Small" ? 1n : 18446744073709551615n, "u64");
+		const enum_8: Wide = wide;
+		const args15: [bigint, bigint, number, Wide] = [
+			s6,
+			s7,
+			U8.cast(enum_8 === "Small" ? 1n : 18446744073709551615n, "u64"),
+			wide
+		] satisfies [bigint, bigint, number, Wide];
+		const args16: Argument[] = [
+			Fmt.arg(args15[3], impl16.fmt),
+			Fmt.arg(args15[0], U64.Display.fmt),
+			Fmt.arg(args15[1], I64.Display.fmt),
+			Fmt.arg(args15[2], U8.Display.fmt)
+		] satisfies Argument[];
+		v8 = Fmt.compose([
+			"",
+			" ",
+			" ",
+			" ",
+			"\n"
+		], args16, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v8);
 	}
 	const byte: Byte = "Top" satisfies Byte;
-	let v6!: Arguments;
+	let v9!: Arguments;
 	const enum_9: Byte = byte;
 	const s8: number = I8.cast(255, "u8");
 	const enum_10: Byte = byte;
-	const args11: [number, number] = [s8, U16.cast(255, "u8")] satisfies [number, number];
-	const args12: Argument[] = [Fmt.arg(args11[0], I8.Display.fmt), Fmt.arg(args11[1], U16.Display.fmt)] satisfies Argument[];
-	v6 = Fmt.compose([
+	const args17: [number, number] = [s8, U16.cast(255, "u8")] satisfies [number, number];
+	const args18: Argument[] = [Fmt.arg(args17[0], I8.Display.fmt), Fmt.arg(args17[1], U16.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
 		"",
 		" ",
 		"\n"
-	], args12, [{
+	], args18, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -493,13 +853,13 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v6);
+	print(v9);
 	const reference: Level = ("High" satisfies Level) as Level;
-	let v7!: Arguments;
+	let v10!: Arguments;
 	const enum_11: Level = reference;
-	const args13: [number] = [Usize.cast(enum_11 === "Low" ? 10 : enum_11 === "Middle" ? 2 : 3, "isize")] satisfies [number];
-	const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
-	v7 = Fmt.compose(["", "\n"], args14, [{
+	const args19: [number] = [Usize.cast(enum_11 === "Low" ? 10 : enum_11 === "Middle" ? 2 : 3, "isize")] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], Usize.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -510,22 +870,22 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v7);
-	let v8!: Arguments;
+	print(v10);
+	let v11!: Arguments;
 	const enum_12: Level = ("Low" satisfies Level) as Level;
-	const s9: number = enum_12 === "Low" ? 10 : enum_12 === "Middle" ? 2 : 3;
+	const s9: DiscriminantObject = Discriminant.make(enum_12 === "Low" ? 10 : enum_12 === "Middle" ? 2 : 3, Isize.Debug, Isize.Hash);
 	const enum_13: Level = ("Low" satisfies Level) as Level;
-	const s11: boolean = Isize.PartialEq.eq(s9, enum_13 === "Low" ? 10 : enum_13 === "Middle" ? 2 : 3);
+	const s11: boolean = Discriminant.PartialEq.eq(s9, Discriminant.make(enum_13 === "Low" ? 10 : enum_13 === "Middle" ? 2 : 3, Isize.Debug, Isize.Hash));
 	const enum_14: Level = ("Low" satisfies Level) as Level;
-	const s10: number = enum_14 === "Low" ? 10 : enum_14 === "Middle" ? 2 : 3;
+	const s10: DiscriminantObject = Discriminant.make(enum_14 === "Low" ? 10 : enum_14 === "Middle" ? 2 : 3, Isize.Debug, Isize.Hash);
 	const enum_15: Level = ("High" satisfies Level) as Level;
-	const args15: [boolean, boolean] = [s11, Isize.PartialEq.eq(s10, enum_15 === "Low" ? 10 : enum_15 === "Middle" ? 2 : 3)] satisfies [boolean, boolean];
-	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt), Fmt.arg(args15[1], Bool.Display.fmt)] satisfies Argument[];
-	v8 = Fmt.compose([
+	const args21: [boolean, boolean] = [s11, Discriminant.PartialEq.eq(s10, Discriminant.make(enum_15 === "Low" ? 10 : enum_15 === "Middle" ? 2 : 3, Isize.Debug, Isize.Hash))] satisfies [boolean, boolean];
+	const args22: Argument[] = [Fmt.arg(args21[0], Bool.Display.fmt), Fmt.arg(args21[1], Bool.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
 		"",
 		" ",
 		"\n"
-	], args16, [{
+	], args22, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -546,7 +906,7 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v8);
+	print(v11);
 	const shapes: Shape[] = [
 		({
 			tag: "Circle",
@@ -562,46 +922,47 @@ export function main(): undefined {
 		} satisfies Shape) as Shape,
 		({ tag: "Point" } satisfies Shape) as Shape
 	] satisfies Shape[];
-	const kinds: HashSet<number, RandomState> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), (argument0_: Shape): number => {
+	const kinds: HashSet<DiscriminantObject, RandomState> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), (argument0_: Shape): DiscriminantObject => {
 		const enum_16: Shape = argument0_;
-		return enum_16.tag === "Circle" ? 0 : enum_16.tag === "Square" ? 1 : 2;
-	}), Isize.Hash, Isize.PartialEq, RandomState.Default, RandomState.BuildHasher, {
+		return Discriminant.make(enum_16.tag === "Circle" ? 0 : enum_16.tag === "Square" ? 1 : 2, Isize.Debug, Isize.Hash);
+	}), Discriminant.Hash, Discriminant.PartialEq, RandomState.Default, RandomState.BuildHasher, {
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
 		name: "core::mem::Discriminant<fixtures::enum_discriminants::Shape>",
-		identity: "77fea377ddfa76503f100e61ba6eaa62"
+		identity: "77fea377ddfa76503f100e61ba6eaa62",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	let v9!: Arguments;
+	let v12!: Arguments;
 	const s13: number = HashSet.len(kinds);
 	const s14: number = Iter.sum(Iter.map(Vec.iter(shapes), size), F64);
 	const enum_17: Shape = Vec.index(shapes, 0, panicSite0);
-	const s12: number = enum_17.tag === "Circle" ? 0 : enum_17.tag === "Square" ? 1 : 2;
+	const s12: DiscriminantObject = Discriminant.make(enum_17.tag === "Circle" ? 0 : enum_17.tag === "Square" ? 1 : 2, Isize.Debug, Isize.Hash);
 	const enum_18: Shape = Vec.index(shapes, 1, panicSite1);
 	const s15: number = s13;
 	const s16: number = s14;
-	const s17: boolean = Isize.PartialEq.eq(s12, enum_18.tag === "Circle" ? 0 : enum_18.tag === "Square" ? 1 : 2);
+	const s17: boolean = Discriminant.PartialEq.eq(s12, Discriminant.make(enum_18.tag === "Circle" ? 0 : enum_18.tag === "Square" ? 1 : 2, Isize.Debug, Isize.Hash));
 	const enum_19: Level = ("Middle" satisfies Level) as Level;
-	const args17: [number, number, boolean, number] = [
+	const args23: [number, number, boolean, DiscriminantObject] = [
 		s15,
 		s16,
 		s17,
-		enum_19 === "Low" ? 10 : enum_19 === "Middle" ? 2 : 3
-	] satisfies [number, number, boolean, number];
-	const args18: Argument[] = [
-		Fmt.arg(args17[0], Usize.Display.fmt),
-		Fmt.arg(args17[1], F64.Display.fmt),
-		Fmt.arg(args17[2], Bool.Display.fmt),
-		Fmt.arg(args17[3], Discriminant.debugOf(Isize.Debug).fmt)
+		Discriminant.make(enum_19 === "Low" ? 10 : enum_19 === "Middle" ? 2 : 3, Isize.Debug, Isize.Hash)
+	] satisfies [number, number, boolean, DiscriminantObject];
+	const args24: Argument[] = [
+		Fmt.arg(args23[0], Usize.Display.fmt),
+		Fmt.arg(args23[1], F64.Display.fmt),
+		Fmt.arg(args23[2], Bool.Display.fmt),
+		Fmt.arg(args23[3], Discriminant.Debug.fmt)
 	] satisfies Argument[];
-	v9 = Fmt.compose([
+	v12 = Fmt.compose([
 		"",
 		" ",
 		" ",
 		" ",
 		"\n"
-	], args18, [
+	], args24, [
 		{
 			arg: 0,
 			fill: " ",
@@ -647,6 +1008,6 @@ export function main(): undefined {
 			debugHex: null
 		}
 	]);
-	print(v9);
+	print(v12);
 	return;
 }

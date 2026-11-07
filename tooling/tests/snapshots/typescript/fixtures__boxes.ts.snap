@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, Ordering, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Bool, Char, Str, Fmt, Formatter, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/boxes.rs", 21, 36);
 const panicSite1 = Location.at("fixtures/src/boxes.rs", 100, 5);
@@ -272,7 +272,15 @@ export function main(): undefined {
 		const value: number = item;
 		tree = insert(tree, value);
 	}
-	let ordered: number[] = Vec.new() satisfies number[];
+	let ordered: number[] = Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
 	inOrder(tree, ordered);
 	let v3!: Arguments;
 	const args5: [number[]] = [ordered] satisfies [number[]];
@@ -324,7 +332,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const original: number[] = [1, 2] satisfies number[];
+	const original: number[] = Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
 	let cloned: number[] = Vec.Clone(I32.Clone).clone(original);
 	Vec.push(cloned, 3);
 	let v6!: Arguments;

@@ -393,7 +393,11 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 }))
                 .collect(),
             params,
-            return_type: self.compile_type(&function.output),
+            return_type: if self.hasher_parameter(&function.output, parent, &function.generics) {
+                self.runtime_type(RuntimeType::Hasher)
+            } else {
+                self.compile_type(&function.output)
+            },
             body,
         }
     }

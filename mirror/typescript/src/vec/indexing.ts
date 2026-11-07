@@ -8,6 +8,7 @@ import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { type Access, type ArrayIter, Iter } from "../iter/iter.ts";
 import { SliceMut } from "./slice-mut.ts";
+import { bufferOf } from "./capacity.ts";
 import { of } from "../iter/sources.ts";
 import { indexedRange, type SliceRange, sliceIndexFail, tryIndexedRange } from "../slice/range.ts";
 import { stdLocations } from "../lang/std-locations.ts";
@@ -218,8 +219,12 @@ export function intoIter<T>(
   dropValue?: (value: T) => void,
   reading?: Access,
 ): ArrayIter<T> {
+  const buffer = bufferOf(values);
   const moved = values.splice(0);
-  return of(moved, dropValue, reading);
+  const iterator = of(moved, dropValue, reading);
+  iterator.buffer = buffer;
+  iterator.direct = true;
+  return iterator;
 }
 
 export function splitAt<T>(values: Slice<T>, middle: number, at?: Location): [T[], T[]] {

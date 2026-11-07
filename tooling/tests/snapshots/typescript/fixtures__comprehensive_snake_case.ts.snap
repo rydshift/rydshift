@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, F64, Str, Fmt, format, print, Vec, some, ok, Result, Tuple, Location } from "@rydshift/mirror";
+import { U8, U32, F64, Str, Fmt, format, print, Vec, some, ok, Result, Tuple, Discriminant, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/comprehensive_snake_case.rs", 47, 13);
 const panicSite1 = Location.at("fixtures/src/comprehensive_snake_case.rs", 100, 82);
@@ -101,7 +101,21 @@ export const DatabaseConnection = {
 	}
 };
 export function processUserData(userList: UserProfile[]): string[] {
-	let processedNames: string[] = Vec.new() satisfies string[];
+	let processedNames: string[] = Vec.made(Vec.new(), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "90c70f3e06d18d6052b04a255d7175ff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies string[];
 	loop: for (const item of userList) {
 		const currentUser: UserProfile = item;
 		const fullName: string = UserProfile.getFullName(currentUser);
@@ -227,7 +241,21 @@ export function main(): undefined {
 	let inactiveUser: UserProfile = UserProfile.make(Fmt.display("grace", Str.Display.fmt), Fmt.display("hopper", Str.Display.fmt));
 	inactiveUser.isActive = false;
 	let v6!: Arguments;
-	const args11: [string[]] = [processUserData([testUser, inactiveUser] satisfies UserProfile[])] satisfies [string[]];
+	const args11: [string[]] = [processUserData(Vec.made([testUser, inactiveUser] satisfies UserProfile[], {
+		size: 112,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::comprehensive_snake_case::UserProfile",
+		identity: "56cb198577fe17ca68d8f138cff3caff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [string[]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["process_user_data(users) = ", "\n"], args12, [{
 		arg: 0,
@@ -242,7 +270,21 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string[]] = [processUserData(Vec.new() satisfies UserProfile[])] satisfies [string[]];
+	const args13: [string[]] = [processUserData(Vec.made(Vec.new(), {
+		size: 112,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "fixtures::comprehensive_snake_case::UserProfile",
+		identity: "56cb198577fe17ca68d8f138cff3caff",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies UserProfile[])] satisfies [string[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["process_user_data(empty) = ", "\n"], args14, [{
 		arg: 0,

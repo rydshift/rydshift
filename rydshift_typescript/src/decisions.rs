@@ -141,6 +141,18 @@ pub(crate) struct TsProgram {
     /// What generated code imports the runtime by, where it is not `@rydshift/mirror`.
     pub(crate) runtime: Option<String>,
     pub(crate) strings: Strings,
+    /// How a `String` is held: as text, or, where the program reads a string's capacity, as the
+    /// runtime's `RustString`, which carries it.
+    pub(crate) string_holding: StringHolding,
+}
+
+/// How a program holds a `String`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum StringHolding {
+    /// A JS string, as a `&str` is.
+    Text,
+    /// A `RustString`: its text, its length and its capacity.
+    Object,
 }
 
 impl TsProgram {
@@ -150,6 +162,10 @@ impl TsProgram {
             imports: strategy(&program.chosen, IMPORTS)?,
             runtime: program.chosen.get(RUNTIME).map(str::to_owned),
             strings: strategy(&program.chosen, STRINGS)?,
+            string_holding: match program.string_capacity {
+                rydshift_ir::capacity::StringCapacity::Unobserved => StringHolding::Text,
+                rydshift_ir::capacity::StringCapacity::Observed => StringHolding::Object,
+            },
         })
     }
 }

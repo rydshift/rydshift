@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, Range, RefCell, BorrowRef, BorrowRefMut, HashMap, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Str, Fmt, format, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, Range, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/temporary_scopes.rs", 19, 14);
 const panicSite1 = Location.at("fixtures/src/temporary_scopes.rs", 20, 15);
@@ -874,7 +874,15 @@ function readInPlace(): undefined {
 	return;
 }
 export function main(): undefined {
-	const items: RefCell<number[]> = RefCell.new(Vec.new() satisfies number[]);
+	const items: RefCell<number[]> = RefCell.new(Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "a77070c6165673104bf2e9da707ee6e0",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[]);
 	conditionThenMutate(items);
 	const cache: RefCell<HashMap<string, number, RandomState>> = RefCell.new(HashMap.new(Str.Hash, Str.PartialEq, {
 		size: 32,
@@ -888,7 +896,8 @@ export function main(): undefined {
 		copy: false,
 		freeze: true,
 		name: "(alloc::string::String, i32)",
-		identity: "357aba87ccf40fd77864bef27d0ea6ed"
+		identity: "357aba87ccf40fd77864bef27d0ea6ed",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>);
 	let tmp!: BorrowRefMut<HashMap<string, number, RandomState>> | undefined;
 	{
