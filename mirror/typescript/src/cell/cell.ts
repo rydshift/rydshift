@@ -57,7 +57,7 @@ export function swapCell<T>(left: Cell<T>, right: Cell<T>): undefined {
 
 /** `impl<T: PartialEq + Copy>`, which compares by the value's own: `Copy` needs no record. */
 export function PartialEqCell<T>(inner: PartialEq<T>): PartialEq<Cell<T>> {
-  return { eq: (left, right) => inner.eq(left.value, right.value) };
+  return { eq: (left, right) => inner.eq(left.value, right.value, stdLocations().library.cellEqValue) };
 }
 
 export function PartialOrdCell<T>(inner: PartialOrd<T>): PartialOrd<Cell<T>> {

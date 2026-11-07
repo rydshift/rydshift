@@ -125,7 +125,7 @@ export function extendFromSlice<T>(
   clone?: Clone<T>,
 ): undefined {
   for (const value of extra) {
-    values.push(clone === undefined ? value : clone.clone(value));
+    values.push(clone === undefined ? value : clone.clone(value, stdLocations().slices.sliceExtendFromSliceClone));
   }
 }
 
@@ -189,7 +189,7 @@ export function dedup<T>(
   eq: PartialEq<T>,
   dropValue?: (value: T) => void,
 ): undefined {
-  dedupBy(values, (left, right) => eq.eq(left.v, right.v), dropValue);
+  dedupBy(values, (left, right) => eq.eq(left.v, right.v, stdLocations().collections.vecDedupEq), dropValue);
 }
 
 export function dedupBy<T>(
@@ -234,7 +234,7 @@ function sameKey<T, K>(
   const leftKey = key(left);
   return withCleanup(() => {
     const rightKey = key(right);
-    return withCleanup(() => eq.eq(leftKey, rightKey), () => dropKey?.(rightKey));
+    return withCleanup(() => eq.eq(leftKey, rightKey, stdLocations().collections.vecDedupByKeyEq), () => dropKey?.(rightKey));
   }, () => dropKey?.(leftKey));
 }
 
@@ -304,7 +304,7 @@ export function resize<T>(
     // A clone that panics drops the value; the clones already made stay in the vector.
     try {
       while (values.length + 1 < newLength) {
-        values.push(clone === undefined ? value : clone.clone(value));
+        values.push(clone === undefined ? value : clone.clone(value, stdLocations().collections.vecExtendWithClone));
       }
     } catch (error) {
       unwinding(error, () => dropValue?.(value));
@@ -331,7 +331,7 @@ export function resizeWith<T>(
 export function fromElem<T>(value: T, count: number, clone: Clone<T>, dropValue?: (value: T) => void): T[] {
   const values: T[] = [];
   try {
-    while (values.length + 1 < count) values.push(clone.clone(value));
+    while (values.length + 1 < count) values.push(clone.clone(value, stdLocations().collections.vecExtendWithClone));
   } catch (error) {
     unwinding(error, () => withCleanup(() => dropValue?.(value), () => {
       if (dropValue !== undefined) dropEach(values, dropValue);
@@ -363,7 +363,7 @@ export function fromFn<T>(count: number, make: (index: number) => T, dropValue?:
 /** The elements cloned in order; a clone that panics drops the clones already made. */
 export function toVec<T>(values: Slice<T>, clone?: Clone<T>, dropValue?: (value: T) => void): T[] {
   const array = arrayOf(values);
-  return clone === undefined ? [...array] : cloneEach(array, (value) => clone.clone(value), dropValue);
+  return clone === undefined ? [...array] : cloneEach(array, (value) => clone.clone(value, stdLocations().collections.vecExtendWithClone), dropValue);
 }
 
 export function repeat<T>(

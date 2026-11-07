@@ -3,6 +3,7 @@ import type { Option } from "../option/index.ts";
 import type { Ref } from "../lang/ref.ts";
 import { LITERAL, panic, withCleanup } from "../lang/panic.ts";
 import { stdLocations } from "../lang/std-locations.ts";
+import type { Location } from "../lang/location.ts";
 import { ByRefIter, ChainIter, CopiedIter, CycleIter, EnumerateIter, FilterIter, FilterMapIter, FlatMapIter, FlattenIter, FuseIter, InspectIter, Iter, MapIter, MapWhileIter, Peekable, RevIter, ScanIter, SkipIter, SkipWhileIter, StepByIter, TakeIter, TakeWhileIter, ZipIter, isDoubleEnded, type DoubleEndedIter, type FuseEnd, type Holds, type Access } from "./iter.ts";
 import { from } from "./sources.ts";
 
@@ -143,11 +144,16 @@ export function fuseFused<T>(self: Iter<T>): FuseIter<T> {
 
 /** `cycle`, given the record of `Clone` of the iterator's type. */
 export function cycle<T>(self: Iter<T>, cloneIterator: Clone<Iter<T>>): CycleIter<T> {
-  return new CycleIter(cloneIterator.clone(self), self, cloneIterator);
+  return new CycleIter(cloneIterator.clone(self, stdLocations().iterators.cycleNewClone), self, cloneIterator);
 }
 
 export function cloned<U>(self: Iter<U>, cloneRecord: Clone<U>): MapIter<U, U> {
-  return map(self, (value) => cloneRecord.clone(value));
+  const trackedMapper = (value: U, at: Location): U => cloneRecord.clone(value, at);
+  return new MapIter(
+    self,
+    (value) => trackedMapper(value, stdLocations().iterators.clonedOptionClone),
+    trackedMapper,
+  );
 }
 
 /** `copied`: each item copied by `copy`, where a copy of it is not the value itself. */

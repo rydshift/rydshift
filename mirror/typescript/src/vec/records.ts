@@ -14,6 +14,7 @@ import type { Ordering } from "../cmp/index.ts";
 import { checked } from "./indexing.ts";
 import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../fmt/builders.ts";
 import { writeLengthPrefix as writeLengthPrefixHasher } from "../hash/hash.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 
 function lexCmp<T>(
   left: readonly T[],
@@ -54,6 +55,7 @@ export function PartialOrd<T>(element: PartialOrd<T>): PartialOrd<T[]> {
         const ordering = element.partialCmp(
           checked(left, index),
           checked(right, index),
+          stdLocations().slices.slicePartialCompareElement,
         );
         if (ordering === null || ordering !== "Equal") return ordering;
       }

@@ -6,6 +6,8 @@ import { greaterOrEqual, greaterThan, lessOrEqual, lessThan, notEqual } from "..
 import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
 import { dropEach } from "../vec/element.ts";
 import { unwinding } from "./panic.ts";
+import { stdLocations } from "./std-locations.ts";
+import type { Location } from "./location.ts";
 
 type TupleValue = unknown[];
 
@@ -34,7 +36,7 @@ function cloneTuple(value: TupleValue, records: readonly Clone<unknown>[], drops
 	try {
 		value.forEach((entry, index) => {
 			const record = records[index];
-			made.push(record === undefined ? entry : record.clone(entry));
+			made.push(record === undefined ? entry : record.clone(entry, stdLocations().library.tupleCloneField));
 		});
 	} catch (error) {
 		unwinding(error, () => {
@@ -56,7 +58,7 @@ export function copy<T extends TupleValue>(value: T): [...T] { return [...value]
 /** `==` is every field's `==`, and `!=` any field's `!=`, each in order until one decides. */
 export function PartialEq<T extends TupleValue>(records: readonly PartialEq<unknown>[]): PartialEq<T> {
 	return {
-		eq: (left, right) => records.every((record, index) => record.eq(left[index], right[index])),
+		eq: (left, right) => records.every((record, index) => record.eq(left[index], right[index], stdLocations().library.tupleEqField)),
 		ne: (left, right) => records.some((record, index) => notEqual(record, left[index], right[index])),
 	};
 }
@@ -67,13 +69,17 @@ export function PartialEq<T extends TupleValue>(records: readonly PartialEq<unkn
  * `<`, so a last field's own `lt` is the tuple's.
  */
 export function PartialOrd<T extends TupleValue>(records: readonly PartialOrd<unknown>[]): PartialOrd<T> {
-	const lexical = (relation: (record: PartialOrd<unknown>, left: unknown, right: unknown) => boolean, decided: (ordering: Ordering) => boolean) =>
+	const lexical = (relation: (record: PartialOrd<unknown>, left: unknown, right: unknown) => boolean, decided: (ordering: Ordering) => boolean, chainingAt: Location) =>
 		(left: T, right: T): boolean => {
 			const last = records.length - 1;
 			for (let index = 0; index < last; index += 1) {
 				const record = records[index];
 				if (record === undefined) continue;
-				const ordering = record.partialCmp(left[index], right[index]);
+				const ordering = record.partialCmp(
+					left[index],
+					right[index],
+					chainingAt,
+				);
 				if (ordering !== "Equal") return ordering !== null && decided(ordering);
 			}
 			const record = records[last];
@@ -85,15 +91,15 @@ export function PartialOrd<T extends TupleValue>(records: readonly PartialOrd<un
 			for (let index = 0; index < records.length; index += 1) {
 				const record = records[index];
 				if (record === undefined) continue;
-				const result = record.partialCmp(left[index], right[index]);
+				const result = record.partialCmp(left[index], right[index], stdLocations().library.tuplePartialCmpField);
 				if (result === null || result !== "Equal") return result;
 			}
 			return "Equal";
 		},
-		lt: lexical(lessThan, (ordering) => ordering === "Less"),
-		le: lexical(lessOrEqual, (ordering) => ordering === "Less"),
-		gt: lexical(greaterThan, (ordering) => ordering === "Greater"),
-		ge: lexical(greaterOrEqual, (ordering) => ordering === "Greater"),
+		lt: lexical((record, left, right) => lessThan(record, left, right, stdLocations().library.tupleLtLastField), (ordering) => ordering === "Less", stdLocations().library.partialOrdChainingLessPartialCmp),
+		le: lexical((record, left, right) => lessOrEqual(record, left, right, stdLocations().library.tupleLeLastField), (ordering) => ordering === "Less", stdLocations().library.partialOrdChainingLessPartialCmp),
+		gt: lexical((record, left, right) => greaterThan(record, left, right, stdLocations().library.tupleGtLastField), (ordering) => ordering === "Greater", stdLocations().library.partialOrdChainingGreaterPartialCmp),
+		ge: lexical((record, left, right) => greaterOrEqual(record, left, right, stdLocations().library.tupleGeLastField), (ordering) => ordering === "Greater", stdLocations().library.partialOrdChainingGreaterPartialCmp),
 	};
 }
 

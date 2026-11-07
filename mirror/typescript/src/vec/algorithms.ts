@@ -159,7 +159,7 @@ export function join<T>(
   return building((output) => {
     let index = 0;
     for (const part of values) {
-      if (index !== 0) output.push(clone === undefined ? separator : clone.clone(separator));
+      if (index !== 0) output.push(clone === undefined ? separator : clone.clone(separator, stdLocations().slices.sliceJoinSeparatorClone));
       extendFromSlice(output, part, clone);
       index += 1;
     }

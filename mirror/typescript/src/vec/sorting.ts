@@ -14,6 +14,8 @@ import { stableSort } from "../slice/sort/stable.ts";
 import { unstableSort } from "../slice/sort/unstable.ts";
 import { partitionAtIndex } from "../slice/sort/select.ts";
 import { indexRef, type Ref } from "../lang/ref.ts";
+import { stdLocations } from "../lang/std-locations.ts";
+import type { Location } from "../lang/location.ts";
 
 /** The array a slice is a view of, where the view starts in it, and its length. */
 function region<T>(values: Slice<T>): [T[], number, number] {
@@ -26,19 +28,20 @@ function region<T>(values: Slice<T>): [T[], number, number] {
 function byKey<T, K>(
   key: (value: T) => K,
   ord: PartialOrd<K>,
+  at: Location,
   dropKey?: (key: K) => void,
 ): IsLess<T> {
   return (left, right) => {
     const leftKey = key(left);
     return withCleanup(() => {
       const rightKey = key(right);
-      return withCleanup(() => lessThan(ord, leftKey, rightKey), () => dropKey?.(rightKey));
+      return withCleanup(() => lessThan(ord, leftKey, rightKey, at), () => dropKey?.(rightKey));
     }, () => dropKey?.(leftKey));
   };
 }
 
-function ordered<T>(ord: PartialOrd<T>): IsLess<T> {
-  return (left, right) => lessThan(ord, left, right);
+function ordered<T>(ord: PartialOrd<T>, at: Location): IsLess<T> {
+  return (left, right) => lessThan(ord, left, right, at);
 }
 
 function byOrdering<T>(compare: (left: T, right: T) => Ordering): IsLess<T> {
@@ -56,7 +59,7 @@ function unstable<T>(values: Slice<T>, isLess: IsLess<T>, layout: SortLayout): u
 }
 
 export function sort<T>(values: Slice<T>, ord: PartialOrd<T>, layout: SortLayout): undefined {
-  return stable(values, ordered(ord), layout);
+  return stable(values, ordered(ord, stdLocations().slices.sliceSortCompare), layout);
 }
 
 export function sortBy<T>(
@@ -74,11 +77,11 @@ export function sortByKey<T, K>(
   layout: SortLayout,
   dropKey?: (key: K) => void,
 ): undefined {
-  return stable(values, byKey(key, ord, dropKey), layout);
+  return stable(values, byKey(key, ord, stdLocations().slices.sliceSortByKeyCompare, dropKey), layout);
 }
 
 export function sortUnstable<T>(values: Slice<T>, ord: PartialOrd<T>, layout: SortLayout): undefined {
-  return unstable(values, ordered(ord), layout);
+  return unstable(values, ordered(ord, stdLocations().slices.sliceSortUnstableCompare), layout);
 }
 
 export function sortUnstableBy<T>(
@@ -96,7 +99,7 @@ export function sortUnstableByKey<T, K>(
   layout: SortLayout,
   dropKey?: (key: K) => void,
 ): undefined {
-  return unstable(values, byKey(key, ord, dropKey), layout);
+  return unstable(values, byKey(key, ord, stdLocations().slices.sliceSortUnstableByKeyCompare, dropKey), layout);
 }
 
 /**
@@ -123,7 +126,7 @@ export function sortByCachedKey<T, K>(
     }
     // A pair's `lt` chains the key's `partial_cmp`, then compares the positions.
     unstableSort(indices, 0, length, (left, right) => {
-      const ordering = ord.partialCmp(left[0], right[0]);
+      const ordering = ord.partialCmp(left[0], right[0], stdLocations().slices.sliceSortByCachedKeyCompare);
       return ordering === "Equal" ? left[1] < right[1] : ordering === "Less";
     }, layout);
     for (let index = 0; index < length; index += 1) {
@@ -172,7 +175,7 @@ export function selectNthUnstable<T>(
   ord: PartialOrd<T>,
   layout: SortLayout,
 ): Selected<T, Ref<T>> {
-  return select(values, index, ordered(ord), layout, place);
+  return select(values, index, ordered(ord, stdLocations().slices.sliceSelectNthUnstableCompare), layout, place);
 }
 
 export function selectNthUnstableObjects<T extends object>(
@@ -181,7 +184,7 @@ export function selectNthUnstableObjects<T extends object>(
   ord: PartialOrd<T>,
   layout: SortLayout,
 ): Selected<T, T> {
-  return select(values, index, ordered(ord), layout, object);
+  return select(values, index, ordered(ord, stdLocations().slices.sliceSelectNthUnstableCompare), layout, object);
 }
 
 export function selectNthUnstableBy<T>(
@@ -210,7 +213,7 @@ export function selectNthUnstableByKey<T, K>(
   layout: SortLayout,
   dropKey?: (key: K) => void,
 ): Selected<T, Ref<T>> {
-  return select(values, index, byKey(key, ord, dropKey), layout, place);
+  return select(values, index, byKey(key, ord, stdLocations().slices.sliceSelectNthUnstableByKeyCompare, dropKey), layout, place);
 }
 
 export function selectNthUnstableByKeyObjects<T extends object, K>(
@@ -221,7 +224,7 @@ export function selectNthUnstableByKeyObjects<T extends object, K>(
   layout: SortLayout,
   dropKey?: (key: K) => void,
 ): Selected<T, T> {
-  return select(values, index, byKey(key, ord, dropKey), layout, object);
+  return select(values, index, byKey(key, ord, stdLocations().slices.sliceSelectNthUnstableByKeyCompare, dropKey), layout, object);
 }
 
 const IS_SORTED_CHUNK = 33;
@@ -233,7 +236,7 @@ const IS_SORTED_CHUNK = 33;
 export function isSorted<T>(values: Slice<T>, ord: PartialOrd<T>): boolean {
   const [array, start, length] = region(values);
   const ordered = (index: number): boolean =>
-    lessOrEqual(ord, at(array, start + index), at(array, start + index + 1));
+    lessOrEqual(ord, at(array, start + index), at(array, start + index + 1), stdLocations().slices.sliceIsSortedCompare);
   const windows = (from: number, to: number): boolean => {
     for (let index = from; index + 1 < to; index += 1) if (!ordered(index)) return false;
     return true;
@@ -274,7 +277,7 @@ export function isSortedByKey<T, K>(
       const current = key(at(array, start + index));
       let ordered: boolean;
       try {
-        ordered = lessOrEqual(ord, previous, current);
+        ordered = lessOrEqual(ord, previous, current, stdLocations().iterators.iteratorIsSortedCompare);
       } catch (error) {
         unwinding(error, () => dropKey?.(current));
         throw error;

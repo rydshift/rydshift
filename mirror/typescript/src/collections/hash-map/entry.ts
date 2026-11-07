@@ -7,6 +7,7 @@ import { panic } from "../../lang/panic.ts";
 import type { EntryDrops } from "../entry-drops.ts";
 import { type HashMap, type Pair, guarded, locate, placeOf, reserveFor } from "./hash-map.ts";
 import type { Located, Store } from "./store/store.ts";
+import { stdLocations } from "../../lang/std-locations.ts";
 
 /** An entry holds what Rust's holds: where the map keeps its entries, not the map. */
 export class Entry<K, V> {
@@ -29,7 +30,7 @@ export class Entry<K, V> {
  */
 export function entryHashMap<K, V, S>(self: HashMap<K, V, S>, key: K, drops?: EntryDrops<K, V>): Entry<K, V> {
   const { hash, found } = guarded(() => {
-    const located = locate(self, key, (stored) => self.keyEq.eq(stored, key));
+    const located = locate(self, key, (stored) => self.keyEq.eq(stored, key, stdLocations().collections.hashMapEquivalentKey));
     if (located.found === null) reserveFor(self, 1, drops);
     return located;
   }, () => drops?.key?.(key));

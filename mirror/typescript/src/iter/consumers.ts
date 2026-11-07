@@ -9,6 +9,7 @@ import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/index.ts";
 import type { Ordering } from "../cmp/index.ts";
 import { lessThan, max as ordMax, min as ordMin } from "../cmp/cmp.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 import {
   Iter,
   Peekable,
@@ -178,6 +179,7 @@ function byKey<T, K>(
   self: Iter<T>,
   key: (value: T) => K,
   order: PartialOrd<K>,
+  at: Location,
   keepsLater: (laterLess: boolean) => boolean,
   dropItem?: (value: T) => void,
   dropKey?: (key: K) => void,
@@ -199,7 +201,7 @@ function byKey<T, K>(
       // A panic of the key drops the item, then the pair held so far.
       const itemKey = holdingTwo(() => key(item), () => dropPair(held), () => drop(item));
       const later = { key: itemKey, value: item };
-      const laterLess = holdingTwo(() => lessThan(order, itemKey, held.key), () => dropPair(held), () => dropPair(later));
+      const laterLess = holdingTwo(() => lessThan(order, itemKey, held.key, at), () => dropPair(held), () => dropPair(later));
       if (keepsLater(laterLess)) {
         dropPair(held);
         return later;
@@ -223,7 +225,7 @@ export function maxByKey<T, K>(
   dropItem?: (value: T) => void,
   dropKey?: (key: K) => void,
 ): Option<T> {
-  return byKey(self, key, order, (laterLess) => !laterLess, dropItem, dropKey);
+  return byKey(self, key, order, stdLocations().library.iteratorMaxByKeyCompare, (laterLess) => !laterLess, dropItem, dropKey);
 }
 
 export function minByKey<T, K>(
@@ -234,7 +236,7 @@ export function minByKey<T, K>(
   dropItem?: (value: T) => void,
   dropKey?: (key: K) => void,
 ): Option<T> {
-  return byKey(self, key, order, (laterLess) => laterLess, dropItem, dropKey);
+  return byKey(self, key, order, stdLocations().library.iteratorMinByKeyCompare, (laterLess) => laterLess, dropItem, dropKey);
 }
 
 export function sum<T>(self: Iter<T>, numeric: SumOps<T>): T {

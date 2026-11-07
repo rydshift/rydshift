@@ -4,6 +4,7 @@ import { type Hasher, writeIsize } from "../hash/hash.ts";
 import { lessOrEqual, lessThan } from "../cmp/cmp.ts";
 import type { Clone, Debug, Hash, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { RangeBounds } from "./range.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 
 /** `core::ops::Bound`: one end of a range, which holds its value unless it is unbounded. */
 export type Bound<T> =
@@ -41,7 +42,7 @@ export function asRef<T>(self: Bound<T>): Bound<T> {
 
 /** `Bound::cloned`. */
 export function cloned<T>(self: Bound<T>, record: Clone<T>): Bound<T> {
-	return map(self, (value) => record.clone(value));
+	return map(self, (value) => record.clone(value, stdLocations().library.boundClonedValue));
 }
 
 /**
@@ -98,28 +99,28 @@ export function RangeRangeBounds<T>(): RangeBoundsRecord<RangeBounds<T>, T> {
 export function contains<R, T>(value: R, record: RangeBoundsRecord<R, T>, item: T, start: PartialOrd<T>, end: PartialOrd<T>): boolean {
 	const first = record.startBound(value);
 	const afterStart = first.tag === "Included"
-		? lessOrEqual(start, first[0], item)
+		? lessOrEqual(start, first[0], item, stdLocations().library.rangeBoundsContainsIncludedStart)
 		: first.tag === "Excluded"
-		? lessThan(start, first[0], item)
+		? lessThan(start, first[0], item, stdLocations().library.rangeBoundsContainsExcludedStart)
 		: true;
 	if (!afterStart) return false;
 	const last = record.endBound(value);
 	return last.tag === "Included"
-		? lessOrEqual(end, item, last[0])
+		? lessOrEqual(end, item, last[0], stdLocations().library.rangeBoundsContainsIncludedEnd)
 		: last.tag === "Excluded"
-		? lessThan(end, item, last[0])
+		? lessThan(end, item, last[0], stdLocations().library.rangeBoundsContainsExcludedEnd)
 		: true;
 }
 
 export function Clone<T>(inner: Clone<T>): Clone<Bound<T>> {
-	return { clone: (value) => cloned(value, inner) };
+	return { clone: (value) => map(value, (held) => inner.clone(held, stdLocations().library.boundCloneValue)) };
 }
 
 export function PartialEq<T>(inner: PartialEq<T>): PartialEq<Bound<T>> {
 	return {
 		eq: (left, right) => {
 			if (left.tag === "Unbounded" || right.tag === "Unbounded") return left.tag === right.tag;
-			return left.tag === right.tag && inner.eq(left[0], right[0]);
+			return left.tag === right.tag && inner.eq(left[0], right[0], stdLocations().library.boundEqValue);
 		},
 	};
 }

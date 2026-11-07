@@ -70,7 +70,11 @@ class RangeImpl<T> extends Iter<T> implements Range<T>, DoubleEndedIter<T> {
   override count(): number { return this.len(); }
   override last(): Option<T> { return this.nextBack(); }
   cloneWith(element: Clone<T>): Range<T> {
-    return new RangeImpl(element.clone(this.start), element.clone(this.end), this.step);
+    return new RangeImpl(
+      element.clone(this.start, stdLocations().library.rangeCloneStart),
+      element.clone(this.end, stdLocations().library.rangeCloneEnd),
+      this.step,
+    );
   }
   private distance(): number { return this.step === null ? 0 : this.step.distance(this.start, this.end); }
 }
@@ -154,7 +158,12 @@ class RangeInclusiveImpl<T> extends Iter<T> implements RangeInclusive<T>, Double
     return this.tryRfold<A, never>(initial, (accumulated, value) => proceed(folder(accumulated, value)))[0];
   }
   cloneWith(element: Clone<T>): RangeInclusive<T> {
-    return new RangeInclusiveImpl(element.clone(this.start), element.clone(this.end), this.step, this.done);
+    return new RangeInclusiveImpl(
+      element.clone(this.start, stdLocations().library.rangeInclusiveCloneStart),
+      element.clone(this.end, stdLocations().library.rangeInclusiveCloneEnd),
+      this.step,
+      this.done,
+    );
   }
   private distance(): number { return this.step === null ? 0 : this.step.distance(this.currentStart, this.currentEnd); }
   private empty(): boolean { return this.done || (this.step !== null && this.distance() < 0); }
@@ -182,7 +191,12 @@ class RangeFromImpl<T> extends Iter<T> implements RangeFrom<T> {
     return some(value);
   }
   cloneWith(element: Clone<T>): RangeFrom<T> {
-    return new RangeFromImpl(element.clone(this.start), this.maximum, this.forward, this.overflowMessage);
+    return new RangeFromImpl(
+      element.clone(this.start, stdLocations().library.rangeFromCloneStart),
+      this.maximum,
+      this.forward,
+      this.overflowMessage,
+    );
   }
 }
 
@@ -303,13 +317,13 @@ export function charsRange(start: string, end: string): Range<string> { return n
 export function boundsRange<T>(start: T, end: T): Range<T> { return new RangeImpl(start, end, null); }
 
 export function PartialEqRange<T>(element: PartialEq<T>): PartialEq<Range<T>> {
-    return { eq: (left, right) => element.eq(left.start, right.start) && element.eq(left.end, right.end) };
+    return { eq: (left, right) => element.eq(left.start, right.start, stdLocations().library.rangeEqStart) && element.eq(left.end, right.end, stdLocations().library.rangeEqEnd) };
   }
 
 export function CloneRange<T>(element: Clone<T>): Clone<Range<T>> {
     return { clone: (value) => value instanceof RangeImpl
       ? value.cloneWith(element)
-      : new RangeImpl(element.clone(value.start), element.clone(value.end), null) };
+      : new RangeImpl(element.clone(value.start, stdLocations().library.rangeCloneStart), element.clone(value.end, stdLocations().library.rangeCloneEnd), null) };
   }
 
 export function HashRange<T>(element: Hash<T>): Hash<Range<T>> {
@@ -335,13 +349,13 @@ export function endRangeInclusive<T>(range: RangeInclusive<T>): T { return range
 export function intoInnerRangeInclusive<T>(range: RangeInclusive<T>): [T, T] { return [range.start, range.end]; }
 
 export function PartialEqRangeInclusive<T>(element: PartialEq<T>): PartialEq<RangeInclusive<T>> {
-    return { eq: (left, right) => element.eq(left.start, right.start) && element.eq(left.end, right.end) && left.exhausted === right.exhausted };
+    return { eq: (left, right) => element.eq(left.start, right.start, stdLocations().library.rangeInclusiveEqStart) && element.eq(left.end, right.end, stdLocations().library.rangeInclusiveEqEnd) && left.exhausted === right.exhausted };
   }
 
 export function CloneRangeInclusive<T>(element: Clone<T>): Clone<RangeInclusive<T>> {
     return { clone: (value) => value instanceof RangeInclusiveImpl
       ? value.cloneWith(element)
-      : new RangeInclusiveImpl(element.clone(value.start), element.clone(value.end), null, value.exhausted) };
+      : new RangeInclusiveImpl(element.clone(value.start, stdLocations().library.rangeInclusiveCloneStart), element.clone(value.end, stdLocations().library.rangeInclusiveCloneEnd), null, value.exhausted) };
   }
 
 export function HashRangeInclusive<T>(element: Hash<T>): Hash<RangeInclusive<T>> {
@@ -363,12 +377,12 @@ export function charsRangeFrom(start: string): RangeFrom<string> {
 
 export function boundsRangeFrom<T>(start: T): RangeFrom<T> { return new RangeFromImpl(start, undefined, null, "overflow in `Step::forward`"); }
 
-export function PartialEqRangeFrom<T>(element: PartialEq<T>): PartialEq<RangeFrom<T>> { return { eq: (left, right) => element.eq(left.start, right.start) }; }
+export function PartialEqRangeFrom<T>(element: PartialEq<T>): PartialEq<RangeFrom<T>> { return { eq: (left, right) => element.eq(left.start, right.start, stdLocations().library.rangeFromEqStart) }; }
 
 export function CloneRangeFrom<T>(element: Clone<T>): Clone<RangeFrom<T>> {
     return { clone: (value) => value instanceof RangeFromImpl
       ? value.cloneWith(element)
-      : new RangeFromImpl(element.clone(value.start), undefined, null, "overflow in `Step::forward`") };
+      : new RangeFromImpl(element.clone(value.start, stdLocations().library.rangeFromCloneStart), undefined, null, "overflow in `Step::forward`") };
   }
 
 export function HashRangeFrom<T>(element: Hash<T>): Hash<RangeFrom<T>> { return { hash: (value, state) => hashBound(value.start, element, state) }; }
@@ -379,9 +393,9 @@ export function DebugRangeFrom<T>(element: Debug<T>): Debug<RangeFrom<T>> {
 
 export function newRangeTo<T>(end: T): RangeTo<T> { return new RangeToImpl(end); }
 
-export function PartialEqRangeTo<T>(element: PartialEq<T>): PartialEq<RangeTo<T>> { return { eq: (left, right) => element.eq(left.end, right.end) }; }
+export function PartialEqRangeTo<T>(element: PartialEq<T>): PartialEq<RangeTo<T>> { return { eq: (left, right) => element.eq(left.end, right.end, stdLocations().library.rangeToEqEnd) }; }
 
-export function CloneRangeTo<T>(element: Clone<T>): Clone<RangeTo<T>> { return { clone: (value) => new RangeToImpl(element.clone(value.end)) }; }
+export function CloneRangeTo<T>(element: Clone<T>): Clone<RangeTo<T>> { return { clone: (value) => new RangeToImpl(element.clone(value.end, stdLocations().library.rangeToCloneEnd)) }; }
 
 export function HashRangeTo<T>(element: Hash<T>): Hash<RangeTo<T>> { return { hash: (value, state) => hashBound(value.end, element, state) }; }
 
@@ -391,9 +405,9 @@ export function DebugRangeTo<T>(element: Debug<T>): Debug<RangeTo<T>> {
 
 export function newRangeToInclusive<T>(end: T): RangeToInclusive<T> { return new RangeToInclusiveImpl(end); }
 
-export function PartialEqRangeToInclusive<T>(element: PartialEq<T>): PartialEq<RangeToInclusive<T>> { return { eq: (left, right) => element.eq(left.end, right.end) }; }
+export function PartialEqRangeToInclusive<T>(element: PartialEq<T>): PartialEq<RangeToInclusive<T>> { return { eq: (left, right) => element.eq(left.end, right.end, stdLocations().library.rangeToInclusiveEqEnd) }; }
 
-export function CloneRangeToInclusive<T>(element: Clone<T>): Clone<RangeToInclusive<T>> { return { clone: (value) => new RangeToInclusiveImpl(element.clone(value.end)) }; }
+export function CloneRangeToInclusive<T>(element: Clone<T>): Clone<RangeToInclusive<T>> { return { clone: (value) => new RangeToInclusiveImpl(element.clone(value.end, stdLocations().library.rangeToInclusiveCloneEnd)) }; }
 
 export function HashRangeToInclusive<T>(element: Hash<T>): Hash<RangeToInclusive<T>> { return { hash: (value, state) => hashBound(value.end, element, state) }; }
 

@@ -242,26 +242,26 @@ export function minBy<T>(left: T, right: T, compare: (left: T, right: T) => Orde
  * `f(&v2) < f(&v1)`: the second's key made first, then the first's, compared by `lt`, and both
  * dropped, the first's first, before either value is.
  */
-function secondKeyLess<T, K>(left: T, right: T, key: (value: T) => K, order: PartialOrd<K>, dropValue?: (value: T) => void, dropKey?: (key: K) => void): boolean {
+function secondKeyLess<T, K>(left: T, right: T, key: (value: T) => K, order: PartialOrd<K>, at: Location, dropValue?: (value: T) => void, dropKey?: (key: K) => void): boolean {
   return holding([right, left], () => {
     const rightKey = key(right);
     return withCleanup(() => {
       const leftKey = key(left);
-      return withCleanup(() => lessThan(order, rightKey, leftKey), () => dropKey?.(leftKey));
+      return withCleanup(() => lessThan(order, rightKey, leftKey, at), () => dropKey?.(leftKey));
     }, () => dropKey?.(rightKey));
   }, dropValue);
 }
 
 /** `cmp::max_by_key`: the second unless its key is less than the first's. */
 export function maxByKey<T, K>(left: T, right: T, key: (value: T) => K, order: PartialOrd<K>, dropValue?: (value: T) => void, dropKey?: (key: K) => void): T {
-  const keepLeft = secondKeyLess(left, right, key, order, dropValue, dropKey);
+  const keepLeft = secondKeyLess(left, right, key, order, stdLocations().library.maxByKeyCompare, dropValue, dropKey);
   dropRest([keepLeft ? right : left], dropValue);
   return keepLeft ? left : right;
 }
 
 /** `cmp::min_by_key`: the first unless the second's key is less. */
 export function minByKey<T, K>(left: T, right: T, key: (value: T) => K, order: PartialOrd<K>, dropValue?: (value: T) => void, dropKey?: (key: K) => void): T {
-  const keepRight = secondKeyLess(left, right, key, order, dropValue, dropKey);
+  const keepRight = secondKeyLess(left, right, key, order, stdLocations().library.minByKeyCompare, dropValue, dropKey);
   dropRest([keepRight ? left : right], dropValue);
   return keepRight ? right : left;
 }

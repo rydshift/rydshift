@@ -17,6 +17,7 @@ import type {
 } from "../lang/traits.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
 import { forwardPartialOrd, notEqual } from "../cmp/cmp.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 
 type Allocation<T> = {
   value: T;
@@ -127,7 +128,7 @@ export function makeMutRef<T>(source: Rc<T>, inner: Clone<T>): Ref<T> {
 /** `==` of what two `Rc`s hold, by its own `eq` and `ne`. */
 export function PartialEqRc<T>(inner: PartialEq<T>): PartialEq<Rc<T>> {
   return {
-    eq: (left, right) => inner.eq(left.value, right.value),
+    eq: (left, right) => inner.eq(left.value, right.value, stdLocations().library.rcEqValue),
     ne: (left, right) => notEqual(inner, left.value, right.value),
   };
 }
@@ -139,7 +140,7 @@ export function PartialEqRc<T>(inner: PartialEq<T>): PartialEq<Rc<T>> {
 export function PartialEqRcIdentity<T>(inner: PartialEq<T>): PartialEq<Rc<T>> {
   return {
     eq: (left, right) =>
-      left.allocation === right.allocation || inner.eq(left.value, right.value),
+      left.allocation === right.allocation || inner.eq(left.value, right.value, stdLocations().library.rcEqIdentityValue),
     ne: (left, right) =>
       left.allocation !== right.allocation && notEqual(inner, left.value, right.value),
   };
@@ -198,7 +199,7 @@ export function makeUnique<T>(self: Rc<T>, inner: Clone<T>): undefined {
     return;
   }
   previous.strong -= 1;
-  self.allocation = { value: inner.clone(previous.value), strong: 1, weak: 0 };
+  self.allocation = { value: inner.clone(previous.value, stdLocations().library.rcMakeMutCloneValue), strong: 1, weak: 0 };
 }
 
 export function consume<T>(self: Rc<T>): undefined {

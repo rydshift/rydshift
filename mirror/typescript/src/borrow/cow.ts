@@ -3,6 +3,7 @@ import type { Clone, Debug, Default, Display, Hash, Ord, PartialEq, PartialOrd }
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "../cmp/index.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 
 /**
  * `alloc::borrow::Cow` of anything but `str`: a borrow of `B`, or the value that owns one. A
@@ -76,11 +77,11 @@ export function Clone<B, O extends B>(owned: ToOwned<B, O>): Clone<Cow<B, O>> {
 
 /** `PartialEq`: what each borrows, compared by `B`'s. */
 export function PartialEq<B, O extends B, C, P>(inner: PartialEq<B>, _left: ToOwned<B, O>, _right: ToOwned<C, P>): PartialEq<Cow<B, O>> {
-	return { eq: (left, right) => inner.eq(borrowed(left), borrowed(right)) };
+	return { eq: (left, right) => inner.eq(borrowed(left), borrowed(right), stdLocations().library.cowEqValue) };
 }
 
 export function PartialOrd<B, O extends B>(inner: PartialOrd<B>, _owned: ToOwned<B, O>): PartialOrd<Cow<B, O>> {
-	return { partialCmp: (left, right): Ordering | null => inner.partialCmp(borrowed(left), borrowed(right)) };
+	return { partialCmp: (left, right): Ordering | null => inner.partialCmp(borrowed(left), borrowed(right), stdLocations().library.cowPartialCmpValue) };
 }
 
 export function Ord<B, O extends B>(inner: Ord<B>, _owned: ToOwned<B, O>): Ord<Cow<B, O>> {

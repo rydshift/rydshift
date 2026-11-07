@@ -9,6 +9,7 @@ import type { BuildHasher } from "../../hash/build.ts";
 import type { EntryDrops } from "../entry-drops.ts";
 import { HashMap, get, len } from "./hash-map.ts";
 import type { Pair } from "./store/store.ts";
+import { stdLocations } from "../../lang/std-locations.ts";
 
 /**
  * Equal lengths, then each entry's value equal to the value the other has for its key, looked up
@@ -25,7 +26,7 @@ export function PartialEqHashMap<K, V, S>(
     eq: (left, right) =>
       len(left) === len(right) && Array.from(left).every(([key, value]) => {
         const other = get(right, key);
-        return other !== null && valueEq.eq(value, unwrapSome<V>(other));
+        return other !== null && valueEq.eq(value, unwrapSome<V>(other), stdLocations().collections.hashMapEqValue);
       }),
   };
 }
@@ -42,9 +43,9 @@ export function CloneHashMap<K, V, S>(
   drops?: EntryDrops<K, V>,
 ): Clone<HashMap<K, V, S>> {
   const copy = (pair: Pair<K, V>): Pair<K, V> => {
-    const key = keyClone.clone(pair.key);
+    const key = keyClone.clone(pair.key, stdLocations().collections.hashMapCloneEntry);
     try {
-      return { key, value: valueClone.clone(pair.value), hash: pair.hash };
+      return { key, value: valueClone.clone(pair.value, stdLocations().collections.hashMapCloneEntry), hash: pair.hash };
     } catch (error) {
       unwinding(error, () => drops?.key?.(key));
       throw error;
@@ -55,7 +56,7 @@ export function CloneHashMap<K, V, S>(
     : (pair: Pair<K, V>) => withCleanup(() => drops.key?.(pair.key), () => drops.value?.(pair.value));
   return {
     clone: (source) => {
-      const state = stateClone.clone(source.state);
+      const state = stateClone.clone(source.state, stdLocations().collections.hashMapCloneState);
       return new HashMap(source.keyHash, source.keyEq, state, source.build, source.store.clone(copy, dropped));
     },
   };

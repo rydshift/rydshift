@@ -3,8 +3,22 @@ import { copySome, intoIter as intoIterOption, type Some, some, unwrapSome } fro
 import { cell } from "../src/lang/ref.ts";
 import { Option, type Result } from "../src/index.ts";
 import { collectVec } from "../src/iter/collect.ts";
+import { TEST_LOCATION } from "./std-locations-table.ts";
+import type { Location } from "../src/lang/location.ts";
 
 describe("Option", () => {
+	it("hands its clone site to a tracked payload clone", () => {
+		let received: Location | undefined;
+		const cloned = Option.Clone<number>({
+			clone: (value, at) => {
+				received = at;
+				return value;
+			},
+		}).clone(some(7));
+		expect(cloned).toBe(7);
+		expect(received).toBe(TEST_LOCATION);
+	});
+
 	it("preserves nested and unit payloads", () => {
 		const nested = some<number | null>(null);
 		expect(Option.isSome(nested)).toBe(true);

@@ -10,6 +10,7 @@ import { type Access, type ArrayIter, Iter } from "../iter/iter.ts";
 import { SliceMut } from "./slice-mut.ts";
 import { of } from "../iter/sources.ts";
 import { indexedRange, type SliceRange, sliceIndexFail, tryIndexedRange } from "../slice/range.ts";
+import { stdLocations } from "../lang/std-locations.ts";
 
 /** `&mut [T]`: a whole array, or a view of part of one. */
 export type MutSlice<T> = T[] | SliceMut<T>;
@@ -184,7 +185,7 @@ export function contains<T>(
   target: T,
   eq: PartialEq<T>,
 ): boolean {
-  for (const value of values) if (eq.eq(value, target)) return true;
+  for (const value of values) if (eq.eq(value, target, stdLocations().slices.sliceContainsCompare)) return true;
   return false;
 }
 

@@ -167,7 +167,7 @@ export function makeContiguous<T>(self: VecDeque<T>): SliceMut<T> {
 }
 
 export function contains<T>(self: VecDeque<T>, value: T, eq: PartialEq<T>): boolean {
-  return self.values.some((candidate) => eq.eq(candidate, value));
+  return self.values.some((candidate) => eq.eq(candidate, value, stdLocations().collections.vecDequeContainsElement));
 }
 
 export function clear<T>(self: VecDeque<T>, dropValue?: (value: T) => void): undefined {
@@ -231,7 +231,7 @@ export function PartialEqVecDeque<T>(element: PartialEq<T>): PartialEq<VecDeque<
     eq: (left, right) =>
       left.values.length === right.values.length &&
       left.values.every((value, index) =>
-        element.eq(value, indexVecDeque(right, index))
+        element.eq(value, indexVecDeque(right, index), stdLocations().collections.vecDequeEqSlice)
       ),
   };
 }
@@ -263,7 +263,7 @@ export function HashVecDeque<T>(element: Hash<T>): Hash<VecDeque<T>> {
 /** Each element cloned in order; a clone that panics drops the clones already made. */
 export function CloneVecDeque<T>(element: Clone<T>, dropElement?: (value: T) => void): Clone<VecDeque<T>> {
   return {
-    clone: (source) => from(cloneEach(source.values, (value) => element.clone(value), dropElement)),
+    clone: (source) => from(cloneEach(source.values, (value) => element.clone(value, stdLocations().collections.clonedIteratorElement), dropElement)),
   };
 }
 

@@ -16,6 +16,7 @@ import { debugList as debugListFormatter, debugTuple as debugTupleFormatter, ent
 import { consume } from "../../iter/consume.ts";
 import { wide } from "../../num/integer/crossing.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
+import { stdLocations } from "../../lang/std-locations.ts";
 import { reserve as reserveVec, room } from "../../vec/room.ts";
 
 export class BinaryHeap<T> implements Iterable<T> {
@@ -76,7 +77,7 @@ function siftUp<T>(heap: BinaryHeap<T>, start: number, position: number): number
   return withHole(heap, position, (element, hole) => {
     while (hole.position > start) {
       const parent = Math.floor((hole.position - 1) / 2);
-      if (lessOrEqual(heap.order, element, at(heap, parent))) return;
+      if (lessOrEqual(heap.order, element, at(heap, parent), stdLocations().collections.binaryHeapSiftUpLe)) return;
       moveHole(heap, hole, parent);
     }
   });
@@ -87,12 +88,12 @@ function siftDownRange<T>(heap: BinaryHeap<T>, position: number, end: number): n
   return withHole(heap, position, (element, hole) => {
     let child = 2 * hole.position + 1;
     while (child <= Math.max(end - 2, 0)) {
-      if (lessOrEqual(heap.order, at(heap, child), at(heap, child + 1))) child += 1;
-      if (greaterOrEqual(heap.order, element, at(heap, child))) return;
+      if (lessOrEqual(heap.order, at(heap, child), at(heap, child + 1), stdLocations().collections.binaryHeapSiftDownChildrenLe)) child += 1;
+      if (greaterOrEqual(heap.order, element, at(heap, child), stdLocations().collections.binaryHeapSiftDownElementGe)) return;
       moveHole(heap, hole, child);
       child = 2 * hole.position + 1;
     }
-    if (child === end - 1 && lessThan(heap.order, element, at(heap, child))) {
+    if (child === end - 1 && lessThan(heap.order, element, at(heap, child), stdLocations().collections.binaryHeapSiftDownLastLt)) {
       moveHole(heap, hole, child);
     }
   });
@@ -104,7 +105,7 @@ function siftDownToBottom<T>(heap: BinaryHeap<T>, position: number): void {
   const bottom = withHole(heap, position, (_element, hole) => {
     let child = 2 * hole.position + 1;
     while (child <= Math.max(end - 2, 0)) {
-      if (lessOrEqual(heap.order, at(heap, child), at(heap, child + 1))) child += 1;
+      if (lessOrEqual(heap.order, at(heap, child), at(heap, child + 1), stdLocations().collections.binaryHeapSiftDownToBottomChildrenLe)) child += 1;
       moveHole(heap, hole, child);
       child = 2 * hole.position + 1;
     }
@@ -330,7 +331,7 @@ export function CloneBinaryHeap<T>(element: Clone<T>, dropElement?: (value: T) =
   return {
     clone: (source) => {
       const heap = newBinaryHeap(source.order);
-      heap.values = cloneEach(source.values, (value) => element.clone(value), dropElement);
+      heap.values = cloneEach(source.values, (value) => element.clone(value, stdLocations().collections.vecCloneElement), dropElement);
       return heap;
     },
   };

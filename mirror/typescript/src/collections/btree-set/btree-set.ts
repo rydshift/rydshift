@@ -12,6 +12,7 @@ import { some, unwrapSome } from "../../option/option.ts";
 import type { ArrayIter, DoubleEndedIter, Iter, UncountedIter } from "../../iter/iter.ts";
 import type { RangeBounds } from "../../ops/range.ts";
 import { panic, withCleanup } from "../../lang/panic.ts";
+import { stdLocations } from "../../lang/std-locations.ts";
 import {
   BTreeMap,
   clear as clearBTreeMap,
@@ -70,7 +71,7 @@ export function from<T>(
 ): BTreeSet<T> {
   const kept = sortedDistinct(
     Array.from(values),
-    (left, right) => lessThan(order, left, right),
+    (left, right) => lessThan(order, left, right, stdLocations().collections.btreeSetFromIterLt),
     (left, right) => notEqual(eq, left, right),
     layout,
     dropValue,
@@ -204,7 +205,11 @@ export function PartialOrdBTreeSet<T>(element: PartialOrd<T>): PartialOrd<BTreeS
         const rightValue = rightIter.next();
         if (leftValue === null) return rightValue === null ? "Equal" : "Less";
         if (rightValue === null) return "Greater";
-        const ordering = element.partialCmp(unwrapSome<T>(leftValue), unwrapSome<T>(rightValue));
+        const ordering = element.partialCmp(
+          unwrapSome<T>(leftValue),
+          unwrapSome<T>(rightValue),
+          stdLocations().collections.btreeMapPartialCmpKey,
+        );
         if (ordering === null || ordering !== "Equal") return ordering;
       }
     },

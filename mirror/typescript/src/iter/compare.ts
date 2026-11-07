@@ -7,6 +7,8 @@ import { from, of } from "./sources.ts";
 import { map } from "./adapters.ts";
 import { lessOrEqual } from "../cmp/cmp.ts";
 import { unwinding, withCleanup } from "../lang/panic.ts";
+import { stdLocations } from "../lang/std-locations.ts";
+import type { Location } from "../lang/location.ts";
 
 /** A collection handed over by value is iterated as its owner. */
 function otherOf<U>(against: Iterable<U>, dropOther?: (value: U) => void): Iter<U> {
@@ -53,7 +55,7 @@ function walk<T, U, R>(self: Iter<T>, other: Iter<U>, decide: (left: T, right: U
 }
 
 /** `eq`. Of two that are `TrustedLen`, Rust's compares no item where their hints say their lengths differ. */
-export function eq<T, U>(self: Iter<T>, against: Iterable<U>, eq: { eq(left: T, right: U): boolean }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): boolean {
+export function eq<T, U>(self: Iter<T>, against: Iterable<U>, eq: { eq(left: T, right: U, at?: Location): boolean }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): boolean {
   const other = otherOf(against, dropOther);
   if (self.trustedLen && other.trustedLen) {
     const own = self.sizeHint()[1];
@@ -67,7 +69,7 @@ export function eq<T, U>(self: Iter<T>, against: Iterable<U>, eq: { eq(left: T, 
   }
   return walk(self,
     other,
-    (left, right) => (eq.eq(left, right) ? undefined : false),
+    (left, right) => (eq.eq(left, right, stdLocations().iterators.iteratorEqItem) ? undefined : false),
     (ordering) => ordering === "Equal",
     dropItem,
     dropOther,
@@ -103,16 +105,16 @@ export function ge<T>(self: Iter<T>, other: Iterable<T>, ord: Ord<T>): boolean {
   return cmp(self, other, ord) !== "Less";
 }
 
-export function ne<T, U>(self: Iter<T>, other: Iterable<U>, equality: { eq(left: T, right: U): boolean }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): boolean {
+export function ne<T, U>(self: Iter<T>, other: Iterable<U>, equality: { eq(left: T, right: U, at?: Location): boolean }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): boolean {
   return !eq(self, other, equality, dropItem, dropOther);
 }
 
-export function partialCmp<T, U>(self: Iter<T>, other: Iterable<U>, ord: { partialCmp(left: T, right: U): Ordering | null }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): Option<Ordering> {
+export function partialCmp<T, U>(self: Iter<T>, other: Iterable<U>, ord: { partialCmp(left: T, right: U, at?: Location): Ordering | null }, dropItem?: (value: T) => void, dropOther?: (value: U) => void): Option<Ordering> {
   // An undecided pair is "the items do not compare", which is a verdict of its own.
   const verdict = beside<T, U, { readonly ordering: Ordering | null }>(self,
     other,
     (left, right) => {
-      const ordering = ord.partialCmp(left, right);
+      const ordering = ord.partialCmp(left, right, stdLocations().iterators.iteratorPartialCmpItem);
       return ordering === "Equal" ? undefined : { ordering };
     },
     (ordering) => ({ ordering }),
