@@ -14,7 +14,9 @@ mod landed;
 mod layouts;
 mod pool;
 mod process;
+mod progress;
 mod published;
+mod ran;
 mod reached;
 mod record;
 mod rejections;
@@ -26,26 +28,43 @@ mod suite;
 mod suites;
 
 use std::collections::BTreeMap;
-use std::time::{Duration, Instant};
+use std::time::Instant;
 
 use rydshift_ir::plugin::conformance::StrategyRun;
 
-use arguments::{Arguments, Config, RunnerError, USAGE, parse_arguments};
+use arguments::{Arguments, Config, RunnerError, USAGE, command_line, parse_arguments};
 use fixtures::{Entries, check_requests, declared_modules, list_entries, prepare, select_modules};
 use layouts::check_layouts;
 use process::{BackEnd, Compiler, required_binary, workspace_root};
+use progress::Progress;
 use published::Variant;
+use ran::Ran;
 use record::{Part, Record};
 use rejections::check_rejections;
-use reports::{Verdict, print_reports};
-use selection::{Coverage, Scope, Selected};
+use reports::print_reports;
+use selection::{Scope, Selected};
 use suite::{SuiteReport, Tools, landed_binaries, run_suite};
 use suites::Suite;
 use suites::{Run, SUITES};
 
-fn run(config: Config) -> Result<bool, RunnerError> {
+/// The build of a suite as it is, as `--variant` names it.
+const PLAIN: &str = "plain";
+/// The build of a suite against its dependencies as published, as `--variant` names it.
+const PUBLISHED: &str = "published";
+
+/// Where a run's progress comes from: a new run of this command line, or a stopped one.
+enum Start {
+    Fresh(Vec<String>),
+    Resumed(Progress),
+}
+
+fn run(config: Config, start: Start) -> Result<bool, RunnerError> {
     let started = Instant::now();
     let root = workspace_root()?;
+    let mut progress = match start {
+        Start::Fresh(arguments) => Progress::start(&root, arguments)?,
+        Start::Resumed(progress) => progress,
+    };
     let rydshift = Compiler::of(&root)?;
     let fixture_probe = required_binary(&root, "fixture-probe")?;
     let mut entries = list_entries(&fixture_probe, &root, config.verbose)?;
@@ -76,8 +95,9 @@ fn run(config: Config) -> Result<bool, RunnerError> {
             fixture_probe: fixture_probe.clone(),
             back_end,
         };
-        passed &= run_back_end(&tools, &config, &entries)?;
+        passed &= run_back_end(&tools, &config, &entries, &mut progress)?;
     }
+    progress.complete()?;
     println!(
         "Ran in {:.1}s with {} jobs",
         started.elapsed().as_secs_f64(),
@@ -97,7 +117,13 @@ fn report_unrun(config: &Config, tools: &Tools, reason: String) -> Result<(), Ru
     Ok(())
 }
 
-fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<bool, RunnerError> {
+fn run_back_end(
+    tools: &Tools,
+    config: &Config,
+    entries: &Entries,
+    progress: &mut Progress,
+) -> Result<bool, RunnerError> {
+    let name = &tools.back_end.name;
     let path = Record::path(&tools.root, &tools.back_end.name);
     let previous = Record::load(&path)?;
     let scope = match (&previous, config.failed) {
@@ -160,7 +186,10 @@ fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<boo
         };
         let plain = Part::plain(suite.package);
         let selected = scope.plain(config, &plain, modules.clone(), binaries.clone());
-        if runs(suite, &scope, &selected) {
+        if config.names_variant(PLAIN)
+            && runs(suite, &scope, &selected)
+            && !progress.done(name, &plain)
+        {
             let started = Instant::now();
             let report = run_suite(
                 suite,
@@ -171,24 +200,32 @@ fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<boo
                 &Variant::plain(),
             )?;
             ran.take(&plain, &selected, report, config.no_run, started.elapsed());
+            ran.keep(progress, tools, &plain, previous.as_ref())?;
         }
-        if published::has_published(suite) && tools.back_end.landed.published(suite.package) {
+        if config.names_variant(PUBLISHED)
+            && published::has_published(suite)
+            && tools.back_end.landed.published(suite.package)
+        {
             let part = Part::variant(suite.package, "published");
             if let Some(selected) = scope.variant(config, &part, modules.clone(), binaries.clone())
                 && runs(suite, &scope, &selected)
+                && !progress.done(name, &part)
             {
                 let started = Instant::now();
                 let report = run_published(suite, selected.clone(), suite_entries, tools, config)?;
                 ran.take(&part, &selected, report, config.no_run, started.elapsed());
+                ran.keep(progress, tools, &part, previous.as_ref())?;
             }
         }
-        for strategy in strategies::strategies_of(&tools.back_end, suite) {
+        for strategy in strategies::strategies_of(&tools.back_end, suite)
+            .filter(|strategy| config.names_variant(&strategy.suffix))
+        {
             let part = Part::variant(suite.package, &strategy.suffix);
             let Some(selected) = scope.variant(config, &part, modules.clone(), binaries.clone())
             else {
                 continue;
             };
-            if !runs(suite, &scope, &selected) {
+            if !runs(suite, &scope, &selected) || progress.done(name, &part) {
                 continue;
             }
             let started = Instant::now();
@@ -203,6 +240,7 @@ fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<boo
             )?;
             report.name_for(&strategy.suffix);
             ran.take(&part, &selected, report, config.no_run, started.elapsed());
+            ran.keep(progress, tools, &part, previous.as_ref())?;
         }
     }
     let recorded = previous
@@ -278,18 +316,8 @@ fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<boo
             .all(|rejection| rejection.problem.is_none())
         && layouts.iter().all(|layout| layout.problem.is_none());
     let Ran {
-        covered,
-        failed,
-        passed,
-        ..
+        covered, failed, ..
     } = ran;
-    generated::take_in(
-        &generated::path(&tools.root, &tools.back_end.name),
-        &tools.back_end.description.layout,
-        &covered,
-        &passed,
-        |package| tools.back_end.output(&tools.root, package),
-    )?;
     let record = previous.unwrap_or_default().merged(&covered, failed);
     record.save(&path)?;
     if record.count() > 0 {
@@ -309,86 +337,6 @@ fn runs(suite: &Suite, scope: &Scope<'_>, selected: &Selected) -> bool {
     !selected.modules.is_empty()
         || (!selected.binaries.is_empty()
             && (suite.run == Run::Binaries || matches!(scope, Scope::Failed(_))))
-}
-
-/// What a run ran: its reports, what it covered, what of that failed, and how long each part
-/// took.
-#[derive(Default)]
-struct Ran {
-    reports: Vec<SuiteReport>,
-    covered: Record,
-    failed: Record,
-    /// The modules and binaries of plain builds whose run matched the native one.
-    passed: Record,
-    took: Vec<(Part, Duration)>,
-}
-
-/// How many of the slowest parts a run lists.
-const SLOWEST: usize = 8;
-
-impl Ran {
-    /// Takes in `report`, of `selected` of `part`. A run told not to run its entries covers
-    /// nothing, so it clears no failure of them it never ran.
-    fn take(
-        &mut self,
-        part: &Part,
-        selected: &Selected,
-        report: SuiteReport,
-        no_run: bool,
-        took: Duration,
-    ) {
-        self.took.push((part.clone(), took));
-        if !no_run {
-            for module in &selected.modules {
-                self.covered.modules.insert((part.clone(), module.clone()));
-            }
-            for binary in &selected.binaries {
-                self.covered.binaries.insert((part.clone(), binary.clone()));
-            }
-            for module in &selected.gone_modules {
-                self.covered.modules.insert((part.clone(), module.clone()));
-            }
-            for binary in &selected.gone_binaries {
-                self.covered.binaries.insert((part.clone(), binary.clone()));
-            }
-            if selected.coverage == Coverage::Whole {
-                self.covered.wholes.insert(part.clone());
-            }
-        }
-        let ran_nothing = report.ran_nothing(no_run);
-        // A report lists what it was asked for, in order, named for its variant.
-        for (module, reported) in selected.modules.iter().zip(&report.modules) {
-            if !reported.passed(ran_nothing) {
-                self.failed.modules.insert((part.clone(), module.clone()));
-            } else if !no_run && !ran_nothing && part.variant.is_none() {
-                self.passed.modules.insert((part.clone(), module.clone()));
-            }
-        }
-        for (binary, reported) in selected.binaries.iter().zip(&report.binaries) {
-            if !reported.passed(ran_nothing) {
-                self.failed.binaries.insert((part.clone(), binary.clone()));
-            } else if !no_run && !ran_nothing && part.variant.is_none() {
-                self.passed.binaries.insert((part.clone(), binary.clone()));
-            }
-        }
-        if !report.global.is_empty() {
-            self.failed.wholes.insert(part.clone());
-        }
-        self.reports.push(report);
-    }
-
-    /// The parts that took longest, where the run's time went.
-    fn print_slowest(&self) {
-        let mut took: Vec<&(Part, Duration)> = self.took.iter().collect();
-        took.sort_by_key(|(_, duration)| std::cmp::Reverse(*duration));
-        for (part, duration) in took.into_iter().take(SLOWEST) {
-            let name = match &part.variant {
-                Some(variant) => format!("{} ({variant})", part.package),
-                None => part.package.clone(),
-            };
-            println!("{name:<40} {:>8.1}s", duration.as_secs_f64());
-        }
-    }
 }
 
 /// Runs `suite` again against its dependencies published, with every report named for it.
@@ -419,19 +367,39 @@ fn run_published(
 }
 
 fn main() {
-    match parse_arguments() {
-        Ok(Arguments::Help) => println!("{USAGE}"),
-        Ok(Arguments::Run(config)) => match run(config) {
-            Ok(true) => {}
-            Ok(false) => std::process::exit(1),
-            Err(error) => {
-                eprintln!("error: {error}");
-                std::process::exit(1);
-            }
-        },
+    let given = command_line();
+    let outcome = match parse_arguments(&given) {
+        Ok(Arguments::Help) => {
+            println!("{USAGE}");
+            return;
+        }
+        Ok(Arguments::Run(config)) => run(config, Start::Fresh(given)),
+        Ok(Arguments::Resume) => resume(),
         Err(error) => {
             eprintln!("error: {error}");
             std::process::exit(2);
         }
+    };
+    match outcome {
+        Ok(true) => {}
+        Ok(false) => std::process::exit(1),
+        Err(error) => {
+            eprintln!("error: {error}");
+            std::process::exit(1);
+        }
+    }
+}
+
+/// Goes on with the run a stopped session left: its own command line, less what it finished.
+fn resume() -> Result<bool, RunnerError> {
+    let progress = Progress::resumed(&workspace_root()?)?;
+    match parse_arguments(progress.arguments())? {
+        Arguments::Run(config) => {
+            println!("resuming `test-runner {}`", progress.arguments().join(" "));
+            run(config, Start::Resumed(progress))
+        }
+        Arguments::Resume | Arguments::Help => Err(RunnerError::Message(
+            "the stopped run's command line asks for no run".to_owned(),
+        )),
     }
 }

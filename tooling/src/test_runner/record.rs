@@ -36,7 +36,7 @@ impl Part {
 }
 
 /// The modules, binaries and parts that failed, or that a run covered.
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub(super) struct Record {
     pub(super) modules: BTreeSet<(Part, String)>,
     pub(super) binaries: BTreeSet<(Part, String)>,
@@ -46,15 +46,42 @@ pub(super) struct Record {
     pub(super) layouts: BTreeSet<String>,
 }
 
+/// Where the records and a run's progress are kept, `target/test-runner` of the workspace by
+/// default.
+pub(super) fn record_directory(root: &Path) -> PathBuf {
+    env::var_os(RECORD_DIRECTORY).map_or_else(|| root.join("target/test-runner"), PathBuf::from)
+}
+
 /// The variant column of a part, `-` for its plain build.
 const PLAIN: &str = "-";
 
 impl Record {
     /// The file of `back_end`'s record.
     pub(super) fn path(root: &Path, back_end: &str) -> PathBuf {
-        let directory = env::var_os(RECORD_DIRECTORY)
-            .map_or_else(|| root.join("target/test-runner"), PathBuf::from);
-        directory.join(format!("{back_end}.failed"))
+        record_directory(root).join(format!("{back_end}.failed"))
+    }
+
+    /// What of the record is of `part`: its modules, binaries and whole.
+    pub(super) fn of_part(&self, part: &Part) -> Self {
+        let of = |named: &BTreeSet<(Part, String)>| -> BTreeSet<(Part, String)> {
+            named
+                .iter()
+                .filter(|(named_part, _)| named_part == part)
+                .cloned()
+                .collect()
+        };
+        Self {
+            modules: of(&self.modules),
+            binaries: of(&self.binaries),
+            wholes: self
+                .wholes
+                .iter()
+                .filter(|whole| *whole == part)
+                .cloned()
+                .collect(),
+            rejections: BTreeSet::new(),
+            layouts: BTreeSet::new(),
+        }
     }
 
     /// The record at `path`, or `None` where no run has written one.

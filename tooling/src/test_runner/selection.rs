@@ -178,6 +178,7 @@ mod tests {
             requested_rejections: std::collections::BTreeSet::new(),
             back_ends: Vec::new(),
             failed: false,
+            requested_variants: Vec::new(),
         }
     }
 

@@ -66,6 +66,7 @@ and the registry work is `docs/building.md`. `rust-toolchain.toml` pins the nigh
 ## Testing
 
 ```bash
+pixi run verify        # every check, as steps a stopped run resumes: --resume [id], --pipeline a,b, --check
 pixi run test          # build, then the parity suite
 pixi run test:verbose  # with full diagnostics and stdout diffs
 pixi run test:mirror   # the TypeScript runtime: island probe, type-check, then Vitest
@@ -86,7 +87,7 @@ pixi run test:vectors-swift # the Swift runtime's vector capacities, against Rus
 pixi run test:unit     # Rust unit tests, and the gates on the tree (500 lines, diagnostics, unwinding)
 pixi run test:snapshots # the generated code of each module that passed parity, against its snapshot
 pixi run test:generator # the bindings generators' rules
-./target/debug/test-runner [-v] [--no-run] [--jobs <count>] [--backend <name>] [--failed | [--suite <package>] [MODULE | fail/<reject fixture> ...]]
+./target/debug/test-runner --resume | [-v] [--no-run] [--jobs <count>] [--backend <name>] [--variant <plain|published|strategy>] [--failed | [--suite <package>] [MODULE | fail/<reject fixture> ...]]
 ```
 
 The runner builds every fixture package with each back end, runs every entry natively and

@@ -2,6 +2,19 @@
 
 The conformance runner, the fixtures, the oracles that hold the runtimes to Rust's, and the playgrounds.
 
+## Verify
+
+`pixi run verify` runs every check the repository holds itself to as named steps, in order:
+`fmt`, `build`, `mirror`, `mirror-swift`, `typescript`, `swift`, `snapshots`, `clippy`, `unit`
+and `playground` (`tooling/src/verify/`). It formats the code, writes the aborting runtime from the runtime
+and accepts the generated code's snapshots; `--check` changes nothing and only reports. Each run keeps its progress in
+`.verify/<id>.json`, saved as each step starts and ends, so a run stopped partway, by a failure
+or by its process ending, resumes with `--resume [id]` (the latest by default): every step it
+did not pass runs again, a parity suite that was stopped going on where it stopped
+(`test-runner --resume`) and one that failed running what failed (`test-runner --failed`).
+`fmt` and `build` run again too wherever a check is left, so what was fixed since is built
+before it is checked. `--pipeline a,b` runs the steps named, and `--fail-fast` stops at the first that fails.
+
 ## The conformance runner
 
 Each run records, per back end, what failed: the module, binary or part of each suite's build
@@ -10,7 +23,11 @@ Each run records, per back end, what failed: the module, binary or part of each 
 the record says of everything it covered and keeps the rest, and `--failed` runs exactly what it
 names again: a part that failed by what belongs to no one module, a build failure or a type
 error outside every fixture, is built whole. A run with `--no-run` clears nothing it did not
-run. The run ends with the parts that took longest. `RYDSHIFT_SWIFTPM_SANDBOX=off` builds the
+run. A run keeps its progress as each part of a suite finishes, with what failed and the
+generated code of what passed (`target/test-runner/run.progress.json`), so `--resume` runs a stopped
+run's own command again and skips every part an earlier session of it finished. `--variant <name>` runs only the builds of each suite it names: `plain`, `published`, or a
+strategy's suffix (`bigint`, `js-imports`); `--suite` and module names narrow it further. The
+run ends with the parts that took longest. `RYDSHIFT_SWIFTPM_SANDBOX=off` builds the
 Swift runtimes without SwiftPM's sandbox, which cannot start inside another one.
 
 Each run also keeps the generated code of each module and binary of a suite's plain build that

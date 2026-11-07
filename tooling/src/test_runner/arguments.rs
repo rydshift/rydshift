@@ -54,6 +54,9 @@ pub(super) struct Config {
     pub(super) back_ends: Vec<String>,
     /// Whether the run covers only what the record of the last runs says failed.
     pub(super) failed: bool,
+    /// The builds of each suite to run, by name: `plain`, `published`, or a strategy's
+    /// suffix; every one when empty.
+    pub(super) requested_variants: Vec<String>,
 }
 
 /// The back ends of the repository, which the runner checks when none is named.
@@ -75,6 +78,12 @@ impl Config {
         self.requested_modules.is_empty() && self.requested_rejections.is_empty()
     }
 
+    /// Whether the run covers the build of each suite named `variant`.
+    pub(super) fn names_variant(&self, variant: &str) -> bool {
+        self.requested_variants.is_empty()
+            || self.requested_variants.iter().any(|name| name == variant)
+    }
+
     /// Whether the run covers the suite of `package`.
     pub(super) fn names_suite(&self, package: &str) -> bool {
         self.requested_suites.is_empty() || self.requested_suites.iter().any(|name| name == package)
@@ -83,12 +92,29 @@ impl Config {
 
 pub(super) enum Arguments {
     Run(Config),
+    /// The run a stopped session left, its own command line run again.
+    Resume,
     Help,
 }
 
-pub(super) const USAGE: &str = "usage: test-runner [-v|--verbose] [--no-run] [--jobs <count>] [--backend <name>] [--failed | [--suite <package>] [MODULE | fail/<reject fixture> ...]]";
+pub(super) const USAGE: &str = "usage: test-runner --resume | [-v|--verbose] [--no-run] [--jobs <count>] [--backend <name>] [--variant <plain|published|strategy>] [--failed | [--suite <package>] [MODULE | fail/<reject fixture> ...]]";
 
-pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
+/// The command line this process was given.
+pub(super) fn command_line() -> Vec<String> {
+    env::args().skip(1).collect()
+}
+
+/// What `arguments` ask for: `--resume` alone goes on with the run a stopped session left.
+pub(super) fn parse_arguments(arguments: &[String]) -> Result<Arguments, RunnerError> {
+    if arguments.iter().any(|argument| argument == "--resume") {
+        return if arguments.len() == 1 {
+            Ok(Arguments::Resume)
+        } else {
+            Err(RunnerError::Message(
+                "--resume runs the stopped run's own command again; name nothing else".to_owned(),
+            ))
+        };
+    }
     let mut verbose = false;
     let mut no_run = false;
     let mut jobs = None;
@@ -97,7 +123,8 @@ pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
     let mut requested_rejections = BTreeSet::new();
     let mut back_ends = Vec::new();
     let mut failed = false;
-    let mut arguments = env::args().skip(1);
+    let mut requested_variants = Vec::new();
+    let mut arguments = arguments.iter().cloned();
     while let Some(argument) = arguments.next() {
         match argument.as_str() {
             "-v" | "--verbose" => verbose = true,
@@ -118,6 +145,9 @@ pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
                     .next()
                     .ok_or_else(|| RunnerError::Message("--suite needs a package".to_owned()))?,
             ),
+            "--variant" => requested_variants.push(arguments.next().ok_or_else(|| {
+                RunnerError::Message("--variant needs a build's name".to_owned())
+            })?),
             "--backend" => back_ends.push(
                 arguments
                     .next()
@@ -160,5 +190,6 @@ pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
         requested_rejections,
         back_ends,
         failed,
+        requested_variants,
     }))
 }

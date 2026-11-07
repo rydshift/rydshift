@@ -19,6 +19,9 @@ build = "cargo build"
 "install:swift" = { cmd = "$PIXI_PROJECT_ROOT/target/debug/cargo-rydshift install rydshift_swift --path $PIXI_PROJECT_ROOT/rydshift_swift", depends-on = ["build:compiler"] }
 rydshift = { cmd = "RYDSHIFT_DRIVER=$PIXI_PROJECT_ROOT/target/debug/rydshift-driver RYDSHIFT_PLUGIN_DIR=$PIXI_PROJECT_ROOT/target/debug $PIXI_PROJECT_ROOT/target/debug/cargo-rydshift", depends-on = ["build:compiler"] }
 test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kernels"] }
+# Every check, as named steps whose progress `.verify/<id>.json` keeps: `--resume [id]` goes on
+# with a stopped or failed run, `--pipeline a,b` runs the steps named, `--check` changes nothing.
+verify = "cargo run --quiet -p tooling --bin verify --"
 "test:verbose" = { cmd = "./target/debug/test-runner -v", depends-on = ["build", "build:kernels"] }
 "test:mirror" = { cmd = "npm --prefix mirror/typescript test", depends-on = ["build:island-probe", "build:kernels"] }
 "test:mirror-swift" = "swift test --package-path mirror/swift --scratch-path target/swift/mirror"
